@@ -1,16 +1,9 @@
-import os
 import json
 import re
-import google.generativeai as genai
-from dotenv import load_dotenv
 from pydantic import BaseModel, ValidationError
-from typing import List
+from typing import List, Optional
 from .tag_blueprints import TAG_BLUEPRINTS, FEW_SHOT_EXAMPLES
-
-load_dotenv()
-
-genai.configure(api_key=os.getenv("GEMINI_API_KEY"))
-model = genai.GenerativeModel("gemini-2.5-flash")
+from src.llm import LLMClient, get_llm_client
 
 
 # ── Output schema ──────────────────────────────────────────────
@@ -63,7 +56,7 @@ Return EXACTLY this JSON structure:
 
 
 # ── Main classifier function ───────────────────────────────────
-def classify_tag(tag: str) -> dict:
+def classify_tag(tag: str, llm_client: Optional[LLMClient] = None) -> dict:
     """
     Takes a Figma layer tag string like '#PricingTier[Premium]'
     Returns a full component blueprint dict.
@@ -78,12 +71,12 @@ def classify_tag(tag: str) -> dict:
         return validated.model_dump()
 
     # Step 2: Ask Gemini for unknown or custom tags
+    llm_client = llm_client or get_llm_client()
     examples_str = json.dumps(FEW_SHOT_EXAMPLES, indent=2)
     prompt = SYSTEM_PROMPT.format(examples=examples_str)
     prompt += f"\n\nClassify this Figma tag: {tag}"
 
-    response  = model.generate_content(prompt)
-    raw_text  = response.text.strip()
+    raw_text = llm_client.generate(prompt).strip()
 
     # Strip markdown fences if Gemini adds them
     raw_text = re.sub(r"^```(?:json)?", "", raw_text).strip()
@@ -109,7 +102,7 @@ def classify_tag(tag: str) -> dict:
 
 
 # ── Batch classifier ───────────────────────────────────────────
-def classify_tags(tags: List[str]) -> List[dict]:
+def classify_tags(tags: List[str], llm_client: Optional[LLMClient] = None) -> List[dict]:
     """
     Classify a full list of Figma tags at once.
     Returns list of component blueprints.
@@ -117,7 +110,7 @@ def classify_tags(tags: List[str]) -> List[dict]:
     results = []
     for tag in tags:
         try:
-            result = classify_tag(tag)
+            result = classify_tag(tag, llm_client=llm_client)
             results.append(result)
         except Exception as e:
             # Don't crash the whole batch — log and continue
@@ -130,12 +123,12 @@ def classify_tags(tags: List[str]) -> List[dict]:
 
 
 # ── Full Figma file classifier ─────────────────────────────────
-def classify_figma_file(tags: List[str]) -> dict:
+def classify_figma_file(tags: List[str], llm_client: Optional[LLMClient] = None) -> dict:
     """
     Takes all tags from a Figma file.
     Returns a complete mapping ready for the Frontend Layout Compiler.
     """
-    results     = classify_tags(tags)
+    results     = classify_tags(tags, llm_client=llm_client)
     exact       = [r for r in results if r.get("confidence") == "exact"]
     inferred    = [r for r in results if r.get("confidence") == "inferred"]
     unknown     = [r for r in results if r.get("confidence") == "unknown"]

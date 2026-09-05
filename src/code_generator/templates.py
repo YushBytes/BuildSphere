@@ -13,7 +13,7 @@ datasource db {{
 
 # One Prisma model block per DB table
 PRISMA_MODEL_TEMPLATES = {
-    "users": '''model User {{
+    "users": '''model User {
   id        String   @id @default(cuid())
   email     String   @unique
   name      String?
@@ -22,18 +22,18 @@ PRISMA_MODEL_TEMPLATES = {
   updatedAt DateTime @updatedAt
   sessions  Session[]
   subscriptions Subscription[]
-}}''',
+}''',
 
-    "sessions": '''model Session {{
+    "sessions": '''model Session {
   id        String   @id @default(cuid())
   userId    String
   token     String   @unique
   expiresAt DateTime
   createdAt DateTime @default(now())
   user      User     @relation(fields: [userId], references: [id])
-}}''',
+}''',
 
-    "subscriptions": '''model Subscription {{
+    "subscriptions": '''model Subscription {
   id               String   @id @default(cuid())
   userId           String
   stripeCustomerId String   @unique
@@ -43,9 +43,9 @@ PRISMA_MODEL_TEMPLATES = {
   createdAt        DateTime @default(now())
   user             User     @relation(fields: [userId], references: [id])
   invoices         Invoice[]
-}}''',
+}''',
 
-    "invoices": '''model Invoice {{
+    "invoices": '''model Invoice {
   id             String       @id @default(cuid())
   subscriptionId String
   amount         Int
@@ -53,9 +53,9 @@ PRISMA_MODEL_TEMPLATES = {
   paidAt         DateTime?
   createdAt      DateTime     @default(now())
   subscription   Subscription @relation(fields: [subscriptionId], references: [id])
-}}''',
+}''',
 
-    "classes": '''model Class {{
+    "classes": '''model Class {
   id           String    @id @default(cuid())
   title        String
   instructor   String
@@ -64,17 +64,17 @@ PRISMA_MODEL_TEMPLATES = {
   maxSlots     Int       @default(20)
   createdAt    DateTime  @default(now())
   bookings     Booking[]
-}}''',
+}''',
 
-    "bookings": '''model Booking {{
+    "bookings": '''model Booking {
   id        String   @id @default(cuid())
   userId    String
   classId   String
   bookedAt  DateTime @default(now())
   class     Class    @relation(fields: [classId], references: [id])
-}}''',
+}''',
 
-    "products": '''model Product {{
+    "products": '''model Product {
   id          String   @id @default(cuid())
   name        String
   description String?
@@ -83,33 +83,33 @@ PRISMA_MODEL_TEMPLATES = {
   imageUrl    String?
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
-}}''',
+}''',
 
-    "inventory_logs": '''model InventoryLog {{
+    "inventory_logs": '''model InventoryLog {
   id        String   @id @default(cuid())
   productId String
   change    Int
   reason    String?
   createdAt DateTime @default(now())
-}}''',
+}''',
 
-    "waivers": '''model Waiver {{
+    "waivers": '''model Waiver {
   id          String   @id @default(cuid())
   userId      String
   waiverType  String
   signedAt    DateTime @default(now())
   signatures  Signature[]
-}}''',
+}''',
 
-    "signatures": '''model Signature {{
+    "signatures": '''model Signature {
   id        String   @id @default(cuid())
   waiverId  String
   signedBy  String
   signedAt  DateTime @default(now())
   waiver    Waiver   @relation(fields: [waiverId], references: [id])
-}}''',
+}''',
 
-    "appointments": '''model Appointment {{
+    "appointments": '''model Appointment {
   id            String   @id @default(cuid())
   userId        String
   serviceType   String
@@ -117,24 +117,24 @@ PRISMA_MODEL_TEMPLATES = {
   durationMins  Int      @default(60)
   status        String   @default("pending")
   createdAt     DateTime @default(now())
-}}''',
+}''',
 
-    "availability": '''model Availability {{
+    "availability": '''model Availability {
   id          String   @id @default(cuid())
   date        DateTime
   startTime   DateTime
   endTime     DateTime
   isBooked    Boolean  @default(false)
   serviceType String
-}}''',
+}''',
 
-    "email_logs": '''model EmailLog {{
+    "email_logs": '''model EmailLog {
   id        String   @id @default(cuid())
   userId    String
   subject   String
   status    String   @default("sent")
   sentAt    DateTime @default(now())
-}}''',
+}''',
 }
 
 

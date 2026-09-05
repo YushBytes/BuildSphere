@@ -1,17 +1,9 @@
-import os
 import json
 import re
-import google.generativeai as genai
-from dotenv import load_dotenv
-from pydantic import BaseModel, ValidationError
-from typing import List
-from .blueprints import PLUGIN_BLUEPRINTS
-
-load_dotenv()
-
-# Configure Gemini client once at module load
-genai.configure(api_key=os.getenv("GEMINI_API_KEY"))
-model = genai.GenerativeModel("gemini-2.5-flash")
+from pydantic import BaseModel, ValidationError, field_validator
+from typing import List, Optional
+from .blueprints import PLUGIN_BLUEPRINTS, VALID_PLUGINS, VALID_BUSINESS_TYPES
+from src.llm import LLMClient, get_llm_client
 
 # ── Pydantic schema for output validation ──────────────────────────────────────
 class PluginManifest(BaseModel):
@@ -22,6 +14,35 @@ class PluginManifest(BaseModel):
     ui_components:  List[str]
     api_routes:     List[str]
     env_vars:       List[str]
+
+    @field_validator("business_type")
+    @classmethod
+    def validate_business_type(cls, v):
+        v = v.lower().strip()
+        return v if v in VALID_BUSINESS_TYPES else "other"
+
+    @field_validator("plugins")
+    @classmethod
+    def validate_plugins(cls, v):
+        return _normalize_plugins(v)
+
+    @field_validator("db_tables", "ui_components", "api_routes", "env_vars")
+    @classmethod
+    def clean_list(cls, v):
+        return [item.strip() for item in v if item.strip()]
+
+
+def _normalize_plugins(plugins: List[str]) -> List[str]:
+    """
+    Lowercases/dedupes plugin names, drops anything not in VALID_PLUGINS,
+    and guarantees "google_auth" is always present — every generated app
+    needs authentication, regardless of what the LLM returned.
+    """
+    clean = [p.lower().strip() for p in plugins if p.strip()]
+    clean = [p for p in clean if p in VALID_PLUGINS]
+    if "google_auth" not in clean:
+        clean.insert(0, "google_auth")
+    return list(dict.fromkeys(clean))
 
 
 # ── System prompt ──────────────────────────────────────────────────────────────
@@ -59,16 +80,16 @@ Return EXACTLY this JSON structure:
 
 
 # ── Main function ──────────────────────────────────────────────────────────────
-def parse_intent(user_input: str) -> dict:
+def parse_intent(user_input: str, llm_client: Optional[LLMClient] = None) -> dict:
     """
     Takes a plain-English business description.
     Returns a validated + enriched plugin manifest dict.
     """
+    llm_client = llm_client or get_llm_client()
 
     prompt = f"{SYSTEM_PROMPT}\n\nBusiness description: {user_input}"
 
-    response = model.generate_content(prompt)
-    raw_text = response.text.strip()
+    raw_text = llm_client.generate(prompt).strip()
 
     # Strip markdown fences if Gemini adds them despite instructions
     raw_text = re.sub(r"^```(?:json)?", "", raw_text).strip()
@@ -86,6 +107,10 @@ def parse_intent(user_input: str) -> dict:
             raise ValueError(
                 f"Gemini returned non-JSON output:\n{raw_text}"
             )
+
+    # Enforce the google_auth invariant before enrichment so its blueprint
+    # data (users/sessions tables, login components, ...) is always pulled in.
+    manifest["plugins"] = _normalize_plugins(manifest.get("plugins", []))
 
     # Enrich with full blueprint data
     manifest = _enrich_manifest(manifest)

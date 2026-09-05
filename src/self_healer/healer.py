@@ -137,19 +137,6 @@ def _apply_fix(fix, project_dir):
         f.write(fixed_content)
 
 
-def inject_bug(project_dir):
-    components_dir = os.path.join(project_dir, "src", "components")
-    if os.path.exists(components_dir):
-        files = [f for f in os.listdir(components_dir) if f.endswith(".tsx")]
-        if files:
-            target = os.path.join(components_dir, files[0])
-            with open(target, "w", encoding="utf-8") as f:
-                f.write("")
-            print(f"  Bug injected: emptied {target}")
-            return target
-    return None
-
-
 def _make_report(success, attempts, project_dir, log):
     return {
         "success":     success,

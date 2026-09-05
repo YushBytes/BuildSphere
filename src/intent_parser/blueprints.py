@@ -50,6 +50,15 @@ PLUGIN_BLUEPRINTS = {
     }
 }
 
+VALID_PLUGINS = set(PLUGIN_BLUEPRINTS.keys())
+
+VALID_BUSINESS_TYPES = {
+    "gym", "ecommerce", "saas", "restaurant", "consulting", "blog", "other"
+}
+
+# Not read by any code path today — parse_intent() gets its plugin list from
+# the LLM, not this table. Kept intentionally as the default-plugins-per-
+# business-type product knowledge for a future fallback/recommendation path.
 BUSINESS_TO_PLUGINS = {
     "gym":        ["google_auth", "subscription", "class_scheduler", "waiver_signature"],
     "ecommerce":  ["google_auth", "subscription", "inventory", "email_alerts"],

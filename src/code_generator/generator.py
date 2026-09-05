@@ -1,9 +1,4 @@
 import os
-import json
-import re
-import time
-import google.generativeai as genai
-from dotenv import load_dotenv
 from .templates import (
     PRISMA_BASE,
     PRISMA_MODEL_TEMPLATES,
@@ -12,11 +7,8 @@ from .templates import (
     ENV_EXAMPLE_TEMPLATE,
 )
 from .file_writer import write_project, print_file_tree
-
-load_dotenv()
-
-genai.configure(api_key=os.getenv("GEMINI_API_KEY"))
-model = genai.GenerativeModel("gemini-2.0-flash")
+from src.security import slugify
+from src.config import get_settings
 
 
 # ── Fallback model for any unknown table ──────────────────────
@@ -157,10 +149,8 @@ def generate_project(manifest: dict, tag_results: list = None) -> dict:
     Returns summary dict.
     """
     business_name = manifest.get("business_name", "myapp")
-    output_dir    = os.path.join(
-        "outputs",
-        business_name.lower().replace(" ", "-")
-    )
+    project_slug  = slugify(business_name, default="myapp")
+    output_dir    = os.path.join(str(get_settings().workspace_root), project_slug)
 
     print(f"\n  Generating project: {business_name}")
     print(f"  Output directory:   {output_dir}\n")

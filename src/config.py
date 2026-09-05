@@ -1,0 +1,74 @@
+"""
+Single source of truth for all environment-derived configuration.
+
+Every other module should import `get_settings()` from here instead of
+calling `load_dotenv()` / `os.getenv()` / `genai.configure()` itself.
+"""
+import os
+from dataclasses import dataclass, field
+from functools import lru_cache
+from pathlib import Path
+from typing import List
+
+from dotenv import load_dotenv
+
+load_dotenv()
+
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+
+
+def _split_csv(value: str) -> List[str]:
+    return [item.strip() for item in value.split(",") if item.strip()]
+
+
+@dataclass(frozen=True)
+class Settings:
+    environment: str = "development"
+
+    # LLM provider
+    gemini_api_key: str = ""
+    gemini_model: str = "gemini-2.5-flash"
+
+    # API auth
+    api_key: str = ""
+
+    # CORS
+    cors_allowed_origins: List[str] = field(default_factory=lambda: ["http://localhost:3000"])
+
+    # Filesystem containment for generated / healed projects
+    workspace_root: Path = PROJECT_ROOT / "outputs"
+
+    # Input validation limits
+    max_description_length: int = 2000
+    max_tag_length: int = 200
+    max_tags_count: int = 50
+
+    # Self-healer / build runner
+    build_timeout_seconds: int = 60
+
+    @property
+    def is_production(self) -> bool:
+        return self.environment.lower() == "production"
+
+
+@lru_cache(maxsize=1)
+def get_settings() -> Settings:
+    workspace_root = Path(
+        os.getenv("WORKSPACE_ROOT", str(PROJECT_ROOT / "outputs"))
+    ).resolve()
+    workspace_root.mkdir(parents=True, exist_ok=True)
+
+    return Settings(
+        environment=os.getenv("ENVIRONMENT", "development"),
+        gemini_api_key=os.getenv("GEMINI_API_KEY", ""),
+        gemini_model=os.getenv("GEMINI_MODEL", "gemini-2.5-flash"),
+        api_key=os.getenv("API_KEY", ""),
+        cors_allowed_origins=_split_csv(
+            os.getenv("CORS_ALLOWED_ORIGINS", "http://localhost:3000")
+        ),
+        workspace_root=workspace_root,
+        max_description_length=int(os.getenv("MAX_DESCRIPTION_LENGTH", "2000")),
+        max_tag_length=int(os.getenv("MAX_TAG_LENGTH", "200")),
+        max_tags_count=int(os.getenv("MAX_TAGS_COUNT", "50")),
+        build_timeout_seconds=int(os.getenv("BUILD_TIMEOUT_SECONDS", "60")),
+    )

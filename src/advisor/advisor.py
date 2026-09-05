@@ -1,13 +1,7 @@
-﻿import os
-import re
+﻿import re
 import json
-import google.generativeai as genai
-from dotenv import load_dotenv
-
-load_dotenv()
-
-genai.configure(api_key=os.getenv("GEMINI_API_KEY"))
-model = genai.GenerativeModel("gemini-2.0-flash")
+from typing import Optional
+from src.llm import LLMClient, get_llm_client
 
 BUSINESS_ADVICE = {
     "gym": [
@@ -46,7 +40,8 @@ def get_local_advice(manifest):
     return [a for a in advice_list if a["plugin"] not in existing_plugins]
 
 
-def get_ai_advice(manifest):
+def get_ai_advice(manifest, llm_client: Optional[LLMClient] = None):
+    llm_client    = llm_client or get_llm_client()
     business_type = manifest.get("business_type", "other")
     business_name = manifest.get("business_name", "your business")
     plugins       = manifest.get("plugins", [])
@@ -61,8 +56,7 @@ def get_ai_advice(manifest):
         f'{{"business_summary":"one sentence","growth_tip":"one tip","missing_plugins":[{{"plugin":"name","reason":"reason","priority":"high or medium"}}]}}'
     )
     try:
-        response = model.generate_content(prompt)
-        raw      = response.text.strip()
+        raw      = llm_client.generate(prompt).strip()
         raw      = re.sub(r"^```(?:json)?", "", raw).strip()
         raw      = re.sub(r"```$", "", raw).strip()
         return json.loads(raw)
@@ -75,9 +69,9 @@ def get_ai_advice(manifest):
         }
 
 
-def advise(manifest):
+def advise(manifest, llm_client: Optional[LLMClient] = None):
     local_advice = get_local_advice(manifest)
-    ai_advice    = get_ai_advice(manifest)
+    ai_advice    = get_ai_advice(manifest, llm_client=llm_client)
     return {
         "business_name":     manifest.get("business_name"),
         "business_type":     manifest.get("business_type"),
