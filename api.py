@@ -15,12 +15,15 @@ from src.code_generator.generator    import generate_project
 from src.self_healer.healer          import heal_project
 from src.advisor.advisor             import advise
 
+from src.platform.api.router import platform_router
+from src.platform.api.error_handlers import register_exception_handlers
+
 settings = get_settings()
 logger   = logging.getLogger("launchpad.api")
 
 app = FastAPI(
     title       = "LaunchPad AI - ML Service",
-    description = "The ML brain of LaunchPad AI.",
+    description = "The ML brain of LaunchPad AI, plus the LaunchPad platform foundation (Phase 1).",
     version     = "1.0.0",
 )
 
@@ -31,6 +34,9 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+register_exception_handlers(app)
+app.include_router(platform_router)
 
 
 NonBlankDescription = Annotated[

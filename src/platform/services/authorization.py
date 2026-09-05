@@ -1,0 +1,49 @@
+"""
+Organization/project access checks.
+
+User -> Organization membership -> Project belongs to organization.
+
+These are plain service-layer functions, not a generic RBAC framework —
+Phase 1 only needs "is this user a member of this org" and "does this
+project belong to an org this user is a member of", raising a clear
+NotFoundError vs ForbiddenError so the API layer can return 404 vs 403
+correctly (never leaking whether a resource exists to a user who can't
+access it would be a stronger guarantee, but a plain 404-then-403 split is
+the right level of rigor for Phase 1).
+"""
+from sqlalchemy.orm import Session
+
+from src.platform.models import Organization, OrganizationMembership, Project, User
+from src.platform.repositories import organizations as organizations_repo
+from src.platform.repositories import projects as projects_repo
+from .errors import ForbiddenError, NotFoundError
+
+
+def require_organization(db: Session, organization_id: str) -> Organization:
+    org = organizations_repo.get_by_id(db, organization_id)
+    if org is None:
+        raise NotFoundError(f"Organization {organization_id} not found.")
+    return org
+
+
+def require_membership(db: Session, *, organization_id: str, user: User) -> OrganizationMembership:
+    """Organization must exist AND the user must be a member of it."""
+    require_organization(db, organization_id)
+    membership = organizations_repo.get_membership(db, organization_id=organization_id, user_id=user.id)
+    if membership is None:
+        raise ForbiddenError(f"User {user.id} is not a member of organization {organization_id}.")
+    return membership
+
+
+def require_project_access(db: Session, *, project_id: str, user: User) -> Project:
+    """Project must exist AND belong to an organization the user is a member of."""
+    project = projects_repo.get_by_id(db, project_id)
+    if project is None:
+        raise NotFoundError(f"Project {project_id} not found.")
+
+    membership = organizations_repo.get_membership(
+        db, organization_id=project.organization_id, user_id=user.id
+    )
+    if membership is None:
+        raise ForbiddenError(f"User {user.id} does not have access to project {project_id}.")
+    return project

@@ -46,6 +46,9 @@ class Settings:
     # Self-healer / build runner
     build_timeout_seconds: int = 60
 
+    # Platform database (SQLAlchemy connection URL, e.g. postgresql+psycopg2://...)
+    database_url: str = ""
+
     @property
     def is_production(self) -> bool:
         return self.environment.lower() == "production"
@@ -71,4 +74,5 @@ def get_settings() -> Settings:
         max_tag_length=int(os.getenv("MAX_TAG_LENGTH", "200")),
         max_tags_count=int(os.getenv("MAX_TAGS_COUNT", "50")),
         build_timeout_seconds=int(os.getenv("BUILD_TIMEOUT_SECONDS", "60")),
+        database_url=os.getenv("DATABASE_URL", ""),
     )

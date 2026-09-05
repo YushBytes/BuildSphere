@@ -1,78 +1,211 @@
-# LaunchPad AI — ML Service (Phase 0)
+# LaunchPad AI — ML Service + Platform Foundation
 
-The intent parser, Figma tag classifier, code generator, self-healer, and
-business advisor that make up LaunchPad AI's ML sub-service. This is Phase 0:
-stabilization and containment of the existing service, not the future
-platform (dashboard, orchestration, provisioning, etc. come later).
+Two things live in this repository, sharing one FastAPI process:
 
-## Requirements
+1. **The AI/ML service** (Phase 0) — intent parser, Figma tag classifier,
+   code generator, self-healer, business advisor. Stabilized and contained,
+   not rewritten.
+2. **The LaunchPad platform foundation** (Phase 1) — the database and API
+   layer that the future dashboard, Boom orchestration engine, plugin
+   provisioning, and deployment systems will build on top of.
 
-- Python 3.12 (pinned in `pyproject.toml`; the service is not yet validated on 3.13+)
-- A Gemini API key (https://ai.google.dev/)
-- Node.js + npx, only if you want to run the optional `prisma validate`
-  test locally (`tests/test_prisma_cli_validation.py`) — it's skipped automatically
-  if `npx` isn't on `PATH`.
+The AI/ML service does not depend on the platform; the platform's intent
+integration (`POST /platform/projects/{id}/intent`) calls into the AI
+service, not the other way around.
 
-## Setup
+## 1. Architecture
 
-```bash
-python -m venv .venv
-# Windows:
-.venv\Scripts\activate
-# macOS/Linux:
-source .venv/bin/activate
-
-pip install -e ".[dev]"
-
-cp .env.example .env
-# then edit .env and set at least GEMINI_API_KEY and API_KEY
+```
+                    LaunchPad UI (future phase)
+                              |
+                    this FastAPI process (api.py)
+                              |
+        +---------------------+---------------------+
+        |                                             |
+  AI/ML endpoints                          /platform/* endpoints
+  (/parse-intent, /classify-tag,           (users, organizations,
+   /generate-project, /heal-project, ...)   projects, plugins, jobs,
+        |                                    audit-logs)
+        |                                             |
+  Gemini (via src/llm/)                    src/platform/services/
+                                                       |
+                                            src/platform/repositories/
+                                                       |
+                                              PostgreSQL (platform DB)
 ```
 
-## Running locally
+Both surfaces sit behind the same Phase 0 `X-API-Key` header — see
+Section 7. Everything under `src/platform/` follows a layered structure:
+
+```
+src/platform/
+    api/            FastAPI routers — request/response only, no SQL
+    schemas/        Pydantic request/response models
+    services/       business logic, authorization, audit logging
+    repositories/   SQLAlchemy queries — the only layer that touches Session
+    models/         SQLAlchemy ORM models (the platform schema)
+    registry/       converts existing PLUGIN_BLUEPRINTS into Plugin rows
+    database/       engine/session/declarative base
+    seed.py         idempotent plugin-registry seed command
+```
+
+## 2. Platform vs AI service — the important distinction
+
+**Two separate databases exist in this system, and they must never be
+confused:**
+
+- **The platform database** (this section) stores LaunchPad's own users,
+  organizations, projects, plugins, jobs, and audit logs. SQLAlchemy +
+  Alembic, PostgreSQL, configured via `DATABASE_URL`.
+- **A generated application's Prisma schema** (`src/code_generator/`,
+  Phase 0) is scaffolding for the app LaunchPad builds *for a customer*. It
+  has nothing to do with the platform database and is never read from or
+  written to by anything under `src/platform/`.
+
+## 3. PostgreSQL setup
+
+```bash
+# Local Postgres via Docker, for example:
+docker run -d --name launchpad-pg -e POSTGRES_PASSWORD=postgres \
+    -e POSTGRES_DB=launchpad -p 5432:5432 postgres:16
+
+# .env
+DATABASE_URL=postgresql+psycopg2://postgres:postgres@localhost:5432/launchpad
+```
+
+Then create the schema:
+
+```bash
+alembic upgrade head
+```
+
+This environment had neither Docker nor a local PostgreSQL server
+available, so the migration above has only been verified against a
+disposable SQLite database (upgrade, downgrade, and re-upgrade all confirmed
+clean) — see Section 9 and the Phase 1 report for exact commands to
+re-verify against real Postgres.
+
+## 4. Environment variables
+
+See `.env.example` for the full, current list with placeholders. Platform-
+specific ones:
+
+```
+DATABASE_URL=postgresql+psycopg2://user:password@localhost:5432/launchpad
+```
+
+Never put a real value in `.env.example` — copy it to `.env` and fill that in.
+
+## 5. Alembic migration commands
+
+```bash
+alembic upgrade head        # apply all migrations
+alembic downgrade base      # roll back to an empty schema
+alembic downgrade -1        # roll back one revision
+alembic current             # show the currently applied revision
+alembic revision -m "..."   # create a new empty migration to fill in by hand
+```
+
+Migrations are hand-written (not autogenerated against a live database in
+this environment) but exactly mirror the SQLAlchemy models in
+`src/platform/models/`.
+
+## 6. Seed command
+
+```bash
+python -m src.platform.seed
+```
+
+Upserts the plugin registry from the existing `PLUGIN_BLUEPRINTS` product
+knowledge (`src/intent_parser/blueprints.py`) into `platform_plugins`. Safe
+to run repeatedly — it updates by slug rather than duplicating rows. Never
+seeds users, passwords, or credentials.
+
+## 7. Authentication — two distinct layers, don't conflate them
+
+- **`X-API-Key`** (Phase 0, unchanged): service-level gate in front of
+  *every* endpoint, AI and platform alike. "Is this caller allowed to talk
+  to this service at all?"
+- **`X-User-Id`** (Phase 1, platform endpoints only): a **development
+  stub**, not real authentication. It names an existing platform `User` row
+  and is trusted as-is — there is no login flow, no password check, no
+  OAuth yet. It exists so the organization/project authorization boundary
+  (`src/platform/services/authorization.py`) can be built and tested
+  against a real shape now. When real end-user auth (e.g. Google OAuth)
+  arrives in a later phase, only `src/platform/services/auth.py`'s
+  `get_current_user()` needs to change — every authorization check already
+  depends on the `User` object it returns, not on the header.
+
+Create a user, then use their id as `X-User-Id` on every subsequent
+platform request:
+
+```bash
+curl -X POST localhost:8000/platform/users \
+  -H "X-API-Key: $API_KEY" -H "Content-Type: application/json" \
+  -d '{"email": "you@example.com", "name": "You"}'
+
+curl localhost:8000/platform/users/me \
+  -H "X-API-Key: $API_KEY" -H "X-User-Id: <id from above>"
+```
+
+## 8. Running the API
 
 ```bash
 python api.py
 ```
 
-Reads `ENVIRONMENT` from `.env`: anything other than `production` runs
-uvicorn with `reload=True`. Set `ENVIRONMENT=production` to disable that
-(also enforced automatically inside the Docker image).
+Same as Phase 0 — `ENVIRONMENT=production` disables `--reload`; both AI and
+platform routers are mounted on the same app.
 
-All endpoints except `GET /` and `GET /health` require an `X-API-Key` header
-matching the `API_KEY` you set in `.env`.
-
-## Running tests
+## 9. Running tests
 
 ```bash
 pytest
 ```
 
-Tests never call the live Gemini API — the LLM is injected as a fake client
-(see `tests/conftest.py`). `pytest` only collects from `tests/`; the
-ad-hoc `test_*.py` scripts at the repo root (and `tests/test_parser.py`) are
-personal/manual verification scripts that hit the real API and print output —
-they are gitignored and intentionally excluded from the real suite.
+- Phase 0's 61 tests are unchanged and still pass (see the Phase 1 report).
+- `tests/platform/` (66 tests) runs against a disposable SQLite database
+  created fresh per test (see `tests/platform/conftest.py`) — fast, and
+  proves the schema, relationships, constraints, services, authorization,
+  and API behavior are correct, but SQLite is not Postgres.
+- `tests/platform/test_postgres_integration.py` is the real-Postgres
+  check. It's skipped unless `TEST_DATABASE_URL` is set — see that file's
+  docstring for exact setup commands. It was **not run** in this
+  environment (no Docker, no local Postgres available); do not treat its
+  absence from a local test run as a pass.
 
-## Docker
+## 10. Phase 1 scope
+
+Implemented: platform database (SQLAlchemy + Alembic, Postgres-targeted),
+User/Organization/OrganizationMembership/Project/Plugin/ProjectPlugin/
+Credential/Job/AuditLog models, a layered platform API (api → service →
+repository), organization/project authorization, a plugin registry seeded
+from the existing blueprint catalog, a synchronous intent-manifest
+integration boundary, project lifecycle state transitions, and audit
+logging.
+
+## 11. What is intentionally NOT implemented yet
+
+Per Phase 1's scope rule — these are later phases, not oversights:
+
+- Boom orchestration engine, any worker/queue (Celery/Redis/Temporal), or
+  actual asynchronous job execution — `Job` is a database record only.
+- Real user authentication (Google OAuth, passwords) — see Section 7.
+- Full RBAC — only OWNER/ADMIN/MEMBER roles exist as data; no permission
+  matrix is enforced beyond "is a member" / "is not a member".
+- A real secrets manager — `Credential.secret_ref` is a pointer to one that
+  doesn't exist yet; no Phase 1 code path stores or reads an actual secret.
+- Actual plugin provisioning (Stripe, SendGrid, Google OAuth client
+  creation, etc.), real Figma ingestion, deployment, sandboxing, or a
+  marketplace UI.
+
+## 12. Docker
 
 ```bash
 docker build -t launchpad-ml .
 docker run --rm -p 8000:8000 --env-file .env -e ENVIRONMENT=production launchpad-ml
 ```
 
-## Configuration
-
-All environment variables are documented in `.env.example` and centralized
-in `src/config.py`. Nothing else in the codebase should call `os.getenv()`
-or `load_dotenv()` directly — import `get_settings()` instead.
-
-## Architecture notes
-
-- **LLM access** goes through `src/llm/` (`LLMClient` interface,
-  `GeminiProvider` implementation). `parse_intent`, `classify_tag`, and
-  `advise` all accept an optional `llm_client` parameter for testing; in
-  production they resolve the shared client via `get_llm_client()`.
-- **Filesystem containment**: anything that writes generated or healed
-  project files goes through `src/security.py` (`slugify`, `safe_join`),
-  which confines all writes to `WORKSPACE_ROOT` (default: `./outputs`) and
-  rejects path traversal / absolute paths.
+Docker is not installed in this development environment — the build above
+has not been executed here; see the Phase 1 report for what was verified
+instead (dependency install + import simulation).

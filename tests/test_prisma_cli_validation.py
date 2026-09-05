@@ -9,6 +9,7 @@ Skipped automatically when Node/npx isn't available in the environment,
 since Phase 0 must not make Prisma CLI a hard requirement for this
 Python service.
 """
+import os
 import shutil
 import subprocess
 
@@ -27,7 +28,14 @@ def test_full_schema_passes_prisma_validate(tmp_path):
     schema = generate_prisma_schema(manifest)
 
     (tmp_path / "schema.prisma").write_text(schema, encoding="utf-8")
-    (tmp_path / ".env").write_text('DATABASE_URL="postgresql://user:pass@localhost:5432/db"\n', encoding="utf-8")
+
+    # Prisma resolves env("DATABASE_URL") from the real process environment
+    # before it falls back to a local .env file — so the platform test
+    # suite's own DATABASE_URL (a sqlite:// URL for the platform's disposable
+    # test database, unrelated to this generated Prisma schema) would
+    # otherwise leak in here and break validation. Give this subprocess its
+    # own explicit, correct value instead of relying on dotenv fallback.
+    child_env = {**os.environ, "DATABASE_URL": "postgresql://user:pass@localhost:5432/db"}
 
     result = subprocess.run(
         [NPX, "--yes", "prisma@5", "validate", "--schema=./schema.prisma"],
@@ -38,6 +46,7 @@ def test_full_schema_passes_prisma_validate(tmp_path):
         errors="replace",
         timeout=120,
         shell=(shutil.os.name == "nt"),
+        env=child_env,
     )
 
     assert result.returncode == 0, f"prisma validate failed:\n{result.stdout}\n{result.stderr}"

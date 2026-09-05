@@ -1,0 +1,63 @@
+"""
+Disposable-database strategy for platform tests: every test gets a freshly
+recreated SQLite schema (DATABASE_URL is set to a temp sqlite file in the
+root tests/conftest.py). This is deliberately NOT the production database —
+see tests/platform/test_postgres_integration.py for the real-Postgres
+tests, which are skipped when Postgres isn't reachable.
+"""
+import pytest
+from fastapi.testclient import TestClient
+from sqlalchemy.orm import Session
+
+from src.platform.database import Base, get_engine, get_session_factory
+from src.platform.models import MembershipRole, User
+from src.platform.repositories import organizations as organizations_repo
+from src.platform.repositories import users as users_repo
+
+
+@pytest.fixture()
+def db() -> Session:
+    engine = get_engine()
+    Base.metadata.drop_all(engine)
+    Base.metadata.create_all(engine)
+
+    session = get_session_factory()()
+    try:
+        yield session
+    finally:
+        session.close()
+
+
+@pytest.fixture()
+def user(db: Session) -> User:
+    u = users_repo.create(db, email="alice@example.com", name="Alice")
+    db.commit()
+    db.refresh(u)
+    return u
+
+
+@pytest.fixture()
+def other_user(db: Session) -> User:
+    u = users_repo.create(db, email="mallory@example.com", name="Mallory")
+    db.commit()
+    db.refresh(u)
+    return u
+
+
+@pytest.fixture()
+def organization(db: Session, user: User):
+    org = organizations_repo.create(db, name="Acme Inc", slug="acme-inc")
+    organizations_repo.add_member(db, organization_id=org.id, user_id=user.id, role=MembershipRole.OWNER)
+    db.commit()
+    db.refresh(org)
+    return org
+
+
+@pytest.fixture()
+def client(db):
+    """
+    A TestClient for the full app (AI endpoints + platform endpoints),
+    sharing the same disposable SQLite database as the `db` fixture.
+    """
+    import api
+    return TestClient(api.app)
