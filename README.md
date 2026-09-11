@@ -8,6 +8,11 @@ Two things live in this repository, sharing one FastAPI process:
 2. **The LaunchPad platform foundation** (Phase 1) — the database and API
    layer that the future dashboard, Boom orchestration engine, plugin
    provisioning, and deployment systems will build on top of.
+3. **The Boom orchestration engine** (Phase 2) — a durable run/stage/event
+   state machine that chains Intent → Figma → Generate → Validate(stub) as
+   discrete, retryable, persisted stages, executed by a database-backed
+   queue/worker. See `docs/boom.md` for the full architecture; Section 10
+   below has the one-line scope summary.
 
 The AI/ML service does not depend on the platform; the platform's intent
 integration (`POST /platform/projects/{id}/intent`) calls into the AI
@@ -164,10 +169,11 @@ pytest
 ```
 
 - Phase 0's 61 tests are unchanged and still pass (see the Phase 1 report).
-- `tests/platform/` (66 tests) runs against a disposable SQLite database
-  created fresh per test (see `tests/platform/conftest.py`) — fast, and
-  proves the schema, relationships, constraints, services, authorization,
-  and API behavior are correct, but SQLite is not Postgres.
+- `tests/platform/` (66 Phase 1 + 77 Phase 2/Boom tests) runs against a
+  disposable SQLite database created fresh per test (see
+  `tests/platform/conftest.py`) — fast, and proves the schema,
+  relationships, constraints, services, authorization, and API behavior
+  are correct, but SQLite is not Postgres.
 - `tests/platform/test_postgres_integration.py` is the real-Postgres
   check. It's skipped unless `TEST_DATABASE_URL` is set — see that file's
   docstring for exact setup commands. It was **not run** in this
@@ -184,20 +190,36 @@ from the existing blueprint catalog, a synchronous intent-manifest
 integration boundary, project lifecycle state transitions, and audit
 logging.
 
+## 10a. Phase 2 scope — the Boom orchestration engine
+
+Implemented: `BoomRun`/`BoomStage`/`BoomEvent` models (Alembic-migrated,
+same Postgres database as Phase 1), an explicit run state machine, four
+wired stages (intent/figma/generate reuse the existing Phase 0 AI
+service; validate is an explicit stub), a database-backed queue + worker
+(`python -m src.boom.workers.worker`), bounded exponential-backoff
+retries, idempotent run creation, cooperative cancellation, a persisted
+event log with an SSE streaming endpoint, and
+`/platform/projects/{id}/runs*` API endpoints under the existing
+authorization/audit stack. Full architecture: `docs/boom.md`.
+
+**Phase 2 does NOT**: provision any real service (Stripe, Google OAuth,
+SendGrid, Vercel/AWS, ...), run a real isolated build/assembly sandbox,
+perform real self-healing, or deploy anything.
+
 ## 11. What is intentionally NOT implemented yet
 
-Per Phase 1's scope rule — these are later phases, not oversights:
+Per each phase's scope rule — these are later phases, not oversights:
 
-- Boom orchestration engine, any worker/queue (Celery/Redis/Temporal), or
-  actual asynchronous job execution — `Job` is a database record only.
 - Real user authentication (Google OAuth, passwords) — see Section 7.
 - Full RBAC — only OWNER/ADMIN/MEMBER roles exist as data; no permission
   matrix is enforced beyond "is a member" / "is not a member".
 - A real secrets manager — `Credential.secret_ref` is a pointer to one that
-  doesn't exist yet; no Phase 1 code path stores or reads an actual secret.
+  doesn't exist yet; no Phase 1/2 code path stores or reads an actual secret.
 - Actual plugin provisioning (Stripe, SendGrid, Google OAuth client
-  creation, etc.), real Figma ingestion, deployment, sandboxing, or a
-  marketplace UI.
+  creation, etc.), real Figma REST ingestion, a real build/assembly
+  sandbox, self-healing, deployment, or a marketplace/founder dashboard UI
+  — see `docs/boom.md` Section 1 and Section 15 for the precise Phase 2
+  boundary and known limitations.
 
 ## 12. Docker
 
