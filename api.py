@@ -19,6 +19,7 @@ from src.boom.engine.api import router as boom_runs_router
 from src.config import get_settings
 from src.intelligence.api import register_intelligence_error_handlers
 from src.intelligence.api import router as intelligence_router
+from src.platform.artifacts.api import router as artifacts_router
 from src.platform.api.error_handlers import register_exception_handlers
 from src.platform.api.limits import MaxBodySizeMiddleware
 from src.platform.api.retired import legacy_ai_router
@@ -49,6 +50,7 @@ app.include_router(platform_router)
 app.include_router(intelligence_router)
 app.include_router(boom_runs_router)
 app.include_router(usage_router)
+app.include_router(artifacts_router)
 app.include_router(legacy_ai_router())
 
 
