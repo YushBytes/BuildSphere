@@ -36,7 +36,7 @@ from src.intelligence.contracts import sha256_hex
 
 from . import states as S
 from .models import Task, TaskAttempt, TaskDependency, WorkflowEvent, WorkflowRun
-from .registry import Registry, TaskContext, TaskFailure, TaskOutcome
+from .registry import Registry, TaskContext, TaskFailure, TaskOutcome, TaskSuspended
 
 logger = logging.getLogger("buildsphere.boom.engine")
 
@@ -698,6 +698,9 @@ def resolve_gate(
     if task is None or task.status != S.WAITING_APPROVAL:
         db.rollback()
         raise InvalidRunState(f"task {task_key} is not waiting for approval")
+    if registry.get_handler(task.task_type, task.task_version).mode != "gate":
+        db.rollback()  # a suspended worker task is released with release_suspended(), never "approved" as done
+        raise InvalidRunState(f"task {task_key} is not a gate")
     _finish(
         db,
         run,
@@ -711,6 +714,93 @@ def resolve_gate(
     advance(db, registry, run, now)
     db.commit()
     return task
+
+
+def suspend(db: Session, registry: Registry, claim: Claim, signal: TaskSuspended, now: datetime | None = None) -> bool:
+    """
+    Parks a running worker task in `waiting_approval` and releases its lease.
+    Fenced like complete(); returns False (nothing written) for a stale claim.
+    A cancel requested meanwhile wins: the task is cancelled instead.
+    """
+    now = now or utcnow()
+    run = lock_run(db, claim.run_id, now)
+    task = db.get(Task, claim.task_id, populate_existing=True)
+    if task is None or not _holds(task, claim):
+        db.rollback()
+        return False
+    attempt = db.get(TaskAttempt, claim.attempt_id)
+    actor = f"worker:{claim.worker_id}"
+    if task.status == S.CANCEL_REQUESTED or run.cancel_requested_at is not None:
+        if attempt is not None:
+            attempt.status, attempt.finished_at = "cancelled", now
+        if task.status != S.CANCEL_REQUESTED:
+            S.transition_task(task, S.CANCEL_REQUESTED)
+        _finish(db, run, task, S.CANCELLED, now, event="TASK_CANCELLED", code="CANCELLED", actor=actor)
+    else:
+        if task.status == S.CLAIMED:
+            S.transition_task(task, S.RUNNING)
+        S.transition_task(task, S.WAITING_APPROVAL)
+        task.lease_owner, task.lease_expires_at = None, None
+        if attempt is not None:
+            attempt.status, attempt.finished_at = "suspended", now
+        emit(
+            db,
+            run.id,
+            "TASK_SUSPENDED",
+            actor=actor,
+            task_id=task.id,
+            payload={"task": task.key, "reason": signal.reason},
+        )
+        if signal.still_waiting is not None and not signal.still_waiting(db):
+            # The decision landed between the handler's last write and this lock: continue now.
+            S.transition_task(task, S.READY)
+            task.next_attempt_at = now
+            task.deadline_at = now + timedelta(seconds=task.total_timeout_seconds)
+            task.max_attempts = task.attempt_count + task.attempt_budget
+            emit(db, run.id, "TASK_RESUMED", actor=actor, task_id=task.id, payload={"task": task.key})
+    advance(db, registry, run, now)
+    db.commit()
+    return True
+
+
+def release_suspended(
+    db: Session, registry: Registry, run_id: str, task_id: str, *, actor: str, now: datetime | None = None
+) -> Task:
+    """
+    Makes a suspended worker task claimable again (after the person it waited
+    for decided). Waiting time does not count: the deadline restarts and the
+    task gets a fresh attempt budget, since suspension is not a failure.
+    """
+    now = now or utcnow()
+    run = lock_run(db, run_id, now)
+    task = db.get(Task, task_id, populate_existing=True)
+    if task is None or task.run_id != run_id or task.status != S.WAITING_APPROVAL:
+        db.rollback()
+        raise InvalidRunState("the task is not suspended")
+    if registry.get_handler(task.task_type, task.task_version).mode != "worker":
+        db.rollback()
+        raise InvalidRunState("gate tasks are resolved with resolve_gate()")
+    S.transition_task(task, S.READY)
+    task.next_attempt_at = now
+    task.deadline_at = now + timedelta(seconds=task.total_timeout_seconds)
+    task.max_attempts = task.attempt_count + task.attempt_budget
+    task.error_code = task.error_message = None
+    emit(db, run.id, "TASK_RESUMED", actor=actor, task_id=task.id, payload={"task": task.key})
+    advance(db, registry, run, now)
+    db.commit()
+    return task
+
+
+def holds_lease(db: Session, run_id: str, task_id: str, fencing_token: int, now: datetime | None = None) -> bool:
+    """
+    For handlers that write their own durable state: locks the run (the same
+    lock order as every engine mutation) and reports whether this attempt
+    still owns the task. Call inside the transaction that performs the write
+    and commit only if it returns True, so a stale worker never commits.
+    """
+    lock_run(db, run_id, now or utcnow())
+    task = db.get(Task, task_id, populate_existing=True)
+    return task is not None and task.fencing_token == fencing_token and task.status in S.IN_FLIGHT
 
 
 def cancel_run(db: Session, registry: Registry, run_id: str, *, actor: str, now: datetime | None = None) -> WorkflowRun:

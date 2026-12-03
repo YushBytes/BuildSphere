@@ -11,6 +11,7 @@ Task lifecycle:
        │          │          │           └──> cancel_requested ──> cancelled
        │          │          └──(lease expired)──> claimed (recovery) / failed
        │          └──> waiting_approval (gate tasks) ──> succeeded / failed
+       │                 running ──> waiting_approval (suspended worker task) ──> ready (released)
        └──> skipped / cancelled (upstream outcome, run cancellation)
 
 Run statuses describe the workflow as a whole, independent of task types:
@@ -36,9 +37,11 @@ _TASK_TRANSITIONS: dict[str, frozenset[str]] = {
     PENDING: frozenset({READY, WAITING_APPROVAL, SKIPPED, CANCELLED}),
     READY: frozenset({CLAIMED, SKIPPED, CANCELLED, FAILED}),
     CLAIMED: frozenset({RUNNING, CLAIMED, FAILED, CANCELLED, CANCEL_REQUESTED}),
-    RUNNING: frozenset({SUCCEEDED, FAILED, RETRY_WAIT, SKIPPED, CANCEL_REQUESTED, CANCELLED, CLAIMED}),
+    RUNNING: frozenset(
+        {SUCCEEDED, FAILED, RETRY_WAIT, SKIPPED, CANCEL_REQUESTED, CANCELLED, CLAIMED, WAITING_APPROVAL}
+    ),
     RETRY_WAIT: frozenset({CLAIMED, FAILED, CANCELLED}),
-    WAITING_APPROVAL: frozenset({SUCCEEDED, FAILED, CANCELLED}),
+    WAITING_APPROVAL: frozenset({SUCCEEDED, FAILED, CANCELLED, READY}),  # READY: a suspended worker task released
     CANCEL_REQUESTED: frozenset({CANCELLED, CLAIMED, FAILED}),
     SUCCEEDED: frozenset(),
     FAILED: frozenset({PENDING}),  # only through an explicit resume

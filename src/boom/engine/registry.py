@@ -45,6 +45,23 @@ class TaskCancelled(Exception):
     """Raised by `TaskContext.raise_if_cancelled()` when cancellation, lease loss or the attempt timeout is observed."""
 
 
+class TaskSuspended(Exception):  # noqa: N818 — a control-flow signal, not an error
+    """
+    Raised by a worker handler that must wait for a person (e.g. an agent tool
+    call that requires approval). The task moves to `waiting_approval`, its
+    lease is released (no worker is occupied), and `release_suspended()` makes
+    it claimable again. The handler must have persisted everything it needs to
+    continue; it is simply run again.
+    """
+
+    def __init__(self, reason: str, still_waiting: Callable[[Session], bool] | None = None):
+        super().__init__(reason)
+        self.reason = reason[:300]
+        # Evaluated under the run lock while suspending: if the decision already
+        # arrived (False), the task is made claimable again instead of parked.
+        self.still_waiting = still_waiting
+
+
 @dataclass(frozen=True)
 class TaskOutcome:
     status: Literal["succeeded", "skipped"]

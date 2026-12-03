@@ -526,3 +526,92 @@ def test_diamond_definition_is_valid():
     reg.register_handler(ScriptedHandler())
     reg.register_workflow(diamond())
     assert reg.get_workflow("test.diamond").version == 1
+
+
+# ── Suspension (worker tasks waiting for a person) ───────────────────────────
+
+
+def _suspend_once():
+    from src.boom.engine import TaskSuspended
+
+    calls = {"n": 0}
+
+    def action(ctx):
+        calls["n"] += 1
+        if calls["n"] == 1:
+            raise TaskSuspended("waiting for approval of a tool call")
+        return TaskOutcome.succeeded(resumed=True)
+
+    return action
+
+
+def test_a_suspended_task_frees_its_worker_and_resumes_when_released(db, registry, handler, project, user, make_worker):
+    handler.script["a"] = [_suspend_once()]
+    run = _run(db, registry, project, user)
+    worker = make_worker()
+    assert worker.run_once()
+    task = _tasks(db, run)["a"]
+    db.refresh(run)
+    assert task.status == "waiting_approval" and task.lease_owner is None and run.status == "waiting_approval"
+    assert not worker.run_once()  # nothing claimable: the suspended task occupies no worker
+    with pytest.raises(svc.InvalidRunState):  # worker tasks are never "approved" as done
+        svc.resolve_gate(db, registry, run.id, "a", approved=True, actor="user:x")
+    svc.release_suspended(db, registry, run.id, task.id, actor="user:x")
+    drain(worker)
+    tasks = _tasks(db, run)
+    assert tasks["a"].status == "succeeded" and tasks["a"].result == {"resumed": True}
+    assert tasks["a"].max_attempts >= tasks["a"].attempt_count  # suspension did not consume the retry budget
+    assert "TASK_SUSPENDED" in [e for _, e in _events(db, run)] and "TASK_RESUMED" in [e for _, e in _events(db, run)]
+    with pytest.raises(svc.InvalidRunState):
+        svc.release_suspended(db, registry, run.id, task.id, actor="user:x")
+
+
+def test_a_suspended_task_can_be_cancelled(db, registry, handler, project, user, make_worker):
+    handler.script["a"] = [_suspend_once()]
+    run = _run(db, registry, project, user)
+    make_worker().run_once()
+    svc.cancel_run(db, registry, run.id, actor="user:x")
+    assert _tasks(db, run)["a"].status == "cancelled"
+
+
+def test_stale_claims_cannot_suspend_and_holds_lease_reports_ownership(db, registry, project, user, clock):
+    from src.boom.engine import TaskSuspended
+
+    run = _run(db, registry, project, user)
+    s1 = get_session_factory()()
+    claim = svc.claim_next(s1, registry, worker_id="w", lease_seconds=30, now=clock())
+    svc.start(s1, claim, now=clock())
+    assert svc.holds_lease(s1, run.id, claim.task_id, claim.fencing_token)
+    s1.rollback()
+    clock.advance(31)
+    s2 = get_session_factory()()
+    newer = svc.claim_next(s2, registry, worker_id="w2", lease_seconds=30, now=clock())
+    assert not svc.holds_lease(s1, run.id, claim.task_id, claim.fencing_token)
+    s1.rollback()
+    assert svc.suspend(s1, registry, claim, TaskSuspended("x"), now=clock()) is False
+    assert svc.holds_lease(s2, run.id, newer.task_id, newer.fencing_token)
+    s2.rollback()
+    s1.close()
+    s2.close()
+
+
+def test_a_decision_that_lands_before_the_suspension_resumes_immediately(
+    db, registry, handler, project, user, make_worker
+):
+    from src.boom.engine import TaskSuspended
+
+    calls = {"n": 0}
+
+    def action(ctx):
+        calls["n"] += 1
+        if calls["n"] == 1:
+            raise TaskSuspended("approval", still_waiting=lambda session: False)  # already decided
+        return TaskOutcome.succeeded()
+
+    handler.script["a"] = [action]
+    run = _run(db, registry, project, user)
+    worker = make_worker()
+    worker.run_once()
+    assert _tasks(db, run)["a"].status == "ready"
+    drain(worker)
+    assert _tasks(db, run)["a"].status == "succeeded"

@@ -25,7 +25,7 @@ from collections.abc import Callable
 from datetime import datetime
 
 from . import service
-from .registry import Registry, TaskCancelled, TaskFailure, TaskOutcome
+from .registry import Registry, TaskCancelled, TaskFailure, TaskOutcome, TaskSuspended
 
 logger = logging.getLogger("buildsphere.boom.worker")
 
@@ -101,8 +101,11 @@ class TaskWorker:
         outcome: TaskOutcome | None = None
         failure: TaskFailure | None = None
         cancelled = False
+        suspended: TaskSuspended | None = None
         try:
             outcome = handler.run(ctx)
+        except TaskSuspended as signal:
+            suspended = signal
         except TaskCancelled:
             if ctx.timed_out.is_set() and not ctx.cancelled.is_set():
                 failure = TaskFailure("ATTEMPT_TIMEOUT", "the attempt exceeded its timeout", retryable=True)
@@ -119,6 +122,9 @@ class TaskWorker:
         db.rollback()
         if ctx.lease_lost.is_set():
             logger.warning("Lease lost for task %s; outcome discarded", claim.task_id)
+            return
+        if suspended is not None and not ctx.cancelled.is_set():
+            service.suspend(db, self.registry, claim, suspended, now=self.clock())
             return
         if ctx.cancelled.is_set():
             cancelled = True
