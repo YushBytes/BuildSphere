@@ -56,7 +56,8 @@ select = ["F", "E9"]
 [tool.mypy]
 python_version = "3.12"
 files = ["src/intelligence", "src/llm", "src/boom/specification_intake.py", "src/boom/engine",
-         "src/platform/workspace.py", "src/platform/api/limits.py", "src/platform/api/retired.py"]
+         "src/platform/workspace.py", "src/platform/api/limits.py", "src/platform/api/retired.py",
+         "src/platform/usage"]
 plugins = ["pydantic.mypy"]
 check_untyped_defs = true
 warn_unused_ignores = true

@@ -1,6 +1,8 @@
 from .base import LLMClient, LLMRequest, LLMResponse, TokenUsage
 from .errors import (
     LLMAuthenticationError,
+    LLMBudgetExceededError,
+    LLMCancelledError,
     LLMConfigurationError,
     LLMError,
     LLMRateLimitError,
@@ -9,7 +11,7 @@ from .errors import (
     LLMTimeoutError,
     LLMUnavailableError,
 )
-from .factory import get_llm_client
+from .factory import get_provider
 from .retry import RetryPolicy, call_with_retry
 
 __all__ = [
@@ -17,7 +19,6 @@ __all__ = [
     "LLMRequest",
     "LLMResponse",
     "TokenUsage",
-    "get_llm_client",
     "RetryPolicy",
     "call_with_retry",
     "LLMError",
@@ -28,4 +29,7 @@ __all__ = [
     "LLMTimeoutError",
     "LLMUnavailableError",
     "LLMResponseError",
+    "LLMBudgetExceededError",
+    "LLMCancelledError",
+    "get_provider",
 ]

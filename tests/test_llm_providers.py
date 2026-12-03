@@ -217,14 +217,14 @@ def settings_env(monkeypatch):
         for k, v in env.items():
             monkeypatch.setenv(k, v)
         config_module.get_settings.cache_clear()
-        factory.get_llm_client.cache_clear()
+        factory.get_provider.cache_clear()
 
     yield _apply
     config_module.get_settings.cache_clear()
-    factory.get_llm_client.cache_clear()
+    factory.get_provider.cache_clear()
 
 
-def test_factory_builds_gemini_with_configured_timeout_and_attempts(settings_env, monkeypatch):
+def test_factory_builds_single_attempt_gemini_with_configured_timeout(settings_env, monkeypatch):
     captured = {}
 
     class FakeClient:
@@ -234,19 +234,20 @@ def test_factory_builds_gemini_with_configured_timeout_and_attempts(settings_env
 
     monkeypatch.setattr(gemini_module.genai, "Client", FakeClient)
     settings_env(LLM_PROVIDER="gemini", LLM_REQUEST_TIMEOUT_SECONDS="7", LLM_MAX_ATTEMPTS="2")
-    from src.llm import get_llm_client
+    from src.llm import get_provider
 
-    client = get_llm_client()
+    client = get_provider()
     assert captured["timeout"] == 7000
-    assert client.retry_policy.max_attempts == 2
+    # One HTTP attempt per call: retries belong to MeteredLLMClient so each is metered.
+    assert client.retry_policy.max_attempts == 1
 
 
 def test_factory_rejects_unsupported_provider(settings_env):
     settings_env(LLM_PROVIDER="made-up")
-    from src.llm import get_llm_client
+    from src.llm import get_provider
 
     with pytest.raises(LLMConfigurationError):
-        get_llm_client()
+        get_provider()
 
 
 def test_default_complete_adapts_generate_only_clients():

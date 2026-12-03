@@ -17,10 +17,6 @@ class VersionConflict(IntelligenceError):
     """A concurrent write took the same version number; the client may retry."""
 
 
-class GenerationLimitExceeded(IntelligenceError):
-    """The project's rolling-hour LLM generation budget is used up."""
-
-
 class IntelligenceOutputError(IntelligenceError):
     """
     The model's output could not be turned into a valid artifact after the

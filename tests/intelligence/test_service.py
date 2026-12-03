@@ -7,7 +7,6 @@ from src.intelligence import repository
 from src.intelligence.contracts.v1 import IdeaInput, ProjectSpecification, RequirementSet
 from src.intelligence.errors import (
     ArtifactNotFound,
-    GenerationLimitExceeded,
     IntelligenceOutputError,
     PreconditionFailed,
 )
@@ -263,13 +262,49 @@ def test_provider_failure_persists_nothing(service, idea_project, user, db):
     assert repository.latest_artifact(db, idea_project.id, "requirements") is None
 
 
-def test_generation_budget_per_project_is_enforced(service, idea_project, user, settings_env):
-    settings_env(INTELLIGENCE_MAX_GENERATIONS_PER_HOUR="2")
+def test_generations_are_metered_and_budgets_enforced(service, idea_project, user, settings_env, db):
+    from src.llm import LLMBudgetExceededError
+    from src.platform.usage.models import UsageLedgerEntry
+    from src.platform.usage.service import upsert_budget
+
+    settings_env(LLM_BUDGET_POLICY="enforce")
+    with pytest.raises(LLMBudgetExceededError) as no_budget:
+        service.generate_requirements(idea_project, user)
+    assert no_budget.value.code == "NO_BUDGET_CONFIGURED"
+    upsert_budget(
+        db,
+        organization_id=idea_project.organization_id,
+        scope_type="project",
+        scope_id=idea_project.id,
+        period="hour",
+        limit_requests=2,
+        limit_tokens=None,
+        limit_cost_micros=None,
+        enabled=True,
+        actor_id=user.id,
+    )
+    with pytest.raises(LLMBudgetExceededError):  # a project budget alone is not enough under enforce
+        service.generate_requirements(idea_project, user)
+    upsert_budget(
+        db,
+        organization_id=idea_project.organization_id,
+        scope_type="organization",
+        scope_id=idea_project.organization_id,
+        period="month",
+        limit_requests=None,
+        limit_tokens=None,
+        limit_cost_micros=None,
+        enabled=True,
+        actor_id=user.id,
+    )
     service.generate_requirements(idea_project, user)
     service.generate_srs(idea_project, user)
-    with pytest.raises(GenerationLimitExceeded):
+    with pytest.raises(LLMBudgetExceededError):
         service.generate_feasibility(idea_project, user)
     service.snapshot_specification(idea_project, user)  # not an LLM generation; still allowed
+    db.expire_all()
+    rows = db.query(UsageLedgerEntry).filter_by(project_id=idea_project.id).all()
+    assert len(rows) == 2 and {r.status for r in rows} == {"settled"} and {r.user_id for r in rows} == {user.id}
 
 
 def test_mutations_are_audited(service, idea_project, user, db):

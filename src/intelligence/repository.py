@@ -1,6 +1,5 @@
 """Data access for Intelligence. The only module that queries Intelligence tables."""
 
-from datetime import datetime
 
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session, selectinload
@@ -86,18 +85,6 @@ def add_artifact(db: Session, **kwargs) -> IntelligenceArtifact:
     db.add(artifact)
     db.flush()
     return artifact
-
-
-def count_llm_generations_since(db: Session, project_id: str, since: datetime) -> int:
-    return db.execute(
-        select(func.count())
-        .select_from(IntelligenceArtifact)
-        .where(
-            IntelligenceArtifact.project_id == project_id,
-            IntelligenceArtifact.generated_by == "llm",
-            IntelligenceArtifact.created_at >= since,
-        )
-    ).scalar_one()
 
 
 # ── Clarifications ─────────────────────────────────────────────────────────

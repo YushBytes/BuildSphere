@@ -29,8 +29,12 @@ def upgrade() -> None:
         "boom_workflow_runs",
         sa.Column("id", sa.String(), primary_key=True),
         sa.Column("project_id", sa.String(), sa.ForeignKey("platform_projects.id", ondelete="CASCADE"), nullable=False),
-        sa.Column("organization_id", sa.String(), sa.ForeignKey("platform_organizations.id", ondelete="CASCADE"),
-                  nullable=False),
+        sa.Column(
+            "organization_id",
+            sa.String(),
+            sa.ForeignKey("platform_organizations.id", ondelete="CASCADE"),
+            nullable=False,
+        ),
         sa.Column("workflow_type", sa.String(length=80), nullable=False),
         sa.Column("workflow_version", sa.Integer(), nullable=False),
         sa.Column("status", sa.String(length=30), nullable=False),
@@ -44,8 +48,11 @@ def upgrade() -> None:
         sa.Column("error_code", sa.String(length=60), nullable=True),
         sa.Column("error_message", sa.Text(), nullable=True),
         sa.Column("created_by", sa.String(), sa.ForeignKey("platform_users.id", ondelete="SET NULL"), nullable=True),
-        _ts("cancel_requested_at"), _ts("started_at"), _ts("completed_at"),
-        _ts("created_at", False), _ts("updated_at", False),
+        _ts("cancel_requested_at"),
+        _ts("started_at"),
+        _ts("completed_at"),
+        _ts("created_at", False),
+        _ts("updated_at", False),
         sa.UniqueConstraint("project_id", "idempotency_key", name="uq_boom_workflow_run_idempotency"),
     )
     op.create_index("ix_boom_workflow_runs_status", "boom_workflow_runs", ["status"])
@@ -71,12 +78,16 @@ def upgrade() -> None:
         sa.Column("total_timeout_seconds", sa.Integer(), nullable=False),
         sa.Column("retry_base_seconds", sa.Float(), nullable=False),
         sa.Column("retry_cap_seconds", sa.Float(), nullable=False),
-        _ts("deadline_at"), _ts("next_attempt_at"),
+        _ts("deadline_at"),
+        _ts("next_attempt_at"),
         sa.Column("lease_owner", sa.String(length=120), nullable=True),
         _ts("lease_expires_at"),
         sa.Column("fencing_token", sa.Integer(), nullable=False),
-        _ts("cancel_requested_at"), _ts("started_at"), _ts("completed_at"),
-        _ts("created_at", False), _ts("updated_at", False),
+        _ts("cancel_requested_at"),
+        _ts("started_at"),
+        _ts("completed_at"),
+        _ts("created_at", False),
+        _ts("updated_at", False),
         sa.UniqueConstraint("run_id", "key", name="uq_boom_task_run_key"),
     )
     op.create_index("ix_boom_tasks_run_id", "boom_tasks", ["run_id"])
@@ -102,7 +113,8 @@ def upgrade() -> None:
         sa.Column("status", sa.String(length=20), nullable=False),
         sa.Column("error_code", sa.String(length=60), nullable=True),
         sa.Column("error_message", sa.Text(), nullable=True),
-        _ts("started_at", False), _ts("finished_at"),
+        _ts("started_at", False),
+        _ts("finished_at"),
         sa.UniqueConstraint("task_id", "attempt_number", name="uq_boom_task_attempt_number"),
     )
     op.create_index("ix_boom_task_attempts_task_id", "boom_task_attempts", ["task_id"])

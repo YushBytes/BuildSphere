@@ -236,12 +236,24 @@ def test_provider_errors_map_to_safe_statuses(client, scripted, base, user, erro
     assert "GEMINI_API_KEY" not in r.text
 
 
-def test_generation_budget_returns_429(client, scripted, base, user, settings_env):
-    settings_env(INTELLIGENCE_MAX_GENERATIONS_PER_HOUR="1")
+def test_exhausted_budget_returns_429_without_calling_the_provider(client, scripted, base, user, project, settings_env):
+    settings_env(LLM_BUDGET_POLICY="enforce")
     _put_idea(client, base, user)
+    llm = scripted()
+    r = client.post(f"{base}/requirements/generate", headers=auth(user.id))
+    assert (r.status_code, r.json()["code"], r.json()["budget_code"]) == (
+        429,
+        "budget_exceeded",
+        "NO_BUDGET_CONFIGURED",
+    )
+    assert llm.tasks == []
+    budget = {"scope_type": "organization", "period": "day", "limit_requests": 1}
+    org_url = f"/platform/organizations/{project.organization_id}/budgets"
+    assert client.put(org_url, json=budget, headers=auth(user.id)).status_code == 200
     assert client.post(f"{base}/requirements/generate", headers=auth(user.id)).status_code == 201
     r = client.post(f"{base}/requirements/generate", headers=auth(user.id))
-    assert r.status_code == 429 and r.headers["retry-after"] == "3600"
+    assert (r.status_code, r.json()["budget_code"]) == (429, "BUDGET_EXHAUSTED")
+    assert llm.tasks == ["requirements"]
 
 
 def test_answering_with_bad_question_ids(client, scripted, base, user):

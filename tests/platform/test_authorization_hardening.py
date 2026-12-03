@@ -95,13 +95,13 @@ def settings_env(monkeypatch):
 
 
 def test_dev_identity_header_refused_in_production_by_default(client, user, settings_env):
-    settings_env(ENVIRONMENT="production", ALLOW_DEV_IDENTITY_HEADER=None)
+    settings_env(ENVIRONMENT="production", LLM_BUDGET_POLICY="enforce", ALLOW_DEV_IDENTITY_HEADER=None)
     r = client.get("/platform/users/me", headers=auth(user.id))
     assert r.status_code == 503
 
 
 def test_dev_identity_header_can_be_explicitly_enabled_in_production(client, user, settings_env):
-    settings_env(ENVIRONMENT="production", ALLOW_DEV_IDENTITY_HEADER="true")
+    settings_env(ENVIRONMENT="production", LLM_BUDGET_POLICY="enforce", ALLOW_DEV_IDENTITY_HEADER="true")
     assert client.get("/platform/users/me", headers=auth(user.id)).status_code == 200
 
 

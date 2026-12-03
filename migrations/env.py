@@ -14,6 +14,7 @@ from src.platform.models import Base  # noqa: F401 — imports every model so me
 import src.boom.models  # noqa: F401 — Boom's tables (Phase 2), same Base/metadata
 import src.intelligence.models  # noqa: F401 — Intelligence tables, same Base/metadata
 import src.boom.engine.models  # noqa: F401 — Boom task engine tables (Phase 3)
+import src.platform.usage.models  # noqa: F401 — usage ledger and budgets (Phase 3)
 
 # this is the Alembic Config object, which provides
 # access to the values within the .ini file in use.

@@ -24,13 +24,15 @@ artifact, that artifact is returned instead of calling the provider again.
 import logging
 import re
 from collections.abc import Callable
-from datetime import UTC, datetime, timedelta
+from datetime import UTC, datetime
 
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from src.config import get_settings
-from src.llm import LLMClient, get_llm_client
+from src.llm import LLMClient, get_provider
+from src.llm.metering import MeteredLLMClient, UsageMeter
+from src.llm.retry import RetryPolicy
 from src.platform.models import Project, User
 from src.platform.services import audit
 
@@ -58,7 +60,6 @@ from .contracts.v1 import (
 from .engine import GenerationResult, generate_structured
 from .errors import (
     ArtifactNotFound,
-    GenerationLimitExceeded,
     InvalidResolution,
     PreconditionFailed,
     SnapshotRejected,
@@ -115,11 +116,15 @@ class IntelligenceService:
         self,
         db: Session,
         *,
-        llm_factory: Callable[[], LLMClient] = get_llm_client,
+        llm_factory: Callable[[], LLMClient] = get_provider,
+        meter_factory: Callable[[Project, User | None], UsageMeter] | None = None,
+        retry_policy: RetryPolicy | None = None,
         now: Callable[[], datetime] = lambda: datetime.now(UTC),
     ):
         self.db = db
         self._llm_factory = llm_factory
+        self._meter_factory = meter_factory or _ledger_meter
+        self._retry_policy = retry_policy
         self._now = now
 
     # ── Module A: idea intake ──────────────────────────────────────────────
@@ -182,11 +187,20 @@ class IntelligenceService:
     def _records(self, project: Project) -> list[ClarificationRecord]:
         return [to_record(q) for q in repository.list_questions(self.db, project.id)]
 
-    def _check_budget(self, project: Project) -> None:
-        limit = get_settings().intelligence_max_generations_per_hour
-        since = self._now() - timedelta(hours=1)
-        if repository.count_llm_generations_since(self.db, project.id, since) >= limit:
-            raise GenerationLimitExceeded(f"This project reached its limit of {limit} AI generations per hour.")
+    def _client(self, project: Project, actor: User | None, llm: LLMClient | None) -> LLMClient:
+        """
+        Every provider attempt is metered (ADR-008). A caller-supplied client is
+        used as-is only when it is already a MeteredLLMClient (Boom tasks pass one
+        scoped to the run and task); anything else is wrapped here — there is no
+        unmetered path.
+        """
+        if isinstance(llm, MeteredLLMClient):
+            return llm
+        return MeteredLLMClient(
+            llm or self._llm_factory(),
+            self._meter_factory(project, actor),
+            retry_policy=self._retry_policy or RetryPolicy(max_attempts=get_settings().llm_max_attempts),
+        )
 
     def _reused(self, project: Project, kind: str, task_id: str | None) -> IntelligenceArtifact | None:
         if task_id is None:
@@ -278,12 +292,10 @@ class IntelligenceService:
         idea_row, idea = self._idea(project)
         records = self._records(project)
         clar_rev = self.clarification_revision(project)
-        if llm is None:
-            self._check_budget(project)
         self.db.commit()  # end the read transaction before the provider call
 
         result = generate_structured(
-            llm or self._llm_factory(),
+            self._client(project, actor, llm),
             task="requirements",
             model_cls=RequirementSet,
             system_instruction=prompts.SYSTEM_INSTRUCTION,
@@ -333,8 +345,6 @@ class IntelligenceService:
         asked = [q.question for q in existing]
         answered = [t for q in existing for t in (q.latest_answer, q.latest_assumption) if t]
         existing_categories = {q.category for q in existing}
-        if llm is None:
-            self._check_budget(project)
         self.db.commit()
 
         req_ids = rs.requirement_ids()
@@ -348,7 +358,7 @@ class IntelligenceService:
             return issues
 
         result = generate_structured(
-            llm or self._llm_factory(),
+            self._client(project, actor, llm),
             task="clarifications",
             model_cls=ClarificationSuggestions,
             system_instruction=prompts.SYSTEM_INSTRUCTION,
@@ -496,12 +506,10 @@ class IntelligenceService:
         idea_row, idea = self._idea(project)
         req_row, rs = self._requirements(project)
         records = self._records(project)
-        if llm is None:
-            self._check_budget(project)
         self.db.commit()
 
         result = generate_structured(
-            llm or self._llm_factory(),
+            self._client(project, actor, llm),
             task="srs",
             model_cls=SrsNarrative,
             system_instruction=prompts.SYSTEM_INSTRUCTION,
@@ -526,11 +534,9 @@ class IntelligenceService:
             return reused
         idea_row, idea = self._idea(project)
         req_row, rs = self._requirements(project)
-        if llm is None:
-            self._check_budget(project)
         self.db.commit()
         result = generate_structured(
-            llm or self._llm_factory(),
+            self._client(project, actor, llm),
             task=kind,
             model_cls=model_cls,
             system_instruction=prompts.SYSTEM_INSTRUCTION,
@@ -588,12 +594,10 @@ class IntelligenceService:
         if tech_row is not None and tech_row.based_on.get("requirements") == req_row.version:
             stack = TechnologyStack.model_validate(tech_row.content)
             based_on["technology"] = tech_row.version
-        if llm is None:
-            self._check_budget(project)
         self.db.commit()
 
         result = generate_structured(
-            llm or self._llm_factory(),
+            self._client(project, actor, llm),
             task="architecture",
             model_cls=ArchitectureSpec,
             system_instruction=prompts.SYSTEM_INSTRUCTION,
@@ -863,3 +867,17 @@ class ProjectSnapshotSource:
     def is_current(self, record: SnapshotRecord) -> bool:
         row = repository.get_artifact(self._svc.db, self._project.id, "specification", record.version)
         return row is not None and self._svc.snapshot_is_current(self._project, row)
+
+
+def _ledger_meter(project: Project, actor: User | None) -> UsageMeter:
+    from src.platform.database import get_session_factory
+    from src.platform.usage.service import LedgerMeter, UsageScope
+
+    return LedgerMeter(
+        get_session_factory(),
+        UsageScope(
+            organization_id=project.organization_id,
+            project_id=project.id,
+            user_id=actor.id if actor is not None else None,
+        ),
+    )

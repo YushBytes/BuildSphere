@@ -12,22 +12,20 @@ SUPPORTED_PROVIDERS = ("gemini",)
 
 
 @lru_cache(maxsize=1)
-def get_llm_client() -> LLMClient:
+def get_provider() -> LLMClient:
     """
-    Returns the configured provider. Only providers with a real, tested
-    adapter are accepted; adding one means implementing LLMClient.complete()
-    and adding a branch here — nothing else in the codebase changes.
+    The configured provider adapter making exactly ONE attempt per call.
+    Retries belong to MeteredLLMClient so that every attempt is metered.
     """
     settings = get_settings()
-    provider = settings.llm_provider.lower()
-    if provider == "gemini":
+    if settings.llm_provider.lower() == "gemini":
         from .gemini_provider import GeminiProvider
 
         return GeminiProvider(
             api_key=settings.gemini_api_key,
             model_name=settings.gemini_model,
             timeout_seconds=settings.llm_request_timeout_seconds,
-            retry_policy=RetryPolicy(max_attempts=settings.llm_max_attempts),
+            retry_policy=RetryPolicy(max_attempts=1),
             native_json_schema=settings.gemini_native_json_schema,
         )
     raise LLMConfigurationError(

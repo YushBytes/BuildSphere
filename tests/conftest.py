@@ -17,6 +17,12 @@ _TEST_DB_DIR = Path(tempfile.mkdtemp(prefix="launchpad-test-db-"))
 os.environ["GEMINI_API_KEY"] = "test-gemini-key"
 os.environ["API_KEY"] = "test-api-key"
 os.environ["ENVIRONMENT"] = "development"
+# Tests record usage in the ledger without requiring budgets; the budget
+# tests switch to "enforce" explicitly (production refuses "unrestricted").
+os.environ["LLM_BUDGET_POLICY"] = "unrestricted"
+# One attempt per call keeps provider-failure tests fast; retries are covered by
+# tests/usage/test_metering.py with an injected sleep.
+os.environ["LLM_MAX_ATTEMPTS"] = "1"
 os.environ["WORKSPACE_ROOT"] = str(_TEST_WORKSPACE)
 # The platform `db` fixture DROPS AND RECREATES ALL TABLES in this database
 # for every test (tests/platform/conftest.py). By default it is a fresh

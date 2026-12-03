@@ -4,11 +4,12 @@ Single source of truth for all environment-derived configuration.
 Every other module should import `get_settings()` from here instead of
 calling `load_dotenv()` / `os.getenv()` / `genai.configure()` itself.
 """
+import json
 import os
 from dataclasses import dataclass, field
 from functools import lru_cache
 from pathlib import Path
-from typing import List
+from typing import Any, List
 
 from dotenv import load_dotenv
 
@@ -19,6 +20,25 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
 def _flag(value: str) -> bool:
     return value.strip().lower() in ("1", "true", "yes")
+
+
+def _budget_policy(environment: str) -> str:
+    policy = os.getenv("LLM_BUDGET_POLICY", "enforce").strip().lower()
+    if policy not in ("enforce", "unrestricted"):
+        raise ValueError("LLM_BUDGET_POLICY must be 'enforce' or 'unrestricted'")
+    if policy == "unrestricted" and environment.lower() == "production":
+        # Fail closed: production may never run without budget enforcement.
+        raise ValueError("LLM_BUDGET_POLICY=unrestricted is not allowed when ENVIRONMENT=production")
+    return policy
+
+
+def _pricing(raw: str) -> dict[str, Any]:
+    if not raw.strip():
+        return {}
+    data = json.loads(raw)
+    if not isinstance(data, dict):
+        raise ValueError("LLM_PRICING must be a JSON object")
+    return data
 
 
 def _split_csv(value: str) -> List[str]:
@@ -41,8 +61,14 @@ class Settings:
     # Opt-in native JSON-schema enforcement by Gemini (responses are always validated locally).
     gemini_native_json_schema: bool = False
 
-    # BuildSphere Intelligence: LLM generations allowed per project per rolling hour.
-    intelligence_max_generations_per_hour: int = 30
+    # LLM usage budgets (ADR-008). "enforce": every provider attempt needs an enabled
+    # organization budget; "unrestricted" (development only) records usage without limits.
+    llm_budget_policy: str = "enforce"
+    # Optional pricing per model: {"model": {"input_per_mtok_micros": int, "output_per_mtok_micros": int}}
+    llm_pricing: dict = field(default_factory=dict)
+    # Safety caps on tokens one task / one run may reserve (configurable, not a money budget).
+    llm_task_max_tokens: int = 300_000
+    llm_run_max_tokens: int = 2_000_000
 
     # API auth
     api_key: str = ""
@@ -88,7 +114,10 @@ def get_settings() -> Settings:
         llm_provider=os.getenv("LLM_PROVIDER", "gemini"),
         llm_max_attempts=max(1, int(os.getenv("LLM_MAX_ATTEMPTS", "3"))),
         gemini_native_json_schema=_flag(os.getenv("GEMINI_NATIVE_JSON_SCHEMA", "false")),
-        intelligence_max_generations_per_hour=int(os.getenv("INTELLIGENCE_MAX_GENERATIONS_PER_HOUR", "30")),
+        llm_budget_policy=_budget_policy(environment),
+        llm_pricing=_pricing(os.getenv("LLM_PRICING", "")),
+        llm_task_max_tokens=int(os.getenv("LLM_TASK_MAX_TOKENS", "300000")),
+        llm_run_max_tokens=int(os.getenv("LLM_RUN_MAX_TOKENS", "2000000")),
         api_key=os.getenv("API_KEY", ""),
         cors_allowed_origins=_split_csv(
             os.getenv("CORS_ALLOWED_ORIGINS", "http://localhost:3000")

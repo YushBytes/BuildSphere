@@ -51,3 +51,15 @@ class LLMUnavailableError(LLMError):
 
 class LLMResponseError(LLMError):
     """The provider returned no usable content (empty or blocked response)."""
+
+
+class LLMBudgetExceededError(LLMError):
+    """The usage budget does not allow this provider attempt (no call was made)."""
+
+    def __init__(self, message: str, *, code: str = "BUDGET_EXHAUSTED", **kwargs):
+        super().__init__(message, **kwargs)
+        self.code = code
+
+
+class LLMCancelledError(LLMError):
+    """The caller's task was cancelled, lost its lease or passed its deadline (no call was made)."""

@@ -1,4 +1,5 @@
 """Filesystem containment primitives in src/security.py (Windows and POSIX semantics, links)."""
+
 import os
 from pathlib import Path
 
@@ -10,21 +11,21 @@ ESCAPE_PATHS = [
     "../escaped.txt",
     "../../escaped.txt",
     "a/../../escaped.txt",
-    "..\\escaped.txt",              # Windows separator, must be caught on POSIX too
+    "..\\escaped.txt",  # Windows separator, must be caught on POSIX too
     "a\\..\\..\\escaped.txt",
-    "/etc/escaped.txt",             # POSIX absolute
-    "\\escaped.txt",                # Windows root-relative
-    "C:\\escaped.txt",              # drive absolute
-    "C:escaped.txt",                # drive relative
+    "/etc/escaped.txt",  # POSIX absolute
+    "\\escaped.txt",  # Windows root-relative
+    "C:\\escaped.txt",  # drive absolute
+    "C:escaped.txt",  # drive relative
     "\\\\server\\share\\escaped.txt",  # UNC
-    "file.txt:stream",              # NTFS alternate data stream
+    "file.txt:stream",  # NTFS alternate data stream
     "a/./b.txt",
     "a//b.txt",
     "",
     "bad\x00name.txt",
-    "nul.txt",                      # Windows reserved device
+    "nul.txt",  # Windows reserved device
     "COM1",
-    "dir./x.txt",                   # Windows strips trailing dots -> aliasing
+    "dir./x.txt",  # Windows strips trailing dots -> aliasing
     "dir /x.txt",
 ]
 
@@ -38,6 +39,7 @@ def _make_dir_link(link: Path, target: Path) -> None:
         pass
     if os.name == "nt":
         import _winapi
+
         _winapi.CreateJunction(str(target), str(link))
         return
     pytest.skip("Cannot create directory links in this environment")
@@ -45,19 +47,23 @@ def _make_dir_link(link: Path, target: Path) -> None:
 
 # ── validate_relative_path / contained_path ────────────────────────────────
 
+
 @pytest.mark.parametrize("bad", ESCAPE_PATHS)
 def test_validate_relative_path_rejects_unsafe(bad):
     with pytest.raises(UnsafePathError):
         validate_relative_path(bad)
 
 
-@pytest.mark.parametrize("good", [
-    "prisma/schema.prisma",
-    "src/app/api/bookings/route.ts",
-    "src/app/api/items/[id]/route.ts",
-    "src/components/LoginButton.tsx",
-    ".env.example",
-])
+@pytest.mark.parametrize(
+    "good",
+    [
+        "prisma/schema.prisma",
+        "src/app/api/bookings/route.ts",
+        "src/app/api/items/[id]/route.ts",
+        "src/components/LoginButton.tsx",
+        ".env.example",
+    ],
+)
 def test_validate_relative_path_accepts_project_files(good):
     assert str(validate_relative_path(good)) == good
 

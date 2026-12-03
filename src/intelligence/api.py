@@ -20,6 +20,8 @@ from sqlalchemy.orm import Session
 from src.auth import require_api_key
 from src.llm import (
     LLMAuthenticationError,
+    LLMBudgetExceededError,
+    LLMCancelledError,
     LLMConfigurationError,
     LLMError,
     LLMRateLimitError,
@@ -33,7 +35,6 @@ from src.platform.services.auth import get_current_user
 from .contracts.v1 import IdeaInput, ProjectSpecification, RequirementSet
 from .errors import (
     ArtifactNotFound,
-    GenerationLimitExceeded,
     IntelligenceOutputError,
     InvalidResolution,
     PreconditionFailed,
@@ -433,9 +434,10 @@ def register_intelligence_error_handlers(app: FastAPI) -> None:
     async def _conflict(request: Request, exc: VersionConflict):
         return _error(409, "version_conflict", str(exc))
 
-    @app.exception_handler(GenerationLimitExceeded)
-    async def _limit(request: Request, exc: GenerationLimitExceeded):
-        return _error(429, "generation_limit_exceeded", str(exc), headers={"Retry-After": "3600"})
+    @app.exception_handler(LLMBudgetExceededError)
+    async def _budget(request: Request, exc: LLMBudgetExceededError):
+        # No provider call was made. NO_BUDGET_CONFIGURED is a server-side setup issue, not throttling.
+        return _error(429, "budget_exceeded", str(exc), budget_code=exc.code)
 
     @app.exception_handler(IntelligenceOutputError)
     async def _bad_output(request: Request, exc: IntelligenceOutputError):
@@ -445,6 +447,8 @@ def register_intelligence_error_handlers(app: FastAPI) -> None:
     @app.exception_handler(LLMError)
     async def _llm(request: Request, exc: LLMError):
         logger.warning("LLM provider error: %s (%s)", type(exc).__name__, exc)
+        if isinstance(exc, LLMCancelledError):
+            return _error(409, "generation_cancelled", "The generation was cancelled before completing.")
         if isinstance(exc, LLMTimeoutError):
             return _error(504, "ai_provider_timeout", "The AI provider timed out. Try again later.")
         if isinstance(exc, (LLMRateLimitError, LLMUnavailableError)):

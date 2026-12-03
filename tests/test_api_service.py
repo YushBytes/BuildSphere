@@ -63,8 +63,14 @@ def test_legacy_ai_endpoints_are_gone(client, path):
 def test_legacy_modules_no_longer_exist():
     import importlib
 
-    for module in ("src.intent_parser.parser", "src.code_generator.generator", "src.self_healer.healer",
-                   "src.figma_classifier.classifier", "src.advisor.advisor", "src.boom.workers.executor"):
+    for module in (
+        "src.intent_parser.parser",
+        "src.code_generator.generator",
+        "src.self_healer.healer",
+        "src.figma_classifier.classifier",
+        "src.advisor.advisor",
+        "src.boom.workers.executor",
+    ):
         with pytest.raises(ModuleNotFoundError):
             importlib.import_module(module)
 

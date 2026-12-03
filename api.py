@@ -23,6 +23,7 @@ from src.platform.api.error_handlers import register_exception_handlers
 from src.platform.api.limits import MaxBodySizeMiddleware
 from src.platform.api.retired import legacy_ai_router
 from src.platform.api.router import platform_router
+from src.platform.usage.api import router as usage_router
 
 settings = get_settings()
 logger = logging.getLogger("buildsphere.api")
@@ -47,6 +48,7 @@ register_intelligence_error_handlers(app)
 app.include_router(platform_router)
 app.include_router(intelligence_router)
 app.include_router(boom_runs_router)
+app.include_router(usage_router)
 app.include_router(legacy_ai_router())
 
 
