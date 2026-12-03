@@ -17,6 +17,10 @@ load_dotenv()
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
 
+def _flag(value: str) -> bool:
+    return value.strip().lower() in ("1", "true", "yes")
+
+
 def _split_csv(value: str) -> List[str]:
     return [item.strip() for item in value.split(",") if item.strip()]
 
@@ -25,12 +29,20 @@ def _split_csv(value: str) -> List[str]:
 class Settings:
     environment: str = "development"
 
-    # LLM provider
+    # LLM provider (only providers with a real adapter are accepted; see src/llm/factory.py)
+    llm_provider: str = "gemini"
     gemini_api_key: str = ""
     gemini_model: str = "gemini-2.5-flash"
     # Per-request timeout for LLM calls. Without one, a hung provider call
     # would hold a Boom stage (and its lease heartbeat) forever.
     llm_request_timeout_seconds: float = 60.0
+    # Total attempts per LLM request for transient failures (429/5xx/timeouts).
+    llm_max_attempts: int = 3
+    # Opt-in native JSON-schema enforcement by Gemini (responses are always validated locally).
+    gemini_native_json_schema: bool = False
+
+    # BuildSphere Intelligence: LLM generations allowed per project per rolling hour.
+    intelligence_max_generations_per_hour: int = 30
 
     # API auth
     api_key: str = ""
@@ -78,6 +90,10 @@ def get_settings() -> Settings:
         gemini_api_key=os.getenv("GEMINI_API_KEY", ""),
         gemini_model=os.getenv("GEMINI_MODEL", "gemini-2.5-flash"),
         llm_request_timeout_seconds=float(os.getenv("LLM_REQUEST_TIMEOUT_SECONDS", "60")),
+        llm_provider=os.getenv("LLM_PROVIDER", "gemini"),
+        llm_max_attempts=max(1, int(os.getenv("LLM_MAX_ATTEMPTS", "3"))),
+        gemini_native_json_schema=_flag(os.getenv("GEMINI_NATIVE_JSON_SCHEMA", "false")),
+        intelligence_max_generations_per_hour=int(os.getenv("INTELLIGENCE_MAX_GENERATIONS_PER_HOUR", "30")),
         api_key=os.getenv("API_KEY", ""),
         cors_allowed_origins=_split_csv(
             os.getenv("CORS_ALLOWED_ORIGINS", "http://localhost:3000")

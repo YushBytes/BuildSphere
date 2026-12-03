@@ -8,7 +8,7 @@ dependencies = [
     "uvicorn==0.49.0",
     "pydantic==2.13.4",
     "python-dotenv==1.2.2",
-    "google-generativeai==0.8.6",
+    "google-genai==3.7.0",
     "sqlalchemy==2.0.36",
     "alembic==1.14.0",
     "psycopg2-binary==2.9.10",
