@@ -10,15 +10,22 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 _TEST_WORKSPACE = Path(tempfile.mkdtemp(prefix="launchpad-test-workspace-"))
 _TEST_DB_DIR = Path(tempfile.mkdtemp(prefix="launchpad-test-db-"))
 
-os.environ.setdefault("GEMINI_API_KEY", "test-gemini-key")
-os.environ.setdefault("API_KEY", "test-api-key")
-os.environ.setdefault("ENVIRONMENT", "development")
-os.environ.setdefault("WORKSPACE_ROOT", str(_TEST_WORKSPACE))
-# SQLite, not Postgres: this is the disposable unit-test database, not the
-# platform database — see tests/platform/conftest.py and README for the
-# distinction, and tests/platform/test_postgres_integration.py for the
-# real-Postgres tests this environment can't run.
-os.environ.setdefault("DATABASE_URL", f"sqlite:///{_TEST_DB_DIR / 'platform_test.db'}")
+# These are FORCED, not defaulted: the test suite must never inherit a real
+# LLM key (live, billed calls), a real workspace (file writes), or a real
+# database from the developer's shell or .env (load_dotenv() never
+# overrides variables that are already set).
+os.environ["GEMINI_API_KEY"] = "test-gemini-key"
+os.environ["API_KEY"] = "test-api-key"
+os.environ["ENVIRONMENT"] = "development"
+os.environ["WORKSPACE_ROOT"] = str(_TEST_WORKSPACE)
+# The platform `db` fixture DROPS AND RECREATES ALL TABLES in this database
+# for every test (tests/platform/conftest.py). By default it is a fresh
+# SQLite file. To run the whole suite on PostgreSQL, point
+# BUILDSPHERE_TEST_DATABASE_URL at a DISPOSABLE database — never a real one.
+os.environ["DATABASE_URL"] = (
+    os.environ.get("BUILDSPHERE_TEST_DATABASE_URL")
+    or f"sqlite:///{_TEST_DB_DIR / 'platform_test.db'}"
+)
 
 from src.llm.base import LLMClient
 
