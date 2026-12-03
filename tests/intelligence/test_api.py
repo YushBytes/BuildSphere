@@ -76,9 +76,15 @@ def test_full_workflow_over_http(client, scripted, base, user):
         json={"answers": [{"question_id": q, "answer": f"answer {q}"} for q in rest]},
     )
     assert r.status_code == 200 and all(q["status"] == "answered" for q in r.json())
-    r = client.post(f"{base}/clarifications/{first}/dismiss", headers=auth(user.id), json={"reason": "later"})
+    r = client.post(
+        f"{base}/clarifications/{first}/dismiss",
+        headers=auth(user.id),
+        json={"reason": "later", "assumption": "Resolved by a documented default assumption"},
+    )
     assert r.json()["status"] == "dismissed"
     assert client.get(f"{base}/clarifications?status=open", headers=auth(user.id)).json() == []
+    # The resolutions made requirements v1 stale; regenerate so they are incorporated.
+    assert client.post(f"{base}/requirements/generate", headers=auth(user.id)).json()["version"] == 2
 
     for kind in ("srs", "feasibility", "technology", "architecture"):
         assert client.post(f"{base}/{kind}/generate", headers=auth(user.id)).status_code == 201, kind
@@ -88,14 +94,31 @@ def test_full_workflow_over_http(client, scripted, base, user):
     assert "## 21. Open questions" in md.text
 
     spec = client.get(f"{base}/specification", headers=auth(user.id)).json()
-    assert spec["contract"] == "buildsphere.project-specification" and spec["schema_version"] == "1.0"
+    assert spec["contract"] == "buildsphere.project-specification" and spec["schema_version"] == "1.1"
     assert spec["validation"]["ready_for_planning"] is True, spec["validation"]["errors"]
 
     snap = client.post(f"{base}/specification/snapshots", headers=auth(user.id))
     assert snap.status_code == 201 and snap.json()["content"]["specification_version"] == 1
+    sha = snap.json()["content_sha256"]
+    r = client.post(
+        f"{base}/specification/snapshots/1/decision",
+        headers=auth(user.id),
+        json={"decision": "approved", "content_sha256": "0" * 64},
+    )
+    assert r.status_code == 409 and r.json()["code"] == "hash_mismatch"
+    r = client.post(
+        f"{base}/specification/snapshots/1/decision",
+        headers=auth(user.id),
+        json={"decision": "approved", "content_sha256": sha, "note": "ok"},
+    )
+    assert r.status_code == 201 and r.json()["decision"] == "approved" and r.json()["content_sha256"] == sha
+    assert (
+        client.get(f"{base}/specification/snapshots/1/decision", headers=auth(user.id)).json()["decision"] == "approved"
+    )
 
     overview = client.get(base, headers=auth(user.id)).json()
     assert overview["idea_revision"] == 1 and overview["artifacts"]["architecture"]["version"] == 1
+    assert overview["artifacts"]["specification"]["decision"] == "approved"
 
 
 def test_artifact_versions_are_paginated(client, scripted, base, user):
@@ -241,3 +264,25 @@ def test_answering_with_bad_question_ids(client, scripted, base, user):
         == 422
     )
     assert client.post(f"{base}/clarifications/answers", headers=auth(user.id), json={"answers": []}).status_code == 422
+
+
+def test_only_admins_can_decide_specifications(client, scripted, base, user, other_user, organization, db):
+    organizations_repo.add_member(
+        db, organization_id=organization.id, user_id=other_user.id, role=MembershipRole.MEMBER
+    )
+    db.commit()
+    r = client.post(
+        f"{base}/specification/snapshots/1/decision",
+        headers=auth(other_user.id),
+        json={"decision": "approved", "content_sha256": "0" * 64},
+    )
+    assert r.status_code == 403
+
+
+def test_blocking_dismissal_without_assumption_is_422(client, scripted, base, user):
+    _put_idea(client, base, user)
+    client.post(f"{base}/requirements/generate", headers=auth(user.id))
+    qs = client.post(f"{base}/clarifications/generate", headers=auth(user.id)).json()
+    blocking = next(q for q in qs if q["blocks_architecture"])
+    r = client.post(f"{base}/clarifications/{blocking['id']}/dismiss", headers=auth(user.id), json={"reason": "x"})
+    assert r.status_code == 422 and r.json()["code"] == "invalid_resolution"

@@ -26,7 +26,7 @@ from src.llm import (
     LLMTimeoutError,
     LLMUnavailableError,
 )
-from src.platform.api.deps import get_authorized_project, get_db
+from src.platform.api.deps import get_admin_project, get_authorized_project, get_db
 from src.platform.models import Project, User
 from src.platform.services.auth import get_current_user
 
@@ -35,7 +35,9 @@ from .errors import (
     ArtifactNotFound,
     GenerationLimitExceeded,
     IntelligenceOutputError,
+    InvalidResolution,
     PreconditionFailed,
+    SnapshotRejected,
     VersionConflict,
 )
 from .models import IntelligenceArtifact
@@ -147,6 +149,29 @@ class ClarificationAnswersRequest(BaseModel):
 
 class DismissRequest(BaseModel):
     reason: Annotated[str, StringConstraints(strip_whitespace=True, max_length=1000)] | None = None
+    # Required (>= 10 chars) when the question blocks architecture: how it is resolved.
+    assumption: Annotated[str, StringConstraints(strip_whitespace=True, max_length=2000)] | None = None
+
+
+class SpecificationDecisionRequest(BaseModel):
+    decision: Literal["approved", "rejected"]
+    # The canonical hash of the snapshot version the reviewer actually read.
+    content_sha256: Annotated[str, StringConstraints(pattern=r"^[0-9a-f]{64}$")]
+    note: Annotated[str, StringConstraints(strip_whitespace=True, max_length=2000)] | None = None
+
+
+class SpecificationDecisionRead(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: str
+    snapshot_id: str
+    snapshot_version: int
+    content_sha256: str
+    canonicalization: str
+    decision: str
+    note: str | None
+    decided_by: str | None
+    created_at: datetime
 
 
 def _summary(row: IntelligenceArtifact, *, with_content: bool):
@@ -255,7 +280,7 @@ def dismiss_clarification(
     user: User = Depends(get_current_user),
     svc: IntelligenceService = Depends(_service),
 ):
-    return svc.dismiss_clarification(project, question_id, payload.reason, user)
+    return svc.dismiss_clarification(project, question_id, payload.reason, user, assumption=payload.assumption)
 
 
 # ── Generation ─────────────────────────────────────────────────────────────
@@ -351,6 +376,35 @@ def snapshot_specification(
     return _summary(svc.snapshot_specification(project, user), with_content=True)
 
 
+@router.post("/specification/snapshots/{version}/decision", response_model=SpecificationDecisionRead, status_code=201)
+def decide_specification(
+    version: int,
+    payload: SpecificationDecisionRequest,
+    project: Project = Depends(get_admin_project),
+    user: User = Depends(get_current_user),
+    svc: IntelligenceService = Depends(_service),
+):
+    """Approve or reject one exact snapshot version (owner/admin only); binds the decision to its hash."""
+    return svc.decide_specification(
+        project,
+        version,
+        decision=payload.decision,
+        content_sha256=payload.content_sha256,
+        note=payload.note,
+        actor=user,
+    )
+
+
+@router.get("/specification/snapshots/{version}/decision", response_model=SpecificationDecisionRead)
+def get_specification_decision(
+    version: int, project: Project = Depends(get_authorized_project), svc: IntelligenceService = Depends(_service)
+):
+    approval = svc.approval_for(svc.artifact_version(project, "specification", version))
+    if approval is None:
+        raise ArtifactNotFound(f"Snapshot v{version} has no decision.")
+    return approval
+
+
 # ── Error mapping ──────────────────────────────────────────────────────────
 
 
@@ -359,6 +413,14 @@ def _error(status_code: int, code: str, detail: str, headers: dict | None = None
 
 
 def register_intelligence_error_handlers(app: FastAPI) -> None:
+    @app.exception_handler(InvalidResolution)
+    async def _invalid_resolution(request: Request, exc: InvalidResolution):
+        return _error(422, "invalid_resolution", str(exc))
+
+    @app.exception_handler(SnapshotRejected)
+    async def _snapshot_rejected(request: Request, exc: SnapshotRejected):
+        return _error(409, exc.code.lower(), str(exc))
+
     @app.exception_handler(PreconditionFailed)
     async def _precondition(request: Request, exc: PreconditionFailed):
         return _error(409, "precondition_failed", str(exc))

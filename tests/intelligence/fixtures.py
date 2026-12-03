@@ -23,8 +23,20 @@ IDEA = {
 REQUIREMENTS = {
     "summary": "Online class booking and membership payments for a gym, with trainer schedule management.",
     "user_roles": [
-        {"id": "ROLE-01", "name": "Member", "description": "Books classes and pays membership.", "origin": "explicit"},
-        {"id": "ROLE-02", "name": "Trainer", "description": "Manages class schedules.", "origin": "explicit"},
+        {
+            "id": "ROLE-01",
+            "name": "Member",
+            "description": "Books classes and pays membership.",
+            "origin": "explicit",
+            "source_excerpt": "gym members book classes",
+        },
+        {
+            "id": "ROLE-02",
+            "name": "Trainer",
+            "description": "Manages class schedules.",
+            "origin": "explicit",
+            "source_excerpt": "Trainers manage class schedules",
+        },
     ],
     "features": [
         {
@@ -33,6 +45,7 @@ REQUIREMENTS = {
             "description": "Members reserve spots in classes.",
             "category": "core",
             "origin": "explicit",
+            "source_excerpt": "class booking",
             "requirement_ids": ["FR-001"],
         },
         {
@@ -41,6 +54,7 @@ REQUIREMENTS = {
             "description": "Monthly membership payments.",
             "category": "core",
             "origin": "explicit",
+            "source_excerpt": "monthly membership payments",
             "requirement_ids": ["FR-002"],
         },
         {
@@ -49,6 +63,7 @@ REQUIREMENTS = {
             "description": "Trainers create and edit classes.",
             "category": "supporting",
             "origin": "explicit",
+            "source_excerpt": "trainer schedule management",
             "requirement_ids": ["FR-003"],
         },
     ],
@@ -141,6 +156,7 @@ REQUIREMENTS = {
             "benefit": "I can attend it",
             "priority": "must",
             "origin": "explicit",
+            "source_excerpt": "gym members book classes",
             "requirement_ids": ["FR-001"],
             "acceptance_criteria": ["I receive a confirmation"],
         },
@@ -151,6 +167,7 @@ REQUIREMENTS = {
             "benefit": "members are informed",
             "priority": "should",
             "origin": "explicit",
+            "source_excerpt": "Trainers manage class schedules",
             "requirement_ids": ["FR-003"],
         },
     ],

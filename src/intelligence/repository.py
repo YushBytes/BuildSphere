@@ -5,7 +5,13 @@ from datetime import datetime
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session, selectinload
 
-from .models import ClarificationAnswer, ClarificationQuestion, IdeaRevision, IntelligenceArtifact
+from .models import (
+    ClarificationAnswer,
+    ClarificationQuestion,
+    IdeaRevision,
+    IntelligenceArtifact,
+    SpecificationApproval,
+)
 
 # ── Ideas ──────────────────────────────────────────────────────────────────
 
@@ -138,3 +144,39 @@ def add_answer(db: Session, question: ClarificationQuestion, **kwargs) -> Clarif
     question.answers.append(answer)
     db.flush()
     return answer
+
+
+def artifact_by_producer(db: Session, project_id: str, kind: str, task_id: str) -> IntelligenceArtifact | None:
+    return db.execute(
+        select(IntelligenceArtifact)
+        .where(
+            IntelligenceArtifact.project_id == project_id,
+            IntelligenceArtifact.kind == kind,
+            IntelligenceArtifact.producer_task_id == task_id,
+        )
+        .order_by(IntelligenceArtifact.version.desc())
+        .limit(1)
+    ).scalar_one_or_none()
+
+
+def count_resolutions(db: Session, project_id: str) -> int:
+    """Answers + dismissals recorded for the project's clarification questions (monotonic)."""
+    return db.execute(
+        select(func.count())
+        .select_from(ClarificationAnswer)
+        .join(ClarificationQuestion, ClarificationAnswer.question_id == ClarificationQuestion.id)
+        .where(ClarificationQuestion.project_id == project_id)
+    ).scalar_one()
+
+
+def approval_for_snapshot(db: Session, snapshot_id: str) -> SpecificationApproval | None:
+    return db.execute(
+        select(SpecificationApproval).where(SpecificationApproval.snapshot_id == snapshot_id)
+    ).scalar_one_or_none()
+
+
+def add_approval(db: Session, **kwargs) -> SpecificationApproval:
+    approval = SpecificationApproval(**kwargs)
+    db.add(approval)
+    db.flush()
+    return approval

@@ -329,6 +329,18 @@
           "default": null,
           "title": "Answer"
         },
+        "assumption": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Assumption"
+        },
         "blocks_architecture": {
           "title": "Blocks Architecture",
           "type": "boolean"
@@ -991,6 +1003,24 @@
           "title": "Origin",
           "type": "string"
         },
+        "provenance_check": {
+          "anyOf": [
+            {
+              "enum": [
+                "quote_verified",
+                "quote_unsupported",
+                "user_asserted",
+                "not_applicable"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Provenance Check"
+        },
         "requirement_ids": {
           "items": {
             "pattern": "^(FR|NFR|BR|CON)-\\d{3,4}$",
@@ -999,6 +1029,19 @@
           "maxItems": 50,
           "title": "Requirement Ids",
           "type": "array"
+        },
+        "source_excerpt": {
+          "anyOf": [
+            {
+              "maxLength": 500,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Excerpt"
         }
       },
       "required": [
@@ -1219,6 +1262,24 @@
           "title": "Priority",
           "type": "string"
         },
+        "provenance_check": {
+          "anyOf": [
+            {
+              "enum": [
+                "quote_verified",
+                "quote_unsupported",
+                "user_asserted",
+                "not_applicable"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Provenance Check"
+        },
         "rationale": {
           "anyOf": [
             {
@@ -1437,6 +1498,19 @@
     },
     "SourceIdea": {
       "properties": {
+        "clarification_revision": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Clarification Revision"
+        },
         "idea": {
           "$ref": "#/$defs/IdeaInput"
         },
@@ -1649,6 +1723,37 @@
           ],
           "title": "Origin",
           "type": "string"
+        },
+        "provenance_check": {
+          "anyOf": [
+            {
+              "enum": [
+                "quote_verified",
+                "quote_unsupported",
+                "user_asserted",
+                "not_applicable"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Provenance Check"
+        },
+        "source_excerpt": {
+          "anyOf": [
+            {
+              "maxLength": 500,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Excerpt"
         }
       },
       "required": [
@@ -1708,6 +1813,24 @@
           "title": "Priority",
           "type": "string"
         },
+        "provenance_check": {
+          "anyOf": [
+            {
+              "enum": [
+                "quote_verified",
+                "quote_unsupported",
+                "user_asserted",
+                "not_applicable"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Provenance Check"
+        },
         "requirement_ids": {
           "items": {
             "pattern": "^(FR|NFR|BR|CON)-\\d{3,4}$",
@@ -1721,6 +1844,19 @@
           "pattern": "^ROLE-\\d{2,3}$",
           "title": "Role Id",
           "type": "string"
+        },
+        "source_excerpt": {
+          "anyOf": [
+            {
+              "maxLength": 500,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Excerpt"
         }
       },
       "required": [
@@ -1836,7 +1972,7 @@
       "default": null
     },
     "schema_version": {
-      "default": "1.0",
+      "default": "1.1",
       "title": "Schema Version",
       "type": "string"
     },

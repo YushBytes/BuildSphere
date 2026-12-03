@@ -60,6 +60,9 @@ class IntelligenceArtifact(UUIDPKMixin, Base):
     generated_by: Mapped[str] = mapped_column(String(20), nullable=False)
     # provider, model, token usage, attempts, warnings (never prompts or raw output)
     meta: Mapped[dict] = mapped_column(JSON, default=dict, nullable=False)
+    # Boom task that produced this artifact (Phase 3). A retried task reuses the
+    # artifact its earlier attempt already committed instead of regenerating it.
+    producer_task_id: Mapped[str | None] = mapped_column(String(36), nullable=True, index=True)
     created_by: Mapped[str | None] = mapped_column(ForeignKey("platform_users.id", ondelete="SET NULL"), nullable=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_utcnow, nullable=False)
 
@@ -89,7 +92,16 @@ class ClarificationQuestion(UUIDPKMixin, TimestampMixin, Base):
 
     @property
     def latest_answer(self) -> str | None:
-        return self.answers[-1].answer if self.answers else None
+        answers = [a for a in self.answers if a.kind == "answer"]
+        return answers[-1].answer if answers else None
+
+    @property
+    def latest_assumption(self) -> str | None:
+        """The resolution recorded with the most recent dismissal, if the question is dismissed."""
+        if self.status != "dismissed":
+            return None
+        dismissals = [a for a in self.answers if a.kind == "dismissal"]
+        return dismissals[-1].answer if dismissals else None
 
 
 class ClarificationAnswer(UUIDPKMixin, Base):
@@ -98,8 +110,37 @@ class ClarificationAnswer(UUIDPKMixin, Base):
     question_id: Mapped[str] = mapped_column(
         ForeignKey("intelligence_clarification_questions.id", ondelete="CASCADE"), nullable=False, index=True
     )
+    # "answer" | "dismissal". Every resolution is an immutable row; their count per
+    # project is the clarification revision that requirements are derived from.
+    kind: Mapped[str] = mapped_column(String(20), nullable=False, default="answer", server_default="answer")
     answer: Mapped[str] = mapped_column(Text, nullable=False)
     answered_by: Mapped[str | None] = mapped_column(ForeignKey("platform_users.id", ondelete="SET NULL"), nullable=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_utcnow, nullable=False)
 
     question: Mapped["ClarificationQuestion"] = relationship(back_populates="answers")
+
+
+class SpecificationApproval(UUIDPKMixin, Base):
+    """
+    A decision on one exact specification snapshot (Phase 3).
+
+    Bound to the snapshot row AND its canonical content hash, so approval of
+    one version can never carry over to another; one decision per snapshot.
+    """
+
+    __tablename__ = "intelligence_specification_approvals"
+    __table_args__ = (UniqueConstraint("snapshot_id", name="uq_intelligence_approval_snapshot"),)
+
+    project_id: Mapped[str] = mapped_column(
+        ForeignKey("platform_projects.id", ondelete="CASCADE"), nullable=False, index=True
+    )
+    snapshot_id: Mapped[str] = mapped_column(
+        ForeignKey("intelligence_artifacts.id", ondelete="CASCADE"), nullable=False
+    )
+    snapshot_version: Mapped[int] = mapped_column(Integer, nullable=False)
+    content_sha256: Mapped[str] = mapped_column(String(64), nullable=False)
+    canonicalization: Mapped[str] = mapped_column(String(40), nullable=False)
+    decision: Mapped[str] = mapped_column(String(20), nullable=False)  # "approved" | "rejected"
+    note: Mapped[str | None] = mapped_column(Text, nullable=True)
+    decided_by: Mapped[str | None] = mapped_column(ForeignKey("platform_users.id", ondelete="SET NULL"), nullable=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_utcnow, nullable=False)

@@ -32,3 +32,15 @@ class IntelligenceOutputError(IntelligenceError):
         self.task = task
         self.issues = (issues or [])[:10]
         super().__init__(f"The AI provider returned invalid output for {task}.")
+
+
+class InvalidResolution(IntelligenceError):
+    """A clarification resolution does not satisfy its requirements (e.g. blocking dismissal without assumption)."""
+
+
+class SnapshotRejected(IntelligenceError):
+    """A specification snapshot failed an integrity, readiness, currency or binding check."""
+
+    def __init__(self, code: str, message: str):
+        self.code = code
+        super().__init__(message)

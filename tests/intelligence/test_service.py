@@ -2,7 +2,7 @@
 
 import pytest
 
-from src.boom.specification_intake import accept_specification
+from src.boom.specification_intake import SpecificationRejected, accept_snapshot
 from src.intelligence import repository
 from src.intelligence.contracts.v1 import IdeaInput, ProjectSpecification, RequirementSet
 from src.intelligence.errors import (
@@ -28,6 +28,7 @@ def _full_flow(service, project, user):
     service.generate_requirements(project, user)
     service.generate_clarifications(project, user)
     _resolve_all(service, project, user)
+    service.generate_requirements(project, user)  # incorporate the answers (they made v1 stale)
     for step in (
         service.generate_srs,
         service.generate_feasibility,
@@ -75,7 +76,15 @@ def test_steps_require_their_prerequisites(service, project, user):
 def test_full_workflow_produces_a_ready_specification_that_boom_accepts(service, idea_project, user, llm):
     _full_flow(service, idea_project, user)
 
-    assert llm.tasks == ["requirements", "clarifications", "srs", "feasibility", "technology", "architecture"]
+    assert llm.tasks == [
+        "requirements",
+        "clarifications",
+        "requirements",
+        "srs",
+        "feasibility",
+        "technology",
+        "architecture",
+    ]
     spec = service.build_specification(idea_project)
     assert spec.validation.ready_for_planning, spec.validation.errors
     assert {a.kind for a in spec.artifacts} == {"requirements", "srs", "feasibility", "technology", "architecture"}
@@ -86,13 +95,24 @@ def test_full_workflow_produces_a_ready_specification_that_boom_accepts(service,
     frozen = ProjectSpecification.model_validate(snapshot.content)
     assert frozen.specification_version == 1
     assert snapshot.meta["ready_for_planning"] is True
-    assert accept_specification(snapshot.content, expected_project_id=idea_project.id).project.name == idea_project.name
+    source = service.snapshot_source(idea_project)
+    with pytest.raises(SpecificationRejected) as exc:  # not approved yet
+        accept_snapshot(source, project_id=idea_project.id, organization_id=idea_project.organization_id, version=1)
+    assert exc.value.code == "NOT_APPROVED"
+    service.decide_specification(
+        idea_project, 1, decision="approved", content_sha256=snapshot.content_sha256, note=None, actor=user
+    )
+    accepted = accept_snapshot(
+        source, project_id=idea_project.id, organization_id=idea_project.organization_id, version=1
+    )
+    assert accepted.specification.project.name == idea_project.name
 
 
 def test_every_artifact_records_provenance_and_traceability(service, idea_project, user):
     _full_flow(service, idea_project, user)
     req = service.latest_artifact(idea_project, "requirements")
-    assert req.based_on == {"idea": 1} and req.idea_revision == 1
+    assert req.based_on == {"idea": 1, "clarifications": service.clarification_revision(idea_project)}
+    assert req.idea_revision == 1
     assert req.meta["provider"] == "fake" and req.meta["model"] == "fake-model-1"
     for kind in ("srs", "feasibility", "technology"):
         assert service.latest_artifact(idea_project, kind).based_on == {"requirements": req.version}
@@ -120,7 +140,7 @@ def test_regenerating_requirements_makes_derived_artifacts_stale(service, idea_p
         e.code for e in spec.validation.errors
     }
     overview = service.overview(idea_project)
-    assert overview["artifacts"]["srs"]["stale"] is True and overview["artifacts"]["requirements"]["version"] == 2
+    assert overview["artifacts"]["srs"]["stale"] is True and overview["artifacts"]["requirements"]["version"] == 3
 
 
 def test_srs_versions_are_retrievable(service, idea_project, user):
@@ -163,7 +183,11 @@ def test_user_edited_requirements_become_a_new_version(service, idea_project, us
     edited = output("requirements")
     edited["requirements"][4]["origin"] = "explicit"
     row = service.save_requirements(idea_project, RequirementSet.model_validate(edited), user)
-    assert (row.version, row.generated_by, row.based_on) == (2, "user", {"idea": 1, "requirements": 1})
+    assert (row.version, row.generated_by, row.based_on) == (
+        2,
+        "user",
+        {"idea": 1, "clarifications": 0, "requirements": 1},
+    )
 
 
 # ── Clarifications ──────────────────────────────────────────────────────────
@@ -192,7 +216,9 @@ def test_answer_history_is_preserved_and_dismissal_is_recorded(service, idea_pro
     assert [a.answer for a in updated.answers] == ["first answer", "revised answer"]
     assert updated.latest_answer == "revised answer" and updated.status == "answered"
 
-    dismissed = service.dismiss_clarification(idea_project, qs[1].key, "Not relevant yet", user)
+    dismissed = service.dismiss_clarification(
+        idea_project, qs[1].key, "Not relevant yet", user, assumption="Covered by the default hosting plan"
+    )
     assert (dismissed.status, dismissed.dismissal_reason) == ("dismissed", "Not relevant yet")
 
 

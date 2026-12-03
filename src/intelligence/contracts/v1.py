@@ -20,7 +20,7 @@ from typing import Annotated, Final, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints, model_validator
 
-SCHEMA_VERSION = "1.0"
+SCHEMA_VERSION = "1.1"
 SPECIFICATION_CONTRACT: Final = "buildsphere.project-specification"
 
 # ── Primitive types ────────────────────────────────────────────────────────
@@ -33,6 +33,14 @@ Name = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max
 Priority = Literal["must", "should", "could", "wont"]
 Origin = Literal["explicit", "inferred", "recommendation"]
 Level = Literal["low", "medium", "high"]
+# Set by BuildSphere after generation, never accepted from model output (schema 1.1):
+#   quote_verified    - origin "explicit": the excerpt is a verbatim quote of user-authored text
+#                       and shares content words with the item (lexical support, not entailment)
+#   quote_unsupported - the model claimed "explicit" but the quote failed verification; relabeled "inferred"
+#   user_asserted     - a user saved the item as explicit through an edit
+#   not_applicable    - inferred or recommended items
+ProvenanceCheck = Literal["quote_verified", "quote_unsupported", "user_asserted", "not_applicable"]
+Excerpt = Annotated[str, StringConstraints(strip_whitespace=True, max_length=500)]
 
 
 RequirementId = Annotated[str, StringConstraints(pattern=r"^(FR|NFR|BR|CON)-\d{3,4}$")]
@@ -115,7 +123,8 @@ class Requirement(ContractModel):
     priority: Priority
     origin: Origin
     # For origin="explicit": a verbatim excerpt of the user's input it came from.
-    source_excerpt: Annotated[str, StringConstraints(strip_whitespace=True, max_length=500)] | None = None
+    source_excerpt: Excerpt | None = None
+    provenance_check: ProvenanceCheck | None = None
     # For inferred requirements and recommendations: why it was proposed.
     rationale: Annotated[str, StringConstraints(strip_whitespace=True, max_length=1000)] | None = None
     category: NfrCategory | None = None
@@ -141,6 +150,8 @@ class UserRole(ContractModel):
     name: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=100)]
     description: Text
     origin: Origin
+    source_excerpt: Excerpt | None = None
+    provenance_check: ProvenanceCheck | None = None
 
 
 class Feature(ContractModel):
@@ -149,6 +160,8 @@ class Feature(ContractModel):
     description: Text
     category: Literal["core", "supporting"]
     origin: Origin
+    source_excerpt: Excerpt | None = None
+    provenance_check: ProvenanceCheck | None = None
     requirement_ids: list[RequirementId] = Field(default_factory=list, max_length=50)
 
 
@@ -159,6 +172,8 @@ class UserStory(ContractModel):
     benefit: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=500)]
     priority: Priority
     origin: Origin
+    source_excerpt: Excerpt | None = None
+    provenance_check: ProvenanceCheck | None = None
     requirement_ids: list[RequirementId] = Field(default_factory=list, max_length=20)
     acceptance_criteria: list[
         Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=500)]
@@ -272,6 +287,8 @@ class ClarificationRecord(ContractModel):
     status: Literal["open", "answered", "dismissed"]
     answer: str | None = None
     dismissal_reason: str | None = None
+    # Recorded resolution when a blocking question is dismissed (schema 1.1).
+    assumption: str | None = None
 
 
 # ── Module D: SRS ──────────────────────────────────────────────────────────
@@ -684,6 +701,8 @@ class ProjectRef(ContractModel):
 
 class SourceIdea(ContractModel):
     revision: int = Field(ge=1)
+    # Number of clarification resolutions (answers + dismissals) incorporated (schema 1.1).
+    clarification_revision: int | None = Field(default=None, ge=0)
     idea: IdeaInput
 
 
