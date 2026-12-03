@@ -5,8 +5,8 @@ It is not meant to be another prompt-to-code generator: its purpose is to
 understand, plan, build, manage, validate, repair and deliver software
 through controlled, observable engineering workflows.
 
-This document is the agreed target architecture and phase plan. For what
-exists *today*, see the status table in the README.
+This document is the agreed target architecture and phase plan. Current,
+evidence-backed status: [`PHASE_STATUS.md`](PHASE_STATUS.md).
 
 ## The eight systems
 
@@ -52,8 +52,8 @@ permission limits and orchestrated by Boom.
 | Phase | Name | Status |
 |---|---|---|
 | 0 | Repository Audit | ✅ Completed |
-| 1 | Platform Integration and Security Hardening | 🔄 In progress |
-| 2 | BuildSphere Intelligence | Planned |
+| 1 | Platform Foundation, Security Hardening and initial Boom integration | ✅ Completed (deferred items listed below) |
+| 2 | BuildSphere Intelligence | ✅ Completed |
 | 3 | Boom Engine Hardening and Orchestration | Planned |
 | 4 | Agent Runtime | Planned |
 | 5 | Project Intelligence | Planned |
@@ -65,32 +65,23 @@ permission limits and orchestrated by Boom.
 | 11 | End-to-End Integration | Planned |
 | 12 | Production Hardening and BuildSphere Bench | Planned |
 
-> **Historical branch names.** The branches `phase-1-platform-foundation`
-> and `phase-2-boom-engine` come from the *earlier* development sequence.
-> `phase-2-boom-engine` contains Boom Engine work and is **not** this
-> roadmap's Phase 2 (BuildSphere Intelligence). Both branches are being
-> integrated as part of Phase 1 below; their history is preserved.
+> **Historical branch names.** The branches `phase-1-platform-foundation`,
+> `phase-1-boom-integration` and `phase-2-boom-engine` come from the
+> *earlier* development sequence. `phase-2-boom-engine` contains Boom Engine
+> work and is **not** this roadmap's Phase 2 (BuildSphere Intelligence). All
+> of them are integrated into `main` and preserved for history; development
+> now happens on `main` only (ADR-002).
 
-### Phase 1 — Platform Integration and Security Hardening
+### Phase 1 — Platform Foundation, Security Hardening and initial Boom integration ✅
 
-Goal: one verified, integrated foundation (platform + existing Boom
-Engine) with no known critical security defects.
+Delivered and integrated into `main` (details and evidence:
+[`../phases/PHASE_1_PLATFORM_FOUNDATION.md`](../phases/PHASE_1_PLATFORM_FOUNDATION.md)):
+platform data model and API, admin-role enforcement, fail-closed identity
+stub, path containment, LLM error-leakage fix, enum and migration fixes for
+PostgreSQL, Boom reliability fixes (crash-recovery bound, leases, SSE
+resume, per-run output), CI with PostgreSQL 16, docker-compose.
 
-Done so far (PR #1 and the Boom integration PR):
-
-- Code generator and self-healer path containment, with filesystem-level
-  regression tests (including symlink/junction escapes).
-- Raw LLM output removed from persisted/API-visible error messages.
-- Admin-role enforcement for project administration; the `X-User-Id` stub
-  fails closed in production.
-- Enum persistence fixed so the ORM works on migrated PostgreSQL (found by
-  running the production image against PostgreSQL 16).
-- Honest `/health`; test suite isolated from real databases, keys and
-  workspaces; CI with PostgreSQL 16.
-- Boom Engine reliability fixes (retry bound on crash recovery, lease
-  ownership/heartbeat, SSE resume) — see the Boom integration PR.
-
-Remaining before Phase 1 can close:
+**Deferred** (required before real users, Project Intelligence and Delivery):
 
 1. **Real authentication** replacing the `X-User-Id` stub (decision needed:
    OAuth/OIDC provider vs. first-party sessions/JWT).
@@ -98,19 +89,23 @@ Remaining before Phase 1 can close:
 3. **Credentials vault** (KMS/Vault-backed encryption, credential service
    and API) and the fix for the nullable-unique constraint on
    `platform_credentials`.
-4. Request-size limits and rate limiting on LLM-backed endpoints.
-5. docker-compose (API + worker + PostgreSQL) for local development.
-6. Restrict or remove the untyped `POST /platform/projects/{id}/jobs`.
+4. Request-size limits and rate limiting on the original AI and platform
+   endpoints (Intelligence already has a per-project generation budget).
+5. Restrict or remove the untyped `POST /platform/projects/{id}/jobs`.
 
-### Phase 2 — BuildSphere Intelligence
+### Phase 2 — BuildSphere Intelligence ✅
 
-Replace the single-provider, prompt-string LLM layer with provider
-adapters (migrating off the end-of-life `google-generativeai` SDK),
-structured/validated outputs, prompt versioning, prompt-injection
-defenses, and evaluation datasets; extend intent parsing into
-requirements, ambiguity detection and architecture inputs. The existing
-`LLMClient` interface, intent parser and plugin registry are the starting
-point; the hard-coded seven-plugin catalog becomes data.
+Delivered (details and evidence:
+[`../phases/PHASE_2_BUILDSPHERE_INTELLIGENCE.md`](../phases/PHASE_2_BUILDSPHERE_INTELLIGENCE.md)):
+provider-independent LLM layer on `google-genai`; idea intake, requirement
+extraction with verified provenance, ambiguity detection and clarification,
+versioned SRS, feasibility, technology recommendations, architecture
+specification; the versioned `ProjectSpecification` contract with readiness
+validation and Boom intake; `/v1` Intelligence API.
+
+Not in scope and still open: a UI (no frontend exists), evaluation
+datasets for output quality, prompt versioning, additional provider
+adapters, running Intelligence steps as Boom stages (Phase 3).
 
 ### Phase 3 — Boom Engine Hardening and Orchestration
 
@@ -147,9 +142,9 @@ no shell, network or arbitrary filesystem access.
 
 | System | Existing code | State |
 |---|---|---|
-| BuildSphere Intelligence | `src/llm/`, `src/intent_parser/`, `src/figma_classifier/`, `src/advisor/` | Partial (single provider, fixed catalog) |
+| BuildSphere Intelligence | `src/intelligence/`, `src/llm/` (plus the original `src/intent_parser/`, `src/figma_classifier/`, `src/advisor/`) | Implemented (Phase 2); Gemini adapter only |
 | Project Intelligence | — | Not implemented |
-| Boom Engine | `src/boom/` (historical `phase-2-boom-engine` branch) | Partial: working linear pipeline; validate stage is a stub |
+| Boom Engine | `src/boom/`, `src/boom/specification_intake.py` | Linear pipeline hardened in Phase 1; accepts Intelligence specifications via the contract; validate stage is a stub; planning from specifications is Phase 3 |
 | Agent Runtime | — | Not implemented |
 | Assembly Sandbox | `src/code_generator/` (templates only) | Not implemented |
 | Quality Guardian | `src/self_healer/build_runner.py` (existence checks) | Not implemented |
@@ -158,9 +153,10 @@ no shell, network or arbitrary filesystem access.
 
 ## Development workflow
 
-- One branch per phase or independently reviewable deliverable; pull
-  requests into `main`, merged only with explicit approval.
+- All work happens directly on `main` (ADR-002); no feature branches or
+  pull requests.
 - One Conventional Commit per coherent deliverable
   (`feat|fix|test|refactor|docs|chore|ci(scope): ...`), each with tests.
+- Run the full suite and quality gates locally before every push
+  (`CONTRIBUTING.md`); CI repeats them on PostgreSQL 16 and SQLite.
 - No force-pushes, history rewrites or squashing of existing history.
-- CI must pass (PostgreSQL 16 + SQLite) before review.
