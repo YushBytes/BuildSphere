@@ -10,7 +10,7 @@ from .mixins import TimestampMixin, UUIDPKMixin
 
 class Plugin(UUIDPKMixin, TimestampMixin, Base):
     """
-    A registered LaunchPad plugin definition (the platform's Plugin Registry).
+    A registered BuildSphere plugin definition (the platform's Plugin Registry).
 
     `manifest` holds the full plugin definition — db tables, UI components,
     API routes, env vars, etc — as JSON. In Phase 1 this is populated from

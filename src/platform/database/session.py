@@ -22,7 +22,7 @@ def get_engine() -> Engine:
         raise RuntimeError(
             "DATABASE_URL is not configured. Platform endpoints require a "
             "PostgreSQL connection string, e.g. "
-            "postgresql+psycopg2://user:password@localhost:5432/launchpad"
+            "postgresql+psycopg2://user:password@localhost:5432/buildsphere"
         )
 
     is_sqlite = settings.database_url.startswith("sqlite")

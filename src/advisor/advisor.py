@@ -46,7 +46,7 @@ def get_ai_advice(manifest, llm_client: Optional[LLMClient] = None):
     business_name = manifest.get("business_name", "your business")
     plugins       = manifest.get("plugins", [])
     prompt = (
-        f"You are a business advisor for LaunchPad AI.\n"
+        f"You are a business advisor for BuildSphere.\n"
         f"Founder is building: {business_name} ({business_type})\n"
         f"Selected plugins: {plugins}\n\n"
         f"Available plugins not yet selected:\n"

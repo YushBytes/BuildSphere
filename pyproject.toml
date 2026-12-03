@@ -1,7 +1,7 @@
 [project]
-name = "launchpad-ml"
+name = "buildsphere"
 version = "0.1.0"
-description = "LaunchPad AI - ML service (intent parsing, Figma classification, code generation)"
+description = "BuildSphere - AI-powered software engineering and delivery platform"
 requires-python = ">=3.12,<3.13"
 dependencies = [
     "fastapi==0.138.0",

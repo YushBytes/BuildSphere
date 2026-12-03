@@ -12,7 +12,7 @@ from fastapi import Header, HTTPException, status
 
 from src.config import get_settings
 
-logger = logging.getLogger("launchpad.auth")
+logger = logging.getLogger("buildsphere.auth")
 
 
 def require_api_key(x_api_key: str = Header(default="")) -> None:

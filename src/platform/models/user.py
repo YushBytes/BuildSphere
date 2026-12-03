@@ -10,7 +10,7 @@ from .mixins import TimestampMixin, UUIDPKMixin
 
 class User(UUIDPKMixin, TimestampMixin, Base):
     """
-    A LaunchPad platform user.
+    A BuildSphere platform user.
 
     Auth identity is deliberately loose in Phase 1: no login flow exists
     yet, so `hashed_password` is nullable and never populated by any Phase 1

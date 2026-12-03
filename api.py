@@ -19,11 +19,11 @@ from src.platform.api.router import platform_router
 from src.platform.api.error_handlers import register_exception_handlers
 
 settings = get_settings()
-logger   = logging.getLogger("launchpad.api")
+logger   = logging.getLogger("buildsphere.api")
 
 app = FastAPI(
-    title       = "LaunchPad AI - ML Service",
-    description = "The ML brain of LaunchPad AI, plus the LaunchPad platform foundation (Phase 1).",
+    title       = "BuildSphere API",
+    description = "BuildSphere: AI intelligence services (intent parsing, Figma classification, code generation, self-healing, advice) and the platform foundation.",
     version     = "1.0.0",
 )
 
@@ -85,7 +85,7 @@ def _internal_error(action: str, exc: Exception) -> HTTPException:
 
 @app.get("/")
 def root():
-    return {"service": "LaunchPad AI - ML Service", "version": "1.0.0", "status": "running"}
+    return {"service": "BuildSphere API", "version": "1.0.0", "status": "running"}
 
 def _database_check() -> str:
     """'not_configured' | 'ok' | 'error' — a real round trip, not an assumption."""
@@ -117,7 +117,7 @@ def health():
     degraded = (not llm_configured) or database == "error"
     return {
         "status": "degraded" if degraded else "healthy",
-        "service": "LaunchPad ML",
+        "service": "BuildSphere API",
         "checks": {
             "llm_api_key_configured": llm_configured,
             "database": database,

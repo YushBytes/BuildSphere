@@ -17,7 +17,7 @@ def _make_component_content(component_name):
         "",
         "import { useState } from 'react'",
         "",
-        "// Auto-healed by LaunchPad AI Self-Healer",
+        "// Auto-healed by BuildSphere Self-Healer",
         f"export default function {component_name}() {{",
         "  const [data, setData] = useState([])",
         "",
@@ -25,7 +25,7 @@ def _make_component_content(component_name):
         '    <div className="p-4">',
         f'      <h2 className="text-xl font-semibold mb-4">{component_name}</h2>',
         '      <p className="text-gray-500">',
-        "        This component was auto-restored by the LaunchPad self-healer.",
+        "        This component was auto-restored by the BuildSphere self-healer.",
         "      </p>",
         "    </div>",
         "  )",
@@ -78,7 +78,7 @@ def _local_fix(error_log, project_dir, parsed):
     # Fix 3: Missing env example
     if "MISSING: .env.example" in error_log:
         content = "\n".join([
-            "# Auto-restored by LaunchPad AI Self-Healer",
+            "# Auto-restored by BuildSphere Self-Healer",
             'DATABASE_URL="postgresql://user:password@localhost:5432/myapp"',
             'GOOGLE_CLIENT_ID="your_google_client_id"',
             'GOOGLE_CLIENT_SECRET="your_google_client_secret"',

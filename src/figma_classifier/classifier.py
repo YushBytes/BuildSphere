@@ -23,7 +23,7 @@ class TagResult(BaseModel):
 
 
 # ── System prompt ──────────────────────────────────────────────
-SYSTEM_PROMPT = """You are the Figma Tag Classifier for LaunchPad AI.
+SYSTEM_PROMPT = """You are the Figma Tag Classifier for BuildSphere.
 
 Your job: read a Figma layer tag name and return a JSON object describing
 exactly what React component to build and what backend it connects to.

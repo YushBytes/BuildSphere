@@ -49,8 +49,8 @@ def _normalize_plugins(plugins: List[str]) -> List[str]:
 
 
 # ── System prompt ──────────────────────────────────────────────────────────────
-SYSTEM_PROMPT = """You are an expert business analyst for LaunchPad AI.
-LaunchPad is a platform that auto-builds web applications for non-technical entrepreneurs.
+SYSTEM_PROMPT = """You are an expert business analyst for BuildSphere.
+BuildSphere is a platform that auto-builds web applications for non-technical entrepreneurs.
 
 Your job: read a user's business description and return a structured JSON plugin manifest.
 

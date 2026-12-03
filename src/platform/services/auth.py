@@ -5,7 +5,7 @@ User identity abstraction for the platform API — NOT end-user authentication.
 IMPORTANT DISTINCTION (read before wiring this into anything real)
 --------------------------------------------------------------------------
 Phase 0's `X-API-Key` header (src/auth.py) is SERVICE-level authentication:
-it answers "is this caller allowed to talk to the LaunchPad ML/platform
+it answers "is this caller allowed to talk to the BuildSphere API/platform
 service at all?" It stays in place, unchanged, in front of every endpoint
 below — see api.py and src/platform/api/router.py.
 
