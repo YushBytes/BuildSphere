@@ -106,6 +106,17 @@ class RunExecutor:
         if recovered:
             emit(db, run=run, stage=stage, event_type=EventType.STAGE_RECOVERED,
                  payload={"attempt_count": stage.attempt_count})
+            if stage.attempt_count >= stage.max_attempts:
+                # Every allowed attempt already started and none finished —
+                # the worker died mid-stage each time. Executing again could
+                # crash the next worker the same way, forever, so fail the
+                # stage without running it.
+                self._handle_stage_failure(db, run, stage, StageExecutionError(
+                    f"Stage {stage.name.value!r} was interrupted on all {stage.max_attempts} attempt(s) "
+                    "(worker crash or lost lease); not retrying.",
+                    retryable=False,
+                ))
+                return
 
         stage.input = stage_impl.build_input(run, stages_by_name)
         stage.status = StageStatus.RUNNING

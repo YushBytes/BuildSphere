@@ -301,10 +301,13 @@ def test_crash_recovery_resumes_a_stage_left_running(db: Session, project, user,
 
 
 def test_crash_recovery_respects_max_attempts(db: Session, project, user, registered_plugins, monkeypatch):
-    def always_fails(description):
-        raise ValueError("still broken")
+    calls = []
 
-    monkeypatch.setattr(intent_stage_module, "parse_intent", always_fails)
+    def must_not_run(description):
+        calls.append(description)
+        raise AssertionError("an exhausted stage must not be executed again")
+
+    monkeypatch.setattr(intent_stage_module, "parse_intent", must_not_run)
     run = _create_run(db, project, user)
 
     intent_stage = stages_repo.get_by_run_and_name(db, run_id=run.id, name=StageName.INTENT)
@@ -318,7 +321,40 @@ def test_crash_recovery_respects_max_attempts(db: Session, project, user, regist
     assert run.status == BoomRunStatus.FAILED
     intent_stage = stages_repo.get_by_run_and_name(db, run_id=run.id, name=StageName.INTENT)
     assert intent_stage.status == StageStatus.FAILED
-    assert intent_stage.attempt_count == intent_stage.max_attempts + 1  # one final, doomed attempt
+    assert intent_stage.attempt_count == intent_stage.max_attempts  # never exceeded
+    assert calls == []
+    assert "interrupted on all" in intent_stage.error
+
+
+def test_stage_that_kills_the_worker_is_bounded_by_max_attempts(
+    db: Session, project, user, registered_plugins, monkeypatch
+):
+    """Simulates a stage that takes the worker process down (not a Python exception it can catch)."""
+    class WorkerDied(BaseException):
+        pass
+
+    calls = []
+
+    def kills_worker(description):
+        calls.append(description)
+        raise WorkerDied()
+
+    monkeypatch.setattr(intent_stage_module, "parse_intent", kills_worker)
+    run = _create_run(db, project, user)
+
+    for _ in range(10):  # far more "worker restarts" than max_attempts
+        db.refresh(run)
+        if run.status == BoomRunStatus.FAILED:
+            break
+        try:
+            RunExecutor(clock=AdvancingClock()).run_to_completion(db, run)
+        except WorkerDied:
+            db.rollback()
+
+    intent_stage = stages_repo.get_by_run_and_name(db, run_id=run.id, name=StageName.INTENT)
+    assert run.status == BoomRunStatus.FAILED
+    assert len(calls) == intent_stage.max_attempts
+    assert intent_stage.attempt_count == intent_stage.max_attempts
 
 
 # ── Idempotency ──────────────────────────────────────────────────────────
