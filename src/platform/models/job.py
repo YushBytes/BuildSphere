@@ -5,7 +5,7 @@ from sqlalchemy import DateTime, Enum, ForeignKey, JSON, String
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from src.platform.database.base import Base
-from .enums import JobStatus
+from .enums import JobStatus, enum_values
 from .mixins import TimestampMixin, UUIDPKMixin
 
 
@@ -26,7 +26,7 @@ class Job(UUIDPKMixin, TimestampMixin, Base):
     )
     type: Mapped[str] = mapped_column(String(100), nullable=False, index=True)
     status: Mapped[JobStatus] = mapped_column(
-        Enum(JobStatus, name="job_status"), default=JobStatus.QUEUED, nullable=False, index=True
+        Enum(JobStatus, name="job_status", values_callable=enum_values), default=JobStatus.QUEUED, nullable=False, index=True
     )
     input: Mapped[dict] = mapped_column(JSON, default=dict, nullable=False)
     result: Mapped[Optional[dict]] = mapped_column(JSON, nullable=True)

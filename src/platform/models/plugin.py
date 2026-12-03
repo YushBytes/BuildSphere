@@ -4,7 +4,7 @@ from sqlalchemy import Enum, JSON, String, Text
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from src.platform.database.base import Base
-from .enums import PluginStatus
+from .enums import PluginStatus, enum_values
 from .mixins import TimestampMixin, UUIDPKMixin
 
 
@@ -30,7 +30,7 @@ class Plugin(UUIDPKMixin, TimestampMixin, Base):
     version: Mapped[str] = mapped_column(String(50), default="1.0.0", nullable=False)
     category: Mapped[str] = mapped_column(String(100), default="general", nullable=False)
     status: Mapped[PluginStatus] = mapped_column(
-        Enum(PluginStatus, name="plugin_status"), default=PluginStatus.ACTIVE, nullable=False
+        Enum(PluginStatus, name="plugin_status", values_callable=enum_values), default=PluginStatus.ACTIVE, nullable=False
     )
     manifest: Mapped[dict] = mapped_column(JSON, default=dict, nullable=False)
 

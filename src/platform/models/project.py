@@ -5,7 +5,7 @@ from sqlalchemy import DateTime, Enum, ForeignKey, String, Text, UniqueConstrain
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from src.platform.database.base import Base
-from .enums import ProjectStatus
+from .enums import ProjectStatus, enum_values
 from .mixins import TimestampMixin, UUIDPKMixin
 
 
@@ -22,7 +22,7 @@ class Project(UUIDPKMixin, TimestampMixin, Base):
     slug: Mapped[str] = mapped_column(String(200), nullable=False, index=True)
     description: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
     status: Mapped[ProjectStatus] = mapped_column(
-        Enum(ProjectStatus, name="project_status"), default=ProjectStatus.DRAFT, nullable=False
+        Enum(ProjectStatus, name="project_status", values_callable=enum_values), default=ProjectStatus.DRAFT, nullable=False
     )
     # Soft-archive marker, independent of lifecycle `status` — an archived
     # project keeps whatever status it had when archived.

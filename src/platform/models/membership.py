@@ -4,7 +4,7 @@ from sqlalchemy import DateTime, Enum, ForeignKey, UniqueConstraint
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from src.platform.database.base import Base
-from .enums import MembershipRole
+from .enums import MembershipRole, enum_values
 from .mixins import UUIDPKMixin
 
 
@@ -23,7 +23,7 @@ class OrganizationMembership(UUIDPKMixin, Base):
         ForeignKey("platform_users.id", ondelete="CASCADE"), nullable=False, index=True
     )
     role: Mapped[MembershipRole] = mapped_column(
-        Enum(MembershipRole, name="membership_role"), default=MembershipRole.MEMBER, nullable=False
+        Enum(MembershipRole, name="membership_role", values_callable=enum_values), default=MembershipRole.MEMBER, nullable=False
     )
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), default=lambda: datetime.now(timezone.utc), nullable=False

@@ -4,7 +4,7 @@ from sqlalchemy import Enum, ForeignKey, JSON, String, UniqueConstraint
 from sqlalchemy.orm import Mapped, mapped_column
 
 from src.platform.database.base import Base
-from .enums import CredentialType
+from .enums import CredentialType, enum_values
 from .mixins import TimestampMixin, UUIDPKMixin
 
 
@@ -40,7 +40,7 @@ class Credential(UUIDPKMixin, TimestampMixin, Base):
     )
     provider: Mapped[str] = mapped_column(String(100), nullable=False)
     credential_type: Mapped[CredentialType] = mapped_column(
-        Enum(CredentialType, name="credential_type"), nullable=False
+        Enum(CredentialType, name="credential_type", values_callable=enum_values), nullable=False
     )
     # Pointer into a future secrets manager. Never a raw secret value.
     secret_ref: Mapped[Optional[str]] = mapped_column(String(500), nullable=True)

@@ -52,3 +52,13 @@ class JobStatus(str, enum.Enum):
     SUCCEEDED = "succeeded"
     FAILED = "failed"
     CANCELLED = "cancelled"
+
+
+def enum_values(enum_cls) -> list:
+    """
+    `values_callable` for SQLAlchemy Enum columns: persist each member's
+    VALUE ("active"), which is what the Alembic migrations define for the
+    PostgreSQL enum types — not SQLAlchemy's default, the member NAME
+    ("ACTIVE"). See tests/platform/test_migrated_schema.py.
+    """
+    return [member.value for member in enum_cls]

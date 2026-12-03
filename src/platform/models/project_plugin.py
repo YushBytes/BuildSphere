@@ -2,7 +2,7 @@ from sqlalchemy import Enum, ForeignKey, JSON, String, UniqueConstraint
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from src.platform.database.base import Base
-from .enums import ProjectPluginStatus
+from .enums import ProjectPluginStatus, enum_values
 from .mixins import TimestampMixin, UUIDPKMixin
 
 
@@ -23,7 +23,7 @@ class ProjectPlugin(UUIDPKMixin, TimestampMixin, Base):
     version: Mapped[str] = mapped_column(String(50), nullable=False)
     configuration: Mapped[dict] = mapped_column(JSON, default=dict, nullable=False)
     status: Mapped[ProjectPluginStatus] = mapped_column(
-        Enum(ProjectPluginStatus, name="project_plugin_status"),
+        Enum(ProjectPluginStatus, name="project_plugin_status", values_callable=enum_values),
         default=ProjectPluginStatus.ENABLED,
         nullable=False,
     )

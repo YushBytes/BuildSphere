@@ -4,7 +4,7 @@ from sqlalchemy import Enum, String
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from src.platform.database.base import Base
-from .enums import UserStatus
+from .enums import UserStatus, enum_values
 from .mixins import TimestampMixin, UUIDPKMixin
 
 
@@ -24,7 +24,7 @@ class User(UUIDPKMixin, TimestampMixin, Base):
     email: Mapped[str] = mapped_column(String(320), unique=True, index=True, nullable=False)
     name: Mapped[str] = mapped_column(String(200), nullable=False)
     status: Mapped[UserStatus] = mapped_column(
-        Enum(UserStatus, name="user_status"), default=UserStatus.ACTIVE, nullable=False
+        Enum(UserStatus, name="user_status", values_callable=enum_values), default=UserStatus.ACTIVE, nullable=False
     )
 
     # Never set by any Phase 1 endpoint — reserved for a future password-auth path.
