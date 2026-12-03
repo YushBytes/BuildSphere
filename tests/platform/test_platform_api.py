@@ -220,68 +220,44 @@ def test_enable_and_disable_plugin_via_api(client, db):
     assert len(r4.json()) == 0
 
 
-# ── Jobs ─────────────────────────────────────────────────────────────
-def test_create_and_retrieve_job(client):
-    user_id = _create_user(client)
-    org = _create_org(client, user_id)
+# ── Jobs (read-only history; creation retired in Phase 3) ────────────
+def _project_with_job(client, user_id, org_name="Acme"):
+    from src.platform.database import get_session_factory
+    from src.platform.repositories import jobs as jobs_repo
+
+    org = _create_org(client, user_id, org_name)
     project = client.post(
         f"/platform/organizations/{org['id']}/projects", json={"name": "Site"}, headers=auth(user_id)
     ).json()
-
-    r = client.post(
-        f"/platform/projects/{project['id']}/jobs",
-        json={"type": "custom", "input": {"x": 1}}, headers=auth(user_id),
-    )
-    assert r.status_code == 201
-    job = r.json()
-    assert job["status"] == "queued"
-
-    r2 = client.get(f"/platform/jobs/{job['id']}", headers=auth(user_id))
-    assert r2.status_code == 200
-
-    r3 = client.get(f"/platform/projects/{project['id']}/jobs", headers=auth(user_id))
-    assert len(r3.json()) == 1
+    session = get_session_factory()()
+    try:
+        job = jobs_repo.create(session, project_id=project["id"], type_="boom_run", input_={"x": 1})
+        session.commit()
+        return project, job.id
+    finally:
+        session.close()
 
 
-def test_intent_endpoint_runs_parser_and_records_job(client, monkeypatch):
+def test_job_history_is_readable(client):
     user_id = _create_user(client)
-    org = _create_org(client, user_id)
-    project = client.post(
-        f"/platform/organizations/{org['id']}/projects", json={"name": "Site"}, headers=auth(user_id)
-    ).json()
+    project, job_id = _project_with_job(client, user_id)
+    assert client.get(f"/platform/jobs/{job_id}", headers=auth(user_id)).json()["status"] == "queued"
+    assert len(client.get(f"/platform/projects/{project['id']}/jobs", headers=auth(user_id)).json()) == 1
 
-    import src.platform.services.intent as intent_module
-    monkeypatch.setattr(
-        intent_module, "parse_intent",
-        lambda description: {
-            "business_type": "gym", "business_name": "IronWorks", "plugins": ["google_auth"],
-            "db_tables": ["users"], "ui_components": [], "api_routes": [], "env_vars": [],
-        },
-    )
 
-    r = client.post(
-        f"/platform/projects/{project['id']}/intent",
-        json={"description": "a gym website"}, headers=auth(user_id),
-    )
-    assert r.status_code == 200
-    job = r.json()
-    assert job["status"] == "succeeded"
-    assert job["result"]["business_type"] == "gym"
+def test_creating_arbitrary_jobs_and_sync_intent_are_gone(client):
+    user_id = _create_user(client)
+    project, _ = _project_with_job(client, user_id)
+    for path, body in (("jobs", {"type": "custom", "input": {}}), ("intent", {"description": "a gym"})):
+        r = client.post(f"/platform/projects/{project['id']}/{path}", json=body, headers=auth(user_id))
+        assert r.status_code == 410 and r.json()["code"] == "endpoint_retired"
 
 
 def test_job_access_denied_across_organizations(client):
     owner_id = _create_user(client, "owner4@example.com")
     stranger_id = _create_user(client, "stranger4@example.com")
-    org = _create_org(client, owner_id, "Acme4")
-    project = client.post(
-        f"/platform/organizations/{org['id']}/projects", json={"name": "Site"}, headers=auth(owner_id)
-    ).json()
-    job = client.post(
-        f"/platform/projects/{project['id']}/jobs", json={"type": "custom", "input": {}}, headers=auth(owner_id)
-    ).json()
-
-    r = client.get(f"/platform/jobs/{job['id']}", headers=auth(stranger_id))
-    assert r.status_code == 403
+    _, job_id = _project_with_job(client, owner_id, "Acme4")
+    assert client.get(f"/platform/jobs/{job_id}", headers=auth(stranger_id)).status_code == 403
 
 
 # ── Audit logs ───────────────────────────────────────────────────────

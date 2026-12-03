@@ -53,13 +53,8 @@ class Settings:
     # Filesystem containment for generated / healed projects
     workspace_root: Path = PROJECT_ROOT / "outputs"
 
-    # Input validation limits
-    max_description_length: int = 2000
-    max_tag_length: int = 200
-    max_tags_count: int = 50
-
-    # Self-healer / build runner
-    build_timeout_seconds: int = 60
+    # Largest accepted request body (413 above this).
+    max_request_bytes: int = 1_048_576
 
     # Platform database (SQLAlchemy connection URL, e.g. postgresql+psycopg2://...)
     database_url: str = ""
@@ -99,11 +94,8 @@ def get_settings() -> Settings:
             os.getenv("CORS_ALLOWED_ORIGINS", "http://localhost:3000")
         ),
         workspace_root=workspace_root,
-        max_description_length=int(os.getenv("MAX_DESCRIPTION_LENGTH", "2000")),
-        max_tag_length=int(os.getenv("MAX_TAG_LENGTH", "200")),
-        max_tags_count=int(os.getenv("MAX_TAGS_COUNT", "50")),
-        build_timeout_seconds=int(os.getenv("BUILD_TIMEOUT_SECONDS", "60")),
         database_url=os.getenv("DATABASE_URL", ""),
+        max_request_bytes=int(os.getenv("MAX_REQUEST_BYTES", "1048576")),
         allow_dev_identity_header=os.getenv(
             "ALLOW_DEV_IDENTITY_HEADER", dev_header_default
         ).strip().lower() in ("1", "true", "yes"),

@@ -1,12 +1,12 @@
 """
 Converts the existing PLUGIN_BLUEPRINTS product knowledge (Phase 0 asset,
-untouched — see src/intent_parser/blueprints.py) into the platform's
+now src/platform/registry/catalog.py) into the platform's
 PluginDefinition shape, so the Plugin Registry has one source of truth
 instead of a second hand-maintained catalog.
 """
 from typing import Dict, List
 
-from src.intent_parser.blueprints import PLUGIN_BLUEPRINTS
+from .catalog import PLUGIN_BLUEPRINTS
 from .schemas import PluginDefinition
 
 # Lightweight categorization for the known blueprint catalog. Anything not

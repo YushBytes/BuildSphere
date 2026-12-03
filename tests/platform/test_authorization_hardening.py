@@ -68,8 +68,7 @@ def test_member_keeps_read_and_work_access(client, db, organization, project, ot
     _join(db, organization, other_user, MembershipRole.MEMBER)
     assert client.get(f"/platform/projects/{project.id}", headers=auth(other_user.id)).status_code == 200
     assert client.get(f"/platform/projects/{project.id}/plugins", headers=auth(other_user.id)).status_code == 200
-    r = client.post(f"/platform/projects/{project.id}/jobs", json={"type": "noop"}, headers=auth(other_user.id))
-    assert r.status_code == 201
+    assert client.get(f"/platform/projects/{project.id}/jobs", headers=auth(other_user.id)).status_code == 200
 
 
 def test_non_member_still_forbidden_from_admin_actions(client, project, other_user):

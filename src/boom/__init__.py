@@ -1,12 +1,12 @@
 """
 The Boom orchestration engine.
 
-Turns a user's business intent into a durable, observable execution run by
-chaining the existing AI/ML sub-service (intent parser, Figma classifier,
-code generator) through discrete, retryable, persisted stages.
+Phase 3 replaced the original fixed four-stage LaunchPad pipeline with a
+durable task engine (src/boom/engine): registered, versioned workflows of
+tasks with dependencies, task-level leases and fencing, bounded retries,
+deadlines, durable cancellation and ordered events.
 
-Phase 2 wires exactly four stages — intent, figma, generate, validate(stub)
-— and explicitly does NOT provision real services, run a real build
-sandbox, self-heal, or deploy anything. See docs/architecture/boom-engine.md for the full
-architecture and known limitations.
+src/boom/models, repositories and schemas keep the legacy run tables
+readable as history; nothing writes them any more. Boom imports only the
+public Intelligence contract package. See docs/architecture/boom-engine.md.
 """

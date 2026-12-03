@@ -1,13 +1,15 @@
 """
 Filesystem containment helpers.
 
-Every write of a generated or healed project file must resolve its target
-through `contained_path()` (or, for a client-supplied project directory
-name, `safe_join()`), so that user- or LLM-influenced strings can never
-place a file outside the directory it belongs to. The code generator
-(src/code_generator/file_writer.py) and the self-healer
-(src/self_healer/healer.py) both enforce this — see tests/test_security.py
-and tests/test_code_generation.py for the filesystem-level regression tests.
+Every file BuildSphere writes or reads from the workspace on behalf of a
+tenant must resolve its target through `contained_path()` (or, for a single
+validated directory name, `safe_join()`), so user- or LLM-influenced strings
+can never address a file outside the directory it belongs to. Tenant
+workspaces are keyed by trusted identifiers (src/platform/workspace.py).
+
+Containment is defence in depth, not an execution sandbox: it does not make
+running untrusted code safe (see docs/security/SECURITY_OVERVIEW.md).
+Regression tests: tests/test_path_containment.py, tests/test_security.py.
 """
 import re
 from pathlib import Path, PurePosixPath, PureWindowsPath

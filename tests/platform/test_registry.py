@@ -1,4 +1,4 @@
-from src.intent_parser.blueprints import PLUGIN_BLUEPRINTS
+from src.platform.registry.catalog import PLUGIN_BLUEPRINTS
 from src.platform.registry import load_plugin_definitions
 from src.platform.services.plugins import sync_registry
 from src.platform.repositories import plugins as plugins_repo

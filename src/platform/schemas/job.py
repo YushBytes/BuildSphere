@@ -1,17 +1,11 @@
 from datetime import datetime
 from typing import Any, Dict, Optional
 
-from pydantic import BaseModel, ConfigDict, StringConstraints
-from typing import Annotated
+from pydantic import BaseModel, ConfigDict
 
 from src.platform.models.enums import JobStatus
 
-JobTypeStr = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=100)]
 
-
-class JobCreate(BaseModel):
-    type: JobTypeStr
-    input: Dict[str, Any] = {}
 
 
 class JobRead(BaseModel):
@@ -28,6 +22,3 @@ class JobRead(BaseModel):
     started_at: Optional[datetime]
     completed_at: Optional[datetime]
 
-
-class IntentParseRequest(BaseModel):
-    description: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=2000)]

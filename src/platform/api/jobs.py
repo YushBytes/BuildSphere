@@ -1,27 +1,25 @@
-from typing import List
+"""
+Job records (read-only history).
+
+Creating arbitrary jobs and the synchronous intent-parse job were retired in
+Phase 3: work is now submitted as Boom runs of registered workflows, never
+as free-form job types without a handler.
+"""
 
 from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session
 
-from src.platform.models import Job, Project, User
-from src.platform.schemas.job import IntentParseRequest, JobCreate, JobRead
-from src.platform.services import intent as intent_service
+from src.platform.models import Job, Project
+from src.platform.schemas.job import JobRead
 from src.platform.services import jobs as jobs_service
-from src.platform.services.auth import get_current_user
+
 from .deps import get_authorized_project, get_db, get_job_with_access
+from .retired import BRIEF_RUNS, gone
 
 router = APIRouter(tags=["platform-jobs"])
 
 
-@router.post("/platform/projects/{project_id}/jobs", response_model=JobRead, status_code=201)
-def create_job(
-    payload: JobCreate, db: Session = Depends(get_db),
-    project: Project = Depends(get_authorized_project), current_user: User = Depends(get_current_user),
-):
-    return jobs_service.create_job(db, project=project, type_=payload.type, input_=payload.input, actor=current_user)
-
-
-@router.get("/platform/projects/{project_id}/jobs", response_model=List[JobRead])
+@router.get("/platform/projects/{project_id}/jobs", response_model=list[JobRead])
 def list_jobs(db: Session = Depends(get_db), project: Project = Depends(get_authorized_project)):
     return jobs_service.list_jobs(db, project)
 
@@ -31,14 +29,11 @@ def get_job(job: Job = Depends(get_job_with_access)):
     return job
 
 
-@router.post("/platform/projects/{project_id}/intent", response_model=JobRead)
-def parse_project_intent(
-    payload: IntentParseRequest, db: Session = Depends(get_db),
-    project: Project = Depends(get_authorized_project), current_user: User = Depends(get_current_user),
-):
-    """
-    Runs the existing intent parser against `description` synchronously and
-    records the result as a completed Job — the data contract a future
-    async Boom-engine worker will reuse. See src/platform/services/intent.py.
-    """
-    return intent_service.run_intent_parse(db, project=project, description=payload.description, actor=current_user)
+@router.post("/platform/projects/{project_id}/jobs", include_in_schema=False)
+def create_job_retired():
+    return gone("Creating arbitrary jobs", "POST /v1/projects/{project_id}/runs (registered workflows only)")
+
+
+@router.post("/platform/projects/{project_id}/intent", include_in_schema=False)
+def parse_project_intent_retired():
+    return gone("Synchronous intent parsing", BRIEF_RUNS)
