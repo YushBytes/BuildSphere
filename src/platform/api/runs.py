@@ -7,9 +7,9 @@ runs_service.py); stage execution happens out-of-band in the Boom worker
 """
 import json
 import time
-from typing import List
+from typing import List, Optional
 
-from fastapi import APIRouter, Depends, Response, status
+from fastapi import APIRouter, Depends, Header, Query, Response, status
 from fastapi.responses import StreamingResponse
 from sqlalchemy.orm import Session
 
@@ -73,12 +73,25 @@ def _sse_line(event_id: str, seq: int, event_type: str, payload: dict) -> str:
     return f"id: {seq}\nevent: {event_type}\ndata: {json.dumps(payload)}\n\n"
 
 
+def _resume_cursor(after: int, last_event_id: Optional[str]) -> int:
+    """The higher of `?after=` and a numeric `Last-Event-ID` (sent by EventSource on reconnect)."""
+    cursor = after
+    if last_event_id is not None and last_event_id.strip().isdigit():
+        cursor = max(cursor, int(last_event_id.strip()))
+    return cursor
+
+
 @router.get("/platform/projects/{project_id}/runs/{run_id}/events")
-def stream_run_events(db: Session = Depends(get_db), run: BoomRun = Depends(get_run_with_access)):
+def stream_run_events(
+    db: Session = Depends(get_db), run: BoomRun = Depends(get_run_with_access),
+    after: int = Query(0, ge=0, description="Only stream events with seq greater than this."),
+    last_event_id: Optional[str] = Header(None, alias="Last-Event-ID"),
+):
     run_id = run.id
+    start_seq = _resume_cursor(after, last_event_id)
 
     def _event_stream():
-        last_seq = 0
+        last_seq = start_seq
         iterations = 0
         while True:
             pending = events_repo.list_for_run(db, run_id, after_seq=last_seq)

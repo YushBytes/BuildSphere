@@ -219,6 +219,50 @@ def test_events_stream_returns_full_persisted_history(client, db, monkeypatch):
         assert forbidden not in body.lower()
 
 
+def _event_seqs(body: str):
+    return [int(line[4:]) for line in body.splitlines() if line.startswith("id: ")]
+
+
+def _finished_run(client, db, monkeypatch):
+    sync_registry(db)
+    _patch_happy_path(monkeypatch)
+    user_id = _create_user(client)
+    org = _create_org(client, user_id)
+    project = _create_project(client, user_id, org["id"])
+    run = client.post(
+        f"/platform/projects/{project['id']}/runs", json={"description": "a gym app"}, headers=auth(user_id)
+    ).json()
+    RunExecutor().run_to_completion(db, db.get(BoomRun, run["id"]))
+    return user_id, f"/platform/projects/{project['id']}/runs/{run['id']}/events"
+
+
+def test_events_stream_resumes_after_cursor(client, db, monkeypatch):
+    user_id, url = _finished_run(client, db, monkeypatch)
+    full = [s for s in _event_seqs(client.get(url, headers=auth(user_id)).text)]
+    persisted = full[:-1]  # last id line belongs to STREAM_END (repeats the last seq)
+    cursor = persisted[2]
+
+    resumed = client.get(f"{url}?after={cursor}", headers=auth(user_id)).text
+    resumed_seqs = _event_seqs(resumed)[:-1]
+    assert resumed_seqs == [s for s in persisted if s > cursor]
+    assert "RUN_CREATED" not in resumed
+    assert "STREAM_END" in resumed
+
+
+def test_events_stream_honors_last_event_id_header(client, db, monkeypatch):
+    user_id, url = _finished_run(client, db, monkeypatch)
+    persisted = _event_seqs(client.get(url, headers=auth(user_id)).text)[:-1]
+    cursor = persisted[-2]
+
+    resumed = client.get(url, headers={**auth(user_id), "Last-Event-ID": str(cursor)}).text
+    assert _event_seqs(resumed)[:-1] == [persisted[-1]]
+
+
+def test_events_stream_rejects_negative_cursor(client, db, monkeypatch):
+    user_id, url = _finished_run(client, db, monkeypatch)
+    assert client.get(f"{url}?after=-1", headers=auth(user_id)).status_code == 422
+
+
 def test_events_stream_denies_cross_project_access(client, db, monkeypatch):
     sync_registry(db)
     _patch_happy_path(monkeypatch)
