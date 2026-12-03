@@ -374,6 +374,10 @@ def decide_approval(
         raise NotFoundError(f"Approval {approval_id} not found.")
     if approval.status != "pending":
         return _error(409, "approval_not_pending", f"This approval is already {approval.status}.")
+    task = db.get(Task, approval.task_id)
+    if task is None or task.status not in (S.WAITING_APPROVAL, *S.IN_FLIGHT):
+        # Cancelled or finished executions cannot be authorized after the fact.
+        return _error(409, "execution_not_waiting", "The execution is no longer waiting for this approval.")
     if payload.operation_sha256 != approval.operation_sha256:
         return _error(409, "operation_mismatch", "The hash does not match the operation awaiting approval.")
     now = datetime.now(UTC)

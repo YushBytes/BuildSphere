@@ -405,3 +405,41 @@ def test_secrets_never_reach_prompts_actions_events_or_results(client, wired, pr
     events = json.dumps([e.payload for e in db.query(WorkflowEvent).filter_by(run_id=execution.run_id)])
     assert secret not in stored and secret not in events
     assert "reasoning" not in json.dumps(result).lower()
+
+
+def test_approvals_cannot_be_decided_after_cancellation_or_expiry(client, wired, approved, project, user, db):
+    from datetime import UTC, datetime, timedelta
+
+    from src.agents.models import AgentApproval
+
+    proposal = {"title": "t", "changes": [{"kind": "risk_note", "description": "d"}]}
+    base = f"/v1/projects/{project.id}"
+    for scenario in ("cancelled", "expired"):
+        wired.scripts["engineering_planner"] = [call("plan.propose_changes", **proposal)]
+        r = _submit(client, project, user, {"agent_id": "engineering_planner", "snapshot_version": approved["version"]})
+        run_id, execution_id = r.json()["run_id"], r.json()["execution_id"]
+        assert run_until_settled(_registry(), run_id) == "waiting_approval"
+        [pending] = client.get(f"{base}/agent-executions/{execution_id}/approvals", headers=auth(user.id)).json()[
+            "items"
+        ]
+        if scenario == "cancelled":
+            assert client.post(f"{base}/runs/{run_id}/cancel", headers=auth(user.id)).status_code == 200
+            expected = "execution_not_waiting"
+        else:
+            db.execute(
+                AgentApproval.__table__.update()
+                .where(AgentApproval.id == pending["id"])
+                .values(expires_at=datetime.now(UTC) - timedelta(seconds=1))
+            )
+            db.commit()
+            expected = "approval_expired"
+        r = client.post(
+            f"{base}/agent-approvals/{pending['id']}/decision",
+            headers=auth(user.id),
+            json={"decision": "approved", "operation_sha256": pending["operation_sha256"]},
+        )
+        assert (r.status_code, r.json()["code"]) == (409, expected), scenario
+        if scenario == "expired":
+            run_until_settled(_registry(), run_id)
+            actions = client.get(f"{base}/agent-executions/{execution_id}/actions", headers=auth(user.id)).json()
+            assert actions["items"][0]["error_code"] == "APPROVAL_EXPIRED"  # never executed
