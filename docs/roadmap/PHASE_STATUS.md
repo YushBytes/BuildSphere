@@ -8,7 +8,7 @@ _Last updated: 2026-12-03._
 | 1 | Platform Foundation, Security Hardening and initial Boom integration | ✅ Completed, with deferred items | [`PHASE_1_PLATFORM_FOUNDATION.md`](../phases/PHASE_1_PLATFORM_FOUNDATION.md) |
 | 2 | BuildSphere Intelligence | ✅ Completed | [`PHASE_2_BUILDSPHERE_INTELLIGENCE.md`](../phases/PHASE_2_BUILDSPHERE_INTELLIGENCE.md) |
 | 3 | Boom Engine Hardening and Orchestration | ✅ Completed, with deferred items | [`PHASE_3_BOOM_ENGINE_ORCHESTRATION.md`](../phases/PHASE_3_BOOM_ENGINE_ORCHESTRATION.md) |
-| 4 | Agent Runtime | Not started | — |
+| 4 | Agent Runtime | ✅ Completed, with deferred items | [`PHASE_4_AGENT_RUNTIME.md`](../phases/PHASE_4_AGENT_RUNTIME.md) |
 | 5 | Project Intelligence | Not started | — |
 | 6 | Assembly Sandbox | Not started | — |
 | 7 | Quality Guardian | Not started | — |
@@ -18,14 +18,15 @@ _Last updated: 2026-12-03._
 | 11 | End-to-End Integration | Not started | — |
 | 12 | Production Hardening and BuildSphere Bench | Not started | — |
 
-## Latest verification (Phase 3)
+## Latest verification (Phase 4)
 
 | Check | Result |
 |---|---|
-| Test suite, SQLite | 422 passed, 2 skipped (PostgreSQL-only tests) |
-| Test suite, PostgreSQL 16 | 427 passed |
+| Test suite, SQLite | 505 passed, 2 skipped (PostgreSQL-only tests) |
+| Test suite, PostgreSQL 16 | 510 passed |
 | Alembic | upgrade → check (no drift) → downgrade → upgrade, PostgreSQL 16 and SQLite |
-| Lint / format / types | ruff baseline + strict: pass; format: pass; mypy: no issues (56 files) |
+| Lint / format / types | ruff baseline + strict: pass; format: pass; mypy: no issues (71 files) |
+| Agent Runtime compose integration (fake LLM) | pass locally; CI `docker` job |
 | Dependency audit, Docker build, compose validation | CI `quality` and `docker` jobs |
 | GitHub Actions | Recorded at delivery in the Phase 3 report |
 
@@ -39,6 +40,8 @@ _Last updated: 2026-12-03._
 | Per-client rate limiting (spend is budget-bounded; body size limited) | Public exposure |
 | Usage reservation reconciliation sweep (ADR-008) | Long-running operations hygiene |
 | Run cancel/resume restricted by role (any member today) | Multi-user organizations |
-| Sandbox runner (contract only, ADR-011) | Assembly Sandbox (Phase 6) |
+| Sandbox runner (contract only, ADR-011) | Assembly Sandbox (Phase 6); agents cannot modify files or run commands |
+| Persistent agent/project memory (deferred, ADR-013) | Cross-execution knowledge |
+| Agent approval expiry sweeper (expiry enforced at decision/resume) | Hygiene |
 | Intelligence UI (no frontend exists) | Phase 10 |
 | Intelligence output-quality evaluation (datasets, scoring) | Confidence in model output beyond schema validity |

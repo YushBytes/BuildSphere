@@ -33,7 +33,7 @@ flowchart LR
 | 1. BuildSphere Intelligence | `src/intelligence`, `src/llm` | **Implemented (Phases 2–3)**: generation runs asynchronously through Boom, metered per attempt, with hashed snapshots and human approval. See [`intelligence-architecture.md`](intelligence-architecture.md) |
 | 2. Project Intelligence | — | Not started |
 | 3. Boom Engine | `src/boom`, `src/workflows` | **Implemented (Phase 3)**: generic durable task orchestration (DAGs, leases, fencing, retries, deadlines, cancellation, resume, ordered events) and a deterministic planning workflow. See [`boom-engine.md`](boom-engine.md) |
-| 4. Agent Runtime | — | Not started |
+| 4. Agent Runtime | `src/agents`, `src/workflows/agents*.py` | **Implemented (Phase 4)**: bounded, metered, approval-gated agents inside Boom tasks. See [`agent-runtime.md`](agent-runtime.md) |
 | 5. Assembly Sandbox | `src/boom/sandbox_contract.py` | Contract only (ADR-011). Nothing is executed |
 | 6. Quality Guardian | — | Not started |
 | 7. Recovery Engine | — | Not started (the legacy self-healer was retired, ADR-010) |
@@ -45,4 +45,5 @@ Further reading:
 - [`data-flow.md`](data-flow.md): request and data flows
 - [`technology-stack.md`](technology-stack.md): technologies and why
 - [`boom-engine.md`](boom-engine.md): Boom Engine design
-- [`../decisions/`](../decisions/): architecture decision records (ADR-001 to ADR-012)
+- [`agent-runtime.md`](agent-runtime.md): Agent Runtime design
+- [`../decisions/`](../decisions/): architecture decision records (ADR-001 to ADR-013)

@@ -2,7 +2,7 @@
 
 **BuildSphere is an AI-powered software engineering and delivery platform** (formerly *LaunchPad AI*). Its long-term goal is to understand, plan, build, validate, repair and deliver software through controlled, observable engineering workflows. It is not meant to be another prompt-to-code generator.
 
-> **Status: foundation, Intelligence and Boom orchestration.** Phases 0–3 of the [roadmap](docs/roadmap/ROADMAP.md) are complete; Phase 4 onward has not started. BuildSphere is **not production-ready**: there is no real end-user authentication and no secrets vault yet (see [Security](docs/security/SECURITY_OVERVIEW.md)).
+> **Status: foundation, Intelligence, Boom orchestration and Agent Runtime.** Phases 0–4 of the [roadmap](docs/roadmap/ROADMAP.md) are complete; Phase 5 onward has not started. BuildSphere is **not production-ready**: there is no real end-user authentication and no secrets vault yet (see [Security](docs/security/SECURITY_OVERVIEW.md)).
 
 ## What it does today
 
@@ -13,8 +13,9 @@
 | **Boom Engine:** generic durable task orchestration: DAG dependencies, task leases with fencing, bounded retries with jitter, deadlines, cooperative cancellation, resume, ordered resumable SSE | ✅ Implemented ([design](docs/architecture/boom-engine.md)) |
 | **LLM usage ledger:** every provider attempt reserved and settled; configurable budgets (org/project/member/run/task) | ✅ Implemented ([ADR-008](docs/decisions/ADR-008-llm-usage-ledger.md)) |
 | **Artifact registry:** content-addressed, hash-verified, tenant-scoped | ✅ Implemented |
+| **Agent Runtime:** versioned agents and tools, centralized permissions, operation-bound human approval, bounded and metered execution inside Boom tasks; built-in requirements analyst, architecture analyst and engineering planner | ✅ Implemented ([design](docs/architecture/agent-runtime.md), [API](docs/api/agent-runtime-api.md), [security](docs/security/AGENT_RUNTIME_SECURITY.md)). Agents cannot run code, use the network or modify files |
 | Original LaunchPad AI endpoints and pipeline | ⛔ Retired in Phase 3; routes return `410` ([ADR-010](docs/decisions/ADR-010-legacy-pipeline-retirement.md)) |
-| Project Intelligence, Agent Runtime, Assembly Sandbox, Quality Guardian, Recovery Engine, Delivery Platform | ⏳ Not started |
+| Project Intelligence, Assembly Sandbox, Quality Guardian, Recovery Engine, Delivery Platform | ⏳ Not started |
 | Frontend / UI | ⏳ None. BuildSphere is API-only today |
 
 Architecture overview: [`docs/architecture/overview.md`](docs/architecture/overview.md).
@@ -65,6 +66,8 @@ All settings come from the environment (`src/config.py`); `.env.example` lists t
 | `LLM_BUDGET_POLICY` | `enforce` (default; required in production): generation needs an organization budget (`PUT /platform/organizations/{id}/budgets`). `unrestricted`: development only |
 | `LLM_PRICING`, `LLM_TASK_MAX_TOKENS`, `LLM_RUN_MAX_TOKENS` | Optional model pricing (needed for cost budgets) and per-task/run token caps |
 | `MAX_REQUEST_BYTES` | Request body limit (default 1 MiB) |
+| `AGENT_APPROVAL_TTL_SECONDS` | How long an agent tool-approval request stays decidable (default 86400) |
+| `LLM_PROVIDER=fake`, `FAKE_LLM_SCRIPT` | Deterministic offline provider for development/tests; refused in production |
 | `WORKSPACE_ROOT` | Where generated projects are written (contained) |
 
 ### Migrations

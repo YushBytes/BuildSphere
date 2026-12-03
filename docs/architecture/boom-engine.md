@@ -39,6 +39,8 @@ worker.claim_next ──> CLAIMED (lease, fencing token+1, attempt row)
 gate task (mode="gate") ──> evaluate(): wait (WAITING_APPROVAL) | pass | skip; resolve_gate() completes it
 ```
 
+**Suspension (Phase 4).** A worker handler can raise `TaskSuspended`: the task moves `running → waiting_approval`, its lease is released (no worker is held) and `release_suspended()` later makes it `ready` with a fresh deadline and attempt budget. A `still_waiting` check under the run lock covers a decision that lands before the suspension commits. `holds_lease()` lets handlers that persist their own state verify ownership inside their write transaction. Used by the Agent Runtime for tool approvals (ADR-013).
+
 **Task states.** `pending`, `ready`, `claimed`, `running`, `retry_wait`, `waiting_approval`, `cancel_requested`, plus the terminal `succeeded`, `failed`, `cancelled` and `skipped`. Illegal transitions raise `IllegalTransition`.
 
 **Run status** is derived from task statuses alone, regardless of task types:
