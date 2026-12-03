@@ -20,6 +20,7 @@ from src.platform.repositories import users as users_repo
 # for test files that never import src.boom themselves, since pytest
 # collects (imports) every test module before any test runs.
 import src.boom.models  # noqa: F401
+import src.intelligence.models  # noqa: F401 — Intelligence tables, same Base/metadata
 
 
 @pytest.fixture()

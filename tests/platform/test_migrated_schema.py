@@ -42,6 +42,13 @@ def migrated_engine(request, tmp_path, monkeypatch):
 
     url = f"sqlite:///{tmp_path / 'migrated.db'}" if request.param == "sqlite" else os.environ["TEST_DATABASE_URL"]
     engine = create_engine(url)
+    if request.param == "sqlite":
+        # Same as the application's engine (src/platform/database/session.py): enforce foreign keys.
+        from sqlalchemy import event
+
+        @event.listens_for(engine, "connect")
+        def _fk_on(dbapi_connection, _record):
+            dbapi_connection.execute("PRAGMA foreign_keys=ON")
 
     if request.param == "postgresql":
         # Shared disposable DB: clear anything left by create_all()-based tests.
@@ -137,5 +144,55 @@ def test_boom_enum_columns_round_trip_on_migrated_schema(migrated_engine):
 
         session.expire_all()
         assert session.get(BoomRun, run.id).status is BoomRunStatus.PENDING
+    finally:
+        session.close()
+
+
+def test_intelligence_tables_round_trip_on_migrated_schema(migrated_engine):
+    from src.intelligence.models import ClarificationQuestion, IdeaRevision, IntelligenceArtifact
+
+    session = sessionmaker(bind=migrated_engine)()
+    try:
+        user = User(email="i@example.com", name="I")
+        org = Organization(name="Acme", slug="acme")
+        session.add_all([user, org])
+        session.flush()
+        project = Project(organization_id=org.id, name="Site", slug="site")
+        session.add(project)
+        session.flush()
+        session.add(IdeaRevision(project_id=project.id, revision=1, content={"title": "T", "description": "D"},
+                                 created_by=user.id))
+        session.add(IntelligenceArtifact(project_id=project.id, kind="requirements", version=1, schema_version="1.0",
+                                         idea_revision=1, based_on={"idea": 1}, content={"summary": "s"},
+                                         content_sha256="0" * 64, generated_by="llm", meta={"provider": "fake"},
+                                         created_by=user.id))
+        question = ClarificationQuestion(project_id=project.id, key="Q-001", category="deployment", question="Where?",
+                                         reason="r", priority="medium", blocks_architecture=True,
+                                         related_requirement_ids=["FR-001"], source="rule", status="open")
+        session.add(question)
+        session.flush()
+        from src.intelligence.repository import add_answer
+        add_answer(session, question, answer="AWS", answered_by=user.id)
+        session.commit()
+
+        session.expire_all()
+        q = session.query(ClarificationQuestion).one()
+        assert q.latest_answer == "AWS" and q.related_requirement_ids == ["FR-001"] and q.blocks_architecture is True
+        art = session.query(IntelligenceArtifact).one()
+        assert art.based_on == {"idea": 1} and art.meta == {"provider": "fake"}
+
+        # Version uniqueness is enforced by the database.
+        session.add(IntelligenceArtifact(project_id=project.id, kind="requirements", version=1, schema_version="1.0",
+                                         idea_revision=1, based_on={}, content={}, content_sha256="1" * 64,
+                                         generated_by="llm", meta={}))
+        import sqlalchemy.exc
+        with pytest.raises(sqlalchemy.exc.IntegrityError):
+            session.commit()
+        session.rollback()
+
+        # Deleting the project cascades to all Intelligence rows.
+        session.delete(session.get(Project, project.id))
+        session.commit()
+        assert session.query(IntelligenceArtifact).count() == 0 and session.query(ClarificationQuestion).count() == 0
     finally:
         session.close()
