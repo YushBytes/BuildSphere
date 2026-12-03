@@ -12,7 +12,14 @@ from sqlalchemy.orm import Session
 from src.platform.database import Base, get_engine, get_session_factory
 from src.platform.models import MembershipRole, User
 from src.platform.repositories import organizations as organizations_repo
+from src.platform.repositories import projects as projects_repo
 from src.platform.repositories import users as users_repo
+
+# Importing this registers Boom's tables (boom_runs/boom_stages/boom_events)
+# onto the same Base.metadata the `db` fixture below creates — needed even
+# for test files that never import src.boom themselves, since pytest
+# collects (imports) every test module before any test runs.
+import src.boom.models  # noqa: F401
 
 
 @pytest.fixture()
@@ -51,6 +58,16 @@ def organization(db: Session, user: User):
     db.commit()
     db.refresh(org)
     return org
+
+
+@pytest.fixture()
+def project(db: Session, organization):
+    p = projects_repo.create(
+        db, organization_id=organization.id, name="Test Project", slug="test-project", description=None,
+    )
+    db.commit()
+    db.refresh(p)
+    return p
 
 
 @pytest.fixture()

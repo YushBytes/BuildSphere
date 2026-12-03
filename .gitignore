@@ -1,6 +1,7 @@
 ﻿# Python
 venv/
 .venv/
+.venv312/
 __pycache__/
 *.pyc
 *.pyo
@@ -26,11 +27,44 @@ Thumbs.db
 desktop.ini
 
 # Personal test and verification files - not needed by team
-verify_phase1.py
-test_parser.py
-test_figma_classifier.py
-test_code_generator.py
-test_self_healer.py
-test_api.py
-health_check.py
-run.py
+# (root-anchored: these are root-level dev scripts, not e.g.
+# src/boom/models/run.py or src/boom/schemas/run.py)
+/verify_phase1.py
+/test_parser.py
+/test_figma_classifier.py
+/test_code_generator.py
+/test_self_healer.py
+/test_api.py
+/health_check.py
+/run.py
+
+# Environment variants (keep safe templates)
+.env.*
+!.env.example
+
+# Tool caches
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Node / build outputs
+node_modules/
+build/
+dist/
+
+# Local databases, logs, temp files
+*.db
+*.sqlite
+*.sqlite3
+*.log
+*.tmp
+
+# Private keys / credentials
+*.pem
+*.key
+*.p12
+*.pfx
+
+# macOS
+.DS_Store

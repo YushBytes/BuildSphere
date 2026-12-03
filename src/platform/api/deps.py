@@ -2,6 +2,8 @@
 from fastapi import Depends
 from sqlalchemy.orm import Session
 
+from src.boom.models import BoomRun
+from src.boom.repositories import runs as boom_runs_repo
 from src.platform.database import get_db
 from src.platform.models import Job, OrganizationMembership, Project, User
 from src.platform.services.auth import get_current_user
@@ -11,7 +13,7 @@ from src.platform.repositories import jobs as jobs_repo
 
 __all__ = [
     "get_db", "get_current_user", "get_org_membership", "get_authorized_project", "get_admin_project",
-    "get_job_with_access",
+    "get_job_with_access", "get_run_with_access",
 ]
 
 
@@ -42,3 +44,13 @@ def get_job_with_access(
         raise NotFoundError(f"Job {job_id} not found.")
     authorization.require_project_access(db, project_id=job.project_id, user=user)
     return job
+
+
+def get_run_with_access(
+    project_id: str, run_id: str, db: Session = Depends(get_db), user: User = Depends(get_current_user),
+) -> BoomRun:
+    project = authorization.require_project_access(db, project_id=project_id, user=user)
+    run = boom_runs_repo.get_by_id(db, run_id)
+    if run is None or run.project_id != project.id:
+        raise NotFoundError(f"Run {run_id} not found.")
+    return run

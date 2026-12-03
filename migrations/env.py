@@ -11,6 +11,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from src.config import get_settings
 from src.platform.models import Base  # noqa: F401 — imports every model so metadata is complete
+import src.boom.models  # noqa: F401 — Boom's tables (Phase 2), same Base/metadata
 
 # this is the Alembic Config object, which provides
 # access to the values within the .ini file in use.
