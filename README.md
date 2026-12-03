@@ -5,7 +5,8 @@ BuildSphere is an AI-powered software engineering and delivery platform
 **foundation**, not the finished product. The long-term architecture and
 phase plan are in [`docs/ROADMAP.md`](docs/ROADMAP.md).
 
-Two things share one FastAPI process today:
+Three components live here today (the first two share one FastAPI
+process; the third runs as separate worker processes):
 
 1. **AI services** — intent parser, Figma tag classifier, template-based
    code generator, self-healer, business advisor (`src/`, outside
@@ -13,6 +14,9 @@ Two things share one FastAPI process today:
 2. **The platform foundation** — the database and API layer (users,
    organizations, projects, plugins, jobs, audit logs) that later systems
    build on (`src/platform/`).
+3. **The Boom Engine** — durable orchestration of runs through
+   Intent → Figma → Generate → Validate (stub) stages, executed by
+   database-backed workers (`src/boom/`). Full design: [`docs/boom.md`](docs/boom.md).
 
 The AI services do not depend on the platform; the platform's intent
 integration (`POST /platform/projects/{id}/intent`) calls into the AI
@@ -209,11 +213,19 @@ the write (a TOCTOU race) is not fully prevented; and generated code is
 **not executed or sandboxed** by this service — that is the future
 Assembly Sandbox's job.
 
-## 8. Running the API
+## 8. Running the API and the Boom worker
 
 ```bash
-python api.py
+python api.py                         # API
+python -m src.boom.workers.worker     # Boom worker (separate process; run one or more)
 ```
+
+Boom runs are created with `POST /platform/projects/{id}/runs` and
+executed by workers; progress streams from
+`GET /platform/projects/{id}/runs/{run_id}/events` (SSE; resume with
+`?after=<seq>` or `Last-Event-ID`). Worker tuning:
+`BOOM_WORKER_POLL_INTERVAL_SECONDS`, `BOOM_WORKER_STALE_LOCK_SECONDS`;
+`LLM_REQUEST_TIMEOUT_SECONDS` bounds every LLM call.
 
 `ENVIRONMENT=production` disables `--reload`. `GET /health` is public and
 reports only what it actually checks: whether an LLM API key is configured
@@ -262,7 +274,8 @@ The image runs as a non-root user with `ENVIRONMENT=production`, so the
 `X-User-Id` stub is refused unless `ALLOW_DEV_IDENTITY_HEADER=true` is set.
 Verified: the image builds and serves `/`, `/health`, and the platform API
 against a migrated PostgreSQL 16 database. There is no docker-compose file
-or worker container yet.
+yet; the same image can run a worker with
+`docker run ... buildsphere python -m src.boom.workers.worker`.
 
 ## 11. Current status (implemented / partial / stub / missing)
 
@@ -276,7 +289,10 @@ or worker container yet.
 | Code generator | Template-based scaffolding; paths contained (Section 7a) |
 | Self-healer | Prototype: five hard-coded file-restore patterns over a simulated build (existence checks, not a real build) |
 | `X-User-Id` identity | **Stub** — not authentication |
-| Jobs | Records only; `POST .../jobs` accepts any type and nothing processes them |
+| Boom Engine | Implemented linear pipeline: run/stage state machine, DB queue, workers with renewed and fenced leases, bounded retries, crash recovery bounded by `max_attempts`, idempotent creation, cooperative cancellation, persisted events with resumable SSE, per-run output directories. Verified on SQLite and PostgreSQL 16 with stubbed AI stages |
+| Boom validate stage | **Stub** — no build or sandbox |
+| Boom planning | Fixed four-stage sequence; plugin dependency/incompatibility checks exist but the registry never populates them |
+| Jobs | Boom runs are mirrored as jobs; `POST .../jobs` still accepts any type, and such jobs are never processed |
 | Credentials | **Schema only** — no service, API, encryption or vault. The unique constraint includes nullable `project_id`, so PostgreSQL accepts duplicate org-wide rows (verified); to be fixed with the vault |
 | Real authentication, member management, secrets vault | Missing |
 | Rate limiting, request-size limits | Missing |

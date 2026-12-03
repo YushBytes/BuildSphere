@@ -1,4 +1,10 @@
-# Boom Orchestration Engine (Phase 2)
+# Boom Orchestration Engine
+
+> Built on the historical `phase-2-boom-engine` branch (the *earlier*
+> development sequence — not roadmap Phase 2) and integrated and hardened
+> in roadmap Phase 1. Roadmap Phase 3 evolves it further; see
+> [`ROADMAP.md`](ROADMAP.md). References below to "Phase 2" mean that
+> historical branch; "Phase 3" in older text means the future sandbox work.
 
 Boom turns a user's business intent into a durable, observable execution
 run by chaining the existing AI/ML sub-service (intent parser, Figma
@@ -151,6 +157,22 @@ python -m src.boom.workers.worker
 Environment: `BOOM_WORKER_POLL_INTERVAL_SECONDS` (default 2.0),
 `BOOM_WORKER_STALE_LOCK_SECONDS` (default 120).
 
+**Leases** (`src/boom/workers/lease.py`). A claim is a lease, not a
+one-off lock:
+
+- while a stage executes, a heartbeat thread (its own DB session) renews
+  `locked_at` every `stale/3` seconds, so a healthy long-running stage is
+  never reclaimed by another worker;
+- the lease is re-checked before each step and **before a stage's outcome
+  is written**; a worker that lost its claim (e.g. it was paused past the
+  stale timeout) rolls back and abandons the run to its new owner instead
+  of overwriting it;
+- a worker releases only its own lock (`release_lock(worker_id=...)`).
+
+Every LLM request carries a timeout (`LLM_REQUEST_TIMEOUT_SECONDS`,
+default 60), so a hung provider call fails (and is retried) rather than
+holding a stage — and its lease — forever.
+
 ## 8. Retries
 
 Each stage tracks `attempt_count` / `max_attempts` / `last_error` /
@@ -158,7 +180,8 @@ Each stage tracks `attempt_count` / `max_attempts` / `last_error` /
 covers transient LLM/network failures) gets bounded exponential backoff
 (`src/boom/services/retry.py`: `base * 2^(attempt-1)`, capped at 60s,
 both configurable). `retryable=False` (e.g. a missing manifest) fails the
-run immediately. Exhausting `max_attempts` fails the run.
+run immediately. Exhausting `max_attempts` fails the run. An
+`UnsafePathError` from the code generator's writer is non-retryable.
 
 ## 9. Idempotency
 
@@ -176,7 +199,9 @@ Cooperative, not forcible: `POST .../cancel` only sets
 loop, before starting the next stage — the in-flight stage always finishes
 (or exits on its own) before the run is marked `CANCELLED`; remaining
 `PENDING` stages are marked `CANCELLED` too. Cancelling an already-terminal
-run returns `409 Conflict`.
+run returns `409 Conflict`. Requesting cancellation also clears
+`next_wake_at`, so a run waiting out a retry backoff is claimed and
+cancelled immediately instead of after the backoff expires.
 
 ## 11. Events and the events API
 
@@ -193,9 +218,11 @@ uncommitted transaction that a later crash could silently roll back.
 `GET /platform/projects/{project_id}/runs/{run_id}/events` streams the
 persisted history as SSE, bounded-polling the database (short sleep,
 capped iteration count) rather than a live push — the DB is the source of
-truth, and this keeps Phase 2 from needing a pub/sub layer. A client that
-wants to keep watching a still-running run reconnects; this is a known,
-documented limitation (Section 13).
+truth, and this keeps Boom from needing a pub/sub layer. Each connection
+polls for about 2 seconds. To keep watching a still-running run, a client
+reconnects with a cursor — `?after=<last seq>` or the standard
+`Last-Event-ID` header that `EventSource` sends automatically (each SSE
+message's `id:` is the event `seq`) — and receives only newer events.
 
 ## 12. Platform API
 
@@ -226,15 +253,21 @@ counted and the run's lock eventually goes stale
 (`BOOM_WORKER_STALE_LOCK_SECONDS`). Recovery does **not** special-case
 this: the executor's "next stage to run" selection treats `RUNNING` the
 same as `PENDING` — the next worker to claim the run simply re-executes
-it (emitting a `STAGE_RECOVERED` event first), still bounded by
-`max_attempts`.
+it (emitting a `STAGE_RECOVERED` event first). If the stage has already
+used all `max_attempts` — i.e. it was interrupted on every attempt, as a
+stage that kills its worker would be — it is failed **without** being
+executed again, so such a stage cannot crash workers indefinitely.
 
 This means a stage's side effects must tolerate being repeated —
-`GenerateStage` overwriting the same output directory with the same
-content from the same manifest is idempotent in effect; this is not
-proven transactionally. Tested in
+`GenerateStage` writes to its run's own directory
+(`WORKSPACE_ROOT/boom-run-<run_id>`), so a repeat rewrites only that
+run's output; this is not proven transactionally. Leases prevent two
+*live* workers from executing the same stage concurrently; they do not
+make execution exactly-once. Tested in
 `tests/platform/test_boom_executor.py::test_crash_recovery_resumes_a_stage_left_running`
-and `..._respects_max_attempts`.
+and `..._respects_max_attempts`, plus
+`test_stage_that_kills_the_worker_is_bounded_by_max_attempts` and
+`tests/platform/test_boom_lease.py`.
 
 ## 14. Local development
 
@@ -254,13 +287,19 @@ and `API_KEY`; `BOOM_WORKER_POLL_INTERVAL_SECONDS` /
 `BOOM_WORKER_STALE_LOCK_SECONDS` are optional worker tuning knobs
 (Section 7).
 
-## 15. Known Phase 2 limitations
+## 15. Known limitations
 
-- The events SSE endpoint is bounded-polling, not a live push — a client
-  watching a long-running run must reconnect after the poll window closes.
-- `GenerateStage` still writes files to `workspace_root/outputs/` via the
-  existing Phase 0 `generate_project()` — there is no isolation/sandbox
-  around that yet (Phase 3).
+- The events SSE endpoint is bounded-polling, not a live push — clients
+  reconnect with a cursor (Section 11).
+- `GenerateStage` writes template-generated files (paths contained, one
+  directory per run) but nothing is built or executed — `ValidateStage`
+  is an explicit stub until the Assembly Sandbox and Quality Guardian.
+- The pipeline is a fixed linear sequence of four stages; no DAG plans,
+  approvals, pause/resume, budgets, or metrics/tracing yet (roadmap
+  Phase 3).
+- Reusing an idempotency key with a *different* payload silently returns
+  the original run rather than rejecting the request.
+- A stage that is already running is not interrupted by cancellation.
 - Dependency/incompatibility validation reads `depends_on` /
   `incompatible_with` from `Plugin.manifest`, but the current registry
   (seeded from `PLUGIN_BLUEPRINTS`) never populates them — the contract
