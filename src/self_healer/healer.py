@@ -1,6 +1,9 @@
 ﻿import os
 import re
 import time
+from pathlib import Path
+
+from src.security import UnsafePathError, contained_path, ensure_within
 from .error_parser import parse_error_log, summarize_error
 from .build_runner import simulate_build_test
 
@@ -123,8 +126,15 @@ def _apply_fix(fix, project_dir):
     if not file_path or not fixed_content:
         raise ValueError("Fix missing file_path or fixed_content")
 
-    full_path = os.path.join(project_dir, file_path)
-    os.makedirs(os.path.dirname(full_path), exist_ok=True)
+    # Contained like the code generator: validates the relative path and
+    # refuses targets that resolve (e.g. via a symlinked directory) outside
+    # the project directory.
+    target = contained_path(Path(project_dir), file_path)
+    target.parent.mkdir(parents=True, exist_ok=True)
+    ensure_within(Path(project_dir), target.parent)
+    if target.is_symlink():
+        raise UnsafePathError(f"Refusing to write through a symlink: {file_path!r}")
+    full_path = str(target)
 
     if os.path.exists(full_path):
         backup_path = full_path + ".backup"

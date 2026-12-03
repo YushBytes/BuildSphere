@@ -1,29 +1,47 @@
 import os
+from pathlib import Path
+from typing import Dict, List, Optional
+
+from src.security import UnsafePathError, contained_path, ensure_within
 
 
-def write_file(path: str, content: str) -> str:
+def _write_contained(project_root: Path, target: Path, content: str) -> None:
     """
-    Writes content to a file.
-    Creates all parent directories if they don't exist.
-    Returns the full path of the written file.
+    Creates parent directories, then re-verifies containment before writing:
+    a directory that became a symlink between validation and mkdir, or a
+    pre-existing symlink at the target itself, is refused instead of being
+    written through.
     """
-    os.makedirs(os.path.dirname(path), exist_ok=True)
-    with open(path, "w", encoding="utf-8") as f:
+    target.parent.mkdir(parents=True, exist_ok=True)
+    ensure_within(project_root, target.parent)
+    if target.is_symlink():
+        raise UnsafePathError(f"Refusing to write through a symlink: {target.name!r}")
+    with open(target, "w", encoding="utf-8") as f:
         f.write(content)
-    return path
 
 
-def write_project(output_dir: str, files: dict) -> list:
+def write_project(output_dir: str, files: Dict[str, str], *, workspace_root: Optional[Path] = None) -> List[str]:
     """
-    Takes a dict of { relative_path: content }
-    Writes every file to disk under output_dir.
-    Returns list of written file paths.
+    Writes `{relative_path: content}` under `output_dir` and returns the
+    written absolute paths.
+
+    Every relative path is validated and resolved with `contained_path()`
+    BEFORE anything is written, so an unsafe manifest writes nothing at all
+    (no partial project). If `workspace_root` is given, `output_dir` itself
+    must also be inside it. Raises UnsafePathError on any violation.
     """
+    project_root = Path(output_dir)
+    if workspace_root is not None:
+        ensure_within(workspace_root, project_root)
+    project_root.mkdir(parents=True, exist_ok=True)
+    project_root = project_root.resolve()
+
+    targets = [(contained_path(project_root, rel), content) for rel, content in files.items()]
+
     written = []
-    for relative_path, content in files.items():
-        full_path = os.path.join(output_dir, relative_path)
-        write_file(full_path, content)
-        written.append(full_path)
+    for target, content in targets:
+        _write_contained(project_root, target, content)
+        written.append(str(target))
     return written
 
 
