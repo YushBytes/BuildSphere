@@ -49,6 +49,12 @@ class Settings:
     # Platform database (SQLAlchemy connection URL, e.g. postgresql+psycopg2://...)
     database_url: str = ""
 
+    # The X-User-Id header is a development identity stub, NOT authentication
+    # (see src/platform/services/auth.py). It is honored by default only
+    # outside production; in production it is refused unless explicitly
+    # re-enabled, so the stub can't be deployed by accident.
+    allow_dev_identity_header: bool = True
+
     @property
     def is_production(self) -> bool:
         return self.environment.lower() == "production"
@@ -61,8 +67,11 @@ def get_settings() -> Settings:
     ).resolve()
     workspace_root.mkdir(parents=True, exist_ok=True)
 
+    environment = os.getenv("ENVIRONMENT", "development")
+    dev_header_default = "false" if environment.lower() == "production" else "true"
+
     return Settings(
-        environment=os.getenv("ENVIRONMENT", "development"),
+        environment=environment,
         gemini_api_key=os.getenv("GEMINI_API_KEY", ""),
         gemini_model=os.getenv("GEMINI_MODEL", "gemini-2.5-flash"),
         api_key=os.getenv("API_KEY", ""),
@@ -75,4 +84,7 @@ def get_settings() -> Settings:
         max_tags_count=int(os.getenv("MAX_TAGS_COUNT", "50")),
         build_timeout_seconds=int(os.getenv("BUILD_TIMEOUT_SECONDS", "60")),
         database_url=os.getenv("DATABASE_URL", ""),
+        allow_dev_identity_header=os.getenv(
+            "ALLOW_DEV_IDENTITY_HEADER", dev_header_default
+        ).strip().lower() in ("1", "true", "yes"),
     )

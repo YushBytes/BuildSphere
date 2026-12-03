@@ -13,7 +13,7 @@ the right level of rigor for Phase 1).
 """
 from sqlalchemy.orm import Session
 
-from src.platform.models import Organization, OrganizationMembership, Project, User
+from src.platform.models import MembershipRole, Organization, OrganizationMembership, Project, User
 from src.platform.repositories import organizations as organizations_repo
 from src.platform.repositories import projects as projects_repo
 from .errors import ForbiddenError, NotFoundError
@@ -37,6 +37,27 @@ def require_membership(db: Session, *, organization_id: str, user: User) -> Orga
 
 def require_project_access(db: Session, *, project_id: str, user: User) -> Project:
     """Project must exist AND belong to an organization the user is a member of."""
+    project, _membership = _project_and_membership(db, project_id=project_id, user=user)
+    return project
+
+
+# Roles allowed to change a project's settings, lifecycle status, archive
+# state, or enabled plugins. Plain MEMBERs can read projects and start
+# work on them (jobs, intent parsing, runs) but not administer them.
+PROJECT_ADMIN_ROLES = frozenset({MembershipRole.OWNER, MembershipRole.ADMIN})
+
+
+def require_project_admin(db: Session, *, project_id: str, user: User) -> Project:
+    """Like require_project_access, but the user's role must be OWNER or ADMIN."""
+    project, membership = _project_and_membership(db, project_id=project_id, user=user)
+    if membership.role not in PROJECT_ADMIN_ROLES:
+        raise ForbiddenError(
+            f"User {user.id} needs the owner or admin role to administer project {project_id}."
+        )
+    return project
+
+
+def _project_and_membership(db: Session, *, project_id: str, user: User):
     project = projects_repo.get_by_id(db, project_id)
     if project is None:
         raise NotFoundError(f"Project {project_id} not found.")
@@ -46,4 +67,4 @@ def require_project_access(db: Session, *, project_id: str, user: User) -> Proje
     )
     if membership is None:
         raise ForbiddenError(f"User {user.id} does not have access to project {project_id}.")
-    return project
+    return project, membership

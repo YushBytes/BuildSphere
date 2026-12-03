@@ -7,7 +7,7 @@ from src.platform.models import Project, User
 from src.platform.schemas.project import ProjectCreate, ProjectRead, ProjectUpdate
 from src.platform.services import projects as projects_service
 from src.platform.services.auth import get_current_user
-from .deps import get_authorized_project, get_db, get_org_membership
+from .deps import get_admin_project, get_authorized_project, get_db, get_org_membership
 
 router = APIRouter(tags=["platform-projects"])
 
@@ -39,7 +39,7 @@ def get_project(project: Project = Depends(get_authorized_project)):
 @router.patch("/platform/projects/{project_id}", response_model=ProjectRead)
 def update_project(
     payload: ProjectUpdate, db: Session = Depends(get_db),
-    project: Project = Depends(get_authorized_project), current_user: User = Depends(get_current_user),
+    project: Project = Depends(get_admin_project), current_user: User = Depends(get_current_user),
 ):
     return projects_service.update_project(
         db, project=project, name=payload.name, description=payload.description,
@@ -49,7 +49,7 @@ def update_project(
 
 @router.post("/platform/projects/{project_id}/archive", response_model=ProjectRead)
 def archive_project(
-    db: Session = Depends(get_db), project: Project = Depends(get_authorized_project),
+    db: Session = Depends(get_db), project: Project = Depends(get_admin_project),
     current_user: User = Depends(get_current_user),
 ):
     return projects_service.archive_project(db, project=project, actor=current_user)

@@ -10,7 +10,8 @@ from src.platform.services.errors import NotFoundError
 from src.platform.repositories import jobs as jobs_repo
 
 __all__ = [
-    "get_db", "get_current_user", "get_org_membership", "get_authorized_project", "get_job_with_access",
+    "get_db", "get_current_user", "get_org_membership", "get_authorized_project", "get_admin_project",
+    "get_job_with_access",
 ]
 
 
@@ -24,6 +25,13 @@ def get_authorized_project(
     project_id: str, db: Session = Depends(get_db), user: User = Depends(get_current_user),
 ) -> Project:
     return authorization.require_project_access(db, project_id=project_id, user=user)
+
+
+def get_admin_project(
+    project_id: str, db: Session = Depends(get_db), user: User = Depends(get_current_user),
+) -> Project:
+    """Project access restricted to OWNER/ADMIN — for settings, status, archive and plugin changes."""
+    return authorization.require_project_admin(db, project_id=project_id, user=user)
 
 
 def get_job_with_access(
