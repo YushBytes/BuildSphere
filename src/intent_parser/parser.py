@@ -1,9 +1,12 @@
 import json
+import logging
 import re
 from pydantic import BaseModel, ValidationError, field_validator
 from typing import List, Optional
 from .blueprints import PLUGIN_BLUEPRINTS, VALID_PLUGINS, VALID_BUSINESS_TYPES
 from src.llm import LLMClient, get_llm_client
+
+logger = logging.getLogger("buildsphere.intent_parser")
 
 # ── Pydantic schema for output validation ──────────────────────────────────────
 class PluginManifest(BaseModel):
@@ -104,9 +107,13 @@ def parse_intent(user_input: str, llm_client: Optional[LLMClient] = None) -> dic
         if json_match:
             manifest = json.loads(json_match.group())
         else:
-            raise ValueError(
-                f"Gemini returned non-JSON output:\n{raw_text}"
-            )
+            # Never put raw model output in the exception: it is persisted in
+            # job/stage error fields and returned by the API.
+            logger.warning("LLM returned non-JSON output (%d chars)", len(raw_text))
+            raise ValueError("LLM returned non-JSON output for the intent manifest.")
+
+    if not isinstance(manifest, dict):
+        raise ValueError("LLM returned JSON that is not an object for the intent manifest.")
 
     # Enforce the google_auth invariant before enrichment so its blueprint
     # data (users/sessions tables, login components, ...) is always pulled in.
@@ -119,7 +126,8 @@ def parse_intent(user_input: str, llm_client: Optional[LLMClient] = None) -> dic
     try:
         validated = PluginManifest(**manifest)
     except ValidationError as e:
-        raise ValueError(f"Manifest failed validation:\n{e}")
+        fields = sorted({".".join(str(p) for p in err["loc"]) for err in e.errors()})
+        raise ValueError(f"Manifest failed validation (fields: {', '.join(fields)}).") from None
 
     return validated.model_dump()
 

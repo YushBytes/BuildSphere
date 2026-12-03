@@ -1,9 +1,12 @@
 import json
+import logging
 import re
 from pydantic import BaseModel, ValidationError
 from typing import List, Optional
 from .tag_blueprints import TAG_BLUEPRINTS, FEW_SHOT_EXAMPLES
 from src.llm import LLMClient, get_llm_client
+
+logger = logging.getLogger("buildsphere.figma_classifier")
 
 
 # ── Output schema ──────────────────────────────────────────────
@@ -90,13 +93,18 @@ def classify_tag(tag: str, llm_client: Optional[LLMClient] = None) -> dict:
         if json_match:
             result = json.loads(json_match.group())
         else:
-            raise ValueError(f"Could not parse JSON from Gemini: {raw_text}")
+            logger.warning("LLM returned non-JSON output for a tag (%d chars)", len(raw_text))
+            raise ValueError("LLM returned non-JSON output for the Figma tag.")
+
+    if not isinstance(result, dict):
+        raise ValueError("LLM returned JSON that is not an object for the Figma tag.")
 
     # Validate
     try:
         validated = TagResult(**result)
     except ValidationError as e:
-        raise ValueError(f"Tag result failed validation:\n{e}")
+        fields = sorted({".".join(str(p) for p in err["loc"]) for err in e.errors()})
+        raise ValueError(f"Tag result failed validation (fields: {', '.join(fields)}).") from None
 
     return validated.model_dump()
 
