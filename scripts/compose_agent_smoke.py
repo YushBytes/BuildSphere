@@ -35,6 +35,8 @@ class Client:
                 return resp.status, resp.read()
         except urllib.error.HTTPError as exc:
             return exc.code, exc.read()
+        except (urllib.error.URLError, ConnectionError, TimeoutError, OSError):
+            return 0, b""  # not reachable (yet): callers polling /health retry
 
     def json(self, method: str, path: str, body: dict | None = None, expect: tuple[int, ...] = (200,)) -> dict:
         status, raw = self.call(method, path, body)
@@ -72,7 +74,7 @@ def main() -> None:
     parser.add_argument("--base-url", default="http://127.0.0.1:18000")
     c = Client(parser.parse_args().base_url)
 
-    wait_for(lambda: c.call("GET", "/health")[0] == 200, "API health")
+    wait_for(lambda: c.call("GET", "/health")[0] == 200, "API health", timeout=180.0)
     user = c.json(
         "POST", "/platform/users", {"email": f"smoke{int(time.time())}@example.com", "name": "Smoke"}, expect=(201,)
     )
