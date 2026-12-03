@@ -2,16 +2,18 @@
 
 **BuildSphere is an AI-powered software engineering and delivery platform** (formerly *LaunchPad AI*). Its long-term goal is to understand, plan, build, validate, repair and deliver software through controlled, observable engineering workflows. It is not meant to be another prompt-to-code generator.
 
-> **Status: foundation + BuildSphere Intelligence.** Phases 0–2 of the [roadmap](docs/roadmap/ROADMAP.md) are complete; Phase 3 onward has not started. BuildSphere is **not production-ready**: there is no real end-user authentication and no secrets vault yet (see [Security](docs/security/SECURITY_OVERVIEW.md)).
+> **Status: foundation, Intelligence and Boom orchestration.** Phases 0–3 of the [roadmap](docs/roadmap/ROADMAP.md) are complete; Phase 4 onward has not started. BuildSphere is **not production-ready**: there is no real end-user authentication and no secrets vault yet (see [Security](docs/security/SECURITY_OVERVIEW.md)).
 
 ## What it does today
 
 | Capability | Status |
 |---|---|
-| **BuildSphere Intelligence:** idea → requirements → clarifications → SRS → feasibility → technology stack → architecture → validated project specification for Boom | ✅ Implemented ([architecture](docs/architecture/intelligence-architecture.md), [API](docs/api/intelligence-api.md)) |
+| **Engineering Brief (Track 1):** idea → requirements → clarifications → SRS → feasibility → technology → architecture → hashed snapshot → **human approval** → deterministic engineering plan, run asynchronously by Boom | ✅ Implemented ([architecture](docs/architecture/intelligence-architecture.md), [Intelligence API](docs/api/intelligence-api.md), [workflows API](docs/api/workflows-api.md)) |
 | **Platform:** users, organizations, roles, projects, plugin registry, jobs, audit log | ✅ Implemented (identity is a development stub) |
-| **Boom Engine:** durable runs/stages/events, DB queue, workers with leases, retries, cancellation, resumable SSE | ✅ Linear pipeline ([design](docs/architecture/boom-engine.md)); the validate stage is a stub; planning from specifications is Phase 3 |
-| Original AI endpoints: intent parsing, Figma tag classification, template code generation, self-healer, advisor | ✅ Available (prototype quality; generated code is never executed) |
+| **Boom Engine:** generic durable task orchestration: DAG dependencies, task leases with fencing, bounded retries with jitter, deadlines, cooperative cancellation, resume, ordered resumable SSE | ✅ Implemented ([design](docs/architecture/boom-engine.md)) |
+| **LLM usage ledger:** every provider attempt reserved and settled; configurable budgets (org/project/member/run/task) | ✅ Implemented ([ADR-008](docs/decisions/ADR-008-llm-usage-ledger.md)) |
+| **Artifact registry:** content-addressed, hash-verified, tenant-scoped | ✅ Implemented |
+| Original LaunchPad AI endpoints and pipeline | ⛔ Retired in Phase 3; routes return `410` ([ADR-010](docs/decisions/ADR-010-legacy-pipeline-retirement.md)) |
 | Project Intelligence, Agent Runtime, Assembly Sandbox, Quality Guardian, Recovery Engine, Delivery Platform | ⏳ Not started |
 | Frontend / UI | ⏳ None. BuildSphere is API-only today |
 
@@ -56,10 +58,13 @@ All settings come from the environment (`src/config.py`); `.env.example` lists t
 | `DATABASE_URL` | Platform database (`postgresql+psycopg2://...`) |
 | `API_KEY` | Service key required on every non-public endpoint (`X-API-Key`) |
 | `ENVIRONMENT` | `development` or `production` |
+| `AUTH_MODE` | Identity mode; only `dev_header` (unverified `X-User-Id` stub) exists ([ADR-012](docs/decisions/ADR-012-identity-boundary.md)) |
 | `ALLOW_DEV_IDENTITY_HEADER` | Honor the `X-User-Id` development stub; defaults to `false` in production |
 | `GEMINI_API_KEY`, `GEMINI_MODEL`, `LLM_PROVIDER` | LLM provider (only `gemini` has an adapter) |
 | `LLM_REQUEST_TIMEOUT_SECONDS`, `LLM_MAX_ATTEMPTS` | Provider timeout and bounded retries |
-| `INTELLIGENCE_MAX_GENERATIONS_PER_HOUR` | Per-project AI generation budget |
+| `LLM_BUDGET_POLICY` | `enforce` (default; required in production): generation needs an organization budget (`PUT /platform/organizations/{id}/budgets`). `unrestricted`: development only |
+| `LLM_PRICING`, `LLM_TASK_MAX_TOKENS`, `LLM_RUN_MAX_TOKENS` | Optional model pricing (needed for cost budgets) and per-task/run token caps |
+| `MAX_REQUEST_BYTES` | Request body limit (default 1 MiB) |
 | `WORKSPACE_ROOT` | Where generated projects are written (contained) |
 
 ### Migrations
@@ -70,11 +75,11 @@ alembic downgrade -1      # roll back one revision
 alembic check             # verify models and migrations agree
 ```
 
-History: `e90bd74c3729` platform → `c4f2a8d91b3e` Boom → `5b8e1d2f9a40` Boom fix → `7c3d9e4a1f20` Intelligence.
+History: `e90bd74c3729` platform → `c4f2a8d91b3e` Boom → `5b8e1d2f9a40` Boom fix → `7c3d9e4a1f20` Intelligence → `9b2e5d7c3a10` trust/approvals → `b3c4d5e6f7a8` Boom engine → `c4d5e6f7a8b9` usage ledger → `d5e6f7a8b9c0` artifacts.
 
 ### Using the API
 
-Every request needs `X-API-Key`. Platform and Intelligence requests also need `X-User-Id`, a **development identity stub**, not authentication:
+Every request needs `X-API-Key`. Platform, Intelligence and workflow requests also need `X-User-Id`, an **unverified development identity stub**, not authentication (ADR-012):
 
 ```bash
 curl -X POST localhost:8000/platform/users -H "X-API-Key: $API_KEY" -H "Content-Type: application/json" \
@@ -85,7 +90,16 @@ curl -X PUT localhost:8000/v1/projects/$PROJECT_ID/intelligence/idea \
      -d '{"title":"FitSlot","description":"Gym members book classes and pay monthly online."}'
 ```
 
-The full Intelligence workflow is in [`docs/api/intelligence-api.md`](docs/api/intelligence-api.md).
+Then, with a worker running (`python -m src.workflows.worker` or the compose `worker` service) and an organization
+budget configured (required unless `LLM_BUDGET_POLICY=unrestricted` in development):
+
+```bash
+curl -X PUT localhost:8000/platform/organizations/$ORG_ID/budgets -H "X-API-Key: $API_KEY" -H "X-User-Id: $USER_ID" \
+     -H "Content-Type: application/json" -d '{"scope_type":"organization","period":"month","limit_tokens":2000000}'
+curl -X POST localhost:8000/v1/projects/$PROJECT_ID/intelligence/brief-runs -H "X-API-Key: $API_KEY" -H "X-User-Id: $USER_ID"
+```
+
+The full flow (clarifications, approval, planning) is in [`docs/api/intelligence-api.md`](docs/api/intelligence-api.md) and [`docs/api/workflows-api.md`](docs/api/workflows-api.md).
 
 ## Testing
 

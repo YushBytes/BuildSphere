@@ -75,7 +75,7 @@ See [ADR-004](../decisions/ADR-004-intelligence-artifact-storage.md) for the des
 | Safeguard | Setting / value |
 |---|---|
 | Input size | Idea description ≤ 10,000 chars, title ≤ 200, list sizes capped (e.g. ≤ 50 features); contract fields bounded |
-| Generation budget | `INTELLIGENCE_MAX_GENERATIONS_PER_HOUR` per project (default 30) → HTTP 429 |
+| Generation budget | Usage ledger: every provider attempt reserved against configurable budgets (ADR-008) |
 | Provider timeout / retries | `LLM_REQUEST_TIMEOUT_SECONDS` (60), `LLM_MAX_ATTEMPTS` (3) |
 | Clarification rounds | ≤ 10 new questions per round; topics already asked are not repeated |
 | Transactions | Read transaction committed before every provider call |
@@ -83,6 +83,6 @@ See [ADR-004](../decisions/ADR-004-intelligence-artifact-storage.md) for the des
 ## What it does not do (yet)
 
 - No UI, because the repository has no frontend.
-- Generation is synchronous inside the HTTP request (one provider call per step, up to one repair). Running steps as Boom stages is Phase 3 work.
+- Since Phase 3, generation runs as Boom tasks (`engineering_brief@1`), not inside HTTP requests; the synchronous `/generate` routes return 410.
 - No evaluation dataset or quality scoring of model output beyond validation.
 - Only the Gemini adapter exists.

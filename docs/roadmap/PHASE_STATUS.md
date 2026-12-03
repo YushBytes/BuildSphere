@@ -7,7 +7,7 @@ _Last updated: 2026-12-03._
 | 0 | Repository Audit | ✅ Completed | [`PHASE_0_REPOSITORY_AUDIT.md`](../phases/PHASE_0_REPOSITORY_AUDIT.md) |
 | 1 | Platform Foundation, Security Hardening and initial Boom integration | ✅ Completed, with deferred items | [`PHASE_1_PLATFORM_FOUNDATION.md`](../phases/PHASE_1_PLATFORM_FOUNDATION.md) |
 | 2 | BuildSphere Intelligence | ✅ Completed | [`PHASE_2_BUILDSPHERE_INTELLIGENCE.md`](../phases/PHASE_2_BUILDSPHERE_INTELLIGENCE.md) |
-| 3 | Boom Engine Hardening and Orchestration | Not started | — |
+| 3 | Boom Engine Hardening and Orchestration | ✅ Completed, with deferred items | [`PHASE_3_BOOM_ENGINE_ORCHESTRATION.md`](../phases/PHASE_3_BOOM_ENGINE_ORCHESTRATION.md) |
 | 4 | Agent Runtime | Not started | — |
 | 5 | Project Intelligence | Not started | — |
 | 6 | Assembly Sandbox | Not started | — |
@@ -18,26 +18,27 @@ _Last updated: 2026-12-03._
 | 11 | End-to-End Integration | Not started | — |
 | 12 | Production Hardening and BuildSphere Bench | Not started | — |
 
-## Latest verification
+## Latest verification (Phase 3)
 
 | Check | Result |
 |---|---|
-| Test suite, SQLite | 438 passed, 2 skipped (PostgreSQL-only tests) |
-| Test suite, PostgreSQL 16 | 443 passed |
+| Test suite, SQLite | 422 passed, 2 skipped (PostgreSQL-only tests) |
+| Test suite, PostgreSQL 16 | 427 passed |
 | Alembic | upgrade → check (no drift) → downgrade → upgrade, PostgreSQL 16 and SQLite |
-| Lint / format / types | ruff baseline + strict: pass; format: pass; mypy: no issues |
-| Dependency audit | pip-audit: no known vulnerabilities |
-| Docker | image builds; compose stack (PostgreSQL, migrate, API, worker) healthy |
-| GitHub Actions | `quality`, `test`, `docker` jobs green on `main` |
+| Lint / format / types | ruff baseline + strict: pass; format: pass; mypy: no issues (56 files) |
+| Dependency audit, Docker build, compose validation | CI `quality` and `docker` jobs |
+| GitHub Actions | Recorded at delivery in the Phase 3 report |
 
 ## Open items carried forward
 
 | Item | Blocks |
 |---|---|
-| Real end-user authentication (decision: OAuth/OIDC vs sessions/JWT) | Any exposure to real users |
+| Real end-user authentication (managed provider; vendor not chosen; boundary in place, ADR-012) | Any exposure to real users |
 | Credentials vault + `platform_credentials` constraint fix | Project Intelligence (GitHub), Delivery Platform |
 | Member invitation / role management endpoints | Multi-user organizations |
-| Rate and request-size limits on original AI and platform endpoints | Public exposure |
-| Restrict generic jobs endpoint | Hygiene |
+| Per-client rate limiting (spend is budget-bounded; body size limited) | Public exposure |
+| Usage reservation reconciliation sweep (ADR-008) | Long-running operations hygiene |
+| Run cancel/resume restricted by role (any member today) | Multi-user organizations |
+| Sandbox runner (contract only, ADR-011) | Assembly Sandbox (Phase 6) |
 | Intelligence UI (no frontend exists) | Phase 10 |
 | Intelligence output-quality evaluation (datasets, scoring) | Confidence in model output beyond schema validity |

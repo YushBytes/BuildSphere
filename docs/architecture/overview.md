@@ -1,38 +1,42 @@
 # Architecture overview
 
-BuildSphere is planned as eight systems (see [`../roadmap/ROADMAP.md`](../roadmap/ROADMAP.md)). This page describes what **exists in the repository today** and how it fits that plan.
+BuildSphere is planned as eight systems (see [`../roadmap/ROADMAP.md`](../roadmap/ROADMAP.md)). This page describes what **exists in the repository today** (after Phase 3) and how it fits that plan.
 
 ```mermaid
 flowchart LR
-    Client["API clients<br/>(no UI yet)"] -->|X-API-Key, X-User-Id| API
+    Client["API clients<br/>(no UI yet)"] -->|"X-API-Key, X-User-Id (dev stub)"| API
     subgraph API["FastAPI process (api.py)"]
-        AI["Original AI endpoints<br/>/parse-intent, /generate-project, ..."]
         PL["Platform API<br/>/platform/..."]
         IN["Intelligence API<br/>/v1/projects/{id}/intelligence/..."]
+        WF["Brief / planning runs<br/>src/workflows/api.py"]
+        RU["Runs, usage, artifacts<br/>/v1/projects/{id}/runs|usage|artifacts"]
+        RT["Retired routes -> 410"]
     end
-    PL --> PS["src/platform<br/>services + repositories"]
-    IN --> IS["src/intelligence<br/>service, engine, contracts"]
-    PL -->|runs| BQ[("boom_runs = queue")]
-    W["Boom worker(s)<br/>src/boom/workers"] --> BQ
-    IS --> LLM["src/llm<br/>provider interface"]
-    AI --> LLM
-    W --> AI
-    LLM --> Gemini["Google Gemini<br/>(google-genai)"]
+    PL --> PS["src/platform"]
+    IN --> IS["src/intelligence<br/>(no LLM calls in the API process)"]
+    WF -->|create run| Q[("boom_workflow_runs / boom_tasks<br/>= durable queue")]
+    W["Boom workers<br/>python -m src.workflows.worker"] --> Q
+    W --> H["src/workflows handlers"]
+    H --> IS
+    H --> PLN["src/boom/planning.py<br/>+ specification_intake"]
+    H --> M["MeteredLLMClient<br/>src/llm/metering.py"]
+    M --> LED[("usage_ledger / usage_budgets")]
+    M --> Gemini["Google Gemini<br/>(google-genai)"]
+    PLN --> ART[("artifacts + blob store")]
     PS --> DB[("PostgreSQL")]
-    IS --> DB
-    BQ --- DB
-    IS -. "ProjectSpecification v1<br/>(contract)" .-> BI["src/boom/specification_intake.py"]
+    Q --- DB
+    LED --- DB
 ```
 
 | System | In the repository | State |
 |---|---|---|
-| 1. BuildSphere Intelligence | `src/intelligence`, `src/llm` | **Implemented (Phase 2)**: see [`intelligence-architecture.md`](intelligence-architecture.md) |
+| 1. BuildSphere Intelligence | `src/intelligence`, `src/llm` | **Implemented (Phases 2–3)**: generation runs asynchronously through Boom, metered per attempt, with hashed snapshots and human approval. See [`intelligence-architecture.md`](intelligence-architecture.md) |
 | 2. Project Intelligence | — | Not started |
-| 3. Boom Engine | `src/boom` | Linear four-stage pipeline with durable runs, leases, retries, events; contract intake for Intelligence specifications. Phase 3 evolves it |
+| 3. Boom Engine | `src/boom`, `src/workflows` | **Implemented (Phase 3)**: generic durable task orchestration (DAGs, leases, fencing, retries, deadlines, cancellation, resume, ordered events) and a deterministic planning workflow. See [`boom-engine.md`](boom-engine.md) |
 | 4. Agent Runtime | — | Not started |
-| 5. Assembly Sandbox | `src/code_generator` (templates only) | Not started. Generated code is written (path-contained) but never executed |
-| 6. Quality Guardian | `src/self_healer/build_runner.py` (existence checks) | Not started |
-| 7. Recovery Engine | `src/self_healer` (5 hard-coded patterns) | Prototype only |
+| 5. Assembly Sandbox | `src/boom/sandbox_contract.py` | Contract only (ADR-011). Nothing is executed |
+| 6. Quality Guardian | — | Not started |
+| 7. Recovery Engine | — | Not started (the legacy self-healer was retired, ADR-010) |
 | 8. Delivery Platform | `platform_credentials` table (schema only) | Not started |
 
 Further reading:
@@ -41,4 +45,4 @@ Further reading:
 - [`data-flow.md`](data-flow.md): request and data flows
 - [`technology-stack.md`](technology-stack.md): technologies and why
 - [`boom-engine.md`](boom-engine.md): Boom Engine design
-- [`../decisions/`](../decisions/): architecture decision records
+- [`../decisions/`](../decisions/): architecture decision records (ADR-001 to ADR-012)

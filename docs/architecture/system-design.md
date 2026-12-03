@@ -5,7 +5,7 @@
 | Process | Command | Role |
 |---|---|---|
 | API | `python api.py` / `uvicorn api:app` | Serves every HTTP API |
-| Boom worker | `python -m src.boom.workers.worker` | Claims and executes Boom runs; run one or more |
+| Boom worker | `python -m src.workflows.worker` | Claims and executes Boom tasks (Intelligence generation, planning); run one or more |
 | Migrations | `alembic upgrade head` | Schema changes; one-shot (`migrate` service in docker-compose) |
 
 All three use the same codebase and container image, and share one PostgreSQL database.
@@ -59,5 +59,5 @@ See [`../security/SECURITY_OVERVIEW.md`](../security/SECURITY_OVERVIEW.md) for t
 | Transient provider failures | Bounded exponential retry (`LLM_MAX_ATTEMPTS`), retryable errors only |
 | Invalid model output | Schema + domain validation, one repair attempt, then a hard failure; nothing is persisted |
 | Concurrent artifact versions | `UNIQUE(project, kind, version)` → 409, and the client retries |
-| LLM cost per project | Rolling-hour generation budget (`INTELLIGENCE_MAX_GENERATIONS_PER_HOUR`) → 429 |
-| Boom duplicate execution | Lease heartbeat, fenced writes, owner-only release (see `boom-engine.md`) |
+| LLM cost | Per-attempt reservation against configurable budgets in the usage ledger; fail closed (ADR-008) |
+| Boom duplicate execution | Task-level leases with heartbeats and fencing tokens; idempotent handlers (see `boom-engine.md`) |

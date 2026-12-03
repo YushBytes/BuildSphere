@@ -1,35 +1,50 @@
 # Security overview
 
-BuildSphere is **not production-ready**. This page lists the controls that exist and the limitations that remain.
+BuildSphere is **not production-ready**. This page lists the controls that exist and the limitations that remain. _Updated for Phase 3 (2026-12-03)._
 
 ## Controls in place
 
 | Area | Control | Evidence |
 |---|---|---|
 | Service access | `X-API-Key` on every non-public endpoint; constant-time comparison; 503 if unset | `src/auth.py`, API tests |
-| Tenant isolation | Organization membership checked for every project-scoped route (platform, Boom, Intelligence) | Cross-organization tests return 403 with no content |
-| Roles | `owner`/`admin` required for project update, archive and plugin changes | `tests/platform/test_authorization_hardening.py` |
-| Identity stub fail-closed | `X-User-Id` refused (503) in production unless `ALLOW_DEV_IDENTITY_HEADER=true` | Same tests; verified in the Docker image |
-| Filesystem | Every generated or healed file write goes through `src/security.py` containment (Windows and POSIX traversal, drive/UNC, NTFS streams, reserved names, symlinks/junctions refused) | `tests/test_generator_containment.py` (filesystem-level, includes real junction escapes) |
-| LLM output | Treated as data only; validated against strict contracts; never executed; never echoed in errors | `tests/intelligence/test_engine.py`, `test_api.py`, `tests/test_llm_error_leakage.py` |
-| Prompt injection | User content in data blocks the model is told not to obey; closing tags neutralized | `tests/intelligence/test_deterministic_modules.py` |
-| Provider errors | Normalized; messages contain status codes only; no keys or bodies | `tests/test_llm_providers.py` |
-| Secrets | `.env` git-ignored (never committed in any revision); keys only from the environment; CI uses a fake key | History scan; `.gitignore` |
-| Resource limits | Input size limits; Intelligence generation budget per project per hour; LLM timeouts and bounded retries | Contract and service tests |
-| Audit | Platform, Boom and Intelligence mutations write audit records (forbidden-key guard on metadata) | Service tests |
-| Test safety | Test suite never inherits a real `DATABASE_URL`, LLM key or workspace | `tests/conftest.py` |
-| Dependencies | `pip-audit` in CI over pinned runtime and dev dependencies (clean at last check) | CI `quality` job |
+| Identity boundary | `AUTH_MODE` with a provider-neutral `IdentityResolver`. The only mode, `dev_header`, yields an explicitly **unverified** principal and is refused in production unless `ALLOW_DEV_IDENTITY_HEADER=true`. Unknown modes fail at startup. A missing identity returns 401 | `src/platform/identity.py`, `tests/test_identity.py`, ADR-012 |
+| Tenant isolation | Organization membership is checked on every project-scoped route: platform, Intelligence, runs, brief and planning runs, usage, artifacts. Other organizations get 403 with no content; foreign run, task or artifact ids get 404 | Cross-organization tests in `tests/boom`, `tests/intelligence`, `tests/usage`, `tests/artifacts` |
+| Roles | Owner or admin is required for project settings, specification decisions, brief-run approval and budget changes | `test_authorization_hardening.py`, `tests/intelligence/test_api.py`, `tests/usage/test_ledger.py` |
+| Approval integrity | Approvals are bound to a snapshot's id and SHA-256 (`bs-json-c14n/1`). Boom re-verifies hash, contract, readiness, approval and currency when a planning run is created and again when it executes. The workflow gate never approves by itself | ADR-009, `tests/intelligence/test_readiness_and_intake.py`, `tests/workflows` |
+| LLM spend | Every provider attempt (retries and failures included) is reserved, then settled, in a ledger. Budget rows are locked atomically. Production refuses to run without enforcement, and any reservation error fails closed. An AST test blocks unmetered provider access | ADR-008, `tests/usage` |
+| Off-process generation | LLM work runs in Boom workers, not the API process. Runs are cancellable, deadline-bound and fenced | ADR-007, `tests/boom`, `tests/workflows` |
+| Workspaces and files | Paths are built only from validated lowercase UUIDs (`orgs/<org>/projects/<project>/…`). Writes are atomic (O_EXCL temp file plus `os.replace`) and refuse symlinked or hard-linked targets. Containment checks reject traversal, drive and UNC paths, NTFS streams and reserved names | `src/platform/workspace.py`, `src/security.py`, `tests/test_path_containment.py` |
+| Artifact integrity | Content-addressed blobs; SHA-256 and size are re-verified on every read, and a mismatch returns 409. Served as an attachment with `nosniff`. No content is stored in the database; size and metadata are bounded | `src/platform/artifacts`, `tests/artifacts` |
+| Request limits | Global body limit (`MAX_REQUEST_BYTES`, default 1 MiB) for declared and streamed bodies (413). Contract-level field limits. Paginated lists (≤ 200) | `src/platform/api/limits.py`, `tests/test_api_service.py` |
+| LLM output | Treated as data only. Validated against strict contracts, never executed, and never echoed in errors, task results or events | Intelligence and workflow tests (`MARKER` checks) |
+| Prompt injection | User content goes in data blocks the model is told not to obey; closing tags are neutralized | `tests/intelligence/test_deterministic_modules.py` |
+| Provenance | `explicit` claims need a verbatim user quote; unsupported ones are relabeled `inferred`. This is lexical evidence, not proof | `src/intelligence/provenance.py`, ADR-009 |
+| Provider errors | Normalized to stable codes. Messages carry status only, never keys or bodies | `tests/test_llm_providers.py`, workflow tests |
+| Events | Payloads are scrubbed of secret-like keys and capped at 4 KB | `tests/boom/test_engine.py` |
+| Code execution | None. The sandbox job contract is validated but never executed; a test blocks `subprocess`/`docker` imports in `src` | ADR-011, `tests/boom/test_sandbox_contract.py` |
+| Secrets | `.env` is git-ignored and has never been committed in any revision. Keys come only from the environment; CI uses a fake key | History scan, `.gitignore` |
+| Audit | Platform, Intelligence (including decisions) and budget mutations write audit records, with a forbidden-key guard on metadata | Service tests |
+| Test safety | The test suite never inherits a real `DATABASE_URL`, LLM key or workspace | `tests/conftest.py` |
+| Dependencies | `pip-audit` runs in CI | CI `quality` job |
 
 ## Known limitations
 
-1. **No real end-user authentication.** `X-User-Id` is a development stub. Anyone with the API key can act as any user wherever the stub is enabled. A decision is needed (OAuth/OIDC vs. first-party sessions/JWT).
-2. **No secrets vault.** `platform_credentials` is schema only. Its unique constraint includes nullable `project_id`, and PostgreSQL accepts duplicate org-wide rows (verified). It is unused today.
-3. **No member-management endpoints.** Memberships can't be granted or revoked through the API.
-4. **Rate limiting** exists only for Intelligence generations (per project). The original AI endpoints and the platform API have no rate limits or request-size limits.
-5. **Prompt injection** is mitigated, not solved. Model output could still contain misleading content. It is validated for structure, not truth, and is labeled with its origin.
-6. **TOCTOU in containment.** A symlink swapped in concurrently between check and write is not fully prevented. Generated code is never executed by BuildSphere.
-7. **Generic jobs endpoint.** `POST /platform/projects/{id}/jobs` accepts any job type and input, and nothing processes those jobs.
-8. **CORS** uses a configured allowlist with credentials; there is no CSRF protection, because no browser session authentication exists.
+1. **No real end-user authentication.** `dev_header` lets anyone holding the API key act as any user wherever it is enabled. A managed identity provider has been chosen in principle, but no vendor yet (ADR-012).
+2. **No secrets vault.** `platform_credentials` is schema only. Its unique constraint includes a nullable `project_id`, so PostgreSQL accepts duplicate org-wide rows. It is unused.
+3. **No member-management endpoints.**
+4. **No per-client rate limiting.** Spend is bounded by budgets, but request rates are not limited.
+5. **Any project member can cancel or resume any run in the project.** Approval and budgets are admin-only.
+6. **Orphaned reservations.** If a process dies between reserving and settling, the reservation keeps counting at its reserved size. This fails safe but is pessimistic until a reconciliation sweep exists. Per-task and per-run token caps are best-effort under `unrestricted`.
+7. **Prompt injection** is mitigated, not solved. Output is validated for structure, not truth.
+8. **TOCTOU in the filesystem.** A process that can modify the workspace concurrently could race the link checks. Nothing BuildSphere writes is executed.
+9. **CORS** uses an allowlist with credentials. There is no CSRF protection, because no browser session authentication exists.
+
+## Phase 3 security review (2026-12-03)
+
+The review covered every Phase 3 route for authorization (members vs. owner/admin, cross-tenant 403/404), idempotency and conflict handling, reservation atomicity, fencing of stale workers, event and task error content, path construction and dangerous calls (`subprocess`, `eval`, `pickle`, `yaml.load`: none in `src`).
+
+- **Found and fixed:** budget reservation loaded all tenants' budgets and filtered in Python. It now queries only the caller's organization and applicable scopes, with a regression test (`df6d6b6`).
+- **Accepted and documented:** limitations 5 and 6 above.
 
 ## Reporting
 

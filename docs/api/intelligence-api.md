@@ -4,7 +4,7 @@ Base path: **`/v1/projects/{project_id}/intelligence`**
 
 **Authentication** (every route):
 - `X-API-Key`: service key.
-- `X-User-Id`: development identity stub, enabled only when `ALLOW_DEV_IDENTITY_HEADER` is true.
+- `X-User-Id`: an **unverified** development identity stub (`AUTH_MODE=dev_header`, ADR-012), enabled only when `ALLOW_DEV_IDENTITY_HEADER` is true. It is not end-user authentication.
 
 **Authorization:** the user must be a member of the project's organization. Non-members get **403**; a nonexistent project gives **404**.
 
@@ -18,19 +18,21 @@ The interactive OpenAPI schema is served at `/docs` when the API is running.
 | `GET` | `/idea` | Latest idea revision | 200 |
 | `GET` | `/idea/revisions?limit&offset` | Revision history (newest first) | 200 `Page` |
 | `GET` | `` (base path) | Overview: idea revision, latest artifact versions with `stale` flags, clarification counts | 200 |
-| `POST` | `/requirements/generate` | Extract a requirement set (LLM) | 201 artifact |
+| `POST` | `/brief-runs` | **Generate asynchronously** through Boom (`engineering_brief@1`); see [workflows-api.md](workflows-api.md) | 202 run |
+| `GET` | `/brief-runs/{run_id}` | Run status, tasks, snapshot and approval state | 200 |
+| `POST` | `/brief-runs/{run_id}/approval` | Owner/admin approves or rejects the run's snapshot (hash echoed) | 200 |
 | `PUT` | `/requirements` | Save a user-edited `RequirementSet` as a new version (`generated_by: user`) | 201 artifact |
-| `POST` | `/clarifications/generate` | New clarification questions (rules + LLM, deduplicated) | 201 list (may be empty) |
 | `GET` | `/clarifications?status=open\|answered\|dismissed` | Questions with answer history | 200 |
 | `POST` | `/clarifications/answers` | `{"answers":[{"question_id":"Q-001","answer":"..."}]}` (1–50); all ids validated before any write | 200 updated questions |
-| `POST` | `/clarifications/{question_id}/dismiss` | `{"reason": "..."}` (optional) | 200 |
-| `POST` | `/{kind}/generate` | `kind` ∈ `srs`, `feasibility`, `technology`, `architecture` (LLM) | 201 artifact |
+| `POST` | `/clarifications/{question_id}/dismiss` | `{"reason": "...", "assumption": "..."}`; blocking questions need an assumption of at least 10 characters | 200 (422 `invalid_resolution`) |
+| `POST` | `/{kind}/generate`, `/clarifications/generate` | **Retired in Phase 3** (synchronous LLM calls in the API process) | 410 `endpoint_retired` |
 | `GET` | `/artifacts/{kind}` | Latest artifact of a kind | 200 |
 | `GET` | `/artifacts/{kind}/versions?limit&offset` | Version history without content | 200 `Page` |
 | `GET` | `/artifacts/{kind}/versions/{version}` | One version with content | 200 |
 | `GET` | `/srs/versions/{version}/markdown` | SRS rendered as Markdown | 200 `text/markdown` |
 | `GET` | `/specification` | Current `ProjectSpecification` (contract v1) with readiness validation, assembled live | 200 |
-| `POST` | `/specification/snapshots` | Freeze the current specification as a `specification` artifact | 201 artifact |
+| `POST` | `/specification/snapshots` | Freeze the current specification as a `specification` artifact (no LLM) | 201 artifact |
+| `POST`/`GET` | `/specification/snapshots/{version}/decision` | Owner/admin decision bound to the snapshot hash (ADR-009); prefer the brief-run approval endpoint, which also advances the run | 201 / 200 |
 
 Artifact kinds: `requirements`, `clarification_round`, `srs`, `feasibility`, `technology`, `architecture`, `specification`.
 
@@ -71,14 +73,15 @@ All errors are JSON `{"detail": "...", "code": "..."}`. Raw model output and pro
 ## Typical workflow
 
 ```bash
-H='-H "X-API-Key: $API_KEY" -H "X-User-Id: $USER_ID"'
 BASE=http://localhost:8000/v1/projects/$PROJECT_ID/intelligence
-curl -X PUT $BASE/idea  ... -d '{"title":"FitSlot","description":"Gym members book classes ..."}'
-curl -X POST $BASE/requirements/generate ...
-curl -X POST $BASE/clarifications/generate ...
+curl -X PUT  $BASE/idea ... -d '{"title":"FitSlot","description":"Gym members book classes ..."}'
+curl -X POST $BASE/brief-runs ...                 # 202 {"id": RUN, "status": "pending", ...}
+curl $BASE/brief-runs/$RUN ...                    # poll, or stream /v1/projects/$PROJECT_ID/runs/$RUN/events
+curl "$BASE/clarifications?status=open" ...       # if approval == "not_ready": answer / dismiss
 curl -X POST $BASE/clarifications/answers ... -d '{"answers":[{"question_id":"Q-001","answer":"Email login"}]}'
-curl -X POST $BASE/requirements/generate ...      # incorporates the answers
-for k in srs feasibility technology architecture; do curl -X POST $BASE/$k/generate ...; done
-curl $BASE/specification ...                      # check validation.ready_for_planning
-curl -X POST $BASE/specification/snapshots ...    # freeze for Boom
+curl -X POST $BASE/brief-runs ...                 # regenerates only stale steps; stops at approval
+curl -X POST $BASE/brief-runs/$RUN2/approval ... -d '{"decision":"approved","content_sha256":"<snapshot.content_sha256>"}'
+curl -X POST http://localhost:8000/v1/projects/$PROJECT_ID/planning-runs ... -d '{"snapshot_version": 2}'
 ```
+
+Generation needs a usage budget when `LLM_BUDGET_POLICY=enforce` (always in production); see [workflows-api.md](workflows-api.md#usage-and-budgets-adr-008).
