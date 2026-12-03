@@ -304,3 +304,23 @@ def test_project_usage_is_visible_to_members_only(client, db, project, user, oth
     projects_repo.create(db, organization_id=org_b.id, name="B", slug="b", description=None)
     db.commit()
     assert client.get(f"/v1/projects/{project.id}/usage", headers=auth(other_user.id)).status_code == 403
+
+
+def test_budgets_of_another_organization_never_apply(policy, project, user, other_user, db):
+    budget(db, project, user)
+    org_b = organizations_repo.create(db, name="B", slug="b")
+    db.commit()
+    # A budget row owned by another organization that (maliciously) names our project id.
+    usage.upsert_budget(
+        db,
+        organization_id=org_b.id,
+        scope_type="project",
+        scope_id=project.id,
+        period="day",
+        limit_requests=0,
+        limit_tokens=None,
+        limit_cost_micros=None,
+        enabled=True,
+        actor_id=other_user.id,
+    )
+    meter(project, user).reserve(EST)  # not blocked by the foreign row

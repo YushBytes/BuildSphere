@@ -147,7 +147,14 @@ class LedgerMeter:
             pairs.append(("run", s.run_id))
         if s.task_id:
             pairs.append(("task", s.task_id))
-        rows = db.execute(select(UsageBudget).where(UsageBudget.enabled.is_(True))).scalars()
+        # Only this tenant's budgets, and only the scopes that apply (indexed lookups).
+        rows = db.execute(
+            select(UsageBudget).where(
+                UsageBudget.organization_id == s.organization_id,
+                UsageBudget.enabled.is_(True),
+                UsageBudget.scope_id.in_([scope_id for _, scope_id in pairs]),
+            )
+        ).scalars()
         wanted = set(pairs)
         return sorted((b for b in rows if (b.scope_type, b.scope_id) in wanted), key=lambda b: b.id)
 
