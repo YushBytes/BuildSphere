@@ -148,6 +148,39 @@ curl localhost:8000/platform/users/me \
   -H "X-API-Key: $API_KEY" -H "X-User-Id: <id from above>"
 ```
 
+## 7a. Filesystem containment — partial, NOT universal
+
+Not every file write in this service is confined to `WORKSPACE_ROOT`.
+`src/security.py` (`slugify`, `safe_join`) provides containment helpers,
+but **only some write paths use them**. Its module docstring describes the
+intended rule, not the current behavior.
+
+- **Self-healer (`POST /heal-project`) — contained, verified.** The
+  client-supplied `project_dir` must match `PROJECT_SLUG_RE` and is
+  resolved with `safe_join()` under `WORKSPACE_ROOT` (`api.py`) before the
+  healer runs. Traversal, absolute paths and nested slashes are rejected
+  (`tests/test_security.py`, `tests/test_api_service.py::test_heal_project_*`).
+  Inside that directory the healer writes only fixed, hard-coded relative
+  paths.
+- **Code generator (`POST /generate-project`, `generate_project()`) — NOT
+  contained. Known path traversal vulnerability, unfixed.** Only the
+  top-level project directory name is slugified. The manifest's
+  `api_routes` and `ui_components` are joined into file paths with
+  `os.path.join` and written without validation or containment checks
+  (`src/code_generator/generator.py`, `src/code_generator/file_writer.py`).
+  These values come partly from LLM output, so a crafted business
+  description can steer them through prompt injection. A repository
+  security audit (December 2026) reproduced a `../`-prefixed component name writing a
+  file **outside the generated project directory**, and nothing prevents
+  deeper traversal from escaping `WORKSPACE_ROOT` entirely.
+
+**Required before exposure:** generator path containment (validate every
+manifest-derived path segment, and enforce `WORKSPACE_ROOT` containment
+inside `write_project()`) must be fixed before `/generate-project`, or any
+other caller of `generate_project()`, processes untrusted input or
+untrusted LLM output. Until then, run code generation only with trusted
+input in an isolated environment.
+
 ## 8. Running the API
 
 ```bash
