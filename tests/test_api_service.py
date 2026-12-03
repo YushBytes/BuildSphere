@@ -98,5 +98,15 @@ def test_streamed_oversized_body_is_rejected_with_413(client):
 
 
 def test_bodies_within_the_limit_pass(client):
-    r = client.post("/platform/users", json={"email": "ok@example.com", "name": "Ok"}, headers=AUTH)
-    assert r.status_code == 201
+    # Reaches the route (a retired endpoint, so no database is needed): the middleware let it through.
+    body = {"description": "x" * 1000}
+    r = client.post("/parse-intent", json=body, headers=AUTH)
+    assert r.status_code == 410 and r.json()["code"] == "endpoint_retired"
+
+    def chunks():
+        yield b'{"description": "'
+        yield b"x" * 4096
+        yield b'"}'
+
+    r = client.post("/parse-intent", content=chunks(), headers={**AUTH, "Content-Type": "application/json"})
+    assert r.status_code == 410
