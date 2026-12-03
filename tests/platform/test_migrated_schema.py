@@ -106,3 +106,36 @@ def test_orm_round_trips_every_enum_column_on_migrated_schema(migrated_engine):
         assert session.get(Project, project.id).status is ProjectStatus.DRAFT
     finally:
         session.close()
+
+
+def test_boom_enum_columns_round_trip_on_migrated_schema(migrated_engine):
+    from src.boom.models import BoomEvent, BoomRun, BoomStage
+    from src.boom.models.enums import BoomRunStatus, StageName, StageStatus
+
+    session = sessionmaker(bind=migrated_engine)()
+    try:
+        org = Organization(name="Acme", slug="acme")
+        session.add(org)
+        session.flush()
+        project = Project(organization_id=org.id, name="Site", slug="site")
+        session.add(project)
+        session.flush()
+        job = Job(project_id=project.id, type="boom_run", input={})
+        session.add(job)
+        session.flush()
+        run = BoomRun(project_id=project.id, job_id=job.id, status=BoomRunStatus.PENDING, input={})
+        session.add(run)
+        session.flush()
+        session.add(BoomStage(run_id=run.id, name=StageName.INTENT, sequence=0, status=StageStatus.PENDING, input={}))
+        session.add(BoomEvent(run_id=run.id, event_type="RUN_CREATED", payload={}))
+        session.commit()
+
+        with migrated_engine.connect() as conn:
+            assert conn.execute(text("SELECT status FROM boom_runs")).scalar_one() == "pending"
+            assert conn.execute(text("SELECT name FROM boom_stages")).scalar_one() == "intent"
+            assert conn.execute(text("SELECT status FROM boom_stages")).scalar_one() == "pending"
+
+        session.expire_all()
+        assert session.get(BoomRun, run.id).status is BoomRunStatus.PENDING
+    finally:
+        session.close()

@@ -5,6 +5,7 @@ from sqlalchemy import DateTime, Enum, ForeignKey, JSON, String, UniqueConstrain
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from src.platform.database.base import Base
+from src.platform.models.enums import enum_values
 from src.platform.models.job import Job
 from src.platform.models.mixins import TimestampMixin, UUIDPKMixin
 from src.platform.models.project import Project
@@ -41,7 +42,7 @@ class BoomRun(UUIDPKMixin, TimestampMixin, Base):
         ForeignKey("platform_jobs.id", ondelete="CASCADE"), nullable=False, unique=True
     )
     status: Mapped[BoomRunStatus] = mapped_column(
-        Enum(BoomRunStatus, name="boom_run_status"), default=BoomRunStatus.PENDING, nullable=False, index=True
+        Enum(BoomRunStatus, name="boom_run_status", values_callable=enum_values), default=BoomRunStatus.PENDING, nullable=False, index=True
     )
     idempotency_key: Mapped[Optional[str]] = mapped_column(String(255), nullable=True)
 

@@ -5,6 +5,7 @@ from sqlalchemy import DateTime, Enum, ForeignKey, Integer, JSON, String, Unique
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from src.platform.database.base import Base
+from src.platform.models.enums import enum_values
 from src.platform.models.mixins import TimestampMixin, UUIDPKMixin
 from .enums import StageName, StageStatus
 
@@ -27,10 +28,10 @@ class BoomStage(UUIDPKMixin, TimestampMixin, Base):
     run_id: Mapped[str] = mapped_column(
         ForeignKey("boom_runs.id", ondelete="CASCADE"), nullable=False, index=True
     )
-    name: Mapped[StageName] = mapped_column(Enum(StageName, name="boom_stage_name"), nullable=False)
+    name: Mapped[StageName] = mapped_column(Enum(StageName, name="boom_stage_name", values_callable=enum_values), nullable=False)
     sequence: Mapped[int] = mapped_column(Integer, nullable=False)
     status: Mapped[StageStatus] = mapped_column(
-        Enum(StageStatus, name="boom_stage_status"), default=StageStatus.PENDING, nullable=False, index=True
+        Enum(StageStatus, name="boom_stage_status", values_callable=enum_values), default=StageStatus.PENDING, nullable=False, index=True
     )
 
     attempt_count: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
