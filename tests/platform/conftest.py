@@ -21,6 +21,7 @@ from src.platform.repositories import users as users_repo
 # collects (imports) every test module before any test runs.
 import src.boom.models  # noqa: F401
 import src.intelligence.models  # noqa: F401 — Intelligence tables, same Base/metadata
+import src.boom.engine.models  # noqa: F401 — Boom task engine tables (Phase 3)
 
 
 @pytest.fixture()

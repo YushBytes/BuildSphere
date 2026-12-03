@@ -6,8 +6,6 @@ from pydantic import BaseModel, ConfigDict
 from src.platform.models.enums import JobStatus
 
 
-
-
 class JobRead(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
@@ -21,4 +19,3 @@ class JobRead(BaseModel):
     created_at: datetime
     started_at: Optional[datetime]
     completed_at: Optional[datetime]
-
