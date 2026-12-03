@@ -10,11 +10,17 @@ Phase 3's assembly sandbox is a separate, later system.
 from typing import Any, Dict
 
 from src.code_generator.generator import generate_project
+from src.security import UnsafePathError
 
 from ..exceptions import StageExecutionError
 from ..models import BoomRun, BoomStage
 from ..models.enums import StageName, StageStatus
 from .base import BaseStage, StageContext, StageOutcome, StageResult
+
+
+def output_name_for_run(run_id: str) -> str:
+    """Workspace directory name for a run's generated project (matches PROJECT_SLUG_RE)."""
+    return f"boom-run-{run_id}"
 
 
 class GenerateStage(BaseStage):
@@ -40,9 +46,13 @@ class GenerateStage(BaseStage):
                 "Cannot generate a project without a resolved intent manifest.", retryable=False
             )
         try:
-            summary = generate_project(manifest, tag_results)
+            # One directory per run: never shared across runs, projects or tenants.
+            summary = generate_project(manifest, tag_results, output_name=output_name_for_run(ctx.run.id))
         except StageExecutionError:
             raise  # already a structured, intentional signal — don't re-wrap it
+        except UnsafePathError as e:
+            # Deterministic rejection of an unsafe path: retrying cannot help.
+            raise StageExecutionError(f"Code generation refused an unsafe path: {e}", retryable=False) from e
         except Exception as e:
             raise StageExecutionError(f"Code generation failed: {e}", retryable=True) from e
         return StageResult(outcome=StageOutcome.SUCCEEDED, output={"summary": summary})

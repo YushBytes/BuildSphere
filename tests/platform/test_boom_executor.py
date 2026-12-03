@@ -47,7 +47,7 @@ class AdvancingClock:
 
 def _patch_happy_path(monkeypatch):
     monkeypatch.setattr(intent_stage_module, "parse_intent", lambda description: dict(VALID_MANIFEST))
-    monkeypatch.setattr(generate_stage_module, "generate_project", lambda manifest, tags: dict(GENERATE_SUMMARY))
+    monkeypatch.setattr(generate_stage_module, "generate_project", lambda manifest, tags, **kwargs: dict(GENERATE_SUMMARY))
 
 
 @pytest.fixture()
@@ -130,7 +130,7 @@ def test_stage_retries_then_succeeds(db: Session, project, user, registered_plug
         return dict(VALID_MANIFEST)
 
     monkeypatch.setattr(intent_stage_module, "parse_intent", flaky_parse_intent)
-    monkeypatch.setattr(generate_stage_module, "generate_project", lambda manifest, tags: dict(GENERATE_SUMMARY))
+    monkeypatch.setattr(generate_stage_module, "generate_project", lambda manifest, tags, **kwargs: dict(GENERATE_SUMMARY))
 
     run = _create_run(db, project, user)
     RunExecutor(clock=AdvancingClock()).run_to_completion(db, run)
@@ -178,7 +178,7 @@ def test_stage_fails_permanently_after_max_attempts(db: Session, project, user, 
 def test_non_retryable_error_fails_immediately(db: Session, project, user, registered_plugins, monkeypatch):
     monkeypatch.setattr(intent_stage_module, "parse_intent", lambda description: dict(VALID_MANIFEST))
 
-    def bad_generate(manifest, tags):
+    def bad_generate(manifest, tags, **kwargs):
         raise StageExecutionError("misconfigured output directory", retryable=False)
 
     monkeypatch.setattr(generate_stage_module, "generate_project", bad_generate)
@@ -393,3 +393,45 @@ def test_emit_rejects_forbidden_payload_keys(db: Session, project, user, registe
     run, _ = runs_service.create_run(db, project=project, description="a gym app", actor=user)
     with pytest.raises(ValueError):
         emit(db, run=run, event_type="TEST", payload={"api_key": "sk-should-never-be-here"})
+
+
+# ── Generated output isolation ───────────────────────────────────────────
+def test_generate_stage_writes_each_run_to_its_own_directory(db: Session, project, user, registered_plugins, monkeypatch):
+    """Real generate_project (no stub): two runs with the same business name must not share output."""
+    from pathlib import Path
+
+    from src.boom.stages.generate_stage import output_name_for_run
+
+    monkeypatch.setattr(intent_stage_module, "parse_intent", lambda description: dict(VALID_MANIFEST))
+    summaries = []
+    for _ in range(2):
+        run = _create_run(db, project, user)
+        RunExecutor(clock=AdvancingClock()).run_to_completion(db, run)
+        db.refresh(run)
+        assert run.status == BoomRunStatus.DONE
+        summary = run.result["generate"]["summary"]
+        assert Path(summary["output_dir"]).name == output_name_for_run(run.id)
+        assert (Path(summary["output_dir"]) / "prisma" / "schema.prisma").exists()
+        summaries.append(summary)
+
+    assert summaries[0]["business_name"] == summaries[1]["business_name"]
+    assert summaries[0]["output_dir"] != summaries[1]["output_dir"]
+
+
+def test_generate_stage_unsafe_path_rejection_is_not_retried(db: Session, project, user, registered_plugins, monkeypatch):
+    from src.security import UnsafePathError
+
+    monkeypatch.setattr(intent_stage_module, "parse_intent", lambda description: dict(VALID_MANIFEST))
+    calls = []
+
+    def refuses(manifest, tags, **kwargs):
+        calls.append(1)
+        raise UnsafePathError("Path escapes its root directory: '../x'")
+
+    monkeypatch.setattr(generate_stage_module, "generate_project", refuses)
+    run = _create_run(db, project, user)
+    RunExecutor(clock=AdvancingClock()).run_to_completion(db, run)
+
+    db.refresh(run)
+    assert run.status == BoomRunStatus.FAILED
+    assert calls == [1]

@@ -21,7 +21,7 @@ def auth(user_id: str) -> dict:
 
 def _patch_happy_path(monkeypatch):
     monkeypatch.setattr(intent_stage_module, "parse_intent", lambda description: dict(VALID_MANIFEST))
-    monkeypatch.setattr(generate_stage_module, "generate_project", lambda manifest, tags: {"files_generated": 0})
+    monkeypatch.setattr(generate_stage_module, "generate_project", lambda manifest, tags, **kwargs: {"files_generated": 0})
 
 
 def _create_user(client, email="owner@example.com") -> str:
