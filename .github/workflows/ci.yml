@@ -15,7 +15,7 @@ concurrency:
 env:
   # No real LLM key in CI: tests use deterministic fakes and conftest forces a fake key.
   GEMINI_API_KEY: ci-fake-key
-  NEW_CODE: src/intelligence src/llm src/boom/engine src/boom/specification_intake.py src/boom/planning.py src/boom/sandbox_contract.py src/platform/identity.py src/platform/services/auth.py src/workflows src/platform/usage src/platform/artifacts src/platform/workspace.py src/platform/api/limits.py src/platform/api/retired.py tests/intelligence tests/boom tests/usage tests/artifacts tests/workflows tests/workflow_support.py tests/test_llm_providers.py tests/test_api_service.py tests/test_path_containment.py tests/test_identity.py scripts
+  NEW_CODE: src/intelligence src/llm src/boom/engine src/boom/specification_intake.py src/boom/planning.py src/boom/sandbox_contract.py src/platform/identity.py src/platform/services/auth.py src/workflows src/agents src/platform/usage src/platform/artifacts src/platform/workspace.py src/platform/api/limits.py src/platform/api/retired.py tests/intelligence tests/boom tests/usage tests/artifacts tests/workflows tests/agents tests/workflow_support.py tests/test_llm_providers.py tests/test_api_service.py tests/test_path_containment.py tests/test_identity.py scripts
 
 jobs:
   quality:
@@ -97,9 +97,9 @@ jobs:
         run: pytest -q -rs
 
   docker:
-    name: Docker image build
+    name: Docker image build + agent runtime compose integration (fake LLM)
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - name: Build image
@@ -108,3 +108,14 @@ jobs:
         env:
           API_KEY: ci-placeholder
         run: docker compose config -q
+      - name: Agent runtime integration on docker compose (fake provider, no keys)
+        run: |
+          : > /tmp/empty.env
+          docker compose -f docker-compose.agent-smoke.yml -p bs-agent-smoke --env-file /tmp/empty.env up -d --build
+          python3 scripts/compose_agent_smoke.py --base-url http://127.0.0.1:18000
+      - name: Compose logs on failure
+        if: failure()
+        run: docker compose -f docker-compose.agent-smoke.yml -p bs-agent-smoke --env-file /tmp/empty.env logs --no-color | tail -200
+      - name: Tear down
+        if: always()
+        run: docker compose -f docker-compose.agent-smoke.yml -p bs-agent-smoke --env-file /tmp/empty.env down -v

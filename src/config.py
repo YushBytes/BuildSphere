@@ -22,6 +22,13 @@ def _flag(value: str) -> bool:
     return value.strip().lower() in ("1", "true", "yes")
 
 
+def _llm_provider(environment: str) -> str:
+    provider = os.getenv("LLM_PROVIDER", "gemini").strip().lower()
+    if provider == "fake" and environment.lower() == "production":
+        raise ValueError("LLM_PROVIDER=fake is not allowed when ENVIRONMENT=production")
+    return provider
+
+
 def _auth_mode() -> str:
     mode = os.getenv("AUTH_MODE", "dev_header").strip().lower()
     from src.platform.identity import SUPPORTED_AUTH_MODES
@@ -102,6 +109,10 @@ class Settings:
     allow_dev_identity_header: bool = True
     # Identity resolution mode (src/platform/identity.py, ADR-012). Only "dev_header" exists.
     auth_mode: str = "dev_header"
+    # How long an agent tool-approval request stays decidable (ADR-013).
+    agent_approval_ttl_seconds: int = 86_400
+    # Deterministic fake LLM script (JSON), only with LLM_PROVIDER=fake outside production.
+    fake_llm_script: str = ""
 
     @property
     def is_production(self) -> bool:
@@ -123,7 +134,7 @@ def get_settings() -> Settings:
         gemini_api_key=os.getenv("GEMINI_API_KEY", ""),
         gemini_model=os.getenv("GEMINI_MODEL", "gemini-2.5-flash"),
         llm_request_timeout_seconds=float(os.getenv("LLM_REQUEST_TIMEOUT_SECONDS", "60")),
-        llm_provider=os.getenv("LLM_PROVIDER", "gemini"),
+        llm_provider=_llm_provider(environment),
         llm_max_attempts=max(1, int(os.getenv("LLM_MAX_ATTEMPTS", "3"))),
         gemini_native_json_schema=_flag(os.getenv("GEMINI_NATIVE_JSON_SCHEMA", "false")),
         llm_budget_policy=_budget_policy(environment),
@@ -138,6 +149,8 @@ def get_settings() -> Settings:
         database_url=os.getenv("DATABASE_URL", ""),
         max_request_bytes=int(os.getenv("MAX_REQUEST_BYTES", "1048576")),
         auth_mode=_auth_mode(),
+        agent_approval_ttl_seconds=max(60, int(os.getenv("AGENT_APPROVAL_TTL_SECONDS", "86400"))),
+        fake_llm_script=os.getenv("FAKE_LLM_SCRIPT", ""),
         allow_dev_identity_header=os.getenv(
             "ALLOW_DEV_IDENTITY_HEADER", dev_header_default
         ).strip().lower() in ("1", "true", "yes"),

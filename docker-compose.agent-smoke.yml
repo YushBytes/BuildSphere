@@ -1,0 +1,72 @@
+# Agent Runtime integration test stack (Phase 4): the real image, PostgreSQL,
+# migrations, API and Boom worker, with the DETERMINISTIC FAKE LLM provider.
+# No provider key is used and no network call to any LLM is possible.
+#
+#   docker compose -f docker-compose.agent-smoke.yml -p bs-agent-smoke --env-file <empty file> up -d --build
+#   python scripts/compose_agent_smoke.py --base-url http://127.0.0.1:18000
+#   docker compose -f docker-compose.agent-smoke.yml -p bs-agent-smoke down -v
+#
+# Self-contained on purpose: it interpolates no variables, so a developer's .env
+# (which may hold real keys) can never leak in. No host database port.
+name: bs-agent-smoke
+
+x-app: &app
+  build: .
+  environment:
+    ENVIRONMENT: development
+    DATABASE_URL: postgresql+psycopg2://smoke:smoke_only@postgres:5432/smoke
+    API_KEY: smoke-test-api-key
+    ALLOW_DEV_IDENTITY_HEADER: "true"
+    LLM_PROVIDER: fake
+    GEMINI_API_KEY: ""
+    LLM_BUDGET_POLICY: enforce
+    WORKSPACE_ROOT: /app/outputs
+    FAKE_LLM_SCRIPT: >-
+      {"requirements_analyst": [
+        {"action": "tool_call", "tool": "project.get_metadata", "input": {}},
+        {"action": "final", "output": {"summary": "Booking and payments are clear; refunds are not.",
+          "missing_information": [{"topic": "Refunds", "why_needed": "Billing rules depend on it."}]}}
+      ]}
+  volumes:
+    - workspace:/app/outputs
+
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: smoke
+      POSTGRES_PASSWORD: smoke_only
+      POSTGRES_DB: smoke
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U smoke -d smoke"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  migrate:
+    <<: *app
+    command: ["alembic", "upgrade", "head"]
+    restart: "no"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  api:
+    <<: *app
+    ports:
+      - "127.0.0.1:18000:8000"
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+  worker:
+    <<: *app
+    command: ["python", "-m", "src.workflows.worker", "--lease-seconds", "30", "--poll-interval", "0.5"]
+    healthcheck:
+      disable: true
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+volumes:
+  workspace:

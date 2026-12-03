@@ -130,11 +130,15 @@ class LedgerMeter:
         scope: UsageScope,
         *,
         clock: Callable[[], datetime] = lambda: datetime.now(UTC),
+        task_token_cap: int | None = None,
     ):
         self.session_factory = session_factory
         self.scope = scope
         self.clock = clock
         self.settings = get_settings()
+        # A caller-specific cap (e.g. an agent definition's token budget) can only tighten the global one.
+        global_cap = self.settings.llm_task_max_tokens
+        self.task_token_cap = min(global_cap, task_token_cap) if task_token_cap is not None else global_cap
 
     def _applicable(self, db: Session) -> list[UsageBudget]:
         s = self.scope
@@ -210,7 +214,7 @@ class LedgerMeter:
         s = self.scope
         if s.task_id:
             _, used, _ = consumption(db, UsageLedgerEntry.task_id == s.task_id, None)
-            if used + tokens > self.settings.llm_task_max_tokens:
+            if used + tokens > self.task_token_cap:
                 raise LLMBudgetExceededError("task token cap reached", code="TASK_TOKEN_CAP")
         if s.run_id:
             _, used, _ = consumption(db, UsageLedgerEntry.run_id == s.run_id, None)
@@ -355,3 +359,12 @@ def project_usage(db: Session, project_id: str, *, limit: int, offset: int, now:
         "offset": offset,
         "entries": list(entries),
     }
+
+
+def task_usage(db: Session, task_id: str) -> dict[str, int]:
+    """Totals for one task across all attempts (pending reservations at reserved size)."""
+    requests, tokens, cost = consumption(db, UsageLedgerEntry.task_id == task_id, None)
+    failed = db.execute(
+        select(func.count()).where(UsageLedgerEntry.task_id == task_id, UsageLedgerEntry.outcome == "failed")
+    ).scalar_one()
+    return {"requests": requests, "tokens": tokens, "cost_micros": cost, "failed_requests": int(failed)}

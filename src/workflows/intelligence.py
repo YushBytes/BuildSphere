@@ -19,17 +19,19 @@ from typing import Any, Literal
 
 from sqlalchemy.orm import Session
 
-from src.boom.engine import GateDecision, TaskCancelled, TaskContext, TaskFailure, TaskOutcome
+from src.boom.engine import GateDecision, TaskContext, TaskFailure, TaskOutcome
 from src.boom.engine.models import Task, WorkflowRun
 from src.intelligence import repository as intelligence_repo
 from src.intelligence.errors import IntelligenceOutputError, PreconditionFailed, VersionConflict
 from src.intelligence.models import IntelligenceArtifact
 from src.intelligence.service import IntelligenceService
-from src.llm import LLMBudgetExceededError, LLMCancelledError, LLMClient, LLMError, get_provider
+from src.llm import LLMClient, LLMError, get_provider
 from src.llm.metering import MeteredLLMClient
 from src.llm.retry import RetryPolicy
 from src.platform.models import Project, User
 from src.platform.usage.service import LedgerMeter, UsageScope
+
+from .llm_errors import task_failure_for
 
 ProviderFactory = Callable[[], LLMClient]
 _ARTIFACT_KIND = {"clarifications": "clarification_round", "specification_snapshot": "specification"}
@@ -97,20 +99,8 @@ class IntelligenceStep:
             return TaskOutcome.skipped(f"{self.kind} is already current")
         try:
             return self._generate(ctx, svc, project, actor)
-        except LLMBudgetExceededError as exc:
-            raise TaskFailure(exc.code, "The usage budget does not allow this generation.", retryable=False) from None
-        except LLMCancelledError:
-            if ctx.cancelled.is_set():
-                raise TaskCancelled() from None
-            raise TaskFailure(
-                "ATTEMPT_INTERRUPTED", "The attempt stopped before calling the provider.", retryable=True
-            ) from None
         except LLMError as exc:
-            raise TaskFailure(
-                "PROVIDER_" + type(exc).__name__.removeprefix("LLM").removesuffix("Error").upper(),
-                "The AI provider could not complete the request.",
-                retryable=exc.retryable,
-            ) from None
+            raise task_failure_for(exc, ctx) from None
         except IntelligenceOutputError:
             raise TaskFailure("INVALID_AI_OUTPUT", "The AI output did not pass validation.", retryable=True) from None
         except VersionConflict:

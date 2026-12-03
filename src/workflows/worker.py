@@ -9,8 +9,8 @@ fenced. Stops cleanly on SIGINT/SIGTERM after the current task.
 import argparse
 import logging
 import os
+import platform
 import signal
-import socket
 import threading
 
 from src.boom.engine.worker import TaskWorker
@@ -21,7 +21,7 @@ from .definitions import build_registry
 
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description="BuildSphere Boom worker")
-    parser.add_argument("--worker-id", default=f"{socket.gethostname()}-{os.getpid()}")
+    parser.add_argument("--worker-id", default=f"{platform.node()}-{os.getpid()}")
     parser.add_argument("--lease-seconds", type=int, default=60)
     parser.add_argument("--poll-interval", type=float, default=1.0)
     args = parser.parse_args(argv)

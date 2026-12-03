@@ -28,6 +28,11 @@ def get_provider() -> LLMClient:
             retry_policy=RetryPolicy(max_attempts=1),
             native_json_schema=settings.gemini_native_json_schema,
         )
+    if settings.llm_provider.lower() == "fake":
+        # Deterministic, offline; refused in production by configuration (src/config.py).
+        from .fake_provider import FakeProvider
+
+        return FakeProvider(settings.fake_llm_script or "{}")
     raise LLMConfigurationError(
         f"Unsupported LLM_PROVIDER {settings.llm_provider!r}; supported: {', '.join(SUPPORTED_PROVIDERS)}"
     )

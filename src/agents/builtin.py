@@ -1,0 +1,248 @@
+"""
+Built-in agents (Phase 4). All three are declarative definitions on the shared
+runtime: same registry, context, policy, metering, store and result model.
+
+None of them can change the approved Engineering Brief or the deterministic
+plan. The Engineering Planner can only *propose* changes, through a tool
+that requires a person's approval and writes a separate proposal artifact.
+"""
+
+import json
+from typing import Annotated, Any, Literal
+
+from pydantic import BaseModel, ConfigDict, Field, StringConstraints
+
+from .contracts import AgentDefinition, Permission
+
+Text = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=1000)]
+Short = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=300)]
+Ref = Annotated[
+    str,
+    StringConstraints(pattern=r"^(FR|NFR|BR|CON|US|FEAT|ROLE|ASM|DEP|CMP|FLOW|DEC)-\d{2,4}$|^WS-\d{3}$"),
+]
+
+
+class _Strict(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+
+def _evidence(observations: list[dict[str, Any]], extra_text: str = "") -> str:
+    return json.dumps(observations, sort_keys=True) + "\n" + extra_text
+
+
+def _unknown_refs(refs: list[str], evidence: str) -> list[str]:
+    return sorted({r for r in refs if r not in evidence})
+
+
+# ── Requirements Analyst ────────────────────────────────────────────────────
+
+
+class RequirementsAnalystInput(_Strict):
+    requirements_text: Annotated[str, StringConstraints(max_length=20_000)] | None = None
+    focus: Short | None = None
+
+
+class Finding(_Strict):
+    statement: Text
+    references: list[Ref] = Field(default_factory=list, max_length=20)
+
+
+class Ambiguity(_Strict):
+    description: Text
+    question: Text
+    references: list[Ref] = Field(default_factory=list, max_length=20)
+
+
+class MissingInformation(_Strict):
+    topic: Short
+    why_needed: Text
+
+
+class Contradiction(_Strict):
+    description: Text
+    references: list[Ref] = Field(min_length=2, max_length=20)
+
+
+class RequirementsAnalysis(_Strict):
+    summary: Text
+    functional: list[Finding] = Field(default_factory=list, max_length=60)
+    non_functional: list[Finding] = Field(default_factory=list, max_length=60)
+    ambiguities: list[Ambiguity] = Field(default_factory=list, max_length=40)
+    missing_information: list[MissingInformation] = Field(default_factory=list, max_length=40)
+    contradictions: list[Contradiction] = Field(default_factory=list, max_length=20)
+    # The analysis never edits the approved brief; changes go through Intelligence and a new approval.
+    modifies_approved_brief: Literal[False] = False
+
+
+def _requirements_input(value: BaseModel, snapshot_bound: bool) -> list[str]:
+    assert isinstance(value, RequirementsAnalystInput)
+    if not snapshot_bound and not value.requirements_text:
+        return ["provide snapshot_version (an approved specification) or requirements_text"]
+    return []
+
+
+def _requirements_output(value: BaseModel, observations: list[dict[str, Any]]) -> list[str]:
+    assert isinstance(value, RequirementsAnalysis)
+    refs = [
+        r
+        for group in (value.functional, value.non_functional, value.ambiguities, value.contradictions)
+        for item in group
+        for r in item.references
+    ]
+    unknown = _unknown_refs(refs, _evidence(observations))
+    return [f"references not found in any tool result: {', '.join(unknown)}"] if unknown else []
+
+
+REQUIREMENTS_ANALYST = AgentDefinition(
+    agent_id="requirements_analyst",
+    version=1,
+    description="Analyzes requirements: functional and non-functional findings, ambiguities, gaps, contradictions.",
+    capabilities=("requirements.analysis",),
+    input_model=RequirementsAnalystInput,
+    output_model=RequirementsAnalysis,
+    permissions=frozenset({Permission.READ_SPECIFICATION, Permission.READ_PROJECT_METADATA}),
+    tools=("specification.get_section@1", "project.get_metadata@1"),
+    snapshot="optional",
+    max_steps=8,
+    max_total_tokens=120_000,
+    timeout_seconds=600,
+    check_input=_requirements_input,
+    check_output=_requirements_output,
+    system_instruction=(
+        "Role: requirements analyst. Read the approved specification's requirements with "
+        "specification.get_section (if a snapshot is bound) and/or the supplied requirements_text. "
+        "Report functional and non-functional findings, ambiguities (with a clarifying question), "
+        "missing information and contradictions. Every reference must be an id that appears in a tool "
+        "result. You analyze only; you never change the approved brief."
+    ),
+)
+
+
+# ── Architecture Analyst ────────────────────────────────────────────────────
+
+
+class SnapshotInput(_Strict):
+    focus: Short | None = None
+
+
+class ArchitectureRisk(_Strict):
+    category: Literal["scalability", "reliability", "security", "operability", "data", "cost"]
+    severity: Literal["low", "medium", "high"]
+    description: Text
+    references: list[Ref] = Field(default_factory=list, max_length=20)
+
+
+class Recommendation(_Strict):
+    title: Short
+    rationale: Text
+    references: list[Ref] = Field(default_factory=list, max_length=20)
+    # Recommendations are proposals. They are never presented as implemented or verified.
+    status: Literal["proposed"] = "proposed"
+
+
+class ArchitectureAnalysis(_Strict):
+    summary: Text
+    consistency_findings: list[Finding] = Field(default_factory=list, max_length=40)
+    missing_components: list[Finding] = Field(default_factory=list, max_length=30)
+    dependency_concerns: list[Finding] = Field(default_factory=list, max_length=30)
+    risks: list[ArchitectureRisk] = Field(default_factory=list, max_length=40)
+    recommendations: list[Recommendation] = Field(default_factory=list, max_length=30)
+    verified_implementation: Literal[False] = False
+
+
+def _architecture_output(value: BaseModel, observations: list[dict[str, Any]]) -> list[str]:
+    assert isinstance(value, ArchitectureAnalysis)
+    groups = (
+        value.consistency_findings,
+        value.missing_components,
+        value.dependency_concerns,
+        value.risks,
+        value.recommendations,
+    )
+    refs = [r for group in groups for item in group for r in item.references]
+    unknown = _unknown_refs(refs, _evidence(observations))
+    return [f"references not found in any tool result: {', '.join(unknown)}"] if unknown else []
+
+
+ARCHITECTURE_ANALYST = AgentDefinition(
+    agent_id="architecture_analyst",
+    version=1,
+    description="Analyzes an approved architecture: consistency, missing components, dependencies, risks.",
+    capabilities=("architecture.analysis",),
+    input_model=SnapshotInput,
+    output_model=ArchitectureAnalysis,
+    permissions=frozenset({Permission.READ_SPECIFICATION, Permission.READ_ARTIFACTS}),
+    tools=("specification.get_section@1", "plan.get_engineering_plan@1"),
+    snapshot="required",
+    max_steps=10,
+    max_total_tokens=150_000,
+    timeout_seconds=600,
+    check_output=_architecture_output,
+    system_instruction=(
+        "Role: architecture analyst. Read the approved architecture, technology and requirements with "
+        "specification.get_section. Evaluate consistency (components vs requirements), missing components, "
+        "dependency concerns and scalability/reliability/security risks; give recommendations. Every "
+        "recommendation is a proposal (status 'proposed'); never claim anything is implemented or verified."
+    ),
+)
+
+
+# ── Engineering Planner ─────────────────────────────────────────────────────
+
+
+class PlanSuggestion(_Strict):
+    workstream_id: Annotated[str, StringConstraints(pattern=r"^WS-\d{3}$")] | None = None
+    kind: Literal["add_task", "split", "reorder", "risk_note", "dependency_note"]
+    description: Text
+    requirement_refs: list[Ref] = Field(default_factory=list, max_length=20)
+
+
+class PlanningProposal(_Strict):
+    summary: Text
+    deterministic_plan_sha256: Annotated[str, StringConstraints(pattern=r"^[0-9a-f]{64}$")]
+    suggestions: list[PlanSuggestion] = Field(default_factory=list, max_length=40)
+    # Set only if a person approved recording the proposal (plan.propose_changes).
+    proposal_artifact_id: str | None = None
+    # The deterministic plan stays authoritative; nothing here is applied automatically.
+    applied: Literal[False] = False
+
+
+def _planner_output(value: BaseModel, observations: list[dict[str, Any]]) -> list[str]:
+    assert isinstance(value, PlanningProposal)
+    evidence = _evidence(observations)
+    problems = []
+    if value.deterministic_plan_sha256 not in evidence:
+        problems.append("deterministic_plan_sha256 must be the plan_sha256 returned by plan.get_engineering_plan")
+    refs = [r for s in value.suggestions for r in s.requirement_refs]
+    refs += [s.workstream_id for s in value.suggestions if s.workstream_id]
+    unknown = _unknown_refs(refs, evidence)
+    if unknown:
+        problems.append(f"references not found in any tool result: {', '.join(unknown)}")
+    if value.proposal_artifact_id and value.proposal_artifact_id not in evidence:
+        problems.append("proposal_artifact_id must come from an executed plan.propose_changes call")
+    return problems
+
+
+ENGINEERING_PLANNER = AgentDefinition(
+    agent_id="engineering_planner",
+    version=1,
+    description="Reviews the deterministic engineering plan for an approved snapshot and proposes changes.",
+    capabilities=("planning.review", "planning.proposal"),
+    input_model=SnapshotInput,
+    output_model=PlanningProposal,
+    permissions=frozenset({Permission.READ_SPECIFICATION, Permission.READ_ARTIFACTS, Permission.WRITE_ARTIFACTS}),
+    tools=("specification.get_section@1", "plan.get_engineering_plan@1", "plan.propose_changes@1"),
+    snapshot="required",
+    max_steps=10,
+    max_total_tokens=150_000,
+    timeout_seconds=600,
+    check_output=_planner_output,
+    system_instruction=(
+        "Role: engineering planner. Read the deterministic plan with plan.get_engineering_plan (it is "
+        "authoritative) and the requirements with specification.get_section. Suggest additions, splits, "
+        "reordering and risk notes. To record a proposal call plan.propose_changes (a person must approve it); "
+        "it never changes the plan. Echo the plan's plan_sha256 in deterministic_plan_sha256."
+    ),
+)
+
+BUILTIN_AGENTS = (REQUIREMENTS_ANALYST, ARCHITECTURE_ANALYST, ENGINEERING_PLANNER)
