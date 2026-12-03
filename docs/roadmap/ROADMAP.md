@@ -54,8 +54,8 @@ permission limits and orchestrated by Boom.
 | 0 | Repository Audit | ✅ Completed |
 | 1 | Platform Foundation, Security Hardening and initial Boom integration | ✅ Completed (deferred items listed below) |
 | 2 | BuildSphere Intelligence | ✅ Completed |
-| 3 | Boom Engine Hardening and Orchestration | Planned |
-| 4 | Agent Runtime | Planned |
+| 3 | Boom Engine Hardening and Orchestration | ✅ Completed (deferred items below) |
+| 4 | Agent Runtime | ✅ Completed (deferred items below) |
 | 5 | Project Intelligence | Planned |
 | 6 | Assembly Sandbox | Planned |
 | 7 | Quality Guardian | Planned |
@@ -89,9 +89,12 @@ resume, per-run output), CI with PostgreSQL 16, docker-compose.
 3. **Credentials vault** (KMS/Vault-backed encryption, credential service
    and API) and the fix for the nullable-unique constraint on
    `platform_credentials`.
-4. Request-size limits and rate limiting on the original AI and platform
-   endpoints (Intelligence already has a per-project generation budget).
-5. Restrict or remove the untyped `POST /platform/projects/{id}/jobs`.
+4. Rate limiting per client. (Request-size limits now apply to every
+   route and LLM spend is bounded by the usage ledger; both Phase 3.)
+5. ~~Restrict or remove the untyped `POST /platform/projects/{id}/jobs`~~:
+   job creation returns `410` since Phase 3 (ADR-010).
+
+Items 1–4 remain open; current list: [`PHASE_STATUS.md`](PHASE_STATUS.md).
 
 ### Phase 2 — BuildSphere Intelligence ✅
 
@@ -105,35 +108,53 @@ validation and Boom intake; `/v1` Intelligence API.
 
 Not in scope and still open: a UI (no frontend exists), evaluation
 datasets for output quality, prompt versioning, additional provider
-adapters, running Intelligence steps as Boom stages (Phase 3).
+adapters. (Running Intelligence steps through Boom was delivered in
+Phase 3.)
 
-### Phase 3 — Boom Engine Hardening and Orchestration
+### Phase 3 — Boom Engine Hardening and Orchestration ✅
 
-Evolve the existing linear four-stage pipeline into DAG-based execution
-plans with approvals, pause/resume, budgets, agent assignment and
-observability (metrics, tracing, correlation IDs). Keep the existing state
-machine, database queue, event log and stage-registry pattern; revisit the
-`Job`/`BoomRun` overlap.
+Delivered (details and evidence:
+[`../phases/PHASE_3_BOOM_ENGINE_ORCHESTRATION.md`](../phases/PHASE_3_BOOM_ENGINE_ORCHESTRATION.md)):
+a generic durable task engine (dependency graphs, task leases with fencing,
+bounded retries with backoff and jitter, deadlines, cooperative
+cancellation, resume, ordered resumable events); the asynchronous
+Engineering Brief workflow with hashed specification snapshots and
+version-bound human approval; deterministic planning from approved
+snapshots; the LLM usage ledger with configurable budgets; the artifact
+registry; the provider-neutral identity boundary; the sandbox job
+contract (contract only); retirement of the legacy LaunchPad pipeline.
+ADR-007 to ADR-012.
 
-### Phase 4 — Agent Runtime
+**Deferred:** managed authentication (vendor not chosen), usage
+reservation reconciliation, role restrictions on run cancel/resume.
 
-Provider-independent agents with roles, tool permissions, context and
-memory management, cost limits, streaming and human approvals.
-**Constraint:** until the Assembly Sandbox (Phase 6) exists, agents may
-only propose changes or operate on non-executing, contained workspaces —
-no shell, network or arbitrary filesystem access.
+### Phase 4 — Agent Runtime ✅
+
+Delivered (details and evidence:
+[`../phases/PHASE_4_AGENT_RUNTIME.md`](../phases/PHASE_4_AGENT_RUNTIME.md)):
+versioned agent and tool registries; task-scoped immutable context; tool
+permissions enforced in code by one central policy; human approval bound
+to the exact operation and input, implemented as Boom task suspension;
+bounded (steps, time, tokens) and metered execution inside Boom tasks;
+three built-in agents (Requirements Analyst, Architecture Analyst,
+Engineering Planner); a deterministic fake provider and a Docker Compose
+integration test in CI. ADR-013.
+
+**Constraint kept:** until the Assembly Sandbox (Phase 6) exists, agents
+only analyze and propose — no shell, network, credential or project-file
+access. **Deferred:** persistent project memory, an approval-expiry
+sweeper, streaming.
 
 ### Phases 5–12
 
 - **5 Project Intelligence** — needs GitHub credentials from the vault
   (Phase 1) and the Agent Runtime.
 - **6 Assembly Sandbox** — container-isolated workspaces with resource
-  limits; replaces Boom's stubbed validate stage and lifts the Phase 4
-  constraint.
-- **7 Quality Guardian** — real build/lint/type/test/security gates
-  (replacing the self-healer's existence-check "build").
-- **8 Recovery Engine** — replaces the self-healer prototype; bounded
-  feedback loop with Quality Guardian.
+  limits, built against the sandbox job contract (ADR-011); lifts the
+  Phase 4 constraint.
+- **7 Quality Guardian** — real build/lint/type/test/security gates.
+- **8 Recovery Engine** — bounded feedback loop with Quality Guardian
+  (the legacy self-healer prototype was retired in Phase 3).
 - **9 Delivery Platform** — builds on the credentials vault.
 - **10 User Experience Platform**, **11 End-to-End Integration**,
   **12 Production Hardening and BuildSphere Bench**.
@@ -142,13 +163,13 @@ no shell, network or arbitrary filesystem access.
 
 | System | Existing code | State |
 |---|---|---|
-| BuildSphere Intelligence | `src/intelligence/`, `src/llm/` (plus the original `src/intent_parser/`, `src/figma_classifier/`, `src/advisor/`) | Implemented (Phase 2); Gemini adapter only |
+| BuildSphere Intelligence | `src/intelligence/`, `src/llm/` | Implemented (Phases 2–3); runs through Boom; Gemini adapter plus a deterministic fake provider for tests |
 | Project Intelligence | — | Not implemented |
-| Boom Engine | `src/boom/`, `src/boom/specification_intake.py` | Linear pipeline hardened in Phase 1; accepts Intelligence specifications via the contract; validate stage is a stub; planning from specifications is Phase 3 |
-| Agent Runtime | — | Not implemented |
-| Assembly Sandbox | `src/code_generator/` (templates only) | Not implemented |
-| Quality Guardian | `src/self_healer/build_runner.py` (existence checks) | Not implemented |
-| Recovery Engine | `src/self_healer/` (5 hard-coded patterns) | Prototype only |
+| Boom Engine | `src/boom/engine/`, `src/boom/planning.py`, `src/boom/specification_intake.py`, `src/workflows/` | Implemented (Phase 3): generic durable task orchestration, approvals, deterministic planning |
+| Agent Runtime | `src/agents/`, `src/workflows/agents*.py`, `src/workflows/agent_tools.py` | Implemented (Phase 4) |
+| Assembly Sandbox | `src/boom/sandbox_contract.py` | Contract only; no runner |
+| Quality Guardian | — | Not implemented |
+| Recovery Engine | — | Not implemented (legacy self-healer retired in Phase 3) |
 | Delivery Platform | `platform_credentials` table (schema only) | Not implemented |
 
 ## Development workflow

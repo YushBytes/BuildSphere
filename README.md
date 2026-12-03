@@ -13,10 +13,14 @@
 | **Boom Engine:** generic durable task orchestration: DAG dependencies, task leases with fencing, bounded retries with jitter, deadlines, cooperative cancellation, resume, ordered resumable SSE | ✅ Implemented ([design](docs/architecture/boom-engine.md)) |
 | **LLM usage ledger:** every provider attempt reserved and settled; configurable budgets (org/project/member/run/task) | ✅ Implemented ([ADR-008](docs/decisions/ADR-008-llm-usage-ledger.md)) |
 | **Artifact registry:** content-addressed, hash-verified, tenant-scoped | ✅ Implemented |
-| **Agent Runtime:** versioned agents and tools, centralized permissions, operation-bound human approval, bounded and metered execution inside Boom tasks; built-in requirements analyst, architecture analyst and engineering planner | ✅ Implemented ([design](docs/architecture/agent-runtime.md), [API](docs/api/agent-runtime-api.md), [security](docs/security/AGENT_RUNTIME_SECURITY.md)). Agents cannot run code, use the network or modify files |
+| **Agent Runtime:** versioned agents and tools; tool permissions enforced in code by one central policy; sensitive tool calls wait for **human approval bound to the exact operation and input**; bounded (steps, time, tokens) and metered execution inside Boom tasks | ✅ Implemented ([design](docs/architecture/agent-runtime.md), [API](docs/api/agent-runtime-api.md), [security](docs/security/AGENT_RUNTIME_SECURITY.md)). Agents cannot run code, use the network or modify files |
+| **Built-in agents:** Requirements Analyst, Architecture Analyst, Engineering Planner (analysis and proposals only; the planner's change proposals need approval and never modify the deterministic plan) | ✅ Implemented |
+| **Fake-provider integration testing:** deterministic offline LLM provider (`LLM_PROVIDER=fake`, refused in production) used by the test suite and a Docker Compose integration test run in CI | ✅ Implemented ([how to run](docs/architecture/agent-runtime.md#running-tests-with-the-fake-provider)) |
 | Original LaunchPad AI endpoints and pipeline | ⛔ Retired in Phase 3; routes return `410` ([ADR-010](docs/decisions/ADR-010-legacy-pipeline-retirement.md)) |
 | Project Intelligence, Assembly Sandbox, Quality Guardian, Recovery Engine, Delivery Platform | ⏳ Not started |
 | Frontend / UI | ⏳ None. BuildSphere is API-only today |
+
+**Not implemented (do not assume otherwise):** production authentication (no managed identity provider is chosen; `X-User-Id` is an **unverified development identity stub**), a credentials vault, a sandbox runner, any shell or arbitrary code execution, autonomous code modification, and a frontend. BuildSphere is **not production-ready**.
 
 Architecture overview: [`docs/architecture/overview.md`](docs/architecture/overview.md).
 
@@ -78,7 +82,19 @@ alembic downgrade -1      # roll back one revision
 alembic check             # verify models and migrations agree
 ```
 
-History: `e90bd74c3729` platform → `c4f2a8d91b3e` Boom → `5b8e1d2f9a40` Boom fix → `7c3d9e4a1f20` Intelligence → `9b2e5d7c3a10` trust/approvals → `b3c4d5e6f7a8` Boom engine → `c4d5e6f7a8b9` usage ledger → `d5e6f7a8b9c0` artifacts.
+History (linear; head `e6f7a8b9c0d1`):
+
+| Revision | Parent | Phase | Purpose |
+|---|---|---|---|
+| `e90bd74c3729` | — | 1 | Platform schema |
+| `c4f2a8d91b3e` | `e90bd74c3729` | 1 | Legacy Boom runs/stages/events (now read-only history) |
+| `5b8e1d2f9a40` | `c4f2a8d91b3e` | 1 | Boom fix (drop `boom_events.updated_at`) |
+| `7c3d9e4a1f20` | `5b8e1d2f9a40` | 2 | BuildSphere Intelligence |
+| `9b2e5d7c3a10` | `7c3d9e4a1f20` | 3 | Intelligence trust and specification approvals |
+| `b3c4d5e6f7a8` | `9b2e5d7c3a10` | 3 | Boom task engine |
+| `c4d5e6f7a8b9` | `b3c4d5e6f7a8` | 3 | LLM usage ledger and budgets |
+| `d5e6f7a8b9c0` | `c4d5e6f7a8b9` | 3 | Artifact registry |
+| `e6f7a8b9c0d1` | `d5e6f7a8b9c0` | 4 | Agent Runtime (executions, actions, approvals) |
 
 ### Using the API
 
@@ -121,21 +137,33 @@ Latest results: [`docs/roadmap/PHASE_STATUS.md`](docs/roadmap/PHASE_STATUS.md).
 
 | Topic | Location |
 |---|---|
-| Architecture (overview, system design, data flow, stack, Intelligence, Boom) | [`docs/architecture/`](docs/architecture/) |
-| API | [`docs/api/intelligence-api.md`](docs/api/intelligence-api.md), OpenAPI at `/docs` |
-| Decisions | [`docs/decisions/`](docs/decisions/) |
-| Security | [`docs/security/SECURITY_OVERVIEW.md`](docs/security/SECURITY_OVERVIEW.md) |
-| Roadmap and status | [`docs/roadmap/`](docs/roadmap/), [`docs/phases/`](docs/phases/) |
+| Architecture | [`overview`](docs/architecture/overview.md), [`Boom Engine`](docs/architecture/boom-engine.md), [`Agent Runtime`](docs/architecture/agent-runtime.md), [`Intelligence`](docs/architecture/intelligence-architecture.md), [all](docs/architecture/) |
+| API | [`Intelligence`](docs/api/intelligence-api.md), [`workflows, runs, usage, artifacts`](docs/api/workflows-api.md), [`Agent Runtime`](docs/api/agent-runtime-api.md), OpenAPI at `/docs` |
+| Decisions | [`docs/decisions/`](docs/decisions/) (ADR-001 to ADR-013) |
+| Security | [`SECURITY_OVERVIEW.md`](docs/security/SECURITY_OVERVIEW.md), [`AGENT_RUNTIME_SECURITY.md`](docs/security/AGENT_RUNTIME_SECURITY.md) |
+| Phase acceptance evidence | [`Phase 3`](docs/phases/PHASE_3_BOOM_ENGINE_ORCHESTRATION.md), [`Phase 4`](docs/phases/PHASE_4_AGENT_RUNTIME.md), [all phases](docs/phases/) |
+| Roadmap and status | [`ROADMAP.md`](docs/roadmap/ROADMAP.md) (plan), [`PHASE_STATUS.md`](docs/roadmap/PHASE_STATUS.md) (detailed, evidence-backed status) |
 | Published contracts | [`packages/contracts/`](packages/contracts/) |
 
 ## Roadmap
 
+Summary; the detailed, evidence-backed status (including all deferred items) is [`docs/roadmap/PHASE_STATUS.md`](docs/roadmap/PHASE_STATUS.md).
+
 | Phase | Name | Status |
 |---|---|---|
-| 0 | Repository Audit | ✅ |
-| 1 | Platform Foundation, Security Hardening, initial Boom integration | ✅ (deferred: real auth, credentials vault, member management) |
-| 2 | BuildSphere Intelligence | ✅ |
-| 3–12 | Boom orchestration, Agent Runtime, Project Intelligence, Assembly Sandbox, Quality Guardian, Recovery Engine, Delivery Platform, UX, E2E integration, production hardening | Not started |
+| 0 | Repository Audit | ✅ Complete |
+| 1 | Platform Foundation, Security Hardening and initial Boom integration | ✅ Complete, with deferred items (real auth, credentials vault, member management) |
+| 2 | BuildSphere Intelligence | ✅ Complete |
+| 3 | Boom Engine Hardening and Orchestration | ✅ Complete, with deferred items ([evidence](docs/phases/PHASE_3_BOOM_ENGINE_ORCHESTRATION.md)) |
+| 4 | Agent Runtime | ✅ Complete, with deferred items ([evidence](docs/phases/PHASE_4_AGENT_RUNTIME.md)) |
+| 5 | Project Intelligence | Not started |
+| 6 | Assembly Sandbox | Not started |
+| 7 | Quality Guardian | Not started |
+| 8 | Recovery Engine | Not started |
+| 9 | Delivery Platform | Not started |
+| 10 | User Experience Platform | Not started |
+| 11 | End-to-End Integration | Not started |
+| 12 | Production Hardening and BuildSphere Bench | Not started |
 
 ## Contributing
 

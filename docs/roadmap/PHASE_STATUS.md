@@ -26,9 +26,10 @@ _Last updated: 2026-12-03._
 | Test suite, PostgreSQL 16 | 510 passed |
 | Alembic | upgrade → check (no drift) → downgrade → upgrade, PostgreSQL 16 and SQLite |
 | Lint / format / types | ruff baseline + strict: pass; format: pass; mypy: no issues (71 files) |
-| Agent Runtime compose integration (fake LLM) | pass locally; CI `docker` job |
-| Dependency audit, Docker build, compose validation | CI `quality` and `docker` jobs |
-| GitHub Actions | Recorded at delivery in the Phase 3 report |
+| Agent Runtime compose integration (fake LLM) | pass locally and in CI (`docker` job) |
+| Dependency audit, Docker build, compose validation | pip-audit: no known vulnerabilities; image builds; compose valid |
+| Migrations | linear chain of 9 revisions, head `e6f7a8b9c0d1` (Agent Runtime) |
+| GitHub Actions | All jobs green on `2332dfe` (Phase 4 delivery; run 47157689717) |
 
 ## Open items carried forward
 
