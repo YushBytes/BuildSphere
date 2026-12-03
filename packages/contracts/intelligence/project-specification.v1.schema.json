@@ -1,0 +1,1889 @@
+{
+  "$defs": {
+    "Alternative": {
+      "properties": {
+        "reason_not_selected": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Reason Not Selected",
+          "type": "string"
+        },
+        "technology": {
+          "maxLength": 100,
+          "minLength": 1,
+          "title": "Technology",
+          "type": "string"
+        }
+      },
+      "required": [
+        "technology",
+        "reason_not_selected"
+      ],
+      "title": "Alternative",
+      "type": "object"
+    },
+    "ApiBoundary": {
+      "properties": {
+        "consumers": {
+          "items": {
+            "maxLength": 300,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 10,
+          "title": "Consumers",
+          "type": "array"
+        },
+        "description": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Description",
+          "type": "string"
+        },
+        "name": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "owner_component_id": {
+          "pattern": "^CMP-\\d{2,3}$",
+          "title": "Owner Component Id",
+          "type": "string"
+        },
+        "style": {
+          "enum": [
+            "rest",
+            "graphql",
+            "grpc",
+            "events",
+            "other"
+          ],
+          "title": "Style",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "owner_component_id",
+        "style",
+        "description"
+      ],
+      "title": "ApiBoundary",
+      "type": "object"
+    },
+    "ArchitectureDecision": {
+      "properties": {
+        "alternatives": {
+          "items": {
+            "maxLength": 300,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 10,
+          "title": "Alternatives",
+          "type": "array"
+        },
+        "consequences": {
+          "items": {
+            "maxLength": 300,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 10,
+          "title": "Consequences",
+          "type": "array"
+        },
+        "decision": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Decision",
+          "type": "string"
+        },
+        "id": {
+          "pattern": "^DEC-\\d{2,3}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "rationale": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Rationale",
+          "type": "string"
+        },
+        "title": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "decision",
+        "rationale"
+      ],
+      "title": "ArchitectureDecision",
+      "type": "object"
+    },
+    "ArchitectureSpec": {
+      "properties": {
+        "api_boundaries": {
+          "items": {
+            "$ref": "#/$defs/ApiBoundary"
+          },
+          "maxItems": 30,
+          "title": "Api Boundaries",
+          "type": "array"
+        },
+        "authn_authz": {
+          "items": {
+            "maxLength": 2000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 20,
+          "title": "Authn Authz",
+          "type": "array"
+        },
+        "components": {
+          "items": {
+            "$ref": "#/$defs/Component"
+          },
+          "maxItems": 40,
+          "minItems": 1,
+          "title": "Components",
+          "type": "array"
+        },
+        "data_flows": {
+          "items": {
+            "$ref": "#/$defs/DataFlow"
+          },
+          "maxItems": 80,
+          "title": "Data Flows",
+          "type": "array"
+        },
+        "data_model": {
+          "items": {
+            "$ref": "#/$defs/EntityDesign"
+          },
+          "maxItems": 60,
+          "title": "Data Model",
+          "type": "array"
+        },
+        "decisions": {
+          "items": {
+            "$ref": "#/$defs/ArchitectureDecision"
+          },
+          "maxItems": 30,
+          "title": "Decisions",
+          "type": "array"
+        },
+        "deployment": {
+          "$ref": "#/$defs/Deployment"
+        },
+        "external_integrations": {
+          "items": {
+            "$ref": "#/$defs/ExternalIntegration"
+          },
+          "maxItems": 30,
+          "title": "External Integrations",
+          "type": "array"
+        },
+        "overview": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Overview",
+          "type": "string"
+        },
+        "security_boundaries": {
+          "items": {
+            "$ref": "#/$defs/SecurityBoundary"
+          },
+          "maxItems": 20,
+          "title": "Security Boundaries",
+          "type": "array"
+        },
+        "style": {
+          "enum": [
+            "monolith",
+            "modular_monolith",
+            "microservices",
+            "serverless",
+            "event_driven",
+            "hybrid"
+          ],
+          "title": "Style",
+          "type": "string"
+        }
+      },
+      "required": [
+        "overview",
+        "style",
+        "components",
+        "deployment"
+      ],
+      "title": "ArchitectureSpec",
+      "type": "object"
+    },
+    "ArtifactRef": {
+      "properties": {
+        "artifact_id": {
+          "title": "Artifact Id",
+          "type": "string"
+        },
+        "based_on": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "title": "Based On",
+          "type": "object"
+        },
+        "content_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Content Sha256",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "requirements",
+            "clarification_round",
+            "srs",
+            "feasibility",
+            "technology",
+            "architecture",
+            "specification"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "schema_version": {
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "version": {
+          "minimum": 1,
+          "title": "Version",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "kind",
+        "artifact_id",
+        "version",
+        "schema_version",
+        "content_sha256"
+      ],
+      "title": "ArtifactRef",
+      "type": "object"
+    },
+    "Assumption": {
+      "properties": {
+        "id": {
+          "pattern": "^ASM-\\d{3,4}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "rationale": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Rationale",
+          "type": "string"
+        },
+        "related_requirement_ids": {
+          "items": {
+            "pattern": "^(FR|NFR|BR|CON)-\\d{3,4}$",
+            "type": "string"
+          },
+          "maxItems": 20,
+          "title": "Related Requirement Ids",
+          "type": "array"
+        },
+        "statement": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Statement",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "statement",
+        "rationale"
+      ],
+      "title": "Assumption",
+      "type": "object"
+    },
+    "ClarificationRecord": {
+      "properties": {
+        "answer": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Answer"
+        },
+        "blocks_architecture": {
+          "title": "Blocks Architecture",
+          "type": "boolean"
+        },
+        "category": {
+          "enum": [
+            "target_users",
+            "authentication",
+            "payments",
+            "data_retention",
+            "deployment",
+            "scale",
+            "integrations",
+            "compliance",
+            "scope",
+            "conflict",
+            "other"
+          ],
+          "title": "Category",
+          "type": "string"
+        },
+        "dismissal_reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Dismissal Reason"
+        },
+        "id": {
+          "pattern": "^Q-\\d{3,4}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "priority": {
+          "enum": [
+            "low",
+            "medium",
+            "high"
+          ],
+          "title": "Priority",
+          "type": "string"
+        },
+        "question": {
+          "title": "Question",
+          "type": "string"
+        },
+        "reason": {
+          "title": "Reason",
+          "type": "string"
+        },
+        "related_requirement_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Related Requirement Ids",
+          "type": "array"
+        },
+        "source": {
+          "enum": [
+            "rule",
+            "llm"
+          ],
+          "title": "Source",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "open",
+            "answered",
+            "dismissed"
+          ],
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "category",
+        "question",
+        "reason",
+        "priority",
+        "blocks_architecture",
+        "source",
+        "status"
+      ],
+      "title": "ClarificationRecord",
+      "type": "object"
+    },
+    "Component": {
+      "properties": {
+        "depends_on": {
+          "items": {
+            "pattern": "^CMP-\\d{2,3}$",
+            "type": "string"
+          },
+          "maxItems": 20,
+          "title": "Depends On",
+          "type": "array"
+        },
+        "id": {
+          "pattern": "^CMP-\\d{2,3}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "frontend",
+            "backend_service",
+            "worker",
+            "database",
+            "cache",
+            "queue",
+            "storage",
+            "external_service",
+            "gateway",
+            "other"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "name": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "requirement_ids": {
+          "items": {
+            "pattern": "^(FR|NFR|BR|CON)-\\d{3,4}$",
+            "type": "string"
+          },
+          "maxItems": 40,
+          "title": "Requirement Ids",
+          "type": "array"
+        },
+        "responsibility": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Responsibility",
+          "type": "string"
+        },
+        "technologies": {
+          "items": {
+            "maxLength": 100,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 10,
+          "title": "Technologies",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "kind",
+        "responsibility"
+      ],
+      "title": "Component",
+      "type": "object"
+    },
+    "DataFlow": {
+      "properties": {
+        "data": {
+          "maxLength": 300,
+          "minLength": 1,
+          "title": "Data",
+          "type": "string"
+        },
+        "description": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Description",
+          "type": "string"
+        },
+        "id": {
+          "pattern": "^FLOW-\\d{2,3}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "protocol": {
+          "anyOf": [
+            {
+              "maxLength": 50,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Protocol"
+        },
+        "source": {
+          "pattern": "^CMP-\\d{2,3}$",
+          "title": "Source",
+          "type": "string"
+        },
+        "target": {
+          "pattern": "^CMP-\\d{2,3}$",
+          "title": "Target",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "source",
+        "target",
+        "description",
+        "data"
+      ],
+      "title": "DataFlow",
+      "type": "object"
+    },
+    "Dependency": {
+      "properties": {
+        "description": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Description",
+          "type": "string"
+        },
+        "id": {
+          "pattern": "^DEP-\\d{3,4}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "external_service",
+            "data",
+            "team",
+            "regulatory",
+            "technical",
+            "other"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "name": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "description",
+        "kind"
+      ],
+      "title": "Dependency",
+      "type": "object"
+    },
+    "Deployment": {
+      "properties": {
+        "environments": {
+          "items": {
+            "maxLength": 50,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 10,
+          "title": "Environments",
+          "type": "array"
+        },
+        "summary": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Summary",
+          "type": "string"
+        },
+        "topology": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Topology",
+          "type": "string"
+        }
+      },
+      "required": [
+        "summary",
+        "topology"
+      ],
+      "title": "Deployment",
+      "type": "object"
+    },
+    "EffortEstimate": {
+      "description": "Always an estimate, expressed as a qualitative or ranged value, never a single exact figure.",
+      "properties": {
+        "assumptions": {
+          "items": {
+            "maxLength": 300,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 15,
+          "minItems": 1,
+          "title": "Assumptions",
+          "type": "array"
+        },
+        "confidence": {
+          "enum": [
+            "low",
+            "medium",
+            "high"
+          ],
+          "title": "Confidence",
+          "type": "string"
+        },
+        "range": {
+          "maxLength": 300,
+          "minLength": 1,
+          "title": "Range",
+          "type": "string"
+        }
+      },
+      "required": [
+        "range",
+        "confidence",
+        "assumptions"
+      ],
+      "title": "EffortEstimate",
+      "type": "object"
+    },
+    "EntityDesign": {
+      "properties": {
+        "description": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Description",
+          "type": "string"
+        },
+        "entity": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Entity",
+          "type": "string"
+        },
+        "key_fields": {
+          "items": {
+            "maxLength": 100,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 30,
+          "title": "Key Fields",
+          "type": "array"
+        },
+        "relationships": {
+          "items": {
+            "maxLength": 300,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 20,
+          "title": "Relationships",
+          "type": "array"
+        }
+      },
+      "required": [
+        "entity",
+        "description"
+      ],
+      "title": "EntityDesign",
+      "type": "object"
+    },
+    "ExternalIntegration": {
+      "properties": {
+        "component_id": {
+          "pattern": "^CMP-\\d{2,3}$",
+          "title": "Component Id",
+          "type": "string"
+        },
+        "name": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "purpose": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Purpose",
+          "type": "string"
+        },
+        "requirement_ids": {
+          "items": {
+            "pattern": "^(FR|NFR|BR|CON)-\\d{3,4}$",
+            "type": "string"
+          },
+          "maxItems": 20,
+          "title": "Requirement Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "name",
+        "purpose",
+        "component_id"
+      ],
+      "title": "ExternalIntegration",
+      "type": "object"
+    },
+    "FeasibilityDimension": {
+      "properties": {
+        "assessment": {
+          "enum": [
+            "feasible",
+            "feasible_with_risks",
+            "challenging",
+            "not_feasible",
+            "insufficient_information"
+          ],
+          "title": "Assessment",
+          "type": "string"
+        },
+        "basis": {
+          "enum": [
+            "evidence",
+            "estimate"
+          ],
+          "title": "Basis",
+          "type": "string"
+        },
+        "dimension": {
+          "enum": [
+            "technical",
+            "operational",
+            "cost",
+            "time_complexity",
+            "infrastructure",
+            "integration",
+            "security"
+          ],
+          "title": "Dimension",
+          "type": "string"
+        },
+        "rationale": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Rationale",
+          "type": "string"
+        },
+        "related_requirement_ids": {
+          "items": {
+            "pattern": "^(FR|NFR|BR|CON)-\\d{3,4}$",
+            "type": "string"
+          },
+          "maxItems": 30,
+          "title": "Related Requirement Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "dimension",
+        "assessment",
+        "rationale",
+        "basis"
+      ],
+      "title": "FeasibilityDimension",
+      "type": "object"
+    },
+    "FeasibilityReport": {
+      "properties": {
+        "complexity": {
+          "enum": [
+            "low",
+            "medium",
+            "high",
+            "very_high"
+          ],
+          "title": "Complexity",
+          "type": "string"
+        },
+        "cost_considerations": {
+          "items": {
+            "maxLength": 300,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 20,
+          "title": "Cost Considerations",
+          "type": "array"
+        },
+        "dependencies": {
+          "items": {
+            "maxLength": 300,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 20,
+          "title": "Dependencies",
+          "type": "array"
+        },
+        "dimensions": {
+          "items": {
+            "$ref": "#/$defs/FeasibilityDimension"
+          },
+          "maxItems": 7,
+          "minItems": 7,
+          "title": "Dimensions",
+          "type": "array"
+        },
+        "effort_estimate": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/EffortEstimate"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "implementation_challenges": {
+          "items": {
+            "maxLength": 300,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 20,
+          "title": "Implementation Challenges",
+          "type": "array"
+        },
+        "infrastructure_requirements": {
+          "items": {
+            "maxLength": 300,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 20,
+          "title": "Infrastructure Requirements",
+          "type": "array"
+        },
+        "key_risks": {
+          "items": {
+            "$ref": "#/$defs/FeasibilityRisk"
+          },
+          "maxItems": 20,
+          "title": "Key Risks",
+          "type": "array"
+        },
+        "overall_assessment": {
+          "enum": [
+            "feasible",
+            "feasible_with_risks",
+            "challenging",
+            "not_feasible",
+            "insufficient_information"
+          ],
+          "title": "Overall Assessment",
+          "type": "string"
+        },
+        "summary": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Summary",
+          "type": "string"
+        }
+      },
+      "required": [
+        "overall_assessment",
+        "summary",
+        "complexity",
+        "dimensions"
+      ],
+      "title": "FeasibilityReport",
+      "type": "object"
+    },
+    "FeasibilityRisk": {
+      "properties": {
+        "description": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Description",
+          "type": "string"
+        },
+        "impact": {
+          "enum": [
+            "low",
+            "medium",
+            "high"
+          ],
+          "title": "Impact",
+          "type": "string"
+        },
+        "likelihood": {
+          "enum": [
+            "low",
+            "medium",
+            "high"
+          ],
+          "title": "Likelihood",
+          "type": "string"
+        },
+        "mitigation": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Mitigation",
+          "type": "string"
+        },
+        "related_requirement_ids": {
+          "items": {
+            "pattern": "^(FR|NFR|BR|CON)-\\d{3,4}$",
+            "type": "string"
+          },
+          "maxItems": 20,
+          "title": "Related Requirement Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "description",
+        "likelihood",
+        "impact",
+        "mitigation"
+      ],
+      "title": "FeasibilityRisk",
+      "type": "object"
+    },
+    "Feature": {
+      "properties": {
+        "category": {
+          "enum": [
+            "core",
+            "supporting"
+          ],
+          "title": "Category",
+          "type": "string"
+        },
+        "description": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Description",
+          "type": "string"
+        },
+        "id": {
+          "pattern": "^FEAT-\\d{3,4}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "origin": {
+          "enum": [
+            "explicit",
+            "inferred",
+            "recommendation"
+          ],
+          "title": "Origin",
+          "type": "string"
+        },
+        "requirement_ids": {
+          "items": {
+            "pattern": "^(FR|NFR|BR|CON)-\\d{3,4}$",
+            "type": "string"
+          },
+          "maxItems": 50,
+          "title": "Requirement Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "description",
+        "category",
+        "origin"
+      ],
+      "title": "Feature",
+      "type": "object"
+    },
+    "IdeaInput": {
+      "description": "A user's raw project idea. Only `title` and `description` are required.",
+      "properties": {
+        "budget": {
+          "anyOf": [
+            {
+              "maxLength": 500,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Budget"
+        },
+        "business_goals": {
+          "items": {
+            "maxLength": 300,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 20,
+          "title": "Business Goals",
+          "type": "array"
+        },
+        "constraints": {
+          "items": {
+            "maxLength": 300,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 30,
+          "title": "Constraints",
+          "type": "array"
+        },
+        "description": {
+          "maxLength": 10000,
+          "minLength": 1,
+          "title": "Description",
+          "type": "string"
+        },
+        "desired_features": {
+          "items": {
+            "maxLength": 300,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 50,
+          "title": "Desired Features",
+          "type": "array"
+        },
+        "preferred_technologies": {
+          "items": {
+            "maxLength": 100,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 30,
+          "title": "Preferred Technologies",
+          "type": "array"
+        },
+        "problem_statement": {
+          "anyOf": [
+            {
+              "maxLength": 4000,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Problem Statement"
+        },
+        "target_users": {
+          "items": {
+            "maxLength": 300,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 20,
+          "title": "Target Users",
+          "type": "array"
+        },
+        "timeline": {
+          "anyOf": [
+            {
+              "maxLength": 500,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Timeline"
+        },
+        "title": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        }
+      },
+      "required": [
+        "title",
+        "description"
+      ],
+      "title": "IdeaInput",
+      "type": "object"
+    },
+    "ProjectRef": {
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "organization_id": {
+          "title": "Organization Id",
+          "type": "string"
+        },
+        "project_id": {
+          "title": "Project Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "project_id",
+        "organization_id",
+        "name"
+      ],
+      "title": "ProjectRef",
+      "type": "object"
+    },
+    "Requirement": {
+      "properties": {
+        "acceptance_criteria": {
+          "items": {
+            "maxLength": 500,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 10,
+          "title": "Acceptance Criteria",
+          "type": "array"
+        },
+        "category": {
+          "anyOf": [
+            {
+              "enum": [
+                "performance",
+                "security",
+                "privacy",
+                "reliability",
+                "availability",
+                "scalability",
+                "usability",
+                "accessibility",
+                "maintainability",
+                "compliance",
+                "other"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Category"
+        },
+        "confidence": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "description": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Description",
+          "type": "string"
+        },
+        "id": {
+          "pattern": "^(FR|NFR|BR|CON)-\\d{3,4}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "origin": {
+          "enum": [
+            "explicit",
+            "inferred",
+            "recommendation"
+          ],
+          "title": "Origin",
+          "type": "string"
+        },
+        "priority": {
+          "enum": [
+            "must",
+            "should",
+            "could",
+            "wont"
+          ],
+          "title": "Priority",
+          "type": "string"
+        },
+        "rationale": {
+          "anyOf": [
+            {
+              "maxLength": 1000,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rationale"
+        },
+        "source_excerpt": {
+          "anyOf": [
+            {
+              "maxLength": 500,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Excerpt"
+        },
+        "title": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "functional",
+            "non_functional",
+            "business_rule",
+            "constraint"
+          ],
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "title",
+        "description",
+        "priority",
+        "origin",
+        "confidence"
+      ],
+      "title": "Requirement",
+      "type": "object"
+    },
+    "RequirementSet": {
+      "properties": {
+        "assumptions": {
+          "items": {
+            "$ref": "#/$defs/Assumption"
+          },
+          "maxItems": 40,
+          "title": "Assumptions",
+          "type": "array"
+        },
+        "dependencies": {
+          "items": {
+            "$ref": "#/$defs/Dependency"
+          },
+          "maxItems": 40,
+          "title": "Dependencies",
+          "type": "array"
+        },
+        "features": {
+          "items": {
+            "$ref": "#/$defs/Feature"
+          },
+          "maxItems": 60,
+          "title": "Features",
+          "type": "array"
+        },
+        "requirements": {
+          "items": {
+            "$ref": "#/$defs/Requirement"
+          },
+          "maxItems": 150,
+          "minItems": 1,
+          "title": "Requirements",
+          "type": "array"
+        },
+        "risks": {
+          "items": {
+            "$ref": "#/$defs/Risk"
+          },
+          "maxItems": 40,
+          "title": "Risks",
+          "type": "array"
+        },
+        "summary": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Summary",
+          "type": "string"
+        },
+        "user_roles": {
+          "items": {
+            "$ref": "#/$defs/UserRole"
+          },
+          "maxItems": 20,
+          "title": "User Roles",
+          "type": "array"
+        },
+        "user_stories": {
+          "items": {
+            "$ref": "#/$defs/UserStory"
+          },
+          "maxItems": 80,
+          "title": "User Stories",
+          "type": "array"
+        }
+      },
+      "required": [
+        "summary",
+        "requirements"
+      ],
+      "title": "RequirementSet",
+      "type": "object"
+    },
+    "Risk": {
+      "properties": {
+        "description": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Description",
+          "type": "string"
+        },
+        "id": {
+          "pattern": "^RISK-\\d{3,4}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "impact": {
+          "enum": [
+            "low",
+            "medium",
+            "high"
+          ],
+          "title": "Impact",
+          "type": "string"
+        },
+        "likelihood": {
+          "enum": [
+            "low",
+            "medium",
+            "high"
+          ],
+          "title": "Likelihood",
+          "type": "string"
+        },
+        "mitigation": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Mitigation",
+          "type": "string"
+        },
+        "related_requirement_ids": {
+          "items": {
+            "pattern": "^(FR|NFR|BR|CON)-\\d{3,4}$",
+            "type": "string"
+          },
+          "maxItems": 20,
+          "title": "Related Requirement Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "description",
+        "likelihood",
+        "impact",
+        "mitigation"
+      ],
+      "title": "Risk",
+      "type": "object"
+    },
+    "SecurityBoundary": {
+      "properties": {
+        "component_ids": {
+          "items": {
+            "pattern": "^CMP-\\d{2,3}$",
+            "type": "string"
+          },
+          "maxItems": 20,
+          "title": "Component Ids",
+          "type": "array"
+        },
+        "description": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Description",
+          "type": "string"
+        },
+        "name": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "description"
+      ],
+      "title": "SecurityBoundary",
+      "type": "object"
+    },
+    "SourceIdea": {
+      "properties": {
+        "idea": {
+          "$ref": "#/$defs/IdeaInput"
+        },
+        "revision": {
+          "minimum": 1,
+          "title": "Revision",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "revision",
+        "idea"
+      ],
+      "title": "SourceIdea",
+      "type": "object"
+    },
+    "SpecificationValidation": {
+      "properties": {
+        "errors": {
+          "items": {
+            "$ref": "#/$defs/ValidationIssue"
+          },
+          "title": "Errors",
+          "type": "array"
+        },
+        "ready_for_planning": {
+          "title": "Ready For Planning",
+          "type": "boolean"
+        },
+        "status": {
+          "enum": [
+            "valid",
+            "valid_with_warnings",
+            "invalid"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "warnings": {
+          "items": {
+            "$ref": "#/$defs/ValidationIssue"
+          },
+          "title": "Warnings",
+          "type": "array"
+        }
+      },
+      "required": [
+        "status",
+        "ready_for_planning"
+      ],
+      "title": "SpecificationValidation",
+      "type": "object"
+    },
+    "TechnologyRecommendation": {
+      "properties": {
+        "advantages": {
+          "items": {
+            "maxLength": 300,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 10,
+          "title": "Advantages",
+          "type": "array"
+        },
+        "alternatives": {
+          "items": {
+            "$ref": "#/$defs/Alternative"
+          },
+          "maxItems": 5,
+          "title": "Alternatives",
+          "type": "array"
+        },
+        "applicability": {
+          "enum": [
+            "required",
+            "recommended",
+            "optional",
+            "not_needed"
+          ],
+          "title": "Applicability",
+          "type": "string"
+        },
+        "category": {
+          "enum": [
+            "frontend",
+            "backend",
+            "database",
+            "authentication",
+            "storage",
+            "ai_llm",
+            "background_jobs",
+            "hosting",
+            "monitoring",
+            "testing"
+          ],
+          "title": "Category",
+          "type": "string"
+        },
+        "rationale": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Rationale",
+          "type": "string"
+        },
+        "requirement_ids": {
+          "items": {
+            "pattern": "^(FR|NFR|BR|CON)-\\d{3,4}$",
+            "type": "string"
+          },
+          "maxItems": 30,
+          "title": "Requirement Ids",
+          "type": "array"
+        },
+        "technology": {
+          "maxLength": 100,
+          "minLength": 1,
+          "title": "Technology",
+          "type": "string"
+        },
+        "trade_offs": {
+          "items": {
+            "maxLength": 300,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 10,
+          "title": "Trade Offs",
+          "type": "array"
+        }
+      },
+      "required": [
+        "category",
+        "applicability",
+        "technology",
+        "rationale"
+      ],
+      "title": "TechnologyRecommendation",
+      "type": "object"
+    },
+    "TechnologyStack": {
+      "properties": {
+        "considered_constraints": {
+          "items": {
+            "maxLength": 300,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 20,
+          "title": "Considered Constraints",
+          "type": "array"
+        },
+        "preference_notes": {
+          "items": {
+            "maxLength": 300,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 20,
+          "title": "Preference Notes",
+          "type": "array"
+        },
+        "recommendations": {
+          "items": {
+            "$ref": "#/$defs/TechnologyRecommendation"
+          },
+          "maxItems": 10,
+          "minItems": 10,
+          "title": "Recommendations",
+          "type": "array"
+        },
+        "summary": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Summary",
+          "type": "string"
+        }
+      },
+      "required": [
+        "summary",
+        "recommendations"
+      ],
+      "title": "TechnologyStack",
+      "type": "object"
+    },
+    "UserRole": {
+      "properties": {
+        "description": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Description",
+          "type": "string"
+        },
+        "id": {
+          "pattern": "^ROLE-\\d{2,3}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "maxLength": 100,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "origin": {
+          "enum": [
+            "explicit",
+            "inferred",
+            "recommendation"
+          ],
+          "title": "Origin",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "description",
+        "origin"
+      ],
+      "title": "UserRole",
+      "type": "object"
+    },
+    "UserStory": {
+      "properties": {
+        "acceptance_criteria": {
+          "items": {
+            "maxLength": 500,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 10,
+          "title": "Acceptance Criteria",
+          "type": "array"
+        },
+        "benefit": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Benefit",
+          "type": "string"
+        },
+        "goal": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Goal",
+          "type": "string"
+        },
+        "id": {
+          "pattern": "^US-\\d{3,4}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "origin": {
+          "enum": [
+            "explicit",
+            "inferred",
+            "recommendation"
+          ],
+          "title": "Origin",
+          "type": "string"
+        },
+        "priority": {
+          "enum": [
+            "must",
+            "should",
+            "could",
+            "wont"
+          ],
+          "title": "Priority",
+          "type": "string"
+        },
+        "requirement_ids": {
+          "items": {
+            "pattern": "^(FR|NFR|BR|CON)-\\d{3,4}$",
+            "type": "string"
+          },
+          "maxItems": 20,
+          "title": "Requirement Ids",
+          "type": "array"
+        },
+        "role_id": {
+          "pattern": "^ROLE-\\d{2,3}$",
+          "title": "Role Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "role_id",
+        "goal",
+        "benefit",
+        "priority",
+        "origin"
+      ],
+      "title": "UserStory",
+      "type": "object"
+    },
+    "ValidationIssue": {
+      "properties": {
+        "code": {
+          "title": "Code",
+          "type": "string"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        },
+        "path": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Path"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ],
+      "title": "ValidationIssue",
+      "type": "object"
+    }
+  },
+  "description": "The machine-readable project specification handed to Boom Engine.\n\nBoom will only plan from a specification whose validation says\n`ready_for_planning`; it must check `contract` and the MAJOR part of\n`schema_version` before reading anything else.",
+  "properties": {
+    "architecture": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ArchitectureSpec"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "artifacts": {
+      "items": {
+        "$ref": "#/$defs/ArtifactRef"
+      },
+      "title": "Artifacts",
+      "type": "array"
+    },
+    "assumptions": {
+      "items": {
+        "$ref": "#/$defs/Assumption"
+      },
+      "title": "Assumptions",
+      "type": "array"
+    },
+    "clarifications": {
+      "items": {
+        "$ref": "#/$defs/ClarificationRecord"
+      },
+      "title": "Clarifications",
+      "type": "array"
+    },
+    "contract": {
+      "const": "buildsphere.project-specification",
+      "default": "buildsphere.project-specification",
+      "title": "Contract",
+      "type": "string"
+    },
+    "feasibility": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/FeasibilityReport"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "generated_at": {
+      "format": "date-time",
+      "title": "Generated At",
+      "type": "string"
+    },
+    "project": {
+      "$ref": "#/$defs/ProjectRef"
+    },
+    "requirements": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/RequirementSet"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "schema_version": {
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "source": {
+      "$ref": "#/$defs/SourceIdea"
+    },
+    "specification_version": {
+      "anyOf": [
+        {
+          "minimum": 1,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Specification Version"
+    },
+    "technology": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/TechnologyStack"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "unresolved_questions": {
+      "items": {
+        "$ref": "#/$defs/ClarificationRecord"
+      },
+      "title": "Unresolved Questions",
+      "type": "array"
+    },
+    "validation": {
+      "$ref": "#/$defs/SpecificationValidation"
+    }
+  },
+  "required": [
+    "generated_at",
+    "project",
+    "source",
+    "validation"
+  ],
+  "title": "ProjectSpecification",
+  "type": "object"
+}
