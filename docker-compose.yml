@@ -57,7 +57,7 @@ services:
 
   worker:
     <<: *app
-    command: ["python", "-m", "src.boom.workers.worker"]
+    command: ["python", "-m", "src.workflows.worker"]
     healthcheck:
       disable: true
     depends_on:

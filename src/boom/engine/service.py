@@ -670,8 +670,10 @@ def complete(
                     },
                 )
         else:
-            code = failure.code if not failure.retryable else "RETRIES_EXHAUSTED"
-            _finish(db, run, task, S.FAILED, now, event="TASK_FAILED", code=code, message=message, actor=actor)
+            # The code stays the real cause; exhaustion of a retryable failure is stated in the message.
+            if failure.retryable:
+                message = f"retries exhausted after {task.attempt_count} attempts: {message}"
+            _finish(db, run, task, S.FAILED, now, event="TASK_FAILED", code=failure.code, message=message, actor=actor)
     advance(db, registry, run, now)
     db.commit()
     return task.status

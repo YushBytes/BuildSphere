@@ -25,6 +25,8 @@ from src.platform.api.limits import MaxBodySizeMiddleware
 from src.platform.api.retired import legacy_ai_router
 from src.platform.api.router import platform_router
 from src.platform.usage.api import router as usage_router
+from src.workflows.api import router as workflows_router
+from src.workflows.definitions import build_registry
 
 settings = get_settings()
 logger = logging.getLogger("buildsphere.api")
@@ -44,6 +46,9 @@ app.add_middleware(
 )
 app.add_middleware(MaxBodySizeMiddleware, max_bytes=settings.max_request_bytes)
 
+# Handlers and workflows the run API and brief/planning endpoints resolve against.
+app.state.boom_registry = build_registry()
+
 register_exception_handlers(app)
 register_intelligence_error_handlers(app)
 app.include_router(platform_router)
@@ -51,6 +56,7 @@ app.include_router(intelligence_router)
 app.include_router(boom_runs_router)
 app.include_router(usage_router)
 app.include_router(artifacts_router)
+app.include_router(workflows_router)
 app.include_router(legacy_ai_router())
 
 

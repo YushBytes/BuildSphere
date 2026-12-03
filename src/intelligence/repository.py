@@ -1,6 +1,5 @@
 """Data access for Intelligence. The only module that queries Intelligence tables."""
 
-
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session, selectinload
 

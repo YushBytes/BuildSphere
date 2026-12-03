@@ -196,7 +196,8 @@ def test_retries_are_bounded(db, registry, handler, project, user, make_worker, 
         worker.run_once()
         clock.advance(120)
     task = _tasks(db, run)["a"]
-    assert task.status == "failed" and task.error_code == "RETRIES_EXHAUSTED"
+    assert task.status == "failed" and task.error_code == "TRANSIENT"
+    assert task.error_message.startswith("retries exhausted after 3 attempts")
     assert len([c for c in handler.calls if c[0] == "a"]) == 3
 
 

@@ -44,7 +44,7 @@ cp .env.example .env                                     # DATABASE_URL, API_KEY
 alembic upgrade head                                     # create/upgrade the schema
 python -m src.platform.seed                              # optional: seed the plugin registry
 python api.py                                            # API on http://localhost:8000 (OpenAPI: /docs)
-python -m src.boom.workers.worker                        # Boom worker (separate terminal)
+python -m src.workflows.worker                           # Boom worker (separate terminal)
 ```
 
 ### Configuration

@@ -26,5 +26,5 @@ HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
 
 # Production: no --reload, host 0.0.0.0, port from $PORT.
 # The same image runs migrations (`alembic upgrade head`) and the Boom worker
-# (`python -m src.boom.workers.worker`); see docker-compose.yml.
+# (`python -m src.workflows.worker`); see docker-compose.yml.
 CMD ["sh", "-c", "uvicorn api:app --host 0.0.0.0 --port ${PORT}"]

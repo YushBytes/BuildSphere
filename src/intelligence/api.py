@@ -29,6 +29,7 @@ from src.llm import (
     LLMUnavailableError,
 )
 from src.platform.api.deps import get_admin_project, get_authorized_project, get_db
+from src.platform.api.retired import BRIEF_RUNS, gone
 from src.platform.models import Project, User
 from src.platform.services.auth import get_current_user
 
@@ -245,13 +246,10 @@ def overview(project: Project = Depends(get_authorized_project), svc: Intelligen
 # ── Clarifications ─────────────────────────────────────────────────────────
 
 
-@router.post("/clarifications/generate", response_model=list[ClarificationRead], status_code=201)
-def generate_clarifications(
-    project: Project = Depends(get_authorized_project),
-    user: User = Depends(get_current_user),
-    svc: IntelligenceService = Depends(_service),
-):
-    return svc.generate_clarifications(project, user)
+@router.post("/clarifications/generate", include_in_schema=False)
+def generate_clarifications_retired(project: Project = Depends(get_authorized_project)):
+    # Synchronous generation was retired in Phase 3 (ADR-010): generation runs as a Boom workflow.
+    return gone("Synchronous clarification generation", BRIEF_RUNS)
 
 
 @router.get("/clarifications", response_model=list[ClarificationRead])
@@ -286,25 +284,16 @@ def dismiss_clarification(
 
 # ── Generation ─────────────────────────────────────────────────────────────
 
-# Declared after the literal /clarifications/... routes: Starlette matches routes in order, and
-# /{kind}/generate would otherwise capture /clarifications/generate and reject it with 422.
-_GENERATORS = {
-    "requirements": IntelligenceService.generate_requirements,
-    "srs": IntelligenceService.generate_srs,
-    "feasibility": IntelligenceService.generate_feasibility,
-    "technology": IntelligenceService.generate_technology,
-    "architecture": IntelligenceService.generate_architecture,
-}
 
-
-@router.post("/{kind}/generate", response_model=ArtifactRead, status_code=201)
-def generate(
+# Declared after the literal /clarifications/... routes: Starlette matches routes in order.
+@router.post("/{kind}/generate", include_in_schema=False)
+def generate_retired(
     kind: Literal["requirements", "srs", "feasibility", "technology", "architecture"],
     project: Project = Depends(get_authorized_project),
-    user: User = Depends(get_current_user),
-    svc: IntelligenceService = Depends(_service),
 ):
-    return _summary(_GENERATORS[kind](svc, project, user), with_content=True)
+    # Synchronous generation was retired in Phase 3 (ADR-010): generation runs as a Boom workflow,
+    # metered per attempt, cancellable and resumable.
+    return gone(f"Synchronous {kind} generation", BRIEF_RUNS)
 
 
 @router.put("/requirements", response_model=ArtifactRead, status_code=201)
