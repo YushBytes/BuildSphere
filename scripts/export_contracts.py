@@ -6,6 +6,7 @@ are always deliberate and reviewable.
 
 Usage:  python scripts/export_contracts.py
 """
+
 import json
 import sys
 from pathlib import Path
@@ -21,7 +22,9 @@ OUT = ROOT / "packages" / "contracts" / "intelligence"
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     target = OUT / "project-specification.v1.schema.json"
-    target.write_text(json.dumps(ProjectSpecification.model_json_schema(), indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    target.write_text(
+        json.dumps(ProjectSpecification.model_json_schema(), indent=2, sort_keys=True) + "\n", encoding="utf-8"
+    )
     print(f"wrote {target.relative_to(ROOT)}")
 
 

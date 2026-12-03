@@ -17,7 +17,9 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = [
-    "pytest==8.3.5",
+    "pytest==9.0.3",
+    "ruff==0.17.6",
+    "mypy==2.4.1",
     "pytest-mock==3.14.0",
     "httpx==0.28.1",
 ]
@@ -32,3 +34,36 @@ build-backend = "setuptools.build_meta"
 
 [tool.setuptools.packages.find]
 include = ["src*"]
+
+# ── Quality gates ─────────────────────────────────────────────────────────
+# Baseline (whole repository): real defects only. New code (Intelligence,
+# the LLM layer, their tests and scripts) additionally passes the strict
+# rule set and the formatter; see CONTRIBUTING.md and ADR-001.
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+extend-exclude = ["tests/test_parser.py", ".venv*", "venv", "outputs"]
+
+[tool.ruff.lint]
+select = ["F", "E9"]
+
+[tool.ruff.lint.per-file-ignores]
+# SQLAlchemy relationship annotations reference models by string name.
+"src/platform/models/*.py" = ["F821"]
+"src/boom/models/*.py" = ["F821"]
+"src/intelligence/contracts/__init__.py" = ["F401", "F403"]
+
+[tool.mypy]
+python_version = "3.12"
+files = ["src/intelligence", "src/llm", "src/boom/specification_intake.py"]
+plugins = ["pydantic.mypy"]
+check_untyped_defs = true
+warn_unused_ignores = true
+warn_redundant_casts = true
+no_implicit_optional = true
+ignore_missing_imports = true
+
+# Legacy modules are type-checked only as dependencies of the new code.
+[[tool.mypy.overrides]]
+module = ["src.platform.*", "src.boom.models", "src.boom.models.*", "src.config", "src.auth"]
+follow_imports = "silent"

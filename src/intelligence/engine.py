@@ -14,11 +14,13 @@ If 2-4 fail, the model gets one repair attempt with the list of issues
 (paths and constraint messages, never echoing its output). After that,
 IntelligenceOutputError is raised.
 """
+
 import json
 import logging
 import re
+from collections.abc import Callable
 from dataclasses import dataclass, field
-from typing import Any, Callable, Dict, Generic, List, Optional, Type, TypeVar
+from typing import Any, Generic, TypeVar
 
 from pydantic import BaseModel, ValidationError
 
@@ -29,7 +31,7 @@ from .errors import IntelligenceOutputError
 logger = logging.getLogger("buildsphere.intelligence.engine")
 
 T = TypeVar("T", bound=BaseModel)
-DomainCheck = Callable[[Any], List[str]]
+DomainCheck = Callable[[Any], list[str]]
 
 MAX_REPAIR_ATTEMPTS = 1
 _FENCE_RE = re.compile(r"^```(?:json)?\s*|\s*```$", re.IGNORECASE)
@@ -40,12 +42,12 @@ class GenerationResult(Generic[T]):
     value: T
     provider: str
     model: str
-    usage: Optional[Dict[str, Optional[int]]] = None
+    usage: dict[str, int | None] | None = None
     attempts: int = 1
-    warnings: List[str] = field(default_factory=list)
+    warnings: list[str] = field(default_factory=list)
 
 
-def _parse_json_object(text: str) -> Dict[str, Any]:
+def _parse_json_object(text: str) -> dict[str, Any]:
     cleaned = _FENCE_RE.sub("", text.strip()).strip()
     try:
         data = json.loads(cleaned)
@@ -56,7 +58,7 @@ def _parse_json_object(text: str) -> Dict[str, Any]:
     return data
 
 
-def _summarize_validation_error(exc: ValidationError) -> List[str]:
+def _summarize_validation_error(exc: ValidationError) -> list[str]:
     issues = []
     for err in exc.errors()[:15]:
         path = ".".join(str(p) for p in err.get("loc", ())) or "(root)"
@@ -64,7 +66,7 @@ def _summarize_validation_error(exc: ValidationError) -> List[str]:
     return issues
 
 
-def _usage_dict(response: LLMResponse) -> Optional[Dict[str, Optional[int]]]:
+def _usage_dict(response: LLMResponse) -> dict[str, int | None] | None:
     if response.usage is None:
         return None
     return {
@@ -78,21 +80,26 @@ def generate_structured(
     llm: LLMClient,
     *,
     task: str,
-    model_cls: Type[T],
+    model_cls: type[T],
     system_instruction: str,
     prompt: str,
-    domain_check: Optional[DomainCheck] = None,
+    domain_check: DomainCheck | None = None,
     temperature: float = 0.2,
-    max_output_tokens: Optional[int] = None,
+    max_output_tokens: int | None = None,
 ) -> GenerationResult[T]:
     schema = model_cls.model_json_schema()
     current_prompt = prompt
-    issues: List[str] = []
+    issues: list[str] = []
     for attempt in range(1, MAX_REPAIR_ATTEMPTS + 2):
-        response = llm.complete(LLMRequest(
-            prompt=current_prompt, system_instruction=system_instruction, json_schema=schema,
-            temperature=temperature, max_output_tokens=max_output_tokens,
-        ))
+        response = llm.complete(
+            LLMRequest(
+                prompt=current_prompt,
+                system_instruction=system_instruction,
+                json_schema=schema,
+                temperature=temperature,
+                max_output_tokens=max_output_tokens,
+            )
+        )
         try:
             value = model_cls.model_validate(_parse_json_object(response.text))
             issues = list(domain_check(value)) if domain_check else []
@@ -103,8 +110,11 @@ def generate_structured(
 
         if value is not None and not issues:
             return GenerationResult(
-                value=value, provider=response.provider, model=response.model,
-                usage=_usage_dict(response), attempts=attempt,
+                value=value,
+                provider=response.provider,
+                model=response.model,
+                usage=_usage_dict(response),
+                attempts=attempt,
             )
 
         logger.warning("Invalid %s output on attempt %d (%d issue(s))", task, attempt, len(issues))

@@ -3,7 +3,7 @@ from typing import List, Optional
 from sqlalchemy import select
 from sqlalchemy.orm import Session, joinedload
 
-from src.platform.models import MembershipRole, Organization, OrganizationMembership, User
+from src.platform.models import MembershipRole, Organization, OrganizationMembership
 
 
 def create(db: Session, *, name: str, slug: str) -> Organization:

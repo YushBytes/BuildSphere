@@ -1,10 +1,10 @@
 import pytest
 
-# Reuse the platform's disposable-database fixtures (db is dropped/recreated per test).
-from tests.platform.conftest import client, db, organization, other_user, project, user  # noqa: F401
-
 from src.intelligence.contracts.v1 import IdeaInput
 from src.intelligence.service import IntelligenceService
+
+# Reuse the platform's disposable-database fixtures (db is dropped/recreated per test).
+from tests.platform.conftest import client, db, organization, other_user, project, user  # noqa: F401
 
 from .fixtures import IDEA, ScriptedLLM
 

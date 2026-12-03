@@ -1,4 +1,5 @@
 """HTTP API: end-to-end workflow, authentication, tenant isolation, error mapping."""
+
 import os
 
 import pytest
@@ -52,6 +53,7 @@ def _put_idea(client, base, user):
 
 # ── Workflow ────────────────────────────────────────────────────────────────
 
+
 def test_full_workflow_over_http(client, scripted, base, user):
     r = _put_idea(client, base, user)
     assert r.status_code == 201 and r.json()["revision"] == 1
@@ -68,8 +70,11 @@ def test_full_workflow_over_http(client, scripted, base, user):
     assert qs.status_code == 201 and qs.json()
     open_ids = [q["id"] for q in qs.json()]
     first, rest = open_ids[0], open_ids[1:]
-    r = client.post(f"{base}/clarifications/answers", headers=auth(user.id),
-                    json={"answers": [{"question_id": q, "answer": f"answer {q}"} for q in rest]})
+    r = client.post(
+        f"{base}/clarifications/answers",
+        headers=auth(user.id),
+        json={"answers": [{"question_id": q, "answer": f"answer {q}"} for q in rest]},
+    )
     assert r.status_code == 200 and all(q["status"] == "answered" for q in r.json())
     r = client.post(f"{base}/clarifications/{first}/dismiss", headers=auth(user.id), json={"reason": "later"})
     assert r.json()["status"] == "dismissed"
@@ -117,6 +122,7 @@ def test_user_can_edit_requirements(client, scripted, base, user):
 
 # ── Authentication and tenant isolation ─────────────────────────────────────
 
+
 def test_api_key_is_required(client, scripted, base, user):
     assert client.get(f"{base}/idea", headers={"X-User-Id": user.id}).status_code == 401
 
@@ -131,9 +137,16 @@ def test_other_organizations_cannot_read_or_write(client, scripted, base, user, 
     db.commit()
 
     stranger = auth(other_user.id)
-    for method, path in [("get", "/idea"), ("get", "/artifacts/requirements"), ("get", "/specification"),
-                         ("get", "/clarifications"), ("get", ""), ("put", "/idea"),
-                         ("post", "/requirements/generate"), ("post", "/specification/snapshots")]:
+    for method, path in [
+        ("get", "/idea"),
+        ("get", "/artifacts/requirements"),
+        ("get", "/specification"),
+        ("get", "/clarifications"),
+        ("get", ""),
+        ("put", "/idea"),
+        ("post", "/requirements/generate"),
+        ("post", "/specification/snapshots"),
+    ]:
         kwargs = {"json": IDEA} if method == "put" else {}
         r = getattr(client, method)(f"{base}{path}", headers=stranger, **kwargs)
         assert r.status_code == 403, (method, path, r.status_code)
@@ -141,7 +154,9 @@ def test_other_organizations_cannot_read_or_write(client, scripted, base, user, 
 
 
 def test_members_of_the_organization_can_use_intelligence(client, scripted, base, user, other_user, organization, db):
-    organizations_repo.add_member(db, organization_id=organization.id, user_id=other_user.id, role=MembershipRole.MEMBER)
+    organizations_repo.add_member(
+        db, organization_id=organization.id, user_id=other_user.id, role=MembershipRole.MEMBER
+    )
     db.commit()
     assert _put_idea(client, base, other_user).status_code == 201
     assert client.post(f"{base}/requirements/generate", headers=auth(other_user.id)).status_code == 201
@@ -153,10 +168,16 @@ def test_unknown_project_is_404(client, scripted, user):
 
 # ── Validation and error mapping ────────────────────────────────────────────
 
-@pytest.mark.parametrize("payload", [
-    {"title": "x"}, {"title": "x", "description": ""}, {"title": "x", "description": "d" * 10001},
-    {"title": "x", "description": "d", "desired_features": ["f"] * 51},
-])
+
+@pytest.mark.parametrize(
+    "payload",
+    [
+        {"title": "x"},
+        {"title": "x", "description": ""},
+        {"title": "x", "description": "d" * 10001},
+        {"title": "x", "description": "d", "desired_features": ["f"] * 51},
+    ],
+)
 def test_invalid_idea_input_is_422(client, scripted, base, user, payload):
     assert client.put(f"{base}/idea", json=payload, headers=auth(user.id)).status_code == 422
 
@@ -176,11 +197,14 @@ def test_invalid_model_output_is_502_without_leaking_it(client, scripted, base, 
     assert client.get(f"{base}/artifacts/requirements", headers=auth(user.id)).status_code == 404
 
 
-@pytest.mark.parametrize("error,status_code,code", [
-    (LLMTimeoutError("t"), 504, "ai_provider_timeout"),
-    (LLMRateLimitError("r"), 503, "ai_provider_unavailable"),
-    (LLMConfigurationError("GEMINI_API_KEY is not configured."), 503, "ai_provider_not_configured"),
-])
+@pytest.mark.parametrize(
+    "error,status_code,code",
+    [
+        (LLMTimeoutError("t"), 504, "ai_provider_timeout"),
+        (LLMRateLimitError("r"), 503, "ai_provider_unavailable"),
+        (LLMConfigurationError("GEMINI_API_KEY is not configured."), 503, "ai_provider_not_configured"),
+    ],
+)
 def test_provider_errors_map_to_safe_statuses(client, scripted, base, user, error, status_code, code):
     _put_idea(client, base, user)
     scripted(requirements=[error])
@@ -200,8 +224,20 @@ def test_generation_budget_returns_429(client, scripted, base, user, settings_en
 def test_answering_with_bad_question_ids(client, scripted, base, user):
     _put_idea(client, base, user)
     client.post(f"{base}/requirements/generate", headers=auth(user.id))
-    assert client.post(f"{base}/clarifications/answers", headers=auth(user.id),
-                       json={"answers": [{"question_id": "Q-404", "answer": "x"}]}).status_code == 404
-    assert client.post(f"{base}/clarifications/answers", headers=auth(user.id),
-                       json={"answers": [{"question_id": "drop table", "answer": "x"}]}).status_code == 422
+    assert (
+        client.post(
+            f"{base}/clarifications/answers",
+            headers=auth(user.id),
+            json={"answers": [{"question_id": "Q-404", "answer": "x"}]},
+        ).status_code
+        == 404
+    )
+    assert (
+        client.post(
+            f"{base}/clarifications/answers",
+            headers=auth(user.id),
+            json={"answers": [{"question_id": "drop table", "answer": "x"}]},
+        ).status_code
+        == 422
+    )
     assert client.post(f"{base}/clarifications/answers", headers=auth(user.id), json={"answers": []}).status_code == 422

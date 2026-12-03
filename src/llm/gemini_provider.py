@@ -3,9 +3,11 @@ Google Gemini adapter, built on the supported Google Gen AI SDK
 (`google-genai`). The previous `google-generativeai` SDK has reached end of
 support; see docs/decisions/ADR-003-llm-provider-abstraction.md.
 """
+
 import logging
 import time
-from typing import Any, Callable, Optional
+from collections.abc import Callable
+from typing import Any
 
 from google import genai
 from google.genai import errors as genai_errors
@@ -63,7 +65,7 @@ class GeminiProvider(LLMClient):
         model_name: str,
         timeout_seconds: float = 60.0,
         *,
-        retry_policy: Optional[RetryPolicy] = None,
+        retry_policy: RetryPolicy | None = None,
         native_json_schema: bool = False,
         client: Any = None,
         sleep: Callable[[float], None] = time.sleep,
@@ -106,6 +108,7 @@ class GeminiProvider(LLMClient):
         prompt = request.prompt
         if request.json_schema is not None and not self.native_json_schema:
             import json
+
             prompt = (
                 f"{prompt}\n\nRespond with a single JSON object that conforms to this JSON Schema:\n"
                 f"{json.dumps(request.json_schema, separators=(',', ':'))}"

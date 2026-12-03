@@ -6,7 +6,6 @@ callers (intent parser, Intelligence services, Boom stages) never depend on
 a specific SDK. Messages carry only an HTTP status and a short provider
 status string — never response bodies, prompts, or credentials.
 """
-from typing import Optional
 
 
 class LLMError(Exception):
@@ -14,7 +13,7 @@ class LLMError(Exception):
 
     retryable: bool = False
 
-    def __init__(self, message: str, *, provider: Optional[str] = None, status_code: Optional[int] = None):
+    def __init__(self, message: str, *, provider: str | None = None, status_code: int | None = None):
         super().__init__(message)
         self.provider = provider
         self.status_code = status_code

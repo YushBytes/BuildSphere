@@ -1,5 +1,4 @@
 """Intelligence domain errors. The API maps each to an HTTP status (src/intelligence/api.py)."""
-from typing import List, Optional
 
 
 class IntelligenceError(Exception):
@@ -29,7 +28,7 @@ class IntelligenceOutputError(IntelligenceError):
     and constraint descriptions) — never the raw model output.
     """
 
-    def __init__(self, task: str, issues: Optional[List[str]] = None):
+    def __init__(self, task: str, issues: list[str] | None = None):
         self.task = task
         self.issues = (issues or [])[:10]
         super().__init__(f"The AI provider returned invalid output for {task}.")

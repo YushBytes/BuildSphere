@@ -13,10 +13,10 @@ Organization; tenant isolation is enforced by the platform's project
 authorization before any of these rows are read or written. Kind/status
 columns are strings validated by the Pydantic contracts, not DB enums.
 """
-from datetime import datetime, timezone
-from typing import List, Optional
 
-from sqlalchemy import Boolean, DateTime, ForeignKey, Index, Integer, JSON, String, Text, UniqueConstraint
+from datetime import UTC, datetime
+
+from sqlalchemy import JSON, Boolean, DateTime, ForeignKey, Index, Integer, String, Text, UniqueConstraint
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from src.platform.database.base import Base
@@ -24,17 +24,19 @@ from src.platform.models.mixins import TimestampMixin, UUIDPKMixin
 
 
 def _utcnow() -> datetime:
-    return datetime.now(timezone.utc)
+    return datetime.now(UTC)
 
 
 class IdeaRevision(UUIDPKMixin, Base):
     __tablename__ = "intelligence_idea_revisions"
     __table_args__ = (UniqueConstraint("project_id", "revision", name="uq_intelligence_idea_project_revision"),)
 
-    project_id: Mapped[str] = mapped_column(ForeignKey("platform_projects.id", ondelete="CASCADE"), nullable=False, index=True)
+    project_id: Mapped[str] = mapped_column(
+        ForeignKey("platform_projects.id", ondelete="CASCADE"), nullable=False, index=True
+    )
     revision: Mapped[int] = mapped_column(Integer, nullable=False)
     content: Mapped[dict] = mapped_column(JSON, nullable=False)
-    created_by: Mapped[Optional[str]] = mapped_column(ForeignKey("platform_users.id", ondelete="SET NULL"), nullable=True)
+    created_by: Mapped[str | None] = mapped_column(ForeignKey("platform_users.id", ondelete="SET NULL"), nullable=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_utcnow, nullable=False)
 
 
@@ -58,7 +60,7 @@ class IntelligenceArtifact(UUIDPKMixin, Base):
     generated_by: Mapped[str] = mapped_column(String(20), nullable=False)
     # provider, model, token usage, attempts, warnings (never prompts or raw output)
     meta: Mapped[dict] = mapped_column(JSON, default=dict, nullable=False)
-    created_by: Mapped[Optional[str]] = mapped_column(ForeignKey("platform_users.id", ondelete="SET NULL"), nullable=True)
+    created_by: Mapped[str | None] = mapped_column(ForeignKey("platform_users.id", ondelete="SET NULL"), nullable=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_utcnow, nullable=False)
 
 
@@ -66,7 +68,9 @@ class ClarificationQuestion(UUIDPKMixin, TimestampMixin, Base):
     __tablename__ = "intelligence_clarification_questions"
     __table_args__ = (UniqueConstraint("project_id", "key", name="uq_intelligence_question_project_key"),)
 
-    project_id: Mapped[str] = mapped_column(ForeignKey("platform_projects.id", ondelete="CASCADE"), nullable=False, index=True)
+    project_id: Mapped[str] = mapped_column(
+        ForeignKey("platform_projects.id", ondelete="CASCADE"), nullable=False, index=True
+    )
     key: Mapped[str] = mapped_column(String(10), nullable=False)  # "Q-001"
     category: Mapped[str] = mapped_column(String(40), nullable=False)
     question: Mapped[str] = mapped_column(Text, nullable=False)
@@ -76,15 +80,15 @@ class ClarificationQuestion(UUIDPKMixin, TimestampMixin, Base):
     related_requirement_ids: Mapped[list] = mapped_column(JSON, default=list, nullable=False)
     source: Mapped[str] = mapped_column(String(10), nullable=False)  # "rule" | "llm"
     status: Mapped[str] = mapped_column(String(20), nullable=False, default="open", index=True)
-    dismissal_reason: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
-    requirements_version: Mapped[Optional[int]] = mapped_column(Integer, nullable=True)
+    dismissal_reason: Mapped[str | None] = mapped_column(Text, nullable=True)
+    requirements_version: Mapped[int | None] = mapped_column(Integer, nullable=True)
 
-    answers: Mapped[List["ClarificationAnswer"]] = relationship(
+    answers: Mapped[list["ClarificationAnswer"]] = relationship(
         back_populates="question", cascade="all, delete-orphan", order_by="ClarificationAnswer.created_at"
     )
 
     @property
-    def latest_answer(self) -> Optional[str]:
+    def latest_answer(self) -> str | None:
         return self.answers[-1].answer if self.answers else None
 
 
@@ -95,7 +99,7 @@ class ClarificationAnswer(UUIDPKMixin, Base):
         ForeignKey("intelligence_clarification_questions.id", ondelete="CASCADE"), nullable=False, index=True
     )
     answer: Mapped[str] = mapped_column(Text, nullable=False)
-    answered_by: Mapped[Optional[str]] = mapped_column(ForeignKey("platform_users.id", ondelete="SET NULL"), nullable=True)
+    answered_by: Mapped[str | None] = mapped_column(ForeignKey("platform_users.id", ondelete="SET NULL"), nullable=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_utcnow, nullable=False)
 
     question: Mapped["ClarificationQuestion"] = relationship(back_populates="answers")

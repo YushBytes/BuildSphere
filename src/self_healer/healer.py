@@ -167,7 +167,7 @@ def heal_project(project_dir):
     while attempt < MAX_RETRIES:
         attempt += 1
         print(f"  -- Attempt {attempt}/{MAX_RETRIES} --")
-        print(f"  Running build test...")
+        print("  Running build test...")
 
         build_result = simulate_build_test(project_dir)
 
@@ -180,13 +180,13 @@ def heal_project(project_dir):
             })
             return _make_report(True, attempt, project_dir, healing_log)
 
-        print(f"  X Build FAILED")
+        print("  X Build FAILED")
         print(f"  Error log:\n    {build_result.error_log[:200]}")
 
         parsed  = parse_error_log(build_result.error_log)
         summary = summarize_error(parsed)
         print(f"  Parsed: {summary}")
-        print(f"  Running local auto-patch (no API needed)...")
+        print("  Running local auto-patch (no API needed)...")
 
         try:
             fix = _local_fix(build_result.error_log, project_dir, parsed)
@@ -208,7 +208,7 @@ def heal_project(project_dir):
                     "status":  "no_fix",
                     "error":   summary,
                 })
-                print(f"  X No fix pattern matched")
+                print("  X No fix pattern matched")
 
         except Exception as e:
             print(f"  X Patch error: {e}")

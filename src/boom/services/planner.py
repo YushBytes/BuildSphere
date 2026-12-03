@@ -17,7 +17,7 @@ runs:
    (`depends_on` / `incompatible_with`) that the current registry doesn't
    populate yet, but is ready for when it does.
 """
-from typing import Any, Dict, List
+from typing import Any, Dict
 
 from sqlalchemy.orm import Session
 

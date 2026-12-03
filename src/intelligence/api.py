@@ -6,16 +6,16 @@ authorization (organization membership), so one organization can never
 read or write another's Intelligence data. Handlers only translate HTTP to
 service calls; business logic lives in IntelligenceService.
 """
+
 import logging
 from datetime import datetime
-from enum import Enum
-from typing import Any, Dict, Generic, List, Literal, Optional, TypeVar
+from enum import StrEnum
+from typing import Annotated, Any, Generic, Literal, TypeVar
 
 from fastapi import APIRouter, Depends, FastAPI, Query, Request, Response, status
 from fastapi.responses import JSONResponse, PlainTextResponse
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints
 from sqlalchemy.orm import Session
-from typing_extensions import Annotated
 
 from src.auth import require_api_key
 from src.llm import (
@@ -38,7 +38,7 @@ from .errors import (
     PreconditionFailed,
     VersionConflict,
 )
-from .models import ClarificationQuestion, IdeaRevision, IntelligenceArtifact
+from .models import IntelligenceArtifact
 from .service import IntelligenceService
 
 logger = logging.getLogger("buildsphere.intelligence.api")
@@ -52,7 +52,7 @@ router = APIRouter(
 T = TypeVar("T")
 
 
-class ArtifactKind(str, Enum):
+class ArtifactKind(StrEnum):
     requirements = "requirements"
     clarification_round = "clarification_round"
     srs = "srs"
@@ -64,8 +64,9 @@ class ArtifactKind(str, Enum):
 
 # ── Response schemas ───────────────────────────────────────────────────────
 
+
 class Page(BaseModel, Generic[T]):
-    items: List[T]
+    items: list[T]
     total: int
     limit: int
     offset: int
@@ -77,7 +78,7 @@ class IdeaRevisionRead(BaseModel):
     id: str
     revision: int
     content: IdeaInput
-    created_by: Optional[str]
+    created_by: str | None
     created_at: datetime
 
 
@@ -89,26 +90,26 @@ class ArtifactSummary(BaseModel):
     version: int
     schema_version: str
     idea_revision: int
-    based_on: Dict[str, int]
+    based_on: dict[str, int]
     generated_by: str
     content_sha256: str
-    created_by: Optional[str]
+    created_by: str | None
     created_at: datetime
-    provider: Optional[str] = None
-    model: Optional[str] = None
-    usage: Optional[Dict[str, Optional[int]]] = None
-    warnings: List[str] = Field(default_factory=list)
+    provider: str | None = None
+    model: str | None = None
+    usage: dict[str, int | None] | None = None
+    warnings: list[str] = Field(default_factory=list)
 
 
 class ArtifactRead(ArtifactSummary):
-    content: Dict[str, Any]
+    content: dict[str, Any]
 
 
 class ClarificationAnswerRead(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
     answer: str
-    answered_by: Optional[str]
+    answered_by: str | None
     created_at: datetime
 
 
@@ -121,12 +122,12 @@ class ClarificationRead(BaseModel):
     reason: str
     priority: str
     blocks_architecture: bool
-    related_requirement_ids: List[str]
+    related_requirement_ids: list[str]
     source: str
     status: str
-    dismissal_reason: Optional[str]
-    requirements_version: Optional[int]
-    answers: List[ClarificationAnswerRead]
+    dismissal_reason: str | None
+    requirements_version: int | None
+    answers: list[ClarificationAnswerRead]
     created_at: datetime
     updated_at: datetime
 
@@ -141,20 +142,29 @@ class ClarificationAnswerItem(BaseModel):
 
 
 class ClarificationAnswersRequest(BaseModel):
-    answers: List[ClarificationAnswerItem] = Field(min_length=1, max_length=50)
+    answers: list[ClarificationAnswerItem] = Field(min_length=1, max_length=50)
 
 
 class DismissRequest(BaseModel):
-    reason: Optional[Annotated[str, StringConstraints(strip_whitespace=True, max_length=1000)]] = None
+    reason: Annotated[str, StringConstraints(strip_whitespace=True, max_length=1000)] | None = None
 
 
 def _summary(row: IntelligenceArtifact, *, with_content: bool):
     meta = row.meta or {}
     data = {
-        "id": row.id, "kind": row.kind, "version": row.version, "schema_version": row.schema_version,
-        "idea_revision": row.idea_revision, "based_on": row.based_on or {}, "generated_by": row.generated_by,
-        "content_sha256": row.content_sha256, "created_by": row.created_by, "created_at": row.created_at,
-        "provider": meta.get("provider"), "model": meta.get("model"), "usage": meta.get("usage"),
+        "id": row.id,
+        "kind": row.kind,
+        "version": row.version,
+        "schema_version": row.schema_version,
+        "idea_revision": row.idea_revision,
+        "based_on": row.based_on or {},
+        "generated_by": row.generated_by,
+        "content_sha256": row.content_sha256,
+        "created_by": row.created_by,
+        "created_at": row.created_at,
+        "provider": meta.get("provider"),
+        "model": meta.get("model"),
+        "usage": meta.get("usage"),
         "warnings": meta.get("warnings") or [],
     }
     return ArtifactRead(**data, content=row.content) if with_content else ArtifactSummary(**data)
@@ -169,10 +179,14 @@ Pagination = Annotated[int, Query(ge=1, le=100)]
 
 # ── Idea intake ────────────────────────────────────────────────────────────
 
+
 @router.put("/idea", response_model=IdeaRevisionRead)
 def submit_idea(
-    payload: IdeaInput, response: Response, project: Project = Depends(get_authorized_project),
-    user: User = Depends(get_current_user), svc: IntelligenceService = Depends(_service),
+    payload: IdeaInput,
+    response: Response,
+    project: Project = Depends(get_authorized_project),
+    user: User = Depends(get_current_user),
+    svc: IntelligenceService = Depends(_service),
 ):
     row, created = svc.submit_idea(project, payload, user)
     response.status_code = status.HTTP_201_CREATED if created else status.HTTP_200_OK
@@ -186,12 +200,15 @@ def get_idea(project: Project = Depends(get_authorized_project), svc: Intelligen
 
 @router.get("/idea/revisions", response_model=Page[IdeaRevisionRead])
 def list_idea_revisions(
-    project: Project = Depends(get_authorized_project), svc: IntelligenceService = Depends(_service),
-    limit: Pagination = 20, offset: int = Query(0, ge=0),
+    project: Project = Depends(get_authorized_project),
+    svc: IntelligenceService = Depends(_service),
+    limit: Pagination = 20,
+    offset: int = Query(0, ge=0),
 ):
     items, total = svc.list_ideas(project, limit=limit, offset=offset)
-    return Page[IdeaRevisionRead](items=[IdeaRevisionRead.model_validate(i) for i in items], total=total,
-                                  limit=limit, offset=offset)
+    return Page[IdeaRevisionRead](
+        items=[IdeaRevisionRead.model_validate(i) for i in items], total=total, limit=limit, offset=offset
+    )
 
 
 @router.get("")
@@ -201,34 +218,42 @@ def overview(project: Project = Depends(get_authorized_project), svc: Intelligen
 
 # ── Clarifications ─────────────────────────────────────────────────────────
 
-@router.post("/clarifications/generate", response_model=List[ClarificationRead], status_code=201)
+
+@router.post("/clarifications/generate", response_model=list[ClarificationRead], status_code=201)
 def generate_clarifications(
-    project: Project = Depends(get_authorized_project), user: User = Depends(get_current_user),
+    project: Project = Depends(get_authorized_project),
+    user: User = Depends(get_current_user),
     svc: IntelligenceService = Depends(_service),
 ):
     return svc.generate_clarifications(project, user)
 
 
-@router.get("/clarifications", response_model=List[ClarificationRead])
+@router.get("/clarifications", response_model=list[ClarificationRead])
 def list_clarifications(
-    project: Project = Depends(get_authorized_project), svc: IntelligenceService = Depends(_service),
-    status_filter: Optional[Literal["open", "answered", "dismissed"]] = Query(None, alias="status"),
+    project: Project = Depends(get_authorized_project),
+    svc: IntelligenceService = Depends(_service),
+    status_filter: Literal["open", "answered", "dismissed"] | None = Query(None, alias="status"),
 ):
     return svc.list_clarifications(project, status_filter)
 
 
-@router.post("/clarifications/answers", response_model=List[ClarificationRead])
+@router.post("/clarifications/answers", response_model=list[ClarificationRead])
 def answer_clarifications(
-    payload: ClarificationAnswersRequest, project: Project = Depends(get_authorized_project),
-    user: User = Depends(get_current_user), svc: IntelligenceService = Depends(_service),
+    payload: ClarificationAnswersRequest,
+    project: Project = Depends(get_authorized_project),
+    user: User = Depends(get_current_user),
+    svc: IntelligenceService = Depends(_service),
 ):
     return svc.answer_clarifications(project, [(a.question_id, a.answer) for a in payload.answers], user)
 
 
 @router.post("/clarifications/{question_id}/dismiss", response_model=ClarificationRead)
 def dismiss_clarification(
-    question_id: QuestionKey, payload: DismissRequest, project: Project = Depends(get_authorized_project),
-    user: User = Depends(get_current_user), svc: IntelligenceService = Depends(_service),
+    question_id: QuestionKey,
+    payload: DismissRequest,
+    project: Project = Depends(get_authorized_project),
+    user: User = Depends(get_current_user),
+    svc: IntelligenceService = Depends(_service),
 ):
     return svc.dismiss_clarification(project, question_id, payload.reason, user)
 
@@ -249,7 +274,8 @@ _GENERATORS = {
 @router.post("/{kind}/generate", response_model=ArtifactRead, status_code=201)
 def generate(
     kind: Literal["requirements", "srs", "feasibility", "technology", "architecture"],
-    project: Project = Depends(get_authorized_project), user: User = Depends(get_current_user),
+    project: Project = Depends(get_authorized_project),
+    user: User = Depends(get_current_user),
     svc: IntelligenceService = Depends(_service),
 ):
     return _summary(_GENERATORS[kind](svc, project, user), with_content=True)
@@ -257,43 +283,57 @@ def generate(
 
 @router.put("/requirements", response_model=ArtifactRead, status_code=201)
 def save_requirements(
-    payload: RequirementSet, project: Project = Depends(get_authorized_project),
-    user: User = Depends(get_current_user), svc: IntelligenceService = Depends(_service),
+    payload: RequirementSet,
+    project: Project = Depends(get_authorized_project),
+    user: User = Depends(get_current_user),
+    svc: IntelligenceService = Depends(_service),
 ):
     return _summary(svc.save_requirements(project, payload, user), with_content=True)
 
 
 # ── Artifacts ──────────────────────────────────────────────────────────────
 
+
 @router.get("/artifacts/{kind}", response_model=ArtifactRead)
-def latest_artifact(kind: ArtifactKind, project: Project = Depends(get_authorized_project),
-                    svc: IntelligenceService = Depends(_service)):
+def latest_artifact(
+    kind: ArtifactKind, project: Project = Depends(get_authorized_project), svc: IntelligenceService = Depends(_service)
+):
     return _summary(svc.latest_artifact(project, kind.value), with_content=True)
 
 
 @router.get("/artifacts/{kind}/versions", response_model=Page[ArtifactSummary])
 def list_artifact_versions(
-    kind: ArtifactKind, project: Project = Depends(get_authorized_project), svc: IntelligenceService = Depends(_service),
-    limit: Pagination = 20, offset: int = Query(0, ge=0),
+    kind: ArtifactKind,
+    project: Project = Depends(get_authorized_project),
+    svc: IntelligenceService = Depends(_service),
+    limit: Pagination = 20,
+    offset: int = Query(0, ge=0),
 ):
     items, total = svc.list_artifact_versions(project, kind.value, limit=limit, offset=offset)
-    return Page[ArtifactSummary](items=[_summary(i, with_content=False) for i in items], total=total,
-                                 limit=limit, offset=offset)
+    return Page[ArtifactSummary](
+        items=[_summary(i, with_content=False) for i in items], total=total, limit=limit, offset=offset
+    )
 
 
 @router.get("/artifacts/{kind}/versions/{version}", response_model=ArtifactRead)
-def artifact_version(kind: ArtifactKind, version: int, project: Project = Depends(get_authorized_project),
-                     svc: IntelligenceService = Depends(_service)):
+def artifact_version(
+    kind: ArtifactKind,
+    version: int,
+    project: Project = Depends(get_authorized_project),
+    svc: IntelligenceService = Depends(_service),
+):
     return _summary(svc.artifact_version(project, kind.value, version), with_content=True)
 
 
 @router.get("/srs/versions/{version}/markdown", response_class=PlainTextResponse)
-def srs_markdown(version: int, project: Project = Depends(get_authorized_project),
-                 svc: IntelligenceService = Depends(_service)):
+def srs_markdown(
+    version: int, project: Project = Depends(get_authorized_project), svc: IntelligenceService = Depends(_service)
+):
     return PlainTextResponse(svc.srs_markdown(project, version), media_type="text/markdown; charset=utf-8")
 
 
 # ── Specification (Intelligence → Boom contract) ───────────────────────────
+
 
 @router.get("/specification", response_model=ProjectSpecification)
 def get_specification(project: Project = Depends(get_authorized_project), svc: IntelligenceService = Depends(_service)):
@@ -302,15 +342,19 @@ def get_specification(project: Project = Depends(get_authorized_project), svc: I
 
 
 @router.post("/specification/snapshots", response_model=ArtifactRead, status_code=201)
-def snapshot_specification(project: Project = Depends(get_authorized_project), user: User = Depends(get_current_user),
-                           svc: IntelligenceService = Depends(_service)):
+def snapshot_specification(
+    project: Project = Depends(get_authorized_project),
+    user: User = Depends(get_current_user),
+    svc: IntelligenceService = Depends(_service),
+):
     """Freezes the current specification as a versioned artifact (Boom consumes snapshots)."""
     return _summary(svc.snapshot_specification(project, user), with_content=True)
 
 
 # ── Error mapping ──────────────────────────────────────────────────────────
 
-def _error(status_code: int, code: str, detail: str, headers: Optional[dict] = None, **extra) -> JSONResponse:
+
+def _error(status_code: int, code: str, detail: str, headers: dict | None = None, **extra) -> JSONResponse:
     return JSONResponse(status_code=status_code, content={"detail": detail, "code": code, **extra}, headers=headers)
 
 
@@ -342,8 +386,12 @@ def register_intelligence_error_handlers(app: FastAPI) -> None:
         if isinstance(exc, LLMTimeoutError):
             return _error(504, "ai_provider_timeout", "The AI provider timed out. Try again later.")
         if isinstance(exc, (LLMRateLimitError, LLMUnavailableError)):
-            return _error(503, "ai_provider_unavailable", "The AI provider is temporarily unavailable. Try again later.",
-                          headers={"Retry-After": "30"})
+            return _error(
+                503,
+                "ai_provider_unavailable",
+                "The AI provider is temporarily unavailable. Try again later.",
+                headers={"Retry-After": "30"},
+            )
         if isinstance(exc, (LLMConfigurationError, LLMAuthenticationError)):
             return _error(503, "ai_provider_not_configured", "The AI provider is not configured on this server.")
         return _error(502, "ai_provider_error", "The AI provider could not complete the request.")

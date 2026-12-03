@@ -1,8 +1,10 @@
 """Bounded retry for transient LLM failures. Never retries forever, never retries non-retryable errors."""
+
 import logging
 import time
+from collections.abc import Callable
 from dataclasses import dataclass
-from typing import Callable, Optional, TypeVar
+from typing import TypeVar
 
 from .errors import LLMError
 
@@ -34,7 +36,7 @@ def call_with_retry(
     policy: RetryPolicy,
     *,
     sleep: Callable[[float], None] = time.sleep,
-    on_retry: Optional[Callable[[int, LLMError], None]] = None,
+    on_retry: Callable[[int, LLMError], None] | None = None,
 ) -> T:
     """
     Calls `fn`, retrying only `LLMError`s whose `retryable` is True, at most
@@ -48,8 +50,13 @@ def call_with_retry(
             if not exc.retryable or attempt >= policy.max_attempts:
                 raise
             delay = policy.delay_for(attempt)
-            logger.warning("Retryable LLM error (%s, attempt %d/%d); retrying in %.1fs",
-                           type(exc).__name__, attempt, policy.max_attempts, delay)
+            logger.warning(
+                "Retryable LLM error (%s, attempt %d/%d); retrying in %.1fs",
+                type(exc).__name__,
+                attempt,
+                policy.max_attempts,
+                delay,
+            )
             if on_retry is not None:
                 on_retry(attempt, exc)
             sleep(delay)

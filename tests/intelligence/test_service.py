@@ -1,4 +1,5 @@
 """IntelligenceService against the real persistence layer, with a deterministic scripted LLM."""
+
 import pytest
 
 from src.boom.specification_intake import accept_specification
@@ -27,12 +28,17 @@ def _full_flow(service, project, user):
     service.generate_requirements(project, user)
     service.generate_clarifications(project, user)
     _resolve_all(service, project, user)
-    for step in (service.generate_srs, service.generate_feasibility, service.generate_technology,
-                 service.generate_architecture):
+    for step in (
+        service.generate_srs,
+        service.generate_feasibility,
+        service.generate_technology,
+        service.generate_architecture,
+    ):
         step(project, user)
 
 
 # ── Idea intake ─────────────────────────────────────────────────────────────
+
 
 def test_idea_revisions_preserve_the_original_input(service, project, user):
     first, created = service.submit_idea(project, IdeaInput.model_validate(IDEA), user)
@@ -50,8 +56,13 @@ def test_steps_require_their_prerequisites(service, project, user):
     with pytest.raises(PreconditionFailed):
         service.generate_requirements(project, user)
     service.submit_idea(project, IdeaInput.model_validate(IDEA), user)
-    for step in (service.generate_srs, service.generate_feasibility, service.generate_technology,
-                 service.generate_architecture, service.generate_clarifications):
+    for step in (
+        service.generate_srs,
+        service.generate_feasibility,
+        service.generate_technology,
+        service.generate_architecture,
+        service.generate_clarifications,
+    ):
         with pytest.raises(PreconditionFailed):
             step(project, user)
     with pytest.raises(ArtifactNotFound):
@@ -59,6 +70,7 @@ def test_steps_require_their_prerequisites(service, project, user):
 
 
 # ── End-to-end workflow ─────────────────────────────────────────────────────
+
 
 def test_full_workflow_produces_a_ready_specification_that_boom_accepts(service, idea_project, user, llm):
     _full_flow(service, idea_project, user)
@@ -104,7 +116,9 @@ def test_regenerating_requirements_makes_derived_artifacts_stale(service, idea_p
     service.generate_requirements(idea_project, user)
     spec = service.build_specification(idea_project)
     assert not spec.validation.ready_for_planning
-    assert {"STALE_SRS", "STALE_FEASIBILITY", "STALE_TECHNOLOGY", "STALE_ARCHITECTURE"} <= {e.code for e in spec.validation.errors}
+    assert {"STALE_SRS", "STALE_FEASIBILITY", "STALE_TECHNOLOGY", "STALE_ARCHITECTURE"} <= {
+        e.code for e in spec.validation.errors
+    }
     overview = service.overview(idea_project)
     assert overview["artifacts"]["srs"]["stale"] is True and overview["artifacts"]["requirements"]["version"] == 2
 
@@ -121,6 +135,7 @@ def test_srs_versions_are_retrievable(service, idea_project, user):
 
 
 # ── Requirements specifics ──────────────────────────────────────────────────
+
 
 def test_unverifiable_explicit_origin_is_relabeled_inferred(service, idea_project, user):
     data = output("requirements")
@@ -152,6 +167,7 @@ def test_user_edited_requirements_become_a_new_version(service, idea_project, us
 
 
 # ── Clarifications ──────────────────────────────────────────────────────────
+
 
 def test_clarifications_combine_rules_and_llm_without_duplicates(service, idea_project, user):
     service.generate_requirements(idea_project, user)
@@ -191,8 +207,12 @@ def test_answering_an_unknown_question_writes_nothing(service, idea_project, use
 def test_open_blocking_questions_keep_the_specification_not_ready(service, idea_project, user):
     service.generate_requirements(idea_project, user)
     service.generate_clarifications(idea_project, user)
-    for step in (service.generate_srs, service.generate_feasibility, service.generate_technology,
-                 service.generate_architecture):
+    for step in (
+        service.generate_srs,
+        service.generate_feasibility,
+        service.generate_technology,
+        service.generate_architecture,
+    ):
         step(idea_project, user)
     spec = service.build_specification(idea_project)
     assert not spec.validation.ready_for_planning
@@ -201,6 +221,7 @@ def test_open_blocking_questions_keep_the_specification_not_ready(service, idea_
 
 
 # ── Failure handling ────────────────────────────────────────────────────────
+
 
 def test_invalid_model_output_persists_nothing(service, idea_project, user, db):
     llm = ScriptedLLM({"requirements": ["not json", "still not json"]})

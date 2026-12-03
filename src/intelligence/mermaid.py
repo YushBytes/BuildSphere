@@ -5,6 +5,7 @@ Labels come from model output, so they are sanitized: no quotes, brackets,
 pipes, angle brackets, semicolons or newlines that could break or inject
 diagram syntax. Node identifiers are derived from validated component ids.
 """
+
 import re
 
 from .contracts.v1 import ArchitectureSpec

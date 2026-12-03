@@ -1,4 +1,5 @@
 """Structured generation: validation, bounded repair, no silent success, no output leakage."""
+
 import pytest
 
 from src.intelligence.contracts.v1 import FeasibilityReport, RequirementSet
@@ -12,8 +13,9 @@ MARKER = "RAW_MODEL_OUTPUT_d41d8"
 
 
 def _run(llm, model_cls=RequirementSet, task="requirements", **kwargs):
-    return generate_structured(llm, task=task, model_cls=model_cls, system_instruction="sys",
-                               prompt=f"TASK: {task}\nbody", **kwargs)
+    return generate_structured(
+        llm, task=task, model_cls=model_cls, system_instruction="sys", prompt=f"TASK: {task}\nbody", **kwargs
+    )
 
 
 def test_valid_output_on_first_attempt():
@@ -26,6 +28,7 @@ def test_valid_output_on_first_attempt():
 
 def test_markdown_fenced_json_is_accepted():
     import json
+
     llm = ScriptedLLM({"requirements": ["```json\n" + json.dumps(output("requirements")) + "\n```"]})
     assert _run(llm).attempts == 1
 
@@ -55,7 +58,12 @@ def test_schema_violations_after_repair_raise_without_leaking_output():
 def test_domain_check_failure_triggers_repair_and_then_fails():
     llm = ScriptedLLM()
     with pytest.raises(IntelligenceOutputError) as exc:
-        _run(llm, model_cls=FeasibilityReport, task="feasibility", domain_check=lambda v: ["references unknown ids: FR-9"])
+        _run(
+            llm,
+            model_cls=FeasibilityReport,
+            task="feasibility",
+            domain_check=lambda v: ["references unknown ids: FR-9"],
+        )
     assert len(llm.tasks) == 2
     assert "FR-9" in exc.value.issues[0]
 

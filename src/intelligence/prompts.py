@@ -9,9 +9,11 @@ does not eliminate — prompt-injection risk; the real safeguard is that
 model output is only ever treated as data and validated against contracts
 (nothing generated is executed).
 """
+
 import json
 import re
-from typing import Any, Iterable, List, Optional
+from collections.abc import Iterable
+from typing import Any
 
 from .contracts.v1 import ClarificationRecord, IdeaInput, RequirementSet, TechnologyStack
 
@@ -38,15 +40,21 @@ def _requirements_payload(rs: RequirementSet) -> dict:
     return rs.model_dump(mode="json")
 
 
-def _clarifications_payload(records: Iterable[ClarificationRecord]) -> List[dict]:
+def _clarifications_payload(records: Iterable[ClarificationRecord]) -> list[dict]:
     return [
-        {"id": r.id, "question": r.question, "status": r.status, "answer": r.answer,
-         "dismissal_reason": r.dismissal_reason}
-        for r in records if r.status != "open"
+        {
+            "id": r.id,
+            "question": r.question,
+            "status": r.status,
+            "answer": r.answer,
+            "dismissal_reason": r.dismissal_reason,
+        }
+        for r in records
+        if r.status != "open"
     ]
 
 
-def requirements_prompt(idea: IdeaInput, clarifications: List[ClarificationRecord]) -> str:
+def requirements_prompt(idea: IdeaInput, clarifications: list[ClarificationRecord]) -> str:
     parts = [
         "TASK: requirements",
         "Extract a structured requirement set from the project input. Identify user roles, core and supporting "
@@ -62,60 +70,68 @@ def requirements_prompt(idea: IdeaInput, clarifications: List[ClarificationRecor
     return "\n\n".join(parts)
 
 
-def clarification_prompt(idea: IdeaInput, rs: RequirementSet, already_asked: List[str]) -> str:
-    return "\n\n".join([
-        "TASK: clarifications",
-        "Identify information that is missing, ambiguous or contradictory and that materially affects the "
-        "requirements or the architecture. Propose at most 8 concise questions. Do not ask about minor details "
-        "that can be covered by a stated assumption. Set blocks_architecture=true only when the answer would "
-        "change major technical decisions. Do not repeat questions that were already asked.",
-        _data_block("project_input", idea.model_dump(mode="json")),
-        _data_block("requirements", _requirements_payload(rs)),
-        _data_block("already_asked", already_asked),
-    ])
+def clarification_prompt(idea: IdeaInput, rs: RequirementSet, already_asked: list[str]) -> str:
+    return "\n\n".join(
+        [
+            "TASK: clarifications",
+            "Identify information that is missing, ambiguous or contradictory and that materially affects the "
+            "requirements or the architecture. Propose at most 8 concise questions. Do not ask about minor details "
+            "that can be covered by a stated assumption. Set blocks_architecture=true only when the answer would "
+            "change major technical decisions. Do not repeat questions that were already asked.",
+            _data_block("project_input", idea.model_dump(mode="json")),
+            _data_block("requirements", _requirements_payload(rs)),
+            _data_block("already_asked", already_asked),
+        ]
+    )
 
 
-def srs_prompt(idea: IdeaInput, rs: RequirementSet, clarifications: List[ClarificationRecord]) -> str:
-    return "\n\n".join([
-        "TASK: srs",
-        "Write the narrative sections of a Software Requirements Specification: project overview, problem "
-        "statement, objectives, scope (in and out), stakeholders, use cases (UC-xxx, each with an actor role id "
-        "and the requirement ids it realizes), data requirements (entities, sensitivity, retention where known), "
-        "API requirements and integration requirements. Requirement lists themselves are assembled separately — "
-        "reference requirement ids instead of restating them.",
-        _data_block("project_input", idea.model_dump(mode="json")),
-        _data_block("requirements", _requirements_payload(rs)),
-        _data_block("answered_clarifications", _clarifications_payload(clarifications)),
-    ])
+def srs_prompt(idea: IdeaInput, rs: RequirementSet, clarifications: list[ClarificationRecord]) -> str:
+    return "\n\n".join(
+        [
+            "TASK: srs",
+            "Write the narrative sections of a Software Requirements Specification: project overview, problem "
+            "statement, objectives, scope (in and out), stakeholders, use cases (UC-xxx, each with an actor role id "
+            "and the requirement ids it realizes), data requirements (entities, sensitivity, retention where known), "
+            "API requirements and integration requirements. Requirement lists themselves are assembled separately — "
+            "reference requirement ids instead of restating them.",
+            _data_block("project_input", idea.model_dump(mode="json")),
+            _data_block("requirements", _requirements_payload(rs)),
+            _data_block("answered_clarifications", _clarifications_payload(clarifications)),
+        ]
+    )
 
 
 def feasibility_prompt(idea: IdeaInput, rs: RequirementSet) -> str:
-    return "\n\n".join([
-        "TASK: feasibility",
-        "Assess feasibility across exactly these dimensions, each once: technical, operational, cost, "
-        "time_complexity, infrastructure, integration, security. For each, state whether the conclusion rests on "
-        "evidence in the input or is an estimate. Use 'insufficient_information' where the input does not "
-        "support a conclusion. Effort may only be given as a labeled range with its assumptions (or omitted). "
-        "Never give exact prices.",
-        _data_block("project_input", idea.model_dump(mode="json")),
-        _data_block("requirements", _requirements_payload(rs)),
-    ])
+    return "\n\n".join(
+        [
+            "TASK: feasibility",
+            "Assess feasibility across exactly these dimensions, each once: technical, operational, cost, "
+            "time_complexity, infrastructure, integration, security. For each, state whether the conclusion rests on "
+            "evidence in the input or is an estimate. Use 'insufficient_information' where the input does not "
+            "support a conclusion. Effort may only be given as a labeled range with its assumptions (or omitted). "
+            "Never give exact prices.",
+            _data_block("project_input", idea.model_dump(mode="json")),
+            _data_block("requirements", _requirements_payload(rs)),
+        ]
+    )
 
 
 def technology_prompt(idea: IdeaInput, rs: RequirementSet) -> str:
-    return "\n\n".join([
-        "TASK: technology",
-        "Recommend a technology for each category exactly once: frontend, backend, database, authentication, "
-        "storage, ai_llm, background_jobs, hosting, monitoring, testing. Use applicability 'not_needed' when a "
-        "category does not apply. Justify every choice from the requirements and constraints, list real "
-        "trade-offs and alternatives, and honor the user's preferred technologies unless a requirement makes "
-        "them unsuitable (explain in preference_notes). Do not choose a technology only because it is popular.",
-        _data_block("project_input", idea.model_dump(mode="json")),
-        _data_block("requirements", _requirements_payload(rs)),
-    ])
+    return "\n\n".join(
+        [
+            "TASK: technology",
+            "Recommend a technology for each category exactly once: frontend, backend, database, authentication, "
+            "storage, ai_llm, background_jobs, hosting, monitoring, testing. Use applicability 'not_needed' when a "
+            "category does not apply. Justify every choice from the requirements and constraints, list real "
+            "trade-offs and alternatives, and honor the user's preferred technologies unless a requirement makes "
+            "them unsuitable (explain in preference_notes). Do not choose a technology only because it is popular.",
+            _data_block("project_input", idea.model_dump(mode="json")),
+            _data_block("requirements", _requirements_payload(rs)),
+        ]
+    )
 
 
-def architecture_prompt(idea: IdeaInput, rs: RequirementSet, stack: Optional[TechnologyStack]) -> str:
+def architecture_prompt(idea: IdeaInput, rs: RequirementSet, stack: TechnologyStack | None) -> str:
     parts = [
         "TASK: architecture",
         "Design an initial architecture: style, components (CMP-xx) with responsibilities and the requirement "

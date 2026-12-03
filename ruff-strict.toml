@@ -1,0 +1,14 @@
+# Strict lint profile for new code (Intelligence, the LLM layer, their tests and
+# scripts). Extends the repository baseline in pyproject.toml. Legacy modules are
+# held to the baseline only; see docs/decisions/ADR-001-repository-layout.md.
+extend = "pyproject.toml"
+
+[lint]
+extend-select = ["E", "W", "I", "B", "UP"]
+# UP046/UP047: PEP 695 generic syntax is a style preference, not a defect.
+# B008: Depends(...) in FastAPI signatures is the framework's idiom.
+ignore = ["UP046", "UP047", "B008"]
+
+[lint.extend-per-file-ignores]
+# Prompt text is long natural-language prose by design.
+"src/intelligence/prompts.py" = ["E501"]

@@ -1,4 +1,5 @@
 """Specification readiness validation, the Boom intake side of the contract, and module decoupling."""
+
 import ast
 from pathlib import Path
 
@@ -24,7 +25,9 @@ def _validate(**overrides):
     kwargs = dict(
         requirements=RequirementSet.model_validate(output("requirements")),
         requirements_version=2,
-        artifacts={k: ArtifactInfo(version=1, based_on={"requirements": 2}) for k in ("srs", "feasibility", "technology")}
+        artifacts={
+            k: ArtifactInfo(version=1, based_on={"requirements": 2}) for k in ("srs", "feasibility", "technology")
+        }
         | {"architecture": ArtifactInfo(version=1, based_on={"requirements": 2, "technology": 1})},
         feasibility=FeasibilityReport.model_validate(output("feasibility")),
         technology=TechnologyStack.model_validate(output("technology")),
@@ -62,16 +65,28 @@ def test_artifacts_derived_from_old_requirements_are_stale():
 
 
 def test_architecture_built_on_an_older_stack_is_a_warning():
-    v = _validate(artifacts={k: ArtifactInfo(version=2, based_on={"requirements": 2})
-                             for k in ("srs", "feasibility", "technology")}
-                  | {"architecture": ArtifactInfo(version=1, based_on={"requirements": 2, "technology": 1})})
+    v = _validate(
+        artifacts={
+            k: ArtifactInfo(version=2, based_on={"requirements": 2}) for k in ("srs", "feasibility", "technology")
+        }
+        | {"architecture": ArtifactInfo(version=1, based_on={"requirements": 2, "technology": 1})}
+    )
     assert "STALE_ARCHITECTURE_STACK" in _codes(v.warnings)
 
 
 def test_open_blocking_question_blocks_planning_and_non_blocking_warns():
     def q(i, blocking, state="open"):
-        return ClarificationRecord(id=f"Q-00{i}", category="deployment", question="?", reason="r", priority="high",
-                                   blocks_architecture=blocking, source="rule", status=state)
+        return ClarificationRecord(
+            id=f"Q-00{i}",
+            category="deployment",
+            question="?",
+            reason="r",
+            priority="high",
+            blocks_architecture=blocking,
+            source="rule",
+            status=state,
+        )
+
     v = _validate(clarifications=[q(1, True), q(2, False), q(3, True, "answered"), q(4, True, "dismissed")])
     assert [e.code for e in v.errors] == ["BLOCKING_QUESTION_OPEN"]
     assert "OPEN_QUESTION" in _codes(v.warnings)
@@ -79,10 +94,14 @@ def test_open_blocking_question_blocks_planning_and_non_blocking_warns():
 
 def test_not_feasible_blocks_and_insufficient_information_warns():
     data = output("feasibility")
-    assert "NOT_FEASIBLE" in _codes(_validate(feasibility=FeasibilityReport.model_validate(
-        {**data, "overall_assessment": "not_feasible"})).errors)
-    assert "FEASIBILITY_INSUFFICIENT_INFORMATION" in _codes(_validate(feasibility=FeasibilityReport.model_validate(
-        {**data, "overall_assessment": "insufficient_information"})).warnings)
+    assert "NOT_FEASIBLE" in _codes(
+        _validate(feasibility=FeasibilityReport.model_validate({**data, "overall_assessment": "not_feasible"})).errors
+    )
+    assert "FEASIBILITY_INSUFFICIENT_INFORMATION" in _codes(
+        _validate(
+            feasibility=FeasibilityReport.model_validate({**data, "overall_assessment": "insufficient_information"})
+        ).warnings
+    )
 
 
 def test_references_to_requirements_outside_the_current_set_are_errors():
@@ -102,14 +121,21 @@ def test_functional_requirements_without_a_component_are_reported():
 
 # ── Boom intake ─────────────────────────────────────────────────────────────
 
+
 def _payload(ready=True, project_id="p1"):
-    validation = ({"status": "valid", "ready_for_planning": True} if ready else
-                  {"status": "invalid", "ready_for_planning": False,
-                   "errors": [{"code": "MISSING_SRS", "message": "m"}]})
-    return {"contract": "buildsphere.project-specification", "schema_version": "1.0",
-            "generated_at": "2026-12-03T00:00:00Z",
-            "project": {"project_id": project_id, "organization_id": "o1", "name": "FitSlot"},
-            "source": {"revision": 1, "idea": IDEA}, "validation": validation}
+    validation = (
+        {"status": "valid", "ready_for_planning": True}
+        if ready
+        else {"status": "invalid", "ready_for_planning": False, "errors": [{"code": "MISSING_SRS", "message": "m"}]}
+    )
+    return {
+        "contract": "buildsphere.project-specification",
+        "schema_version": "1.0",
+        "generated_at": "2026-12-03T00:00:00Z",
+        "project": {"project_id": project_id, "organization_id": "o1", "name": "FitSlot"},
+        "source": {"revision": 1, "idea": IDEA},
+        "validation": validation,
+    }
 
 
 def test_boom_accepts_a_ready_specification():
@@ -133,6 +159,7 @@ def test_boom_rejects_an_incompatible_major_version():
 
 # ── Decoupling ──────────────────────────────────────────────────────────────
 
+
 def _imports(path: Path):
     tree = ast.parse(path.read_text(encoding="utf-8"))
     for node in ast.walk(tree):
@@ -143,7 +170,9 @@ def _imports(path: Path):
 
 
 def test_boom_depends_only_on_the_public_contract_package():
-    intelligence_imports = [m for m in _imports(ROOT / "src/boom/specification_intake.py") if m.startswith("src.intelligence")]
+    intelligence_imports = [
+        m for m in _imports(ROOT / "src/boom/specification_intake.py") if m.startswith("src.intelligence")
+    ]
     assert intelligence_imports and all(m == "src.intelligence.contracts" for m in intelligence_imports)
 
 
@@ -154,5 +183,7 @@ def test_intelligence_never_imports_boom():
 
 def test_contracts_do_not_depend_on_persistence_or_services():
     for path in (ROOT / "src/intelligence/contracts").glob("*.py"):
-        assert not any(m.startswith(("sqlalchemy", "src.platform", "src.intelligence.service", "src.intelligence.models"))
-                       for m in _imports(path)), path
+        assert not any(
+            m.startswith(("sqlalchemy", "src.platform", "src.intelligence.service", "src.intelligence.models"))
+            for m in _imports(path)
+        ), path

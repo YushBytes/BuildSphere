@@ -14,13 +14,14 @@ Compatibility rules (see docs/decisions/ADR-005-intelligence-boom-contract.md):
   references to existing identifiers), so an inconsistent artifact cannot be
   constructed — whether it came from an LLM or from a user edit.
 """
+
 from datetime import datetime
-from typing import Annotated, Dict, List, Literal, Optional
+from typing import Annotated, Final, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints, model_validator
 
 SCHEMA_VERSION = "1.0"
-SPECIFICATION_CONTRACT = "buildsphere.project-specification"
+SPECIFICATION_CONTRACT: Final = "buildsphere.project-specification"
 
 # ── Primitive types ────────────────────────────────────────────────────────
 
@@ -34,37 +35,34 @@ Origin = Literal["explicit", "inferred", "recommendation"]
 Level = Literal["low", "medium", "high"]
 
 
-def _id(pattern: str):
-    return Annotated[str, StringConstraints(pattern=pattern)]
-
-
-RequirementId = _id(r"^(FR|NFR|BR|CON)-\d{3,4}$")
-RoleId = _id(r"^ROLE-\d{2,3}$")
-StoryId = _id(r"^US-\d{3,4}$")
-FeatureId = _id(r"^FEAT-\d{3,4}$")
-AssumptionId = _id(r"^ASM-\d{3,4}$")
-DependencyId = _id(r"^DEP-\d{3,4}$")
-RiskId = _id(r"^RISK-\d{3,4}$")
-QuestionId = _id(r"^Q-\d{3,4}$")
-UseCaseId = _id(r"^UC-\d{3,4}$")
-ComponentId = _id(r"^CMP-\d{2,3}$")
-FlowId = _id(r"^FLOW-\d{2,3}$")
-DecisionId = _id(r"^DEC-\d{2,3}$")
+RequirementId = Annotated[str, StringConstraints(pattern=r"^(FR|NFR|BR|CON)-\d{3,4}$")]
+RoleId = Annotated[str, StringConstraints(pattern=r"^ROLE-\d{2,3}$")]
+StoryId = Annotated[str, StringConstraints(pattern=r"^US-\d{3,4}$")]
+FeatureId = Annotated[str, StringConstraints(pattern=r"^FEAT-\d{3,4}$")]
+AssumptionId = Annotated[str, StringConstraints(pattern=r"^ASM-\d{3,4}$")]
+DependencyId = Annotated[str, StringConstraints(pattern=r"^DEP-\d{3,4}$")]
+RiskId = Annotated[str, StringConstraints(pattern=r"^RISK-\d{3,4}$")]
+QuestionId = Annotated[str, StringConstraints(pattern=r"^Q-\d{3,4}$")]
+UseCaseId = Annotated[str, StringConstraints(pattern=r"^UC-\d{3,4}$")]
+ComponentId = Annotated[str, StringConstraints(pattern=r"^CMP-\d{2,3}$")]
+FlowId = Annotated[str, StringConstraints(pattern=r"^FLOW-\d{2,3}$")]
+DecisionId = Annotated[str, StringConstraints(pattern=r"^DEC-\d{2,3}$")]
 
 
 class ContractModel(BaseModel):
     model_config = ConfigDict(extra="ignore", str_strip_whitespace=True)
 
 
-def _require_unique(ids: List[str], what: str) -> None:
-    seen, dupes = set(), set()
+def _require_unique(ids: list[str], what: str) -> None:
+    seen: set[str] = set()
+    dupes: set[str] = set()
     for i in ids:
         (dupes if i in seen else seen).add(i)
     if dupes:
         raise ValueError(f"duplicate {what} identifier(s): {', '.join(sorted(dupes))}")
 
 
-def _require_known(refs: List[str], known: set, what: str, owner: str) -> None:
+def _require_known(refs: list[str], known: set, what: str, owner: str) -> None:
     unknown = sorted({r for r in refs if r not in known})
     if unknown:
         raise ValueError(f"{owner} references unknown {what}: {', '.join(unknown)}")
@@ -72,29 +70,39 @@ def _require_known(refs: List[str], known: set, what: str, owner: str) -> None:
 
 # ── Module A: idea intake ──────────────────────────────────────────────────
 
+
 class IdeaInput(ContractModel):
     """A user's raw project idea. Only `title` and `description` are required."""
 
     title: Name
     description: LongText
-    problem_statement: Optional[Annotated[str, StringConstraints(strip_whitespace=True, max_length=4000)]] = None
-    target_users: List[ShortText] = Field(default_factory=list, max_length=20)
-    business_goals: List[ShortText] = Field(default_factory=list, max_length=20)
-    desired_features: List[ShortText] = Field(default_factory=list, max_length=50)
-    constraints: List[ShortText] = Field(default_factory=list, max_length=30)
-    preferred_technologies: List[Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=100)]] = Field(
-        default_factory=list, max_length=30
-    )
-    budget: Optional[Annotated[str, StringConstraints(strip_whitespace=True, max_length=500)]] = None
-    timeline: Optional[Annotated[str, StringConstraints(strip_whitespace=True, max_length=500)]] = None
+    problem_statement: Annotated[str, StringConstraints(strip_whitespace=True, max_length=4000)] | None = None
+    target_users: list[ShortText] = Field(default_factory=list, max_length=20)
+    business_goals: list[ShortText] = Field(default_factory=list, max_length=20)
+    desired_features: list[ShortText] = Field(default_factory=list, max_length=50)
+    constraints: list[ShortText] = Field(default_factory=list, max_length=30)
+    preferred_technologies: list[
+        Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=100)]
+    ] = Field(default_factory=list, max_length=30)
+    budget: Annotated[str, StringConstraints(strip_whitespace=True, max_length=500)] | None = None
+    timeline: Annotated[str, StringConstraints(strip_whitespace=True, max_length=500)] | None = None
 
 
 # ── Module B: requirements ─────────────────────────────────────────────────
 
 RequirementType = Literal["functional", "non_functional", "business_rule", "constraint"]
 NfrCategory = Literal[
-    "performance", "security", "privacy", "reliability", "availability", "scalability",
-    "usability", "accessibility", "maintainability", "compliance", "other",
+    "performance",
+    "security",
+    "privacy",
+    "reliability",
+    "availability",
+    "scalability",
+    "usability",
+    "accessibility",
+    "maintainability",
+    "compliance",
+    "other",
 ]
 _TYPE_PREFIX = {"functional": "FR", "non_functional": "NFR", "business_rule": "BR", "constraint": "CON"}
 
@@ -107,13 +115,13 @@ class Requirement(ContractModel):
     priority: Priority
     origin: Origin
     # For origin="explicit": a verbatim excerpt of the user's input it came from.
-    source_excerpt: Optional[Annotated[str, StringConstraints(strip_whitespace=True, max_length=500)]] = None
+    source_excerpt: Annotated[str, StringConstraints(strip_whitespace=True, max_length=500)] | None = None
     # For inferred requirements and recommendations: why it was proposed.
-    rationale: Optional[Annotated[str, StringConstraints(strip_whitespace=True, max_length=1000)]] = None
-    category: Optional[NfrCategory] = None
-    acceptance_criteria: List[Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=500)]] = Field(
-        default_factory=list, max_length=10
-    )
+    rationale: Annotated[str, StringConstraints(strip_whitespace=True, max_length=1000)] | None = None
+    category: NfrCategory | None = None
+    acceptance_criteria: list[
+        Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=500)]
+    ] = Field(default_factory=list, max_length=10)
     confidence: float = Field(ge=0.0, le=1.0)
 
     @model_validator(mode="after")
@@ -141,7 +149,7 @@ class Feature(ContractModel):
     description: Text
     category: Literal["core", "supporting"]
     origin: Origin
-    requirement_ids: List[RequirementId] = Field(default_factory=list, max_length=50)
+    requirement_ids: list[RequirementId] = Field(default_factory=list, max_length=50)
 
 
 class UserStory(ContractModel):
@@ -151,17 +159,17 @@ class UserStory(ContractModel):
     benefit: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=500)]
     priority: Priority
     origin: Origin
-    requirement_ids: List[RequirementId] = Field(default_factory=list, max_length=20)
-    acceptance_criteria: List[Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=500)]] = Field(
-        default_factory=list, max_length=10
-    )
+    requirement_ids: list[RequirementId] = Field(default_factory=list, max_length=20)
+    acceptance_criteria: list[
+        Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=500)]
+    ] = Field(default_factory=list, max_length=10)
 
 
 class Assumption(ContractModel):
     id: AssumptionId
     statement: Text
     rationale: Text
-    related_requirement_ids: List[RequirementId] = Field(default_factory=list, max_length=20)
+    related_requirement_ids: list[RequirementId] = Field(default_factory=list, max_length=20)
 
 
 class Dependency(ContractModel):
@@ -177,18 +185,18 @@ class Risk(ContractModel):
     likelihood: Level
     impact: Level
     mitigation: Text
-    related_requirement_ids: List[RequirementId] = Field(default_factory=list, max_length=20)
+    related_requirement_ids: list[RequirementId] = Field(default_factory=list, max_length=20)
 
 
 class RequirementSet(ContractModel):
     summary: Text
-    user_roles: List[UserRole] = Field(default_factory=list, max_length=20)
-    features: List[Feature] = Field(default_factory=list, max_length=60)
-    requirements: List[Requirement] = Field(min_length=1, max_length=150)
-    user_stories: List[UserStory] = Field(default_factory=list, max_length=80)
-    assumptions: List[Assumption] = Field(default_factory=list, max_length=40)
-    dependencies: List[Dependency] = Field(default_factory=list, max_length=40)
-    risks: List[Risk] = Field(default_factory=list, max_length=40)
+    user_roles: list[UserRole] = Field(default_factory=list, max_length=20)
+    features: list[Feature] = Field(default_factory=list, max_length=60)
+    requirements: list[Requirement] = Field(min_length=1, max_length=150)
+    user_stories: list[UserStory] = Field(default_factory=list, max_length=80)
+    assumptions: list[Assumption] = Field(default_factory=list, max_length=40)
+    dependencies: list[Dependency] = Field(default_factory=list, max_length=40)
+    risks: list[Risk] = Field(default_factory=list, max_length=40)
 
     def requirement_ids(self) -> set:
         return {r.id for r in self.requirements}
@@ -223,8 +231,17 @@ class RequirementSet(ContractModel):
 # ── Module C: clarification ────────────────────────────────────────────────
 
 ClarificationCategory = Literal[
-    "target_users", "authentication", "payments", "data_retention", "deployment", "scale",
-    "integrations", "compliance", "scope", "conflict", "other",
+    "target_users",
+    "authentication",
+    "payments",
+    "data_retention",
+    "deployment",
+    "scale",
+    "integrations",
+    "compliance",
+    "scope",
+    "conflict",
+    "other",
 ]
 
 
@@ -236,11 +253,11 @@ class ClarificationSuggestion(ContractModel):
     reason: Text
     priority: Level
     blocks_architecture: bool
-    related_requirement_ids: List[RequirementId] = Field(default_factory=list, max_length=20)
+    related_requirement_ids: list[RequirementId] = Field(default_factory=list, max_length=20)
 
 
 class ClarificationSuggestions(ContractModel):
-    questions: List[ClarificationSuggestion] = Field(default_factory=list, max_length=15)
+    questions: list[ClarificationSuggestion] = Field(default_factory=list, max_length=15)
 
 
 class ClarificationRecord(ContractModel):
@@ -250,58 +267,59 @@ class ClarificationRecord(ContractModel):
     reason: str
     priority: Level
     blocks_architecture: bool
-    related_requirement_ids: List[str] = Field(default_factory=list)
+    related_requirement_ids: list[str] = Field(default_factory=list)
     source: Literal["rule", "llm"]
     status: Literal["open", "answered", "dismissed"]
-    answer: Optional[str] = None
-    dismissal_reason: Optional[str] = None
+    answer: str | None = None
+    dismissal_reason: str | None = None
 
 
 # ── Module D: SRS ──────────────────────────────────────────────────────────
 
+
 class Scope(ContractModel):
-    in_scope: List[ShortText] = Field(default_factory=list, max_length=40)
-    out_of_scope: List[ShortText] = Field(default_factory=list, max_length=40)
+    in_scope: list[ShortText] = Field(default_factory=list, max_length=40)
+    out_of_scope: list[ShortText] = Field(default_factory=list, max_length=40)
 
 
 class Stakeholder(ContractModel):
     name: Name
     interest: Text
-    role_ids: List[RoleId] = Field(default_factory=list, max_length=10)
+    role_ids: list[RoleId] = Field(default_factory=list, max_length=10)
 
 
 class UseCase(ContractModel):
     id: UseCaseId
     name: Name
     actor_role_id: RoleId
-    preconditions: List[ShortText] = Field(default_factory=list, max_length=10)
-    main_flow: List[ShortText] = Field(min_length=1, max_length=20)
-    alternate_flows: List[ShortText] = Field(default_factory=list, max_length=10)
-    requirement_ids: List[RequirementId] = Field(min_length=1, max_length=20)
+    preconditions: list[ShortText] = Field(default_factory=list, max_length=10)
+    main_flow: list[ShortText] = Field(min_length=1, max_length=20)
+    alternate_flows: list[ShortText] = Field(default_factory=list, max_length=10)
+    requirement_ids: list[RequirementId] = Field(min_length=1, max_length=20)
 
 
 class DataRequirement(ContractModel):
     entity: Name
     description: Text
-    key_attributes: List[Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=100)]] = Field(
-        default_factory=list, max_length=30
+    key_attributes: list[Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=100)]] = (
+        Field(default_factory=list, max_length=30)
     )
     sensitivity: Literal["public", "internal", "confidential", "restricted"]
-    retention: Optional[ShortText] = None
-    requirement_ids: List[RequirementId] = Field(default_factory=list, max_length=20)
+    retention: ShortText | None = None
+    requirement_ids: list[RequirementId] = Field(default_factory=list, max_length=20)
 
 
 class ApiRequirement(ContractModel):
     name: Name
     description: Text
-    consumers: List[ShortText] = Field(default_factory=list, max_length=10)
-    requirement_ids: List[RequirementId] = Field(default_factory=list, max_length=20)
+    consumers: list[ShortText] = Field(default_factory=list, max_length=10)
+    requirement_ids: list[RequirementId] = Field(default_factory=list, max_length=20)
 
 
 class IntegrationRequirement(ContractModel):
     system: Name
     purpose: Text
-    requirement_ids: List[RequirementId] = Field(default_factory=list, max_length=20)
+    requirement_ids: list[RequirementId] = Field(default_factory=list, max_length=20)
 
 
 class SrsNarrative(ContractModel):
@@ -309,13 +327,13 @@ class SrsNarrative(ContractModel):
 
     project_overview: Text
     problem_statement: Text
-    objectives: List[ShortText] = Field(min_length=1, max_length=20)
+    objectives: list[ShortText] = Field(min_length=1, max_length=20)
     scope: Scope
-    stakeholders: List[Stakeholder] = Field(default_factory=list, max_length=20)
-    use_cases: List[UseCase] = Field(default_factory=list, max_length=40)
-    data_requirements: List[DataRequirement] = Field(default_factory=list, max_length=40)
-    api_requirements: List[ApiRequirement] = Field(default_factory=list, max_length=40)
-    integration_requirements: List[IntegrationRequirement] = Field(default_factory=list, max_length=30)
+    stakeholders: list[Stakeholder] = Field(default_factory=list, max_length=20)
+    use_cases: list[UseCase] = Field(default_factory=list, max_length=40)
+    data_requirements: list[DataRequirement] = Field(default_factory=list, max_length=40)
+    api_requirements: list[ApiRequirement] = Field(default_factory=list, max_length=40)
+    integration_requirements: list[IntegrationRequirement] = Field(default_factory=list, max_length=30)
 
     @model_validator(mode="after")
     def _unique(self) -> "SrsNarrative":
@@ -335,7 +353,7 @@ class SrsNarrative(ContractModel):
 
 class AcceptanceCriteriaEntry(ContractModel):
     requirement_id: str
-    criteria: List[str]
+    criteria: list[str]
 
 
 class OpenQuestion(ContractModel):
@@ -351,41 +369,49 @@ class SrsDocument(ContractModel):
     title: str
     project_overview: str
     problem_statement: str
-    objectives: List[str]
+    objectives: list[str]
     scope: Scope
-    stakeholders: List[Stakeholder]
-    user_roles: List[UserRole]
-    functional_requirements: List[Requirement]
-    non_functional_requirements: List[Requirement]
-    user_stories: List[UserStory]
-    use_cases: List[UseCase]
-    business_rules: List[Requirement]
-    data_requirements: List[DataRequirement]
-    api_requirements: List[ApiRequirement]
-    security_requirements: List[Requirement]
-    performance_requirements: List[Requirement]
-    integration_requirements: List[IntegrationRequirement]
-    constraints: List[Requirement]
-    assumptions: List[Assumption]
-    risks: List[Risk]
-    acceptance_criteria: List[AcceptanceCriteriaEntry]
-    open_questions: List[OpenQuestion]
+    stakeholders: list[Stakeholder]
+    user_roles: list[UserRole]
+    functional_requirements: list[Requirement]
+    non_functional_requirements: list[Requirement]
+    user_stories: list[UserStory]
+    use_cases: list[UseCase]
+    business_rules: list[Requirement]
+    data_requirements: list[DataRequirement]
+    api_requirements: list[ApiRequirement]
+    security_requirements: list[Requirement]
+    performance_requirements: list[Requirement]
+    integration_requirements: list[IntegrationRequirement]
+    constraints: list[Requirement]
+    assumptions: list[Assumption]
+    risks: list[Risk]
+    acceptance_criteria: list[AcceptanceCriteriaEntry]
+    open_questions: list[OpenQuestion]
 
 
 # ── Module E: feasibility ──────────────────────────────────────────────────
 
 Assessment = Literal["feasible", "feasible_with_risks", "challenging", "not_feasible", "insufficient_information"]
 FEASIBILITY_DIMENSIONS = (
-    "technical", "operational", "cost", "time_complexity", "infrastructure", "integration", "security",
+    "technical",
+    "operational",
+    "cost",
+    "time_complexity",
+    "infrastructure",
+    "integration",
+    "security",
 )
 
 
 class FeasibilityDimension(ContractModel):
-    dimension: Literal["technical", "operational", "cost", "time_complexity", "infrastructure", "integration", "security"]
+    dimension: Literal[
+        "technical", "operational", "cost", "time_complexity", "infrastructure", "integration", "security"
+    ]
     assessment: Assessment
     rationale: Text
     basis: Literal["evidence", "estimate"]
-    related_requirement_ids: List[RequirementId] = Field(default_factory=list, max_length=30)
+    related_requirement_ids: list[RequirementId] = Field(default_factory=list, max_length=30)
 
 
 class EffortEstimate(ContractModel):
@@ -393,7 +419,7 @@ class EffortEstimate(ContractModel):
 
     range: ShortText
     confidence: Level
-    assumptions: List[ShortText] = Field(min_length=1, max_length=15)
+    assumptions: list[ShortText] = Field(min_length=1, max_length=15)
 
 
 class FeasibilityRisk(ContractModel):
@@ -401,27 +427,31 @@ class FeasibilityRisk(ContractModel):
     likelihood: Level
     impact: Level
     mitigation: Text
-    related_requirement_ids: List[RequirementId] = Field(default_factory=list, max_length=20)
+    related_requirement_ids: list[RequirementId] = Field(default_factory=list, max_length=20)
 
 
 class FeasibilityReport(ContractModel):
     overall_assessment: Assessment
     summary: Text
     complexity: Literal["low", "medium", "high", "very_high"]
-    dimensions: List[FeasibilityDimension] = Field(min_length=len(FEASIBILITY_DIMENSIONS), max_length=len(FEASIBILITY_DIMENSIONS))
-    effort_estimate: Optional[EffortEstimate] = None
-    cost_considerations: List[ShortText] = Field(default_factory=list, max_length=20)
-    infrastructure_requirements: List[ShortText] = Field(default_factory=list, max_length=20)
-    key_risks: List[FeasibilityRisk] = Field(default_factory=list, max_length=20)
-    dependencies: List[ShortText] = Field(default_factory=list, max_length=20)
-    implementation_challenges: List[ShortText] = Field(default_factory=list, max_length=20)
+    dimensions: list[FeasibilityDimension] = Field(
+        min_length=len(FEASIBILITY_DIMENSIONS), max_length=len(FEASIBILITY_DIMENSIONS)
+    )
+    effort_estimate: EffortEstimate | None = None
+    cost_considerations: list[ShortText] = Field(default_factory=list, max_length=20)
+    infrastructure_requirements: list[ShortText] = Field(default_factory=list, max_length=20)
+    key_risks: list[FeasibilityRisk] = Field(default_factory=list, max_length=20)
+    dependencies: list[ShortText] = Field(default_factory=list, max_length=20)
+    implementation_challenges: list[ShortText] = Field(default_factory=list, max_length=20)
 
     @model_validator(mode="after")
     def _all_dimensions_once(self) -> "FeasibilityReport":
         got = [d.dimension for d in self.dimensions]
         missing = sorted(set(FEASIBILITY_DIMENSIONS) - set(got))
         if missing or len(got) != len(set(got)):
-            raise ValueError(f"each feasibility dimension must appear exactly once (missing: {', '.join(missing) or 'none'})")
+            raise ValueError(
+                f"each feasibility dimension must appear exactly once (missing: {', '.join(missing) or 'none'})"
+            )
         return self
 
     def referenced_requirement_ids(self) -> set:
@@ -433,8 +463,16 @@ class FeasibilityReport(ContractModel):
 # ── Module F: technology recommendations ───────────────────────────────────
 
 TECH_CATEGORIES = (
-    "frontend", "backend", "database", "authentication", "storage", "ai_llm",
-    "background_jobs", "hosting", "monitoring", "testing",
+    "frontend",
+    "backend",
+    "database",
+    "authentication",
+    "storage",
+    "ai_llm",
+    "background_jobs",
+    "hosting",
+    "monitoring",
+    "testing",
 )
 
 
@@ -445,16 +483,24 @@ class Alternative(ContractModel):
 
 class TechnologyRecommendation(ContractModel):
     category: Literal[
-        "frontend", "backend", "database", "authentication", "storage", "ai_llm",
-        "background_jobs", "hosting", "monitoring", "testing",
+        "frontend",
+        "backend",
+        "database",
+        "authentication",
+        "storage",
+        "ai_llm",
+        "background_jobs",
+        "hosting",
+        "monitoring",
+        "testing",
     ]
     applicability: Literal["required", "recommended", "optional", "not_needed"]
     technology: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=100)]
     rationale: Text
-    advantages: List[ShortText] = Field(default_factory=list, max_length=10)
-    trade_offs: List[ShortText] = Field(default_factory=list, max_length=10)
-    alternatives: List[Alternative] = Field(default_factory=list, max_length=5)
-    requirement_ids: List[RequirementId] = Field(default_factory=list, max_length=30)
+    advantages: list[ShortText] = Field(default_factory=list, max_length=10)
+    trade_offs: list[ShortText] = Field(default_factory=list, max_length=10)
+    alternatives: list[Alternative] = Field(default_factory=list, max_length=5)
+    requirement_ids: list[RequirementId] = Field(default_factory=list, max_length=30)
 
     @model_validator(mode="after")
     def _justified(self) -> "TechnologyRecommendation":
@@ -465,16 +511,20 @@ class TechnologyRecommendation(ContractModel):
 
 class TechnologyStack(ContractModel):
     summary: Text
-    recommendations: List[TechnologyRecommendation] = Field(min_length=len(TECH_CATEGORIES), max_length=len(TECH_CATEGORIES))
-    considered_constraints: List[ShortText] = Field(default_factory=list, max_length=20)
-    preference_notes: List[ShortText] = Field(default_factory=list, max_length=20)
+    recommendations: list[TechnologyRecommendation] = Field(
+        min_length=len(TECH_CATEGORIES), max_length=len(TECH_CATEGORIES)
+    )
+    considered_constraints: list[ShortText] = Field(default_factory=list, max_length=20)
+    preference_notes: list[ShortText] = Field(default_factory=list, max_length=20)
 
     @model_validator(mode="after")
     def _all_categories_once(self) -> "TechnologyStack":
         got = [r.category for r in self.recommendations]
         missing = sorted(set(TECH_CATEGORIES) - set(got))
         if missing or len(got) != len(set(got)):
-            raise ValueError(f"each technology category must appear exactly once (missing: {', '.join(missing) or 'none'})")
+            raise ValueError(
+                f"each technology category must appear exactly once (missing: {', '.join(missing) or 'none'})"
+            )
         return self
 
     def referenced_requirement_ids(self) -> set:
@@ -483,19 +533,28 @@ class TechnologyStack(ContractModel):
 
 # ── Module G: architecture ─────────────────────────────────────────────────
 
+
 class Component(ContractModel):
     id: ComponentId
     name: Name
     kind: Literal[
-        "frontend", "backend_service", "worker", "database", "cache", "queue", "storage",
-        "external_service", "gateway", "other",
+        "frontend",
+        "backend_service",
+        "worker",
+        "database",
+        "cache",
+        "queue",
+        "storage",
+        "external_service",
+        "gateway",
+        "other",
     ]
     responsibility: Text
-    technologies: List[Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=100)]] = Field(
+    technologies: list[Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=100)]] = Field(
         default_factory=list, max_length=10
     )
-    requirement_ids: List[RequirementId] = Field(default_factory=list, max_length=40)
-    depends_on: List[ComponentId] = Field(default_factory=list, max_length=20)
+    requirement_ids: list[RequirementId] = Field(default_factory=list, max_length=40)
+    depends_on: list[ComponentId] = Field(default_factory=list, max_length=20)
 
 
 class DataFlow(ContractModel):
@@ -504,23 +563,23 @@ class DataFlow(ContractModel):
     target: ComponentId
     description: Text
     data: ShortText
-    protocol: Optional[Annotated[str, StringConstraints(strip_whitespace=True, max_length=50)]] = None
+    protocol: Annotated[str, StringConstraints(strip_whitespace=True, max_length=50)] | None = None
 
 
 class ExternalIntegration(ContractModel):
     name: Name
     purpose: Text
     component_id: ComponentId
-    requirement_ids: List[RequirementId] = Field(default_factory=list, max_length=20)
+    requirement_ids: list[RequirementId] = Field(default_factory=list, max_length=20)
 
 
 class EntityDesign(ContractModel):
     entity: Name
     description: Text
-    key_fields: List[Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=100)]] = Field(
+    key_fields: list[Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=100)]] = Field(
         default_factory=list, max_length=30
     )
-    relationships: List[ShortText] = Field(default_factory=list, max_length=20)
+    relationships: list[ShortText] = Field(default_factory=list, max_length=20)
 
 
 class ApiBoundary(ContractModel):
@@ -528,18 +587,18 @@ class ApiBoundary(ContractModel):
     owner_component_id: ComponentId
     style: Literal["rest", "graphql", "grpc", "events", "other"]
     description: Text
-    consumers: List[ShortText] = Field(default_factory=list, max_length=10)
+    consumers: list[ShortText] = Field(default_factory=list, max_length=10)
 
 
 class SecurityBoundary(ContractModel):
     name: Name
     description: Text
-    component_ids: List[ComponentId] = Field(default_factory=list, max_length=20)
+    component_ids: list[ComponentId] = Field(default_factory=list, max_length=20)
 
 
 class Deployment(ContractModel):
     summary: Text
-    environments: List[Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=50)]] = Field(
+    environments: list[Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=50)]] = Field(
         default_factory=list, max_length=10
     )
     topology: Text
@@ -550,22 +609,22 @@ class ArchitectureDecision(ContractModel):
     title: Name
     decision: Text
     rationale: Text
-    alternatives: List[ShortText] = Field(default_factory=list, max_length=10)
-    consequences: List[ShortText] = Field(default_factory=list, max_length=10)
+    alternatives: list[ShortText] = Field(default_factory=list, max_length=10)
+    consequences: list[ShortText] = Field(default_factory=list, max_length=10)
 
 
 class ArchitectureSpec(ContractModel):
     overview: Text
     style: Literal["monolith", "modular_monolith", "microservices", "serverless", "event_driven", "hybrid"]
-    components: List[Component] = Field(min_length=1, max_length=40)
-    data_flows: List[DataFlow] = Field(default_factory=list, max_length=80)
-    external_integrations: List[ExternalIntegration] = Field(default_factory=list, max_length=30)
-    data_model: List[EntityDesign] = Field(default_factory=list, max_length=60)
-    api_boundaries: List[ApiBoundary] = Field(default_factory=list, max_length=30)
-    authn_authz: List[Text] = Field(default_factory=list, max_length=20)
-    security_boundaries: List[SecurityBoundary] = Field(default_factory=list, max_length=20)
+    components: list[Component] = Field(min_length=1, max_length=40)
+    data_flows: list[DataFlow] = Field(default_factory=list, max_length=80)
+    external_integrations: list[ExternalIntegration] = Field(default_factory=list, max_length=30)
+    data_model: list[EntityDesign] = Field(default_factory=list, max_length=60)
+    api_boundaries: list[ApiBoundary] = Field(default_factory=list, max_length=30)
+    authn_authz: list[Text] = Field(default_factory=list, max_length=20)
+    security_boundaries: list[SecurityBoundary] = Field(default_factory=list, max_length=20)
     deployment: Deployment
-    decisions: List[ArchitectureDecision] = Field(default_factory=list, max_length=30)
+    decisions: list[ArchitectureDecision] = Field(default_factory=list, max_length=30)
 
     @model_validator(mode="after")
     def _references(self) -> "ArchitectureSpec":
@@ -603,7 +662,9 @@ class ArchitectureDocument(ContractModel):
 
 # ── Module H: Intelligence → Boom contract ─────────────────────────────────
 
-ArtifactKind = Literal["requirements", "clarification_round", "srs", "feasibility", "technology", "architecture", "specification"]
+ArtifactKind = Literal[
+    "requirements", "clarification_round", "srs", "feasibility", "technology", "architecture", "specification"
+]
 
 
 class ArtifactRef(ContractModel):
@@ -612,7 +673,7 @@ class ArtifactRef(ContractModel):
     version: int = Field(ge=1)
     schema_version: str
     content_sha256: str = Field(pattern=r"^[0-9a-f]{64}$")
-    based_on: Dict[str, int] = Field(default_factory=dict)
+    based_on: dict[str, int] = Field(default_factory=dict)
 
 
 class ProjectRef(ContractModel):
@@ -629,14 +690,14 @@ class SourceIdea(ContractModel):
 class ValidationIssue(ContractModel):
     code: str
     message: str
-    path: Optional[str] = None
+    path: str | None = None
 
 
 class SpecificationValidation(ContractModel):
     status: Literal["valid", "valid_with_warnings", "invalid"]
     ready_for_planning: bool
-    errors: List[ValidationIssue] = Field(default_factory=list)
-    warnings: List[ValidationIssue] = Field(default_factory=list)
+    errors: list[ValidationIssue] = Field(default_factory=list)
+    warnings: list[ValidationIssue] = Field(default_factory=list)
 
     @model_validator(mode="after")
     def _consistent(self) -> "SpecificationValidation":
@@ -658,16 +719,16 @@ class ProjectSpecification(ContractModel):
 
     contract: Literal["buildsphere.project-specification"] = SPECIFICATION_CONTRACT
     schema_version: str = SCHEMA_VERSION
-    specification_version: Optional[int] = Field(default=None, ge=1)
+    specification_version: int | None = Field(default=None, ge=1)
     generated_at: datetime
     project: ProjectRef
     source: SourceIdea
-    requirements: Optional[RequirementSet] = None
-    clarifications: List[ClarificationRecord] = Field(default_factory=list)
-    feasibility: Optional[FeasibilityReport] = None
-    technology: Optional[TechnologyStack] = None
-    architecture: Optional[ArchitectureSpec] = None
-    artifacts: List[ArtifactRef] = Field(default_factory=list)
-    assumptions: List[Assumption] = Field(default_factory=list)
-    unresolved_questions: List[ClarificationRecord] = Field(default_factory=list)
+    requirements: RequirementSet | None = None
+    clarifications: list[ClarificationRecord] = Field(default_factory=list)
+    feasibility: FeasibilityReport | None = None
+    technology: TechnologyStack | None = None
+    architecture: ArchitectureSpec | None = None
+    artifacts: list[ArtifactRef] = Field(default_factory=list)
+    assumptions: list[Assumption] = Field(default_factory=list)
+    unresolved_questions: list[ClarificationRecord] = Field(default_factory=list)
     validation: SpecificationValidation

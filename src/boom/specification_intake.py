@@ -8,7 +8,9 @@ specification snapshot will enter orchestration. Turning an accepted
 specification into an execution plan is roadmap Phase 3 and is deliberately
 not implemented here.
 """
-from typing import Any, Mapping, Optional
+
+from collections.abc import Mapping
+from typing import Any
 
 from src.intelligence.contracts import IncompatibleContractError, ProjectSpecification, parse_project_specification
 
@@ -17,7 +19,7 @@ class SpecificationNotReady(ValueError):
     """The specification parsed, but its validation says it is not ready for planning."""
 
 
-def accept_specification(payload: Mapping[str, Any], *, expected_project_id: Optional[str] = None) -> ProjectSpecification:
+def accept_specification(payload: Mapping[str, Any], *, expected_project_id: str | None = None) -> ProjectSpecification:
     """
     Validates a serialized specification for planning:
     contract name and MAJOR version (IncompatibleContractError), schema

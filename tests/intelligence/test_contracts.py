@@ -1,4 +1,5 @@
 """Contract validation: every artifact rejects internally inconsistent content."""
+
 import json
 from pathlib import Path
 
@@ -18,24 +19,34 @@ from src.intelligence.contracts.v1 import (
 
 from .fixtures import IDEA, output
 
-SCHEMA_FILE = Path(__file__).resolve().parents[2] / "packages" / "contracts" / "intelligence" / "project-specification.v1.schema.json"
+SCHEMA_FILE = (
+    Path(__file__).resolve().parents[2]
+    / "packages"
+    / "contracts"
+    / "intelligence"
+    / "project-specification.v1.schema.json"
+)
 
 
 # ── Idea intake ─────────────────────────────────────────────────────────────
+
 
 def test_minimal_idea_needs_only_title_and_description():
     idea = IdeaInput.model_validate({"title": " App ", "description": "Something useful"})
     assert idea.title == "App" and idea.target_users == []
 
 
-@pytest.mark.parametrize("patch", [
-    {"description": "   "},
-    {"description": "x" * 10001},
-    {"title": ""},
-    {"desired_features": ["f"] * 51},
-    {"target_users": "not a list"},
-    {"budget": "b" * 501},
-])
+@pytest.mark.parametrize(
+    "patch",
+    [
+        {"description": "   "},
+        {"description": "x" * 10001},
+        {"title": ""},
+        {"desired_features": ["f"] * 51},
+        {"target_users": "not a list"},
+        {"budget": "b" * 501},
+    ],
+)
 def test_idea_input_limits(patch):
     with pytest.raises(ValidationError):
         IdeaInput.model_validate({**IDEA, **patch})
@@ -43,25 +54,37 @@ def test_idea_input_limits(patch):
 
 # ── Requirements ────────────────────────────────────────────────────────────
 
+
 def _req_set(mutate):
     data = output("requirements")
     mutate(data)
     return data
 
 
-@pytest.mark.parametrize("mutate,message", [
-    (lambda d: d["requirements"][0].update(id="NFR-009"), "prefix"),
-    (lambda d: d["requirements"][3].update(category=None), "category"),
-    (lambda d: d["requirements"][3].update(rationale=None), "rationale"),
-    (lambda d: d["requirements"][0].update(acceptance_criteria=[]), "acceptance criterion"),
-    (lambda d: d["requirements"].append(dict(d["requirements"][0])), "duplicate"),
-    (lambda d: d["user_stories"][0].update(requirement_ids=["FR-999"]), "unknown requirement"),
-    (lambda d: d["user_stories"][0].update(role_id="ROLE-99"), "unknown role"),
-    (lambda d: d["features"][0].update(requirement_ids=["FR-404"]), "unknown requirement"),
-    (lambda d: d.update(requirements=[r for r in d["requirements"] if r["type"] != "functional"],
-                        features=[], user_stories=[], assumptions=[], risks=[]), "functional"),
-    (lambda d: d["requirements"][0].update(confidence=1.5), "less than or equal"),
-])
+@pytest.mark.parametrize(
+    "mutate,message",
+    [
+        (lambda d: d["requirements"][0].update(id="NFR-009"), "prefix"),
+        (lambda d: d["requirements"][3].update(category=None), "category"),
+        (lambda d: d["requirements"][3].update(rationale=None), "rationale"),
+        (lambda d: d["requirements"][0].update(acceptance_criteria=[]), "acceptance criterion"),
+        (lambda d: d["requirements"].append(dict(d["requirements"][0])), "duplicate"),
+        (lambda d: d["user_stories"][0].update(requirement_ids=["FR-999"]), "unknown requirement"),
+        (lambda d: d["user_stories"][0].update(role_id="ROLE-99"), "unknown role"),
+        (lambda d: d["features"][0].update(requirement_ids=["FR-404"]), "unknown requirement"),
+        (
+            lambda d: d.update(
+                requirements=[r for r in d["requirements"] if r["type"] != "functional"],
+                features=[],
+                user_stories=[],
+                assumptions=[],
+                risks=[],
+            ),
+            "functional",
+        ),
+        (lambda d: d["requirements"][0].update(confidence=1.5), "less than or equal"),
+    ],
+)
 def test_requirement_set_rejects_inconsistencies(mutate, message):
     with pytest.raises(ValidationError) as exc:
         RequirementSet.model_validate(_req_set(mutate))
@@ -75,6 +98,7 @@ def test_requirement_set_ignores_unknown_fields_for_forward_compatibility():
 
 
 # ── Feasibility / technology / architecture ─────────────────────────────────
+
 
 def test_feasibility_requires_each_dimension_exactly_once():
     data = output("feasibility")
@@ -104,12 +128,15 @@ def test_technology_recommendation_must_state_trade_offs():
         TechnologyStack.model_validate(data)
 
 
-@pytest.mark.parametrize("mutate", [
-    lambda d: d["data_flows"][0].update(target="CMP-99"),
-    lambda d: d["components"][0].update(depends_on=["CMP-01"]),
-    lambda d: d["components"].append(dict(d["components"][0])),
-    lambda d: d["api_boundaries"][0].update(owner_component_id="CMP-77"),
-])
+@pytest.mark.parametrize(
+    "mutate",
+    [
+        lambda d: d["data_flows"][0].update(target="CMP-99"),
+        lambda d: d["components"][0].update(depends_on=["CMP-01"]),
+        lambda d: d["components"].append(dict(d["components"][0])),
+        lambda d: d["api_boundaries"][0].update(owner_component_id="CMP-77"),
+    ],
+)
 def test_architecture_rejects_broken_component_references(mutate):
     data = output("architecture")
     mutate(data)
@@ -118,6 +145,7 @@ def test_architecture_rejects_broken_component_references(mutate):
 
 
 # ── Specification validation object ─────────────────────────────────────────
+
 
 def test_specification_validation_status_must_match_errors():
     with pytest.raises(ValidationError):
@@ -128,9 +156,11 @@ def test_specification_validation_status_must_match_errors():
 
 # ── Version compatibility ───────────────────────────────────────────────────
 
+
 def _spec_payload(**overrides):
     payload = {
-        "contract": "buildsphere.project-specification", "schema_version": "1.0",
+        "contract": "buildsphere.project-specification",
+        "schema_version": "1.0",
         "generated_at": "2026-12-03T00:00:00Z",
         "project": {"project_id": "p1", "organization_id": "o1", "name": "FitSlot"},
         "source": {"revision": 1, "idea": IDEA},
@@ -145,10 +175,15 @@ def test_parse_accepts_same_major_and_ignores_unknown_minor_fields():
     assert spec.project.project_id == "p1"
 
 
-@pytest.mark.parametrize("overrides", [
-    {"schema_version": "2.0"}, {"schema_version": "one"}, {"schema_version": "1"},
-    {"contract": "something-else"},
-])
+@pytest.mark.parametrize(
+    "overrides",
+    [
+        {"schema_version": "2.0"},
+        {"schema_version": "one"},
+        {"schema_version": "1"},
+        {"contract": "something-else"},
+    ],
+)
 def test_parse_rejects_incompatible_payloads(overrides):
     with pytest.raises(IncompatibleContractError):
         parse_project_specification(_spec_payload(**overrides))

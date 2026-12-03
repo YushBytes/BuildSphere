@@ -1,14 +1,14 @@
+import json
 from abc import ABC, abstractmethod
 from dataclasses import dataclass, field
-from typing import Any, Dict, Optional
-import json
+from typing import Any
 
 
 @dataclass(frozen=True)
 class TokenUsage:
-    prompt_tokens: Optional[int] = None
-    completion_tokens: Optional[int] = None
-    total_tokens: Optional[int] = None
+    prompt_tokens: int | None = None
+    completion_tokens: int | None = None
+    total_tokens: int | None = None
 
 
 @dataclass(frozen=True)
@@ -22,10 +22,10 @@ class LLMRequest:
     """
 
     prompt: str
-    system_instruction: Optional[str] = None
-    json_schema: Optional[Dict[str, Any]] = None
-    temperature: Optional[float] = None
-    max_output_tokens: Optional[int] = None
+    system_instruction: str | None = None
+    json_schema: dict[str, Any] | None = None
+    temperature: float | None = None
+    max_output_tokens: int | None = None
 
 
 @dataclass(frozen=True)
@@ -33,9 +33,9 @@ class LLMResponse:
     text: str
     provider: str
     model: str
-    usage: Optional[TokenUsage] = None
-    latency_ms: Optional[int] = None
-    metadata: Dict[str, Any] = field(default_factory=dict)
+    usage: TokenUsage | None = None
+    latency_ms: int | None = None
+    metadata: dict[str, Any] = field(default_factory=dict)
 
 
 class LLMClient(ABC):

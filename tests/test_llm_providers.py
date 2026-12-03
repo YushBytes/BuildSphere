@@ -3,6 +3,7 @@ Provider layer tests: Gemini adapter (google-genai) with a fake SDK client and
 the SDK's real exception classes, retry policy, error normalization, and the
 provider factory. No network calls are made.
 """
+
 from types import SimpleNamespace
 
 import pytest
@@ -51,14 +52,18 @@ def _response(text='{"ok": true}', prompt=10, completion=5, total=15, model_vers
 def _provider(outcomes, **kwargs):
     models = FakeModels(outcomes)
     provider = gemini_module.GeminiProvider(
-        api_key="", model_name="gemini-test", client=SimpleNamespace(models=models),
+        api_key="",
+        model_name="gemini-test",
+        client=SimpleNamespace(models=models),
         retry_policy=kwargs.pop("retry_policy", RetryPolicy(max_attempts=3, initial_delay_seconds=0)),
-        sleep=lambda s: None, **kwargs,
+        sleep=lambda s: None,
+        **kwargs,
     )
     return provider, models
 
 
 # ── Success paths ────────────────────────────────────────────────────────────
+
 
 def test_complete_returns_text_usage_and_model_metadata():
     provider, models = _provider([_response()])
@@ -113,16 +118,20 @@ def test_timeout_is_passed_to_the_sdk_in_milliseconds(monkeypatch):
 
 # ── Error normalization ──────────────────────────────────────────────────────
 
-@pytest.mark.parametrize("error,expected", [
-    (_api_error(genai_errors.ClientError, 429, "RESOURCE_EXHAUSTED"), LLMRateLimitError),
-    (_api_error(genai_errors.ClientError, 401, "UNAUTHENTICATED"), LLMAuthenticationError),
-    (_api_error(genai_errors.ClientError, 403, "PERMISSION_DENIED"), LLMAuthenticationError),
-    (_api_error(genai_errors.ClientError, 400, "INVALID_ARGUMENT"), LLMRequestError),
-    (_api_error(genai_errors.ServerError, 503, "UNAVAILABLE"), LLMUnavailableError),
-    (_api_error(genai_errors.ServerError, 504, "DEADLINE_EXCEEDED"), LLMTimeoutError),
-    (TimeoutError("read timed out"), LLMTimeoutError),
-    (ConnectionError("reset"), LLMUnavailableError),
-])
+
+@pytest.mark.parametrize(
+    "error,expected",
+    [
+        (_api_error(genai_errors.ClientError, 429, "RESOURCE_EXHAUSTED"), LLMRateLimitError),
+        (_api_error(genai_errors.ClientError, 401, "UNAUTHENTICATED"), LLMAuthenticationError),
+        (_api_error(genai_errors.ClientError, 403, "PERMISSION_DENIED"), LLMAuthenticationError),
+        (_api_error(genai_errors.ClientError, 400, "INVALID_ARGUMENT"), LLMRequestError),
+        (_api_error(genai_errors.ServerError, 503, "UNAVAILABLE"), LLMUnavailableError),
+        (_api_error(genai_errors.ServerError, 504, "DEADLINE_EXCEEDED"), LLMTimeoutError),
+        (TimeoutError("read timed out"), LLMTimeoutError),
+        (ConnectionError("reset"), LLMUnavailableError),
+    ],
+)
 def test_sdk_errors_are_normalized_without_leaking_details(error, expected):
     provider, _ = _provider([error, error, error], retry_policy=RetryPolicy(max_attempts=1))
     with pytest.raises(expected) as exc:
@@ -172,6 +181,7 @@ def test_non_positive_timeout_is_rejected():
 
 # ── Retry policy ─────────────────────────────────────────────────────────────
 
+
 def test_retry_policy_backoff_is_exponential_and_capped():
     policy = RetryPolicy(max_attempts=5, initial_delay_seconds=1, max_delay_seconds=3, multiplier=2)
     assert [policy.delay_for(a) for a in (1, 2, 3, 4)] == [1, 2, 3, 3]
@@ -196,6 +206,7 @@ def test_retry_policy_rejects_zero_attempts():
 
 
 # ── Factory and default adapter ──────────────────────────────────────────────
+
 
 @pytest.fixture
 def settings_env(monkeypatch):

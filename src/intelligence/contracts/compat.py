@@ -1,5 +1,7 @@
 """Version negotiation for consumers of the project specification contract."""
-from typing import Any, Mapping
+
+from collections.abc import Mapping
+from typing import Any
 
 from .v1 import SCHEMA_VERSION, SPECIFICATION_CONTRACT, ProjectSpecification
 

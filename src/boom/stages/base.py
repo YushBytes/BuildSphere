@@ -7,7 +7,7 @@ reused Phase 0 functions already do.
 import enum
 from abc import ABC, abstractmethod
 from dataclasses import dataclass
-from typing import Any, Dict, Optional
+from typing import Any, Dict
 
 from sqlalchemy.orm import Session
 
