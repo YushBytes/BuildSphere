@@ -109,3 +109,31 @@ def test_worker_run_forever_stops_after_max_iterations(db, project, user, monkey
 
     worker = Worker(session_factory=lambda: db)
     worker.run_forever(poll_interval=0, max_iterations=3)  # should not hang
+
+
+def test_cancelling_a_run_in_retry_backoff_takes_effect_immediately(db, project, user, monkeypatch):
+    from src.boom.exceptions import StageExecutionError
+    from src.boom.models.enums import StageName, StageStatus
+    from src.boom.repositories import stages as stages_repo
+
+    sync_registry(db)
+
+    def transient_failure(description):
+        raise StageExecutionError("provider timeout", retryable=True)
+
+    monkeypatch.setattr(intent_stage_module, "parse_intent", transient_failure)
+    run, _ = runs_service.create_run(db, project=project, description="a gym app", actor=user)
+    worker = Worker(worker_id="w1")
+    assert worker.process_once() is True  # first attempt fails -> stage waits on backoff
+
+    db.refresh(run)
+    assert run.next_wake_at is not None and run.status == BoomRunStatus.PLANNING
+    assert DatabaseQueue().claim_next(db, worker_id="probe") is None  # not claimable during backoff
+
+    runs_service.request_cancellation(db, run=run, project=project, actor=user)
+    assert worker.process_once() is True  # claimable right away, no waiting for the backoff
+
+    db.refresh(run)
+    assert run.status == BoomRunStatus.CANCELLED
+    intent = stages_repo.get_by_run_and_name(db, run_id=run.id, name=StageName.INTENT)
+    assert intent.status == StageStatus.CANCELLED

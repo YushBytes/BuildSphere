@@ -102,6 +102,10 @@ def request_cancellation(db: Session, *, run: BoomRun, project: Project, actor: 
 
     if run.cancellation_requested_at is None:
         run.cancellation_requested_at = datetime.now(timezone.utc)
+        # A run waiting out a retry backoff isn't claimable until next_wake_at;
+        # clear it so a worker picks the run up now and applies the cancellation
+        # (the executor checks cancellation before selecting or running a stage).
+        run.next_wake_at = None
         emit(db, run=run, event_type=EventType.RUN_CANCEL_REQUESTED, payload={})
         audit.record(
             db, action="boom_run.cancel_requested", resource_type="boom_run", resource_id=run.id,
