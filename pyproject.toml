@@ -58,7 +58,8 @@ python_version = "3.12"
 files = ["src/intelligence", "src/llm", "src/boom/specification_intake.py", "src/boom/engine",
          "src/platform/workspace.py", "src/platform/api/limits.py", "src/platform/api/retired.py",
          "src/platform/usage", "src/platform/artifacts",
-         "src/workflows", "src/boom/planning.py"]
+         "src/workflows", "src/boom/planning.py", "src/boom/sandbox_contract.py", "src/platform/identity.py",
+         "src/platform/services/auth.py"]
 plugins = ["pydantic.mypy"]
 check_untyped_defs = true
 warn_unused_ignores = true

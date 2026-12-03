@@ -26,7 +26,7 @@ def test_platform_endpoint_rejects_invalid_api_key(client):
 
 def test_valid_api_key_but_missing_user_id_header_rejected(client):
     r = client.get("/platform/users/me", headers={"X-API-Key": API_KEY})
-    assert r.status_code == 422  # FastAPI: required header missing
+    assert r.status_code == 401  # no identity presented (identity boundary, ADR-012)
 
 
 def test_valid_api_key_but_unknown_user_id_rejected(client):

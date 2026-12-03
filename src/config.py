@@ -22,6 +22,16 @@ def _flag(value: str) -> bool:
     return value.strip().lower() in ("1", "true", "yes")
 
 
+def _auth_mode() -> str:
+    mode = os.getenv("AUTH_MODE", "dev_header").strip().lower()
+    from src.platform.identity import SUPPORTED_AUTH_MODES
+
+    if mode not in SUPPORTED_AUTH_MODES:
+        # Fail closed: an unimplemented mode must never fall back to trusting a header.
+        raise ValueError(f"AUTH_MODE must be one of {SUPPORTED_AUTH_MODES}; got {mode!r}")
+    return mode
+
+
 def _budget_policy(environment: str) -> str:
     policy = os.getenv("LLM_BUDGET_POLICY", "enforce").strip().lower()
     if policy not in ("enforce", "unrestricted"):
@@ -90,6 +100,8 @@ class Settings:
     # outside production; in production it is refused unless explicitly
     # re-enabled, so the stub can't be deployed by accident.
     allow_dev_identity_header: bool = True
+    # Identity resolution mode (src/platform/identity.py, ADR-012). Only "dev_header" exists.
+    auth_mode: str = "dev_header"
 
     @property
     def is_production(self) -> bool:
@@ -125,6 +137,7 @@ def get_settings() -> Settings:
         workspace_root=workspace_root,
         database_url=os.getenv("DATABASE_URL", ""),
         max_request_bytes=int(os.getenv("MAX_REQUEST_BYTES", "1048576")),
+        auth_mode=_auth_mode(),
         allow_dev_identity_header=os.getenv(
             "ALLOW_DEV_IDENTITY_HEADER", dev_header_default
         ).strip().lower() in ("1", "true", "yes"),
