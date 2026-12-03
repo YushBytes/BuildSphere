@@ -72,6 +72,29 @@ def claim_next(
     return None
 
 
-def release_lock(db: Session, run_id: str) -> None:
-    db.execute(update(BoomRun).where(BoomRun.id == run_id).values(locked_by=None, locked_at=None))
+def renew_lease(db: Session, run_id: str, *, worker_id: str, now: datetime) -> bool:
+    """
+    Extends `worker_id`'s claim on the run. Returns False if the worker no
+    longer holds it (its lease went stale and another worker reclaimed the
+    run) — the caller must then stop writing to the run.
+    """
+    result = db.execute(
+        update(BoomRun)
+        .where(BoomRun.id == run_id, BoomRun.locked_by == worker_id)
+        .values(locked_at=now)
+    )
+    db.commit()
+    return result.rowcount == 1
+
+
+def release_lock(db: Session, run_id: str, *, worker_id: Optional[str] = None) -> None:
+    """
+    Releases the claim. With `worker_id`, only that worker's own claim is
+    released — a worker whose lease was taken over must not clear the new
+    owner's lock.
+    """
+    stmt = update(BoomRun).where(BoomRun.id == run_id)
+    if worker_id is not None:
+        stmt = stmt.where(BoomRun.locked_by == worker_id)
+    db.execute(stmt.values(locked_by=None, locked_at=None))
     db.commit()

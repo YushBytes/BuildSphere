@@ -21,10 +21,12 @@ from typing import Optional
 from src.platform.database import get_session_factory
 
 from ..queue import DatabaseQueue, Queue
+from ..queue.db_queue import DEFAULT_STALE_LOCK_SECONDS
 from ..repositories import runs as runs_repo
 from .executor import RunExecutor
+from .lease import Lease
 
-logger = logging.getLogger("launchpad.boom.worker")
+logger = logging.getLogger("buildsphere.boom.worker")
 
 
 class Worker:
@@ -35,6 +37,9 @@ class Worker:
         self.queue = queue or DatabaseQueue(
             stale_after_seconds=int(os.getenv("BOOM_WORKER_STALE_LOCK_SECONDS", "120"))
         )
+        # Renew well inside the stale window so a live worker never looks dead.
+        stale_after = getattr(self.queue, "stale_after_seconds", DEFAULT_STALE_LOCK_SECONDS)
+        self.lease_renew_interval_seconds = max(stale_after / 3.0, 0.05)
         self.worker_id = worker_id or f"worker-{uuid.uuid4().hex[:8]}"
         self.executor = executor or RunExecutor()
         self._session_factory = session_factory or get_session_factory()
@@ -47,10 +52,15 @@ class Worker:
             if run is None:
                 return False
             logger.info("Worker %s claimed run %s", self.worker_id, run.id)
+            lease = Lease(
+                run_id=run.id, worker_id=self.worker_id, session_factory=self._session_factory,
+                renew_interval_seconds=self.lease_renew_interval_seconds,
+            )
             try:
-                self.executor.run_to_completion(db, run)
+                self.executor.run_to_completion(db, run, lease=lease)
             finally:
-                runs_repo.release_lock(db, run.id)
+                db.rollback()  # never let a failed transaction block the release below
+                runs_repo.release_lock(db, run.id, worker_id=self.worker_id)
             return True
         finally:
             db.close()

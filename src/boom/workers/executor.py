@@ -18,6 +18,7 @@ This is at-least-once execution, not exactly-once: a stage's side effects
 not claim stronger guarantees than that.
 """
 import logging
+from contextlib import nullcontext
 from datetime import datetime, timedelta, timezone
 from typing import Callable, Dict, Optional
 
@@ -37,22 +38,46 @@ from ..services.retry import compute_backoff
 from ..stages.base import StageContext, StageOutcome
 from ..stages.registry import STAGE_RUN_STATE, get_stage
 from ..state_machine import TERMINAL_STATUSES, apply_transition
+from .lease import Lease
 
-logger = logging.getLogger("launchpad.boom.executor")
+logger = logging.getLogger("buildsphere.boom.executor")
 
 ClockFn = Callable[[], datetime]
+
+
+class _LeaseLost(Exception):
+    """Internal: this worker no longer owns the run; stop without writing."""
 
 
 class RunExecutor:
     def __init__(self, *, clock: Optional[ClockFn] = None):
         self._clock = clock or (lambda: datetime.now(timezone.utc))
 
-    def run_to_completion(self, db: Session, run: BoomRun) -> BoomRun:
+    def run_to_completion(self, db: Session, run: BoomRun, *, lease: Optional[Lease] = None) -> BoomRun:
+        """
+        Drives the run until it is terminal or must wait for a retry backoff.
+
+        `lease` (supplied by the worker) fences every write: the lease is
+        renewed before each step and kept alive by a heartbeat while a stage
+        executes; if it was lost, the executor stops and discards the
+        in-flight stage result. Direct callers (tests) may omit it.
+        """
+        try:
+            return self._drive(db, run, lease)
+        except _LeaseLost:
+            db.rollback()
+            logger.warning("Abandoning run %s: lease lost; another worker owns it now", run.id)
+            return run
+
+    def _drive(self, db: Session, run: BoomRun, lease: Optional[Lease]) -> BoomRun:
         while True:
             db.refresh(run)
 
             if run.status in TERMINAL_STATUSES:
                 return run
+
+            if lease is not None and not lease.still_held(db):
+                raise _LeaseLost()
 
             if run.status == BoomRunStatus.PENDING:
                 emit(db, run=run, event_type=EventType.RUN_STARTED, payload={})
@@ -77,7 +102,7 @@ class RunExecutor:
                 return run
 
             recovered = next_stage.status == StageStatus.RUNNING
-            self._execute_stage(db, run, next_stage, stages_by_name, recovered=recovered)
+            self._execute_stage(db, run, next_stage, stages_by_name, recovered=recovered, lease=lease)
             # Loop again: re-check cancellation / pick the next stage / complete.
 
     @staticmethod
@@ -90,7 +115,7 @@ class RunExecutor:
 
     def _execute_stage(
         self, db: Session, run: BoomRun, stage: BoomStage,
-        stages_by_name: Dict[StageName, BoomStage], *, recovered: bool,
+        stages_by_name: Dict[StageName, BoomStage], *, recovered: bool, lease: Optional[Lease] = None,
     ) -> None:
         stage_impl = get_stage(StageName(stage.name))
         target_state = STAGE_RUN_STATE[StageName(stage.name)]
@@ -127,14 +152,23 @@ class RunExecutor:
              payload={"stage": stage.name.value, "attempt": stage.attempt_count})
 
         ctx = StageContext(db=db, run=run, stage=stage, project=db.get(Project, run.project_id))
-        try:
-            result = stage_impl.execute(ctx)
-        except StageExecutionError as e:
-            self._handle_stage_failure(db, run, stage, e)
-            return
-        except Exception as e:  # noqa: BLE001 — normalize any unexpected error, never leak it raw
-            logger.exception("Unhandled exception in Boom stage %s for run %s", stage.name, run.id)
-            self._handle_stage_failure(db, run, stage, StageExecutionError(str(e), retryable=False))
+        failure: Optional[StageExecutionError] = None
+        with (lease.heartbeat() if lease is not None else nullcontext()):
+            try:
+                result = stage_impl.execute(ctx)
+            except StageExecutionError as e:
+                failure = e
+            except Exception as e:  # noqa: BLE001 — normalize any unexpected error, never leak it raw
+                logger.exception("Unhandled exception in Boom stage %s for run %s", stage.name, run.id)
+                failure = StageExecutionError(str(e), retryable=False)
+
+        # Fence: if another worker took the run over while this stage ran,
+        # its outcome (success or failure) must not be written.
+        if lease is not None and not lease.still_held(db):
+            raise _LeaseLost()
+
+        if failure is not None:
+            self._handle_stage_failure(db, run, stage, failure)
             return
 
         completed = self._clock()
