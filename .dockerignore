@@ -8,3 +8,9 @@ outputs
 .env
 tests
 *.md
+.venv312
+.env.*
+!.env.example
+*.egg-info
+.github
+docs

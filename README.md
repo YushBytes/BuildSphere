@@ -1,40 +1,49 @@
-# LaunchPad AI — ML Service + Platform Foundation
+# BuildSphere
 
-Two things live in this repository, sharing one FastAPI process:
+BuildSphere is an AI-powered software engineering and delivery platform
+(formerly *LaunchPad AI*). This repository currently contains its
+**foundation**, not the finished product. The long-term architecture and
+phase plan are in [`docs/ROADMAP.md`](docs/ROADMAP.md).
 
-1. **The AI/ML service** (Phase 0) — intent parser, Figma tag classifier,
-   code generator, self-healer, business advisor. Stabilized and contained,
-   not rewritten.
-2. **The LaunchPad platform foundation** (Phase 1) — the database and API
-   layer that the future dashboard, Boom orchestration engine, plugin
-   provisioning, and deployment systems will build on top of.
+Two things share one FastAPI process today:
 
-The AI/ML service does not depend on the platform; the platform's intent
+1. **AI services** — intent parser, Figma tag classifier, template-based
+   code generator, self-healer, business advisor (`src/`, outside
+   `src/platform/`).
+2. **The platform foundation** — the database and API layer (users,
+   organizations, projects, plugins, jobs, audit logs) that later systems
+   build on (`src/platform/`).
+
+The AI services do not depend on the platform; the platform's intent
 integration (`POST /platform/projects/{id}/intent`) calls into the AI
-service, not the other way around.
+services, not the other way around.
+
+> **Not production-ready.** There is no real end-user authentication and no
+> secrets vault yet — see [Section 7](#7-authentication-and-authorization)
+> and [Section 11](#11-current-status-implemented--partial--stub--missing).
 
 ## 1. Architecture
 
 ```
-                    LaunchPad UI (future phase)
+                    BuildSphere UI (future phase)
                               |
                     this FastAPI process (api.py)
                               |
         +---------------------+---------------------+
         |                                             |
-  AI/ML endpoints                          /platform/* endpoints
+  AI endpoints                             /platform/* endpoints
   (/parse-intent, /classify-tag,           (users, organizations,
    /generate-project, /heal-project, ...)   projects, plugins, jobs,
         |                                    audit-logs)
         |                                             |
-  Gemini (via src/llm/)                    src/platform/services/
+  LLM via src/llm/ (Gemini)                src/platform/services/
                                                        |
                                             src/platform/repositories/
                                                        |
                                               PostgreSQL (platform DB)
 ```
 
-Both surfaces sit behind the same Phase 0 `X-API-Key` header — see
+Both surfaces sit behind the same service-level `X-API-Key` header — see
 Section 7. Everything under `src/platform/` follows a layered structure:
 
 ```
@@ -54,23 +63,23 @@ src/platform/
 **Two separate databases exist in this system, and they must never be
 confused:**
 
-- **The platform database** (this section) stores LaunchPad's own users,
-  organizations, projects, plugins, jobs, and audit logs. SQLAlchemy +
-  Alembic, PostgreSQL, configured via `DATABASE_URL`.
-- **A generated application's Prisma schema** (`src/code_generator/`,
-  Phase 0) is scaffolding for the app LaunchPad builds *for a customer*. It
-  has nothing to do with the platform database and is never read from or
+- **The platform database** stores BuildSphere's own users, organizations,
+  projects, plugins, jobs, and audit logs. SQLAlchemy + Alembic,
+  PostgreSQL, configured via `DATABASE_URL`.
+- **A generated application's Prisma schema** (`src/code_generator/`) is
+  scaffolding for the app BuildSphere builds *for a customer*. It has
+  nothing to do with the platform database and is never read from or
   written to by anything under `src/platform/`.
 
 ## 3. PostgreSQL setup
 
 ```bash
 # Local Postgres via Docker, for example:
-docker run -d --name launchpad-pg -e POSTGRES_PASSWORD=postgres \
-    -e POSTGRES_DB=launchpad -p 5432:5432 postgres:16
+docker run -d --name buildsphere-pg -e POSTGRES_PASSWORD=postgres \
+    -e POSTGRES_DB=buildsphere -p 5432:5432 postgres:16
 
 # .env
-DATABASE_URL=postgresql+psycopg2://postgres:postgres@localhost:5432/launchpad
+DATABASE_URL=postgresql+psycopg2://postgres:postgres@localhost:5432/buildsphere
 ```
 
 Then create the schema:
@@ -79,19 +88,20 @@ Then create the schema:
 alembic upgrade head
 ```
 
-This environment had neither Docker nor a local PostgreSQL server
-available, so the migration above has only been verified against a
-disposable SQLite database (upgrade, downgrade, and re-upgrade all confirmed
-clean) — see Section 9 and the Phase 1 report for exact commands to
-re-verify against real Postgres.
+Verified against PostgreSQL 16: `alembic upgrade head` → `alembic check` →
+`alembic downgrade base` → `alembic upgrade head`, plus the full test suite
+and an ORM round trip on the migrated schema (Section 9). CI repeats this on
+every pull request.
 
 ## 4. Environment variables
 
-See `.env.example` for the full, current list with placeholders. Platform-
-specific ones:
+See `.env.example` for the full, current list with placeholders. Notable
+ones:
 
 ```
-DATABASE_URL=postgresql+psycopg2://user:password@localhost:5432/launchpad
+DATABASE_URL=postgresql+psycopg2://user:password@localhost:5432/buildsphere
+API_KEY=...                       # service-level key for every endpoint
+ALLOW_DEV_IDENTITY_HEADER=        # X-User-Id stub; default true outside production, false in production
 ```
 
 Never put a real value in `.env.example` — copy it to `.env` and fill that in.
@@ -106,9 +116,10 @@ alembic current             # show the currently applied revision
 alembic revision -m "..."   # create a new empty migration to fill in by hand
 ```
 
-Migrations are hand-written (not autogenerated against a live database in
-this environment) but exactly mirror the SQLAlchemy models in
-`src/platform/models/`.
+Migrations are hand-written and mirror the models in `src/platform/models/`.
+`alembic check` does **not** compare enum labels, so
+`tests/platform/test_migrated_schema.py` builds the schema with Alembic and
+round-trips every enum column through the ORM.
 
 ## 6. Seed command
 
@@ -121,23 +132,35 @@ knowledge (`src/intent_parser/blueprints.py`) into `platform_plugins`. Safe
 to run repeatedly — it updates by slug rather than duplicating rows. Never
 seeds users, passwords, or credentials.
 
-## 7. Authentication — two distinct layers, don't conflate them
+## 7. Authentication and authorization
 
-- **`X-API-Key`** (Phase 0, unchanged): service-level gate in front of
-  *every* endpoint, AI and platform alike. "Is this caller allowed to talk
-  to this service at all?"
-- **`X-User-Id`** (Phase 1, platform endpoints only): a **development
-  stub**, not real authentication. It names an existing platform `User` row
-  and is trusted as-is — there is no login flow, no password check, no
-  OAuth yet. It exists so the organization/project authorization boundary
-  (`src/platform/services/authorization.py`) can be built and tested
-  against a real shape now. When real end-user auth (e.g. Google OAuth)
-  arrives in a later phase, only `src/platform/services/auth.py`'s
-  `get_current_user()` needs to change — every authorization check already
-  depends on the `User` object it returns, not on the header.
+- **`X-API-Key`** — service-level gate in front of *every* endpoint, AI and
+  platform alike ("is this caller allowed to talk to this service at
+  all?"). Compared in constant time; if `API_KEY` is unset, protected
+  endpoints return 503.
+- **`X-User-Id`** — a **development identity stub, not authentication.**
+  It names an existing platform `User` row and is trusted as-is: no login,
+  no password, no OAuth. Anyone holding the API key can act as any user.
+  It is honored only when `ALLOW_DEV_IDENTITY_HEADER` is true — the default
+  outside production. With `ENVIRONMENT=production` it defaults to false
+  and user-scoped platform endpoints return **503** rather than trust the
+  header. When real authentication arrives, only
+  `src/platform/services/auth.py::get_current_user()` needs to change.
+- **Organization / project access** (`src/platform/services/authorization.py`):
+  a user must be a member of the project's organization (404 if the
+  resource doesn't exist, 403 if not a member).
+- **Roles** — `owner` / `admin` / `member`:
 
-Create a user, then use their id as `X-User-Id` on every subsequent
-platform request:
+  | Action | member | admin | owner |
+  |---|---|---|---|
+  | Read org, members, projects, plugins, jobs, audit logs | ✅ | ✅ | ✅ |
+  | Create projects, jobs, intent parses | ✅ | ✅ | ✅ |
+  | Update project (name, description, status), archive | ❌ 403 | ✅ | ✅ |
+  | Enable / disable project plugins | ❌ 403 | ✅ | ✅ |
+
+  There is no endpoint yet to invite members or change roles.
+
+Development example:
 
 ```bash
 curl -X POST localhost:8000/platform/users \
@@ -148,38 +171,43 @@ curl localhost:8000/platform/users/me \
   -H "X-API-Key: $API_KEY" -H "X-User-Id: <id from above>"
 ```
 
-## 7a. Filesystem containment — partial, NOT universal
+## 7a. Filesystem containment
 
-Not every file write in this service is confined to `WORKSPACE_ROOT`.
-`src/security.py` (`slugify`, `safe_join`) provides containment helpers,
-but **only some write paths use them**. Its module docstring describes the
-intended rule, not the current behavior.
+Generated and healed project files are written only through
+`src/security.py`:
 
-- **Self-healer (`POST /heal-project`) — contained, verified.** The
-  client-supplied `project_dir` must match `PROJECT_SLUG_RE` and is
-  resolved with `safe_join()` under `WORKSPACE_ROOT` (`api.py`) before the
-  healer runs. Traversal, absolute paths and nested slashes are rejected
-  (`tests/test_security.py`, `tests/test_api_service.py::test_heal_project_*`).
-  Inside that directory the healer writes only fixed, hard-coded relative
-  paths.
-- **Code generator (`POST /generate-project`, `generate_project()`) — NOT
-  contained. Known path traversal vulnerability, unfixed.** Only the
-  top-level project directory name is slugified. The manifest's
-  `api_routes` and `ui_components` are joined into file paths with
-  `os.path.join` and written without validation or containment checks
-  (`src/code_generator/generator.py`, `src/code_generator/file_writer.py`).
-  These values come partly from LLM output, so a crafted business
-  description can steer them through prompt injection. A repository
-  security audit (December 2026) reproduced a `../`-prefixed component name writing a
-  file **outside the generated project directory**, and nothing prevents
-  deeper traversal from escaping `WORKSPACE_ROOT` entirely.
+- `validate_relative_path()` rejects, regardless of host OS: absolute
+  paths, drive letters and UNC paths, `..`, `.` and empty segments, `\`
+  used as a separator, `:` (including NTFS alternate data streams), NUL
+  bytes, Windows reserved device names (`nul`, `com1`, …) and trailing
+  dots/spaces.
+- `contained_path()` resolves the target (following symlinks/junctions)
+  and rejects anything outside the project directory.
 
-**Required before exposure:** generator path containment (validate every
-manifest-derived path segment, and enforce `WORKSPACE_ROOT` containment
-inside `write_project()`) must be fixed before `/generate-project`, or any
-other caller of `generate_project()`, processes untrusted input or
-untrusted LLM output. Until then, run code generation only with trusted
-input in an isolated environment.
+**Code generator** (`src/code_generator/`): manifest values that become
+paths or code — `api_routes`, `ui_components`, `db_tables`, `env_vars`, and
+Figma tag `props`/`api_route` — must be plain identifiers or
+`/segment/...` routes. Anything else is **skipped and listed in the
+summary's `skipped_unsafe`**, not used. `write_project()` then validates
+every path before writing anything (all-or-nothing), requires the project
+directory to be inside `WORKSPACE_ROOT`, re-checks containment after
+creating directories, and refuses to write through a symlink.
+`generate_project(..., output_name=...)` gives multi-tenant callers an
+isolated directory; without it the directory is the business-name slug
+(two projects with the same business name share one directory).
+
+**Self-healer** (`POST /heal-project`): `project_dir` must match
+`PROJECT_SLUG_RE` and is resolved with `safe_join()` under
+`WORKSPACE_ROOT`; each fix is written through `contained_path()` with the
+same symlink refusal.
+
+Regression tests (`tests/test_generator_containment.py`) check the
+filesystem afterwards — including real symlink/junction escape attempts.
+
+Remaining limits: a symlink swapped in concurrently between the check and
+the write (a TOCTOU race) is not fully prevented; and generated code is
+**not executed or sandboxed** by this service — that is the future
+Assembly Sandbox's job.
 
 ## 8. Running the API
 
@@ -187,58 +215,69 @@ input in an isolated environment.
 python api.py
 ```
 
-Same as Phase 0 — `ENVIRONMENT=production` disables `--reload`; both AI and
-platform routers are mounted on the same app.
+`ENVIRONMENT=production` disables `--reload`. `GET /health` is public and
+reports only what it actually checks: whether an LLM API key is configured
+(no provider call) and whether the platform database answers `SELECT 1`
+(`not_configured` / `ok` / `error`). Its `status` is `degraded` when the key
+is missing or a configured database is unreachable.
 
 ## 9. Running tests
 
 ```bash
-pytest
+pytest                      # SQLite, no network LLM calls
 ```
 
-- Phase 0's 61 tests are unchanged and still pass (see the Phase 1 report).
-- `tests/platform/` (66 tests) runs against a disposable SQLite database
-  created fresh per test (see `tests/platform/conftest.py`) — fast, and
-  proves the schema, relationships, constraints, services, authorization,
-  and API behavior are correct, but SQLite is not Postgres.
-- `tests/platform/test_postgres_integration.py` is the real-Postgres
-  check. It's skipped unless `TEST_DATABASE_URL` is set — see that file's
-  docstring for exact setup commands. It was **not run** in this
-  environment (no Docker, no local Postgres available); do not treat its
-  absence from a local test run as a pass.
+- The suite never inherits a real `DATABASE_URL`, `GEMINI_API_KEY`,
+  `WORKSPACE_ROOT` or `ENVIRONMENT` from your shell or `.env`
+  (`tests/conftest.py` forces test values). LLM calls use a fake client.
+- The platform `db` fixture **drops and recreates all tables** for every
+  test. To run the whole suite on PostgreSQL, point it at a **disposable**
+  database — never a real one:
 
-## 10. Phase 1 scope
+  ```bash
+  BUILDSPHERE_TEST_DATABASE_URL=postgresql+psycopg2://postgres:postgres@localhost:5432/bs_suite \
+  TEST_DATABASE_URL=postgresql+psycopg2://postgres:postgres@localhost:5432/bs_integration \
+  pytest -rs
+  ```
 
-Implemented: platform database (SQLAlchemy + Alembic, Postgres-targeted),
-User/Organization/OrganizationMembership/Project/Plugin/ProjectPlugin/
-Credential/Job/AuditLog models, a layered platform API (api → service →
-repository), organization/project authorization, a plugin registry seeded
-from the existing blueprint catalog, a synchronous intent-manifest
-integration boundary, project lifecycle state transitions, and audit
-logging.
+  `TEST_DATABASE_URL` enables `tests/platform/test_postgres_integration.py`
+  and the PostgreSQL leg of `test_migrated_schema.py`; without it those are
+  skipped (and say so).
+- `tests/test_prisma_cli_validation.py` downloads `prisma@5` via `npx` (free,
+  needs network and Node); it is skipped when `npx` is unavailable.
+- `tests/test_parser.py`, if present locally, is a manual script that makes
+  **live, billed Gemini calls at import time**. It is excluded via
+  `pyproject.toml` (`--ignore`) and must not be run casually.
+- CI (`.github/workflows/ci.yml`) runs the Alembic round trip and the full
+  suite on PostgreSQL 16, then the suite on SQLite, for every pull request.
 
-## 11. What is intentionally NOT implemented yet
-
-Per Phase 1's scope rule — these are later phases, not oversights:
-
-- Boom orchestration engine, any worker/queue (Celery/Redis/Temporal), or
-  actual asynchronous job execution — `Job` is a database record only.
-- Real user authentication (Google OAuth, passwords) — see Section 7.
-- Full RBAC — only OWNER/ADMIN/MEMBER roles exist as data; no permission
-  matrix is enforced beyond "is a member" / "is not a member".
-- A real secrets manager — `Credential.secret_ref` is a pointer to one that
-  doesn't exist yet; no Phase 1 code path stores or reads an actual secret.
-- Actual plugin provisioning (Stripe, SendGrid, Google OAuth client
-  creation, etc.), real Figma ingestion, deployment, sandboxing, or a
-  marketplace UI.
-
-## 12. Docker
+## 10. Docker
 
 ```bash
-docker build -t launchpad-ml .
-docker run --rm -p 8000:8000 --env-file .env -e ENVIRONMENT=production launchpad-ml
+docker build -t buildsphere .
+docker run --rm -p 8000:8000 --env-file .env buildsphere
 ```
 
-Docker is not installed in this development environment — the build above
-has not been executed here; see the Phase 1 report for what was verified
-instead (dependency install + import simulation).
+The image runs as a non-root user with `ENVIRONMENT=production`, so the
+`X-User-Id` stub is refused unless `ALLOW_DEV_IDENTITY_HEADER=true` is set.
+Verified: the image builds and serves `/`, `/health`, and the platform API
+against a migrated PostgreSQL 16 database. There is no docker-compose file
+or worker container yet.
+
+## 11. Current status (implemented / partial / stub / missing)
+
+| Area | Status |
+|---|---|
+| Platform models, migrations, services, API | Implemented; verified on SQLite and PostgreSQL 16 |
+| Org/project access checks, admin-role enforcement | Implemented |
+| Audit logging | Implemented (forbidden-key guard on top-level metadata keys only) |
+| Plugin registry | Implemented (seeded from `PLUGIN_BLUEPRINTS`) |
+| Intent parsing / Figma tag classification / advisor | Implemented against a single provider (Gemini, `google-generativeai`, which has reached end of support) |
+| Code generator | Template-based scaffolding; paths contained (Section 7a) |
+| Self-healer | Prototype: five hard-coded file-restore patterns over a simulated build (existence checks, not a real build) |
+| `X-User-Id` identity | **Stub** — not authentication |
+| Jobs | Records only; `POST .../jobs` accepts any type and nothing processes them |
+| Credentials | **Schema only** — no service, API, encryption or vault. The unique constraint includes nullable `project_id`, so PostgreSQL accepts duplicate org-wide rows (verified); to be fixed with the vault |
+| Real authentication, member management, secrets vault | Missing |
+| Rate limiting, request-size limits | Missing |
+| Agent runtime, sandbox, quality, recovery, delivery | Missing — see `docs/ROADMAP.md` |
