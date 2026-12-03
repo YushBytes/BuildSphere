@@ -87,15 +87,41 @@ def _internal_error(action: str, exc: Exception) -> HTTPException:
 def root():
     return {"service": "LaunchPad AI - ML Service", "version": "1.0.0", "status": "running"}
 
+def _database_check() -> str:
+    """'not_configured' | 'ok' | 'error' — a real round trip, not an assumption."""
+    if not settings.database_url:
+        return "not_configured"
+    try:
+        from sqlalchemy import text
+        from src.platform.database import get_engine
+
+        with get_engine().connect() as conn:
+            conn.execute(text("SELECT 1"))
+        return "ok"
+    except Exception:
+        logger.exception("Health check: platform database unreachable")
+        return "error"
+
+
 @app.get("/health")
 def health():
+    """
+    Public liveness/readiness summary. Reports only what is actually
+    checked: whether an LLM API key is configured (no provider call is
+    made) and whether the platform database answers a query. Returns
+    "degraded" when something configured is not working or the LLM key is
+    missing; it never reports a module as working without checking it.
+    """
+    llm_configured = bool(settings.gemini_api_key)
+    database = _database_check()
+    degraded = (not llm_configured) or database == "error"
     return {
-        "status": "healthy", "service": "LaunchPad ML",
-        "modules": {
-            "intent_parser": "online", "figma_classifier": "online",
-            "code_generator": "online", "self_healer": "online",
-            "business_advisor": "online",
-        }
+        "status": "degraded" if degraded else "healthy",
+        "service": "LaunchPad ML",
+        "checks": {
+            "llm_api_key_configured": llm_configured,
+            "database": database,
+        },
     }
 
 @app.post("/parse-intent", dependencies=[Depends(require_api_key)])

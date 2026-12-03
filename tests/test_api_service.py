@@ -33,6 +33,30 @@ def test_health_is_public(client):
     assert r.json()["status"] == "healthy"
 
 
+def test_health_reports_real_checks_not_hardcoded_modules(client):
+    body = client.get("/health").json()
+    assert "modules" not in body
+    assert body["checks"]["llm_api_key_configured"] is True
+    assert body["checks"]["database"] == "ok"  # the test SQLite database answers SELECT 1
+
+
+def test_health_is_degraded_when_database_unreachable(client, monkeypatch):
+    import api as api_module
+    monkeypatch.setattr(api_module, "_database_check", lambda: "error")
+    body = client.get("/health").json()
+    assert body["status"] == "degraded"
+    assert body["checks"]["database"] == "error"
+
+
+def test_health_is_degraded_without_llm_key(client, monkeypatch):
+    import dataclasses
+    import api as api_module
+    monkeypatch.setattr(api_module, "settings", dataclasses.replace(api_module.settings, gemini_api_key=""))
+    body = client.get("/health").json()
+    assert body["status"] == "degraded"
+    assert body["checks"]["llm_api_key_configured"] is False
+
+
 def test_root_is_public(client):
     r = client.get("/")
     assert r.status_code == 200
