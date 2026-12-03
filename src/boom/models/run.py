@@ -27,7 +27,7 @@ class BoomRun(UUIDPKMixin, TimestampMixin, Base):
     (a compare-and-swap UPDATE, see src/boom/repositories/runs.py) —
     this table IS the queue; there is no separate queue table. A stale
     lock (worker crashed mid-stage) is reclaimable after a timeout, which
-    is how crash recovery works — see docs/boom.md "Crash recovery".
+    is how crash recovery works — see docs/architecture/boom-engine.md "Crash recovery".
     """
 
     __tablename__ = "boom_runs"

@@ -28,7 +28,7 @@ router = APIRouter(tags=["platform-boom-runs"])
 
 # The events endpoint streams via bounded polling of the persisted event
 # log (the source of truth) rather than a live pub/sub push — see
-# docs/boom.md "Event stream". Kept short so a client that never
+# docs/architecture/boom-engine.md "Event stream". Kept short so a client that never
 # reconnects can't hold a worker-thread/connection open indefinitely; a
 # client resumes with `?after=<last seq seen>`.
 SSE_POLL_INTERVAL_SECONDS = 0.1

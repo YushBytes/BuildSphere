@@ -4,7 +4,7 @@ either finishes (DONE/FAILED/CANCELLED) or must wait (a stage's retry
 backoff hasn't elapsed yet) — at which point control returns to the
 worker loop so another run can be processed.
 
-Durability / crash-recovery model (see docs/boom.md for the full writeup):
+Durability / crash-recovery model (see docs/architecture/boom-engine.md for the full writeup):
 every state change that matters is committed to the database *before* the
 next external call is made — a stage is marked RUNNING with attempt_count
 already incremented, and committed, before `stage.execute()` runs. If the

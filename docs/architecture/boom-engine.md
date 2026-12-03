@@ -3,7 +3,7 @@
 > Built on the historical `phase-2-boom-engine` branch (the *earlier*
 > development sequence — not roadmap Phase 2) and integrated and hardened
 > in roadmap Phase 1. Roadmap Phase 3 evolves it further; see
-> [`ROADMAP.md`](ROADMAP.md). References below to "Phase 2" mean that
+> [`ROADMAP.md`](../roadmap/ROADMAP.md). References below to "Phase 2" mean that
 > historical branch; "Phase 3" in older text means the future sandbox work.
 
 Boom turns a user's business intent into a durable, observable execution
