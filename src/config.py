@@ -28,6 +28,9 @@ class Settings:
     # LLM provider
     gemini_api_key: str = ""
     gemini_model: str = "gemini-2.5-flash"
+    # Per-request timeout for LLM calls. Without one, a hung provider call
+    # would hold a Boom stage (and its lease heartbeat) forever.
+    llm_request_timeout_seconds: float = 60.0
 
     # API auth
     api_key: str = ""
@@ -74,6 +77,7 @@ def get_settings() -> Settings:
         environment=environment,
         gemini_api_key=os.getenv("GEMINI_API_KEY", ""),
         gemini_model=os.getenv("GEMINI_MODEL", "gemini-2.5-flash"),
+        llm_request_timeout_seconds=float(os.getenv("LLM_REQUEST_TIMEOUT_SECONDS", "60")),
         api_key=os.getenv("API_KEY", ""),
         cors_allowed_origins=_split_csv(
             os.getenv("CORS_ALLOWED_ORIGINS", "http://localhost:3000")
