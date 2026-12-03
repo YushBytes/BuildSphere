@@ -1,0 +1,69 @@
+# Local development stack: PostgreSQL, one-shot migrations, the API and a Boom worker.
+#
+#   cp .env.example .env        # set API_KEY (and GEMINI_API_KEY to use AI features)
+#   docker compose up --build
+#
+# The API listens on http://localhost:8000. ENVIRONMENT defaults to
+# "development" here so the X-User-Id development identity stub works locally;
+# it is NOT production authentication (see docs/security/SECURITY_OVERVIEW.md).
+name: buildsphere
+
+x-app: &app
+  build: .
+  environment: &app-env
+    ENVIRONMENT: ${ENVIRONMENT:-development}
+    DATABASE_URL: postgresql+psycopg2://buildsphere:${POSTGRES_PASSWORD:-buildsphere_dev}@postgres:5432/buildsphere
+    API_KEY: ${API_KEY:?Set API_KEY in .env}
+    GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+    GEMINI_MODEL: ${GEMINI_MODEL:-gemini-2.5-flash}
+    LLM_REQUEST_TIMEOUT_SECONDS: ${LLM_REQUEST_TIMEOUT_SECONDS:-60}
+    CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-http://localhost:3000}
+    WORKSPACE_ROOT: /app/outputs
+  volumes:
+    - workspace:/app/outputs
+
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: buildsphere
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-buildsphere_dev}
+      POSTGRES_DB: buildsphere
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U buildsphere -d buildsphere"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  migrate:
+    <<: *app
+    command: ["alembic", "upgrade", "head"]
+    restart: "no"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  api:
+    <<: *app
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+  worker:
+    <<: *app
+    command: ["python", "-m", "src.boom.workers.worker"]
+    healthcheck:
+      disable: true
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+volumes:
+  pgdata:
+  workspace:
