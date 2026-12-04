@@ -57,7 +57,7 @@ permission limits and orchestrated by Boom.
 | 3 | Boom Engine Hardening and Orchestration | ✅ Completed (deferred items below) |
 | 4 | Agent Runtime | ✅ Completed (deferred items below) |
 | 5 | Project Intelligence | ✅ Completed (deferred items below) |
-| 6 | Assembly Sandbox | Planned |
+| 6 | Assembly Sandbox | ✅ Completed (deferred items below) |
 | 7 | Quality Guardian | Planned |
 | 8 | Recovery Engine | Planned |
 | 9 | Delivery Platform | Planned |
@@ -140,9 +140,9 @@ three built-in agents (Requirements Analyst, Architecture Analyst,
 Engineering Planner); a deterministic fake provider and a Docker Compose
 integration test in CI. ADR-013.
 
-**Constraint kept:** until the Assembly Sandbox (Phase 6) exists, agents
-only analyze and propose — no shell, network, credential or project-file
-access. **Deferred:** persistent project memory, an approval-expiry
+**Constraint kept until Phase 6:** agents only analyzed and proposed — no
+shell, network, credential or project-file access. Phase 6 added mediated
+workspace and sandbox tools; direct host access is still never granted. **Deferred:** persistent project memory, an approval-expiry
 sweeper, streaming.
 
 ### Phase 5 — Project Intelligence ✅
@@ -163,11 +163,26 @@ verified authentication), deep analysis beyond Python, vulnerability
 verdicts and coverage (Quality Guardian), the visual X-Ray client
 (Phase 10).
 
-### Phases 6–12
+### Phase 6 — Assembly Sandbox ✅
 
-- **6 Assembly Sandbox** — container-isolated workspaces with resource
-  limits, built against the sandbox job contract (ADR-011); lifts the
-  Phase 4 constraint.
+Delivered (details and evidence:
+[`../phases/PHASE_6_ASSEMBLY_SANDBOX.md`](../phases/PHASE_6_ASSEMBLY_SANDBOX.md)):
+workspaces copied from immutable snapshots with revision hashes; sandbox
+job contract 1.1; a Docker backend with a `hardened` gVisor profile
+(required in production) and a `standard` runc profile for development,
+both with no network, read-only root, dropped capabilities, a non-root
+user and runtime-enforced CPU, memory, pids, disk and time limits; a
+deterministic fake backend; execution only inside Boom tasks, approved per
+exact operation (spec hash) and fenced; safe result collection into the
+artifact registry; cleanup and orphan reconciliation; tenant-scoped API;
+mediated agent tools. ADR-015.
+
+**Deferred:** network allowlists (egress proxy), previews, dependency
+caches, other runners (Kubernetes, Firecracker), user-supplied images,
+a deployed sandbox worker host, external security assessment.
+
+### Phases 7–12
+
 - **7 Quality Guardian** — real build/lint/type/test/security gates.
 - **8 Recovery Engine** — bounded feedback loop with Quality Guardian
   (the legacy self-healer prototype was retired in Phase 3).
@@ -183,7 +198,7 @@ verdicts and coverage (Quality Guardian), the visual X-Ray client
 | Project Intelligence | `src/project_intel/`, `src/workflows/project_intel*.py` | Implemented (Phase 5); private repositories deferred |
 | Boom Engine | `src/boom/engine/`, `src/boom/planning.py`, `src/boom/specification_intake.py`, `src/workflows/` | Implemented (Phase 3): generic durable task orchestration, approvals, deterministic planning |
 | Agent Runtime | `src/agents/`, `src/workflows/agents*.py`, `src/workflows/agent_tools.py` | Implemented (Phase 4) |
-| Assembly Sandbox | `src/boom/sandbox_contract.py` | Contract only; no runner |
+| Assembly Sandbox | `src/sandbox/`, `src/workflows/sandbox*.py`, `src/boom/sandbox_contract.py` | Implemented (Phase 6); network allowlists and previews deferred |
 | Quality Guardian | — | Not implemented |
 | Recovery Engine | — | Not implemented (legacy self-healer retired in Phase 3) |
 | Delivery Platform | `platform_credentials` table (schema only) | Not implemented |

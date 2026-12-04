@@ -81,3 +81,34 @@ sequenceDiagram
     U->>API: GET snapshots, reports, findings, docs, graph (search, traverse)
     U->>API: POST agent-executions {repository_analyst, analysis_id} (metered, read-only tools)
 ```
+
+## Assembly Sandbox: from a snapshot to a verified build result (Phase 6)
+
+```mermaid
+sequenceDiagram
+    actor U as User (or agent via sandbox.execute)
+    participant API as API
+    participant DB as PostgreSQL
+    participant W as Boom worker (sandbox host)
+    participant BS as Blob store
+    participant RT as Container runtime (gVisor / runc)
+
+    U->>API: POST /sandbox/workspaces {snapshot_id}
+    API->>DB: workspace + file rows (copies of the snapshot manifest)
+    U->>API: POST /sandbox/executions {workspace_revision, image, argv, limits, outputs}
+    API->>API: validate (curated digest image, network none, env allowlist, limits)
+    API->>DB: run sandbox_execution@1 + job (spec, spec_sha256)
+    API-->>U: 202 job
+    W->>BS: prepare: read blobs, re-hash, verify revision, build input tar
+    alt approval required
+        W->>DB: gate waits (SANDBOX_APPROVAL_REQUESTED)
+        U->>API: POST /executions/{id}/approval {decision, spec_sha256} (owner/admin)
+    end
+    W->>W: execute: recompute spec hash, check approval + revision, verify runtime (fail closed), acquire slots
+    W->>RT: volume (input, read-only) + container (no network, read-only root, caps dropped, uid 65534, limits)
+    RT-->>W: bounded result tar on stdout (logs, exit code, out/)
+    W->>RT: kill on deadline/cancel; remove container + volume; verify nothing remains
+    W->>W: collect: safe archive reader, declared outputs only
+    W->>DB: artifacts (logs, outputs, result) with hashes + provenance; events (fenced)
+    U->>API: GET execution, logs, artifacts (hash-verified download)
+```

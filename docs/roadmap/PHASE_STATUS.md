@@ -10,7 +10,7 @@ _Last updated: 2026-12-03._
 | 3 | Boom Engine Hardening and Orchestration | ✅ Completed, with deferred items | [`PHASE_3_BOOM_ENGINE_ORCHESTRATION.md`](../phases/PHASE_3_BOOM_ENGINE_ORCHESTRATION.md) |
 | 4 | Agent Runtime | ✅ Completed, with deferred items | [`PHASE_4_AGENT_RUNTIME.md`](../phases/PHASE_4_AGENT_RUNTIME.md) |
 | 5 | Project Intelligence | ✅ Completed, with deferred items | [`PHASE_5_PROJECT_INTELLIGENCE.md`](../phases/PHASE_5_PROJECT_INTELLIGENCE.md) |
-| 6 | Assembly Sandbox | Not started | — |
+| 6 | Assembly Sandbox | ✅ Completed, with deferred items | [`PHASE_6_ASSEMBLY_SANDBOX.md`](../phases/PHASE_6_ASSEMBLY_SANDBOX.md) |
 | 7 | Quality Guardian | Not started | — |
 | 8 | Recovery Engine | Not started | — |
 | 9 | Delivery Platform | Not started | — |
@@ -18,18 +18,19 @@ _Last updated: 2026-12-03._
 | 11 | End-to-End Integration | Not started | — |
 | 12 | Production Hardening and BuildSphere Bench | Not started | — |
 
-## Latest verification (Phase 5)
+## Latest verification (Phase 6)
 
 | Check | Result |
 |---|---|
-| Test suite, SQLite | 625 passed, 2 skipped (PostgreSQL-only tests) |
-| Test suite, PostgreSQL 16 | 630 passed |
+| Test suite, SQLite | 694 passed, 10 skipped (8 opt-in real-runtime probes, 2 PostgreSQL-only) |
+| Test suite, PostgreSQL 16 | 694 passed, 10 skipped |
 | Alembic | upgrade → check (no drift) → downgrade → upgrade, PostgreSQL 16 and SQLite |
-| Lint / format / types | ruff baseline + strict: pass; format: pass; mypy: no issues (85 files) |
-| Compose integration, fake LLM (Agent Runtime; Project Intelligence archive import) | pass locally; CI `docker` job |
-| Dependency audit, Docker build, compose validation | pip-audit: no known vulnerabilities; image builds; compose valid |
-| Migrations | linear chain of 10 revisions, head `f7a8b9c0d1e2` (Project Intelligence) |
-| GitHub Actions | Recorded in the Phase 5 delivery report |
+| Lint / format / types | ruff baseline + strict: pass; format: pass; mypy: no issues (95 files) |
+| Real-runtime sandbox probes, `standard` profile (runc) | 8 passed locally (Docker Desktop 29.8.0) |
+| Real-runtime sandbox probes, `hardened` profile (gVisor) | CI `sandbox-real` job only (gVisor is not installed locally); result in the Phase 6 delivery report |
+| Compose integration, fake LLM + fake sandbox runtime (Agent Runtime; Project Intelligence; Assembly Sandbox) | pass locally; CI `docker` job |
+| Migrations | linear chain of 11 revisions, head `a8b9c0d1e2f3` (Assembly Sandbox) |
+| GitHub Actions | Recorded in the Phase 6 delivery report |
 
 ## Open items carried forward
 
@@ -41,7 +42,9 @@ _Last updated: 2026-12-03._
 | Per-client rate limiting (spend is budget-bounded; body size limited) | Public exposure |
 | Usage reservation reconciliation sweep (ADR-008) | Long-running operations hygiene |
 | Run cancel/resume restricted by role (any member today) | Multi-user organizations |
-| Sandbox runner (contract only, ADR-011) | Assembly Sandbox (Phase 6); agents cannot modify files or run commands |
+| Sandbox network allowlists (egress proxy), preview servers, dependency caches (ADR-015) | Dependency installation from registries, live previews |
+| Dedicated sandbox worker host with gVisor (deployment) | Production use of the Assembly Sandbox |
+| External security assessment of the sandbox | Exposure to untrusted users |
 | Persistent agent/project memory (deferred, ADR-013) | Cross-execution knowledge |
 | Agent approval expiry sweeper (expiry enforced at decision/resume) | Hygiene |
 | Private GitHub repositories (deferred, ADR-014) | Needs credentials vault + verified auth |
