@@ -31,7 +31,7 @@ flowchart LR
 | System | In the repository | State |
 |---|---|---|
 | 1. BuildSphere Intelligence | `src/intelligence`, `src/llm` | **Implemented (Phases 2–3)**: generation runs asynchronously through Boom, metered per attempt, with hashed snapshots and human approval. See [`intelligence-architecture.md`](intelligence-architecture.md) |
-| 2. Project Intelligence | — | Not started |
+| 2. Project Intelligence | `src/project_intel`, `src/workflows/project_intel*.py` | **Implemented (Phase 5)**: public GitHub and archive import into immutable snapshots, static analysis without execution, architecture reconstruction, risks, Project X-Ray graph. See [`project-intelligence.md`](project-intelligence.md) |
 | 3. Boom Engine | `src/boom`, `src/workflows` | **Implemented (Phase 3)**: generic durable task orchestration (DAGs, leases, fencing, retries, deadlines, cancellation, resume, ordered events) and a deterministic planning workflow. See [`boom-engine.md`](boom-engine.md) |
 | 4. Agent Runtime | `src/agents`, `src/workflows/agents*.py` | **Implemented (Phase 4)**: bounded, metered, approval-gated agents inside Boom tasks. See [`agent-runtime.md`](agent-runtime.md) |
 | 5. Assembly Sandbox | `src/boom/sandbox_contract.py` | Contract only (ADR-011). Nothing is executed |
@@ -46,4 +46,5 @@ Further reading:
 - [`technology-stack.md`](technology-stack.md): technologies and why
 - [`boom-engine.md`](boom-engine.md): Boom Engine design
 - [`agent-runtime.md`](agent-runtime.md): Agent Runtime design
-- [`../decisions/`](../decisions/): architecture decision records (ADR-001 to ADR-013)
+- [`project-intelligence.md`](project-intelligence.md): Project Intelligence design
+- [`../decisions/`](../decisions/): architecture decision records (ADR-001 to ADR-014)

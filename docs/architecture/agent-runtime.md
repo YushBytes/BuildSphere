@@ -100,7 +100,7 @@ There is no reasoning field. The runtime never asks for, stores or shows chain-o
 | `artifacts.read@1` | `artifacts.read` | no | Only artifacts granted at submission, from this project, text/JSON ≤ 32 KiB |
 | `plan.propose_changes@1` | `artifacts.write` | **yes** (mutating) | Writes a `plan_change_proposal` artifact (`applied: false`), keyed by task and content. Never modifies the plan |
 
-`repository.metadata.read` exists for Phase 5 and no tool uses it yet.
+`repository.metadata.read` is used by the Phase 5 repository tools (`repository.get_architecture@1`, `repository.list_findings@1`, `repository.search_graph@1`) and the `repository_analyst@1` agent ([Project Intelligence](project-intelligence.md#agent-integration)).
 
 ## Running tests with the fake provider
 

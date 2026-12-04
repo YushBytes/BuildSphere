@@ -2,7 +2,7 @@
 
 **BuildSphere is an AI-powered software engineering and delivery platform** (formerly *LaunchPad AI*). Its long-term goal is to understand, plan, build, validate, repair and deliver software through controlled, observable engineering workflows. It is not meant to be another prompt-to-code generator.
 
-> **Status: foundation, Intelligence, Boom orchestration and Agent Runtime.** Phases 0–4 of the [roadmap](docs/roadmap/ROADMAP.md) are complete; Phase 5 onward has not started. BuildSphere is **not production-ready**: there is no real end-user authentication and no secrets vault yet (see [Security](docs/security/SECURITY_OVERVIEW.md)).
+> **Status: foundation, Intelligence, Boom orchestration, Agent Runtime and Project Intelligence.** Phases 0–5 of the [roadmap](docs/roadmap/ROADMAP.md) are complete; Phase 6 onward has not started. BuildSphere is **not production-ready**: there is no real end-user authentication and no secrets vault yet (see [Security](docs/security/SECURITY_OVERVIEW.md)).
 
 ## What it does today
 
@@ -14,13 +14,14 @@
 | **LLM usage ledger:** every provider attempt reserved and settled; configurable budgets (org/project/member/run/task) | ✅ Implemented ([ADR-008](docs/decisions/ADR-008-llm-usage-ledger.md)) |
 | **Artifact registry:** content-addressed, hash-verified, tenant-scoped | ✅ Implemented |
 | **Agent Runtime:** versioned agents and tools; tool permissions enforced in code by one central policy; sensitive tool calls wait for **human approval bound to the exact operation and input**; bounded (steps, time, tokens) and metered execution inside Boom tasks | ✅ Implemented ([design](docs/architecture/agent-runtime.md), [API](docs/api/agent-runtime-api.md), [security](docs/security/AGENT_RUNTIME_SECURITY.md)). Agents cannot run code, use the network or modify files |
-| **Built-in agents:** Requirements Analyst, Architecture Analyst, Engineering Planner (analysis and proposals only; the planner's change proposals need approval and never modify the deterministic plan) | ✅ Implemented |
+| **Built-in agents:** Requirements Analyst, Architecture Analyst, Engineering Planner, Repository Analyst (analysis and proposals only; the planner's change proposals need approval and never modify the deterministic plan) | ✅ Implemented |
 | **Fake-provider integration testing:** deterministic offline LLM provider (`LLM_PROVIDER=fake`, refused in production) used by the test suite and a Docker Compose integration test run in CI | ✅ Implemented ([how to run](docs/architecture/agent-runtime.md#running-tests-with-the-fake-provider)) |
 | Original LaunchPad AI endpoints and pipeline | ⛔ Retired in Phase 3; routes return `410` ([ADR-010](docs/decisions/ADR-010-legacy-pipeline-retirement.md)) |
-| Project Intelligence, Assembly Sandbox, Quality Guardian, Recovery Engine, Delivery Platform | ⏳ Not started |
+| **Project Intelligence:** import a public GitHub repository (exact commit) or upload an archive; immutable snapshots; inventory, static analysis (Python AST; JS/TS and SQL heuristic), dependencies, API and database maps, architecture reconstruction, static risk indicators, generated docs and the **Project X-Ray** knowledge graph (search and traversal API), all through Boom and without executing repository code | ✅ Implemented ([design](docs/architecture/project-intelligence.md), [API](docs/api/project-intelligence-api.md), [security](docs/security/PROJECT_INTELLIGENCE_SECURITY.md)). Private repositories deferred |
+| Assembly Sandbox, Quality Guardian, Recovery Engine, Delivery Platform | ⏳ Not started |
 | Frontend / UI | ⏳ None. BuildSphere is API-only today |
 
-**Not implemented (do not assume otherwise):** production authentication (no managed identity provider is chosen; `X-User-Id` is an **unverified development identity stub**), a credentials vault, a sandbox runner, any shell or arbitrary code execution, autonomous code modification, and a frontend. BuildSphere is **not production-ready**.
+**Not implemented (do not assume otherwise):** production authentication (no managed identity provider is chosen; `X-User-Id` is an **unverified development identity stub**), a credentials vault, private repository import, a sandbox runner, any shell or arbitrary code execution (imported repositories are parsed, never run), autonomous code modification, and a frontend. BuildSphere is **not production-ready**.
 
 Architecture overview: [`docs/architecture/overview.md`](docs/architecture/overview.md).
 
@@ -71,6 +72,7 @@ All settings come from the environment (`src/config.py`); `.env.example` lists t
 | `LLM_PRICING`, `LLM_TASK_MAX_TOKENS`, `LLM_RUN_MAX_TOKENS` | Optional model pricing (needed for cost budgets) and per-task/run token caps |
 | `MAX_REQUEST_BYTES` | Request body limit (default 1 MiB) |
 | `AGENT_APPROVAL_TTL_SECONDS` | How long an agent tool-approval request stays decidable (default 86400) |
+| `PI_MAX_*`, `PI_GITHUB_STRATEGY`, `PI_GITHUB_MAX_REQUESTS` | Project Intelligence limits (files, sizes, archives, graph, traversal depth, reports) and GitHub import strategy |
 | `LLM_PROVIDER=fake`, `FAKE_LLM_SCRIPT` | Deterministic offline provider for development/tests; refused in production |
 | `WORKSPACE_ROOT` | Where generated projects are written (contained) |
 
@@ -82,7 +84,7 @@ alembic downgrade -1      # roll back one revision
 alembic check             # verify models and migrations agree
 ```
 
-History (linear; head `e6f7a8b9c0d1`):
+History (linear; head `f7a8b9c0d1e2`):
 
 | Revision | Parent | Phase | Purpose |
 |---|---|---|---|
@@ -95,6 +97,7 @@ History (linear; head `e6f7a8b9c0d1`):
 | `c4d5e6f7a8b9` | `b3c4d5e6f7a8` | 3 | LLM usage ledger and budgets |
 | `d5e6f7a8b9c0` | `c4d5e6f7a8b9` | 3 | Artifact registry |
 | `e6f7a8b9c0d1` | `d5e6f7a8b9c0` | 4 | Agent Runtime (executions, actions, approvals) |
+| `f7a8b9c0d1e2` | `e6f7a8b9c0d1` | 5 | Project Intelligence (snapshots, inventory, analyses, graph, findings) |
 
 ### Using the API
 
@@ -137,11 +140,11 @@ Latest results: [`docs/roadmap/PHASE_STATUS.md`](docs/roadmap/PHASE_STATUS.md).
 
 | Topic | Location |
 |---|---|
-| Architecture | [`overview`](docs/architecture/overview.md), [`Boom Engine`](docs/architecture/boom-engine.md), [`Agent Runtime`](docs/architecture/agent-runtime.md), [`Intelligence`](docs/architecture/intelligence-architecture.md), [all](docs/architecture/) |
-| API | [`Intelligence`](docs/api/intelligence-api.md), [`workflows, runs, usage, artifacts`](docs/api/workflows-api.md), [`Agent Runtime`](docs/api/agent-runtime-api.md), OpenAPI at `/docs` |
-| Decisions | [`docs/decisions/`](docs/decisions/) (ADR-001 to ADR-013) |
-| Security | [`SECURITY_OVERVIEW.md`](docs/security/SECURITY_OVERVIEW.md), [`AGENT_RUNTIME_SECURITY.md`](docs/security/AGENT_RUNTIME_SECURITY.md) |
-| Phase acceptance evidence | [`Phase 3`](docs/phases/PHASE_3_BOOM_ENGINE_ORCHESTRATION.md), [`Phase 4`](docs/phases/PHASE_4_AGENT_RUNTIME.md), [all phases](docs/phases/) |
+| Architecture | [`overview`](docs/architecture/overview.md), [`Boom Engine`](docs/architecture/boom-engine.md), [`Agent Runtime`](docs/architecture/agent-runtime.md), [`Project Intelligence`](docs/architecture/project-intelligence.md), [`Intelligence`](docs/architecture/intelligence-architecture.md), [all](docs/architecture/) |
+| API | [`Intelligence`](docs/api/intelligence-api.md), [`workflows, runs, usage, artifacts`](docs/api/workflows-api.md), [`Agent Runtime`](docs/api/agent-runtime-api.md), [`Project Intelligence`](docs/api/project-intelligence-api.md), OpenAPI at `/docs` |
+| Decisions | [`docs/decisions/`](docs/decisions/) (ADR-001 to ADR-014) |
+| Security | [`SECURITY_OVERVIEW.md`](docs/security/SECURITY_OVERVIEW.md), [`AGENT_RUNTIME_SECURITY.md`](docs/security/AGENT_RUNTIME_SECURITY.md), [`PROJECT_INTELLIGENCE_SECURITY.md`](docs/security/PROJECT_INTELLIGENCE_SECURITY.md) |
+| Phase acceptance evidence | [`Phase 3`](docs/phases/PHASE_3_BOOM_ENGINE_ORCHESTRATION.md), [`Phase 4`](docs/phases/PHASE_4_AGENT_RUNTIME.md), [`Phase 5`](docs/phases/PHASE_5_PROJECT_INTELLIGENCE.md), [all phases](docs/phases/) |
 | Roadmap and status | [`ROADMAP.md`](docs/roadmap/ROADMAP.md) (plan), [`PHASE_STATUS.md`](docs/roadmap/PHASE_STATUS.md) (detailed, evidence-backed status) |
 | Published contracts | [`packages/contracts/`](packages/contracts/) |
 
@@ -156,7 +159,7 @@ Summary; the detailed, evidence-backed status (including all deferred items) is 
 | 2 | BuildSphere Intelligence | ✅ Complete |
 | 3 | Boom Engine Hardening and Orchestration | ✅ Complete, with deferred items ([evidence](docs/phases/PHASE_3_BOOM_ENGINE_ORCHESTRATION.md)) |
 | 4 | Agent Runtime | ✅ Complete, with deferred items ([evidence](docs/phases/PHASE_4_AGENT_RUNTIME.md)) |
-| 5 | Project Intelligence | Not started |
+| 5 | Project Intelligence | ✅ Complete, with deferred items ([evidence](docs/phases/PHASE_5_PROJECT_INTELLIGENCE.md)) |
 | 6 | Assembly Sandbox | Not started |
 | 7 | Quality Guardian | Not started |
 | 8 | Recovery Engine | Not started |

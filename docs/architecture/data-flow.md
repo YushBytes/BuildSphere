@@ -49,3 +49,35 @@ Key properties:
 - **Events.** Each run has a gapless, ordered event stream (`GET /v1/projects/{id}/runs/{run}/events`, resumable with `Last-Event-ID`).
 
 Details: [`boom-engine.md`](boom-engine.md), [`intelligence-architecture.md`](intelligence-architecture.md), [`../api/workflows-api.md`](../api/workflows-api.md).
+
+## Project Intelligence: from a repository to understanding (Phase 5)
+
+```mermaid
+sequenceDiagram
+    actor U as User
+    participant API as API
+    participant DB as PostgreSQL
+    participant W as Boom worker
+    participant GH as api.github.com / codeload.github.com
+    participant BS as Blob store
+
+    alt public GitHub
+        U->>API: POST /repository/imports/github {repository_url, ref?}
+    else archive
+        U->>API: POST /repository/imports/archive (raw .zip/.tar.gz, own size limit)
+        API->>DB: archive artifact
+    end
+    API->>DB: run repository_analysis@1
+    API-->>U: 202 run
+    W->>GH: repository, commit (exact SHA), tarball (one validated redirect)
+    W->>W: read archive in memory (paths, links, sizes, ratio checked); classify files
+    W->>BS: store file contents by sha256 (secret-bearing files never stored)
+    W->>DB: immutable snapshot (manifest hash) + inventory (fenced)
+    loop inventory, static, dependencies, api_db, architecture, risks, graph, report
+        W->>DB: cached for (snapshot, analyzer version)? reuse : compute
+        W->>W: parse only (ast / heuristic regex / manifests); never execute
+        W->>DB: step artifact, findings, graph nodes and edges (fenced)
+    end
+    U->>API: GET snapshots, reports, findings, docs, graph (search, traverse)
+    U->>API: POST agent-executions {repository_analyst, analysis_id} (metered, read-only tools)
+```

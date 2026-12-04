@@ -56,7 +56,7 @@ permission limits and orchestrated by Boom.
 | 2 | BuildSphere Intelligence | ✅ Completed |
 | 3 | Boom Engine Hardening and Orchestration | ✅ Completed (deferred items below) |
 | 4 | Agent Runtime | ✅ Completed (deferred items below) |
-| 5 | Project Intelligence | Planned |
+| 5 | Project Intelligence | ✅ Completed (deferred items below) |
 | 6 | Assembly Sandbox | Planned |
 | 7 | Quality Guardian | Planned |
 | 8 | Recovery Engine | Planned |
@@ -145,10 +145,26 @@ only analyze and propose — no shell, network, credential or project-file
 access. **Deferred:** persistent project memory, an approval-expiry
 sweeper, streaming.
 
-### Phases 5–12
+### Phase 5 — Project Intelligence ✅
 
-- **5 Project Intelligence** — needs GitHub credentials from the vault
-  (Phase 1) and the Agent Runtime.
+Delivered (details and evidence:
+[`../phases/PHASE_5_PROJECT_INTELLIGENCE.md`](../phases/PHASE_5_PROJECT_INTELLIGENCE.md)):
+public GitHub import (exact commit, strict host/redirect allowlist) and
+safe archive upload into immutable, content-addressed snapshots; file
+inventory and language detection; static analysis without executing
+anything (Python AST; JS/TS and SQL heuristic); dependency, API and
+database extraction; evidence-backed architecture reconstruction; static
+risk indicators; the Project X-Ray knowledge graph with search and
+traversal APIs; generated documentation; all through Boom; a read-only,
+evidence-checked repository analyst agent. ADR-014.
+
+**Deferred:** private repositories (need the credentials vault and
+verified authentication), deep analysis beyond Python, vulnerability
+verdicts and coverage (Quality Guardian), the visual X-Ray client
+(Phase 10).
+
+### Phases 6–12
+
 - **6 Assembly Sandbox** — container-isolated workspaces with resource
   limits, built against the sandbox job contract (ADR-011); lifts the
   Phase 4 constraint.
@@ -164,7 +180,7 @@ sweeper, streaming.
 | System | Existing code | State |
 |---|---|---|
 | BuildSphere Intelligence | `src/intelligence/`, `src/llm/` | Implemented (Phases 2–3); runs through Boom; Gemini adapter plus a deterministic fake provider for tests |
-| Project Intelligence | — | Not implemented |
+| Project Intelligence | `src/project_intel/`, `src/workflows/project_intel*.py` | Implemented (Phase 5); private repositories deferred |
 | Boom Engine | `src/boom/engine/`, `src/boom/planning.py`, `src/boom/specification_intake.py`, `src/workflows/` | Implemented (Phase 3): generic durable task orchestration, approvals, deterministic planning |
 | Agent Runtime | `src/agents/`, `src/workflows/agents*.py`, `src/workflows/agent_tools.py` | Implemented (Phase 4) |
 | Assembly Sandbox | `src/boom/sandbox_contract.py` | Contract only; no runner |

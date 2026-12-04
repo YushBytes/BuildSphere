@@ -21,6 +21,7 @@ BuildSphere is **not production-ready**. This page lists the controls that exist
 | Provenance | `explicit` claims need a verbatim user quote; unsupported ones are relabeled `inferred`. This is lexical evidence, not proof | `src/intelligence/provenance.py`, ADR-009 |
 | Provider errors | Normalized to stable codes. Messages carry status only, never keys or bodies | `tests/test_llm_providers.py`, workflow tests |
 | Events | Payloads are scrubbed of secret-like keys and capped at 4 KB | `tests/boom/test_engine.py` |
+| Project Intelligence (Phase 5) | Imported repositories are parsed, never executed; GitHub host/redirect allowlist; archive bomb, traversal and link protection; secret redaction; tenant-scoped snapshots; details in [`PROJECT_INTELLIGENCE_SECURITY.md`](PROJECT_INTELLIGENCE_SECURITY.md) | `tests/project_intel` |
 | Agent Runtime (Phase 4) | Centralized tool policy, operation-bound approvals, fenced writes, metered and bounded execution; details in [`AGENT_RUNTIME_SECURITY.md`](AGENT_RUNTIME_SECURITY.md) | `tests/agents` |
 | Code execution | None. The sandbox job contract is validated but never executed; a test blocks `subprocess`/`docker` imports in `src` | ADR-011, `tests/boom/test_sandbox_contract.py` |
 | Secrets | `.env` is git-ignored and has never been committed in any revision. Keys come only from the environment; CI uses a fake key | History scan, `.gitignore` |
