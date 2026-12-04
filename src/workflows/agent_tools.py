@@ -430,8 +430,183 @@ BUILTIN_TOOLS = (
 )
 
 
+# ── Project Intelligence tools (Phase 5; read-only, permission repository.metadata.read) ──
+# The analysis id comes from the agent's validated task input, never from the model; every query is
+# re-scoped to the execution's project. Tools return structured analysis data only (no raw file
+# contents), so README/comment text cannot reach the model as instructions.
+
+
+def _analysis_for(db: Session, ctx: ToolContext) -> Any:
+    from src.project_intel.models import ProjectAnalysis
+
+    analysis_id = str(ctx.agent.input.get("analysis_id", ""))
+    row = db.get(ProjectAnalysis, analysis_id)
+    if row is None or row.project_id != ctx.agent.project_id or row.organization_id != ctx.agent.organization_id:
+        raise ToolError("ANALYSIS_NOT_FOUND", "The repository analysis is not available to this execution.")
+    if row.status != "ready":
+        raise ToolError("ANALYSIS_NOT_READY", "The repository analysis has not finished.")
+    return row
+
+
+class RepoArchitectureOutput(_Strict):
+    analysis_id: str
+    snapshot_id: str
+    technology_stack: list[dict[str, Any]]
+    components: list[dict[str, Any]]
+    entrypoints: list[dict[str, Any]]
+    highest_fan_in: list[dict[str, Any]]
+    cycles: list[list[str]]
+    endpoints: int
+    tables: list[str]
+    unknowns: dict[str, Any]
+
+
+def repo_architecture(ctx: ToolContext, _: BaseModel) -> RepoArchitectureOutput:
+    db = ctx.session_factory()
+    try:
+        analysis = _analysis_for(db, ctx)
+        row = artifacts.get_for_project(db, ctx.agent.project_id, (analysis.steps or {}).get("architecture", ""))
+        if row is None:
+            raise ToolError("REPORT_NOT_FOUND", "The architecture report is missing.")
+        try:
+            report = json.loads(artifacts.read(db, row).data)
+        except artifacts.ArtifactIntegrityError:
+            raise ToolError("REPORT_INTEGRITY_FAILED", "The architecture report failed verification.") from None
+        return RepoArchitectureOutput(
+            analysis_id=analysis.id,
+            snapshot_id=analysis.snapshot_id,
+            technology_stack=[
+                {"name": s["name"], "role": s["role"], "evidence": [e["path"] for e in s["evidence"][:3]]}
+                for s in report["technology_stack"]
+            ],
+            components=report["components"][:30],
+            entrypoints=[
+                {"kind": e["kind"], "file": e["file"], "line": e.get("line")} for e in report["entrypoints"][:20]
+            ],
+            highest_fan_in=report["coupling"]["highest_fan_in"][:10],
+            cycles=report["coupling"]["cycles"][:10],
+            endpoints=report["api_surface"]["endpoints"],
+            tables=report["database"]["tables"][:100],
+            unknowns={k: v for k, v in report["unknowns"].items() if k != "parse_failures"},
+        )
+    finally:
+        db.close()
+
+
+class FindingsInput(_Strict):
+    severity: Literal["high", "medium", "low", "info"] | None = None
+    limit: int = Field(default=30, ge=1, le=100)
+
+
+class FindingsOutput(_Strict):
+    analysis_id: str
+    findings: list[dict[str, Any]]
+    note: str
+
+
+def repo_findings(ctx: ToolContext, value: BaseModel) -> FindingsOutput:
+    from src.project_intel.models import Finding
+
+    assert isinstance(value, FindingsInput)
+    db = ctx.session_factory()
+    try:
+        analysis = _analysis_for(db, ctx)
+        stmt = select(Finding).where(Finding.analysis_id == analysis.id)
+        if value.severity:
+            stmt = stmt.where(Finding.severity == value.severity)
+        rows = db.execute(stmt.order_by(Finding.severity, Finding.finding_id).limit(value.limit)).scalars()
+        return FindingsOutput(
+            analysis_id=analysis.id,
+            findings=[
+                {
+                    "id": f.finding_id,
+                    "rule": f.rule,
+                    "severity": f.severity,
+                    "confidence": f.confidence,
+                    "title": f.title,
+                    "evidence": [{"path": e.get("path"), "line": e.get("line")} for e in f.evidence[:5]],
+                }
+                for f in rows
+            ],
+            note="Static indicators, not confirmed vulnerabilities.",
+        )
+    finally:
+        db.close()
+
+
+class GraphSearchInput(_Strict):
+    query: Annotated[str, StringConstraints(min_length=1, max_length=200)]
+    kinds: list[
+        Literal["file", "module", "class", "function", "endpoint", "table", "dependency", "component", "directory"]
+    ] = Field(default_factory=list, max_length=9)
+    limit: int = Field(default=25, ge=1, le=100)
+
+
+class GraphSearchOutput(_Strict):
+    analysis_id: str
+    nodes: list[dict[str, Any]]
+    total: int
+
+
+def repo_graph_search(ctx: ToolContext, value: BaseModel) -> GraphSearchOutput:
+    from src.project_intel import graph as pi_graph
+
+    assert isinstance(value, GraphSearchInput)
+    db = ctx.session_factory()
+    try:
+        analysis = _analysis_for(db, ctx)
+        nodes, total = pi_graph.query_nodes(
+            db, analysis.id, kinds=list(value.kinds) or None, search=value.query, limit=value.limit, offset=0
+        )
+        return GraphSearchOutput(
+            analysis_id=analysis.id,
+            total=total,
+            nodes=[
+                {"id": n["id"], "kind": n["kind"], "name": n["name"], "path": n["path"], "line_start": n["line_start"]}
+                for n in nodes
+            ],
+        )
+    finally:
+        db.close()
+
+
+REPOSITORY_TOOLS = (
+    ToolDefinition(
+        "repository.get_architecture",
+        1,
+        "Architecture summary of the repository analysis bound to this execution (stack, components, "
+        "entrypoints, coupling, unknowns).",
+        NoInput,
+        RepoArchitectureOutput,
+        frozenset({Permission.READ_REPOSITORY_METADATA}),
+        repo_architecture,
+        timeout_seconds=10,
+    ),
+    ToolDefinition(
+        "repository.list_findings",
+        1,
+        "Static technical-debt and security indicators with evidence.",
+        FindingsInput,
+        FindingsOutput,
+        frozenset({Permission.READ_REPOSITORY_METADATA}),
+        repo_findings,
+        timeout_seconds=10,
+    ),
+    ToolDefinition(
+        "repository.search_graph",
+        1,
+        "Search the Project X-Ray graph by name or path.",
+        GraphSearchInput,
+        GraphSearchOutput,
+        frozenset({Permission.READ_REPOSITORY_METADATA}),
+        repo_graph_search,
+        timeout_seconds=10,
+    ),
+)
+
+
 def build_tool_registry() -> ToolRegistry:
     registry = ToolRegistry()
-    for tool in BUILTIN_TOOLS:
+    for tool in (*BUILTIN_TOOLS, *REPOSITORY_TOOLS):
         registry.register(tool)
     return registry

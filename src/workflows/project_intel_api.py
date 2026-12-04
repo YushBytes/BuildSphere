@@ -1,0 +1,600 @@
+"""
+Project Intelligence API (Phase 5). Base: /v1/projects/{project_id}/repository
+
+Every route needs the service API key and a platform user (ADR-012:
+`dev_header` is an unverified development stub). Project membership is
+checked on every route; ids from other projects return 404. All expensive
+work runs in Boom (`repository_analysis@1`); these handlers only validate
+input, store the upload and read results.
+"""
+
+import json
+from typing import Any, Literal
+
+from fastapi import APIRouter, Depends, Header, Query, Request, Response
+from fastapi.responses import JSONResponse, PlainTextResponse
+from pydantic import BaseModel, ConfigDict, Field
+from sqlalchemy import func, select
+from sqlalchemy.orm import Session
+
+from src.auth import require_api_key
+from src.boom.engine import Registry
+from src.boom.engine import service as engine
+from src.boom.engine.api import RunRead, TaskSummary, get_registry
+from src.boom.engine.models import Task, WorkflowRun
+from src.config import get_settings
+from src.platform.api.deps import get_authorized_project, get_db
+from src.platform.artifacts import service as artifacts
+from src.platform.models import Project, User
+from src.platform.services.auth import get_current_user
+from src.platform.services.errors import NotFoundError
+from src.project_intel import graph
+from src.project_intel.archive import ArchiveError, detect_format
+from src.project_intel.github import GitHubError, parse_repository_url, validate_ref
+from src.project_intel.models import Finding, ProjectAnalysis, RepositorySnapshot, SnapshotFile
+
+from .project_intel import WORKFLOW
+
+router = APIRouter(
+    prefix="/v1/projects/{project_id}/repository",
+    dependencies=[Depends(require_api_key)],
+    tags=["project-intelligence"],
+)
+IdempotencyKey = Header(default=None, alias="Idempotency-Key", max_length=255)
+REPORTS = {
+    "inventory": "inventory",
+    "dependencies": "dependencies",
+    "api-database": "api_db",
+    "architecture": "architecture",
+    "findings": "risks",
+    "graph-summary": "graph",
+    "docs-index": "report",
+}
+
+
+def _error(status: int, code: str, detail: str) -> JSONResponse:
+    return JSONResponse(status_code=status, content={"code": code, "detail": detail})
+
+
+def _run_view(db: Session, run: WorkflowRun) -> dict[str, Any]:
+    tasks = list(db.query(Task).filter(Task.run_id == run.id).order_by(Task.created_at, Task.key))
+    results = {t.key: t.result or {} for t in tasks}
+    return {
+        **RunRead.model_validate(run).model_dump(mode="json"),
+        "tasks": [TaskSummary.model_validate(t).model_dump(mode="json") for t in tasks],
+        "snapshot_id": results.get("import", {}).get("snapshot_id"),
+        "reused_snapshot": results.get("import", {}).get("reused_snapshot"),
+        "analysis_id": next((r.get("analysis_id") for r in results.values() if r.get("analysis_id")), None),
+    }
+
+
+def _start(
+    db: Session,
+    registry: Registry,
+    project: Project,
+    user: User,
+    run_input: dict[str, Any],
+    key: str | None,
+    response: Response,
+) -> dict[str, Any] | JSONResponse:
+    try:
+        run, created = engine.create_run(
+            db,
+            registry,
+            project_id=project.id,
+            organization_id=project.organization_id,
+            workflow_type=WORKFLOW,
+            run_input=run_input,
+            actor_id=user.id,
+            idempotency_key=key,
+        )
+    except engine.RunConflict as exc:
+        return _error(409, "idempotency_conflict", str(exc))
+    response.status_code = 202 if created else 200
+    return _run_view(db, run)
+
+
+# ── Imports ─────────────────────────────────────────────────────────────────
+
+
+class GitHubImport(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    repository_url: str = Field(min_length=10, max_length=300)
+    ref: str | None = Field(default=None, max_length=200)
+
+
+@router.post("/imports/github", status_code=202)
+def import_github(
+    payload: GitHubImport,
+    response: Response,
+    project: Project = Depends(get_authorized_project),
+    user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+    registry: Registry = Depends(get_registry),
+    idempotency_key: str | None = IdempotencyKey,
+):
+    try:
+        repo = parse_repository_url(payload.repository_url)
+        ref = validate_ref(payload.ref) if payload.ref else None
+    except GitHubError as exc:
+        return _error(422, exc.code.lower(), exc.message)
+    return _start(
+        db,
+        registry,
+        project,
+        user,
+        {"source": "github", "repository_url": repo.url, "ref": ref},
+        idempotency_key,
+        response,
+    )
+
+
+@router.post("/imports/private")
+def import_private(project: Project = Depends(get_authorized_project)):
+    return _error(
+        501,
+        "private_repositories_unavailable",
+        "Private repositories need a credentials vault and verified authentication, which do not exist "
+        "yet. Import a public repository or upload an archive.",
+    )
+
+
+@router.post("/imports/archive", status_code=202)
+async def import_archive(
+    request: Request,
+    response: Response,
+    project: Project = Depends(get_authorized_project),
+    user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+    registry: Registry = Depends(get_registry),
+    idempotency_key: str | None = IdempotencyKey,
+):
+    content_type = request.headers.get("content-type", "").split(";")[0].strip().lower()
+    if content_type not in (
+        "application/zip",
+        "application/gzip",
+        "application/x-gzip",
+        "application/x-tar",
+        "application/octet-stream",
+    ):
+        return _error(
+            415,
+            "unsupported_media_type",
+            "Send the archive as the raw body (application/zip, application/gzip or application/x-tar).",
+        )
+    data = await request.body()  # bounded by MaxBodySizeMiddleware (PI_MAX_ARCHIVE_BYTES)
+    if not data:
+        return _error(422, "empty_archive", "The request body is empty.")
+    if len(data) > get_settings().pi_max_archive_bytes:
+        return _error(413, "payload_too_large", "The archive exceeds the upload limit.")
+    try:
+        fmt = detect_format(data)
+    except ArchiveError as exc:
+        return _error(422, exc.code.lower(), exc.message)
+    row = artifacts.register(
+        db,
+        organization_id=project.organization_id,
+        project_id=project.id,
+        artifact_type="repository_archive",
+        name=f"repository-archive.{fmt}",
+        data=data,
+        media_type="application/zip"
+        if fmt == "zip"
+        else "application/gzip"
+        if fmt == "tar.gz"
+        else "application/x-tar",
+        metadata={"format": fmt},
+        created_by=user.id,
+    )
+    db.commit()
+    return _start(
+        db,
+        registry,
+        project,
+        user,
+        {"source": "archive", "archive_artifact_id": row.id, "archive_sha256": row.sha256},
+        idempotency_key,
+        response,
+    )
+
+
+def _import_run(db: Session, project: Project, run_id: str) -> WorkflowRun:
+    run = db.get(WorkflowRun, run_id)
+    if run is None or run.project_id != project.id or run.workflow_type != WORKFLOW:
+        raise NotFoundError(f"Import {run_id} not found.")
+    return run
+
+
+@router.get("/imports")
+def list_imports(
+    project: Project = Depends(get_authorized_project),
+    db: Session = Depends(get_db),
+    limit: int = Query(50, ge=1, le=200),
+    offset: int = Query(0, ge=0),
+):
+    base = select(WorkflowRun).where(WorkflowRun.project_id == project.id, WorkflowRun.workflow_type == WORKFLOW)
+    total = db.execute(select(func.count()).select_from(base.subquery())).scalar_one()
+    rows = db.execute(base.order_by(WorkflowRun.created_at.desc()).limit(limit).offset(offset)).scalars()
+    return {"items": [_run_view(db, r) for r in rows], "total": total, "limit": limit, "offset": offset}
+
+
+@router.get("/imports/{run_id}")
+def get_import(run_id: str, project: Project = Depends(get_authorized_project), db: Session = Depends(get_db)):
+    return _run_view(db, _import_run(db, project, run_id))
+
+
+@router.post("/imports/{run_id}/cancel")
+def cancel_import(
+    run_id: str,
+    project: Project = Depends(get_authorized_project),
+    user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+    registry: Registry = Depends(get_registry),
+):
+    run = _import_run(db, project, run_id)
+    try:
+        engine.cancel_run(db, registry, run.id, actor=f"user:{user.id}")
+    except engine.InvalidRunState as exc:
+        return _error(409, "invalid_run_state", str(exc))
+    db.expire_all()
+    return _run_view(db, _import_run(db, project, run_id))
+
+
+# ── Snapshots ───────────────────────────────────────────────────────────────
+
+
+def _snapshot(db: Session, project: Project, snapshot_id: str) -> RepositorySnapshot:
+    snap = db.get(RepositorySnapshot, snapshot_id)
+    if snap is None or snap.project_id != project.id:
+        raise NotFoundError(f"Snapshot {snapshot_id} not found.")
+    return snap
+
+
+def _snapshot_view(s: RepositorySnapshot) -> dict[str, Any]:
+    return {
+        "id": s.id,
+        "source_type": s.source_type,
+        "repository_url": s.repository_url,
+        "default_branch": s.default_branch,
+        "ref": s.ref,
+        "commit_sha": s.commit_sha,
+        "manifest_sha256": s.manifest_sha256,
+        "manifest_artifact_id": s.manifest_artifact_id,
+        "archive_sha256": s.archive_sha256,
+        "file_count": s.file_count,
+        "total_bytes": s.total_bytes,
+        "languages": s.languages,
+        "skipped": s.skipped,
+        "status": s.status,
+        "import_run_id": s.import_run_id,
+        "created_at": s.created_at.isoformat(),
+    }
+
+
+@router.get("/snapshots")
+def list_snapshots(
+    project: Project = Depends(get_authorized_project),
+    db: Session = Depends(get_db),
+    limit: int = Query(50, ge=1, le=200),
+    offset: int = Query(0, ge=0),
+):
+    base = select(RepositorySnapshot).where(RepositorySnapshot.project_id == project.id)
+    total = db.execute(select(func.count()).select_from(base.subquery())).scalar_one()
+    rows = db.execute(base.order_by(RepositorySnapshot.created_at.desc()).limit(limit).offset(offset)).scalars()
+    return {"items": [_snapshot_view(s) for s in rows], "total": total, "limit": limit, "offset": offset}
+
+
+@router.get("/snapshots/{snapshot_id}")
+def get_snapshot(snapshot_id: str, project: Project = Depends(get_authorized_project), db: Session = Depends(get_db)):
+    return _snapshot_view(_snapshot(db, project, snapshot_id))
+
+
+@router.get("/snapshots/{snapshot_id}/files")
+def get_files(
+    snapshot_id: str,
+    project: Project = Depends(get_authorized_project),
+    db: Session = Depends(get_db),
+    language: str | None = Query(None, max_length=30),
+    category: str | None = Query(None, max_length=30),
+    path_prefix: str | None = Query(None, max_length=500),
+    limit: int = Query(100, ge=1, le=500),
+    offset: int = Query(0, ge=0),
+):
+    snap = _snapshot(db, project, snapshot_id)
+    stmt = select(SnapshotFile).where(SnapshotFile.snapshot_id == snap.id)
+    if language:
+        stmt = stmt.where(SnapshotFile.language == language)
+    if category:
+        stmt = stmt.where(SnapshotFile.category == category)
+    if path_prefix:
+        stmt = stmt.where(SnapshotFile.path.startswith(path_prefix, autoescape=True))
+    total = db.execute(select(func.count()).select_from(stmt.subquery())).scalar_one()
+    rows = db.execute(stmt.order_by(SnapshotFile.path).limit(limit).offset(offset)).scalars()
+    return {
+        "items": [
+            {
+                "path": f.path,
+                "sha256": f.sha256,
+                "size_bytes": f.size_bytes,
+                "language": f.language,
+                "category": f.category,
+                "line_count": f.line_count,
+                "content_status": f.content_status,
+            }
+            for f in rows
+        ],
+        "total": total,
+        "limit": limit,
+        "offset": offset,
+    }
+
+
+@router.get("/snapshots/{snapshot_id}/analyses")
+def snapshot_analyses(
+    snapshot_id: str, project: Project = Depends(get_authorized_project), db: Session = Depends(get_db)
+):
+    snap = _snapshot(db, project, snapshot_id)
+    rows = db.execute(
+        select(ProjectAnalysis)
+        .where(ProjectAnalysis.snapshot_id == snap.id)
+        .order_by(ProjectAnalysis.created_at.desc())
+    ).scalars()
+    return {"items": [_analysis_view(a) for a in rows]}
+
+
+# ── Analyses and reports ────────────────────────────────────────────────────
+
+
+def _analysis(db: Session, project: Project, analysis_id: str) -> ProjectAnalysis:
+    a = db.get(ProjectAnalysis, analysis_id)
+    if a is None or a.project_id != project.id:
+        raise NotFoundError(f"Analysis {analysis_id} not found.")
+    return a
+
+
+def _analysis_view(a: ProjectAnalysis) -> dict[str, Any]:
+    return {
+        "id": a.id,
+        "snapshot_id": a.snapshot_id,
+        "analyzer_version": a.analyzer_version,
+        "status": a.status,
+        "steps": a.steps,
+        "stats": a.stats,
+        "run_id": a.run_id,
+        "created_at": a.created_at.isoformat(),
+        "completed_at": a.completed_at.isoformat() if a.completed_at else None,
+    }
+
+
+@router.get("/analyses")
+def list_analyses(
+    project: Project = Depends(get_authorized_project),
+    db: Session = Depends(get_db),
+    limit: int = Query(50, ge=1, le=200),
+    offset: int = Query(0, ge=0),
+):
+    base = select(ProjectAnalysis).where(ProjectAnalysis.project_id == project.id)
+    total = db.execute(select(func.count()).select_from(base.subquery())).scalar_one()
+    rows = db.execute(base.order_by(ProjectAnalysis.created_at.desc()).limit(limit).offset(offset)).scalars()
+    return {"items": [_analysis_view(a) for a in rows], "total": total, "limit": limit, "offset": offset}
+
+
+@router.get("/analyses/{analysis_id}")
+def get_analysis(analysis_id: str, project: Project = Depends(get_authorized_project), db: Session = Depends(get_db)):
+    return _analysis_view(_analysis(db, project, analysis_id))
+
+
+def _artifact_json(db: Session, project: Project, artifact_id: str | None) -> Any:
+    row = artifacts.get_for_project(db, project.id, artifact_id) if artifact_id else None
+    if row is None:
+        raise NotFoundError("This report is not available (yet).")
+    try:
+        content = artifacts.read(db, row).data
+    except artifacts.ArtifactIntegrityError:
+        return None
+    return json.loads(content)
+
+
+@router.get("/analyses/{analysis_id}/reports/{kind}")
+def get_report(
+    analysis_id: str,
+    kind: Literal[
+        "inventory", "dependencies", "api-database", "architecture", "findings", "graph-summary", "docs-index"
+    ],
+    project: Project = Depends(get_authorized_project),
+    db: Session = Depends(get_db),
+):
+    a = _analysis(db, project, analysis_id)
+    content = _artifact_json(db, project, (a.steps or {}).get(REPORTS[kind]))
+    if content is None:
+        return _error(409, "artifact_integrity_failed", "The stored report failed integrity verification.")
+    if isinstance(content, dict):
+        content.pop("_module_edges", None)
+    return content
+
+
+@router.get("/analyses/{analysis_id}/findings")
+def get_findings(
+    analysis_id: str,
+    project: Project = Depends(get_authorized_project),
+    db: Session = Depends(get_db),
+    severity: Literal["high", "medium", "low", "info"] | None = None,
+    category: str | None = Query(None, max_length=30),
+    limit: int = Query(100, ge=1, le=500),
+    offset: int = Query(0, ge=0),
+):
+    a = _analysis(db, project, analysis_id)
+    stmt = select(Finding).where(Finding.analysis_id == a.id)
+    if severity:
+        stmt = stmt.where(Finding.severity == severity)
+    if category:
+        stmt = stmt.where(Finding.category == category)
+    total = db.execute(select(func.count()).select_from(stmt.subquery())).scalar_one()
+    rows = db.execute(
+        stmt.order_by(Finding.severity, Finding.rule, Finding.finding_id).limit(limit).offset(offset)
+    ).scalars()
+    return {
+        "items": [
+            {
+                "id": f.finding_id,
+                "rule": f.rule,
+                "category": f.category,
+                "severity": f.severity,
+                "confidence": f.confidence,
+                "title": f.title,
+                "description": f.description,
+                "recommendation": f.recommendation,
+                "evidence": f.evidence,
+                "static_indicator": True,
+            }
+            for f in rows
+        ],
+        "total": total,
+        "limit": limit,
+        "offset": offset,
+        "note": "Static indicators, not confirmed vulnerabilities; secret-like values are redacted.",
+    }
+
+
+@router.get("/analyses/{analysis_id}/docs")
+def list_docs(analysis_id: str, project: Project = Depends(get_authorized_project), db: Session = Depends(get_db)):
+    a = _analysis(db, project, analysis_id)
+    return {
+        "items": [
+            {"name": name, "artifact_id": aid} for name, aid in sorted(((a.stats or {}).get("docs") or {}).items())
+        ]
+    }
+
+
+@router.get("/analyses/{analysis_id}/docs/{name}", response_class=PlainTextResponse)
+def get_doc(
+    analysis_id: str, name: str, project: Project = Depends(get_authorized_project), db: Session = Depends(get_db)
+):
+    a = _analysis(db, project, analysis_id)
+    artifact_id = ((a.stats or {}).get("docs") or {}).get(name)
+    row = artifacts.get_for_project(db, project.id, artifact_id) if artifact_id else None
+    if row is None:
+        raise NotFoundError(f"Document {name} not found.")
+    try:
+        text = artifacts.read(db, row).data.decode("utf-8")
+    except artifacts.ArtifactIntegrityError:
+        return _error(409, "artifact_integrity_failed", "The stored document failed integrity verification.")
+    return PlainTextResponse(
+        text, media_type="text/markdown; charset=utf-8", headers={"X-Content-Type-Options": "nosniff"}
+    )
+
+
+# ── Project X-Ray graph ─────────────────────────────────────────────────────
+
+
+def _ready_analysis(db: Session, project: Project, analysis_id: str) -> ProjectAnalysis:
+    a = _analysis(db, project, analysis_id)
+    if "graph" not in (a.steps or {}):
+        raise NotFoundError("The graph for this analysis is not available yet.")
+    return a
+
+
+def _kinds(value: str | None, allowed: tuple[str, ...]) -> list[str] | None:
+    if not value:
+        return None
+    kinds = [k.strip() for k in value.split(",") if k.strip()]
+    return [k for k in kinds if k in allowed] or ["__none__"]
+
+
+@router.get("/analyses/{analysis_id}/graph")
+def get_graph(
+    analysis_id: str,
+    project: Project = Depends(get_authorized_project),
+    db: Session = Depends(get_db),
+    node_kinds: str | None = Query(None, max_length=300),
+    edge_kinds: str | None = Query(None, max_length=300),
+    limit: int = Query(1000, ge=1, le=5000),
+    offset: int = Query(0, ge=0),
+):
+    a = _ready_analysis(db, project, analysis_id)
+    nodes, total = graph.query_nodes(
+        db, a.id, kinds=_kinds(node_kinds, graph.NODE_KINDS), search=None, limit=limit, offset=offset
+    )
+    ids = {n["id"] for n in nodes}
+    edges = graph.query_edges(
+        db, a.id, kinds=_kinds(edge_kinds, graph.EDGE_KINDS), node_ids=ids, limit=limit * 4, offset=0
+    )
+    return {
+        "schema": "buildsphere.project-xray/1",
+        "analysis_id": a.id,
+        "snapshot_id": a.snapshot_id,
+        "analyzer_version": a.analyzer_version,
+        "nodes": nodes,
+        "edges": edges,
+        "total_nodes": total,
+        "limit": limit,
+        "offset": offset,
+        "statistics": (a.stats or {}).get("graph"),
+    }
+
+
+@router.get("/analyses/{analysis_id}/graph/stats")
+def graph_stats(analysis_id: str, project: Project = Depends(get_authorized_project), db: Session = Depends(get_db)):
+    a = _ready_analysis(db, project, analysis_id)
+    return {"analysis_id": a.id, "snapshot_id": a.snapshot_id, **((a.stats or {}).get("graph") or {})}
+
+
+@router.get("/analyses/{analysis_id}/graph/search")
+def graph_search(
+    analysis_id: str,
+    q: str = Query(min_length=1, max_length=200),
+    kinds: str | None = Query(None, max_length=300),
+    limit: int = Query(50, ge=1, le=500),
+    project: Project = Depends(get_authorized_project),
+    db: Session = Depends(get_db),
+):
+    a = _ready_analysis(db, project, analysis_id)
+    nodes, total = graph.query_nodes(db, a.id, kinds=_kinds(kinds, graph.NODE_KINDS), search=q, limit=limit, offset=0)
+    return {"items": nodes, "total": total}
+
+
+@router.get("/analyses/{analysis_id}/graph/nodes/{node_id}")
+def graph_node(
+    analysis_id: str, node_id: str, project: Project = Depends(get_authorized_project), db: Session = Depends(get_db)
+):
+    a = _ready_analysis(db, project, analysis_id)
+    result = graph.traverse(db, a.id, node_id, depth=1, edge_kinds=None, direction="both", max_nodes=500)
+    if result is None:
+        raise NotFoundError(f"Node {node_id} not found.")
+    root = next(n for n in result["nodes"] if n["id"] == node_id)
+    return {
+        "node": root,
+        "edges": result["edges"],
+        "neighbors": [n for n in result["nodes"] if n["id"] != node_id],
+        "truncated": result["truncated"],
+    }
+
+
+@router.get("/analyses/{analysis_id}/graph/traverse")
+def graph_traverse(
+    analysis_id: str,
+    start: str = Query(min_length=1, max_length=40),
+    depth: int = Query(2, ge=1),
+    direction: Literal["out", "in", "both"] = "out",
+    edge_kinds: str | None = Query(None, max_length=300),
+    max_nodes: int = Query(500, ge=1, le=2000),
+    project: Project = Depends(get_authorized_project),
+    db: Session = Depends(get_db),
+):
+    a = _ready_analysis(db, project, analysis_id)
+    limit = get_settings().pi_max_traversal_depth
+    if depth > limit:
+        return _error(422, "depth_limit_exceeded", f"Maximum traversal depth is {limit}.")
+    result = graph.traverse(
+        db,
+        a.id,
+        start,
+        depth=depth,
+        edge_kinds=_kinds(edge_kinds, graph.EDGE_KINDS),
+        direction=direction,
+        max_nodes=max_nodes,
+    )
+    if result is None:
+        raise NotFoundError(f"Node {start} not found.")
+    return result

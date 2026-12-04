@@ -26,6 +26,12 @@ x-app: &app
         {"action": "tool_call", "tool": "project.get_metadata", "input": {}},
         {"action": "final", "output": {"summary": "Booking and payments are clear; refunds are not.",
           "missing_information": [{"topic": "Refunds", "why_needed": "Billing rules depend on it."}]}}
+      ],
+      "repository_analyst": [
+        {"action": "tool_call", "tool": "repository.get_architecture", "input": {}},
+        {"action": "final", "output": {"summary": "A FastAPI service; start at the ASGI application.",
+          "onboarding": [{"title": "Start at the ASGI app", "detail": "Routes are registered here.",
+                          "evidence": ["app/main.py"]}]}}
       ]}
   volumes:
     - workspace:/app/outputs

@@ -17,7 +17,7 @@ deterministic plan artifact.
 """
 
 from collections.abc import Callable
-from typing import Literal
+from typing import Any, Literal
 
 from sqlalchemy.orm import Session
 
@@ -25,6 +25,7 @@ from src.agents.registry import AgentRegistry
 from src.boom.engine import Registry, TaskSpec, WorkflowDefinition
 from src.platform.database import get_session_factory
 
+from . import project_intel
 from .agents import AgentTaskHandler, agent_execution_workflow, build_agent_registry
 from .intelligence import IntelligenceStep, ProviderFactory, SpecificationApprovalGate, default_provider_factory
 from .planning import PlanFromSnapshot
@@ -92,6 +93,7 @@ def build_registry(
     provider_factory: ProviderFactory = default_provider_factory,
     session_factory: Callable[[], Session] | None = None,
     agent_registry: AgentRegistry | None = None,
+    github_factory: Callable[[], Any] | None = None,
 ) -> Registry:
     def _lazy_session() -> Session:  # resolved per use: importing the app must not need a database
         return get_session_factory()()
@@ -114,4 +116,5 @@ def build_registry(
     registry.register_workflow(engineering_plan())
     registry.register_handler(AgentTaskHandler(agent_registry or build_agent_registry(), provider_factory, sessions))
     registry.register_workflow(agent_execution_workflow())
+    project_intel.register(registry, sessions, github_factory)
     return registry

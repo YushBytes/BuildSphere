@@ -27,6 +27,7 @@ from src.platform.api.router import platform_router
 from src.platform.usage.api import router as usage_router
 from src.workflows.agents_api import router as agents_router
 from src.workflows.api import router as workflows_router
+from src.workflows.project_intel_api import router as project_intel_router
 from src.workflows.agents import build_agent_registry
 from src.workflows.definitions import build_registry
 
@@ -46,7 +47,12 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
-app.add_middleware(MaxBodySizeMiddleware, max_bytes=settings.max_request_bytes)
+app.add_middleware(
+    MaxBodySizeMiddleware,
+    max_bytes=settings.max_request_bytes,
+    # Repository archive uploads (Phase 5) get their own, separately configured limit.
+    overrides=[(r"/v1/projects/[^/]+/repository/imports/archive", settings.pi_max_archive_bytes)],
+)
 
 # Handlers and workflows the run API and brief/planning endpoints resolve against.
 app.state.agent_registry = build_agent_registry()
@@ -61,6 +67,7 @@ app.include_router(usage_router)
 app.include_router(artifacts_router)
 app.include_router(workflows_router)
 app.include_router(agents_router)
+app.include_router(project_intel_router)
 app.include_router(legacy_ai_router())
 
 
