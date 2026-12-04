@@ -22,6 +22,20 @@ def _flag(value: str) -> bool:
     return value.strip().lower() in ("1", "true", "yes")
 
 
+def _choice(name: str, default: str, allowed: tuple[str, ...]) -> str:
+    value = os.getenv(name, default).strip().lower()
+    if value not in allowed:
+        raise ValueError(f"{name} must be one of {allowed}")
+    return value
+
+
+def _positive(name: str, default: int) -> int:
+    value = int(os.getenv(name, str(default)))
+    if value <= 0:
+        raise ValueError(f"{name} must be a positive integer")
+    return value
+
+
 def _llm_provider(environment: str) -> str:
     provider = os.getenv("LLM_PROVIDER", "gemini").strip().lower()
     if provider == "fake" and environment.lower() == "production":
@@ -113,6 +127,22 @@ class Settings:
     agent_approval_ttl_seconds: int = 86_400
     # Deterministic fake LLM script (JSON), only with LLM_PROVIDER=fake outside production.
     fake_llm_script: str = ""
+    # Project Intelligence limits (Phase 5, ADR-014). All configurable; none may be "unlimited".
+    pi_max_files: int = 5000
+    pi_max_file_bytes: int = 512 * 1024
+    pi_max_snapshot_bytes: int = 50 * 1024 * 1024
+    pi_max_archive_bytes: int = 10 * 1024 * 1024
+    pi_max_archive_entries: int = 10_000
+    pi_max_uncompressed_bytes: int = 100 * 1024 * 1024
+    pi_max_compression_ratio: int = 100
+    pi_max_graph_nodes: int = 20_000
+    pi_max_graph_edges: int = 60_000
+    pi_max_traversal_depth: int = 4
+    pi_max_report_bytes: int = 5 * 1024 * 1024
+    pi_github_max_requests: int = 300
+    pi_github_timeout_seconds: float = 20.0
+    # tarball: one archive download per import (default); api: tree + one request per file (small repos)
+    pi_github_strategy: str = "tarball"
 
     @property
     def is_production(self) -> bool:
@@ -151,6 +181,20 @@ def get_settings() -> Settings:
         auth_mode=_auth_mode(),
         agent_approval_ttl_seconds=max(60, int(os.getenv("AGENT_APPROVAL_TTL_SECONDS", "86400"))),
         fake_llm_script=os.getenv("FAKE_LLM_SCRIPT", ""),
+        pi_max_files=_positive("PI_MAX_FILES", 5000),
+        pi_max_file_bytes=_positive("PI_MAX_FILE_BYTES", 512 * 1024),
+        pi_max_snapshot_bytes=_positive("PI_MAX_SNAPSHOT_BYTES", 50 * 1024 * 1024),
+        pi_max_archive_bytes=_positive("PI_MAX_ARCHIVE_BYTES", 10 * 1024 * 1024),
+        pi_max_archive_entries=_positive("PI_MAX_ARCHIVE_ENTRIES", 10_000),
+        pi_max_uncompressed_bytes=_positive("PI_MAX_UNCOMPRESSED_BYTES", 100 * 1024 * 1024),
+        pi_max_compression_ratio=_positive("PI_MAX_COMPRESSION_RATIO", 100),
+        pi_max_graph_nodes=_positive("PI_MAX_GRAPH_NODES", 20_000),
+        pi_max_graph_edges=_positive("PI_MAX_GRAPH_EDGES", 60_000),
+        pi_max_traversal_depth=_positive("PI_MAX_TRAVERSAL_DEPTH", 4),
+        pi_max_report_bytes=_positive("PI_MAX_REPORT_BYTES", 5 * 1024 * 1024),
+        pi_github_max_requests=_positive("PI_GITHUB_MAX_REQUESTS", 300),
+        pi_github_timeout_seconds=float(os.getenv("PI_GITHUB_TIMEOUT_SECONDS", "20")),
+        pi_github_strategy=_choice("PI_GITHUB_STRATEGY", "tarball", ("tarball", "api")),
         allow_dev_identity_header=os.getenv(
             "ALLOW_DEV_IDENTITY_HEADER", dev_header_default
         ).strip().lower() in ("1", "true", "yes"),

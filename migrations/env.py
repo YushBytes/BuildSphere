@@ -17,6 +17,7 @@ import src.boom.engine.models  # noqa: F401 — Boom task engine tables (Phase 3
 import src.platform.usage.models  # noqa: F401 — usage ledger and budgets (Phase 3)
 import src.platform.artifacts.models  # noqa: F401 — artifact registry (Phase 3)
 import src.agents.models  # noqa: F401 — Agent Runtime (Phase 4)
+import src.project_intel.models  # noqa: F401 — Project Intelligence (Phase 5)
 
 # this is the Alembic Config object, which provides
 # access to the values within the .ini file in use.
