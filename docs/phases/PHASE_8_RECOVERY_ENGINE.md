@@ -54,7 +54,7 @@ Decision: [ADR-017](../decisions/ADR-017-recovery-engine.md). Design: [`recovery
 | Metered agents | ✅ | ledger assertions; compose budget enforcement |
 | Multi-tenant security | ✅ | `test_tenant_isolation`, `test_agents_cannot_read_another_projects_case` |
 | PostgreSQL and SQLite migrations | ✅ | round trip with `alembic check`, both engines |
-| Real gVisor integration | see Test evidence | CI `sandbox-real` |
+| Real gVisor integration | ✅ (CI runner) | CI `sandbox-real`: 2 recovery tests passed under gVisor `release-20261130.0` |
 
 ## Test evidence
 
@@ -69,9 +69,16 @@ Decision: [ADR-017](../decisions/ADR-017-recovery-engine.md). Design: [`recovery
 | Compose smoke (agents, project intelligence, sandbox, quality, **recovery**) | All five PASS (PostgreSQL + worker, fake LLM + fake runtime, empty env file, budget enforced) |
 | ruff baseline, strict, format; mypy (136 files) | Clean |
 
-### GitHub Actions
+### GitHub Actions (run 47410430575, commit `d8f7fbd`, all jobs green on the first run)
 
-Recorded after the push (see [PHASE_STATUS](../roadmap/PHASE_STATUS.md)).
+| Job | Result |
+|---|---|
+| Tests | PostgreSQL 16: 842 passed, 14 skipped (including the PostgreSQL-integration tests); SQLite: 837 passed, 16 skipped. The symlink-escape test runs on Linux CI |
+| Lint, types, dependency audit | ruff baseline and strict pass; 200 files formatted; mypy: no issues in 136 files; pip-audit: no known vulnerabilities |
+| Docker image build + compose integration | `PASS` for agent runtime, project intelligence, assembly sandbox, quality guardian and **recovery engine** |
+| Real runtime (**hardened** profile) | gVisor `runsc release-20261130.0`: sandbox probes 9 passed, Quality Guardian 3 passed, **Recovery Engine 2 passed**: real ruff F401 finding → deterministic proposal → approval → patch harness in gVisor → hash-verified new revision → real Quality Guardian verification → **VERIFIED**; real syntax-error repair verified the same way |
+
+This is evidence from a CI runner, not an independent security assessment.
 
 ## Deferred (not implemented)
 

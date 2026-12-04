@@ -27,10 +27,10 @@ _Last updated: 2026-12-05._
 | Alembic | upgrade → check (no drift) → downgrade → upgrade, PostgreSQL 16 and SQLite |
 | Lint / format / types | ruff baseline + strict: pass; format: pass; mypy: no issues (136 files) |
 | Real runtime, `standard` profile (runc) | Recovery real tests: 2 passed with the digest-pinned tool image (deterministic F401 repair ends VERIFIED on real evidence) |
-| Real runtime, `hardened` profile (gVisor) | CI `sandbox-real` job only; result recorded below after the push |
+| Real runtime, `hardened` profile (gVisor) | CI `sandbox-real` (gVisor `release-20261130.0`): sandbox 9, quality 3, recovery 2 passed; not run locally |
 | Compose integration (Agent Runtime; Project Intelligence; Assembly Sandbox; Quality Guardian; Recovery Engine) | all five pass locally; CI `docker` job |
 | Migrations | linear chain of 13 revisions, head `c0d1e2f3a4b5` (Recovery Engine) |
-| GitHub Actions | Recorded after the push |
+| GitHub Actions | Run 47410430575 on `d8f7fbd`: all four jobs green; PostgreSQL 842 passed / 14 skipped, SQLite 837 passed / 16 skipped (details in [`PHASE_8`](../phases/PHASE_8_RECOVERY_ENGINE.md#test-evidence)) |
 
 ## Open items carried forward
 

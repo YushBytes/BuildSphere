@@ -2,7 +2,7 @@
 
 **Scope:** diagnosing and repairing untrusted project code. Design: [recovery-engine.md](../architecture/recovery-engine.md), [ADR-017](../decisions/ADR-017-recovery-engine.md). Execution isolation is the Assembly Sandbox's ([ASSEMBLY_SANDBOX_SECURITY.md](ASSEMBLY_SANDBOX_SECURITY.md)); verification is Quality Guardian's ([QUALITY_GUARDIAN_SECURITY.md](QUALITY_GUARDIAN_SECURITY.md)).
 
-> **Honest status.** The Recovery Engine is not an autonomous production repair system. Every repair needs a human owner/admin approval of an exact proposal; HIGH-risk repairs need an explicit acknowledgement; PROHIBITED repairs are refused. Real-runtime evidence comes from a CI runner with gVisor (see [PHASE_8](../phases/PHASE_8_RECOVERY_ENGINE.md#test-evidence)), not a production host. No external assessment has been done.
+> **Honest status.** The Recovery Engine is not an autonomous production repair system. Every repair needs a human owner/admin approval of an exact proposal; HIGH-risk repairs need an explicit acknowledgement; PROHIBITED repairs are refused. Real-runtime evidence: both recovery real-runtime tests passed under gVisor `release-20261130.0` in CI run 47410430575 (see [PHASE_8](../phases/PHASE_8_RECOVERY_ENGINE.md#test-evidence)); that is a CI runner, not a production host. No external assessment has been done.
 
 ## Controls
 
