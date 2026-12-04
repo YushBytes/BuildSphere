@@ -35,6 +35,21 @@ x-app: &app
         {"action": "final", "output": {"summary": "A FastAPI service; start at the ASGI application.",
           "onboarding": [{"title": "Start at the ASGI app", "detail": "Routes are registered here.",
                           "evidence": ["app/main.py"]}]}}
+      ],
+      "root_cause_analyst": [
+        {"action": "tool_call", "tool": "recovery.read_file", "input": {"path": "app/calc.py"}},
+        {"action": "final", "output": {"summary": "evaluate() passes input to eval().",
+          "hypotheses": [{"statement": "Untrusted input reaches eval() in evaluate().", "confidence": "medium",
+                          "evidence": ["app/calc.py"]}]}}
+      ],
+      "repair_planner": [
+        {"action": "tool_call", "tool": "recovery.read_file", "input": {"path": "app/calc.py"}},
+        {"action": "final", "output": {"summary": "Parse numbers instead of evaluating code.",
+          "edits": [{"path": "app/calc.py", "op": "modify", "reason": "remove dynamic code execution",
+                     "hunks": [{"start_line": 2, "old_lines": ["    return eval(expr)"],
+                                "new_lines": ["    return float(expr)"]}]}],
+          "expected_outcome": "The SAST dynamic-execution finding disappears.",
+          "side_effects": ["evaluate() accepts numbers only"]}}
       ]}
   volumes:
     - workspace:/app/outputs
