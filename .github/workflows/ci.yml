@@ -15,7 +15,7 @@ concurrency:
 env:
   # No real LLM key in CI: tests use deterministic fakes and conftest forces a fake key.
   GEMINI_API_KEY: ci-fake-key
-  NEW_CODE: src/intelligence src/llm src/boom/engine src/boom/specification_intake.py src/boom/planning.py src/boom/sandbox_contract.py src/platform/identity.py src/platform/services/auth.py src/workflows src/agents src/project_intel src/platform/usage src/platform/artifacts src/platform/workspace.py src/platform/api/limits.py src/platform/api/retired.py tests/intelligence tests/boom tests/usage tests/artifacts tests/workflows tests/agents tests/project_intel tests/workflow_support.py tests/test_llm_providers.py tests/test_api_service.py tests/test_path_containment.py tests/test_identity.py scripts
+  NEW_CODE: src/intelligence src/llm src/boom/engine src/boom/specification_intake.py src/boom/planning.py src/boom/sandbox_contract.py src/platform/identity.py src/platform/services/auth.py src/workflows src/agents src/project_intel src/sandbox src/platform/usage src/platform/artifacts src/platform/workspace.py src/platform/api/limits.py src/platform/api/retired.py tests/intelligence tests/boom tests/usage tests/artifacts tests/workflows tests/agents tests/project_intel tests/sandbox tests/workflow_support.py tests/test_llm_providers.py tests/test_api_service.py tests/test_path_containment.py tests/test_identity.py scripts
 
 jobs:
   quality:
@@ -96,8 +96,38 @@ jobs:
       - name: Test suite on SQLite
         run: pytest -q -rs
 
+  sandbox-real:
+    name: Assembly Sandbox real-runtime probes (gVisor runsc, hardened profile)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - name: Install
+        run: pip install -e ".[dev]"
+      - name: Install gVisor (runsc) and register it with Docker
+        run: |
+          curl -fsSL https://gvisor.dev/archive.key | sudo gpg --dearmor -o /usr/share/keyrings/gvisor-archive-keyring.gpg
+          echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/gvisor-archive-keyring.gpg] https://storage.googleapis.com/gvisor/releases release main" | sudo tee /etc/apt/sources.list.d/gvisor.list
+          sudo apt-get update -q && sudo apt-get install -y -q runsc
+          sudo runsc install
+          sudo systemctl restart docker
+          docker info --format '{{json .Runtimes}}' | grep -q runsc
+          runsc --version
+      - name: Pre-pull the curated image by digest (the backend never pulls)
+        run: docker pull "$(python -c 'from src.config import DEFAULT_SANDBOX_IMAGES as i; print(i["python-3.12"])')"
+      - name: Real-runtime security probes and end-to-end execution (hardened)
+        env:
+          BUILDSPHERE_SANDBOX_REAL: "1"
+          BUILDSPHERE_SANDBOX_PROFILE: hardened
+        run: pytest -q -rs tests/sandbox/test_docker_real.py
+
   docker:
-    name: Docker image build + compose integration (agents, project intelligence; fake LLM)
+    name: Docker image build + compose integration (agents, project intelligence, sandbox; fake LLM + fake runtime)
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -108,12 +138,13 @@ jobs:
         env:
           API_KEY: ci-placeholder
         run: docker compose config -q
-      - name: Agent runtime + project intelligence integration on docker compose (fake provider, no keys)
+      - name: Agent runtime + project intelligence + sandbox integration on docker compose (fake provider/runtime, no keys)
         run: |
           : > /tmp/empty.env
           docker compose -f docker-compose.agent-smoke.yml -p bs-agent-smoke --env-file /tmp/empty.env up -d --build
           python3 scripts/compose_agent_smoke.py --base-url http://127.0.0.1:18000
           python3 scripts/compose_project_intel_smoke.py --base-url http://127.0.0.1:18000
+          python3 scripts/compose_sandbox_smoke.py --base-url http://127.0.0.1:18000
       - name: Compose logs on failure
         if: failure()
         run: docker compose -f docker-compose.agent-smoke.yml -p bs-agent-smoke --env-file /tmp/empty.env logs --no-color | tail -200

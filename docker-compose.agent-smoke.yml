@@ -1,6 +1,8 @@
-# Agent Runtime integration test stack (Phase 4): the real image, PostgreSQL,
-# migrations, API and Boom worker, with the DETERMINISTIC FAKE LLM provider.
-# No provider key is used and no network call to any LLM is possible.
+# Agent Runtime integration test stack (Phase 4-6): the real image, PostgreSQL,
+# migrations, API and Boom worker, with the DETERMINISTIC FAKE LLM provider and
+# the DETERMINISTIC FAKE sandbox backend (Phase 6; it never starts a process).
+# No provider key is used and no network call to any LLM is possible. No Docker
+# socket is mounted anywhere: real sandbox execution is never possible here.
 #
 #   docker compose -f docker-compose.agent-smoke.yml -p bs-agent-smoke --env-file <empty file> up -d --build
 #   python scripts/compose_agent_smoke.py --base-url http://127.0.0.1:18000
@@ -21,6 +23,7 @@ x-app: &app
     GEMINI_API_KEY: ""
     LLM_BUDGET_POLICY: enforce
     WORKSPACE_ROOT: /app/outputs
+    SANDBOX_BACKEND: fake
     FAKE_LLM_SCRIPT: >-
       {"requirements_analyst": [
         {"action": "tool_call", "tool": "project.get_metadata", "input": {}},
