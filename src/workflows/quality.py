@@ -204,8 +204,13 @@ def create_quality_run(
     req: QualityRunRequest,
     actor_id: str | None,
     idempotency_key: str | None = None,
+    delegation: dict[str, Any] | None = None,
 ) -> tuple[QualityRun, bool]:
-    """Freezes the input, resolves the profile and creates the Boom run (asynchronous verification)."""
+    """
+    Freezes the input, resolves the profile and creates the Boom run (asynchronous verification).
+    `delegation` (Recovery Engine): an approval a person already gave for this exact verification (revision,
+    profile, curated harness hashes); the plan is pre-approved only if it matches it exactly.
+    """
     profile = profiles.get_profile(req.profile, req.profile_version)
     if idempotency_key:
         prior = db.execute(
@@ -272,6 +277,7 @@ def create_quality_run(
         plan={},
         requires_approval=False,
         approval_reasons=[],
+        approval_delegation=delegation,
         environment={
             "sandbox_backend": s.sandbox_backend,
             "runtime_profile": "fake" if s.sandbox_backend == "fake" else s.sandbox_isolation,
@@ -493,6 +499,15 @@ class InitHandler(_Handler):
             ctx.db.rollback()
             self._block(ctx, q.id, exc.code, exc.message)
             raise TaskFailure(exc.code, exc.message, retryable=False) from None
+        ws = ctx.db.get(SandboxWorkspace, q.verification_workspace_id)
+        assert ws is not None
+        manifest = canonical_bytes(
+            {
+                "schema": "buildsphere.workspace-manifest/1",
+                "revision_sha256": q.revision_sha256,
+                "files": [[f.path, f.sha256, f.size_bytes] for f in workspaces.files_of(ctx.db, ws)],
+            }
+        )
         ctx.db.rollback()
 
         def write(session: Session) -> None:
@@ -500,6 +515,39 @@ class InitHandler(_Handler):
             assert row is not None
             if row.status == "queued":
                 row.status, row.started_at = "running", _now()
+            have = session.execute(
+                select(QualityEvidence.id).where(
+                    QualityEvidence.quality_run_id == q.id, QualityEvidence.kind == "input_manifest"
+                )
+            ).first()
+            if have is None:  # the verified input, so later steps (Recovery Engine) can rebuild it exactly
+                art = artifacts.register(
+                    session,
+                    organization_id=q.organization_id,
+                    project_id=q.project_id,
+                    artifact_type="quality_input_manifest",
+                    name=f"quality-input-{q.id[:8]}.json",
+                    data=manifest,
+                    media_type="application/json",
+                    run_id=ctx.run_id,
+                    task_id=ctx.task_id,
+                    attempt_number=ctx.attempt_number,
+                    metadata={"quality_run_id": q.id, "revision_sha256": q.revision_sha256},
+                    created_by=q.created_by,
+                )
+                session.add(
+                    QualityEvidence(
+                        quality_run_id=q.id,
+                        project_id=q.project_id,
+                        check_id=None,
+                        kind="input_manifest",
+                        artifact_id=art.id,
+                        sha256=art.sha256,
+                        description="verified input manifest (path, sha256, size)",
+                        metadata_json={"revision_sha256": q.revision_sha256},
+                        created_at=_now(),
+                    )
+                )
             row.input_identity = {
                 **row.input_identity,
                 "verified_files": len(view.files),
@@ -593,7 +641,11 @@ class PlanHandler(_Handler):
                 )
             row.plan, row.plan_sha256 = doc, doc["plan_sha256"]
             row.requires_approval, row.approval_reasons = bool(reasons), reasons
-            if reasons:
+            delegated = delegation_matches(row, doc) if reasons else None
+            if delegated:
+                row.approved_plan_sha256, row.approved_at = doc["plan_sha256"], now
+                row.approved_by, row.approval_source = delegated.get("approved_by"), delegated["source"]
+            elif reasons:
                 row.status = "awaiting_approval"
             _emit(
                 session,
@@ -606,7 +658,14 @@ class PlanHandler(_Handler):
                     "checks": {k: v["status"] for k, v in doc["checks"].items()},
                 },
             )
-            if reasons:
+            if delegated:
+                _emit(
+                    session,
+                    ctx,
+                    "QUALITY_APPROVAL_DELEGATED",
+                    {"quality_run_id": q.id, "plan_sha256": doc["plan_sha256"], "source": delegated["source"]},
+                )
+            elif reasons:
                 _emit(
                     session,
                     ctx,
@@ -633,6 +692,24 @@ class PlanHandler(_Handler):
             },
             output=mig["details"],
         )
+
+
+def delegation_matches(row: QualityRun, plan_doc: dict[str, Any]) -> dict[str, Any] | None:
+    """
+    A delegated approval covers this plan only when the run verifies exactly the approved revision with the
+    approved profile, and every planned execution uses a curated harness whose hash was approved.
+    """
+    d = row.approval_delegation
+    if not d:
+        return None
+    harnesses = set(d.get("harness_sha256") or [])
+    ok = (
+        d.get("revision_sha256") == row.revision_sha256
+        and d.get("profile_key") == f"{row.profile_id}@{row.profile_version}"
+        and all(e["harness"]["sha256"] in harnesses for e in plan_doc.get("executions", []))
+        and bool(d.get("source"))
+    )
+    return d if ok else None
 
 
 def _request(r: dict[str, Any]) -> sandbox.ExecutionRequest:

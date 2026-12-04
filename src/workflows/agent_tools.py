@@ -608,8 +608,9 @@ REPOSITORY_TOOLS = (
 def build_tool_registry() -> ToolRegistry:
     registry = ToolRegistry()
     from .quality_tools import QUALITY_TOOLS
+    from .recovery_tools import RECOVERY_TOOLS
     from .sandbox_tools import SANDBOX_TOOLS
 
-    for tool in (*BUILTIN_TOOLS, *REPOSITORY_TOOLS, *SANDBOX_TOOLS, *QUALITY_TOOLS):
+    for tool in (*BUILTIN_TOOLS, *REPOSITORY_TOOLS, *SANDBOX_TOOLS, *QUALITY_TOOLS, *RECOVERY_TOOLS):
         registry.register(tool)
     return registry

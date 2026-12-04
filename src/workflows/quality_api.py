@@ -91,6 +91,7 @@ def _run_view(db: Session, q: QualityRun, *, tasks: bool = True) -> dict[str, An
         "approval_reasons": q.approval_reasons,
         "approved": (q.approved_plan_sha256 == q.plan_sha256) if q.requires_approval else None,
         "approved_by": q.approved_by,
+        "approval_source": q.approval_source,
         "gate_outcome": q.gate_outcome,
         "check_status_counts": counts,
         "environment": q.environment,
