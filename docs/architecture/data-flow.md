@@ -112,3 +112,28 @@ sequenceDiagram
     W->>DB: artifacts (logs, outputs, result) with hashes + provenance; events (fenced)
     U->>API: GET execution, logs, artifacts (hash-verified download)
 ```
+
+## Quality Guardian: from a frozen input to a gate decision (Phase 7)
+
+```mermaid
+sequenceDiagram
+    actor U as User
+    participant API as API
+    participant DB as PostgreSQL
+    participant W as Boom worker
+    participant SB as Assembly Sandbox (sandbox_execution@1)
+
+    U->>API: POST /quality/runs {snapshot_id | workspace_id + revision, profile}
+    API->>DB: private verification workspace (frozen copy) + quality run + quality_verification@1
+    W->>W: init: re-hash every blob, verify revision (else BLOCKED)
+    W->>DB: plan: checks + exact sandbox requests + plan_sha256 (QUALITY_PLAN_CREATED)
+    W->>W: static families (secrets, SAST, dependencies, API, migrations graph, architecture, a11y): no execution
+    alt plan executes code
+        U->>API: POST /runs/{id}/approval {plan_sha256} (owner/admin)
+    end
+    W->>SB: build/tests/lint/migrations: create_execution(..., approval_source=quality_plan) then suspend
+    SB-->>W: run finished -> post-commit hook -> release_suspended
+    W->>DB: parse harness reports (JUnit, ruff, mypy, Alembic) -> checks, findings, evidence (fenced)
+    W->>DB: evidence (lifecycle states) -> gate (FAIL > BLOCKED > INCOMPLETE > N/A > PASS) -> reports (artifacts) -> cleanup
+    U->>API: GET checks, findings, gate, report; PUT waivers (admin, audited); GET compare
+```

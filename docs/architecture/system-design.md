@@ -25,13 +25,15 @@ src/
   agents/            Agent Runtime (Phase 4)
   project_intel/     Project Intelligence domain: ingestion, analysis, knowledge graph (Phase 5)
   sandbox/           Assembly Sandbox: workspaces, policy, runtime backends (Docker, fake), reconciliation (Phase 6)
+  quality/           Quality Guardian: profiles, planning, harnesses, static checks, result parsing, gate, reports (Phase 7)
   workflows/         composition: Boom workflows, handlers, async APIs, agent tools, worker CLI
 ```
 
 Rules:
 
 - **Routes stay thin.** Business logic lives in services, and SQL lives in repositories.
-- **Composition happens only in `src/workflows/`.** Boom, Intelligence, the Agent Runtime and Project Intelligence do not import each other's internals.
+- **Composition happens only in `src/workflows/`.** Boom, Intelligence, the Agent Runtime, Project Intelligence, the Assembly Sandbox and Quality Guardian do not import each other's internals (Quality Guardian's domain package reuses Project Intelligence analyzers and sandbox workspaces; it reaches execution only through `src/workflows/sandbox.create_execution`).
+- **Boom run-finished hooks** (`Registry.add_run_finished_hook`, ADR-016) let a workflow schedule post-commit work when another run ends; hooks never write inside the engine transaction.
 - **Only `contracts/` crosses the Intelligence → Boom boundary.** Intelligence never imports Boom, and contracts import neither persistence nor services. Enforced by tests.
 - **Providers only through `src/llm`.** No business module imports an SDK.
 
@@ -54,7 +56,7 @@ See [`../security/SECURITY_OVERVIEW.md`](../security/SECURITY_OVERVIEW.md) for t
   `e90bd74c3729` (platform) → `c4f2a8d91b3e` (legacy Boom) → `5b8e1d2f9a40` (Boom fix) → `7c3d9e4a1f20`
   (Intelligence) → `9b2e5d7c3a10` (trust/approvals) → `b3c4d5e6f7a8` (task engine) → `c4d5e6f7a8b9` (usage
   ledger) → `d5e6f7a8b9c0` (artifacts) → `e6f7a8b9c0d1` (Agent Runtime) → `f7a8b9c0d1e2` (Project Intelligence) → `a8b9c0d1e2f3`
-  (Assembly Sandbox).
+  (Assembly Sandbox) → `b9c0d1e2f3a4` (Quality Guardian).
 - Every revision is verified with upgrade → `alembic check` (no drift) → downgrade → upgrade. A dedicated test builds the schema **with Alembic** and round-trips every enum and Intelligence table through the ORM.
 
 ## Reliability properties

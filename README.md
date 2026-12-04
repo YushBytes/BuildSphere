@@ -2,7 +2,7 @@
 
 **BuildSphere is an AI-powered software engineering and delivery platform** (formerly *LaunchPad AI*). Its long-term goal is to understand, plan, build, validate, repair and deliver software through controlled, observable engineering workflows. It is not meant to be another prompt-to-code generator.
 
-> **Status: foundation, Intelligence, Boom orchestration, Agent Runtime, Project Intelligence and Assembly Sandbox.** Phases 0–6 of the [roadmap](docs/roadmap/ROADMAP.md) are complete; Phase 7 onward has not started. BuildSphere is **not production-ready**: there is no real end-user authentication and no secrets vault yet (see [Security](docs/security/SECURITY_OVERVIEW.md)).
+> **Status: foundation, Intelligence, Boom orchestration, Agent Runtime, Project Intelligence, Assembly Sandbox and Quality Guardian.** Phases 0–7 of the [roadmap](docs/roadmap/ROADMAP.md) are complete; Phase 8 onward has not started. BuildSphere is **not production-ready**: there is no real end-user authentication and no secrets vault yet (see [Security](docs/security/SECURITY_OVERVIEW.md)).
 
 ## What it does today
 
@@ -14,15 +14,16 @@
 | **LLM usage ledger:** every provider attempt reserved and settled; configurable budgets (org/project/member/run/task) | ✅ Implemented ([ADR-008](docs/decisions/ADR-008-llm-usage-ledger.md)) |
 | **Artifact registry:** content-addressed, hash-verified, tenant-scoped | ✅ Implemented |
 | **Agent Runtime:** versioned agents and tools; tool permissions enforced in code by one central policy; sensitive tool calls wait for **human approval bound to the exact operation and input**; bounded (steps, time, tokens) and metered execution inside Boom tasks | ✅ Implemented ([design](docs/architecture/agent-runtime.md), [API](docs/api/agent-runtime-api.md), [security](docs/security/AGENT_RUNTIME_SECURITY.md)). Agents cannot run code, use the network or modify files |
-| **Built-in agents:** Requirements Analyst, Architecture Analyst, Engineering Planner, Repository Analyst (analysis and proposals only; the planner's change proposals need approval and never modify the deterministic plan) | ✅ Implemented |
+| **Built-in agents:** Requirements Analyst, Architecture Analyst, Engineering Planner, Repository Analyst, Quality Analyst (analysis and proposals only; the Quality Analyst explains deterministic results and cannot change them; the planner's change proposals need approval and never modify the deterministic plan) | ✅ Implemented |
 | **Fake-provider integration testing:** deterministic offline LLM provider (`LLM_PROVIDER=fake`, refused in production) used by the test suite and a Docker Compose integration test run in CI | ✅ Implemented ([how to run](docs/architecture/agent-runtime.md#running-tests-with-the-fake-provider)) |
 | Original LaunchPad AI endpoints and pipeline | ⛔ Retired in Phase 3; routes return `410` ([ADR-010](docs/decisions/ADR-010-legacy-pipeline-retirement.md)) |
 | **Project Intelligence:** import a public GitHub repository (exact commit) or upload an archive; immutable snapshots; inventory, static analysis (Python AST; JS/TS and SQL heuristic), dependencies, API and database maps, architecture reconstruction, static risk indicators, generated docs and the **Project X-Ray** knowledge graph (search and traversal API), all through Boom and without executing repository code | ✅ Implemented ([design](docs/architecture/project-intelligence.md), [API](docs/api/project-intelligence-api.md), [security](docs/security/PROJECT_INTELLIGENCE_SECURITY.md)). Private repositories deferred |
 | **Assembly Sandbox:** workspaces copied from snapshots; builds, tests and commands run as argv in isolated containers (gVisor `runsc` required in production; runc `standard` profile for development) with no network, read-only root, dropped capabilities, non-root user and CPU/memory/pids/disk/time limits; every execution approved per exact operation (spec hash) and driven by Boom; outputs collected as hashed artifacts; orphan reconciliation; agent tools `workspace.*` and `sandbox.*` | ✅ Implemented ([design](docs/architecture/assembly-sandbox.md), [API](docs/api/assembly-sandbox-api.md), [security](docs/security/ASSEMBLY_SANDBOX_SECURITY.md)). Disabled unless configured; network allowlists and previews deferred |
-| Quality Guardian, Recovery Engine, Delivery Platform | ⏳ Not started |
+| **Quality Guardian:** evidence-driven verification of a frozen snapshot or workspace revision with versioned profiles (quick, standard, comprehensive); build, tests (pytest/unittest), lint, formatting, type checking and Alembic migrations run as Assembly Sandbox jobs approved per plan hash; static secret detection (redacted), static security indicators, dependency vulnerabilities from an offline advisory bundle, API contract, migration graph, architecture policy and accessibility checks; deterministic gate where missing evidence never passes; audited waivers; JSON/Markdown reports; read-only Quality Analyst agent | ✅ Implemented ([design](docs/architecture/quality-guardian.md), [API](docs/api/quality-guardian-api.md), [security](docs/security/QUALITY_GUARDIAN_SECURITY.md)). Execution checks for Python only; other ecosystems reported as not supported |
+| Recovery Engine, Delivery Platform | ⏳ Not started |
 | Frontend / UI | ⏳ None. BuildSphere is API-only today |
 
-**Not implemented (do not assume otherwise):** production authentication (no managed identity provider is chosen; `X-User-Id` is an **unverified development identity stub**), a credentials vault, private repository import, network access from sandboxed jobs, preview servers, any execution outside the Assembly Sandbox (the API and ordinary worker code never run project code), autonomous code modification without approval, and a frontend. The sandbox has not been independently security-assessed. BuildSphere is **not production-ready**.
+**Not implemented (do not assume otherwise):** production authentication (no managed identity provider is chosen; `X-User-Id` is an **unverified development identity stub**), a credentials vault, private repository import, network access from sandboxed jobs, preview servers, any execution outside the Assembly Sandbox (the API and ordinary worker code never run project code), autonomous code modification without approval, automatic repair of quality findings (Phase 8), and a frontend. The sandbox has not been independently security-assessed. BuildSphere is **not production-ready**.
 
 Architecture overview: [`docs/architecture/overview.md`](docs/architecture/overview.md).
 
@@ -75,6 +76,7 @@ All settings come from the environment (`src/config.py`); `.env.example` lists t
 | `AGENT_APPROVAL_TTL_SECONDS` | How long an agent tool-approval request stays decidable (default 86400) |
 | `PI_MAX_*`, `PI_GITHUB_STRATEGY`, `PI_GITHUB_MAX_REQUESTS` | Project Intelligence limits (files, sizes, archives, graph, traversal depth, reports) and GitHub import strategy |
 | `SANDBOX_BACKEND`, `SANDBOX_ISOLATION`, `SANDBOX_OCI_RUNTIME`, `SANDBOX_IMAGES`, `SANDBOX_MAX_*`, `SANDBOX_WORKSPACE_TTL_HOURS`, `SANDBOX_TMP_MIB` | Assembly Sandbox: `disabled` (default) / `fake` (refused in production) / `docker`; `hardened` (gVisor, required in production) or `standard`; digest-pinned images; concurrency, log, artifact and TTL limits ([`.env.example`](.env.example)) |
+| `QUALITY_BASE_IMAGE`, `QUALITY_TOOL_IMAGE`, `QUALITY_ADVISORY_DB`, `QUALITY_MAX_FINDINGS` | Quality Guardian: names (from `SANDBOX_IMAGES`) of the base and curated tool images (built from [`docker/quality-tools`](docker/quality-tools/Dockerfile), pinned by digest); offline OSV-format advisory bundle (empty: dependency scans are incomplete); findings cap |
 | `LLM_PROVIDER=fake`, `FAKE_LLM_SCRIPT` | Deterministic offline provider for development/tests; refused in production |
 | `WORKSPACE_ROOT` | Where generated projects are written (contained) |
 
@@ -101,6 +103,7 @@ History (linear; head `f7a8b9c0d1e2`):
 | `e6f7a8b9c0d1` | `d5e6f7a8b9c0` | 4 | Agent Runtime (executions, actions, approvals) |
 | `f7a8b9c0d1e2` | `e6f7a8b9c0d1` | 5 | Project Intelligence (snapshots, inventory, analyses, graph, findings) |
 | `a8b9c0d1e2f3` | `f7a8b9c0d1e2` | 6 | Assembly Sandbox (workspaces, workspace files, jobs, concurrency slots) |
+| `b9c0d1e2f3a4` | `a8b9c0d1e2f3` | 7 | Quality Guardian (runs, checks, findings, finding states, evidence, gate decisions, reports, policies) |
 
 ### Using the API
 
@@ -143,11 +146,11 @@ Latest results: [`docs/roadmap/PHASE_STATUS.md`](docs/roadmap/PHASE_STATUS.md).
 
 | Topic | Location |
 |---|---|
-| Architecture | [`overview`](docs/architecture/overview.md), [`Boom Engine`](docs/architecture/boom-engine.md), [`Agent Runtime`](docs/architecture/agent-runtime.md), [`Project Intelligence`](docs/architecture/project-intelligence.md), [`Assembly Sandbox`](docs/architecture/assembly-sandbox.md), [`Intelligence`](docs/architecture/intelligence-architecture.md), [all](docs/architecture/) |
-| API | [`Intelligence`](docs/api/intelligence-api.md), [`workflows, runs, usage, artifacts`](docs/api/workflows-api.md), [`Agent Runtime`](docs/api/agent-runtime-api.md), [`Project Intelligence`](docs/api/project-intelligence-api.md), [`Assembly Sandbox`](docs/api/assembly-sandbox-api.md), OpenAPI at `/docs` |
-| Decisions | [`docs/decisions/`](docs/decisions/) (ADR-001 to ADR-015) |
-| Security | [`SECURITY_OVERVIEW.md`](docs/security/SECURITY_OVERVIEW.md), [`AGENT_RUNTIME_SECURITY.md`](docs/security/AGENT_RUNTIME_SECURITY.md), [`PROJECT_INTELLIGENCE_SECURITY.md`](docs/security/PROJECT_INTELLIGENCE_SECURITY.md), [`ASSEMBLY_SANDBOX_SECURITY.md`](docs/security/ASSEMBLY_SANDBOX_SECURITY.md) |
-| Phase acceptance evidence | [`Phase 3`](docs/phases/PHASE_3_BOOM_ENGINE_ORCHESTRATION.md), [`Phase 4`](docs/phases/PHASE_4_AGENT_RUNTIME.md), [`Phase 5`](docs/phases/PHASE_5_PROJECT_INTELLIGENCE.md), [`Phase 6`](docs/phases/PHASE_6_ASSEMBLY_SANDBOX.md), [all phases](docs/phases/) |
+| Architecture | [`overview`](docs/architecture/overview.md), [`Boom Engine`](docs/architecture/boom-engine.md), [`Agent Runtime`](docs/architecture/agent-runtime.md), [`Project Intelligence`](docs/architecture/project-intelligence.md), [`Assembly Sandbox`](docs/architecture/assembly-sandbox.md), [`Quality Guardian`](docs/architecture/quality-guardian.md), [`Intelligence`](docs/architecture/intelligence-architecture.md), [all](docs/architecture/) |
+| API | [`Intelligence`](docs/api/intelligence-api.md), [`workflows, runs, usage, artifacts`](docs/api/workflows-api.md), [`Agent Runtime`](docs/api/agent-runtime-api.md), [`Project Intelligence`](docs/api/project-intelligence-api.md), [`Assembly Sandbox`](docs/api/assembly-sandbox-api.md), [`Quality Guardian`](docs/api/quality-guardian-api.md), OpenAPI at `/docs` |
+| Decisions | [`docs/decisions/`](docs/decisions/) (ADR-001 to ADR-016) |
+| Security | [`SECURITY_OVERVIEW.md`](docs/security/SECURITY_OVERVIEW.md), [`AGENT_RUNTIME_SECURITY.md`](docs/security/AGENT_RUNTIME_SECURITY.md), [`PROJECT_INTELLIGENCE_SECURITY.md`](docs/security/PROJECT_INTELLIGENCE_SECURITY.md), [`ASSEMBLY_SANDBOX_SECURITY.md`](docs/security/ASSEMBLY_SANDBOX_SECURITY.md), [`QUALITY_GUARDIAN_SECURITY.md`](docs/security/QUALITY_GUARDIAN_SECURITY.md) |
+| Phase acceptance evidence | [`Phase 3`](docs/phases/PHASE_3_BOOM_ENGINE_ORCHESTRATION.md), [`Phase 4`](docs/phases/PHASE_4_AGENT_RUNTIME.md), [`Phase 5`](docs/phases/PHASE_5_PROJECT_INTELLIGENCE.md), [`Phase 6`](docs/phases/PHASE_6_ASSEMBLY_SANDBOX.md), [`Phase 7`](docs/phases/PHASE_7_QUALITY_GUARDIAN.md), [all phases](docs/phases/) |
 | Roadmap and status | [`ROADMAP.md`](docs/roadmap/ROADMAP.md) (plan), [`PHASE_STATUS.md`](docs/roadmap/PHASE_STATUS.md) (detailed, evidence-backed status) |
 | Published contracts | [`packages/contracts/`](packages/contracts/) |
 
@@ -164,7 +167,7 @@ Summary; the detailed, evidence-backed status (including all deferred items) is 
 | 4 | Agent Runtime | ✅ Complete, with deferred items ([evidence](docs/phases/PHASE_4_AGENT_RUNTIME.md)) |
 | 5 | Project Intelligence | ✅ Complete, with deferred items ([evidence](docs/phases/PHASE_5_PROJECT_INTELLIGENCE.md)) |
 | 6 | Assembly Sandbox | ✅ Complete, with deferred items ([evidence](docs/phases/PHASE_6_ASSEMBLY_SANDBOX.md)) |
-| 7 | Quality Guardian | Not started |
+| 7 | Quality Guardian | ✅ Complete, with deferred items ([evidence](docs/phases/PHASE_7_QUALITY_GUARDIAN.md)) |
 | 8 | Recovery Engine | Not started |
 | 9 | Delivery Platform | Not started |
 | 10 | User Experience Platform | Not started |

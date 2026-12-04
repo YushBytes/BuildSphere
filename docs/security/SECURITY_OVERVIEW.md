@@ -27,6 +27,7 @@ BuildSphere is **not production-ready**. This page lists the controls that exist
 | Secrets | `.env` is git-ignored and has never been committed in any revision. Keys come only from the environment; CI uses a fake key | History scan, `.gitignore` |
 | Audit | Platform, Intelligence (including decisions) and budget mutations write audit records, with a forbidden-key guard on metadata | Service tests |
 | Test safety | The test suite never inherits a real `DATABASE_URL`, LLM key or workspace | `tests/conftest.py` |
+| Verification (Phase 7) | Quality Guardian runs project code only as Assembly Sandbox jobs approved per plan hash; static checks never execute code; secrets are redacted everywhere; vulnerability data only from an offline advisory bundle; the gate never passes without evidence; waivers need an owner/admin, a reason and an audit record; the Quality Analyst agent is read-only and cannot change gates. Details in [`QUALITY_GUARDIAN_SECURITY.md`](QUALITY_GUARDIAN_SECURITY.md) | ADR-016, `tests/quality` |
 | Dependencies | `pip-audit` runs in CI | CI `quality` job |
 
 ## Known limitations

@@ -58,7 +58,7 @@ permission limits and orchestrated by Boom.
 | 4 | Agent Runtime | ✅ Completed (deferred items below) |
 | 5 | Project Intelligence | ✅ Completed (deferred items below) |
 | 6 | Assembly Sandbox | ✅ Completed (deferred items below) |
-| 7 | Quality Guardian | Planned |
+| 7 | Quality Guardian | ✅ Completed (deferred items below) |
 | 8 | Recovery Engine | Planned |
 | 9 | Delivery Platform | Planned |
 | 10 | User Experience Platform | Planned |
@@ -181,9 +181,30 @@ mediated agent tools. ADR-015.
 caches, other runners (Kubernetes, Firecracker), user-supplied images,
 a deployed sandbox worker host, external security assessment.
 
-### Phases 7–12
+### Phase 7 — Quality Guardian ✅
 
-- **7 Quality Guardian** — real build/lint/type/test/security gates.
+Delivered (details and evidence:
+[`../phases/PHASE_7_QUALITY_GUARDIAN.md`](../phases/PHASE_7_QUALITY_GUARDIAN.md)):
+quality runs bound to a frozen snapshot or workspace revision; versioned
+profiles (quick, standard, comprehensive) with project overrides;
+execution checks (Python build, pytest/unittest, ruff lint and format,
+mypy, Alembic upgrade/downgrade on a disposable database) as Assembly
+Sandbox jobs approved per plan hash, through versioned harnesses; static
+checks (secrets with redaction, SAST indicators, dependency
+vulnerabilities from an offline OSV bundle, API contract, migration
+graph, architecture policy, accessibility, performance signals);
+evidence and finding lifecycle with audited waivers; a deterministic gate
+in which missing evidence never passes; JSON/Markdown reports; run
+comparison; a read-only Quality Analyst agent. ADR-016.
+
+**Deferred:** execution checks for JavaScript/TypeScript, Java, Go, Rust
+and .NET (toolchain images, dependency caches); network-backed advisory
+feeds; runtime API tests; non-SQLite disposable databases; browser
+accessibility scans; benchmarks; YAML OpenAPI validation; CI/PR
+integration; automatic repair (Phase 8).
+
+### Phases 8–12
+
 - **8 Recovery Engine** — bounded feedback loop with Quality Guardian
   (the legacy self-healer prototype was retired in Phase 3).
 - **9 Delivery Platform** — builds on the credentials vault.
@@ -199,7 +220,7 @@ a deployed sandbox worker host, external security assessment.
 | Boom Engine | `src/boom/engine/`, `src/boom/planning.py`, `src/boom/specification_intake.py`, `src/workflows/` | Implemented (Phase 3): generic durable task orchestration, approvals, deterministic planning |
 | Agent Runtime | `src/agents/`, `src/workflows/agents*.py`, `src/workflows/agent_tools.py` | Implemented (Phase 4) |
 | Assembly Sandbox | `src/sandbox/`, `src/workflows/sandbox*.py`, `src/boom/sandbox_contract.py` | Implemented (Phase 6); network allowlists and previews deferred |
-| Quality Guardian | — | Not implemented |
+| Quality Guardian | `src/quality/`, `src/workflows/quality*.py`, `docker/quality-tools/` | Implemented (Phase 7); execution checks for Python only |
 | Recovery Engine | — | Not implemented (legacy self-healer retired in Phase 3) |
 | Delivery Platform | `platform_credentials` table (schema only) | Not implemented |
 

@@ -35,7 +35,7 @@ flowchart LR
 | 3. Boom Engine | `src/boom`, `src/workflows` | **Implemented (Phase 3)**: generic durable task orchestration (DAGs, leases, fencing, retries, deadlines, cancellation, resume, ordered events) and a deterministic planning workflow. See [`boom-engine.md`](boom-engine.md) |
 | 4. Agent Runtime | `src/agents`, `src/workflows/agents*.py` | **Implemented (Phase 4)**: bounded, metered, approval-gated agents inside Boom tasks. See [`agent-runtime.md`](agent-runtime.md) |
 | 5. Assembly Sandbox | `src/sandbox`, `src/workflows/sandbox*.py` | **Implemented (Phase 6)**: workspaces from snapshots; argv commands in isolated containers (gVisor in production) with no network and enforced limits; per-operation approval; Boom-driven; hashed artifacts; reconciliation. See [`assembly-sandbox.md`](assembly-sandbox.md) |
-| 6. Quality Guardian | — | Not started |
+| 6. Quality Guardian | `src/quality`, `src/workflows/quality*.py` | **Implemented (Phase 7)**: evidence-driven verification of a frozen input; versioned profiles; execution checks as Assembly Sandbox jobs approved per plan hash; static secret, security, dependency, API, migration, architecture and accessibility checks; deterministic gate where missing evidence never passes; JSON/Markdown reports. See [`quality-guardian.md`](quality-guardian.md) |
 | 7. Recovery Engine | — | Not started (the legacy self-healer was retired, ADR-010) |
 | 8. Delivery Platform | `platform_credentials` table (schema only) | Not started |
 
@@ -48,4 +48,5 @@ Further reading:
 - [`agent-runtime.md`](agent-runtime.md): Agent Runtime design
 - [`project-intelligence.md`](project-intelligence.md): Project Intelligence design
 - [`assembly-sandbox.md`](assembly-sandbox.md): Assembly Sandbox design
-- [`../decisions/`](../decisions/): architecture decision records (ADR-001 to ADR-014)
+- [`quality-guardian.md`](quality-guardian.md): Quality Guardian design
+- [`../decisions/`](../decisions/): architecture decision records (ADR-001 to ADR-016)

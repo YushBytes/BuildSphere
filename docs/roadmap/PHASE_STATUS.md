@@ -1,6 +1,6 @@
 # Phase status
 
-_Last updated: 2026-12-03._
+_Last updated: 2026-12-04._
 
 | Phase | Name | Status | Evidence |
 |---|---|---|---|
@@ -11,26 +11,26 @@ _Last updated: 2026-12-03._
 | 4 | Agent Runtime | ✅ Completed, with deferred items | [`PHASE_4_AGENT_RUNTIME.md`](../phases/PHASE_4_AGENT_RUNTIME.md) |
 | 5 | Project Intelligence | ✅ Completed, with deferred items | [`PHASE_5_PROJECT_INTELLIGENCE.md`](../phases/PHASE_5_PROJECT_INTELLIGENCE.md) |
 | 6 | Assembly Sandbox | ✅ Completed, with deferred items | [`PHASE_6_ASSEMBLY_SANDBOX.md`](../phases/PHASE_6_ASSEMBLY_SANDBOX.md) |
-| 7 | Quality Guardian | Not started | — |
+| 7 | Quality Guardian | ✅ Completed, with deferred items | [`PHASE_7_QUALITY_GUARDIAN.md`](../phases/PHASE_7_QUALITY_GUARDIAN.md) |
 | 8 | Recovery Engine | Not started | — |
 | 9 | Delivery Platform | Not started | — |
 | 10 | User Experience Platform | Not started | — |
 | 11 | End-to-End Integration | Not started | — |
 | 12 | Production Hardening and BuildSphere Bench | Not started | — |
 
-## Latest verification (Phase 6)
+## Latest verification (Phase 7)
 
 | Check | Result |
 |---|---|
-| Test suite, SQLite | 695 passed, 11 skipped (9 opt-in real-runtime probes, 2 PostgreSQL-only) |
-| Test suite, PostgreSQL 16 | 695 passed locally (PostgreSQL-integration tests skipped); 700 passed, 9 skipped in CI |
+| Test suite, SQLite | 769 passed, 14 skipped (12 opt-in real-runtime tests, 2 PostgreSQL-only) |
+| Test suite, PostgreSQL 16 (disposable container, incl. PostgreSQL-integration tests) | 774 passed, 12 skipped (all skips: opt-in real-runtime tests) |
 | Alembic | upgrade → check (no drift) → downgrade → upgrade, PostgreSQL 16 and SQLite |
-| Lint / format / types | ruff baseline + strict: pass; format: pass; mypy: no issues (95 files) |
-| Real-runtime sandbox probes, `standard` profile (runc) | 9 passed locally (Docker Desktop 29.8.0) |
-| Real-runtime sandbox probes, `hardened` profile (gVisor) | 9 passed in the CI `sandbox-real` job (gVisor `release-20261130.0`); not run locally |
-| Compose integration, fake LLM + fake sandbox runtime (Agent Runtime; Project Intelligence; Assembly Sandbox) | pass locally; CI `docker` job |
-| Migrations | linear chain of 11 revisions, head `a8b9c0d1e2f3` (Assembly Sandbox) |
-| GitHub Actions | Run 47307151093 on `c9d1b8a`: all four jobs green (details in [`PHASE_6`](../phases/PHASE_6_ASSEMBLY_SANDBOX.md#test-evidence)) |
+| Lint / format / types | ruff baseline + strict: pass; format: pass; mypy: no issues (118 files) |
+| Real runtime, `standard` profile (runc) | Sandbox probes from Phase 6 unchanged; Quality Guardian real tests: 3 passed locally (base image and digest-pinned tool image) |
+| Real runtime, `hardened` profile (gVisor) | CI `sandbox-real` job only (gVisor is not installed locally); result recorded below after the push |
+| Compose integration, fake LLM + fake sandbox runtime (Agent Runtime; Project Intelligence; Assembly Sandbox; Quality Guardian) | all four pass locally; CI `docker` job |
+| Migrations | linear chain of 12 revisions, head `b9c0d1e2f3a4` (Quality Guardian) |
+| GitHub Actions | Recorded after the push |
 
 ## Open items carried forward
 
@@ -49,6 +49,8 @@ _Last updated: 2026-12-03._
 | Agent approval expiry sweeper (expiry enforced at decision/resume) | Hygiene |
 | Private GitHub repositories (deferred, ADR-014) | Needs credentials vault + verified auth |
 | Deep analysis beyond Python (JS/TS/SQL heuristic; others inventory-only) | Richer X-Ray for non-Python repositories |
-| Vulnerability verdicts and coverage for imported repositories | Quality Guardian (Phase 7) |
+| Vulnerability coverage depends on an operator-installed offline advisory bundle; no network-backed feed (ADR-016) | Current vulnerability data |
+| Quality Guardian execution checks beyond Python (toolchain images, dependency caches) | Verifying non-Python projects |
+| Non-SQLite disposable databases, runtime API tests, browser accessibility scans, benchmarks (ADR-016) | Deeper verification |
 | Intelligence UI (no frontend exists) | Phase 10 |
 | Intelligence output-quality evaluation (datasets, scoring) | Confidence in model output beyond schema validity |
