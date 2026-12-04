@@ -22,15 +22,15 @@ _Last updated: 2026-12-03._
 
 | Check | Result |
 |---|---|
-| Test suite, SQLite | 694 passed, 10 skipped (8 opt-in real-runtime probes, 2 PostgreSQL-only) |
-| Test suite, PostgreSQL 16 | 694 passed, 10 skipped |
+| Test suite, SQLite | 695 passed, 11 skipped (9 opt-in real-runtime probes, 2 PostgreSQL-only) |
+| Test suite, PostgreSQL 16 | 695 passed locally (PostgreSQL-integration tests skipped); 700 passed, 9 skipped in CI |
 | Alembic | upgrade → check (no drift) → downgrade → upgrade, PostgreSQL 16 and SQLite |
 | Lint / format / types | ruff baseline + strict: pass; format: pass; mypy: no issues (95 files) |
-| Real-runtime sandbox probes, `standard` profile (runc) | 8 passed locally (Docker Desktop 29.8.0) |
-| Real-runtime sandbox probes, `hardened` profile (gVisor) | CI `sandbox-real` job only (gVisor is not installed locally); result in the Phase 6 delivery report |
+| Real-runtime sandbox probes, `standard` profile (runc) | 9 passed locally (Docker Desktop 29.8.0) |
+| Real-runtime sandbox probes, `hardened` profile (gVisor) | 9 passed in the CI `sandbox-real` job (gVisor `release-20261130.0`); not run locally |
 | Compose integration, fake LLM + fake sandbox runtime (Agent Runtime; Project Intelligence; Assembly Sandbox) | pass locally; CI `docker` job |
 | Migrations | linear chain of 11 revisions, head `a8b9c0d1e2f3` (Assembly Sandbox) |
-| GitHub Actions | Recorded in the Phase 6 delivery report |
+| GitHub Actions | Run 47307151093 on `c9d1b8a`: all four jobs green (details in [`PHASE_6`](../phases/PHASE_6_ASSEMBLY_SANDBOX.md#test-evidence)) |
 
 ## Open items carried forward
 

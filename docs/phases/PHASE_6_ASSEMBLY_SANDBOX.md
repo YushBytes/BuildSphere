@@ -52,20 +52,40 @@ Decision: [ADR-015](../decisions/ADR-015-assembly-sandbox.md). Design: [`assembl
 | Tenant-scoped APIs | ✅ | `test_tenant_isolation` |
 | Observability events | ✅ | 11 `SANDBOX_*` event types; asserted in the happy-path test |
 | Compose fake-runtime integration | ✅ | Passes locally; CI `docker` job |
-| Real hardened-runtime (gVisor) verification | See the CI evidence below | CI `sandbox-real` job |
+| Real hardened-runtime (gVisor) verification | ✅ (CI runner; not an external assessment) | CI `sandbox-real` job: 9 probes passed on `c9d1b8a` with gVisor `release-20261130.0` |
 
-## Test evidence (local, before push)
+## Test evidence
+
+### Local
 
 | Check | Result |
 |---|---|
-| Full suite, SQLite | 694 passed, 10 skipped (the 8 real-runtime probes are opt-in) |
-| Full suite, PostgreSQL 16 (disposable container) | 694 passed, 10 skipped |
+| Full suite, SQLite | 695 passed, 11 skipped (9 opt-in real-runtime probes; 2 PostgreSQL-integration tests that need `TEST_DATABASE_URL`) |
+| Full suite, PostgreSQL 16 (disposable container, `BUILDSPHERE_TEST_DATABASE_URL`) | 695 passed, 11 skipped (same skips) |
 | Alembic `upgrade head` → `check` → `downgrade f7a8b9c0d1e2` → `upgrade head` | SQLite and PostgreSQL: clean, no drift |
-| Real-runtime probes, **standard** profile (runc) | 8 passed. Docker Desktop 29.8.0, WSL2 kernel 6.18, cgroup v2 |
+| Real-runtime probes, **standard** profile (runc) | 9 passed. Docker Desktop 29.8.0, WSL2 kernel 6.18, cgroup v2 |
 | Compose smoke (agents, project intelligence, sandbox) | All three PASS on PostgreSQL with the worker process |
 | ruff baseline, strict, format; mypy | Clean |
 
-The **hardened** profile could not be verified locally because gVisor is not installed on the development host. The CI `sandbox-real` job installs `runsc` and runs the same probes with `BUILDSPHERE_SANDBOX_PROFILE=hardened`. That run's result is the only evidence for the hardened profile and is recorded in the delivery report.
+gVisor is not installed on the development host, so the **hardened** profile was not run locally.
+
+### GitHub Actions (run 47307151093, commit `c9d1b8a`, all jobs green)
+
+| Job | Result |
+|---|---|
+| Tests | SQLite 695 passed, 11 skipped; PostgreSQL 16 700 passed, 9 skipped (including the PostgreSQL-integration tests) |
+| Lint, types, dependency audit | Pass |
+| Docker image build + compose integration | `PASS` for agent runtime, project intelligence and assembly sandbox |
+| `sandbox-real` (**hardened** profile) | gVisor `runsc release-20261130.0` installed on `ubuntu-latest`; 9 passed: isolation probe (uid 65534, CapEff 0, no host env, read-only root and input, no Docker socket, only `lo`, no metadata, internet or host DNS, CPU quota), deadline kill of the process tree, cancellation, pids limit, memory limit, disk and output quotas, unsafe output rejected, leftover processes, and end-to-end API → Boom → gVisor → artifacts |
+
+The first two CI runs of this phase failed and were fixed before this result:
+- **`b0f6a57`:**
+  - a cancel/complete race in the API (fixed with compare-and-set updates; regression test added);
+  - an unformatted script;
+  - the gVisor pids probe returned an empty result because leftover processes exhausted the limit (fixed with `--init` and killing leftovers before collection).
+- **`fcdb0d8`:** the new leftover-process probe assumed 40 processes fit under gVisor's limit (the probe now spawns until refused).
+
+This is evidence from a CI runner, not an independent security assessment.
 
 ## Deferred (not implemented)
 

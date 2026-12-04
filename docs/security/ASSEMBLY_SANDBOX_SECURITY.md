@@ -3,7 +3,7 @@
 **Scope:** executing untrusted project code (imported repositories, agent-written files) in the Assembly Sandbox. Design: [assembly-sandbox.md](../architecture/assembly-sandbox.md), [ADR-015](../decisions/ADR-015-assembly-sandbox.md).
 
 > **Honest status.**
-> - The `hardened` profile (gVisor `runsc`) is the only profile accepted in production. Its probes run in the CI `sandbox-real` job; the result is recorded in [PHASE_6](../phases/PHASE_6_ASSEMBLY_SANDBOX.md).
+> - The `hardened` profile (gVisor `runsc`) is the only profile accepted in production. All 9 real-runtime probes passed under gVisor `release-20261130.0` in the CI `sandbox-real` job ([evidence](../phases/PHASE_6_ASSEMBLY_SANDBOX.md#test-evidence)). That is a GitHub-hosted runner, not a production host.
 > - The `standard` profile (runc) shares the host kernel. It is a development convenience, **not** a production isolation boundary.
 > - No external penetration test has been done. BuildSphere has **not** been certified or independently assessed as production-grade isolation.
 
@@ -35,6 +35,7 @@
 - **The Docker daemon is root-equivalent.** The worker host that runs the Docker backend must be dedicated to sandbox work. Never give the API, or a shared machine, Docker access.
 - **The `standard` profile shares the host kernel.** A kernel vulnerability can escape a runc container. Use it only on developer machines.
 - **gVisor reduces kernel attack surface but is not a guarantee.** Keep `runsc` and the host patched.
+- **`--init`** makes Docker place its own `docker-init` (tini) binary read-only in the container, running as uid 65534. It is a Docker-supplied file, not host or project data.
 - **tmpfs counts against memory.** Large `disk_mib` values consume host RAM; the contract bounds them.
 - **Outputs are untrusted.** Consumers (future phases, people downloading artifacts) must treat them as untrusted data.
 - **Not implemented:** egress proxy and allowlists, image scanning, per-job seccomp or AppArmor profiles beyond the runtime defaults, user namespaces remapping (`userns-remap`), and rate limiting of submissions beyond concurrency slots.

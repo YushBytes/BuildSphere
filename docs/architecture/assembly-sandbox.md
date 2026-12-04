@@ -74,14 +74,14 @@ The job container's flags:
 ```
 --runtime <runsc|runc> --network none --read-only --cap-drop ALL --security-opt no-new-privileges=true
 --ipc private --pids-limit N --memory M --memory-swap M --cpus C --ulimit nofile/nproc --log-driver none
---pull never --hostname sandbox --no-healthcheck --user 65534:65534
+--pull never --hostname sandbox --no-healthcheck --init --user 65534:65534
 --mount type=volume,src=bs-in-<job>,dst=/workspace/src,readonly
 --tmpfs /workspace/work:size=<disk_mib> --tmpfs /workspace/out:size=<max_output>,noexec --tmpfs /tmp:size=<tmp_mib>
 --env K=V (explicit allowlisted values only) --label buildsphere.sandbox=1 --label buildsphere.job=... (project, org)
 --entrypoint /bin/sh <image@sha256:...> -c BOOTSTRAP bs-bootstrap <argv...>
 ```
 
-- **Bootstrap.** `BOOTSTRAP` copies `src` to `work`, runs `"$@"` in `BS_WORKDIR`, keeps the first `BS_LOG_BYTES` of stdout and stderr together with the real byte counts and the exit code, then writes `tar -cf - .bs out` to stdout. The client reads that stream with a hard byte cap.
+- **Bootstrap.** `BOOTSTRAP` copies `src` to `work` and runs `"$@"` in `BS_WORKDIR`. When the command returns, it kills every process the job left behind (`kill -KILL -1`); `--init` reaps them, so leftovers can neither exhaust the pids limit nor write into `out/` during collection. It keeps the first `BS_LOG_BYTES` of stdout and stderr together with the real byte counts and the exit code, then writes `tar -cf - .bs out` to stdout. The client reads that stream with a hard byte cap.
 - **Deadline and cancellation.** Both end in `docker kill`. Killing the container's init kills every descendant.
 - **Status mapping.** After the run, `docker inspect` reports `OOMKilled`. Results are classified as `completed`, `expired` (`DEADLINE_EXCEEDED`), `cancelled`, `failed` with `OUTPUT_LIMIT_EXCEEDED`, `MEMORY_LIMIT_EXCEEDED`, `SANDBOX_ERROR`, or `COMMAND_FAILED` (non-zero exit).
 
