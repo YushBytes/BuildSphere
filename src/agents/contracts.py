@@ -24,9 +24,13 @@ class Permission(StrEnum):
     READ_SPECIFICATION = "specification.read"
     READ_REPOSITORY_METADATA = "repository.metadata.read"
     WRITE_ARTIFACTS = "artifacts.write"
+    # Phase 6: operations MEDIATED by the Assembly Sandbox (isolated workspace copies and containers).
+    WORKSPACE_READ = "workspace.read"
+    WORKSPACE_WRITE = "workspace.write"
+    SANDBOX_EXECUTE = "sandbox.execute"
     # Declared so policy can name and refuse them; nothing in Phase 4 grants them.
-    MODIFY_PROJECT_FILES = "project.files.modify"  # reserved for the future sandbox (ADR-011)
-    EXECUTE_COMMANDS = "commands.execute"  # unavailable
+    MODIFY_PROJECT_FILES = "project.files.modify"  # direct host file access: never granted (workspace.write)
+    EXECUTE_COMMANDS = "commands.execute"  # direct host execution: never granted (sandbox.execute)
     NETWORK_ACCESS = "network.access"  # unavailable
     CREDENTIALS_ACCESS = "credentials.access"  # never available to agents
 

@@ -72,12 +72,29 @@ def test_unsafe_specs_are_rejected(overrides):
         spec(**overrides)
 
 
-def test_nothing_executes_sandbox_jobs():
+def test_only_the_sandbox_backend_starts_processes():
+    """
+    Phase 6: the sandbox contract is consumed by the control plane (src/sandbox) and its Boom workflows
+    (src/workflows), and exactly one module may start processes: the Docker backend, which only ever runs the
+    `docker` CLI to drive isolated containers. Nothing else imports subprocess/os.system-like facilities.
+    """
     root = Path(__file__).resolve().parents[2] / "src"
+    allowed_contract = ("src/sandbox/", "src/workflows/", "src/boom/sandbox_contract.py")
     for path in root.rglob("*.py"):
+        rel = path.relative_to(root.parent).as_posix()
         tree = ast.parse(path.read_text(encoding="utf-8"))
         for node in ast.walk(tree):
             if isinstance(node, ast.ImportFrom) and node.module == "src.boom.sandbox_contract":
-                pytest.fail(f"{path} imports the sandbox contract; no runner exists in Phase 3")
-            if isinstance(node, ast.Import) and any(a.name in ("subprocess", "docker") for a in node.names):
-                pytest.fail(f"{path} imports a process/container execution module")
+                assert rel.startswith(allowed_contract), f"{rel} imports the sandbox contract"
+            names = [a.name for a in node.names] if isinstance(node, ast.Import) else []
+            if isinstance(node, ast.ImportFrom) and node.module:
+                names.append(node.module)
+            if any(n.split(".")[0] in ("subprocess", "docker", "pty", "pexpect") for n in names):
+                assert rel == "src/sandbox/docker_backend.py", f"{rel} imports a process execution module"
+            if (
+                isinstance(node, ast.Call)
+                and isinstance(node.func, ast.Attribute)
+                and node.func.attr in ("system", "popen", "execv", "execve", "spawnv", "fork")
+                and getattr(node.func.value, "id", None) == "os"
+            ):
+                pytest.fail(f"{rel} calls os.{node.func.attr}")

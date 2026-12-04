@@ -83,7 +83,7 @@ def _strip_common_root(entries: list[ArchiveEntry]) -> list[ArchiveEntry]:
     return entries
 
 
-def read_archive(data: bytes, limits: ArchiveLimits) -> list[ArchiveEntry]:
+def read_archive(data: bytes, limits: ArchiveLimits, *, strip_root: bool = True) -> list[ArchiveEntry]:
     if len(data) > limits.max_archive_bytes:
         raise ArchiveError("ARCHIVE_TOO_LARGE", f"The archive exceeds {limits.max_archive_bytes} bytes.")
     fmt = detect_format(data)
@@ -93,7 +93,7 @@ def read_archive(data: bytes, limits: ArchiveLimits) -> list[ArchiveEntry]:
         if e.path in seen:
             raise ArchiveError("DUPLICATE_PATH", "The archive contains the same path twice.")
         seen.add(e.path)
-    return _strip_common_root(entries)
+    return _strip_common_root(entries) if strip_root else entries
 
 
 class _Budget:

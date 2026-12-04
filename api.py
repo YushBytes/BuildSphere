@@ -28,6 +28,7 @@ from src.platform.usage.api import router as usage_router
 from src.workflows.agents_api import router as agents_router
 from src.workflows.api import router as workflows_router
 from src.workflows.project_intel_api import router as project_intel_router
+from src.workflows.sandbox_api import router as sandbox_router
 from src.workflows.agents import build_agent_registry
 from src.workflows.definitions import build_registry
 
@@ -68,6 +69,7 @@ app.include_router(artifacts_router)
 app.include_router(workflows_router)
 app.include_router(agents_router)
 app.include_router(project_intel_router)
+app.include_router(sandbox_router)
 app.include_router(legacy_ai_router())
 
 

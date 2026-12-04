@@ -6,6 +6,7 @@ calling `load_dotenv()` / `os.getenv()` / `genai.configure()` itself.
 """
 import json
 import os
+import re
 from dataclasses import dataclass, field
 from functools import lru_cache
 from pathlib import Path
@@ -20,6 +21,45 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
 def _flag(value: str) -> bool:
     return value.strip().lower() in ("1", "true", "yes")
+
+
+DEFAULT_SANDBOX_IMAGES = {
+    # Curated, digest-pinned execution images. Never user-supplied.
+    "python-3.12": "python@sha256:aa943ce411423c7582288f18707ff66eddcbaeb510502d747a72aeb34f30d159",
+}
+_DIGEST_REF = re.compile(r"^[a-z0-9./_-]{1,200}@sha256:[0-9a-f]{64}$")
+
+
+def _sandbox(environment: str) -> dict[str, Any]:
+    production = environment.lower() == "production"
+    backend = _choice("SANDBOX_BACKEND", "disabled", ("disabled", "docker", "fake"))
+    isolation = _choice("SANDBOX_ISOLATION", "hardened", ("hardened", "standard"))
+    if production and backend == "fake":
+        raise ValueError("SANDBOX_BACKEND=fake is not allowed when ENVIRONMENT=production")
+    if production and backend == "docker" and isolation != "hardened":
+        raise ValueError("ENVIRONMENT=production requires SANDBOX_ISOLATION=hardened (gVisor runsc)")
+    runtime = os.getenv("SANDBOX_OCI_RUNTIME", "runsc" if isolation == "hardened" else "runc").strip()
+    if isolation == "hardened" and runtime != "runsc":
+        raise ValueError("SANDBOX_ISOLATION=hardened requires SANDBOX_OCI_RUNTIME=runsc")
+    images = dict(DEFAULT_SANDBOX_IMAGES)
+    if raw := os.getenv("SANDBOX_IMAGES", "").strip():
+        parsed = json.loads(raw)
+        if not isinstance(parsed, dict):
+            raise ValueError("SANDBOX_IMAGES must be a JSON object of name -> image@sha256:digest")
+        images = parsed
+    for name, ref in images.items():
+        if not re.fullmatch(r"[a-z0-9][a-z0-9._-]{0,63}", str(name)) or not _DIGEST_REF.match(str(ref)):
+            raise ValueError(f"SANDBOX_IMAGES entry {name!r} must be pinned by digest (name@sha256:...)")
+    return {
+        "sandbox_backend": backend, "sandbox_isolation": isolation, "sandbox_oci_runtime": runtime,
+        "sandbox_docker_binary": os.getenv("SANDBOX_DOCKER_BINARY", "docker"), "sandbox_images": images,
+        "sandbox_max_concurrent_per_org": _positive("SANDBOX_MAX_CONCURRENT_PER_ORG", 4),
+        "sandbox_max_concurrent_per_project": _positive("SANDBOX_MAX_CONCURRENT_PER_PROJECT", 2),
+        "sandbox_workspace_ttl_hours": _positive("SANDBOX_WORKSPACE_TTL_HOURS", 72),
+        "sandbox_max_log_bytes": _positive("SANDBOX_MAX_LOG_BYTES", 1024 * 1024),
+        "sandbox_max_artifacts": _positive("SANDBOX_MAX_ARTIFACTS", 100),
+        "sandbox_tmp_mib": _positive("SANDBOX_TMP_MIB", 128),
+    }
 
 
 def _choice(name: str, default: str, allowed: tuple[str, ...]) -> str:
@@ -143,6 +183,19 @@ class Settings:
     pi_github_timeout_seconds: float = 20.0
     # tarball: one archive download per import (default); api: tree + one request per file (small repos)
     pi_github_strategy: str = "tarball"
+    # Assembly Sandbox (Phase 6, ADR-015). Execution is refused unless a backend is configured; production
+    # accepts only the docker backend with the hardened (gVisor runsc) profile. Fake is for dev/tests only.
+    sandbox_backend: str = "disabled"  # disabled | docker | fake
+    sandbox_isolation: str = "hardened"  # hardened (runsc) | standard (runc + hardening; non-production only)
+    sandbox_oci_runtime: str = "runsc"
+    sandbox_docker_binary: str = "docker"
+    sandbox_images: dict = field(default_factory=lambda: dict(DEFAULT_SANDBOX_IMAGES))
+    sandbox_max_concurrent_per_org: int = 4
+    sandbox_max_concurrent_per_project: int = 2
+    sandbox_workspace_ttl_hours: int = 72
+    sandbox_max_log_bytes: int = 1024 * 1024
+    sandbox_max_artifacts: int = 100
+    sandbox_tmp_mib: int = 128
 
     @property
     def is_production(self) -> bool:
@@ -195,6 +248,7 @@ def get_settings() -> Settings:
         pi_github_max_requests=_positive("PI_GITHUB_MAX_REQUESTS", 300),
         pi_github_timeout_seconds=float(os.getenv("PI_GITHUB_TIMEOUT_SECONDS", "20")),
         pi_github_strategy=_choice("PI_GITHUB_STRATEGY", "tarball", ("tarball", "api")),
+        **_sandbox(environment),
         allow_dev_identity_header=os.getenv(
             "ALLOW_DEV_IDENTITY_HEADER", dev_header_default
         ).strip().lower() in ("1", "true", "yes"),

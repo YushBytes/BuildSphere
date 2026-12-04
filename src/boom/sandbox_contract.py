@@ -1,12 +1,14 @@
 """
-Sandbox job specification v1: CONTRACT ONLY (Phase 3, ADR-011).
+Sandbox job specification (ADR-011; executed since Phase 6 by the Assembly
+Sandbox, ADR-015).
 
-Nothing in BuildSphere executes this. It fixes the shape of the request a
-future self-hosted sandbox runner will accept, so orchestration, storage
-and policy can be designed against a stable interface before any
-untrusted code runs. Until a runner exists and passes its own security
-review, BuildSphere does not execute generated or user-supplied code in
-the API or worker processes — and nothing here changes that.
+v1.0 (Phase 3) defined the shape; v1.1 adds, compatibly and optionally, the
+fields the Phase 6 runner needs: the workspace (id + exact revision hash),
+the source snapshot, runtime profile, purpose, working directory, approval
+reference and correlation id. v1.0 documents still validate.
+
+The runner lives in src/sandbox and executes ONLY inside an isolated OCI
+sandbox (never in the API or ordinary worker processes).
 
 Design rules the runner must uphold (validated here where possible):
 - deny-by-default: no network unless an explicit egress allowlist is given;
@@ -28,7 +30,8 @@ from typing import Annotated, Literal
 from pydantic import AfterValidator, BaseModel, ConfigDict, Field, StringConstraints, model_validator
 
 SANDBOX_CONTRACT: Literal["buildsphere.sandbox-job"] = "buildsphere.sandbox-job"
-SANDBOX_SCHEMA_VERSION: Literal["1.0"] = "1.0"
+SANDBOX_SCHEMA_VERSION: Literal["1.1"] = "1.1"
+SUPPORTED_SCHEMA_VERSIONS = ("1.0", "1.1")
 
 Sha256 = Annotated[str, StringConstraints(pattern=r"^[0-9a-f]{64}$")]
 Uuid = Annotated[str, StringConstraints(pattern=r"^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$")]
@@ -104,9 +107,16 @@ class SecurityProfile(_Strict):
     host_mounts: Literal[False] = False
 
 
+class WorkspaceRef(_Strict):
+    workspace_id: Uuid
+    # Hash of the workspace manifest the job runs against; any change to the workspace changes it.
+    revision_sha256: Sha256
+
+
 class SandboxJobSpec(_Strict):
     contract: Literal["buildsphere.sandbox-job"] = SANDBOX_CONTRACT
-    schema_version: Literal["1.0"] = SANDBOX_SCHEMA_VERSION
+    # Default "1.0" keeps Phase 3 documents valid; the Phase 6 control plane always writes "1.1".
+    schema_version: Literal["1.0", "1.1"] = "1.0"
     job_id: Uuid
     organization_id: Uuid
     project_id: Uuid
@@ -126,6 +136,22 @@ class SandboxJobSpec(_Strict):
     limits: ResourceLimits
     network: NetworkPolicy = Field(default_factory=NetworkPolicy)
     security: SecurityProfile = Field(default_factory=SecurityProfile)
+    # v1.1 (optional for v1.0 documents)
+    workspace: WorkspaceRef | None = None
+    snapshot_id: Uuid | None = None
+    runtime_profile: Literal["hardened", "standard", "fake"] | None = None
+    purpose: Literal["build", "test", "lint", "typecheck", "install", "run", "preview", "custom"] | None = None
+    working_dir: RelPath | None = None
+    approval_id: Uuid | None = None
+    correlation_id: Uuid | None = None
+
+    @model_validator(mode="after")
+    def _v11_requirements(self) -> "SandboxJobSpec":
+        if self.schema_version == "1.1" and (
+            self.workspace is None or self.runtime_profile is None or self.purpose is None
+        ):
+            raise ValueError("schema 1.1 requires workspace, runtime_profile and purpose")
+        return self
 
     @model_validator(mode="after")
     def _no_secrets_in_environment(self) -> "SandboxJobSpec":
@@ -138,4 +164,14 @@ class SandboxJobSpec(_Strict):
         return self
 
 
-__all__ = ["SandboxJobSpec", "SANDBOX_CONTRACT", "SANDBOX_SCHEMA_VERSION", "ResourceLimits", "NetworkPolicy"]
+__all__ = [
+    "SandboxJobSpec",
+    "SANDBOX_CONTRACT",
+    "SANDBOX_SCHEMA_VERSION",
+    "SUPPORTED_SCHEMA_VERSIONS",
+    "ResourceLimits",
+    "NetworkPolicy",
+    "WorkspaceRef",
+    "OutputSpec",
+    "ImageRef",
+]
