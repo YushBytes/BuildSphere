@@ -15,7 +15,7 @@ concurrency:
 env:
   # No real LLM key in CI: tests use deterministic fakes and conftest forces a fake key.
   GEMINI_API_KEY: ci-fake-key
-  NEW_CODE: src/intelligence src/llm src/boom/engine src/boom/specification_intake.py src/boom/planning.py src/boom/sandbox_contract.py src/platform/identity.py src/platform/services/auth.py src/workflows src/agents src/project_intel src/sandbox src/platform/usage src/platform/artifacts src/platform/workspace.py src/platform/api/limits.py src/platform/api/retired.py tests/intelligence tests/boom tests/usage tests/artifacts tests/workflows tests/agents tests/project_intel tests/sandbox tests/workflow_support.py tests/test_llm_providers.py tests/test_api_service.py tests/test_path_containment.py tests/test_identity.py scripts
+  NEW_CODE: src/intelligence src/llm src/boom/engine src/boom/specification_intake.py src/boom/planning.py src/boom/sandbox_contract.py src/platform/identity.py src/platform/services/auth.py src/workflows src/agents src/project_intel src/sandbox src/quality src/platform/usage src/platform/artifacts src/platform/workspace.py src/platform/api/limits.py src/platform/api/retired.py tests/intelligence tests/boom tests/usage tests/artifacts tests/workflows tests/agents tests/project_intel tests/sandbox tests/quality tests/workflow_support.py tests/test_llm_providers.py tests/test_api_service.py tests/test_path_containment.py tests/test_identity.py scripts
 
 jobs:
   quality:
@@ -97,9 +97,9 @@ jobs:
         run: pytest -q -rs
 
   sandbox-real:
-    name: Assembly Sandbox real-runtime probes (gVisor runsc, hardened profile)
+    name: Assembly Sandbox + Quality Guardian on a real runtime (gVisor runsc, hardened profile)
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -125,9 +125,20 @@ jobs:
           BUILDSPHERE_SANDBOX_REAL: "1"
           BUILDSPHERE_SANDBOX_PROFILE: hardened
         run: pytest -q -rs tests/sandbox/test_docker_real.py
+      - name: Build the curated Quality Guardian tool image and pin it by digest (local registry)
+        run: |
+          docker run -d --name bsq-registry -p 127.0.0.1:5000:5000 registry:2
+          docker build -t localhost:5000/bs-quality:ci docker/quality-tools
+          docker push localhost:5000/bs-quality:ci
+          echo "BUILDSPHERE_QUALITY_TOOL_IMAGE=$(docker image inspect localhost:5000/bs-quality:ci --format '{{index .RepoDigests 0}}')" >> "$GITHUB_ENV"
+      - name: Quality Guardian end to end in the hardened sandbox (base image + tool image)
+        env:
+          BUILDSPHERE_SANDBOX_REAL: "1"
+          BUILDSPHERE_SANDBOX_PROFILE: hardened
+        run: pytest -q -rs tests/quality/test_docker_real.py
 
   docker:
-    name: Docker image build + compose integration (agents, project intelligence, sandbox; fake LLM + fake runtime)
+    name: Docker image build + compose integration (agents, project intelligence, sandbox, quality; fake LLM + fake runtime)
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -145,6 +156,7 @@ jobs:
           python3 scripts/compose_agent_smoke.py --base-url http://127.0.0.1:18000
           python3 scripts/compose_project_intel_smoke.py --base-url http://127.0.0.1:18000
           python3 scripts/compose_sandbox_smoke.py --base-url http://127.0.0.1:18000
+          python3 scripts/compose_quality_smoke.py --base-url http://127.0.0.1:18000
       - name: Compose logs on failure
         if: failure()
         run: docker compose -f docker-compose.agent-smoke.yml -p bs-agent-smoke --env-file /tmp/empty.env logs --no-color | tail -200
