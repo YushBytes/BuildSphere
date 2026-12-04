@@ -33,6 +33,8 @@ from typing import Any
 
 from .runtime import ManagedResource, PreparedJob, RunResult
 
+Emulator = Callable[[list[str], dict[str, bytes]], tuple[bytes, bytes, int, dict[str, bytes]] | str | None]
+
 
 class FakeRuntimeState:
     def __init__(self) -> None:
@@ -41,6 +43,9 @@ class FakeRuntimeState:
         self.runs: list[str] = []  # job ids, in start order
         self.running: set[str] = set()
         self.unavailable = False
+        # Test-only emulators: (argv, input files) -> (stdout, stderr, exit, {out-path: bytes}) or None.
+        # They script what a command "produced" without executing anything.
+        self.emulators: list[Emulator] = []
 
     def reset(self) -> None:
         with self.lock:
@@ -48,6 +53,7 @@ class FakeRuntimeState:
             self.runs.clear()
             self.running.clear()
             self.unavailable = False
+            self.emulators.clear()
 
 
 STATE = FakeRuntimeState()
@@ -129,6 +135,16 @@ class FakeBackend:
             },
         }
         verb = argv[1] if argv[0] == "bs-fake" and len(argv) > 1 else None
+        for emulate in list(STATE.emulators):
+            scripted = emulate(argv, inputs)
+            if isinstance(scripted, str):  # "hang" | "oom": simulate that runtime behaviour
+                verb = scripted
+                break
+            if scripted is not None:
+                stdout, stderr, exit_code, files = scripted
+                outputs = [_file(f"out/{path}", data) for path, data in sorted(files.items())]
+                verb = "emulated"
+                break
         if verb == "hang":
             deadline = time.monotonic() + job.wall_clock_seconds
             while True:
@@ -178,7 +194,7 @@ class FakeBackend:
             dev.type = tarfile.CHRTYPE
             outputs.append((dev, None))
         elif verb is None:
-            stdout = ("fake-ran: " + " ".join(argv)).encode() + b"\n"
+            stdout = ("fake-ran: " + " ".join(argv)[:300]).encode() + b"\n"
         total_out = sum(len(d or b"") for _, d in outputs)
         if total_out > job.max_output_bytes:
             return RunResult("failed", failure_code="OUTPUT_LIMIT_EXCEEDED", completed_at=self.clock(), **base)

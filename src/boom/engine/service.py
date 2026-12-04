@@ -361,6 +361,12 @@ def advance(db: Session, registry: Registry, run: WorkflowRun, now: datetime) ->
             if failed is not None:
                 run.error_code, run.error_message = failed.error_code, f"task {failed.key} failed"
         emit(db, run.id, f"RUN_{new_status.upper()}", actor="engine", payload={"status": new_status})
+        if new_status in S.RUN_TERMINAL:
+            for hook in registry.run_finished_hooks():
+                try:
+                    hook(db, run)
+                except Exception:  # noqa: BLE001 — a hook must never break the engine's transaction
+                    logger.exception("run-finished hook failed for run %s", run.id)
 
 
 # ── Claims and leases ──────────────────────────────────────────────────────

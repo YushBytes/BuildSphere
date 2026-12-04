@@ -26,7 +26,7 @@ from collections.abc import Callable
 from datetime import UTC, datetime
 from typing import Any, Literal
 
-from sqlalchemy import select
+from sqlalchemy import select, update
 from sqlalchemy.orm import Session
 
 from src.boom.engine import (
@@ -45,7 +45,7 @@ from src.config import get_settings
 from src.platform.artifacts import service as artifacts
 from src.sandbox import service as sandbox
 from src.sandbox import workspace as workspaces
-from src.sandbox.models import SandboxJob, SandboxWorkspace, transition
+from src.sandbox.models import TERMINAL_JOB_STATES, SandboxJob, SandboxWorkspace, transition
 from src.sandbox.runtime import PreparedJob, RuntimeUnavailable
 
 from .project_intel import _fenced
@@ -200,6 +200,31 @@ def create_execution(
     )
     db.commit()
     return job, created
+
+
+def cancel_job(db: Session, registry: Any, job_id: str, *, actor: str) -> None:
+    """
+    Cancels a sandbox job's Boom run and records the cancellation without ever
+    overwriting a result the worker has just recorded (compare-and-set). Shared
+    by the sandbox API and by callers that own sandbox jobs (Quality Guardian).
+    """
+    job = db.get(SandboxJob, job_id)
+    if job is None or job.status in TERMINAL_JOB_STATES:
+        return
+    try:
+        boom.cancel_run(db, registry, job.run_id, actor=actor)
+    except boom.InvalidRunState:
+        db.rollback()
+    db.expire_all()
+    db.execute(
+        update(SandboxJob)
+        .where(SandboxJob.id == job_id, SandboxJob.status.in_(("queued", "preparing", "awaiting_approval")))
+        .values(status="cancelled", failure_code="CANCELLED", completed_at=datetime.now(UTC))
+    )  # never reached the runtime
+    db.execute(
+        update(SandboxJob).where(SandboxJob.id == job_id, SandboxJob.status == "running").values(status="cancelling")
+    )  # the execute task kills the container on its next check, then records `cancelled`
+    db.commit()
 
 
 class _Handler:

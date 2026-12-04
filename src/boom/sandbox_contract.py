@@ -56,8 +56,10 @@ class _Strict(BaseModel):
 
 
 class ImageRef(_Strict):
-    # Pinned by digest: "registry/name@sha256:<64 hex>"
-    reference: Annotated[str, StringConstraints(pattern=r"^[a-z0-9./_-]{1,200}@sha256:[0-9a-f]{64}$")]
+    # Pinned by digest: "[registry[:port]/]name@sha256:<64 hex>" (the port form was added compatibly in Phase 7)
+    reference: Annotated[
+        str, StringConstraints(pattern=r"^(?:[a-z0-9][a-z0-9.-]*:[0-9]{1,5}/)?[a-z0-9./_-]{1,200}@sha256:[0-9a-f]{64}$")
+    ]
 
 
 class InputArtifact(_Strict):

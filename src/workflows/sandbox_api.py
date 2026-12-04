@@ -14,7 +14,7 @@ from typing import Any, Literal
 from fastapi import APIRouter, Depends, Header, Query, Response
 from fastapi.responses import JSONResponse, PlainTextResponse
 from pydantic import BaseModel, ConfigDict, Field
-from sqlalchemy import func, select, update
+from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from src.auth import require_api_key
@@ -33,7 +33,7 @@ from src.sandbox import workspace as workspaces
 from src.sandbox.models import TERMINAL_JOB_STATES, SandboxJob, SandboxWorkspace, transition
 from src.sandbox.runtime import RuntimeUnavailable
 
-from .sandbox import RECONCILE_WORKFLOW, create_execution
+from .sandbox import RECONCILE_WORKFLOW, cancel_job, create_execution
 
 router = APIRouter(
     prefix="/v1/projects/{project_id}/sandbox", dependencies=[Depends(require_api_key)], tags=["assembly-sandbox"]
@@ -385,21 +385,7 @@ def cancel_execution(
     job = _job(db, project, job_id)
     if job.status in TERMINAL_JOB_STATES:
         return _error(409, "already_finished", f"The execution is already {job.status}.")
-    try:
-        engine.cancel_run(db, registry, job.run_id, actor=f"user:{user.id}")
-    except engine.InvalidRunState:
-        db.rollback()
-    db.expire_all()
-    # Compare-and-set: the worker may change the status concurrently, and its result must never be overwritten.
-    db.execute(
-        update(SandboxJob)
-        .where(SandboxJob.id == job_id, SandboxJob.status.in_(("queued", "preparing", "awaiting_approval")))
-        .values(status="cancelled", failure_code="CANCELLED", completed_at=datetime.now(UTC))
-    )  # never reached the runtime
-    db.execute(
-        update(SandboxJob).where(SandboxJob.id == job_id, SandboxJob.status == "running").values(status="cancelling")
-    )  # the execute task kills the container on its next check, then records `cancelled`
-    db.commit()
+    cancel_job(db, registry, job_id, actor=f"user:{user.id}")
     db.expire_all()
     return _job_view(db, _job(db, project, job_id))
 

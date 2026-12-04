@@ -25,7 +25,7 @@ from src.agents.registry import AgentRegistry
 from src.boom.engine import Registry, TaskSpec, WorkflowDefinition
 from src.platform.database import get_session_factory
 
-from . import project_intel
+from . import project_intel, quality
 from . import sandbox as sandbox_workflows
 from .agents import AgentTaskHandler, agent_execution_workflow, build_agent_registry
 from .intelligence import IntelligenceStep, ProviderFactory, SpecificationApprovalGate, default_provider_factory
@@ -120,4 +120,5 @@ def build_registry(
     registry.register_workflow(agent_execution_workflow())
     project_intel.register(registry, sessions, github_factory)
     sandbox_workflows.register(registry, sessions, sandbox_backend_factory)
+    quality.register(registry, sessions)
     return registry

@@ -156,6 +156,19 @@ class Registry:
     def __init__(self) -> None:
         self._handlers: dict[tuple[str, int], TaskHandler] = {}
         self._workflows: dict[tuple[str, int], WorkflowDefinition] = {}
+        self._run_finished_hooks: list[Callable[[Session, Any], None]] = []
+
+    def add_run_finished_hook(self, hook: Callable[[Session, Any], None]) -> None:
+        """
+        Registers a callback invoked (inside the engine's transaction, under the
+        run lock) when a run reaches a terminal status. Hooks must not write to
+        the database or raise: they may only schedule work for after the commit
+        (e.g. waking a task that waits for this run). See ADR-016.
+        """
+        self._run_finished_hooks.append(hook)
+
+    def run_finished_hooks(self) -> tuple[Callable[[Session, Any], None], ...]:
+        return tuple(self._run_finished_hooks)
 
     def register_handler(self, handler: TaskHandler) -> None:
         key = (handler.task_type, handler.version)
