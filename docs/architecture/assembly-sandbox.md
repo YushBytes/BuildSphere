@@ -90,7 +90,7 @@ The job container's flags:
 | Limit | Default | Contract bound | Enforced by |
 |---|---|---|---|
 | Wall clock | 600 s | 1–3600 s | Backend deadline, then `docker kill` |
-| CPU | 1000 m | 100–8000 m | `--cpus` (cgroup `cpu.max`) |
+| CPU | 1000 m | 100–8000 m | `--cpus` (cgroup `cpu.max`), capped at the Docker host's CPU count (Docker refuses more; recorded as `cpu_applied`) |
 | Memory | 1024 MiB | 64–16384 MiB | `--memory` = `--memory-swap` (OOM kill) |
 | Processes | 256 | 1–1024 | `--pids-limit` |
 | Disk (work area) | 512 MiB | 16–20480 MiB | tmpfs size (ENOSPC) |

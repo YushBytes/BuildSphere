@@ -3,7 +3,7 @@
 **Scope:** verifying untrusted project code and reporting results. Design: [quality-guardian.md](../architecture/quality-guardian.md), [ADR-016](../decisions/ADR-016-quality-guardian.md). Execution isolation is the Assembly Sandbox's: [ASSEMBLY_SANDBOX_SECURITY.md](ASSEMBLY_SANDBOX_SECURITY.md).
 
 > **Honest status.**
-> - Project code executes only as Assembly Sandbox jobs. In production that means gVisor `runsc` (`hardened`), enforced by configuration. The quality end-to-end tests ran under gVisor in the CI `sandbox-real` job (see [PHASE_7](../phases/PHASE_7_QUALITY_GUARDIAN.md#test-evidence)); that is a GitHub-hosted runner, not a production host.
+> - Project code executes only as Assembly Sandbox jobs. In production that means gVisor `runsc` (`hardened`), enforced by configuration. The three quality end-to-end tests passed under gVisor `release-20261130.0` in the CI `sandbox-real` job (run 47393475424; see [PHASE_7](../phases/PHASE_7_QUALITY_GUARDIAN.md#test-evidence)). That is a GitHub-hosted runner, not a production host.
 > - No external assessment has been done. Quality Guardian does not provide complete security, accessibility or performance coverage, and its static findings are indicators, not confirmed vulnerabilities.
 
 ## Controls

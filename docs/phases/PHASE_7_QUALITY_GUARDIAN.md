@@ -70,9 +70,18 @@ Decision: [ADR-016](../decisions/ADR-016-quality-guardian.md). Design: [`quality
 
 gVisor is not installed on the development host; the **hardened** profile is verified only in CI.
 
-### GitHub Actions
+### GitHub Actions (run 47393475424, commit `ab488d8`, all jobs green)
 
-Recorded after the push (see [PHASE_STATUS](../roadmap/PHASE_STATUS.md)).
+| Job | Result |
+|---|---|
+| Tests | PostgreSQL 16: 775 passed, 12 skipped (including the PostgreSQL-integration tests); SQLite: 770 passed, 14 skipped |
+| Lint, types, dependency audit | ruff baseline and strict pass; 176 files formatted; mypy: no issues in 118 files; pip-audit: no known vulnerabilities |
+| Docker image build + compose integration | `PASS` for agent runtime, project intelligence, assembly sandbox and **quality guardian** |
+| Real runtime (**hardened** profile) | gVisor `runsc release-20261130.0` on `ubuntu-latest`: Assembly Sandbox probes 9 passed; Quality Guardian 3 passed: real byte-compilation and unittest in the base image, build/test failures located at file and line, and with the curated tool image built from `docker/quality-tools` and pinned by digest: pytest JUnit results, ruff F401 at `app/core.py:1`, mypy error at `app/core.py:9`, Alembic upgrade → downgrade → re-upgrade on a disposable SQLite database |
+
+The first run of this phase (47391069221, `cdbbda3`) passed lint/types/audit, both test suites and the compose job. In the gVisor job the base-image quality tests passed, but the tool-image test failed: the comprehensive profile asks for 4 CPUs, Docker refuses `--cpus` above the host's CPU count, and this private repository's runners have 2. Fixed in `ab488d8`: the Docker backend caps the CPU ceiling at the daemon's CPU count (read in `verify()`, recorded as `cpu_applied`; `test_cpu_limit_is_capped_at_the_hosts_cpu_count`). The local suite counts above were taken before that commit added its unit test.
+
+This is evidence from a CI runner, not an independent security assessment.
 
 ## Deferred (not implemented)
 

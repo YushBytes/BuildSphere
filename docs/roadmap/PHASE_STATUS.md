@@ -22,15 +22,15 @@ _Last updated: 2026-12-04._
 
 | Check | Result |
 |---|---|
-| Test suite, SQLite | 769 passed, 14 skipped (12 opt-in real-runtime tests, 2 PostgreSQL-only) |
-| Test suite, PostgreSQL 16 (disposable container, incl. PostgreSQL-integration tests) | 774 passed, 12 skipped (all skips: opt-in real-runtime tests) |
+| Test suite, SQLite | 770 passed, 14 skipped in CI (12 opt-in real-runtime tests, 2 PostgreSQL-only); 769 passed locally before the CPU-cap unit test was added |
+| Test suite, PostgreSQL 16 (incl. PostgreSQL-integration tests) | 775 passed, 12 skipped in CI; 774 passed locally on a disposable container (all skips: opt-in real-runtime tests) |
 | Alembic | upgrade → check (no drift) → downgrade → upgrade, PostgreSQL 16 and SQLite |
 | Lint / format / types | ruff baseline + strict: pass; format: pass; mypy: no issues (118 files) |
 | Real runtime, `standard` profile (runc) | Sandbox probes from Phase 6 unchanged; Quality Guardian real tests: 3 passed locally (base image and digest-pinned tool image) |
-| Real runtime, `hardened` profile (gVisor) | CI `sandbox-real` job only (gVisor is not installed locally); result recorded below after the push |
+| Real runtime, `hardened` profile (gVisor) | CI `sandbox-real` job (gVisor `release-20261130.0`): sandbox probes 9 passed, Quality Guardian 3 passed (base image and digest-pinned tool image); not run locally |
 | Compose integration, fake LLM + fake sandbox runtime (Agent Runtime; Project Intelligence; Assembly Sandbox; Quality Guardian) | all four pass locally; CI `docker` job |
 | Migrations | linear chain of 12 revisions, head `b9c0d1e2f3a4` (Quality Guardian) |
-| GitHub Actions | Recorded after the push |
+| GitHub Actions | Run 47393475424 on `ab488d8`: all four jobs green (details in [`PHASE_7`](../phases/PHASE_7_QUALITY_GUARDIAN.md#test-evidence)) |
 
 ## Open items carried forward
 
