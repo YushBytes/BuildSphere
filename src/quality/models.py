@@ -59,6 +59,10 @@ class QualityRun(UUIDPKMixin, TimestampMixin, Base):
     approved_plan_sha256: Mapped[str | None] = mapped_column(String(64), nullable=True)
     approved_by: Mapped[str | None] = mapped_column(ForeignKey("platform_users.id", ondelete="SET NULL"), nullable=True)
     approved_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    # Phase 8 (migration c0d1e2f3a4b5): who/what authorized the plan, and an optional delegation from an approved
+    # recovery proposal (bound to the repaired revision, profile and curated harness hashes).
+    approval_source: Mapped[str | None] = mapped_column(String(120), nullable=True)
+    approval_delegation: Mapped[dict | None] = mapped_column(JSON, nullable=True)
     gate_outcome: Mapped[str | None] = mapped_column(String(20), nullable=True)
     environment: Mapped[dict] = mapped_column(JSON, nullable=False, default=dict)
     resources: Mapped[dict] = mapped_column(JSON, nullable=False, default=dict)
