@@ -27,7 +27,8 @@ DEFAULT_SANDBOX_IMAGES = {
     # Curated, digest-pinned execution images. Never user-supplied.
     "python-3.12": "python@sha256:aa943ce411423c7582288f18707ff66eddcbaeb510502d747a72aeb34f30d159",
 }
-_DIGEST_REF = re.compile(r"^[a-z0-9./_-]{1,200}@sha256:[0-9a-f]{64}$")
+# Optional "host:port/" registry prefix (e.g. a private registry); always pinned by digest.
+_DIGEST_REF = re.compile(r"^(?:[a-z0-9][a-z0-9.-]*:[0-9]{1,5}/)?[a-z0-9./_-]{1,200}@sha256:[0-9a-f]{64}$")
 
 
 def _sandbox(environment: str) -> dict[str, Any]:
@@ -59,6 +60,17 @@ def _sandbox(environment: str) -> dict[str, Any]:
         "sandbox_max_log_bytes": _positive("SANDBOX_MAX_LOG_BYTES", 1024 * 1024),
         "sandbox_max_artifacts": _positive("SANDBOX_MAX_ARTIFACTS", 100),
         "sandbox_tmp_mib": _positive("SANDBOX_TMP_MIB", 128),
+    }
+
+
+def _quality() -> dict[str, Any]:
+    # Quality Guardian (Phase 7, ADR-016). Execution images are names from SANDBOX_IMAGES (digest-pinned);
+    # the advisory database is an offline OSV-format bundle (no network access at scan time).
+    return {
+        "quality_base_image": os.getenv("QUALITY_BASE_IMAGE", "python-3.12").strip(),
+        "quality_tool_image": os.getenv("QUALITY_TOOL_IMAGE", "python-3.12").strip(),
+        "quality_advisory_db": os.getenv("QUALITY_ADVISORY_DB", "").strip(),
+        "quality_max_findings": _positive("QUALITY_MAX_FINDINGS", 5000),
     }
 
 
@@ -196,6 +208,11 @@ class Settings:
     sandbox_max_log_bytes: int = 1024 * 1024
     sandbox_max_artifacts: int = 100
     sandbox_tmp_mib: int = 128
+    # Quality Guardian (Phase 7, ADR-016).
+    quality_base_image: str = "python-3.12"
+    quality_tool_image: str = "python-3.12"
+    quality_advisory_db: str = ""
+    quality_max_findings: int = 5000
 
     @property
     def is_production(self) -> bool:
@@ -249,6 +266,7 @@ def get_settings() -> Settings:
         pi_github_timeout_seconds=float(os.getenv("PI_GITHUB_TIMEOUT_SECONDS", "20")),
         pi_github_strategy=_choice("PI_GITHUB_STRATEGY", "tarball", ("tarball", "api")),
         **_sandbox(environment),
+        **_quality(),
         allow_dev_identity_header=os.getenv(
             "ALLOW_DEV_IDENTITY_HEADER", dev_header_default
         ).strip().lower() in ("1", "true", "yes"),
