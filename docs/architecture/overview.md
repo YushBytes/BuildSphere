@@ -36,7 +36,7 @@ flowchart LR
 | 4. Agent Runtime | `src/agents`, `src/workflows/agents*.py` | **Implemented (Phase 4)**: bounded, metered, approval-gated agents inside Boom tasks. See [`agent-runtime.md`](agent-runtime.md) |
 | 5. Assembly Sandbox | `src/sandbox`, `src/workflows/sandbox*.py` | **Implemented (Phase 6)**: workspaces from snapshots; argv commands in isolated containers (gVisor in production) with no network and enforced limits; per-operation approval; Boom-driven; hashed artifacts; reconciliation. See [`assembly-sandbox.md`](assembly-sandbox.md) |
 | 6. Quality Guardian | `src/quality`, `src/workflows/quality*.py` | **Implemented (Phase 7)**: evidence-driven verification of a frozen input; versioned profiles; execution checks as Assembly Sandbox jobs approved per plan hash; static secret, security, dependency, API, migration, architecture and accessibility checks; deterministic gate where missing evidence never passes; JSON/Markdown reports. See [`quality-guardian.md`](quality-guardian.md) |
-| 7. Recovery Engine | — | Not started (the legacy self-healer was retired, ADR-010) |
+| 7. Recovery Engine | `src/recovery`, `src/workflows/recovery*.py` | **Implemented (Phase 8)**: cases from Quality Guardian evidence; deterministic classification; diagnosis separating facts from AI hypotheses; structured, hash-bound patches with deterministic risk; exact owner/admin approval; application in the Assembly Sandbox; independent Quality Guardian verification with line-mapped regression comparison; rollback. See [`recovery-engine.md`](recovery-engine.md) |
 | 8. Delivery Platform | `platform_credentials` table (schema only) | Not started |
 
 Further reading:
@@ -49,4 +49,5 @@ Further reading:
 - [`project-intelligence.md`](project-intelligence.md): Project Intelligence design
 - [`assembly-sandbox.md`](assembly-sandbox.md): Assembly Sandbox design
 - [`quality-guardian.md`](quality-guardian.md): Quality Guardian design
-- [`../decisions/`](../decisions/): architecture decision records (ADR-001 to ADR-016)
+- [`recovery-engine.md`](recovery-engine.md): Recovery Engine design
+- [`../decisions/`](../decisions/): architecture decision records (ADR-001 to ADR-017)

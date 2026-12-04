@@ -28,6 +28,7 @@ BuildSphere is **not production-ready**. This page lists the controls that exist
 | Audit | Platform, Intelligence (including decisions) and budget mutations write audit records, with a forbidden-key guard on metadata | Service tests |
 | Test safety | The test suite never inherits a real `DATABASE_URL`, LLM key or workspace | `tests/conftest.py` |
 | Verification (Phase 7) | Quality Guardian runs project code only as Assembly Sandbox jobs approved per plan hash; static checks never execute code; secrets are redacted everywhere; vulnerability data only from an offline advisory bundle; the gate never passes without evidence; waivers need an owner/admin, a reason and an audit record; the Quality Analyst agent is read-only and cannot change gates. Details in [`QUALITY_GUARDIAN_SECURITY.md`](QUALITY_GUARDIAN_SECURITY.md) | ADR-016, `tests/quality` |
+| Repair (Phase 8) | Recovery Engine repairs only through structured, hash-bound patches approved by an owner/admin for the exact proposal hash; PROHIBITED changes (weakened tests, suppressions, removed auth/audit, disabled security controls, secrets) are never approvable; HIGH risk needs an explicit acknowledgement; patches apply only in the Assembly Sandbox; Quality Guardian alone decides VERIFIED; rollback preserves history; agents are read-only and metered. Details in [`RECOVERY_ENGINE_SECURITY.md`](RECOVERY_ENGINE_SECURITY.md) | ADR-017, `tests/recovery` |
 | Dependencies | `pip-audit` runs in CI | CI `quality` job |
 
 ## Known limitations

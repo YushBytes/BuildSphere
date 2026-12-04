@@ -137,3 +137,29 @@ sequenceDiagram
     W->>DB: evidence (lifecycle states) -> gate (FAIL > BLOCKED > INCOMPLETE > N/A > PASS) -> reports (artifacts) -> cleanup
     U->>API: GET checks, findings, gate, report; PUT waivers (admin, audited); GET compare
 ```
+
+## Recovery Engine: from a quality finding to a verified repair (Phase 8)
+
+```mermaid
+sequenceDiagram
+    actor U as Owner/admin
+    participant API as API
+    participant W as Boom worker
+    participant AG as Agents (metered, read-only tools)
+    participant SB as Assembly Sandbox
+    participant QG as Quality Guardian
+
+    U->>API: POST /recovery/cases/from-quality {quality_run_id, finding_ids}
+    API->>W: recovery_analysis@1 (immutable base workspace from the verified manifest)
+    W->>W: context (scoped, redacted) -> classify (deterministic)
+    W->>AG: diagnose: root_cause_analyst (hypotheses, labelled) if needed
+    W->>AG: propose: deterministic generator or repair_planner
+    W->>W: validate: paths, scope, stale base, limits, risk -> proposal hash (PROPOSAL_READY)
+    U->>API: request-approval; approval {proposal_sha256, acknowledge_high_risk}
+    U->>API: POST /start -> recovery_repair@1
+    W->>SB: apply: patch harness job (spec hash covers the patch) -> outputs
+    W->>W: capture: verify every hash -> NEW revision in a repair workspace
+    W->>QG: verify: quality run on exactly that revision (delegated plan approval)
+    QG-->>W: checks, findings, gate
+    W->>W: compare (line-mapped) -> outcome -> rollback (policy) -> report -> cleanup
+```

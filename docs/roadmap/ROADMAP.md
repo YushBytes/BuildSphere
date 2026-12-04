@@ -59,7 +59,7 @@ permission limits and orchestrated by Boom.
 | 5 | Project Intelligence | ✅ Completed (deferred items below) |
 | 6 | Assembly Sandbox | ✅ Completed (deferred items below) |
 | 7 | Quality Guardian | ✅ Completed (deferred items below) |
-| 8 | Recovery Engine | Planned |
+| 8 | Recovery Engine | ✅ Completed (deferred items below) |
 | 9 | Delivery Platform | Planned |
 | 10 | User Experience Platform | Planned |
 | 11 | End-to-End Integration | Planned |
@@ -203,10 +203,29 @@ feeds; runtime API tests; non-SQLite disposable databases; browser
 accessibility scans; benchmarks; YAML OpenAPI validation; CI/PR
 integration; automatic repair (Phase 8).
 
-### Phases 8–12
+### Phase 8 — Recovery Engine ✅
 
-- **8 Recovery Engine** — bounded feedback loop with Quality Guardian
-  (the legacy self-healer prototype was retired in Phase 3).
+Delivered (details and evidence:
+[`../phases/PHASE_8_RECOVERY_ENGINE.md`](../phases/PHASE_8_RECOVERY_ENGINE.md)):
+recovery cases with an explicit, audited, compare-and-set state machine;
+immutable baselines rebuilt from Quality Guardian's verified input
+manifest; deterministic failure classification; diagnosis separating
+verified observations from AI hypotheses (Root-Cause Analyst); structured,
+hash-bound patches from deterministic generators or the Repair Planner,
+validated for paths, scope, staleness and limits; deterministic risk
+(PROHIBITED never approvable, HIGH acknowledged); exact owner/admin
+approval of the proposal hash; patch application by a BuildSphere harness
+in the Assembly Sandbox producing a new revision; Quality Guardian
+verification with delegated, exactly-bound plan approval; line-mapped
+regression comparison; rollback preserving history. ADR-017.
+
+**Deferred:** promoting verified repairs into user workspaces, branches or
+commits (Phase 9); repairs for dependency, secret and environment
+categories; sandboxed formatter-generated fixes; binary changes;
+multi-attempt autonomous loops; external security assessment.
+
+### Phases 9–12
+
 - **9 Delivery Platform** — builds on the credentials vault.
 - **10 User Experience Platform**, **11 End-to-End Integration**,
   **12 Production Hardening and BuildSphere Bench**.
@@ -221,7 +240,7 @@ integration; automatic repair (Phase 8).
 | Agent Runtime | `src/agents/`, `src/workflows/agents*.py`, `src/workflows/agent_tools.py` | Implemented (Phase 4) |
 | Assembly Sandbox | `src/sandbox/`, `src/workflows/sandbox*.py`, `src/boom/sandbox_contract.py` | Implemented (Phase 6); network allowlists and previews deferred |
 | Quality Guardian | `src/quality/`, `src/workflows/quality*.py`, `docker/quality-tools/` | Implemented (Phase 7); execution checks for Python only |
-| Recovery Engine | — | Not implemented (legacy self-healer retired in Phase 3) |
+| Recovery Engine | `src/recovery/`, `src/workflows/recovery*.py` | Implemented (Phase 8); every repair needs a human approval |
 | Delivery Platform | `platform_credentials` table (schema only) | Not implemented |
 
 ## Development workflow

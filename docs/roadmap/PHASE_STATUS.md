@@ -1,6 +1,6 @@
 # Phase status
 
-_Last updated: 2026-12-04._
+_Last updated: 2026-12-05._
 
 | Phase | Name | Status | Evidence |
 |---|---|---|---|
@@ -12,25 +12,25 @@ _Last updated: 2026-12-04._
 | 5 | Project Intelligence | ✅ Completed, with deferred items | [`PHASE_5_PROJECT_INTELLIGENCE.md`](../phases/PHASE_5_PROJECT_INTELLIGENCE.md) |
 | 6 | Assembly Sandbox | ✅ Completed, with deferred items | [`PHASE_6_ASSEMBLY_SANDBOX.md`](../phases/PHASE_6_ASSEMBLY_SANDBOX.md) |
 | 7 | Quality Guardian | ✅ Completed, with deferred items | [`PHASE_7_QUALITY_GUARDIAN.md`](../phases/PHASE_7_QUALITY_GUARDIAN.md) |
-| 8 | Recovery Engine | Not started | — |
+| 8 | Recovery Engine | ✅ Completed, with deferred items | [`PHASE_8_RECOVERY_ENGINE.md`](../phases/PHASE_8_RECOVERY_ENGINE.md) |
 | 9 | Delivery Platform | Not started | — |
 | 10 | User Experience Platform | Not started | — |
 | 11 | End-to-End Integration | Not started | — |
 | 12 | Production Hardening and BuildSphere Bench | Not started | — |
 
-## Latest verification (Phase 7)
+## Latest verification (Phase 8)
 
 | Check | Result |
 |---|---|
-| Test suite, SQLite | 770 passed, 14 skipped in CI (12 opt-in real-runtime tests, 2 PostgreSQL-only); 769 passed locally before the CPU-cap unit test was added |
-| Test suite, PostgreSQL 16 (incl. PostgreSQL-integration tests) | 775 passed, 12 skipped in CI; 774 passed locally on a disposable container (all skips: opt-in real-runtime tests) |
+| Test suite, SQLite | 836 passed, 17 skipped locally (14 opt-in real-runtime tests, 2 PostgreSQL-only, 1 symlink test Windows does not permit) |
+| Test suite, PostgreSQL 16 (disposable container, incl. PostgreSQL-integration tests) | 841 passed, 15 skipped locally |
 | Alembic | upgrade → check (no drift) → downgrade → upgrade, PostgreSQL 16 and SQLite |
-| Lint / format / types | ruff baseline + strict: pass; format: pass; mypy: no issues (118 files) |
-| Real runtime, `standard` profile (runc) | Sandbox probes from Phase 6 unchanged; Quality Guardian real tests: 3 passed locally (base image and digest-pinned tool image) |
-| Real runtime, `hardened` profile (gVisor) | CI `sandbox-real` job (gVisor `release-20261130.0`): sandbox probes 9 passed, Quality Guardian 3 passed (base image and digest-pinned tool image); not run locally |
-| Compose integration, fake LLM + fake sandbox runtime (Agent Runtime; Project Intelligence; Assembly Sandbox; Quality Guardian) | all four pass locally; CI `docker` job |
-| Migrations | linear chain of 12 revisions, head `b9c0d1e2f3a4` (Quality Guardian) |
-| GitHub Actions | Run 47393475424 on `ab488d8`: all four jobs green (details in [`PHASE_7`](../phases/PHASE_7_QUALITY_GUARDIAN.md#test-evidence)) |
+| Lint / format / types | ruff baseline + strict: pass; format: pass; mypy: no issues (136 files) |
+| Real runtime, `standard` profile (runc) | Recovery real tests: 2 passed with the digest-pinned tool image (deterministic F401 repair ends VERIFIED on real evidence) |
+| Real runtime, `hardened` profile (gVisor) | CI `sandbox-real` job only; result recorded below after the push |
+| Compose integration (Agent Runtime; Project Intelligence; Assembly Sandbox; Quality Guardian; Recovery Engine) | all five pass locally; CI `docker` job |
+| Migrations | linear chain of 13 revisions, head `c0d1e2f3a4b5` (Recovery Engine) |
+| GitHub Actions | Recorded after the push |
 
 ## Open items carried forward
 
@@ -52,5 +52,7 @@ _Last updated: 2026-12-04._
 | Vulnerability coverage depends on an operator-installed offline advisory bundle; no network-backed feed (ADR-016) | Current vulnerability data |
 | Quality Guardian execution checks beyond Python (toolchain images, dependency caches) | Verifying non-Python projects |
 | Non-SQLite disposable databases, runtime API tests, browser accessibility scans, benchmarks (ADR-016) | Deeper verification |
+| Promotion of verified repairs into workspaces/branches/commits (ADR-017) | Delivering repairs (Phase 9) |
+| Repairs for dependency, secret and environment categories; formatter-generated fixes (ADR-017) | Broader automated repair |
 | Intelligence UI (no frontend exists) | Phase 10 |
 | Intelligence output-quality evaluation (datasets, scoring) | Confidence in model output beyond schema validity |

@@ -30,9 +30,9 @@ flowchart LR
   build & tests & lint & migrations & dependencies & secrets & sast & api_contract & architecture & accessibility & performance --> evidence --> gate --> report --> cleanup
 ```
 
-- **init**: re-verifies the frozen input (revision hash, every blob). Failure blocks the run (`BLOCKED` gate decision recorded).
+- **init**: re-verifies the frozen input (revision hash, every blob) and records the verified input manifest as an artifact (Phase 8 rebuilds recovery baselines from it). Failure blocks the run (`BLOCKED` gate decision recorded).
 - **plan**: detects ecosystems/frameworks, decides each check's status, builds exact sandbox requests and `plan_sha256`, records approval reasons (from the sandbox approval policy), and records the static migration graph check.
-- **approval** (gate): passes when no execution needs approval or the approved hash equals the plan hash; otherwise waits for an owner/admin (no worker held).
+- **approval** (gate): passes when no execution needs approval or the approved hash equals the plan hash; otherwise waits for an owner/admin (no worker held). A run created by the Recovery Engine carries an *approval delegation* from the human recovery approval; the plan is pre-approved only if its revision, profile and every harness hash match it (`approval_source` records it).
 - **build / tests / lint / migrations** (execution families): submit Assembly Sandbox jobs (`sandbox_execution@1`, idempotency key `quality:<run>:<check>`), suspend until they settle, then parse the evidence. A run-finished hook wakes them after the sandbox run's commit.
 - **static families**: analyze the frozen input in the task.
 - **performance**: durations/limits/OOM of this run's jobs plus static asset sizes.
