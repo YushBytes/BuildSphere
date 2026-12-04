@@ -157,6 +157,16 @@ def test_docker_backend_refuses_a_missing_runtime_profile():
 # ── Docker argument hardening (pure) ────────────────────────────────────────
 
 
+def test_cpu_limit_is_capped_at_the_hosts_cpu_count():
+    backend = DockerBackend(runtime="runsc", profile="hardened")
+    job = _prepared()
+    assert backend.cpu_limit(job) == 0.5  # unknown host: the requested limit
+    backend.host_cpus = 2
+    big = _prepared(cpu_millicores=4000)
+    assert backend.cpu_limit(big) == 2.0 and "--cpus 2.000" in " ".join(backend.run_args(big))
+    assert backend.cpu_limit(job) == 0.5  # below the host count: unchanged
+
+
 def test_job_container_arguments_enforce_the_isolation_profile():
     args = DockerBackend(runtime="runsc", profile="hardened").run_args(_prepared())
     joined = " ".join(args)

@@ -78,6 +78,7 @@ class DockerBackend:
             raise RuntimeUnavailable("PROFILE_MISMATCH", "The hardened profile requires the gVisor runsc runtime.")
         self.binary, self.runtime, self.profile, self.sleep = binary, runtime, profile, sleep
         self._verified = False
+        self.host_cpus: int | None = None  # the daemon's CPU count, learned in verify()
 
     # ── CLI plumbing ────────────────────────────────────────────────────────
 
@@ -123,7 +124,17 @@ class DockerBackend:
             raise RuntimeUnavailable("SECCOMP_UNAVAILABLE", "seccomp is not enabled; execution is refused.")
         if not info.get("MemoryLimit", True) or not info.get("PidsLimit", True):
             raise RuntimeUnavailable("LIMITS_UNAVAILABLE", "cgroup memory/pids limits are unavailable.")
+        ncpu = info.get("NCPU")
+        self.host_cpus = ncpu if isinstance(ncpu, int) and ncpu > 0 else None
         self._verified = True
+
+    def cpu_limit(self, job: PreparedJob) -> float:
+        """
+        The CPU ceiling applied to the container: the job's limit, capped at the daemon's CPU count (Docker
+        refuses --cpus above it). Capping never loosens isolation: a container cannot use more CPUs than exist.
+        """
+        requested = job.cpu_millicores / 1000
+        return min(requested, float(self.host_cpus)) if self.host_cpus else requested
 
     # ── argument construction (pure; unit-tested) ───────────────────────────
 
@@ -159,7 +170,7 @@ class DockerBackend:
             "--memory-swap",
             f"{job.memory_mib}m",
             "--cpus",
-            f"{job.cpu_millicores / 1000:.3f}",
+            f"{self.cpu_limit(job):.3f}",
             "--ulimit",
             "nofile=1024:1024",
             "--ulimit",
@@ -327,6 +338,7 @@ class DockerBackend:
         resources = {
             "limits": {
                 "cpu_millicores": job.cpu_millicores,
+                "cpu_applied": self.cpu_limit(job),
                 "memory_mib": job.memory_mib,
                 "max_processes": job.max_processes,
                 "disk_mib": job.disk_mib,

@@ -71,6 +71,21 @@ def _verify(client, reg, project, user, snapshot_id, profile):
     return run, checks, gate
 
 
+def _summary(checks: dict) -> str:
+    """Compact, untruncated diagnostics for CI logs: each check's status, reason, summary and job outcome."""
+    out = {}
+    for cid, c in sorted(checks.items()):
+        sandbox = (c.get("details") or {}).get("sandbox") or {}
+        out[cid] = {
+            "status": c["status"],
+            "reason": c.get("reason_code"),
+            "summary": (c.get("summary") or "")[:300],
+            "job": {k: sandbox.get(k) for k in ("job_status", "job_failure_code", "exit_code", "runtime_profile")},
+            "tails": {k: str((c.get("details") or {}).get(k) or "")[-600:] for k in ("output_tail", "stderr_tail")},
+        }
+    return json.dumps(out, indent=1)
+
+
 CLEAN = {
     "calc.py": "def add(a, b):\n    return a + b\n",
     "test_calc.py": "import unittest\nfrom calc import add\n\n\nclass T(unittest.TestCase):\n"
@@ -162,8 +177,11 @@ def downgrade():
 def test_real_pytest_ruff_mypy_and_disposable_migrations_in_the_tool_image(client, real, db, project, user):
     snap = make_snapshot(db, project, TOOLS)
     run, checks, gate = _verify(client, real, project, user, snap.id, "comprehensive")
+    summary = _summary(checks)
+    expected = {"tests": "failed", "lint": "failed", "typecheck": "failed", "migrations_runtime": "passed"}
+    assert {k: checks[k]["status"] for k in expected} == expected, summary
     tests = checks["tests"]
-    assert tests["status"] == "failed" and (tests["metrics"]["passed"], tests["metrics"]["failed"]) == (1, 1), tests
+    assert (tests["metrics"]["passed"], tests["metrics"]["failed"]) == (1, 1), summary
     assert checks["lint"]["status"] == "failed"  # F401 unused import os
     lint = client.get(f"{base(project)}/runs/{run['id']}/findings?check_id=lint", headers=auth(user.id)).json()
     assert any(f["rule"] == "ruff.F401" and f["path"] == "app/core.py" and f["line_start"] == 1 for f in lint["items"])
