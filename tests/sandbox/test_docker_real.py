@@ -177,15 +177,28 @@ def test_pids_limit(backend):
     assert int(ok) < 64 and failed == "True", (ok, failed)
 
 
+def _stream(result, name: str) -> str:
+    with tarfile.open(fileobj=io.BytesIO(result.result_tar)) as tf:
+        return tf.extractfile(f".bs/{name}").read().decode(errors="replace")
+
+
 def test_leftover_processes_do_not_block_collection(backend):
-    """A job that leaves background processes behind still finishes promptly with its results."""
-    code = b"import subprocess\nfor _ in range(40):\n    subprocess.Popen(['sleep', '300'])\nprint('spawned')\n"
+    """
+    A job that exhausts the pids limit with background processes and exits without reaping them still
+    finishes promptly with its results: the bootstrap kills leftovers and --init reaps them.
+    """
+    code = (
+        b"import subprocess\nn = 0\ntry:\n    for _ in range(500):\n"
+        b"        subprocess.Popen(['sleep', '300']); n += 1\nexcept OSError:\n    pass\n"
+        b"print('spawned', n, flush=True)\n"
+    )
     started = time.monotonic()
     result = _run(backend, _job(["python", "bg.py"], {"bg.py": code}, max_processes=64))
-    assert result.status == "completed" and _stdout(result).strip() == "spawned", (
-        result.status,
-        result.failure_message,
-    )
+    assert result.status == "completed" and result.result_tar, (result.status, result.failure_message)
+    out, err = _stream(result, "stdout"), _stream(result, "stderr")
+    assert out.startswith("spawned "), (out, err[-2000:], _stream(result, "exit"))
+    assert 0 < int(out.split()[1]) < 64, out
+    assert _exit(result) == 0
     assert time.monotonic() - started < 60
 
 
