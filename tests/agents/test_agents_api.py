@@ -126,6 +126,8 @@ def test_agents_are_discoverable(client, wired, user):
         "engineering_planner",
         "repository_analyst",
         "quality_analyst",
+        "root_cause_analyst",
+        "repair_planner",
     }
     detail = client.get("/v1/agents/engineering_planner?version=1", headers=auth(user.id)).json()
     assert detail["input_schema"]["type"] == "object" and "deterministic_plan_sha256" in json.dumps(
@@ -296,6 +298,8 @@ def test_all_builtin_agents_share_one_runtime(wired):
         "engineering_planner",
         "repository_analyst",
         "quality_analyst",
+        "root_cause_analyst",
+        "repair_planner",
     }
     assert registry.get_workflow("agent_execution").tasks[0].task_type == "agent.execute"
 

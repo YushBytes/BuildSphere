@@ -112,8 +112,10 @@ def test_builtin_registry_is_valid_and_pins_tools():
         "architecture_analyst@1",
         "engineering_planner@1",
         "quality_analyst@1",
+        "repair_planner@1",
         "repository_analyst@1",
         "requirements_analyst@1",
+        "root_cause_analyst@1",
     ]
     for agent in agents.list():
         assert all("@" in ref for ref in agent.tools)
