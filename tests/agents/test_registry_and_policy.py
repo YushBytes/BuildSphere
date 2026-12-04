@@ -108,7 +108,13 @@ def test_unsafe_tools_are_refused(kwargs, message):
 def test_builtin_registry_is_valid_and_pins_tools():
     agents = build_agent_registry()
     ids = sorted(f"{a.agent_id}@{a.version}" for a in agents.list())
-    assert ids == ["architecture_analyst@1", "engineering_planner@1", "repository_analyst@1", "requirements_analyst@1"]
+    assert ids == [
+        "architecture_analyst@1",
+        "engineering_planner@1",
+        "quality_analyst@1",
+        "repository_analyst@1",
+        "requirements_analyst@1",
+    ]
     for agent in agents.list():
         assert all("@" in ref for ref in agent.tools)
         assert not agent.permissions & {
