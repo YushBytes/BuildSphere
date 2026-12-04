@@ -146,14 +146,24 @@ def main() -> None:
     check(status == 200, "bounded logs retrievable")
 
     rec = c.json("POST", f"{base}/reconcile", None, (202,))
-    wait_for(lambda: c.json("GET", f"/v1/projects/{project['id']}/runs/{rec['run_id']}")["status"] == "completed",
-             "reconciliation run")
+    wait_for(
+        lambda: c.json("GET", f"/v1/projects/{project['id']}/runs/{rec['run_id']}")["status"] == "completed",
+        "reconciliation run",
+    )
     check(True, "reconciliation completed")
     disallowed = c.call(
         "POST",
         f"{base}/executions",
-        json.dumps({"workspace_id": ws["id"], "workspace_revision": ws["revision_sha256"], "image": "python-3.12",
-                    "command": ["true"], "purpose": "run", "network": "allowlist"}).encode(),
+        json.dumps(
+            {
+                "workspace_id": ws["id"],
+                "workspace_revision": ws["revision_sha256"],
+                "image": "python-3.12",
+                "command": ["true"],
+                "purpose": "run",
+                "network": "allowlist",
+            }
+        ).encode(),
     )[0]
     check(disallowed == 422, "network allowlists are refused (not implemented)")
     print("PASS: assembly sandbox compose integration")

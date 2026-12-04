@@ -166,13 +166,27 @@ def test_cancellation_kills_the_container(backend):
 def test_pids_limit(backend):
     code = (
         b"import subprocess\nprocs = []\nok = 0\nerr = ''\n"
-        b"for _ in range(200):\n    try:\n        procs.append(subprocess.Popen(['sleep', '30'])); ok += 1\n"
-        b"    except OSError as e:\n        err = str(e); break\nprint(ok, bool(err))\n"
-        b"for p in procs:\n    p.kill()\n"
+        b"for _ in range(300):\n    try:\n        procs.append(subprocess.Popen(['sleep', '30'])); ok += 1\n"
+        b"    except OSError as e:\n        err = str(e); break\n"
+        b"for p in procs:\n    p.kill(); p.wait()\nprint(ok, bool(err))\n"
     )
-    result = _run(backend, _job(["python", "fork.py"], {"fork.py": code}, max_processes=24))
+    # 64 leaves room for the runtime's own threads (gVisor's Sentry counts against the host pids cgroup).
+    result = _run(backend, _job(["python", "fork.py"], {"fork.py": code}, max_processes=64))
+    assert result.status == "completed" and result.result_tar, (result.status, result.failure_message)
     ok, failed = _stdout(result).split()
-    assert int(ok) < 24 and failed == "True"
+    assert int(ok) < 64 and failed == "True", (ok, failed)
+
+
+def test_leftover_processes_do_not_block_collection(backend):
+    """A job that leaves background processes behind still finishes promptly with its results."""
+    code = b"import subprocess\nfor _ in range(40):\n    subprocess.Popen(['sleep', '300'])\nprint('spawned')\n"
+    started = time.monotonic()
+    result = _run(backend, _job(["python", "bg.py"], {"bg.py": code}, max_processes=64))
+    assert result.status == "completed" and _stdout(result).strip() == "spawned", (
+        result.status,
+        result.failure_message,
+    )
+    assert time.monotonic() - started < 60
 
 
 def test_memory_limit(backend):

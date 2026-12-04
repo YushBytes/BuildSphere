@@ -216,6 +216,7 @@ class DockerBackend:
             f"bs-job-{job.job_id}",
             *self._labels(job),
             *self._hardening(job),
+            "--init",  # a minimal init reaps orphans, so leftover processes cannot exhaust the pids limit
             "--user",
             "65534:65534",
             "--mount",

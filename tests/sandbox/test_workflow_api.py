@@ -409,3 +409,28 @@ def test_execution_artifacts_record_provenance(client, wired, workspace, project
         if r.artifact_type == "sandbox_log":
             assert r.metadata_json["spec_sha256"] == job["spec_sha256"]
             assert r.metadata_json["workspace_revision"] == workspace["revision_sha256"]
+
+
+def test_a_cancel_racing_with_completion_ends_cancelled(client, wired, workspace, project, user):
+    """The person's cancel (recorded while the container ran) wins over a result that arrives just after."""
+    import api as api_module
+    from src.sandbox.fake_backend import FakeBackend
+    from src.workflows.definitions import build_registry
+
+    class Racing(FakeBackend):
+        def run(self, job, should_stop):
+            result = super().run(job, should_stop)
+            s = get_session_factory()()
+            s.execute(SandboxJob.__table__.update().where(SandboxJob.id == job.job_id).values(status="cancelling"))
+            s.commit()
+            s.close()
+            return result
+
+    api_module.app.state.boom_registry = build_registry(
+        provider_factory=lambda: wired["llm"],
+        agent_registry=api_module.app.state.agent_registry,
+        sandbox_backend_factory=lambda: Racing(),
+    )
+    job = _run_approved(client, project, user, workspace, ["bs-fake", "echo", "hi"])
+    assert (job["status"], job["failure_code"], job["cleanup_status"]) == ("cancelled", "CANCELLED", "done")
+    assert STATE.resources == {}

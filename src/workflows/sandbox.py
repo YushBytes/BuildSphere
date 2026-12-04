@@ -230,6 +230,8 @@ class _Handler:
             job = session.get(SandboxJob, job_id, populate_existing=True)
             assert job is not None
             if "status" in changes:
+                if job.status in ("cancelled", "cancelling") and changes["status"] not in ("cancelled", "failed"):
+                    raise TaskCancelled()
                 transition(job, changes.pop("status"))
             for k, v in changes.items():
                 setattr(job, k, v)
@@ -331,11 +333,15 @@ class ExecuteHandler(_Handler):
         except RuntimeUnavailable as exc:
             self._fail(ctx, job.id, exc.code, exc.message)
 
-        def take_slots(session: Session) -> bool:
+        def take_slots(session: Session) -> str:
             row = session.get(SandboxJob, job.id, populate_existing=True)
             assert row is not None
+            if row.status in ("cancelled", "cancelling"):
+                transition(row, "cancelled")
+                row.failure_code, row.completed_at = "CANCELLED", row.completed_at or datetime.now(UTC)
+                return "cancelled"
             if not sandbox.acquire_slots(session, row):
-                return False
+                return "busy"
             if row.status != "running":
                 transition(row, "running")
             row.attempts += 1
@@ -355,9 +361,12 @@ class ExecuteHandler(_Handler):
                     "limits": spec.limits.model_dump(),
                 },
             )
-            return True
+            return "started"
 
-        if not _fenced(ctx, self.session_factory, take_slots):
+        slot_state = _fenced(ctx, self.session_factory, take_slots)
+        if slot_state == "cancelled":
+            raise TaskCancelled()
+        if slot_state == "busy":
             raise TaskFailure(
                 "CONCURRENCY_LIMIT", "The sandbox concurrency limit is reached; retrying.", retryable=True
             )
@@ -400,7 +409,11 @@ class ExecuteHandler(_Handler):
             row.resources = {**result.resources, "reconciled_previous_attempt": result.reconciled_previous_attempt}
             row.cleanup_status = "done" if cleaned else "failed"
             artifact_id = None
-            if result.status == "completed" and result.result_tar is not None:
+            if row.status == "cancelling":  # a person cancelled while the container ran: that decision wins
+                transition(row, "cancelled")
+                row.exit_code, row.failure_code = result.exit_code, "CANCELLED"
+                row.failure_message = "Cancelled while running."
+            elif result.status == "completed" and result.result_tar is not None:
                 artifact_id = artifacts.register(
                     session,
                     organization_id=row.organization_id,
@@ -439,7 +452,7 @@ class ExecuteHandler(_Handler):
             return artifact_id
 
         result_artifact_id = _fenced(ctx, self.session_factory, finish)
-        if result.status == "cancelled":
+        if result.status == "cancelled" or self._job_status(job.id) == "cancelled":
             raise TaskCancelled()
         if result.status != "completed":
             retryable = result.failure_code in ("RUNTIME_ERROR",)
@@ -447,6 +460,14 @@ class ExecuteHandler(_Handler):
                 result.failure_code or "SANDBOX_FAILED", result.failure_message or "", retryable=retryable
             )
         return TaskOutcome.succeeded(job_id=job.id, result_artifact_id=result_artifact_id, cleaned=cleaned)
+
+    def _job_status(self, job_id: str) -> str | None:
+        db = self.session_factory()
+        try:
+            row = db.get(SandboxJob, job_id)
+            return row.status if row else None
+        finally:
+            db.close()
 
     def _cancel_requested(self, ctx: TaskContext) -> bool:
         db = self.session_factory()

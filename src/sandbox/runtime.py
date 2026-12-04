@@ -28,6 +28,8 @@ cp -R /workspace/src/. /workspace/work/ 2>/tmp/.bs/copy_err || { echo "workspace
 cd "/workspace/work/$BS_WORKDIR" || exit 98
 "$@" >/tmp/.bs/stdout.full 2>/tmp/.bs/stderr.full </dev/null
 echo $? >/tmp/.bs/exit
+kill -KILL -1 2>/dev/null
+n=0; while kill -0 -1 2>/dev/null && [ "$n" -lt 100000 ]; do n=$((n+1)); done
 head -c "$BS_LOG_BYTES" /tmp/.bs/stdout.full >/tmp/.bs/stdout
 head -c "$BS_LOG_BYTES" /tmp/.bs/stderr.full >/tmp/.bs/stderr
 wc -c </tmp/.bs/stdout.full >/tmp/.bs/stdout_bytes
