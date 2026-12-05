@@ -258,6 +258,11 @@ def test_engineering_planner_proposal_requires_approval_and_never_changes_the_pl
     assert state["status"] == "awaiting_approval"
     [pending] = client.get(f"{base}/agent-executions/{execution_id}/approvals", headers=auth(user.id)).json()["items"]
     assert pending["status"] == "pending" and pending["input"]["title"] == "Split booking"
+    # Phase 11: the project-level list (Approval Center) shows it; read-only, decisions stay on the decision route.
+    listed = client.get(f"{base}/agent-approvals?status=pending", headers=auth(user.id)).json()["items"]
+    assert [(a["id"], a["execution_id"], a["agent_id"]) for a in listed] == [
+        (pending["id"], execution_id, "engineering_planner")
+    ]
     decide = f"{base}/agent-approvals/{pending['id']}/decision"
     organizations_repo.add_member(
         db, organization_id=organization.id, user_id=other_user.id, role=MembershipRole.MEMBER
@@ -270,6 +275,9 @@ def test_engineering_planner_proposal_requires_approval_and_never_changes_the_pl
     r = client.post(decide, json={**body, "note": "fine"}, headers=auth(user.id))
     assert r.status_code == 200 and r.json()["status"] == "approved" and r.json()["decided_by"] == user.id
     assert client.post(decide, json=body, headers=auth(user.id)).json()["code"] == "approval_not_pending"
+    assert client.get(f"{base}/agent-approvals?status=pending", headers=auth(user.id)).json()["items"] == []
+    approved_list = client.get(f"{base}/agent-approvals?status=approved", headers=auth(user.id)).json()["items"]
+    assert approved_list[0]["id"] == pending["id"]
     assert run_until_settled(_registry(), run_id) == "completed"
     result = client.get(f"{base}/agent-executions/{execution_id}", headers=auth(user.id)).json()
     assert result["status"] == "succeeded" and result["output"]["applied"] is False

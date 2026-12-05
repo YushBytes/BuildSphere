@@ -333,6 +333,32 @@ def _approval_view(a: AgentApproval) -> dict[str, Any]:
     }
 
 
+@router.get("/v1/projects/{project_id}/agent-approvals")
+def list_project_approvals(
+    project: Project = Depends(get_authorized_project),
+    db: Session = Depends(get_db),
+    status: Literal["pending", "approved", "rejected", "expired"] | None = Query(None),
+    limit: int = Query(50, ge=1, le=200),
+):
+    """
+    Agent tool approvals of this project (Phase 11: the Approval Center). Read-only: decisions still go through
+    POST /agent-approvals/{id}/decision, which applies the same authorization and exact operation-hash binding.
+    """
+    stmt = select(AgentApproval).where(
+        AgentApproval.project_id == project.id, AgentApproval.organization_id == project.organization_id
+    )
+    if status:
+        stmt = stmt.where(AgentApproval.status == status)
+    rows = db.execute(stmt.order_by(AgentApproval.requested_at.desc()).limit(limit)).scalars()
+    items = []
+    for a in rows:
+        view = _approval_view(a)
+        execution = db.get(AgentExecution, a.execution_id)
+        view["agent_id"] = execution.agent_id if execution else None
+        items.append(view)
+    return {"items": items}
+
+
 @router.get("/v1/projects/{project_id}/agent-executions/{execution_id}/approvals")
 def get_approvals(execution_id: str, project: Project = Depends(get_authorized_project), db: Session = Depends(get_db)):
     execution = _execution(db, project, execution_id)
