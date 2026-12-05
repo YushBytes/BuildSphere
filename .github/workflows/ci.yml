@@ -15,7 +15,7 @@ concurrency:
 env:
   # No real LLM key in CI: tests use deterministic fakes and conftest forces a fake key.
   GEMINI_API_KEY: ci-fake-key
-  NEW_CODE: src/intelligence src/llm src/boom/engine src/boom/specification_intake.py src/boom/planning.py src/boom/sandbox_contract.py src/platform/identity.py src/platform/services/auth.py src/workflows src/agents src/project_intel src/sandbox src/quality src/recovery src/delivery src/platform/usage src/platform/artifacts src/platform/workspace.py src/platform/api/limits.py src/platform/api/retired.py tests/intelligence tests/boom tests/usage tests/artifacts tests/workflows tests/agents tests/project_intel tests/sandbox tests/quality tests/recovery tests/delivery tests/workflow_support.py tests/test_llm_providers.py tests/test_api_service.py tests/test_path_containment.py tests/test_identity.py scripts
+  NEW_CODE: src/intelligence src/llm src/boom/engine src/boom/specification_intake.py src/boom/planning.py src/boom/sandbox_contract.py src/platform/identity.py src/platform/services/auth.py src/workflows src/agents src/project_intel src/sandbox src/quality src/recovery src/delivery src/platform/usage src/platform/artifacts src/platform/workspace.py src/platform/api/limits.py src/platform/api/retired.py tests/intelligence tests/boom tests/usage tests/artifacts tests/workflows tests/agents tests/project_intel tests/sandbox tests/quality tests/recovery tests/delivery tests/frontend_contract tests/workflow_support.py tests/test_llm_providers.py tests/test_api_service.py tests/test_path_containment.py tests/test_identity.py scripts
 
 jobs:
   quality:
@@ -175,3 +175,45 @@ jobs:
       - name: Tear down
         if: always()
         run: docker compose -f docker-compose.agent-smoke.yml -p bs-agent-smoke --env-file /tmp/empty.env down -v
+
+  frontend:
+    name: Frontend (lint, types, unit/component/integration tests, production build, audit, end-to-end)
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - name: Install (lockfile only)
+        run: npm ci
+      - name: Lint
+        run: npm run lint
+      - name: Type check (strict)
+        run: npm run typecheck
+      - name: Unit, component and integration tests (fixtures captured from the real backend; no live services)
+        run: npm test
+      - name: Production build
+        env:
+          NEXT_TELEMETRY_DISABLED: "1"
+        run: npm run build
+      - name: Dependency audit
+        run: npm audit --audit-level=high
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+      - name: End-to-end tests (production build, desktop and mobile; API answered with captured responses)
+        env:
+          NEXT_TELEMETRY_DISABLED: "1"
+        run: npm run e2e
+      - name: Playwright report on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: web/playwright-report
+          retention-days: 7
