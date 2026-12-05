@@ -1,0 +1,153 @@
+{
+  "advisory_database": {
+    "available": false,
+    "reason": "No vulnerability advisory database is configured (QUALITY_ADVISORY_DB)."
+  },
+  "checks": {
+    "accessibility": {
+      "description": "Static markup checks; not a compliance assessment.",
+      "executes_code": false,
+      "title": "Accessibility (static)"
+    },
+    "api_contract": {
+      "description": "Route declarations, OpenAPI consistency and baseline compatibility (static).",
+      "executes_code": false,
+      "title": "API contract"
+    },
+    "architecture": {
+      "description": "Evaluates the project's architecture policy against resolved imports.",
+      "executes_code": false,
+      "title": "Architecture policy"
+    },
+    "build": {
+      "description": "Builds/compiles the project in the sandbox.",
+      "executes_code": true,
+      "title": "Build verification"
+    },
+    "dependency_vulnerabilities": {
+      "description": "Matches exact dependency versions from manifests and lockfiles against an offline advisory database.",
+      "executes_code": false,
+      "title": "Dependency vulnerabilities"
+    },
+    "format": {
+      "description": "Checks formatting in the sandbox; never rewrites.",
+      "executes_code": true,
+      "title": "Formatting"
+    },
+    "lint": {
+      "description": "Runs the linter in the sandbox (project configuration and plugins are loaded there, never on the host).",
+      "executes_code": true,
+      "title": "Lint"
+    },
+    "migrations_runtime": {
+      "description": "Upgrade, downgrade and re-upgrade against a disposable database created inside the sandbox.",
+      "executes_code": true,
+      "title": "Migration upgrade/downgrade"
+    },
+    "migrations_static": {
+      "description": "Migration chain consistency (parents, heads, cycles) from source.",
+      "executes_code": false,
+      "title": "Migration graph"
+    },
+    "performance": {
+      "description": "Build/test duration, resources and static asset size from this run; not a production benchmark.",
+      "executes_code": false,
+      "title": "Performance signals"
+    },
+    "sast": {
+      "description": "Deterministic AST and pattern rules; static indicators, not confirmed vulnerabilities.",
+      "executes_code": false,
+      "title": "Static security analysis"
+    },
+    "secrets": {
+      "description": "Scans source without executing it; values are redacted.",
+      "executes_code": false,
+      "title": "Secret detection"
+    },
+    "tests": {
+      "description": "Runs the test suite in the sandbox and parses a structured report (JUnit XML or the harness report).",
+      "executes_code": true,
+      "title": "Test execution"
+    },
+    "typecheck": {
+      "description": "Runs the type checker in the sandbox.",
+      "executes_code": true,
+      "title": "Type checking"
+    }
+  },
+  "guardian_version": "qg-1.0",
+  "harnesses": [
+    {
+      "label": "bsq/build.python@1",
+      "sha256": "a13fe1fa51f461e5467db00a7e8ec8c7290a802e87ada2b66406d9c6fd594e43",
+      "tool": "python-compile"
+    },
+    {
+      "label": "bsq/tests.pytest@1",
+      "sha256": "48a022b03f3b15286dfc843e12e7ab4b371d1aacb981f0d490cb7a72cba8f4b1",
+      "tool": "pytest"
+    },
+    {
+      "label": "bsq/tests.unittest@1",
+      "sha256": "443378f1357b925328af90562077f8dd849cf4854afaf789ef80e796ffd8518c",
+      "tool": "unittest"
+    },
+    {
+      "label": "bsq/lint.ruff@1",
+      "sha256": "4c5e31f1e499ffccb2dcd4f52d02619d7adde0ca83093ca99c0c9dd096cec305",
+      "tool": "ruff"
+    },
+    {
+      "label": "bsq/format.ruff@1",
+      "sha256": "4c5e31f1e499ffccb2dcd4f52d02619d7adde0ca83093ca99c0c9dd096cec305",
+      "tool": "ruff"
+    },
+    {
+      "label": "bsq/typecheck.mypy@1",
+      "sha256": "a486de68b773bfaf2ec5e5ef75185ae2ea64cd1c864591c8ffab6688c16d748b",
+      "tool": "mypy"
+    },
+    {
+      "label": "bsq/migrations.alembic@1",
+      "sha256": "340659be5d538bdb277fd7d0c60b52b067a4eca8cf73c7428401e61157ce394d",
+      "tool": "alembic"
+    }
+  ],
+  "images": {
+    "base": "python-3.12",
+    "tools": "python-3.12"
+  },
+  "runtime_profile": "fake",
+  "sandbox_available": true,
+  "support": {
+    "accessibility": "static HTML parsing; JSX/TSX/Vue pattern heuristics; no browser",
+    "java/go/rust/.NET": {
+      "build/tests/lint/typecheck": "not supported",
+      "dependencies": "go.mod, Cargo.lock, pom.xml/csproj with exact versions"
+    },
+    "javascript/typescript": {
+      "build/tests/lint/typecheck": "not supported (no curated toolchain image; no dependency installation without network)",
+      "dependencies": "package-lock.json",
+      "sast": "pattern rules"
+    },
+    "migration_graphs": [
+      "Alembic",
+      "Django (graph only)",
+      "Flyway (version numbering)"
+    ],
+    "openapi": "JSON documents (YAML listed, not validated)",
+    "performance": "durations/resources of this run and static asset sizes; no benchmarks",
+    "python": {
+      "build": "byte-compilation (sandbox)",
+      "format": "ruff format --check (tool image)",
+      "lint": "ruff (tool image)",
+      "migrations_runtime": "Alembic on disposable SQLite",
+      "tests": "pytest (tool image) or unittest",
+      "typecheck": "mypy (tool image)"
+    },
+    "test_report_formats": [
+      "JUnit XML",
+      "BuildSphere unittest harness JSON"
+    ]
+  }
+}

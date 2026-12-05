@@ -1,0 +1,46 @@
+{
+  "schema": "buildsphere.project-xray/1",
+  "snapshot": {
+    "analyzer_version": "pi-1.0",
+    "commit_sha": null,
+    "default_branch": null,
+    "id": "fcecb403-9c02-40e7-bc0f-76a40465fc98",
+    "manifest_sha256": "e32ea24b934d2b2e556b19429e09f14b5afe64d6cb1e110b7e6e8a5eebb3c577",
+    "ref": null,
+    "repository_url": null,
+    "source_type": "archive"
+  },
+  "statistics": {
+    "edges": 122,
+    "edges_by_kind": {
+      "CALLS": 3,
+      "CONTAINS": 74,
+      "DEPENDS_ON": 12,
+      "EXPOSES": 4,
+      "IMPLEMENTS": 17,
+      "IMPORTS": 7,
+      "REFERENCES": 2,
+      "RELATED_TO": 1,
+      "WRITES_TO": 2
+    },
+    "nodes": 88,
+    "nodes_by_kind": {
+      "class": 2,
+      "component": 11,
+      "dependency": 7,
+      "directory": 11,
+      "endpoint": 4,
+      "file": 24,
+      "function": 12,
+      "module": 13,
+      "repository": 1,
+      "table": 3
+    },
+    "truncated": {
+      "edges": false,
+      "nodes": false,
+      "total_edges": 122,
+      "total_nodes": 88
+    }
+  }
+}

@@ -1,0 +1,244 @@
+[
+  {
+    "action": "intelligence.specification.created",
+    "created_at": "2026-12-05T15:42:05.530262",
+    "id": "f9b6a2ff-a568-4832-8cf7-8d537344650f",
+    "metadata": {
+      "generated_by": "system",
+      "kind": "specification",
+      "version": 2
+    },
+    "organization_id": "e0bdac96-7985-4e72-ac19-588c7cf79f40",
+    "project_id": "57ebf02d-3cea-474b-ae18-5efb548c9329",
+    "resource_id": "7664d075-e9a6-4eb4-b343-69ebf00b8a62",
+    "resource_type": "intelligence_artifact",
+    "user_id": "2eb4343d-bea9-4a1d-a2e0-d6bb42fe0f39"
+  },
+  {
+    "action": "intelligence.architecture.created",
+    "created_at": "2026-12-05T15:42:05.483962",
+    "id": "688a5bb5-9611-4433-8db7-352a606e4516",
+    "metadata": {
+      "generated_by": "llm",
+      "kind": "architecture",
+      "version": 2
+    },
+    "organization_id": "e0bdac96-7985-4e72-ac19-588c7cf79f40",
+    "project_id": "57ebf02d-3cea-474b-ae18-5efb548c9329",
+    "resource_id": "5e4236ca-d63a-4c7e-b7ed-1b762fe486c2",
+    "resource_type": "intelligence_artifact",
+    "user_id": "2eb4343d-bea9-4a1d-a2e0-d6bb42fe0f39"
+  },
+  {
+    "action": "intelligence.technology.created",
+    "created_at": "2026-12-05T15:42:05.426031",
+    "id": "7be38c20-4210-43fe-a937-4085fb5d05f4",
+    "metadata": {
+      "generated_by": "llm",
+      "kind": "technology",
+      "version": 2
+    },
+    "organization_id": "e0bdac96-7985-4e72-ac19-588c7cf79f40",
+    "project_id": "57ebf02d-3cea-474b-ae18-5efb548c9329",
+    "resource_id": "7a5e37bf-ff9b-4045-a5cf-7ae0f21805a8",
+    "resource_type": "intelligence_artifact",
+    "user_id": "2eb4343d-bea9-4a1d-a2e0-d6bb42fe0f39"
+  },
+  {
+    "action": "intelligence.feasibility.created",
+    "created_at": "2026-12-05T15:42:05.373181",
+    "id": "e3b73f65-c2d6-4010-98a6-190fd1b7ad7a",
+    "metadata": {
+      "generated_by": "llm",
+      "kind": "feasibility",
+      "version": 2
+    },
+    "organization_id": "e0bdac96-7985-4e72-ac19-588c7cf79f40",
+    "project_id": "57ebf02d-3cea-474b-ae18-5efb548c9329",
+    "resource_id": "a179811a-1201-401d-8006-77bee7644fec",
+    "resource_type": "intelligence_artifact",
+    "user_id": "2eb4343d-bea9-4a1d-a2e0-d6bb42fe0f39"
+  },
+  {
+    "action": "intelligence.srs.created",
+    "created_at": "2026-12-05T15:42:05.322832",
+    "id": "b77970fa-cba9-46e1-8557-fcebe00f6d67",
+    "metadata": {
+      "generated_by": "llm",
+      "kind": "srs",
+      "version": 2
+    },
+    "organization_id": "e0bdac96-7985-4e72-ac19-588c7cf79f40",
+    "project_id": "57ebf02d-3cea-474b-ae18-5efb548c9329",
+    "resource_id": "9f71c222-b93a-4d61-b9a3-313d9d95e3e0",
+    "resource_type": "intelligence_artifact",
+    "user_id": "2eb4343d-bea9-4a1d-a2e0-d6bb42fe0f39"
+  },
+  {
+    "action": "intelligence.clarification_round.created",
+    "created_at": "2026-12-05T15:42:05.270088",
+    "id": "802e38e9-b8c9-4810-9734-257921bc1730",
+    "metadata": {
+      "generated_by": "llm",
+      "kind": "clarification_round",
+      "version": 2
+    },
+    "organization_id": "e0bdac96-7985-4e72-ac19-588c7cf79f40",
+    "project_id": "57ebf02d-3cea-474b-ae18-5efb548c9329",
+    "resource_id": "0c69b720-be46-43f2-9157-b95b5fcc5a6a",
+    "resource_type": "intelligence_artifact",
+    "user_id": "2eb4343d-bea9-4a1d-a2e0-d6bb42fe0f39"
+  },
+  {
+    "action": "intelligence.requirements.created",
+    "created_at": "2026-12-05T15:42:05.220782",
+    "id": "aea37b80-146c-4ebd-afe7-b90616ab75be",
+    "metadata": {
+      "generated_by": "llm",
+      "kind": "requirements",
+      "version": 2
+    },
+    "organization_id": "e0bdac96-7985-4e72-ac19-588c7cf79f40",
+    "project_id": "57ebf02d-3cea-474b-ae18-5efb548c9329",
+    "resource_id": "3134d0e1-4837-4978-990e-f5de2d0dd2c1",
+    "resource_type": "intelligence_artifact",
+    "user_id": "2eb4343d-bea9-4a1d-a2e0-d6bb42fe0f39"
+  },
+  {
+    "action": "intelligence.clarifications.answered",
+    "created_at": "2026-12-05T15:42:05.145920",
+    "id": "08740ed7-33d7-4afb-a599-7b0a94bf3700",
+    "metadata": {
+      "question_ids": [
+        "Q-001",
+        "Q-002",
+        "Q-003",
+        "Q-004",
+        "Q-005"
+      ]
+    },
+    "organization_id": "e0bdac96-7985-4e72-ac19-588c7cf79f40",
+    "project_id": "57ebf02d-3cea-474b-ae18-5efb548c9329",
+    "resource_id": "f1a88d63-7e5a-4078-ae9b-f537f7b27760",
+    "resource_type": "intelligence_clarification",
+    "user_id": "2eb4343d-bea9-4a1d-a2e0-d6bb42fe0f39"
+  },
+  {
+    "action": "intelligence.specification.created",
+    "created_at": "2026-12-05T15:42:05.081122",
+    "id": "ee9d2666-5e9a-4d7e-b461-a36b50aa4195",
+    "metadata": {
+      "generated_by": "system",
+      "kind": "specification",
+      "version": 1
+    },
+    "organization_id": "e0bdac96-7985-4e72-ac19-588c7cf79f40",
+    "project_id": "57ebf02d-3cea-474b-ae18-5efb548c9329",
+    "resource_id": "f6ccbfac-5ba0-47f2-90b0-872af347d7cc",
+    "resource_type": "intelligence_artifact",
+    "user_id": "2eb4343d-bea9-4a1d-a2e0-d6bb42fe0f39"
+  },
+  {
+    "action": "intelligence.architecture.created",
+    "created_at": "2026-12-05T15:42:05.041283",
+    "id": "5351f273-ac9e-4eec-b4c4-8d57edae863a",
+    "metadata": {
+      "generated_by": "llm",
+      "kind": "architecture",
+      "version": 1
+    },
+    "organization_id": "e0bdac96-7985-4e72-ac19-588c7cf79f40",
+    "project_id": "57ebf02d-3cea-474b-ae18-5efb548c9329",
+    "resource_id": "0e0475a5-8cbf-428b-9e96-7c1283037c48",
+    "resource_type": "intelligence_artifact",
+    "user_id": "2eb4343d-bea9-4a1d-a2e0-d6bb42fe0f39"
+  },
+  {
+    "action": "intelligence.technology.created",
+    "created_at": "2026-12-05T15:42:04.976276",
+    "id": "d03fa7b0-c619-4c61-98f9-b20c2ddcc83c",
+    "metadata": {
+      "generated_by": "llm",
+      "kind": "technology",
+      "version": 1
+    },
+    "organization_id": "e0bdac96-7985-4e72-ac19-588c7cf79f40",
+    "project_id": "57ebf02d-3cea-474b-ae18-5efb548c9329",
+    "resource_id": "1bc00927-cff7-46e9-8eb4-c730aa8347e9",
+    "resource_type": "intelligence_artifact",
+    "user_id": "2eb4343d-bea9-4a1d-a2e0-d6bb42fe0f39"
+  },
+  {
+    "action": "intelligence.feasibility.created",
+    "created_at": "2026-12-05T15:42:04.923945",
+    "id": "ce8ac18e-0474-407b-b28e-6f9fb330e53c",
+    "metadata": {
+      "generated_by": "llm",
+      "kind": "feasibility",
+      "version": 1
+    },
+    "organization_id": "e0bdac96-7985-4e72-ac19-588c7cf79f40",
+    "project_id": "57ebf02d-3cea-474b-ae18-5efb548c9329",
+    "resource_id": "0b68e96f-5948-41f6-b9dd-d25be395855d",
+    "resource_type": "intelligence_artifact",
+    "user_id": "2eb4343d-bea9-4a1d-a2e0-d6bb42fe0f39"
+  },
+  {
+    "action": "intelligence.srs.created",
+    "created_at": "2026-12-05T15:42:04.871880",
+    "id": "daf8ae0c-52f2-4e93-8dd2-95c60c7bc73e",
+    "metadata": {
+      "generated_by": "llm",
+      "kind": "srs",
+      "version": 1
+    },
+    "organization_id": "e0bdac96-7985-4e72-ac19-588c7cf79f40",
+    "project_id": "57ebf02d-3cea-474b-ae18-5efb548c9329",
+    "resource_id": "cbb81aa1-51a5-40b1-967e-b942d94a7319",
+    "resource_type": "intelligence_artifact",
+    "user_id": "2eb4343d-bea9-4a1d-a2e0-d6bb42fe0f39"
+  },
+  {
+    "action": "intelligence.clarification_round.created",
+    "created_at": "2026-12-05T15:42:04.807142",
+    "id": "3441abd4-ff04-45cf-a5ea-c0adbda494cb",
+    "metadata": {
+      "generated_by": "llm",
+      "kind": "clarification_round",
+      "version": 1
+    },
+    "organization_id": "e0bdac96-7985-4e72-ac19-588c7cf79f40",
+    "project_id": "57ebf02d-3cea-474b-ae18-5efb548c9329",
+    "resource_id": "bfcf66c5-9212-42cc-8b08-a4df69ee5341",
+    "resource_type": "intelligence_artifact",
+    "user_id": "2eb4343d-bea9-4a1d-a2e0-d6bb42fe0f39"
+  },
+  {
+    "action": "intelligence.requirements.created",
+    "created_at": "2026-12-05T15:42:04.745306",
+    "id": "8018991a-4a95-4be7-b2d2-c83e3cb88260",
+    "metadata": {
+      "generated_by": "llm",
+      "kind": "requirements",
+      "version": 1
+    },
+    "organization_id": "e0bdac96-7985-4e72-ac19-588c7cf79f40",
+    "project_id": "57ebf02d-3cea-474b-ae18-5efb548c9329",
+    "resource_id": "2da07a19-9766-451e-8f87-7527263dc936",
+    "resource_type": "intelligence_artifact",
+    "user_id": "2eb4343d-bea9-4a1d-a2e0-d6bb42fe0f39"
+  },
+  {
+    "action": "intelligence.idea.revised",
+    "created_at": "2026-12-05T15:42:04.655489",
+    "id": "43df7812-3b39-424e-b774-aa330a803bc4",
+    "metadata": {
+      "revision": 1
+    },
+    "organization_id": "e0bdac96-7985-4e72-ac19-588c7cf79f40",
+    "project_id": "57ebf02d-3cea-474b-ae18-5efb548c9329",
+    "resource_id": "1f61aa3b-6cdc-43fd-b087-f8453b5dacf2",
+    "resource_type": "intelligence_idea",
+    "user_id": "2eb4343d-bea9-4a1d-a2e0-d6bb42fe0f39"
+  }
+]

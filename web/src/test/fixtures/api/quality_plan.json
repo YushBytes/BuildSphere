@@ -1,0 +1,155 @@
+{
+  "approval_reasons": [
+    "command_outside_templates",
+    "initial_execution"
+  ],
+  "approved": true,
+  "checks": {
+    "build": {
+      "check_id": "build",
+      "execution_key": "build",
+      "family": "build",
+      "reason_code": null,
+      "status": "planned",
+      "summary": "Runs bsq/build.python@1 in the sandbox.",
+      "unverified_ecosystems": []
+    },
+    "format": {
+      "check_id": "format",
+      "execution_key": "format",
+      "family": "lint",
+      "reason_code": null,
+      "status": "planned",
+      "summary": "Runs bsq/format.ruff@1 in the sandbox.",
+      "unverified_ecosystems": []
+    },
+    "lint": {
+      "check_id": "lint",
+      "execution_key": "lint",
+      "family": "lint",
+      "reason_code": null,
+      "status": "planned",
+      "summary": "Runs bsq/lint.ruff@1 in the sandbox.",
+      "unverified_ecosystems": []
+    },
+    "sast": {
+      "check_id": "sast",
+      "execution_key": null,
+      "family": "sast",
+      "reason_code": null,
+      "status": "planned",
+      "summary": "Static analysis of the frozen input (no code is executed)."
+    },
+    "secrets": {
+      "check_id": "secrets",
+      "execution_key": null,
+      "family": "secrets",
+      "reason_code": null,
+      "status": "planned",
+      "summary": "Static analysis of the frozen input (no code is executed)."
+    },
+    "tests": {
+      "check_id": "tests",
+      "execution_key": "tests",
+      "family": "tests",
+      "framework": "unittest",
+      "reason_code": null,
+      "status": "planned",
+      "summary": "Runs bsq/tests.unittest@1 in the sandbox.",
+      "unverified_ecosystems": []
+    }
+  },
+  "detected": {
+    "alembic_ini": false,
+    "ecosystems": {
+      "python": {
+        "files": 4
+      }
+    },
+    "mypy_targets": [
+      "."
+    ],
+    "python_test_files": 1,
+    "test_framework": "unittest"
+  },
+  "executions": [
+    {
+      "check_id": "build",
+      "command_sha256": "64ff7d5a789f199f38ecd09c4ad9bf06bda39dda127812b4e3c7da08751fe933",
+      "harness": {
+        "label": "bsq/build.python@1",
+        "sha256": "a13fe1fa51f461e5467db00a7e8ec8c7290a802e87ada2b66406d9c6fd594e43",
+        "source": "\nimport importlib.util, json, os, shutil, subprocess, sys, time\nsys.dont_write_bytecode = True\nLABEL = sys.argv[1]\nPARAMS = json.loads(sys.argv[2])\nOUT = \"/workspace/out/quality\"\nos.makedirs(OUT, exist_ok=True)\nCAP = 64 * 1024\n\ndef emit(doc):\n    doc[\"harness\"] = LABEL\n    with open(os.path.join(OUT, \"report.json\"), \"w\", encoding=\"utf-8\") as fh:\n        json.dump(doc, fh)\n\ndef tail(data):\n    if isinstance(data, bytes):\n        data = data.decode(\"utf-8\", \"replace\")\n    return data[-CAP:]\n\ndef have(module):\n    try:\n        return importlib.util.find_spec(module) is not None\n    except (ImportError, ValueError):\n        return False\n\ndef run(argv, timeout):\n    started = time.monotonic()\n    try:\n        p = subprocess.run(argv, capture_output=True, timeout=timeout, stdin=subprocess.DEVNULL)\n    except subprocess.TimeoutExpired as exc:\n        return None, exc.stdout or b\"\", exc.stderr or b\"\", int((time.monotonic() - started) * 1000)\n    return p.returncode, p.stdout, p.stderr, int((time.monotonic() - started) * 1000)\n\ndef present(*names):\n    return [n for n in names if os.path.exists(n)]\n\nSKIP = {\".git\", \"node_modules\", \"__pycache__\", \".tox\", \".venv\", \"venv\", \"env\", \"build\", \"dist\", \".mypy_cache\"}\nerrors, count = [], 0\nstarted = time.monotonic()\nfor root, dirs, files in os.walk(\".\"):\n    dirs[:] = sorted(d for d in dirs if d not in SKIP and not d.startswith(\".\"))\n    for name in sorted(files):\n        if not name.endswith(\".py\"):\n            continue\n        path = os.path.join(root, name)[2:]\n        count += 1\n        try:\n            with open(path, \"rb\") as fh:\n                compile(fh.read(), path, \"exec\", dont_inherit=True)  # compiles; never executes\n        except SyntaxError as exc:\n            errors.append({\"path\": path, \"line\": exc.lineno, \"message\": str(exc.msg)[:300]})\n        except (ValueError, UnicodeDecodeError) as exc:\n            errors.append({\"path\": path, \"line\": None, \"message\": type(exc).__name__})\nemit({\"status\": \"ran\", \"tool\": {\"name\": \"python-compile\", \"version\": sys.version.split()[0]},\n      \"verdict\": \"failed\" if errors else \"passed\", \"files\": count, \"errors\": errors[:500],\n      \"duration_ms\": int((time.monotonic() - started) * 1000)})\n",
+        "tool": "python-compile"
+      },
+      "image": "python-3.12",
+      "limits": {
+        "cpu_millicores": 1000,
+        "max_processes": 256,
+        "memory_mib": 1024,
+        "wall_clock_seconds": 300
+      },
+      "network": "none",
+      "purpose": "build"
+    },
+    {
+      "check_id": "format",
+      "command_sha256": "86124f849f406f346432d65af618961e929887f18956eae7b9c033b93efbc2f2",
+      "harness": {
+        "label": "bsq/format.ruff@1",
+        "sha256": "4c5e31f1e499ffccb2dcd4f52d02619d7adde0ca83093ca99c0c9dd096cec305",
+        "source": "\nimport importlib.util, json, os, shutil, subprocess, sys, time\nsys.dont_write_bytecode = True\nLABEL = sys.argv[1]\nPARAMS = json.loads(sys.argv[2])\nOUT = \"/workspace/out/quality\"\nos.makedirs(OUT, exist_ok=True)\nCAP = 64 * 1024\n\ndef emit(doc):\n    doc[\"harness\"] = LABEL\n    with open(os.path.join(OUT, \"report.json\"), \"w\", encoding=\"utf-8\") as fh:\n        json.dump(doc, fh)\n\ndef tail(data):\n    if isinstance(data, bytes):\n        data = data.decode(\"utf-8\", \"replace\")\n    return data[-CAP:]\n\ndef have(module):\n    try:\n        return importlib.util.find_spec(module) is not None\n    except (ImportError, ValueError):\n        return False\n\ndef run(argv, timeout):\n    started = time.monotonic()\n    try:\n        p = subprocess.run(argv, capture_output=True, timeout=timeout, stdin=subprocess.DEVNULL)\n    except subprocess.TimeoutExpired as exc:\n        return None, exc.stdout or b\"\", exc.stderr or b\"\", int((time.monotonic() - started) * 1000)\n    return p.returncode, p.stdout, p.stderr, int((time.monotonic() - started) * 1000)\n\ndef present(*names):\n    return [n for n in names if os.path.exists(n)]\n\nexe = shutil.which(\"ruff\")\ncmd = [exe] if exe else ([sys.executable, \"-m\", \"ruff\"] if have(\"ruff\") else None)\nif cmd is None:\n    emit({\"status\": \"tool_unavailable\", \"tool\": {\"name\": \"ruff\"}})\n    raise SystemExit(0)\nversion = run(cmd + [\"--version\"], 60)\nconfig = present(\"ruff.toml\", \".ruff.toml\", \"pyproject.toml\")\nif PARAMS[\"mode\"] == \"lint\":\n    code, out, err, ms = run(cmd + [\"check\", \"--output-format\", \"json\", \"--no-cache\", \"--force-exclude\", \".\"],\n                             PARAMS[\"timeout\"])\n    try:\n        report = json.loads(out or b\"[]\")\n    except ValueError:\n        report = None\n    emit({\"status\": \"timeout\" if code is None else \"ran\", \"tool\": {\"name\": \"ruff\", \"version\": tail(version[1]).strip()},\n          \"mode\": \"lint\", \"exit_code\": code, \"duration_ms\": ms, \"report\": report, \"cwd\": os.getcwd(),\n          \"stderr_tail\": tail(err), \"config\": config})\nelse:\n    code, out, err, ms = run(cmd + [\"format\", \"--check\", \"--no-cache\", \"--force-exclude\", \".\"], PARAMS[\"timeout\"])\n    emit({\"status\": \"timeout\" if code is None else \"ran\", \"tool\": {\"name\": \"ruff\", \"version\": tail(version[1]).strip()},\n          \"mode\": \"format\", \"exit_code\": code, \"duration_ms\": ms, \"output_tail\": tail(out), \"stderr_tail\": tail(err),\n          \"config\": config})\n",
+        "tool": "ruff"
+      },
+      "image": "python-3.12",
+      "limits": {
+        "cpu_millicores": 1000,
+        "max_processes": 256,
+        "memory_mib": 1024,
+        "wall_clock_seconds": 300
+      },
+      "network": "none",
+      "purpose": "lint"
+    },
+    {
+      "check_id": "lint",
+      "command_sha256": "bbc147acc323e357bbd2bdbb20aba72129f8374afdd1eb108614f107b09b58bf",
+      "harness": {
+        "label": "bsq/lint.ruff@1",
+        "sha256": "4c5e31f1e499ffccb2dcd4f52d02619d7adde0ca83093ca99c0c9dd096cec305",
+        "source": "\nimport importlib.util, json, os, shutil, subprocess, sys, time\nsys.dont_write_bytecode = True\nLABEL = sys.argv[1]\nPARAMS = json.loads(sys.argv[2])\nOUT = \"/workspace/out/quality\"\nos.makedirs(OUT, exist_ok=True)\nCAP = 64 * 1024\n\ndef emit(doc):\n    doc[\"harness\"] = LABEL\n    with open(os.path.join(OUT, \"report.json\"), \"w\", encoding=\"utf-8\") as fh:\n        json.dump(doc, fh)\n\ndef tail(data):\n    if isinstance(data, bytes):\n        data = data.decode(\"utf-8\", \"replace\")\n    return data[-CAP:]\n\ndef have(module):\n    try:\n        return importlib.util.find_spec(module) is not None\n    except (ImportError, ValueError):\n        return False\n\ndef run(argv, timeout):\n    started = time.monotonic()\n    try:\n        p = subprocess.run(argv, capture_output=True, timeout=timeout, stdin=subprocess.DEVNULL)\n    except subprocess.TimeoutExpired as exc:\n        return None, exc.stdout or b\"\", exc.stderr or b\"\", int((time.monotonic() - started) * 1000)\n    return p.returncode, p.stdout, p.stderr, int((time.monotonic() - started) * 1000)\n\ndef present(*names):\n    return [n for n in names if os.path.exists(n)]\n\nexe = shutil.which(\"ruff\")\ncmd = [exe] if exe else ([sys.executable, \"-m\", \"ruff\"] if have(\"ruff\") else None)\nif cmd is None:\n    emit({\"status\": \"tool_unavailable\", \"tool\": {\"name\": \"ruff\"}})\n    raise SystemExit(0)\nversion = run(cmd + [\"--version\"], 60)\nconfig = present(\"ruff.toml\", \".ruff.toml\", \"pyproject.toml\")\nif PARAMS[\"mode\"] == \"lint\":\n    code, out, err, ms = run(cmd + [\"check\", \"--output-format\", \"json\", \"--no-cache\", \"--force-exclude\", \".\"],\n                             PARAMS[\"timeout\"])\n    try:\n        report = json.loads(out or b\"[]\")\n    except ValueError:\n        report = None\n    emit({\"status\": \"timeout\" if code is None else \"ran\", \"tool\": {\"name\": \"ruff\", \"version\": tail(version[1]).strip()},\n          \"mode\": \"lint\", \"exit_code\": code, \"duration_ms\": ms, \"report\": report, \"cwd\": os.getcwd(),\n          \"stderr_tail\": tail(err), \"config\": config})\nelse:\n    code, out, err, ms = run(cmd + [\"format\", \"--check\", \"--no-cache\", \"--force-exclude\", \".\"], PARAMS[\"timeout\"])\n    emit({\"status\": \"timeout\" if code is None else \"ran\", \"tool\": {\"name\": \"ruff\", \"version\": tail(version[1]).strip()},\n          \"mode\": \"format\", \"exit_code\": code, \"duration_ms\": ms, \"output_tail\": tail(out), \"stderr_tail\": tail(err),\n          \"config\": config})\n",
+        "tool": "ruff"
+      },
+      "image": "python-3.12",
+      "limits": {
+        "cpu_millicores": 1000,
+        "max_processes": 256,
+        "memory_mib": 1024,
+        "wall_clock_seconds": 300
+      },
+      "network": "none",
+      "purpose": "lint"
+    },
+    {
+      "check_id": "tests",
+      "command_sha256": "4654b0b14f484d561201296d0f4c374c725298835c6b18baad79851c5daff21e",
+      "harness": {
+        "label": "bsq/tests.unittest@1",
+        "sha256": "443378f1357b925328af90562077f8dd849cf4854afaf789ef80e796ffd8518c",
+        "source": "\nimport importlib.util, json, os, shutil, subprocess, sys, time\nsys.dont_write_bytecode = True\nLABEL = sys.argv[1]\nPARAMS = json.loads(sys.argv[2])\nOUT = \"/workspace/out/quality\"\nos.makedirs(OUT, exist_ok=True)\nCAP = 64 * 1024\n\ndef emit(doc):\n    doc[\"harness\"] = LABEL\n    with open(os.path.join(OUT, \"report.json\"), \"w\", encoding=\"utf-8\") as fh:\n        json.dump(doc, fh)\n\ndef tail(data):\n    if isinstance(data, bytes):\n        data = data.decode(\"utf-8\", \"replace\")\n    return data[-CAP:]\n\ndef have(module):\n    try:\n        return importlib.util.find_spec(module) is not None\n    except (ImportError, ValueError):\n        return False\n\ndef run(argv, timeout):\n    started = time.monotonic()\n    try:\n        p = subprocess.run(argv, capture_output=True, timeout=timeout, stdin=subprocess.DEVNULL)\n    except subprocess.TimeoutExpired as exc:\n        return None, exc.stdout or b\"\", exc.stderr or b\"\", int((time.monotonic() - started) * 1000)\n    return p.returncode, p.stdout, p.stderr, int((time.monotonic() - started) * 1000)\n\ndef present(*names):\n    return [n for n in names if os.path.exists(n)]\n\nimport io, signal, traceback, unittest\nsys.path.insert(0, os.getcwd())\ncases, started = [], time.monotonic()\n\nclass Result(unittest.TestResult):\n    def startTest(self, test):\n        self._t = time.monotonic()\n        super().startTest(test)\n    def _rec(self, test, outcome, err=None):\n        msg = self._exc_info_to_string(err, test) if isinstance(err, tuple) else (err or \"\")\n        cases.append({\"id\": test.id(), \"outcome\": outcome, \"message\": msg[-4000:],\n                      \"duration_ms\": int((time.monotonic() - getattr(self, \"_t\", time.monotonic())) * 1000)})\n    def addSuccess(self, test):\n        super().addSuccess(test); self._rec(test, \"passed\")\n    def addFailure(self, test, err):\n        super().addFailure(test, err); self._rec(test, \"failed\", err)\n    def addError(self, test, err):\n        super().addError(test, err); self._rec(test, \"error\", err)\n    def addSkip(self, test, reason):\n        super().addSkip(test, reason); self._rec(test, \"skipped\", str(reason))\n    def addExpectedFailure(self, test, err):\n        super().addExpectedFailure(test, err); self._rec(test, \"skipped\", \"expected failure\")\n    def addUnexpectedSuccess(self, test):\n        super().addUnexpectedSuccess(test); self._rec(test, \"failed\", \"unexpected success\")\n\ndef on_timeout(signum, frame):\n    raise TimeoutError()\n\nsignal.signal(signal.SIGALRM, on_timeout)\nsignal.alarm(int(PARAMS[\"timeout\"]))\ncaptured = io.StringIO()\nstatus = \"ran\"\nloader_errors = []\ntry:\n    real_out, real_err = sys.stdout, sys.stderr\n    sys.stdout = sys.stderr = captured\n    try:\n        loader = unittest.TestLoader()\n        suite = loader.discover(PARAMS.get(\"start\", \".\"), pattern=PARAMS.get(\"pattern\", \"test*.py\"), top_level_dir=\".\")\n        loader_errors = [str(e)[-4000:] for e in getattr(loader, \"errors\", [])]\n        suite.run(Result())\n    finally:\n        sys.stdout, sys.stderr = real_out, real_err\nexcept TimeoutError:\n    status = \"timeout\"\nsignal.alarm(0)\nemit({\"status\": status, \"tool\": {\"name\": \"unittest\", \"version\": sys.version.split()[0]}, \"cases\": cases[:5000],\n      \"loader_errors\": loader_errors[:200], \"duration_ms\": int((time.monotonic() - started) * 1000),\n      \"output_tail\": tail(captured.getvalue())})\n",
+        "tool": "unittest"
+      },
+      "image": "python-3.12",
+      "limits": {
+        "cpu_millicores": 1000,
+        "max_processes": 256,
+        "memory_mib": 1024,
+        "wall_clock_seconds": 300
+      },
+      "network": "none",
+      "purpose": "test"
+    }
+  ],
+  "plan_sha256": "c4037db54a7d60b70f5ce97f75a34cd52be026284f0b7424155729ab5b932a7d",
+  "requires_approval": true
+}

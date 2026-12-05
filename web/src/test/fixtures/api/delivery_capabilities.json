@@ -1,0 +1,32 @@
+{
+  "build": {
+    "artifact": "python-source-archive",
+    "ecosystems": [
+      "python"
+    ],
+    "sandbox_backend": "fake",
+    "wheels": false
+  },
+  "deployment_providers": {
+    "fake": {
+      "available": true,
+      "live": false
+    }
+  },
+  "force_push": false,
+  "history_rewrite": false,
+  "live_deployment_providers": [],
+  "repository_providers": {
+    "fake": {
+      "available": true,
+      "live": false
+    },
+    "github": {
+      "available": true,
+      "private_repositories": "available",
+      "reads": "public metadata without a credential",
+      "writes": "only with a credential reference resolved by a secret provider"
+    }
+  },
+  "secret_provider": "dev_env"
+}

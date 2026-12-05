@@ -1,0 +1,184 @@
+{
+  "migrations": [
+    {
+      "alters": [],
+      "creates": [
+        {
+          "line": 9,
+          "table": "customers"
+        },
+        {
+          "line": 10,
+          "table": "orders"
+        }
+      ],
+      "down_revision": null,
+      "drops": [],
+      "file": "migrations/versions/0001_init.py",
+      "line": 4,
+      "revision": "0001",
+      "tool": "alembic"
+    }
+  ],
+  "models": [
+    {
+      "class": "Customer",
+      "columns": [
+        {
+          "index": false,
+          "line": 9,
+          "name": "id"
+        },
+        {
+          "index": true,
+          "line": 10,
+          "name": "name"
+        }
+      ],
+      "file": "app/db/models.py",
+      "foreign_keys": [],
+      "indexes": [],
+      "line_end": 10,
+      "line_start": 7,
+      "orm": "sqlalchemy",
+      "relationships": [],
+      "support": "full",
+      "table": "customers"
+    },
+    {
+      "class": "Order",
+      "columns": [
+        {
+          "index": false,
+          "line": 15,
+          "name": "id"
+        },
+        {
+          "index": false,
+          "line": 16,
+          "name": "customer_id"
+        }
+      ],
+      "file": "app/db/models.py",
+      "foreign_keys": [
+        {
+          "column": "customer_id",
+          "line": 16,
+          "target_column": "id",
+          "target_table": "customers"
+        }
+      ],
+      "indexes": [],
+      "line_end": 17,
+      "line_start": 13,
+      "orm": "sqlalchemy",
+      "relationships": [
+        {
+          "line": 17,
+          "name": "customer",
+          "target": "Customer"
+        }
+      ],
+      "support": "full",
+      "table": "orders"
+    },
+    {
+      "class": null,
+      "columns": [],
+      "file": "db/schema.sql",
+      "foreign_keys": [
+        {
+          "column": null,
+          "line": 3,
+          "target_column": "id",
+          "target_table": "orders"
+        }
+      ],
+      "indexes": [],
+      "line_end": 4,
+      "line_start": 1,
+      "orm": "sql",
+      "relationships": [],
+      "support": "heuristic",
+      "table": "invoices"
+    }
+  ],
+  "note": "Statically declared routes and schema; runtime behaviour is not verified and no database was contacted.",
+  "routes": [
+    {
+      "auth": [
+        "get_current_user"
+      ],
+      "file": "app/api/orders.py",
+      "framework": "fastapi",
+      "handler": "index",
+      "line_end": 10,
+      "line_start": 9,
+      "method": "GET",
+      "path": "/orders/",
+      "prefix_resolved": true,
+      "request_model": null,
+      "response_model": null,
+      "router": "router",
+      "support": "full"
+    },
+    {
+      "auth": [
+        "get_current_user"
+      ],
+      "file": "app/api/orders.py",
+      "framework": "fastapi",
+      "handler": "create",
+      "line_end": 15,
+      "line_start": 14,
+      "method": "POST",
+      "path": "/orders/",
+      "prefix_resolved": true,
+      "request_model": "OrderIn",
+      "response_model": "dict",
+      "router": "router",
+      "support": "full"
+    },
+    {
+      "auth": [],
+      "file": "web/server.js",
+      "framework": "express",
+      "handler": null,
+      "line_end": 4,
+      "line_start": 4,
+      "method": "GET",
+      "path": "/health",
+      "prefix_resolved": false,
+      "request_model": null,
+      "response_model": null,
+      "router": "app",
+      "support": "heuristic"
+    },
+    {
+      "auth": [],
+      "file": "web/server.js",
+      "framework": "express",
+      "handler": null,
+      "line_end": 5,
+      "line_start": 5,
+      "method": "POST",
+      "path": "/items",
+      "prefix_resolved": false,
+      "request_model": null,
+      "response_model": null,
+      "router": "router",
+      "support": "heuristic"
+    }
+  ],
+  "schema": "buildsphere.api-database-map/1",
+  "snapshot": {
+    "analyzer_version": "pi-1.0",
+    "commit_sha": null,
+    "default_branch": null,
+    "id": "fcecb403-9c02-40e7-bc0f-76a40465fc98",
+    "manifest_sha256": "e32ea24b934d2b2e556b19429e09f14b5afe64d6cb1e110b7e6e8a5eebb3c577",
+    "ref": null,
+    "repository_url": null,
+    "source_type": "archive"
+  }
+}

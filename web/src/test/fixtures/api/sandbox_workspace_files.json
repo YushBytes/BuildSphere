@@ -1,0 +1,41 @@
+{
+  "items": [
+    {
+      "origin": "snapshot",
+      "path": "README.md",
+      "revision": 1,
+      "sha256": "bc70e26f40b8816eb177813dda1f5f529a27a4641d45aa19cae2348a8c6a5fe9",
+      "size_bytes": 7
+    },
+    {
+      "origin": "snapshot",
+      "path": "app/__init__.py",
+      "revision": 1,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    {
+      "origin": "snapshot",
+      "path": "app/core.py",
+      "revision": 1,
+      "sha256": "ba1a531f581d2e6094e978ed6f7aca7a8d92eeb62c6e7ad73ee692f7f18bc772",
+      "size_bytes": 32
+    },
+    {
+      "origin": "snapshot",
+      "path": "docs/notes.md",
+      "revision": 1,
+      "sha256": "444e0fffbd825e9610ff5b199485707a0c895339ae80c15cc8a8aee41b106fda",
+      "size_bytes": 6
+    },
+    {
+      "origin": "snapshot",
+      "path": "tests/test_core.py",
+      "revision": 1,
+      "sha256": "4f5b1a5f27e0cad7817df145b4f2f08334d7da4595b96a7cb755f640bf3a513c",
+      "size_bytes": 69
+    }
+  ],
+  "revision_sha256": "54a406d8efecf57cd2dbf8499e87fa76070cc1dc0fe8e2a7c16a663da020a65d",
+  "total": 5
+}

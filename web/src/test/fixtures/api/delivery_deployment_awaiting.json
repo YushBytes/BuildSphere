@@ -1,0 +1,44 @@
+{
+  "approval_id": null,
+  "artifact_sha256": "c3d02d3b151fa1ed6cae93b8c510ab9da81c20c01979a73377352f6485ade100",
+  "case_id": "e0d9f03f-3b6b-4135-a651-2746c0fa5e6e",
+  "completed_at": null,
+  "created_at": "2026-12-05T15:41:54.139010",
+  "environment_id": "d4c6e38a-0ae4-4891-a432-9d7741ff8b30",
+  "health": {},
+  "id": "522c6cfe-ba77-4380-a5f7-964716b0a4e4",
+  "kind": "deploy",
+  "plan": {
+    "artifact_sha256": "c3d02d3b151fa1ed6cae93b8c510ab9da81c20c01979a73377352f6485ade100",
+    "case_id": "e0d9f03f-3b6b-4135-a651-2746c0fa5e6e",
+    "commit_sha": "bd8ac4786add28b00fd24a91addc182ece5de23c",
+    "environment": {
+      "id": "d4c6e38a-0ae4-4891-a432-9d7741ff8b30",
+      "kind": "production",
+      "name": "production"
+    },
+    "previous_deployment_id": null,
+    "release_id": "75227d87-9902-4356-af51-111b147de04a",
+    "release_version": "commit-bd8ac4786add",
+    "requires_approval": true,
+    "rollback": "manual",
+    "schema": "buildsphere.deployment-plan/1",
+    "secret_refs": [],
+    "target": {
+      "id": "25daa26a-3ccd-4092-b6a3-8038df196a06",
+      "name": "fake-prod",
+      "provider": "fake"
+    },
+    "timeout_seconds": 600
+  },
+  "plan_sha256": "ec613e31019d57112a64c35ccb5a449e6cb370905ce3a0697ee9184de5d7f37c",
+  "previous_deployment_id": null,
+  "provider_deployment_id": null,
+  "release_id": "75227d87-9902-4356-af51-111b147de04a",
+  "rollback_of_id": null,
+  "run_id": "1a72b1c1-581e-49eb-a991-c40c1ac498eb",
+  "state": "awaiting_approval",
+  "status_detail": {},
+  "target_id": "25daa26a-3ccd-4092-b6a3-8038df196a06",
+  "url": null
+}

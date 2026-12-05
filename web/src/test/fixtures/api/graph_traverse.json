@@ -1,0 +1,282 @@
+{
+  "depth": 2,
+  "direction": "both",
+  "edges": [
+    {
+      "evidence": {
+        "line": 13,
+        "method": "python_ast",
+        "path": "app/db/models.py"
+      },
+      "id": "0a1aa04e7a285d4905e93993",
+      "kind": "IMPLEMENTS",
+      "source": "5a3c7ab85eb150868dced7b1",
+      "target": "4ec5cdf2c12f58fad5b22df6"
+    },
+    {
+      "evidence": {
+        "line": 13,
+        "method": "python_ast",
+        "path": "app/db/models.py"
+      },
+      "id": "0e6aca9e3f96bf9839094d9c",
+      "kind": "CONTAINS",
+      "source": "018ee776d552d3070be2825d",
+      "target": "5a3c7ab85eb150868dced7b1"
+    },
+    {
+      "evidence": {
+        "line": 7,
+        "method": "python_ast",
+        "path": "app/db/models.py"
+      },
+      "id": "1941b7d0ffcf108c13d0f9a8",
+      "kind": "IMPLEMENTS",
+      "source": "8b0251f71d7dc4e34c53efda",
+      "target": "8b6c3c0f4c8a5541d81a2230"
+    },
+    {
+      "evidence": {
+        "line": 1,
+        "method": "python_ast",
+        "path": "app/db/models.py"
+      },
+      "id": "28ae9ecadcce4e9b4c9fda11",
+      "kind": "IMPLEMENTS",
+      "source": "018ee776d552d3070be2825d",
+      "target": "9efc834d5b9e3e1aec692e2a"
+    },
+    {
+      "evidence": {
+        "line": 9,
+        "method": "python_ast",
+        "path": "app/services/orders.py",
+        "support": "resolved"
+      },
+      "id": "4a14b367d60d6249d72f5c19",
+      "kind": "CALLS",
+      "source": "f15ca391c2cdb7d13f48e247",
+      "target": "5a3c7ab85eb150868dced7b1"
+    },
+    {
+      "evidence": {
+        "basis": "declared ORM relationship",
+        "line": 17,
+        "method": "python_ast",
+        "path": "app/db/models.py"
+      },
+      "id": "59b0cb3690c307f05f91c4dc",
+      "kind": "RELATED_TO",
+      "source": "5a3c7ab85eb150868dced7b1",
+      "target": "8b0251f71d7dc4e34c53efda"
+    },
+    {
+      "evidence": {
+        "basis": "migration DDL",
+        "line": 9,
+        "method": "python_ast",
+        "path": "migrations/versions/0001_init.py"
+      },
+      "id": "6465d25c04eb8d605b141714",
+      "kind": "WRITES_TO",
+      "source": "504afc422d772dac02bc91e9",
+      "target": "8b6c3c0f4c8a5541d81a2230"
+    },
+    {
+      "evidence": {
+        "basis": "declared foreign key",
+        "column": "customer_id",
+        "line": 16,
+        "method": "python_ast",
+        "path": "app/db/models.py"
+      },
+      "id": "8e3365a7347756e0a754d0a5",
+      "kind": "REFERENCES",
+      "source": "4ec5cdf2c12f58fad5b22df6",
+      "target": "8b6c3c0f4c8a5541d81a2230"
+    },
+    {
+      "evidence": {
+        "line": null,
+        "method": "inventory",
+        "path": "app/db/models.py"
+      },
+      "id": "917601fffc176e56139af6d1",
+      "kind": "CONTAINS",
+      "source": "0cbadb8af4366b14a18347b6",
+      "target": "018ee776d552d3070be2825d"
+    },
+    {
+      "evidence": {
+        "line": 2,
+        "method": "python_ast",
+        "path": "app/services/orders.py"
+      },
+      "id": "9f4c633587f5bc9a0da495ca",
+      "kind": "IMPORTS",
+      "source": "5ea2df8205271eaec6aeed48",
+      "target": "018ee776d552d3070be2825d"
+    },
+    {
+      "evidence": {
+        "line": 7,
+        "method": "python_ast",
+        "path": "app/db/models.py"
+      },
+      "id": "a93160aed67e394bfffa7014",
+      "kind": "CONTAINS",
+      "source": "018ee776d552d3070be2825d",
+      "target": "8b0251f71d7dc4e34c53efda"
+    }
+  ],
+  "nodes": [
+    {
+      "attrs": {
+        "decorators": [],
+        "signature": null,
+        "support": "full",
+        "symbol_kind": "class"
+      },
+      "depth": 0,
+      "id": "8b0251f71d7dc4e34c53efda",
+      "kind": "class",
+      "line_end": 10,
+      "line_start": 7,
+      "name": "Customer",
+      "path": "app/db/models.py"
+    },
+    {
+      "attrs": {
+        "category": "source",
+        "content_status": "stored",
+        "language": "python",
+        "size": 476
+      },
+      "depth": 1,
+      "id": "018ee776d552d3070be2825d",
+      "kind": "file",
+      "line_end": null,
+      "line_start": null,
+      "name": "models.py",
+      "path": "app/db/models.py"
+    },
+    {
+      "attrs": {
+        "decorators": [],
+        "signature": null,
+        "support": "full",
+        "symbol_kind": "class"
+      },
+      "depth": 1,
+      "id": "5a3c7ab85eb150868dced7b1",
+      "kind": "class",
+      "line_end": 17,
+      "line_start": 13,
+      "name": "Order",
+      "path": "app/db/models.py"
+    },
+    {
+      "attrs": {
+        "columns": [
+          "id",
+          "name"
+        ],
+        "orm": "sqlalchemy",
+        "support": "full"
+      },
+      "depth": 1,
+      "id": "8b6c3c0f4c8a5541d81a2230",
+      "kind": "table",
+      "line_end": 10,
+      "line_start": 7,
+      "name": "customers",
+      "path": "app/db/models.py"
+    },
+    {
+      "attrs": {},
+      "depth": 2,
+      "id": "0cbadb8af4366b14a18347b6",
+      "kind": "directory",
+      "line_end": null,
+      "line_start": null,
+      "name": "db",
+      "path": "app/db"
+    },
+    {
+      "attrs": {
+        "columns": [
+          "id",
+          "customer_id"
+        ],
+        "orm": "sqlalchemy",
+        "support": "full"
+      },
+      "depth": 2,
+      "id": "4ec5cdf2c12f58fad5b22df6",
+      "kind": "table",
+      "line_end": 17,
+      "line_start": 13,
+      "name": "orders",
+      "path": "app/db/models.py"
+    },
+    {
+      "attrs": {
+        "category": "database",
+        "content_status": "stored",
+        "language": "python",
+        "size": 229
+      },
+      "depth": 2,
+      "id": "504afc422d772dac02bc91e9",
+      "kind": "file",
+      "line_end": null,
+      "line_start": null,
+      "name": "0001_init.py",
+      "path": "migrations/versions/0001_init.py"
+    },
+    {
+      "attrs": {
+        "category": "source",
+        "content_status": "stored",
+        "language": "python",
+        "size": 375
+      },
+      "depth": 2,
+      "id": "5ea2df8205271eaec6aeed48",
+      "kind": "file",
+      "line_end": null,
+      "line_start": null,
+      "name": "orders.py",
+      "path": "app/services/orders.py"
+    },
+    {
+      "attrs": {
+        "support": "full"
+      },
+      "depth": 2,
+      "id": "9efc834d5b9e3e1aec692e2a",
+      "kind": "module",
+      "line_end": 17,
+      "line_start": 1,
+      "name": "app.db.models",
+      "path": "app/db/models.py"
+    },
+    {
+      "attrs": {
+        "decorators": [],
+        "signature": "(payload)",
+        "support": "full",
+        "symbol_kind": "function"
+      },
+      "depth": 2,
+      "id": "f15ca391c2cdb7d13f48e247",
+      "kind": "function",
+      "line_end": 9,
+      "line_start": 8,
+      "name": "create_order",
+      "path": "app/services/orders.py"
+    }
+  ],
+  "root": "8b0251f71d7dc4e34c53efda",
+  "truncated": false
+}

@@ -1,0 +1,45 @@
+{
+  "items": [
+    {
+      "based_on": {
+        "clarifications": 5,
+        "idea": 1
+      },
+      "content_sha256": "97121ab52440ae3abd845bf155854691e279fa21ece257dd492e112229f0892f",
+      "created_at": "2026-12-05T15:42:05.219770",
+      "created_by": "2eb4343d-bea9-4a1d-a2e0-d6bb42fe0f39",
+      "generated_by": "llm",
+      "id": "3134d0e1-4837-4978-990e-f5de2d0dd2c1",
+      "idea_revision": 1,
+      "kind": "requirements",
+      "model": "fake-model-1",
+      "provider": "fake",
+      "schema_version": "1.1",
+      "usage": null,
+      "version": 2,
+      "warnings": []
+    },
+    {
+      "based_on": {
+        "clarifications": 0,
+        "idea": 1
+      },
+      "content_sha256": "97121ab52440ae3abd845bf155854691e279fa21ece257dd492e112229f0892f",
+      "created_at": "2026-12-05T15:42:04.742278",
+      "created_by": "2eb4343d-bea9-4a1d-a2e0-d6bb42fe0f39",
+      "generated_by": "llm",
+      "id": "2da07a19-9766-451e-8f87-7527263dc936",
+      "idea_revision": 1,
+      "kind": "requirements",
+      "model": "fake-model-1",
+      "provider": "fake",
+      "schema_version": "1.1",
+      "usage": null,
+      "version": 1,
+      "warnings": []
+    }
+  ],
+  "limit": 20,
+  "offset": 0,
+  "total": 2
+}

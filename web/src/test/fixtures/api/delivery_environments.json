@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "config_ref": null,
+      "deployers": "members",
+      "id": "42977d8b-d9da-4097-ae4a-ca3772d258c8",
+      "kind": "development",
+      "name": "dev",
+      "requires_approval": false,
+      "rollback": "manual",
+      "target_id": "1ea9352f-d297-4a5b-a7aa-a72bf747a1dd"
+    },
+    {
+      "config_ref": null,
+      "deployers": "admins",
+      "id": "d4c6e38a-0ae4-4891-a432-9d7741ff8b30",
+      "kind": "production",
+      "name": "production",
+      "requires_approval": true,
+      "rollback": "manual",
+      "target_id": "25daa26a-3ccd-4092-b6a3-8038df196a06"
+    }
+  ]
+}

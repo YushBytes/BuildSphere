@@ -1,0 +1,161 @@
+{
+  "approval_reasons": [
+    "command_outside_templates",
+    "initial_execution"
+  ],
+  "approval_source": "quality_plan:bc8aafba-4b19-4960-933a-678dc46495b4",
+  "approved": true,
+  "approved_by": null,
+  "attempts": 1,
+  "backend": "fake/1",
+  "cleanup_status": "done",
+  "collection": {
+    "dropped_outputs": [],
+    "inputs": {
+      "files": 6,
+      "revision_sha256": "34220eb1214d378588a14fb4d3fb2ba0cc558b07641f6469b95270cd7fde632b"
+    },
+    "stderr_bytes": 0,
+    "stdout_bytes": 12
+  },
+  "command": [
+    "python",
+    "-I",
+    "-c",
+    "import sys,zlib,base64;exec(compile(zlib.decompress(base64.b64decode(''.join(sys.argv[3:]))),sys.argv[1],'exec'))",
+    "bsq/lint.ruff@1",
+    "{\"mode\":\"lint\",\"timeout\":270}",
+    "eNrNVVtv2zYUftevIPgkdZaSFkUxGPBDunnAgKwr1rQvhmHQFB0zkUiNpOIYRf77vkPKtzoBsrfqwea58Fy/c5jptrMusPTX6GXVB92M2J23ZsSsHzG/ThzfLztnpfLE2+In6FZlOFW1NWGxcTqoxXIblLS1YhN243qVXV99nF6DIDXhbh9mb+fZ56t/rv76Aib5qBorap/v5e/mRfb31xtI+cXGunvfCakubB8u/u1Fo8OWZ9ZXrbhXtXY+h+qIqUftw8LeT8hlkf129RnXP7xnb9jby3fvs6xWK6ZaHfLaymKcMXw4zfhaOIN0+BzqMdAo2uiwZrZTJoejToR1dWe1SZ64U1SmiiLnBegNh3uDjLW5nfA+rMpfecGEZ6t1ckRfzLPu244CGEFUpJiC0E1eiyCGoPSKaa+ND8JIFQUjRgX1xcEWcREu/VV1LHU+uE3RNSgXL6K6U6F3JqrOShRlPE9u1+JB5a2t+0YNhoPbHjwM104BUa20qRe+U3J3E6EyYwP7ZI2Kd9WjVF1g+Z/x4tQ560bsm2h6Fc/FmYc/RONVCsn1Jqf2J1Ch24M2SuGCqpEw8avWwqM1WubFedwdwWyP0epgUooO/tQCZrs+RJDs/UyGf0A6oIeTIwO/T799+np9XRwndyS+SRenj512iBAth85ZjlQdAqisYB/qzDq25HzPUs7tWdqEPP8xT1builBEPF9enjS3q9KBgDAClbwMJxj/H1ZjIzqnvMKNN0a0e9wNvmaGrRAroGFYFBNgdzMSZ9DnpgDI1CPNf9ob1Wat5Trnrl+tgEvZUjNn0JjTbdJUQAHLZ7QBQMo+iGWDXHjZRkjTvagbYTvYSZeouEUGEVkFHIlOEcdp/86RY+g9HzMerG0WvREPGDmyT6aJ",
+    "B9l3TsmQUrT99DQUWGi4+LL1QbXTR5hDiR6U89oaZEDoIq+/sBkvy4HP5yP2AWrSmpW+hdaumtFyFWzbkN/qhOq2QNSdkiFxYj5pQ844Rk3RdsIybNBHnpJLvY5tjh1u/Q8BybWS92S7LBPmS/StFYFYcXNFkbGlFFBNFDSkKoHKpq8jq0I2ezQ/++2iHEaIz4vnlkl8XU52/X4MZnN+Ml2HZfGMgcOeOevt4J9AEt+eAQoJJNwJ83K3Idg1b5z28UDioSowQ053efF0XIjUlPHQEdwH8sNCJmZqDa97JwKMLFoKsPX7hwNUOoAjNzVIzM+tCjjnxYmXNL4LCmkXGWh6chK6ojM6AK6U5yuhcQBCWR7B5BVYeKndP0s7Dpm9riFpMk4KTO/O6OXSH3s9b8J/eWXjKQ=="
+  ],
+  "completed_at": "2026-12-05T15:41:55.600370",
+  "created_at": "2026-12-05T15:41:54.866881",
+  "duration_ms": 5,
+  "exit_code": 0,
+  "failure_code": null,
+  "failure_message": null,
+  "id": "9fbda6c6-11ca-414c-ae40-5b132b637ae2",
+  "image": "python@sha256:aa943ce411423c7582288f18707ff66eddcbaeb510502d747a72aeb34f30d159",
+  "limits": {
+    "cpu_millicores": 1000,
+    "disk_mib": 512,
+    "max_output_bytes": 52428800,
+    "max_processes": 256,
+    "memory_mib": 1024,
+    "wall_clock_seconds": 300
+  },
+  "network": {
+    "egress_allowlist": [],
+    "mode": "none"
+  },
+  "output_artifact_ids": [
+    "a54fbbad-1658-4791-9fa0-a148ab043689"
+  ],
+  "purpose": "lint",
+  "requires_approval": true,
+  "resources": {
+    "limits": {
+      "cpu_millicores": 1000,
+      "max_processes": 256,
+      "memory_mib": 1024
+    },
+    "reconciled_previous_attempt": false,
+    "runtime": "fake"
+  },
+  "run_id": "6856ee64-92b4-4b37-8938-789519391c09",
+  "runtime_profile": "fake",
+  "spec_sha256": "e0048ce8958cf632c301f61ecc30c2ea8a0137ec537a5ec384c518a4658d9221",
+  "started_at": "2026-12-05T15:41:55.594862",
+  "status": "completed",
+  "stderr_artifact_id": "2245f1f1-03f2-4972-890e-683614874674",
+  "stdout_artifact_id": "fa77bedb-4d42-4a44-9350-45ceb32f1570",
+  "tasks": [
+    {
+      "attempt_count": 0,
+      "completed_at": "2026-12-05T15:41:54.467200",
+      "deadline_at": null,
+      "error_code": null,
+      "error_message": "Approved (quality_plan:bc8aafba-4b19-4960-933a-678dc46495b4).",
+      "id": "65932f05-e8e1-4174-a17e-70aee25172aa",
+      "key": "approval",
+      "lease_expires_at": null,
+      "lease_owner": null,
+      "max_attempts": 3,
+      "next_attempt_at": null,
+      "started_at": null,
+      "status": "succeeded",
+      "task_type": "sandbox.approval",
+      "task_version": 1
+    },
+    {
+      "attempt_count": 1,
+      "completed_at": "2026-12-05T15:41:54.467200",
+      "deadline_at": "2026-12-05T16:11:54.467200",
+      "error_code": null,
+      "error_message": null,
+      "id": "9549c360-621a-43d9-8a28-1ab9ecc2eb0b",
+      "key": "cleanup",
+      "lease_expires_at": null,
+      "lease_owner": null,
+      "max_attempts": 5,
+      "next_attempt_at": null,
+      "started_at": "2026-12-05T15:41:54.467200",
+      "status": "succeeded",
+      "task_type": "sandbox.cleanup",
+      "task_version": 1
+    },
+    {
+      "attempt_count": 1,
+      "completed_at": "2026-12-05T15:41:54.467200",
+      "deadline_at": "2026-12-05T15:56:54.467200",
+      "error_code": null,
+      "error_message": null,
+      "id": "48aaf8b5-0bfc-468d-b5ca-b93d6e612b79",
+      "key": "collect",
+      "lease_expires_at": null,
+      "lease_owner": null,
+      "max_attempts": 3,
+      "next_attempt_at": null,
+      "started_at": "2026-12-05T15:41:54.467200",
+      "status": "succeeded",
+      "task_type": "sandbox.collect",
+      "task_version": 1
+    },
+    {
+      "attempt_count": 1,
+      "completed_at": "2026-12-05T15:41:54.467200",
+      "deadline_at": "2026-12-05T19:41:54.467200",
+      "error_code": null,
+      "error_message": null,
+      "id": "81afecaf-174a-40c9-86d7-717ec035d7e3",
+      "key": "execute",
+      "lease_expires_at": null,
+      "lease_owner": null,
+      "max_attempts": 3,
+      "next_attempt_at": null,
+      "started_at": "2026-12-05T15:41:54.467200",
+      "status": "succeeded",
+      "task_type": "sandbox.execute",
+      "task_version": 1
+    },
+    {
+      "attempt_count": 1,
+      "completed_at": "2026-12-05T15:41:54.467200",
+      "deadline_at": "2026-12-05T15:56:54.852102",
+      "error_code": null,
+      "error_message": null,
+      "id": "79909929-6d33-4264-b5cb-b65fa81b861b",
+      "key": "prepare",
+      "lease_expires_at": null,
+      "lease_owner": null,
+      "max_attempts": 3,
+      "next_attempt_at": null,
+      "started_at": "2026-12-05T15:41:54.467200",
+      "status": "succeeded",
+      "task_type": "sandbox.prepare",
+      "task_version": 1
+    }
+  ],
+  "workspace_id": "c8889d21-6cce-44a1-bb5a-0c4f9a28cf4c",
+  "workspace_revision_sha256": "34220eb1214d378588a14fb4d3fb2ba0cc558b07641f6469b95270cd7fde632b"
+}

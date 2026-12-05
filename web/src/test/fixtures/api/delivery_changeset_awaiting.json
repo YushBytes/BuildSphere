@@ -1,0 +1,51 @@
+{
+  "base_branch": "main",
+  "branch": "buildsphere/delivery-52cc6a0e",
+  "branch_mode": "new",
+  "case_id": "52cc6a0e-36c7-4397-aaf8-13210cd823e6",
+  "changeset_sha256": "b94cae2b2471de805726c816a07c8c9b7a663760e3b85ab0904607b2edf0a38c",
+  "commit_message": "BuildSphere delivery of verified revision 34220eb1214d\n\nBuildSphere-Delivery: 52cc6a0e-36c7-4397-aaf8-13210cd823e6\nBuildSphere-Revision: 34220eb1214d378588a14fb4d3fb2ba0cc558b07641f6469b95270cd7fde632b\nBuildSphere-Quality-Run: bc8aafba-4b19-4960-933a-678dc46495b4\n",
+  "conflicts": [],
+  "diffs": {
+    "app/core.py": "--- a/app/core.py\n+++ b/app/core.py\n@@ -1,2 +1,6 @@\n def add(a, b):\n     return a + b\n+\n+\n+def sub(a, b):\n+    return a - b\n",
+    "app/extra.py": "--- /dev/null\n+++ b/app/extra.py\n@@ -0,0 +1 @@\n+VALUE = 1\n"
+  },
+  "files": [
+    {
+      "base_git_sha": "4693ad3cf8b0903b98497fb89b8b524fbf1b93f4",
+      "new_git_sha": "4c2d043433fc9034162263996307f6c2937e9888",
+      "new_sha256": "af626eb7a9c3d865bc4d7d84f96982d7349f4931c403286d23603d85e6552442",
+      "op": "modify",
+      "path": "app/core.py",
+      "size_bytes": 66,
+      "status": "pending",
+      "target_git_sha": "4693ad3cf8b0903b98497fb89b8b524fbf1b93f4"
+    },
+    {
+      "base_git_sha": null,
+      "new_git_sha": "b15b1b0797d64623135bb2d04a67bae078fa44c2",
+      "new_sha256": "e13df8c44af5dea1e412403910b99cc5a48f2ccbf68a66b3374d6ab9cef9fc65",
+      "op": "create",
+      "path": "app/extra.py",
+      "size_bytes": 10,
+      "status": "pending",
+      "target_git_sha": null
+    }
+  ],
+  "problems": [],
+  "provider": "fake",
+  "repository": "acme/svc-capture-ed27f18a",
+  "revision_sha256": "34220eb1214d378588a14fb4d3fb2ba0cc558b07641f6469b95270cd7fde632b",
+  "schema": "buildsphere.changeset/1",
+  "summary": {
+    "already_applied": 0,
+    "bytes": 76,
+    "conflicts": 0,
+    "create": 1,
+    "delete": 0,
+    "modify": 1,
+    "problems": 0
+  },
+  "target_head_sha": "c793887f570c0382b7250247ef5ba363a24610f2",
+  "verified": true
+}

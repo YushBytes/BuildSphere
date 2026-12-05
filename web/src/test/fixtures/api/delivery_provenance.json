@@ -1,0 +1,55 @@
+{
+  "builder": {
+    "command_sha256": "e3add89f47014af943a99fbf2ce01e6c4cc74082e3c5a28f8a3871f28460b62e",
+    "harness": "bsq/delivery.build@1",
+    "harness_template_sha256": "9455678069076ec4ba507d8ae94411493d19b6c37835c01a5a12083a63abcde2",
+    "image_ref": "python@sha256:aa943ce411423c7582288f18707ff66eddcbaeb510502d747a72aeb34f30d159",
+    "job_id": "14307632-a24f-429b-b991-eafd66a6a76e",
+    "network": "none",
+    "python": "fake-runtime",
+    "run_id": "0b5b9098-1928-4fa3-b26c-11b24929aa26",
+    "runtime_profile": "fake",
+    "spec_sha256": "a91c52de37d89b39e5e4403f7be215a49c40376a6b904c8bb92f6a73e55df7ad"
+  },
+  "built_at": "2026-12-05T15:41:53.723847+00:00",
+  "quality": {
+    "gate_decision_id": "2d3c89e6-fb55-4889-befd-f010896dfda5",
+    "run_id": "7f9373cf-b80c-400a-b77e-a30f7339fd8b"
+  },
+  "recovery": {
+    "case_id": null
+  },
+  "release": {
+    "id": "75227d87-9902-4356-af51-111b147de04a",
+    "identity": "ab85e27931d48c9b83267afbc24b0a6535234dd68472d16be4148cb769548214",
+    "version": "commit-bd8ac4786add"
+  },
+  "repository": {
+    "branch": "buildsphere/delivery-e0d9f03f",
+    "commit_sha": "bd8ac4786add28b00fd24a91addc182ece5de23c",
+    "default_branch": "main",
+    "full_name": "acme/svc-1efa40ed46",
+    "id": "19d893c5-1f00-421a-9f9a-a5be65decfbc",
+    "private": false,
+    "provider": "fake",
+    "status": "active"
+  },
+  "schema": "buildsphere.provenance/1",
+  "source": {
+    "files": 5,
+    "manifest_artifact_id": "df3d05fe-df07-4857-81df-a89a50d5749a",
+    "revision_sha256": "acf4330d7d0388640010e2e10695a80a25118d77c674a5a8a83d8636efdbb041",
+    "snapshot_id": "e38c6746-c515-478d-8aae-c8ef17579728"
+  },
+  "subject": {
+    "artifact_id": "9d7173e1-247f-43a3-937e-b41e46b671de",
+    "ecosystem": "python",
+    "kind": "python-source-archive",
+    "sha256": "c3d02d3b151fa1ed6cae93b8c510ab9da81c20c01979a73377352f6485ade100",
+    "size_bytes": 301
+  },
+  "verification": {
+    "archive_members_match_revision": true,
+    "member_count": 5
+  }
+}

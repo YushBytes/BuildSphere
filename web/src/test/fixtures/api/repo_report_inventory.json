@@ -1,0 +1,253 @@
+{
+  "by_category": {
+    "configuration": 1,
+    "database": 2,
+    "dependencies": 3,
+    "documentation": 1,
+    "generated": 1,
+    "source": 14,
+    "static_asset": 1,
+    "test": 1
+  },
+  "by_language": {
+    "binary": 1,
+    "java": 1,
+    "javascript": 2,
+    "json": 1,
+    "markdown": 1,
+    "python": 14,
+    "requirements": 1,
+    "sql": 1,
+    "toml": 1,
+    "unknown": 1
+  },
+  "files": [
+    {
+      "category": "configuration",
+      "content_status": "secret_excluded",
+      "language": "unknown",
+      "line_count": null,
+      "path": ".env",
+      "sha256": null,
+      "size_bytes": 34
+    },
+    {
+      "category": "documentation",
+      "content_status": "stored",
+      "language": "markdown",
+      "line_count": 3,
+      "path": "README.md",
+      "sha256": "ad536d01aee905e3e1097aca311df00222efe095afc41096521cf1397d156682",
+      "size_bytes": 74
+    },
+    {
+      "category": "source",
+      "content_status": "stored",
+      "language": "python",
+      "line_count": 0,
+      "path": "app/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    {
+      "category": "source",
+      "content_status": "stored",
+      "language": "python",
+      "line_count": 0,
+      "path": "app/api/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    {
+      "category": "source",
+      "content_status": "stored",
+      "language": "python",
+      "line_count": 15,
+      "path": "app/api/orders.py",
+      "sha256": "163209fde42b6a6f4cc6644130e9c229c2539f1993bba0b71e9f94d30bc23cc5",
+      "size_bytes": 396
+    },
+    {
+      "category": "source",
+      "content_status": "stored",
+      "language": "python",
+      "line_count": 2,
+      "path": "app/auth.py",
+      "sha256": "5d5ebb4b284f26cdc349c570654f35ceb0132603616fe46fdf3bcc63fd84e889",
+      "size_bytes": 40
+    },
+    {
+      "category": "source",
+      "content_status": "stored",
+      "language": "python",
+      "line_count": 0,
+      "path": "app/db/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    {
+      "category": "source",
+      "content_status": "stored",
+      "language": "python",
+      "line_count": 17,
+      "path": "app/db/models.py",
+      "sha256": "b8436ba0e504de6aca308ff6631939b12abeca34477968248028b59ec1b95f42",
+      "size_bytes": 476
+    },
+    {
+      "category": "generated",
+      "content_status": "stored",
+      "language": "python",
+      "line_count": 2,
+      "path": "app/generated_pb2.py",
+      "sha256": "39daf12c78f9582e2f61fb8055d1dc58fc1a1580448e6b0756e167f57c363c63",
+      "size_bytes": 65
+    },
+    {
+      "category": "source",
+      "content_status": "stored",
+      "language": "python",
+      "line_count": 13,
+      "path": "app/main.py",
+      "sha256": "4152059e0acb6ab8a66d270b5928d467312382e882efb76a3998052e3737a740",
+      "size_bytes": 189
+    },
+    {
+      "category": "source",
+      "content_status": "stored",
+      "language": "python",
+      "line_count": 0,
+      "path": "app/services/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    {
+      "category": "source",
+      "content_status": "stored",
+      "language": "python",
+      "line_count": 5,
+      "path": "app/services/helpers.py",
+      "sha256": "1104561268a1b3f39c2bb6a76b6312d61353a793223f0968bd14cd97f999e140",
+      "size_bytes": 64
+    },
+    {
+      "category": "source",
+      "content_status": "stored",
+      "language": "python",
+      "line_count": 21,
+      "path": "app/services/orders.py",
+      "sha256": "7d71de0a53d7dade7dd2ea533983f932c1a7e9e96a6376beecd1d285b7593271",
+      "size_bytes": 375
+    },
+    {
+      "category": "source",
+      "content_status": "stored",
+      "language": "python",
+      "line_count": 2,
+      "path": "broken.py",
+      "sha256": "f472054bc588d4b960b668cae5003617c3ad4c5b7c40adb8df35b527077b517b",
+      "size_bytes": 20
+    },
+    {
+      "category": "database",
+      "content_status": "stored",
+      "language": "sql",
+      "line_count": 4,
+      "path": "db/schema.sql",
+      "sha256": "4d509a3c834b0bb8ab1bb3277eaa9c50396348a756234c65e0aefa5bbbf6afee",
+      "size_bytes": 74
+    },
+    {
+      "category": "database",
+      "content_status": "stored",
+      "language": "python",
+      "line_count": 10,
+      "path": "migrations/versions/0001_init.py",
+      "sha256": "7f936b8e984c906a330702f3b6ff826dc8fd1118608dbb83782eca98a2a82ee1",
+      "size_bytes": 229
+    },
+    {
+      "category": "dependencies",
+      "content_status": "stored",
+      "language": "json",
+      "line_count": 1,
+      "path": "package.json",
+      "sha256": "aa62c23f9058f5a6edd57238d6b833190fa6ab9535a8a424572ba75073eccfec",
+      "size_bytes": 161
+    },
+    {
+      "category": "dependencies",
+      "content_status": "stored",
+      "language": "toml",
+      "line_count": 9,
+      "path": "pyproject.toml",
+      "sha256": "e7637d273b7fd66a00de5b33ddab244421f55af6397736a68bc0fabe4a746889",
+      "size_bytes": 171
+    },
+    {
+      "category": "dependencies",
+      "content_status": "stored",
+      "language": "requirements",
+      "line_count": 3,
+      "path": "requirements.txt",
+      "sha256": "7941b5d0da7860e2951f048bcade8dca118ceb51f2ef0a1d9ef6eca530c99a07",
+      "size_bytes": 35
+    },
+    {
+      "category": "source",
+      "content_status": "stored",
+      "language": "java",
+      "line_count": 1,
+      "path": "src/Main.java",
+      "sha256": "da78459fbb7ccaf62c14e350c441a182ffd30dc49aa1614eef616ba86b026f3f",
+      "size_bytes": 61
+    },
+    {
+      "category": "static_asset",
+      "content_status": "binary",
+      "language": "binary",
+      "line_count": null,
+      "path": "static/logo.png",
+      "sha256": null,
+      "size_bytes": 16
+    },
+    {
+      "category": "test",
+      "content_status": "stored",
+      "language": "python",
+      "line_count": 2,
+      "path": "tests/test_orders.py",
+      "sha256": "785b49e72fb8897076c2435fb4fe4d140bd95315780db0d67a1533041a061fd8",
+      "size_bytes": 35
+    },
+    {
+      "category": "source",
+      "content_status": "stored",
+      "language": "javascript",
+      "line_count": 6,
+      "path": "web/server.js",
+      "sha256": "e6378948e257010f6895d274a137c8d05892a47ac36a086779064e55dee65e39",
+      "size_bytes": 226
+    },
+    {
+      "category": "source",
+      "content_status": "stored",
+      "language": "javascript",
+      "line_count": 1,
+      "path": "web/util.js",
+      "sha256": "a121ba58499f7017075c53d358b653d5a94af5e20f480363289ab96a04400091",
+      "size_bytes": 39
+    }
+  ],
+  "schema": "buildsphere.repository-inventory/1",
+  "snapshot": {
+    "analyzer_version": "pi-1.0",
+    "commit_sha": null,
+    "default_branch": null,
+    "id": "fcecb403-9c02-40e7-bc0f-76a40465fc98",
+    "manifest_sha256": "e32ea24b934d2b2e556b19429e09f14b5afe64d6cb1e110b7e6e8a5eebb3c577",
+    "ref": null,
+    "repository_url": null,
+    "source_type": "archive"
+  }
+}

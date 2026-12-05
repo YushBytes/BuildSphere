@@ -1,0 +1,180 @@
+{
+  "agent_id": "release_analyst",
+  "capabilities": [
+    "delivery.analysis"
+  ],
+  "description": "Summarizes a delivery case and flags release risks from recorded evidence. Read-only; cannot approve.",
+  "input_schema": {
+    "additionalProperties": false,
+    "properties": {
+      "case_id": {
+        "maxLength": 36,
+        "minLength": 1,
+        "title": "Case Id",
+        "type": "string"
+      }
+    },
+    "required": [
+      "case_id"
+    ],
+    "title": "DeliveryCaseInput",
+    "type": "object"
+  },
+  "max_steps": 6,
+  "max_total_tokens": 60000,
+  "output_schema": {
+    "$defs": {
+      "ReleaseRisk": {
+        "additionalProperties": false,
+        "properties": {
+          "evidence": {
+            "items": {
+              "maxLength": 500,
+              "minLength": 1,
+              "type": "string"
+            },
+            "maxItems": 10,
+            "minItems": 1,
+            "title": "Evidence",
+            "type": "array"
+          },
+          "severity": {
+            "enum": [
+              "high",
+              "medium",
+              "low"
+            ],
+            "title": "Severity",
+            "type": "string"
+          },
+          "statement": {
+            "maxLength": 1000,
+            "minLength": 1,
+            "title": "Statement",
+            "type": "string"
+          }
+        },
+        "required": [
+          "statement",
+          "severity",
+          "evidence"
+        ],
+        "title": "ReleaseRisk",
+        "type": "object"
+      }
+    },
+    "additionalProperties": false,
+    "properties": {
+      "approves": {
+        "const": false,
+        "default": false,
+        "title": "Approves",
+        "type": "boolean"
+      },
+      "kind": {
+        "const": "advisory",
+        "default": "advisory",
+        "title": "Kind",
+        "type": "string"
+      },
+      "recommendation": {
+        "enum": [
+          "ready_for_human_review",
+          "needs_attention",
+          "insufficient_evidence"
+        ],
+        "title": "Recommendation",
+        "type": "string"
+      },
+      "release_notes_draft": {
+        "anyOf": [
+          {
+            "maxLength": 4000,
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Release Notes Draft"
+      },
+      "risks": {
+        "items": {
+          "$ref": "#/$defs/ReleaseRisk"
+        },
+        "maxItems": 10,
+        "title": "Risks",
+        "type": "array"
+      },
+      "summary": {
+        "maxLength": 1000,
+        "minLength": 1,
+        "title": "Summary",
+        "type": "string"
+      }
+    },
+    "required": [
+      "summary",
+      "recommendation"
+    ],
+    "title": "ReleaseAnalysis",
+    "type": "object"
+  },
+  "permissions": [
+    "delivery.read"
+  ],
+  "snapshot": "none",
+  "timeout_seconds": 600,
+  "tool_details": [
+    {
+      "description": "The delivery case named in the input: verified source, quality gate, recovery provenance, eligibility checks, change-set files, releases, deployments with health, limitations. Read-only; no secrets.",
+      "external_side_effects": false,
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {},
+        "title": "NoInput",
+        "type": "object"
+      },
+      "mutating": false,
+      "permissions": [
+        "delivery.read"
+      ],
+      "requires_approval": false,
+      "timeout_seconds": 10,
+      "tool": "delivery.get_case@1"
+    },
+    {
+      "description": "The reviewable unified diff of one file in the change set (<= 24 KiB; secrets redacted). Read-only.",
+      "external_side_effects": false,
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "path": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Path",
+            "type": "string"
+          }
+        },
+        "required": [
+          "path"
+        ],
+        "title": "DiffInput",
+        "type": "object"
+      },
+      "mutating": false,
+      "permissions": [
+        "delivery.read"
+      ],
+      "requires_approval": false,
+      "timeout_seconds": 10,
+      "tool": "delivery.read_diff@1"
+    }
+  ],
+  "tools": [
+    "delivery.get_case@1",
+    "delivery.read_diff@1"
+  ],
+  "version": 1
+}

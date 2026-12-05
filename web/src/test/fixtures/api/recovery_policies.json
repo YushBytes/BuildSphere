@@ -1,0 +1,74 @@
+{
+  "default": {
+    "allowed_risk_levels": [
+      "LOW",
+      "MEDIUM",
+      "HIGH"
+    ],
+    "human_review_on": [
+      "low_confidence",
+      "partial_verification",
+      "unknown_category"
+    ],
+    "max_changed_lines": 200,
+    "max_execution_seconds": 600,
+    "max_files_changed": 5,
+    "max_llm_tokens_per_case": 300000,
+    "max_patch_bytes": 65536,
+    "max_repair_attempts": 3,
+    "quality_profile": "baseline",
+    "rollback": "manual",
+    "schema": "buildsphere.recovery-policy/1",
+    "supported_categories": [
+      "SYNTAX_ERROR",
+      "TEST_FAILURE",
+      "TEST_COLLECTION_ERROR",
+      "BUILD_FAILURE",
+      "TYPE_ERROR",
+      "LINT_ERROR",
+      "FORMATTING_ERROR",
+      "SECURITY_FINDING",
+      "API_CONTRACT_VIOLATION",
+      "MIGRATION_FAILURE",
+      "ARCHITECTURE_VIOLATION"
+    ],
+    "version": "default-1"
+  },
+  "effective": {
+    "allowed_risk_levels": [
+      "LOW",
+      "MEDIUM",
+      "HIGH"
+    ],
+    "human_review_on": [
+      "low_confidence",
+      "partial_verification",
+      "unknown_category"
+    ],
+    "max_changed_lines": 200,
+    "max_execution_seconds": 600,
+    "max_files_changed": 5,
+    "max_llm_tokens_per_case": 300000,
+    "max_patch_bytes": 65536,
+    "max_repair_attempts": 3,
+    "quality_profile": "baseline",
+    "rollback": "manual",
+    "schema": "buildsphere.recovery-policy/1",
+    "supported_categories": [
+      "SYNTAX_ERROR",
+      "TEST_FAILURE",
+      "TEST_COLLECTION_ERROR",
+      "BUILD_FAILURE",
+      "TYPE_ERROR",
+      "LINT_ERROR",
+      "FORMATTING_ERROR",
+      "SECURITY_FINDING",
+      "API_CONTRACT_VIOLATION",
+      "MIGRATION_FAILURE",
+      "ARCHITECTURE_VIOLATION"
+    ],
+    "version": "default-1"
+  },
+  "effective_version": "default-1",
+  "versions": []
+}

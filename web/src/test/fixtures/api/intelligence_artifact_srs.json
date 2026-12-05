@@ -1,0 +1,351 @@
+{
+  "based_on": {
+    "requirements": 2
+  },
+  "content": {
+    "acceptance_criteria": [
+      {
+        "criteria": [
+          "Booking fails when the class is full",
+          "The member sees the booking in their list"
+        ],
+        "requirement_id": "FR-001"
+      },
+      {
+        "criteria": [
+          "A successful payment activates the membership for one month"
+        ],
+        "requirement_id": "FR-002"
+      },
+      {
+        "criteria": [
+          "Cancelling a class notifies booked members"
+        ],
+        "requirement_id": "FR-003"
+      },
+      {
+        "criteria": [
+          "No card numbers are persisted"
+        ],
+        "requirement_id": "NFR-001"
+      }
+    ],
+    "api_requirements": [
+      {
+        "consumers": [
+          "Web app"
+        ],
+        "description": "Create and cancel bookings.",
+        "name": "Bookings API",
+        "requirement_ids": [
+          "FR-001"
+        ]
+      }
+    ],
+    "assumptions": [
+      {
+        "id": "ASM-001",
+        "rationale": "Reduces compliance scope.",
+        "related_requirement_ids": [
+          "FR-002",
+          "NFR-001"
+        ],
+        "statement": "A third-party payment provider will process payments."
+      }
+    ],
+    "business_rules": [
+      {
+        "acceptance_criteria": [],
+        "category": null,
+        "confidence": 0.7,
+        "description": "Only members with an active membership can book classes.",
+        "id": "BR-001",
+        "origin": "inferred",
+        "priority": "must",
+        "provenance_check": "not_applicable",
+        "rationale": "Paid memberships gate access to classes.",
+        "source_excerpt": null,
+        "title": "Active membership required",
+        "type": "business_rule"
+      }
+    ],
+    "constraints": [
+      {
+        "acceptance_criteria": [],
+        "category": null,
+        "confidence": 0.9,
+        "description": "Infrastructure and services must fit a small budget.",
+        "id": "CON-001",
+        "origin": "explicit",
+        "priority": "must",
+        "provenance_check": "quote_verified",
+        "rationale": null,
+        "source_excerpt": "small budget",
+        "title": "Small budget",
+        "type": "constraint"
+      }
+    ],
+    "data_requirements": [
+      {
+        "description": "A member's reservation in a class.",
+        "entity": "Booking",
+        "key_attributes": [
+          "member_id",
+          "class_id",
+          "status"
+        ],
+        "requirement_ids": [
+          "FR-001"
+        ],
+        "retention": null,
+        "sensitivity": "internal"
+      }
+    ],
+    "functional_requirements": [
+      {
+        "acceptance_criteria": [
+          "Booking fails when the class is full",
+          "The member sees the booking in their list"
+        ],
+        "category": null,
+        "confidence": 0.95,
+        "description": "A member can reserve a spot in a scheduled class with free capacity.",
+        "id": "FR-001",
+        "origin": "explicit",
+        "priority": "must",
+        "provenance_check": "quote_verified",
+        "rationale": null,
+        "source_excerpt": "gym members book classes",
+        "title": "Book a class",
+        "type": "functional"
+      },
+      {
+        "acceptance_criteria": [
+          "A successful payment activates the membership for one month"
+        ],
+        "category": null,
+        "confidence": 0.9,
+        "description": "A member can pay a monthly membership online.",
+        "id": "FR-002",
+        "origin": "explicit",
+        "priority": "must",
+        "provenance_check": "quote_verified",
+        "rationale": null,
+        "source_excerpt": "pay monthly memberships online",
+        "title": "Pay membership",
+        "type": "functional"
+      },
+      {
+        "acceptance_criteria": [
+          "Cancelling a class notifies booked members"
+        ],
+        "category": null,
+        "confidence": 0.9,
+        "description": "A trainer can create, edit and cancel classes and view attendees.",
+        "id": "FR-003",
+        "origin": "explicit",
+        "priority": "must",
+        "provenance_check": "quote_verified",
+        "rationale": null,
+        "source_excerpt": "Trainers manage class schedules",
+        "title": "Manage schedule",
+        "type": "functional"
+      }
+    ],
+    "integration_requirements": [
+      {
+        "purpose": "Recurring billing",
+        "requirement_ids": [
+          "FR-002"
+        ],
+        "system": "Payment provider"
+      }
+    ],
+    "non_functional_requirements": [
+      {
+        "acceptance_criteria": [
+          "No card numbers are persisted"
+        ],
+        "category": "security",
+        "confidence": 0.8,
+        "description": "Card data is never stored by the application; a PCI-compliant provider handles it.",
+        "id": "NFR-001",
+        "origin": "inferred",
+        "priority": "must",
+        "provenance_check": "not_applicable",
+        "rationale": "Online payments imply card handling obligations.",
+        "source_excerpt": null,
+        "title": "Protect payment data",
+        "type": "non_functional"
+      },
+      {
+        "acceptance_criteria": [],
+        "category": "performance",
+        "confidence": 0.6,
+        "description": "Booking requests complete within two seconds under normal load.",
+        "id": "NFR-002",
+        "origin": "recommendation",
+        "priority": "should",
+        "provenance_check": "not_applicable",
+        "rationale": "Booking is the primary interaction.",
+        "source_excerpt": null,
+        "title": "Responsive booking",
+        "type": "non_functional"
+      }
+    ],
+    "objectives": [
+      "Online class booking",
+      "Automated monthly billing"
+    ],
+    "open_questions": [],
+    "performance_requirements": [
+      {
+        "acceptance_criteria": [],
+        "category": "performance",
+        "confidence": 0.6,
+        "description": "Booking requests complete within two seconds under normal load.",
+        "id": "NFR-002",
+        "origin": "recommendation",
+        "priority": "should",
+        "provenance_check": "not_applicable",
+        "rationale": "Booking is the primary interaction.",
+        "source_excerpt": null,
+        "title": "Responsive booking",
+        "type": "non_functional"
+      }
+    ],
+    "problem_statement": "Bookings and payments are handled manually, causing overbooking and missed payments.",
+    "project_overview": "FitSlot lets gym members book classes and pay memberships online.",
+    "risks": [
+      {
+        "description": "Payment failures leave memberships in an inconsistent state.",
+        "id": "RISK-001",
+        "impact": "high",
+        "likelihood": "medium",
+        "mitigation": "Use provider webhooks and reconciliation.",
+        "related_requirement_ids": [
+          "FR-002"
+        ]
+      }
+    ],
+    "scope": {
+      "in_scope": [
+        "Class booking",
+        "Membership payments",
+        "Trainer schedules"
+      ],
+      "out_of_scope": [
+        "Native mobile apps"
+      ]
+    },
+    "security_requirements": [
+      {
+        "acceptance_criteria": [
+          "No card numbers are persisted"
+        ],
+        "category": "security",
+        "confidence": 0.8,
+        "description": "Card data is never stored by the application; a PCI-compliant provider handles it.",
+        "id": "NFR-001",
+        "origin": "inferred",
+        "priority": "must",
+        "provenance_check": "not_applicable",
+        "rationale": "Online payments imply card handling obligations.",
+        "source_excerpt": null,
+        "title": "Protect payment data",
+        "type": "non_functional"
+      }
+    ],
+    "stakeholders": [
+      {
+        "interest": "Revenue and utilization",
+        "name": "Gym owner",
+        "role_ids": []
+      }
+    ],
+    "title": "FitSlot",
+    "use_cases": [
+      {
+        "actor_role_id": "ROLE-01",
+        "alternate_flows": [],
+        "id": "UC-001",
+        "main_flow": [
+          "Member selects a class",
+          "System checks capacity",
+          "System confirms booking"
+        ],
+        "name": "Book a class",
+        "preconditions": [
+          "Active membership"
+        ],
+        "requirement_ids": [
+          "FR-001",
+          "BR-001"
+        ]
+      }
+    ],
+    "user_roles": [
+      {
+        "description": "Books classes and pays membership.",
+        "id": "ROLE-01",
+        "name": "Member",
+        "origin": "explicit",
+        "provenance_check": "quote_verified",
+        "source_excerpt": "gym members book classes"
+      },
+      {
+        "description": "Manages class schedules.",
+        "id": "ROLE-02",
+        "name": "Trainer",
+        "origin": "explicit",
+        "provenance_check": "quote_verified",
+        "source_excerpt": "Trainers manage class schedules"
+      }
+    ],
+    "user_stories": [
+      {
+        "acceptance_criteria": [
+          "I receive a confirmation"
+        ],
+        "benefit": "I can attend it",
+        "goal": "book a class",
+        "id": "US-001",
+        "origin": "explicit",
+        "priority": "must",
+        "provenance_check": "quote_verified",
+        "requirement_ids": [
+          "FR-001"
+        ],
+        "role_id": "ROLE-01",
+        "source_excerpt": "gym members book classes"
+      },
+      {
+        "acceptance_criteria": [],
+        "benefit": "members are informed",
+        "goal": "cancel a class",
+        "id": "US-002",
+        "origin": "explicit",
+        "priority": "should",
+        "provenance_check": "quote_verified",
+        "requirement_ids": [
+          "FR-003"
+        ],
+        "role_id": "ROLE-02",
+        "source_excerpt": "Trainers manage class schedules"
+      }
+    ]
+  },
+  "content_sha256": "fc34a117293e745d2a70bd6641b29e7ab56871f74e1d575283d02d394a0c6034",
+  "created_at": "2026-12-05T15:42:05.320831",
+  "created_by": "2eb4343d-bea9-4a1d-a2e0-d6bb42fe0f39",
+  "generated_by": "llm",
+  "id": "9f71c222-b93a-4d61-b9a3-313d9d95e3e0",
+  "idea_revision": 1,
+  "kind": "srs",
+  "model": "fake-model-1",
+  "provider": "fake",
+  "schema_version": "1.1",
+  "usage": null,
+  "version": 2,
+  "warnings": []
+}

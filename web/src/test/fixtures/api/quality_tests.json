@@ -1,0 +1,32 @@
+{
+  "cases": [
+    {
+      "collection_error": false,
+      "duration_ms": 1,
+      "file": null,
+      "id": "tests.test_main.T.test_add",
+      "line": null,
+      "message": "",
+      "outcome": "passed"
+    }
+  ],
+  "flaky_signals": [],
+  "metrics": {
+    "collection_errors": 0,
+    "duration_ms": null,
+    "error": 0,
+    "failed": 0,
+    "framework": "unittest",
+    "passed": 1,
+    "skipped": 0,
+    "total": 1
+  },
+  "reason_code": null,
+  "sandbox_job_id": "a15ae307-e42a-4f97-a904-dd3da918909d",
+  "status": "passed",
+  "summary": "1 passed, 0 skipped.",
+  "tool": {
+    "name": "unittest"
+  },
+  "total_cases": 1
+}

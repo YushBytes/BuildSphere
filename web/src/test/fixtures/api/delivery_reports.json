@@ -1,0 +1,52 @@
+{
+  "items": [
+    {
+      "artifact_id": "a339e763-355c-4bdd-9c75-6deea2589a80",
+      "created_at": "2026-12-05T15:41:53.291824",
+      "format": "json",
+      "id": "04f43b00-6a4c-482d-9ad3-3182db5bf347",
+      "kind": "repository",
+      "sha256": "6a81c5c7d653b79bd96baf3610106c2de1f7ba14d49c93817692d35833ecc115"
+    },
+    {
+      "artifact_id": "1bb5dc19-3b4b-41b1-bc18-a8921886a99d",
+      "created_at": "2026-12-05T15:41:53.299765",
+      "format": "markdown",
+      "id": "c373f759-9252-482c-b71e-12f9dab31681",
+      "kind": "repository",
+      "sha256": "d96dd366f4339ef5efa52e5ef65a9e0663758d3c463d238534c28c5c451b8bb3"
+    },
+    {
+      "artifact_id": "706ace95-9b71-4bcd-ac5f-77879e88018f",
+      "created_at": "2026-12-05T15:41:53.779293",
+      "format": "json",
+      "id": "4c92b066-f714-4545-895d-b7ba181f1383",
+      "kind": "release",
+      "sha256": "532b26ab9c1e937bb54747c45f431a912a8575e8e28a06a77de379ec93fd87c7"
+    },
+    {
+      "artifact_id": "501728a1-4b85-46c1-aaf4-01cce9ff1977",
+      "created_at": "2026-12-05T15:41:53.785951",
+      "format": "markdown",
+      "id": "89389a47-dae7-4f4c-975b-988cbc928e43",
+      "kind": "release",
+      "sha256": "90ca04cf97217226edf9eea4b373110eecd6c5fdd586c321c15e307aeafbf44e"
+    },
+    {
+      "artifact_id": "c68560a1-6901-484f-88d6-55089384f230",
+      "created_at": "2026-12-05T15:41:54.073346",
+      "format": "json",
+      "id": "67a961aa-5103-40e7-a2dc-b61a86e7a531",
+      "kind": "deployment",
+      "sha256": "a7cc771bd1a2cdbaea5f0e23384615a1edc1bb1efae82112f4e27f4f1520f124"
+    },
+    {
+      "artifact_id": "2b850acb-587c-4f98-a8ea-fb115d91dac5",
+      "created_at": "2026-12-05T15:41:54.079996",
+      "format": "markdown",
+      "id": "8592fbe4-0cfd-4984-90c0-f400db7699cb",
+      "kind": "deployment",
+      "sha256": "0dcf3b787f267fdebe565fc3688c11087a6558f34d6e15abc663b4c0cd20e66a"
+    }
+  ]
+}

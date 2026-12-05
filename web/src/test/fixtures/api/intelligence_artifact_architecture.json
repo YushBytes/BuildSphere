@@ -1,0 +1,166 @@
+{
+  "based_on": {
+    "requirements": 2,
+    "technology": 2
+  },
+  "content": {
+    "component_diagram_mermaid": "flowchart LR\n    CMP_01[\"Web app<br/>frontend\"]\n    CMP_02[\"API<br/>backend_service\"]\n    CMP_03[\"Database<br/>database\"]\n    CMP_04[\"Payment provider<br/>external_service\"]\n    CMP_01 -->|\"booking requests\"| CMP_02\n    CMP_02 -->|\"payment intents\"| CMP_04\n    CMP_02 -.-> CMP_03",
+    "spec": {
+      "api_boundaries": [
+        {
+          "consumers": [
+            "Web app"
+          ],
+          "description": "JSON over HTTPS",
+          "name": "Public API",
+          "owner_component_id": "CMP-02",
+          "style": "rest"
+        }
+      ],
+      "authn_authz": [
+        "Members and trainers authenticate; trainers have elevated permissions."
+      ],
+      "components": [
+        {
+          "depends_on": [
+            "CMP-02"
+          ],
+          "id": "CMP-01",
+          "kind": "frontend",
+          "name": "Web app",
+          "requirement_ids": [
+            "FR-001",
+            "FR-003"
+          ],
+          "responsibility": "Member and trainer UI.",
+          "technologies": [
+            "Web"
+          ]
+        },
+        {
+          "depends_on": [
+            "CMP-03",
+            "CMP-04"
+          ],
+          "id": "CMP-02",
+          "kind": "backend_service",
+          "name": "API",
+          "requirement_ids": [
+            "FR-001",
+            "FR-002",
+            "FR-003"
+          ],
+          "responsibility": "Bookings, schedules, billing.",
+          "technologies": []
+        },
+        {
+          "depends_on": [],
+          "id": "CMP-03",
+          "kind": "database",
+          "name": "Database",
+          "requirement_ids": [],
+          "responsibility": "Persistent state.",
+          "technologies": []
+        },
+        {
+          "depends_on": [],
+          "id": "CMP-04",
+          "kind": "external_service",
+          "name": "Payment provider",
+          "requirement_ids": [
+            "FR-002"
+          ],
+          "responsibility": "Recurring payments.",
+          "technologies": []
+        }
+      ],
+      "data_flows": [
+        {
+          "data": "booking requests",
+          "description": "UI calls the API",
+          "id": "FLOW-01",
+          "protocol": "HTTPS",
+          "source": "CMP-01",
+          "target": "CMP-02"
+        },
+        {
+          "data": "payment intents",
+          "description": "Create subscriptions",
+          "id": "FLOW-02",
+          "protocol": null,
+          "source": "CMP-02",
+          "target": "CMP-04"
+        }
+      ],
+      "data_model": [
+        {
+          "description": "Reservation",
+          "entity": "Booking",
+          "key_fields": [
+            "id",
+            "member_id"
+          ],
+          "relationships": [
+            "Booking belongs to Class"
+          ]
+        }
+      ],
+      "decisions": [
+        {
+          "alternatives": [
+            "Microservices"
+          ],
+          "consequences": [
+            "Simpler operations"
+          ],
+          "decision": "Start with one deployable.",
+          "id": "DEC-01",
+          "rationale": "Small team and budget.",
+          "title": "Modular monolith"
+        }
+      ],
+      "deployment": {
+        "environments": [
+          "staging",
+          "production"
+        ],
+        "summary": "Single region managed hosting.",
+        "topology": "Web app and API on a managed platform; managed database."
+      },
+      "external_integrations": [
+        {
+          "component_id": "CMP-04",
+          "name": "Payment provider",
+          "purpose": "Billing",
+          "requirement_ids": [
+            "FR-002"
+          ]
+        }
+      ],
+      "overview": "A modular monolith with a web frontend and a managed database.",
+      "security_boundaries": [
+        {
+          "component_ids": [
+            "CMP-04"
+          ],
+          "description": "Card data stays with the provider.",
+          "name": "Payment boundary"
+        }
+      ],
+      "style": "modular_monolith"
+    }
+  },
+  "content_sha256": "7838e6e0d9950402f17aae0fb115e4c8f83e7790c1b0073eca33e48e1202ef80",
+  "created_at": "2026-12-05T15:42:05.481962",
+  "created_by": "2eb4343d-bea9-4a1d-a2e0-d6bb42fe0f39",
+  "generated_by": "llm",
+  "id": "5e4236ca-d63a-4c7e-b7ed-1b762fe486c2",
+  "idea_revision": 1,
+  "kind": "architecture",
+  "model": "fake-model-1",
+  "provider": "fake",
+  "schema_version": "1.1",
+  "usage": null,
+  "version": 2,
+  "warnings": []
+}

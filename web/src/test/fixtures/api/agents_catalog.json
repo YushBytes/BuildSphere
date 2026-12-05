@@ -1,0 +1,164 @@
+{
+  "items": [
+    {
+      "agent_id": "architecture_analyst",
+      "capabilities": [
+        "architecture.analysis"
+      ],
+      "description": "Analyzes an approved architecture: consistency, missing components, dependencies, risks.",
+      "max_steps": 10,
+      "max_total_tokens": 150000,
+      "permissions": [
+        "artifacts.read",
+        "specification.read"
+      ],
+      "snapshot": "required",
+      "timeout_seconds": 600,
+      "tools": [
+        "specification.get_section@1",
+        "plan.get_engineering_plan@1"
+      ],
+      "version": 1
+    },
+    {
+      "agent_id": "engineering_planner",
+      "capabilities": [
+        "planning.review",
+        "planning.proposal"
+      ],
+      "description": "Reviews the deterministic engineering plan for an approved snapshot and proposes changes.",
+      "max_steps": 10,
+      "max_total_tokens": 150000,
+      "permissions": [
+        "artifacts.read",
+        "artifacts.write",
+        "specification.read"
+      ],
+      "snapshot": "required",
+      "timeout_seconds": 600,
+      "tools": [
+        "specification.get_section@1",
+        "plan.get_engineering_plan@1",
+        "plan.propose_changes@1"
+      ],
+      "version": 1
+    },
+    {
+      "agent_id": "quality_analyst",
+      "capabilities": [
+        "quality.explanation"
+      ],
+      "description": "Explains a completed quality run: investigation priorities and incomplete checks, with evidence. Cannot change results, suppress findings or alter the gate.",
+      "max_steps": 6,
+      "max_total_tokens": 100000,
+      "permissions": [
+        "quality.read"
+      ],
+      "snapshot": "none",
+      "timeout_seconds": 600,
+      "tools": [
+        "quality.get_summary@1",
+        "quality.list_findings@1"
+      ],
+      "version": 1
+    },
+    {
+      "agent_id": "release_analyst",
+      "capabilities": [
+        "delivery.analysis"
+      ],
+      "description": "Summarizes a delivery case and flags release risks from recorded evidence. Read-only; cannot approve.",
+      "max_steps": 6,
+      "max_total_tokens": 60000,
+      "permissions": [
+        "delivery.read"
+      ],
+      "snapshot": "none",
+      "timeout_seconds": 600,
+      "tools": [
+        "delivery.get_case@1",
+        "delivery.read_diff@1"
+      ],
+      "version": 1
+    },
+    {
+      "agent_id": "repair_planner",
+      "capabilities": [
+        "recovery.repair_planning"
+      ],
+      "description": "Proposes a minimal structured repair for a diagnosed recovery case. Cannot apply or approve it.",
+      "max_steps": 8,
+      "max_total_tokens": 120000,
+      "permissions": [
+        "recovery.read"
+      ],
+      "snapshot": "none",
+      "timeout_seconds": 900,
+      "tools": [
+        "recovery.get_case@1",
+        "recovery.read_file@1"
+      ],
+      "version": 1
+    },
+    {
+      "agent_id": "repository_analyst",
+      "capabilities": [
+        "repository.explanation",
+        "repository.onboarding"
+      ],
+      "description": "Explains a repository analysis: onboarding guidance and investigation priorities, with evidence.",
+      "max_steps": 8,
+      "max_total_tokens": 120000,
+      "permissions": [
+        "repository.metadata.read"
+      ],
+      "snapshot": "none",
+      "timeout_seconds": 600,
+      "tools": [
+        "repository.get_architecture@1",
+        "repository.list_findings@1",
+        "repository.search_graph@1"
+      ],
+      "version": 1
+    },
+    {
+      "agent_id": "requirements_analyst",
+      "capabilities": [
+        "requirements.analysis"
+      ],
+      "description": "Analyzes requirements: functional and non-functional findings, ambiguities, gaps, contradictions.",
+      "max_steps": 8,
+      "max_total_tokens": 120000,
+      "permissions": [
+        "project.metadata.read",
+        "specification.read"
+      ],
+      "snapshot": "optional",
+      "timeout_seconds": 600,
+      "tools": [
+        "specification.get_section@1",
+        "project.get_metadata@1"
+      ],
+      "version": 1
+    },
+    {
+      "agent_id": "root_cause_analyst",
+      "capabilities": [
+        "recovery.diagnosis"
+      ],
+      "description": "Develops evidence-backed root-cause hypotheses for a recovery case. Cannot change anything.",
+      "max_steps": 6,
+      "max_total_tokens": 80000,
+      "permissions": [
+        "recovery.read"
+      ],
+      "snapshot": "none",
+      "timeout_seconds": 600,
+      "tools": [
+        "recovery.get_case@1",
+        "recovery.read_file@1"
+      ],
+      "version": 1
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "cleaned_at": null,
+  "created_at": "2026-12-05T15:41:57.037843",
+  "expires_at": "2026-12-08T15:41:57.037843",
+  "file_count": 5,
+  "id": "1249248c-2424-4356-a384-a375e88029e2",
+  "revision": 1,
+  "revision_sha256": "54a406d8efecf57cd2dbf8499e87fa76070cc1dc0fe8e2a7c16a663da020a65d",
+  "snapshot_id": "ed27f18a-499b-4a07-99c5-198e6964e827",
+  "source_manifest_sha256": "697b03f09399003e4f053cc662aa4dffa64a2c52751e834d2e74723718170ded",
+  "status": "active",
+  "total_bytes": 114
+}

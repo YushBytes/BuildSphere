@@ -1,0 +1,85 @@
+{
+  "items": [
+    {
+      "apply_plan": {
+        "command_sha256": "f41463eccb4cd1c3f8f87dedf8662531c30e0f5da6c4f97ba429b3361b259929",
+        "harness": "bsq/patch.apply@1",
+        "harness_template_sha256": "848227cac4a12e2b2841cda8248aad5af3eebeeb83783d5a508abbf0e1a789eb",
+        "image": "python-3.12",
+        "image_ref": "python@sha256:aa943ce411423c7582288f18707ff66eddcbaeb510502d747a72aeb34f30d159",
+        "limits": {
+          "cpu_millicores": 1000,
+          "max_processes": 64,
+          "memory_mib": 512,
+          "wall_clock_seconds": 600
+        },
+        "network": "none",
+        "outputs": [
+          {
+            "max_bytes": 10485760,
+            "media_type": "application/octet-stream",
+            "name": "repair",
+            "path": "repair"
+          }
+        ],
+        "runtime": "Assembly Sandbox (gVisor runsc required in production)"
+      },
+      "artifact_id": "8a3fa8c7-700c-4841-941a-068d7b77cd5b",
+      "base_revision_sha256": "59391c8b3798e9f7e7ff7e187113dce00738337bf588ee937295492eb56321bb",
+      "case_id": "1a9fe5f4-d936-40ed-8343-c12c06e2af7b",
+      "created_at": "2026-12-05T15:42:00.813194",
+      "expected_revision_sha256": "34d81e59e6efc875f6ade9ecc2997dc68830ea5b45a83ed9f4ed26c639a7c25b",
+      "explanation": {
+        "expected_outcome": "The targeted findings disappear when the check re-runs.",
+        "generated_by": "deterministic:ruff.F401",
+        "side_effects": [],
+        "summary": "Deterministic repair: ruff.F401"
+      },
+      "files": [
+        {
+          "base_sha256": "9245cdf7a5e8aab30e326b91e5a30380388ac249a037a7eee25b9757e34b3a1d",
+          "new_sha256": "a808d8a46bd3331e276393ad91e5a8e7e63d02291f4754654231594533ca9a49",
+          "new_size": 79,
+          "op": "modify",
+          "path": "app/core.py",
+          "reason": "Remove unused imports reported by ruff F401."
+        }
+      ],
+      "generated_by": "deterministic:ruff.F401",
+      "id": "54ee6b47-e5d6-46cf-8aca-020870137f63",
+      "patch_sha256": "6eda30568c3a8a363670ee713592541c54bd58d698e929e93b3bfb8d096e3b9d",
+      "proposal_sha256": "f43ce85b61684011963ebe14ad25dc3720f0770b2667b62c6e79e57ffe936188",
+      "revision": 1,
+      "risk": "LOW",
+      "risk_reasons": [
+        "category LINT_ERROR: at least LOW"
+      ],
+      "status": "ready",
+      "verification_plan": {
+        "baseline_quality_run_id": "8738e4d9-6bef-4fa8-8268-47112d03b202",
+        "expected_revision_sha256": "34d81e59e6efc875f6ade9ecc2997dc68830ea5b45a83ed9f4ed26c639a7c25b",
+        "harness_sha256": [
+          "340659be5d538bdb277fd7d0c60b52b067a4eca8cf73c7428401e61157ce394d",
+          "443378f1357b925328af90562077f8dd849cf4854afaf789ef80e796ffd8518c",
+          "48a022b03f3b15286dfc843e12e7ab4b371d1aacb981f0d490cb7a72cba8f4b1",
+          "4c5e31f1e499ffccb2dcd4f52d02619d7adde0ca83093ca99c0c9dd096cec305",
+          "a13fe1fa51f461e5467db00a7e8ec8c7290a802e87ada2b66406d9c6fd594e43",
+          "a486de68b773bfaf2ec5e5ef75185ae2ea64cd1c864591c8ffab6688c16d748b"
+        ],
+        "on_failure": "the repair stays unaccepted until a person rolls it back or retries",
+        "profile_key": "quick@1",
+        "system": "Quality Guardian",
+        "target_fingerprints": [
+          "cd7e62e115500f3ffc26bc34"
+        ],
+        "verified_only_if": [
+          "the verification run completed on exactly the expected repaired revision",
+          "every required check produced conclusive evidence",
+          "every target finding is resolved (its check re-ran conclusively)",
+          "no new blocking finding or check regression",
+          "the quality gate passes"
+        ]
+      }
+    }
+  ]
+}

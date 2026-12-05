@@ -1,0 +1,18 @@
+{
+  "applied": true,
+  "base_revision_sha256": "59391c8b3798e9f7e7ff7e187113dce00738337bf588ee937295492eb56321bb",
+  "files": [
+    {
+      "base_sha256": "9245cdf7a5e8aab30e326b91e5a30380388ac249a037a7eee25b9757e34b3a1d",
+      "diff": "--- a/app/core.py\n+++ b/app/core.py\n@@ -1,4 +1,3 @@\n-import os\n import sys\n \n \n",
+      "new_sha256": "a808d8a46bd3331e276393ad91e5a8e7e63d02291f4754654231594533ca9a49",
+      "new_size": 79,
+      "op": "modify",
+      "path": "app/core.py",
+      "reason": "Remove unused imports reported by ruff F401."
+    }
+  ],
+  "proposal_id": "54ee6b47-e5d6-46cf-8aca-020870137f63",
+  "repaired_revision_sha256": "34d81e59e6efc875f6ade9ecc2997dc68830ea5b45a83ed9f4ed26c639a7c25b",
+  "rolled_back": false
+}

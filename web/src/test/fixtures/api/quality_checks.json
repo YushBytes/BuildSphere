@@ -1,0 +1,357 @@
+{
+  "items": [
+    {
+      "analyzer_version": "qg-1.0",
+      "check_id": "build",
+      "completed_at": "2026-12-05T15:41:55.772966",
+      "details": {
+        "evidence_ids": [
+          "211eb923-df15-41ea-b09a-bebc916af885",
+          "7e512766-57a3-450c-b1f9-ec7b9bb2ec13",
+          "4242ebd9-e342-4c59-bc2c-ff137c8adcb0",
+          "4c5b736d-d606-4655-b143-07aab7a961c6"
+        ],
+        "harness": {
+          "label": "bsq/build.python@1",
+          "sha256": "a13fe1fa51f461e5467db00a7e8ec8c7290a802e87ada2b66406d9c6fd594e43",
+          "tool": "python-compile"
+        },
+        "image": "python-3.12",
+        "plan": {
+          "execution_key": "build",
+          "reason_code": null,
+          "status": "planned",
+          "summary": "Runs bsq/build.python@1 in the sandbox.",
+          "unverified_ecosystems": []
+        },
+        "sandbox": {
+          "backend": "fake/1",
+          "duration_ms": 4,
+          "exit_code": 0,
+          "image": "python@sha256:aa943ce411423c7582288f18707ff66eddcbaeb510502d747a72aeb34f30d159",
+          "job_failure_code": null,
+          "job_status": "completed",
+          "limits": {
+            "cpu_millicores": 1000,
+            "disk_mib": 512,
+            "max_output_bytes": 52428800,
+            "max_processes": 256,
+            "memory_mib": 1024,
+            "wall_clock_seconds": 300
+          },
+          "oom_killed": false,
+          "runtime_profile": "fake",
+          "sandbox_job_id": "9069a5c3-cd78-450d-9ff5-431d341ab564",
+          "spec_sha256": "9d0b347ef42bdd90359f8d26bec3edb6506623073cab3b090e28cca5f7cab75d"
+        },
+        "spec_sha256": "9d0b347ef42bdd90359f8d26bec3edb6506623073cab3b090e28cca5f7cab75d"
+      },
+      "duration_ms": 1041,
+      "family": "build",
+      "id": "057950c1-2452-4f48-a25f-ea2c3021e0b0",
+      "metrics": {
+        "duration_ms": null,
+        "errors": 0,
+        "files_compiled": 3
+      },
+      "reason_code": null,
+      "required": true,
+      "sandbox_job_id": "9069a5c3-cd78-450d-9ff5-431d341ab564",
+      "sandbox_run_id": "87dc503a-30c1-48fa-a281-e84822f07442",
+      "started_at": "2026-12-05T15:41:54.731275",
+      "status": "passed",
+      "summary": "All 3 Python files compile (byte-compilation in the sandbox; packaging builds that need registry access are not run).",
+      "tool": {
+        "name": "python-compile",
+        "version": "3.12"
+      }
+    },
+    {
+      "analyzer_version": "qg-1.0",
+      "check_id": "format",
+      "completed_at": "2026-12-05T15:41:55.912772",
+      "details": {
+        "evidence_ids": [
+          "1062b259-ef82-4c2f-97fe-4f1ce5b26e0f",
+          "c10836ad-f316-4511-9f45-449f2454a1aa",
+          "0fe218fe-bf90-442b-a59e-7401a5a73093",
+          "54324a30-3ed2-4b93-a064-c570dd10ad9e"
+        ],
+        "harness": {
+          "label": "bsq/format.ruff@1",
+          "sha256": "4c5e31f1e499ffccb2dcd4f52d02619d7adde0ca83093ca99c0c9dd096cec305",
+          "tool": "ruff"
+        },
+        "image": "python-3.12",
+        "plan": {
+          "execution_key": "format",
+          "reason_code": null,
+          "status": "planned",
+          "summary": "Runs bsq/format.ruff@1 in the sandbox.",
+          "unverified_ecosystems": []
+        },
+        "sandbox": {
+          "backend": "fake/1",
+          "duration_ms": 4,
+          "exit_code": 0,
+          "image": "python@sha256:aa943ce411423c7582288f18707ff66eddcbaeb510502d747a72aeb34f30d159",
+          "job_failure_code": null,
+          "job_status": "completed",
+          "limits": {
+            "cpu_millicores": 1000,
+            "disk_mib": 512,
+            "max_output_bytes": 52428800,
+            "max_processes": 256,
+            "memory_mib": 1024,
+            "wall_clock_seconds": 300
+          },
+          "oom_killed": false,
+          "runtime_profile": "fake",
+          "sandbox_job_id": "367d4fc5-769a-42bd-b43f-a334441d3b2f",
+          "spec_sha256": "0692caab93f8366dd8116d2fbbad9c92cef42bdeb02713caf1c911add5a352b1"
+        },
+        "spec_sha256": "0692caab93f8366dd8116d2fbbad9c92cef42bdeb02713caf1c911add5a352b1"
+      },
+      "duration_ms": 1066,
+      "family": "lint",
+      "id": "692324fc-5fc7-47a4-baa0-7113e8c7099f",
+      "metrics": {
+        "duration_ms": null,
+        "unformatted_files": 0
+      },
+      "reason_code": null,
+      "required": true,
+      "sandbox_job_id": "367d4fc5-769a-42bd-b43f-a334441d3b2f",
+      "sandbox_run_id": "92fe5b85-9bd5-41eb-83cc-22ab3410ed40",
+      "started_at": "2026-12-05T15:41:54.846432",
+      "status": "passed",
+      "summary": "All files are formatted.",
+      "tool": {
+        "name": "ruff"
+      }
+    },
+    {
+      "analyzer_version": "qg-1.0",
+      "check_id": "lint",
+      "completed_at": "2026-12-05T15:41:55.925393",
+      "details": {
+        "config_files": null,
+        "evidence_ids": [
+          "5c423633-3e4b-4253-98e1-d6bdb64fc43f",
+          "1431a21d-da90-4f0b-8002-98811172ad96",
+          "1960eb30-ba33-4036-b3a6-8b71e2c29d2f",
+          "55978e99-9862-42e8-9aef-821d12cec832"
+        ],
+        "harness": {
+          "label": "bsq/lint.ruff@1",
+          "sha256": "4c5e31f1e499ffccb2dcd4f52d02619d7adde0ca83093ca99c0c9dd096cec305",
+          "tool": "ruff"
+        },
+        "image": "python-3.12",
+        "plan": {
+          "execution_key": "lint",
+          "reason_code": null,
+          "status": "planned",
+          "summary": "Runs bsq/lint.ruff@1 in the sandbox.",
+          "unverified_ecosystems": []
+        },
+        "sandbox": {
+          "backend": "fake/1",
+          "duration_ms": 5,
+          "exit_code": 0,
+          "image": "python@sha256:aa943ce411423c7582288f18707ff66eddcbaeb510502d747a72aeb34f30d159",
+          "job_failure_code": null,
+          "job_status": "completed",
+          "limits": {
+            "cpu_millicores": 1000,
+            "disk_mib": 512,
+            "max_output_bytes": 52428800,
+            "max_processes": 256,
+            "memory_mib": 1024,
+            "wall_clock_seconds": 300
+          },
+          "oom_killed": false,
+          "runtime_profile": "fake",
+          "sandbox_job_id": "9fbda6c6-11ca-414c-ae40-5b132b637ae2",
+          "spec_sha256": "e0048ce8958cf632c301f61ecc30c2ea8a0137ec537a5ec384c518a4658d9221"
+        },
+        "spec_sha256": "e0048ce8958cf632c301f61ecc30c2ea8a0137ec537a5ec384c518a4658d9221"
+      },
+      "duration_ms": 1052,
+      "family": "lint",
+      "id": "bb6d3e38-1557-4c44-bd1b-63905c7fce65",
+      "metrics": {
+        "duration_ms": null,
+        "violations": 0
+      },
+      "reason_code": null,
+      "required": true,
+      "sandbox_job_id": "9fbda6c6-11ca-414c-ae40-5b132b637ae2",
+      "sandbox_run_id": "6856ee64-92b4-4b37-8938-789519391c09",
+      "started_at": "2026-12-05T15:41:54.872881",
+      "status": "passed",
+      "summary": "No lint violations.",
+      "tool": {
+        "name": "ruff",
+        "version": "ruff 0.6"
+      }
+    },
+    {
+      "analyzer_version": "qg-1.0",
+      "check_id": "sast",
+      "completed_at": "2026-12-05T15:41:54.582067",
+      "details": {
+        "config": 0,
+        "coverage": "Python: AST rules (static indicators). JavaScript/TypeScript and configuration: pattern rules (heuristics). Other languages: not analyzed.",
+        "evidence_ids": [
+          "ecc6a331-8ef9-4a10-8c28-3b34a9062959"
+        ],
+        "javascript": 0,
+        "parse_failures": 0,
+        "plan": {
+          "execution_key": null,
+          "reason_code": null,
+          "status": "planned",
+          "summary": "Static analysis of the frozen input (no code is executed)."
+        },
+        "python": 4,
+        "ruleset": "sast-1"
+      },
+      "duration_ms": 0,
+      "family": "sast",
+      "id": "4276c6f6-d42b-4deb-bc02-de84a3368608",
+      "metrics": {
+        "config": 0,
+        "javascript": 0,
+        "parse_failures": 0,
+        "python": 4
+      },
+      "reason_code": null,
+      "required": false,
+      "sandbox_job_id": null,
+      "sandbox_run_id": null,
+      "started_at": "2026-12-05T15:41:54.582067",
+      "status": "completed",
+      "summary": "0 static indicator(s)/heuristic(s) in 4 files.",
+      "tool": {}
+    },
+    {
+      "analyzer_version": "qg-1.0",
+      "check_id": "secrets",
+      "completed_at": "2026-12-05T15:41:54.528080",
+      "details": {
+        "detector_version": "secrets-1",
+        "detectors": 15,
+        "evidence_ids": [
+          "9d727028-c7b9-4300-a6f3-46971e7439ec"
+        ],
+        "files_scanned": 6,
+        "plan": {
+          "execution_key": null,
+          "reason_code": null,
+          "status": "planned",
+          "summary": "Static analysis of the frozen input (no code is executed)."
+        }
+      },
+      "duration_ms": 0,
+      "family": "secrets",
+      "id": "f56ae74d-34a9-4f67-805a-8edb5fe3b4fe",
+      "metrics": {
+        "findings": 0
+      },
+      "reason_code": null,
+      "required": true,
+      "sandbox_job_id": null,
+      "sandbox_run_id": null,
+      "started_at": "2026-12-05T15:41:54.528080",
+      "status": "completed",
+      "summary": "Scanned 6 files: 0 potential secret(s) (values redacted).",
+      "tool": {}
+    },
+    {
+      "analyzer_version": "qg-1.0",
+      "check_id": "tests",
+      "completed_at": "2026-12-05T15:41:55.827190",
+      "details": {
+        "cases": [
+          {
+            "collection_error": false,
+            "duration_ms": 1,
+            "file": null,
+            "id": "tests.test_main.T.test_add",
+            "line": null,
+            "message": "",
+            "outcome": "passed"
+          }
+        ],
+        "cases_truncated": false,
+        "evidence_ids": [
+          "d2de93b9-d7fd-41b4-9406-91dfaca4b006",
+          "22b3e04d-3e11-4d52-9d1e-77f3a74298bc",
+          "f72f4a57-fb2b-4b0c-afef-a20d995e1004",
+          "bb6f1304-1fa7-4e67-919f-5177bb1556d0"
+        ],
+        "exit_code": null,
+        "harness": {
+          "label": "bsq/tests.unittest@1",
+          "sha256": "443378f1357b925328af90562077f8dd849cf4854afaf789ef80e796ffd8518c",
+          "tool": "unittest"
+        },
+        "image": "python-3.12",
+        "missing_modules": [],
+        "plan": {
+          "execution_key": "tests",
+          "framework": "unittest",
+          "reason_code": null,
+          "status": "planned",
+          "summary": "Runs bsq/tests.unittest@1 in the sandbox.",
+          "unverified_ecosystems": []
+        },
+        "sandbox": {
+          "backend": "fake/1",
+          "duration_ms": 6,
+          "exit_code": 0,
+          "image": "python@sha256:aa943ce411423c7582288f18707ff66eddcbaeb510502d747a72aeb34f30d159",
+          "job_failure_code": null,
+          "job_status": "completed",
+          "limits": {
+            "cpu_millicores": 1000,
+            "disk_mib": 512,
+            "max_output_bytes": 52428800,
+            "max_processes": 256,
+            "memory_mib": 1024,
+            "wall_clock_seconds": 300
+          },
+          "oom_killed": false,
+          "runtime_profile": "fake",
+          "sandbox_job_id": "a15ae307-e42a-4f97-a904-dd3da918909d",
+          "spec_sha256": "c1c37ccc00287b80fdd294899972213cbcfee7b9565c904917a64830239a7728"
+        },
+        "spec_sha256": "c1c37ccc00287b80fdd294899972213cbcfee7b9565c904917a64830239a7728"
+      },
+      "duration_ms": 1041,
+      "family": "tests",
+      "id": "98b16cd4-a1a7-43ca-96f9-68fbaacb7f4f",
+      "metrics": {
+        "collection_errors": 0,
+        "duration_ms": null,
+        "error": 0,
+        "failed": 0,
+        "framework": "unittest",
+        "passed": 1,
+        "skipped": 0,
+        "total": 1
+      },
+      "reason_code": null,
+      "required": false,
+      "sandbox_job_id": "a15ae307-e42a-4f97-a904-dd3da918909d",
+      "sandbox_run_id": "29713540-583f-495c-9609-0c7021a47779",
+      "started_at": "2026-12-05T15:41:54.786144",
+      "status": "passed",
+      "summary": "1 passed, 0 skipped.",
+      "tool": {
+        "name": "unittest"
+      }
+    }
+  ]
+}

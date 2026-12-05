@@ -1,0 +1,36 @@
+{
+  "attempt_count": 1,
+  "attempts": [
+    {
+      "attempt_number": 1,
+      "error_code": null,
+      "error_message": null,
+      "fencing_token": 1,
+      "finished_at": "2026-12-05T15:42:05.176221",
+      "started_at": "2026-12-05T15:42:05.176221",
+      "status": "succeeded",
+      "worker_id": "test-worker"
+    }
+  ],
+  "completed_at": "2026-12-05T15:42:05.176221",
+  "deadline_at": "2026-12-05T16:02:05.164431",
+  "depends_on": [],
+  "error_code": null,
+  "error_message": null,
+  "id": "cedbf107-6040-4f3a-98f0-2767ee91b97a",
+  "input": {},
+  "key": "requirements",
+  "lease_expires_at": null,
+  "lease_owner": null,
+  "max_attempts": 3,
+  "next_attempt_at": null,
+  "result": {
+    "artifact_id": "3134d0e1-4837-4978-990e-f5de2d0dd2c1",
+    "kind": "requirements",
+    "version": 2
+  },
+  "started_at": "2026-12-05T15:42:05.176221",
+  "status": "succeeded",
+  "task_type": "intelligence.requirements",
+  "task_version": 1
+}

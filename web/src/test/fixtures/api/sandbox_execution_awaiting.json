@@ -1,0 +1,143 @@
+{
+  "approval_reasons": [
+    "initial_execution"
+  ],
+  "approval_source": null,
+  "approved": false,
+  "approved_by": null,
+  "attempts": 0,
+  "backend": null,
+  "cleanup_status": "pending",
+  "collection": {
+    "inputs": {
+      "files": 5,
+      "revision_sha256": "54a406d8efecf57cd2dbf8499e87fa76070cc1dc0fe8e2a7c16a663da020a65d"
+    }
+  },
+  "command": [
+    "python",
+    "-m",
+    "pytest",
+    "-q"
+  ],
+  "completed_at": null,
+  "created_at": "2026-12-05T15:41:57.091287",
+  "duration_ms": null,
+  "exit_code": null,
+  "failure_code": null,
+  "failure_message": null,
+  "id": "f477d790-52f1-4f75-bd3f-8266c3d9bc7b",
+  "image": "python@sha256:aa943ce411423c7582288f18707ff66eddcbaeb510502d747a72aeb34f30d159",
+  "limits": {
+    "cpu_millicores": 1000,
+    "disk_mib": 512,
+    "max_output_bytes": 52428800,
+    "max_processes": 256,
+    "memory_mib": 1024,
+    "wall_clock_seconds": 600
+  },
+  "network": {
+    "egress_allowlist": [],
+    "mode": "none"
+  },
+  "output_artifact_ids": [],
+  "purpose": "test",
+  "requires_approval": true,
+  "resources": {},
+  "run_id": "b86a0689-bc63-4b68-87c2-0c92e2c638ca",
+  "runtime_profile": "fake",
+  "spec_sha256": "14ecc7d97138f9c6e03c676112beaa452a319d6c58d5e5371291bc13a4f38682",
+  "started_at": null,
+  "status": "awaiting_approval",
+  "stderr_artifact_id": null,
+  "stdout_artifact_id": null,
+  "tasks": [
+    {
+      "attempt_count": 1,
+      "completed_at": "2026-12-05T15:41:57.119527",
+      "deadline_at": "2026-12-05T15:56:57.067635",
+      "error_code": null,
+      "error_message": null,
+      "id": "daa80adf-06c8-4c36-bcff-9080f328a567",
+      "key": "prepare",
+      "lease_expires_at": null,
+      "lease_owner": null,
+      "max_attempts": 3,
+      "next_attempt_at": null,
+      "started_at": "2026-12-05T15:41:57.119527",
+      "status": "succeeded",
+      "task_type": "sandbox.prepare",
+      "task_version": 1
+    },
+    {
+      "attempt_count": 0,
+      "completed_at": null,
+      "deadline_at": null,
+      "error_code": null,
+      "error_message": null,
+      "id": "8674b5a5-83a9-43c4-ae62-cdbc0fd4404a",
+      "key": "approval",
+      "lease_expires_at": null,
+      "lease_owner": null,
+      "max_attempts": 3,
+      "next_attempt_at": null,
+      "started_at": null,
+      "status": "waiting_approval",
+      "task_type": "sandbox.approval",
+      "task_version": 1
+    },
+    {
+      "attempt_count": 0,
+      "completed_at": null,
+      "deadline_at": null,
+      "error_code": null,
+      "error_message": null,
+      "id": "5d9b98f3-17ba-4bf6-a559-efd992870c90",
+      "key": "cleanup",
+      "lease_expires_at": null,
+      "lease_owner": null,
+      "max_attempts": 5,
+      "next_attempt_at": null,
+      "started_at": null,
+      "status": "pending",
+      "task_type": "sandbox.cleanup",
+      "task_version": 1
+    },
+    {
+      "attempt_count": 0,
+      "completed_at": null,
+      "deadline_at": null,
+      "error_code": null,
+      "error_message": null,
+      "id": "0f28b2d2-c838-4d03-8fa4-f20fc7708c95",
+      "key": "collect",
+      "lease_expires_at": null,
+      "lease_owner": null,
+      "max_attempts": 3,
+      "next_attempt_at": null,
+      "started_at": null,
+      "status": "pending",
+      "task_type": "sandbox.collect",
+      "task_version": 1
+    },
+    {
+      "attempt_count": 0,
+      "completed_at": null,
+      "deadline_at": null,
+      "error_code": null,
+      "error_message": null,
+      "id": "668a0dae-f0bb-4710-9444-daa8b8190fc2",
+      "key": "execute",
+      "lease_expires_at": null,
+      "lease_owner": null,
+      "max_attempts": 3,
+      "next_attempt_at": null,
+      "started_at": null,
+      "status": "pending",
+      "task_type": "sandbox.execute",
+      "task_version": 1
+    }
+  ],
+  "workspace_id": "1249248c-2424-4356-a384-a375e88029e2",
+  "workspace_revision_sha256": "54a406d8efecf57cd2dbf8499e87fa76070cc1dc0fe8e2a7c16a663da020a65d"
+}

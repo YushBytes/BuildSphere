@@ -1,0 +1,44 @@
+{
+  "items": [
+    {
+      "artifact_id": "667925fe-cb89-4faa-9df1-5e414781ef5e",
+      "name": "api"
+    },
+    {
+      "artifact_id": "6b9ab73e-ece0-4d7f-88b3-ba82f9047dc1",
+      "name": "architecture"
+    },
+    {
+      "artifact_id": "d6e8fa29-5436-4365-8cf9-31b94dde6ae9",
+      "name": "database"
+    },
+    {
+      "artifact_id": "d76d32c5-fc1b-4c0f-b2c1-3ce56f51c070",
+      "name": "dependencies"
+    },
+    {
+      "artifact_id": "21a77295-21dc-4df4-8625-82dcc4156832",
+      "name": "modules"
+    },
+    {
+      "artifact_id": "48167f72-c4cd-4fe2-967a-f0a3faea92cb",
+      "name": "onboarding"
+    },
+    {
+      "artifact_id": "c37561c6-7dcb-4ea7-a20a-0866d9ac53fa",
+      "name": "overview"
+    },
+    {
+      "artifact_id": "be2026c8-ff9f-4c9f-becc-63360f9d776f",
+      "name": "risks"
+    },
+    {
+      "artifact_id": "8049707f-7402-4d2e-9f8e-b00b9e20f390",
+      "name": "structure"
+    },
+    {
+      "artifact_id": "b715ed6a-684c-4a81-b164-ad99fa28138c",
+      "name": "technology-stack"
+    }
+  ]
+}

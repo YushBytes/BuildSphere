@@ -1,0 +1,78 @@
+{
+  "items": [
+    {
+      "analyzer_version": "pi-1.0",
+      "completed_at": "2026-12-05T15:42:22.527810",
+      "created_at": "2026-12-05T15:42:21.838690",
+      "id": "7feb9a91-3229-4451-9139-bd9af2a6992d",
+      "run_id": "a3cc144f-fc98-4782-899f-0d4f6663dae6",
+      "snapshot_id": "fcecb403-9c02-40e7-bc0f-76a40465fc98",
+      "stats": {
+        "docs": {
+          "api": "667925fe-cb89-4faa-9df1-5e414781ef5e",
+          "architecture": "6b9ab73e-ece0-4d7f-88b3-ba82f9047dc1",
+          "database": "d6e8fa29-5436-4365-8cf9-31b94dde6ae9",
+          "dependencies": "d76d32c5-fc1b-4c0f-b2c1-3ce56f51c070",
+          "modules": "21a77295-21dc-4df4-8625-82dcc4156832",
+          "onboarding": "48167f72-c4cd-4fe2-967a-f0a3faea92cb",
+          "overview": "c37561c6-7dcb-4ea7-a20a-0866d9ac53fa",
+          "risks": "be2026c8-ff9f-4c9f-becc-63360f9d776f",
+          "structure": "8049707f-7402-4d2e-9f8e-b00b9e20f390",
+          "technology-stack": "b715ed6a-684c-4a81-b164-ad99fa28138c"
+        },
+        "findings_by_severity": {
+          "high": 3,
+          "low": 2,
+          "medium": 4
+        },
+        "graph": {
+          "edges": 122,
+          "edges_by_kind": {
+            "CALLS": 3,
+            "CONTAINS": 74,
+            "DEPENDS_ON": 12,
+            "EXPOSES": 4,
+            "IMPLEMENTS": 17,
+            "IMPORTS": 7,
+            "REFERENCES": 2,
+            "RELATED_TO": 1,
+            "WRITES_TO": 2
+          },
+          "nodes": 88,
+          "nodes_by_kind": {
+            "class": 2,
+            "component": 11,
+            "dependency": 7,
+            "directory": 11,
+            "endpoint": 4,
+            "file": 24,
+            "function": 12,
+            "module": 13,
+            "repository": 1,
+            "table": 3
+          },
+          "truncated": {
+            "edges": false,
+            "nodes": false,
+            "total_edges": 122,
+            "total_nodes": 88
+          }
+        }
+      },
+      "status": "ready",
+      "steps": {
+        "api_db": "1a2eebe0-e582-4c1f-8c86-8d9679110d47",
+        "architecture": "0b099101-7f54-4bba-892c-8ace439ef8f8",
+        "dependencies": "e9220f1a-f95b-4b77-bd91-520f4ce46b09",
+        "graph": "e813f236-7a6a-444d-8e6a-90cfdc326f20",
+        "inventory": "eb567e8d-2ac2-4375-a94a-69fba78aa576",
+        "report": "268055be-a7ff-47f5-9229-916c58f52e43",
+        "risks": "1d57fd5f-29a2-4ef2-b1cf-441ad6eed8de",
+        "static": "9c769aa7-d898-4d1a-9afa-6fd2c0e4ba14"
+      }
+    }
+  ],
+  "limit": 50,
+  "offset": 0,
+  "total": 1
+}

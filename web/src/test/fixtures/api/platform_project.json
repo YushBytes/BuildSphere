@@ -1,0 +1,11 @@
+{
+  "created_at": "2026-12-05T15:42:04.551264",
+  "description": null,
+  "id": "57ebf02d-3cea-474b-ae18-5efb548c9329",
+  "is_archived": false,
+  "name": "Test Project",
+  "organization_id": "e0bdac96-7985-4e72-ac19-588c7cf79f40",
+  "slug": "test-project",
+  "status": "draft",
+  "updated_at": "2026-12-05T15:42:04.551264"
+}

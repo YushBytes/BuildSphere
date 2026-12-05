@@ -1,0 +1,197 @@
+{
+  "default": {
+    "allow_binary": false,
+    "allow_default_branch": false,
+    "allow_deletions": false,
+    "allow_existing_branch": true,
+    "allow_gate_waiver": false,
+    "allowed_branches": [
+      "buildsphere/*"
+    ],
+    "allowed_environments": [],
+    "allowed_repositories": [],
+    "allowed_targets": [],
+    "build_limits": {
+      "memory_mib": 1024,
+      "wall_clock_seconds": 600
+    },
+    "deployment_timeout_seconds": 600,
+    "explicit_version_pattern": "^v?\\d+\\.\\d+\\.\\d+(?:-[0-9A-Za-z.-]+)?$",
+    "max_change_bytes": 5242880,
+    "max_files": 200,
+    "require_verified_recovery": true,
+    "required_quality_profile": "standard",
+    "schema": "buildsphere.delivery-policy/1",
+    "version": "default-1",
+    "version_policy": "commit"
+  },
+  "effective": {
+    "allow_binary": false,
+    "allow_default_branch": false,
+    "allow_deletions": false,
+    "allow_existing_branch": true,
+    "allow_gate_waiver": false,
+    "allowed_branches": [
+      "buildsphere/*"
+    ],
+    "allowed_environments": [
+      "dev",
+      "production"
+    ],
+    "allowed_repositories": [
+      "acme/svc-1efa40ed46",
+      "acme/svc-capture-ed27f18a"
+    ],
+    "allowed_targets": [
+      "fake-dev",
+      "fake-prod"
+    ],
+    "build_limits": {
+      "memory_mib": 1024,
+      "wall_clock_seconds": 600
+    },
+    "deployment_timeout_seconds": 600,
+    "explicit_version_pattern": "^v?\\d+\\.\\d+\\.\\d+(?:-[0-9A-Za-z.-]+)?$",
+    "max_change_bytes": 5242880,
+    "max_files": 200,
+    "require_verified_recovery": true,
+    "required_quality_profile": "quick",
+    "schema": "buildsphere.delivery-policy/1",
+    "version": "default-1",
+    "version_policy": "commit"
+  },
+  "effective_version": "project-3",
+  "versions": [
+    {
+      "created_at": "2026-12-05T15:41:52.781754",
+      "created_by": "2fad42fb-c19d-4505-abd1-8464a3416d9f",
+      "document": {
+        "allow_binary": false,
+        "allow_default_branch": false,
+        "allow_deletions": false,
+        "allow_existing_branch": true,
+        "allow_gate_waiver": false,
+        "allowed_branches": [
+          "buildsphere/*"
+        ],
+        "allowed_environments": [
+          "dev",
+          "production",
+          "staging",
+          "dev-bad",
+          "dev-blind"
+        ],
+        "allowed_repositories": [
+          "acme/svc-1efa40ed46"
+        ],
+        "allowed_targets": [
+          "fake-dev",
+          "fake-prod",
+          "fake-bad",
+          "fake-blind"
+        ],
+        "build_limits": {
+          "memory_mib": 1024,
+          "wall_clock_seconds": 600
+        },
+        "deployment_timeout_seconds": 600,
+        "explicit_version_pattern": "^v?\\d+\\.\\d+\\.\\d+(?:-[0-9A-Za-z.-]+)?$",
+        "max_change_bytes": 5242880,
+        "max_files": 200,
+        "require_verified_recovery": true,
+        "required_quality_profile": "quick",
+        "schema": "buildsphere.delivery-policy/1",
+        "version": "default-1",
+        "version_policy": "commit"
+      },
+      "document_sha256": "29c1b38cc7d384634e6cd04e4eeb64110f8400a579ddc79bcff241fe6eff0a34",
+      "version": 1
+    },
+    {
+      "created_at": "2026-12-05T15:41:56.159447",
+      "created_by": "2fad42fb-c19d-4505-abd1-8464a3416d9f",
+      "document": {
+        "allow_binary": false,
+        "allow_default_branch": false,
+        "allow_deletions": false,
+        "allow_existing_branch": true,
+        "allow_gate_waiver": false,
+        "allowed_branches": [
+          "buildsphere/*"
+        ],
+        "allowed_environments": [
+          "dev",
+          "production",
+          "staging",
+          "dev-bad",
+          "dev-blind"
+        ],
+        "allowed_repositories": [
+          "acme/svc-1efa40ed46"
+        ],
+        "allowed_targets": [
+          "fake-dev",
+          "fake-prod",
+          "fake-bad",
+          "fake-blind"
+        ],
+        "build_limits": {
+          "memory_mib": 1024,
+          "wall_clock_seconds": 600
+        },
+        "deployment_timeout_seconds": 600,
+        "explicit_version_pattern": "^v?\\d+\\.\\d+\\.\\d+(?:-[0-9A-Za-z.-]+)?$",
+        "max_change_bytes": 5242880,
+        "max_files": 200,
+        "require_verified_recovery": true,
+        "required_quality_profile": "quick",
+        "schema": "buildsphere.delivery-policy/1",
+        "version": "default-1",
+        "version_policy": "commit"
+      },
+      "document_sha256": "29c1b38cc7d384634e6cd04e4eeb64110f8400a579ddc79bcff241fe6eff0a34",
+      "version": 2
+    },
+    {
+      "created_at": "2026-12-05T15:41:56.170891",
+      "created_by": "2fad42fb-c19d-4505-abd1-8464a3416d9f",
+      "document": {
+        "allow_binary": false,
+        "allow_default_branch": false,
+        "allow_deletions": false,
+        "allow_existing_branch": true,
+        "allow_gate_waiver": false,
+        "allowed_branches": [
+          "buildsphere/*"
+        ],
+        "allowed_environments": [
+          "dev",
+          "production"
+        ],
+        "allowed_repositories": [
+          "acme/svc-1efa40ed46",
+          "acme/svc-capture-ed27f18a"
+        ],
+        "allowed_targets": [
+          "fake-dev",
+          "fake-prod"
+        ],
+        "build_limits": {
+          "memory_mib": 1024,
+          "wall_clock_seconds": 600
+        },
+        "deployment_timeout_seconds": 600,
+        "explicit_version_pattern": "^v?\\d+\\.\\d+\\.\\d+(?:-[0-9A-Za-z.-]+)?$",
+        "max_change_bytes": 5242880,
+        "max_files": 200,
+        "require_verified_recovery": true,
+        "required_quality_profile": "quick",
+        "schema": "buildsphere.delivery-policy/1",
+        "version": "default-1",
+        "version_policy": "commit"
+      },
+      "document_sha256": "465197a2598932cb33932b6a5facfca528e1183ee35d476e76e9cd021f185ace",
+      "version": 3
+    }
+  ]
+}

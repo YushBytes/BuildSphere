@@ -1,0 +1,27 @@
+{
+  "content": {
+    "budget": null,
+    "business_goals": [],
+    "constraints": [
+      "Must launch on a small budget"
+    ],
+    "description": "A web app where gym members book classes and pay monthly memberships online. Trainers manage class schedules and see who is attending.",
+    "desired_features": [
+      "class booking",
+      "monthly membership payments",
+      "trainer schedule management"
+    ],
+    "preferred_technologies": [],
+    "problem_statement": null,
+    "target_users": [
+      "gym members",
+      "trainers"
+    ],
+    "timeline": null,
+    "title": "FitSlot"
+  },
+  "created_at": "2026-12-05T15:42:04.653489",
+  "created_by": "2eb4343d-bea9-4a1d-a2e0-d6bb42fe0f39",
+  "id": "1f61aa3b-6cdc-43fd-b087-f8453b5dacf2",
+  "revision": 1
+}

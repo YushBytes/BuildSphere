@@ -1,0 +1,22 @@
+{
+  "items": [
+    {
+      "credential_ref_set": false,
+      "default_branch": "main",
+      "full_name": "acme/svc-1efa40ed46",
+      "id": "19d893c5-1f00-421a-9f9a-a5be65decfbc",
+      "private": false,
+      "provider": "fake",
+      "status": "active"
+    },
+    {
+      "credential_ref_set": false,
+      "default_branch": "main",
+      "full_name": "acme/svc-capture-ed27f18a",
+      "id": "6267234d-a478-48c3-b806-72091d639693",
+      "private": false,
+      "provider": "fake",
+      "status": "active"
+    }
+  ]
+}

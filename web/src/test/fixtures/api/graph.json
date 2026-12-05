@@ -1,0 +1,2558 @@
+{
+  "analysis_id": "7feb9a91-3229-4451-9139-bd9af2a6992d",
+  "analyzer_version": "pi-1.0",
+  "edges": [
+    {
+      "evidence": {
+        "line": 9,
+        "method": "python_ast",
+        "path": "app/services/orders.py",
+        "support": "resolved"
+      },
+      "id": "4a14b367d60d6249d72f5c19",
+      "kind": "CALLS",
+      "source": "f15ca391c2cdb7d13f48e247",
+      "target": "5a3c7ab85eb150868dced7b1"
+    },
+    {
+      "evidence": {
+        "line": 10,
+        "method": "python_ast",
+        "path": "app/api/orders.py",
+        "support": "resolved"
+      },
+      "id": "7e23a21ca45404c3cc20fce2",
+      "kind": "CALLS",
+      "source": "7bef62c16f4ccc24babc983c",
+      "target": "e0d5931424a211fba3911239"
+    },
+    {
+      "evidence": {
+        "line": 15,
+        "method": "python_ast",
+        "path": "app/api/orders.py",
+        "support": "resolved"
+      },
+      "id": "f7fb5392ad7a9d621e977980",
+      "kind": "CALLS",
+      "source": "72979266fdab234e0256717e",
+      "target": "f15ca391c2cdb7d13f48e247"
+    },
+    {
+      "evidence": {
+        "line": null,
+        "method": "inventory",
+        "path": "tests"
+      },
+      "id": "053c0ddc20541b9db84f6cf4",
+      "kind": "CONTAINS",
+      "source": "4e6b2d36f0b351ee8b689f14",
+      "target": "a3ee1d863abc492f41912ff0"
+    },
+    {
+      "evidence": {
+        "line": 6,
+        "method": "heuristic_regex",
+        "path": "web/server.js"
+      },
+      "id": "086cc1b0fe30e9bece1c4d82",
+      "kind": "CONTAINS",
+      "source": "dd9a6ad067720872e61981cb",
+      "target": "761aab79f3ecc4919d3b0c8c"
+    },
+    {
+      "evidence": {
+        "line": null,
+        "method": "inventory",
+        "path": "src"
+      },
+      "id": "088b5046546449f051300b44",
+      "kind": "CONTAINS",
+      "source": "4e6b2d36f0b351ee8b689f14",
+      "target": "64b2cdb21b87ca363f9c4f91"
+    },
+    {
+      "evidence": {
+        "line": null,
+        "method": "derived",
+        "path": null
+      },
+      "id": "09177ad53427e624fc23b86e",
+      "kind": "CONTAINS",
+      "source": "4e6b2d36f0b351ee8b689f14",
+      "target": "e89a91062ef0c2820b3129f4"
+    },
+    {
+      "evidence": {
+        "line": null,
+        "method": "derived",
+        "path": "app/api/orders.py"
+      },
+      "id": "0da0de8811d464cbe0d04f8b",
+      "kind": "CONTAINS",
+      "source": "e89a91062ef0c2820b3129f4",
+      "target": "de845c4a294e592d882156ce"
+    },
+    {
+      "evidence": {
+        "line": 13,
+        "method": "python_ast",
+        "path": "app/db/models.py"
+      },
+      "id": "0e6aca9e3f96bf9839094d9c",
+      "kind": "CONTAINS",
+      "source": "018ee776d552d3070be2825d",
+      "target": "5a3c7ab85eb150868dced7b1"
+    },
+    {
+      "evidence": {
+        "line": 1,
+        "method": "heuristic_regex",
+        "path": "web/util.js"
+      },
+      "id": "0fe977094b8dd9eecc2c62f5",
+      "kind": "CONTAINS",
+      "source": "83d8993e270a34556c50de80",
+      "target": "f5e9cff95ae365cfbb1d1a06"
+    },
+    {
+      "evidence": {
+        "line": null,
+        "method": "inventory",
+        "path": "broken.py"
+      },
+      "id": "1969f5cdea3418e1f20ffc00",
+      "kind": "CONTAINS",
+      "source": "4e6b2d36f0b351ee8b689f14",
+      "target": "2fb78547562689aa9f32398d"
+    },
+    {
+      "evidence": {
+        "line": 12,
+        "method": "python_ast",
+        "path": "app/services/orders.py"
+      },
+      "id": "1b34ac1059b72e03fe4b7e78",
+      "kind": "CONTAINS",
+      "source": "5ea2df8205271eaec6aeed48",
+      "target": "e0d5931424a211fba3911239"
+    },
+    {
+      "evidence": {
+        "line": null,
+        "method": "inventory",
+        "path": "README.md"
+      },
+      "id": "1d86c28402b3fdca5d61696b",
+      "kind": "CONTAINS",
+      "source": "4e6b2d36f0b351ee8b689f14",
+      "target": "a451623ea511a512c23c810f"
+    },
+    {
+      "evidence": {
+        "line": null,
+        "method": "inventory",
+        "path": "app/services"
+      },
+      "id": "1e93aec34fb7de8ca178efc8",
+      "kind": "CONTAINS",
+      "source": "3b8f20c8b3320e54913a9d40",
+      "target": "bfbc4fe8227a59b3b411e1f3"
+    },
+    {
+      "evidence": {
+        "line": null,
+        "method": "inventory",
+        "path": "web/server.js"
+      },
+      "id": "22af96850a75f0a5f87f3a2d",
+      "kind": "CONTAINS",
+      "source": "a6bffd7ae6042b1f540ba175",
+      "target": "dd9a6ad067720872e61981cb"
+    },
+    {
+      "evidence": {
+        "line": null,
+        "method": "inventory",
+        "path": "static"
+      },
+      "id": "253ede0a44317cc2c0c1097e",
+      "kind": "CONTAINS",
+      "source": "4e6b2d36f0b351ee8b689f14",
+      "target": "485ddb7c21d70876ac97b2da"
+    },
+    {
+      "evidence": {
+        "line": null,
+        "method": "inventory",
+        "path": "web/util.js"
+      },
+      "id": "261c788eccc922983e76bd9e",
+      "kind": "CONTAINS",
+      "source": "a6bffd7ae6042b1f540ba175",
+      "target": "83d8993e270a34556c50de80"
+    },
+    {
+      "evidence": {
+        "line": null,
+        "method": "derived",
+        "path": null
+      },
+      "id": "2b7a9ae831b862f79d474b61",
+      "kind": "CONTAINS",
+      "source": "4e6b2d36f0b351ee8b689f14",
+      "target": "6f07c8500fcdf77d67a9dead"
+    },
+    {
+      "evidence": {
+        "line": null,
+        "method": "inventory",
+        "path": "package.json"
+      },
+      "id": "3211e6deab36ac82d38eb48a",
+      "kind": "CONTAINS",
+      "source": "4e6b2d36f0b351ee8b689f14",
+      "target": "d7f6204f00b61069dcb6653b"
+    },
+    {
+      "evidence": {
+        "line": null,
+        "method": "derived",
+        "path": "migrations/versions/0001_init.py"
+      },
+      "id": "32893d78477e862083cb4f43",
+      "kind": "CONTAINS",
+      "source": "bf12f9898afc5f2c3af78ce4",
+      "target": "10ef38e50cf917330ebb065d"
+    },
+    {
+      "evidence": {
+        "line": null,
+        "method": "derived",
+        "path": null
+      },
+      "id": "3ccbfc5248a367380727ac11",
+      "kind": "CONTAINS",
+      "source": "4e6b2d36f0b351ee8b689f14",
+      "target": "c438d8ec33e26234cb393e7f"
+    },
+    {
+      "evidence": {
+        "line": null,
+        "method": "inventory",
+        "path": "app/services/helpers.py"
+      },
+      "id": "43ee36011bc303891d950746",
+      "kind": "CONTAINS",
+      "source": "bfbc4fe8227a59b3b411e1f3",
+      "target": "c279aadcc1704964405da788"
+    },
+    {
+      "evidence": {
+        "line": null,
+        "method": "inventory",
+        "path": "static/logo.png"
+      },
+      "id": "46eceabed4b3c33dc56ba8bb",
+      "kind": "CONTAINS",
+      "source": "485ddb7c21d70876ac97b2da",
+      "target": "3c9d00d03554db4f92591056"
+    },
+    {
+      "evidence": {
+        "line": null,
+        "method": "inventory",
+        "path": "migrations"
+      },
+      "id": "50c8775638a4996b828bf3bd",
+      "kind": "CONTAINS",
+      "source": "4e6b2d36f0b351ee8b689f14",
+      "target": "a069946bcd8bbd3bfc52df7e"
+    },
+    {
+      "evidence": {
+        "line": null,
+        "method": "inventory",
+        "path": "app/api/orders.py"
+      },
+      "id": "54c203d6d758627bfa38c04e",
+      "kind": "CONTAINS",
+      "source": "2af51032d77456e2c2c08147",
+      "target": "8846c270c226e20ec75d4159"
+    },
+    {
+      "evidence": {
+        "line": null,
+        "method": "derived",
+        "path": "app/__init__.py"
+      },
+      "id": "573cab35a4620fb3a722713d",
+      "kind": "CONTAINS",
+      "source": "4650bf5a0821b56adb07b906",
+      "target": "6a352eac8e85968103d099b9"
+    },
+    {
+      "evidence": {
+        "line": null,
+        "method": "inventory",
+        "path": "src/Main.java"
+      },
+      "id": "5866951ab4537c750facaf54",
+      "kind": "CONTAINS",
+      "source": "64b2cdb21b87ca363f9c4f91",
+      "target": "5aa56827d426028da1e7adc8"
+    },
+    {
+      "evidence": {
+        "line": 8,
+        "method": "python_ast",
+        "path": "migrations/versions/0001_init.py"
+      },
+      "id": "5a6f04c362bf0dc1b813c84b",
+      "kind": "CONTAINS",
+      "source": "504afc422d772dac02bc91e9",
+      "target": "1af0dfb78ff862eea538f117"
+    },
+    {
+      "evidence": {
+        "line": null,
+        "method": "derived",
+        "path": null
+      },
+      "id": "5b5a3e5a7f5bb6198269f1ff",
+      "kind": "CONTAINS",
+      "source": "4e6b2d36f0b351ee8b689f14",
+      "target": "1ad2a849e846bf7b6ee204ad"
+    },
+    {
+      "evidence": {
+        "line": null,
+        "method": "inventory",
+        "path": "app/__init__.py"
+      },
+      "id": "5bf232533596d0a0912c0d08",
+      "kind": "CONTAINS",
+      "source": "3b8f20c8b3320e54913a9d40",
+      "target": "e5adb2979033c6570e9f664c"
+    },
+    {
+      "evidence": {
+        "line": null,
+        "method": "derived",
+        "path": "app/db/models.py"
+      },
+      "id": "5d08aaa0c01932e372cc6093",
+      "kind": "CONTAINS",
+      "source": "18a917e18626505b376ffeaf",
+      "target": "9efc834d5b9e3e1aec692e2a"
+    },
+    {
+      "evidence": {
+        "line": null,
+        "method": "derived",
+        "path": null
+      },
+      "id": "60a8acb2a9cceaddb41ee79a",
+      "kind": "CONTAINS",
+      "source": "4e6b2d36f0b351ee8b689f14",
+      "target": "41078a65a60b6620783599af"
+    },
+    {
+      "evidence": {
+        "line": null,
+        "method": "derived",
+        "path": "app/main.py"
+      },
+      "id": "695a7f158cb677f0ba225f6a",
+      "kind": "CONTAINS",
+      "source": "4650bf5a0821b56adb07b906",
+      "target": "2a5ceb8e215f89fc00a30acf"
+    },
+    {
+      "evidence": {
+        "line": 8,
+        "method": "python_ast",
+        "path": "app/services/orders.py"
+      },
+      "id": "6a2fdb223cf190d51908a7e1",
+      "kind": "CONTAINS",
+      "source": "5ea2df8205271eaec6aeed48",
+      "target": "f15ca391c2cdb7d13f48e247"
+    },
+    {
+      "evidence": {
+        "line": null,
+        "method": "inventory",
+        "path": "migrations/versions"
+      },
+      "id": "6def94dcfee7d4da60ca173f",
+      "kind": "CONTAINS",
+      "source": "a069946bcd8bbd3bfc52df7e",
+      "target": "cf3cd30693d29a63be22c0ba"
+    },
+    {
+      "evidence": {
+        "line": 14,
+        "method": "python_ast",
+        "path": "app/api/orders.py"
+      },
+      "id": "70ae6b69c04c53eb8818ec50",
+      "kind": "CONTAINS",
+      "source": "8846c270c226e20ec75d4159",
+      "target": "72979266fdab234e0256717e"
+    },
+    {
+      "evidence": {
+        "line": null,
+        "method": "inventory",
+        "path": "app/services/__init__.py"
+      },
+      "id": "71268991b3f936e1e6bd24e6",
+      "kind": "CONTAINS",
+      "source": "bfbc4fe8227a59b3b411e1f3",
+      "target": "ca117ef189c32f5d0b88b4ee"
+    },
+    {
+      "evidence": {
+        "line": null,
+        "method": "inventory",
+        "path": ".env"
+      },
+      "id": "72b5474ac72a809b89406958",
+      "kind": "CONTAINS",
+      "source": "4e6b2d36f0b351ee8b689f14",
+      "target": "56c17ad5d9463672f323ab46"
+    },
+    {
+      "evidence": {
+        "line": null,
+        "method": "derived",
+        "path": "app/auth.py"
+      },
+      "id": "74c24b3b3cfc4a5e3dc159e7",
+      "kind": "CONTAINS",
+      "source": "4650bf5a0821b56adb07b906",
+      "target": "00c67a1a9d4018e499642be7"
+    },
+    {
+      "evidence": {
+        "line": 4,
+        "method": "python_ast",
+        "path": "app/services/helpers.py"
+      },
+      "id": "75f6dbd105d00a6df7055362",
+      "kind": "CONTAINS",
+      "source": "c279aadcc1704964405da788",
+      "target": "65c6eaf9c00be1b92326c6a9"
+    },
+    {
+      "evidence": {
+        "line": null,
+        "method": "derived",
+        "path": "app/services/__init__.py"
+      },
+      "id": "78b50dba340c95686c57ceb7",
+      "kind": "CONTAINS",
+      "source": "30586694acf04194a1616768",
+      "target": "0f7016eb645fe378a6869fc2"
+    },
+    {
+      "evidence": {
+        "line": null,
+        "method": "derived",
+        "path": null
+      },
+      "id": "7979e752bbd3f2c41dcb3ab2",
+      "kind": "CONTAINS",
+      "source": "4e6b2d36f0b351ee8b689f14",
+      "target": "4650bf5a0821b56adb07b906"
+    },
+    {
+      "evidence": {
+        "line": 1,
+        "method": "python_ast",
+        "path": "tests/test_orders.py"
+      },
+      "id": "7b4f425e159e6944180ce683",
+      "kind": "CONTAINS",
+      "source": "f05b04c49bef3e3cf4d864b2",
+      "target": "af1a63847d4aa904ca7b5292"
+    },
+    {
+      "evidence": {
+        "line": 19,
+        "method": "python_ast",
+        "path": "app/services/orders.py"
+      },
+      "id": "7cb49c4bb7ad9aa0dd1213e4",
+      "kind": "CONTAINS",
+      "source": "5ea2df8205271eaec6aeed48",
+      "target": "26b1dad44d7284e1da071b4a"
+    },
+    {
+      "evidence": {
+        "line": null,
+        "method": "derived",
+        "path": null
+      },
+      "id": "7f0b2e642536cb9c899e33ee",
+      "kind": "CONTAINS",
+      "source": "4e6b2d36f0b351ee8b689f14",
+      "target": "18a917e18626505b376ffeaf"
+    },
+    {
+      "evidence": {
+        "line": null,
+        "method": "inventory",
+        "path": "app/db/__init__.py"
+      },
+      "id": "7faedc081a061300cf1fb0be",
+      "kind": "CONTAINS",
+      "source": "0cbadb8af4366b14a18347b6",
+      "target": "5dd70110de8fc299e4e8ec58"
+    },
+    {
+      "evidence": {
+        "line": null,
+        "method": "inventory",
+        "path": "pyproject.toml"
+      },
+      "id": "894ad75465e12a4e21b8979f",
+      "kind": "CONTAINS",
+      "source": "4e6b2d36f0b351ee8b689f14",
+      "target": "0ea01f10142a849753317c03"
+    },
+    {
+      "evidence": {
+        "line": null,
+        "method": "derived",
+        "path": "app/services/helpers.py"
+      },
+      "id": "910264fc903d8ae277ded17d",
+      "kind": "CONTAINS",
+      "source": "30586694acf04194a1616768",
+      "target": "ceb8b808746f65257e8d79a9"
+    },
+    {
+      "evidence": {
+        "line": null,
+        "method": "inventory",
+        "path": "db"
+      },
+      "id": "9147218119d33cc4429a51ce",
+      "kind": "CONTAINS",
+      "source": "4e6b2d36f0b351ee8b689f14",
+      "target": "44c61237d39e1cf3a8e5ab0a"
+    },
+    {
+      "evidence": {
+        "line": null,
+        "method": "inventory",
+        "path": "app/db/models.py"
+      },
+      "id": "917601fffc176e56139af6d1",
+      "kind": "CONTAINS",
+      "source": "0cbadb8af4366b14a18347b6",
+      "target": "018ee776d552d3070be2825d"
+    },
+    {
+      "evidence": {
+        "line": null,
+        "method": "derived",
+        "path": null
+      },
+      "id": "9300805b42c64895e7e74719",
+      "kind": "CONTAINS",
+      "source": "4e6b2d36f0b351ee8b689f14",
+      "target": "bf12f9898afc5f2c3af78ce4"
+    },
+    {
+      "evidence": {
+        "line": null,
+        "method": "derived",
+        "path": "app/api/__init__.py"
+      },
+      "id": "94c4fcebe0a358df1b66b33e",
+      "kind": "CONTAINS",
+      "source": "e89a91062ef0c2820b3129f4",
+      "target": "8402a991a6321e6cc81bb327"
+    },
+    {
+      "evidence": {
+        "line": null,
+        "method": "inventory",
+        "path": "db/schema.sql"
+      },
+      "id": "9844fc787a711692c5b536ee",
+      "kind": "CONTAINS",
+      "source": "44c61237d39e1cf3a8e5ab0a",
+      "target": "a03be0d5c6ed527376932b9b"
+    },
+    {
+      "evidence": {
+        "line": null,
+        "method": "inventory",
+        "path": "app/generated_pb2.py"
+      },
+      "id": "9a5ff8520f997052af90d6a8",
+      "kind": "CONTAINS",
+      "source": "3b8f20c8b3320e54913a9d40",
+      "target": "062020adc11633df8104c66b"
+    },
+    {
+      "evidence": {
+        "line": null,
+        "method": "derived",
+        "path": null
+      },
+      "id": "9c9c9008733e002e340fb280",
+      "kind": "CONTAINS",
+      "source": "4e6b2d36f0b351ee8b689f14",
+      "target": "a1908e34d39a9490f84c3a2d"
+    },
+    {
+      "evidence": {
+        "line": 1,
+        "method": "python_ast",
+        "path": "app/auth.py"
+      },
+      "id": "9e461e094704f5dae8f1d345",
+      "kind": "CONTAINS",
+      "source": "df1770850b915742626cdfc7",
+      "target": "5d6aad0bb85eeaeaed770bbf"
+    },
+    {
+      "evidence": {
+        "line": null,
+        "method": "inventory",
+        "path": "migrations/versions/0001_init.py"
+      },
+      "id": "a691dc4c38f4b7cf3583478f",
+      "kind": "CONTAINS",
+      "source": "cf3cd30693d29a63be22c0ba",
+      "target": "504afc422d772dac02bc91e9"
+    },
+    {
+      "evidence": {
+        "line": 7,
+        "method": "python_ast",
+        "path": "app/db/models.py"
+      },
+      "id": "a93160aed67e394bfffa7014",
+      "kind": "CONTAINS",
+      "source": "018ee776d552d3070be2825d",
+      "target": "8b0251f71d7dc4e34c53efda"
+    },
+    {
+      "evidence": {
+        "line": null,
+        "method": "inventory",
+        "path": "tests/test_orders.py"
+      },
+      "id": "aac1498453f9cadb2426fdc2",
+      "kind": "CONTAINS",
+      "source": "a3ee1d863abc492f41912ff0",
+      "target": "f05b04c49bef3e3cf4d864b2"
+    },
+    {
+      "evidence": {
+        "line": null,
+        "method": "inventory",
+        "path": "app"
+      },
+      "id": "b25f439c1bb0ab9294c0a308",
+      "kind": "CONTAINS",
+      "source": "4e6b2d36f0b351ee8b689f14",
+      "target": "3b8f20c8b3320e54913a9d40"
+    },
+    {
+      "evidence": {
+        "line": null,
+        "method": "inventory",
+        "path": "web"
+      },
+      "id": "bd7a85ee2c2fb1a2125312e0",
+      "kind": "CONTAINS",
+      "source": "4e6b2d36f0b351ee8b689f14",
+      "target": "a6bffd7ae6042b1f540ba175"
+    },
+    {
+      "evidence": {
+        "line": null,
+        "method": "inventory",
+        "path": "app/auth.py"
+      },
+      "id": "bde902b7eac3595b812926f7",
+      "kind": "CONTAINS",
+      "source": "3b8f20c8b3320e54913a9d40",
+      "target": "df1770850b915742626cdfc7"
+    },
+    {
+      "evidence": {
+        "line": null,
+        "method": "derived",
+        "path": "app/services/orders.py"
+      },
+      "id": "c01d39e0192bc756e41562c1",
+      "kind": "CONTAINS",
+      "source": "30586694acf04194a1616768",
+      "target": "f76a2d8f5e8fa3bb84230122"
+    },
+    {
+      "evidence": {
+        "line": null,
+        "method": "derived",
+        "path": "tests/test_orders.py"
+      },
+      "id": "c287ebd42e240bb4bafc4fff",
+      "kind": "CONTAINS",
+      "source": "404b2485c7553421c6fe1686",
+      "target": "70f64391ce55e0abea757756"
+    },
+    {
+      "evidence": {
+        "line": null,
+        "method": "inventory",
+        "path": "app/api/__init__.py"
+      },
+      "id": "d00fbe19c7b78772c12a236f",
+      "kind": "CONTAINS",
+      "source": "2af51032d77456e2c2c08147",
+      "target": "af0bc1a2f8d704d30845637c"
+    },
+    {
+      "evidence": {
+        "line": null,
+        "method": "inventory",
+        "path": "app/services/orders.py"
+      },
+      "id": "d10b5cd02755f5a5a57f41ba",
+      "kind": "CONTAINS",
+      "source": "bfbc4fe8227a59b3b411e1f3",
+      "target": "5ea2df8205271eaec6aeed48"
+    },
+    {
+      "evidence": {
+        "line": null,
+        "method": "inventory",
+        "path": "app/db"
+      },
+      "id": "d2d45e9c6fed59abe842cabd",
+      "kind": "CONTAINS",
+      "source": "3b8f20c8b3320e54913a9d40",
+      "target": "0cbadb8af4366b14a18347b6"
+    },
+    {
+      "evidence": {
+        "line": null,
+        "method": "inventory",
+        "path": "app/api"
+      },
+      "id": "d4004f0f3418171f74a74337",
+      "kind": "CONTAINS",
+      "source": "3b8f20c8b3320e54913a9d40",
+      "target": "2af51032d77456e2c2c08147"
+    },
+    {
+      "evidence": {
+        "line": null,
+        "method": "derived",
+        "path": null
+      },
+      "id": "d78fc196326b4ee57949ab1b",
+      "kind": "CONTAINS",
+      "source": "4e6b2d36f0b351ee8b689f14",
+      "target": "30586694acf04194a1616768"
+    },
+    {
+      "evidence": {
+        "line": null,
+        "method": "inventory",
+        "path": "app/main.py"
+      },
+      "id": "dae3613dc919b43fcc4457d3",
+      "kind": "CONTAINS",
+      "source": "3b8f20c8b3320e54913a9d40",
+      "target": "e931f4eab742695d7985bfe1"
+    },
+    {
+      "evidence": {
+        "line": 1,
+        "method": "heuristic_regex",
+        "path": "db/schema.sql"
+      },
+      "id": "decb0b5d4b6b5fb329284012",
+      "kind": "CONTAINS",
+      "source": "a03be0d5c6ed527376932b9b",
+      "target": "60b12163a794b43c68b44332"
+    },
+    {
+      "evidence": {
+        "line": null,
+        "method": "derived",
+        "path": "app/db/__init__.py"
+      },
+      "id": "df5a16bfd8de5176d6e14c7b",
+      "kind": "CONTAINS",
+      "source": "18a917e18626505b376ffeaf",
+      "target": "8aba13548d50b8d4d0e16781"
+    },
+    {
+      "evidence": {
+        "line": null,
+        "method": "inventory",
+        "path": "requirements.txt"
+      },
+      "id": "e1d72b9dbfa4429853aaa277",
+      "kind": "CONTAINS",
+      "source": "4e6b2d36f0b351ee8b689f14",
+      "target": "9eff2bb9998aa4e313215ef8"
+    },
+    {
+      "evidence": {
+        "line": 9,
+        "method": "python_ast",
+        "path": "app/api/orders.py"
+      },
+      "id": "e9a013973f6caf1c27b10ce3",
+      "kind": "CONTAINS",
+      "source": "8846c270c226e20ec75d4159",
+      "target": "7bef62c16f4ccc24babc983c"
+    },
+    {
+      "evidence": {
+        "line": null,
+        "method": "derived",
+        "path": "broken.py"
+      },
+      "id": "edb790a547d5425c7f88579d",
+      "kind": "CONTAINS",
+      "source": "41078a65a60b6620783599af",
+      "target": "ede27efeb38fb8da6f50d51f"
+    },
+    {
+      "evidence": {
+        "line": null,
+        "method": "derived",
+        "path": null
+      },
+      "id": "fa2fdf7dbcdedb00dd2f9ef6",
+      "kind": "CONTAINS",
+      "source": "4e6b2d36f0b351ee8b689f14",
+      "target": "404b2485c7553421c6fe1686"
+    },
+    {
+      "evidence": {
+        "line": 8,
+        "method": "python_ast",
+        "path": "app/main.py"
+      },
+      "id": "fcda36c111a3b9c44e242232",
+      "kind": "CONTAINS",
+      "source": "e931f4eab742695d7985bfe1",
+      "target": "2b23e3a97485737dae48ea4f"
+    },
+    {
+      "evidence": {
+        "line": 3,
+        "method": "manifest",
+        "path": "pyproject.toml",
+        "scope": "runtime"
+      },
+      "id": "18a6cc3cedeb9e4a1968cc5e",
+      "kind": "DEPENDS_ON",
+      "source": "0ea01f10142a849753317c03",
+      "target": "2808d796a2f6138e07f26da1"
+    },
+    {
+      "evidence": {
+        "imports": 1,
+        "line": null,
+        "method": "derived",
+        "path": null
+      },
+      "id": "1e7d6ecf97672cd7e99cc1c9",
+      "kind": "DEPENDS_ON",
+      "source": "e89a91062ef0c2820b3129f4",
+      "target": "30586694acf04194a1616768"
+    },
+    {
+      "evidence": {
+        "line": 1,
+        "method": "manifest",
+        "path": "package.json",
+        "scope": "development"
+      },
+      "id": "2250f332e88acce02c9a97fc",
+      "kind": "DEPENDS_ON",
+      "source": "d7f6204f00b61069dcb6653b",
+      "target": "be4d02314c3d9e772614d2d4"
+    },
+    {
+      "evidence": {
+        "line": 1,
+        "method": "manifest",
+        "path": "package.json",
+        "scope": "runtime"
+      },
+      "id": "547b6e6736328900795f2194",
+      "kind": "DEPENDS_ON",
+      "source": "d7f6204f00b61069dcb6653b",
+      "target": "dece9f91f198bbd6bea36ad8"
+    },
+    {
+      "evidence": {
+        "line": 1,
+        "method": "manifest",
+        "path": "requirements.txt",
+        "scope": "runtime"
+      },
+      "id": "57b7c1a1ddc2d25a6f9af117",
+      "kind": "DEPENDS_ON",
+      "source": "9eff2bb9998aa4e313215ef8",
+      "target": "0d84c822cc6382d910862651"
+    },
+    {
+      "evidence": {
+        "imports": 1,
+        "line": null,
+        "method": "derived",
+        "path": null
+      },
+      "id": "57d653394e645a411ecc57a5",
+      "kind": "DEPENDS_ON",
+      "source": "e89a91062ef0c2820b3129f4",
+      "target": "4650bf5a0821b56adb07b906"
+    },
+    {
+      "evidence": {
+        "imports": 1,
+        "line": null,
+        "method": "derived",
+        "path": null
+      },
+      "id": "76a982c4350e1899d1e4b5fc",
+      "kind": "DEPENDS_ON",
+      "source": "30586694acf04194a1616768",
+      "target": "18a917e18626505b376ffeaf"
+    },
+    {
+      "evidence": {
+        "imports": 1,
+        "line": null,
+        "method": "derived",
+        "path": null
+      },
+      "id": "8b890644f4444440e11833ba",
+      "kind": "DEPENDS_ON",
+      "source": "4650bf5a0821b56adb07b906",
+      "target": "e89a91062ef0c2820b3129f4"
+    },
+    {
+      "evidence": {
+        "line": 1,
+        "method": "manifest",
+        "path": "package.json",
+        "scope": "runtime"
+      },
+      "id": "8ffb2471bf135f8c7f9d7dcd",
+      "kind": "DEPENDS_ON",
+      "source": "d7f6204f00b61069dcb6653b",
+      "target": "0668773d48ebecf6792f7268"
+    },
+    {
+      "evidence": {
+        "line": 3,
+        "method": "manifest",
+        "path": "pyproject.toml",
+        "scope": "runtime"
+      },
+      "id": "91616e9b3ec052ae9ea1443e",
+      "kind": "DEPENDS_ON",
+      "source": "0ea01f10142a849753317c03",
+      "target": "0d84c822cc6382d910862651"
+    },
+    {
+      "evidence": {
+        "line": 6,
+        "method": "manifest",
+        "path": "pyproject.toml",
+        "scope": "optional:dev"
+      },
+      "id": "a91c224ac1ce5fc0ed2c39c7",
+      "kind": "DEPENDS_ON",
+      "source": "0ea01f10142a849753317c03",
+      "target": "35a0a153e6b54af87403f183"
+    },
+    {
+      "evidence": {
+        "line": 2,
+        "method": "manifest",
+        "path": "requirements.txt",
+        "scope": "runtime"
+      },
+      "id": "cf24ffa040d5d934731ab8a7",
+      "kind": "DEPENDS_ON",
+      "source": "9eff2bb9998aa4e313215ef8",
+      "target": "55ae370c50fc8f8410be2a6f"
+    },
+    {
+      "evidence": {
+        "line": 9,
+        "method": "python_ast",
+        "path": "app/api/orders.py"
+      },
+      "id": "ccfba39ffbcaa2743cb9ba44",
+      "kind": "EXPOSES",
+      "source": "8846c270c226e20ec75d4159",
+      "target": "f2c2855f1f485ea92fe71ed4"
+    },
+    {
+      "evidence": {
+        "line": 14,
+        "method": "python_ast",
+        "path": "app/api/orders.py"
+      },
+      "id": "e4e2ed321bb16b4cd5d5c689",
+      "kind": "EXPOSES",
+      "source": "8846c270c226e20ec75d4159",
+      "target": "a5285817760f50eefcd2529e"
+    },
+    {
+      "evidence": {
+        "line": 5,
+        "method": "heuristic_regex",
+        "path": "web/server.js"
+      },
+      "id": "eafc399f669c460cebed305e",
+      "kind": "EXPOSES",
+      "source": "dd9a6ad067720872e61981cb",
+      "target": "09f0824477909df98ae76771"
+    },
+    {
+      "evidence": {
+        "line": 4,
+        "method": "heuristic_regex",
+        "path": "web/server.js"
+      },
+      "id": "f7d0ed5cf3dcd8f1ecd73570",
+      "kind": "EXPOSES",
+      "source": "dd9a6ad067720872e61981cb",
+      "target": "a5d8aec0eb27499621c30b7b"
+    },
+    {
+      "evidence": {
+        "line": 1,
+        "method": "python_ast",
+        "path": "broken.py"
+      },
+      "id": "02ec919232a449bdca2d887b",
+      "kind": "IMPLEMENTS",
+      "source": "2fb78547562689aa9f32398d",
+      "target": "ede27efeb38fb8da6f50d51f"
+    },
+    {
+      "evidence": {
+        "line": 13,
+        "method": "python_ast",
+        "path": "app/db/models.py"
+      },
+      "id": "0a1aa04e7a285d4905e93993",
+      "kind": "IMPLEMENTS",
+      "source": "5a3c7ab85eb150868dced7b1",
+      "target": "4ec5cdf2c12f58fad5b22df6"
+    },
+    {
+      "evidence": {
+        "line": 1,
+        "method": "python_ast",
+        "path": "app/db/__init__.py"
+      },
+      "id": "1936e10c068fa034bfd2cb97",
+      "kind": "IMPLEMENTS",
+      "source": "5dd70110de8fc299e4e8ec58",
+      "target": "8aba13548d50b8d4d0e16781"
+    },
+    {
+      "evidence": {
+        "line": 7,
+        "method": "python_ast",
+        "path": "app/db/models.py"
+      },
+      "id": "1941b7d0ffcf108c13d0f9a8",
+      "kind": "IMPLEMENTS",
+      "source": "8b0251f71d7dc4e34c53efda",
+      "target": "8b6c3c0f4c8a5541d81a2230"
+    },
+    {
+      "evidence": {
+        "line": 1,
+        "method": "python_ast",
+        "path": "app/db/models.py"
+      },
+      "id": "28ae9ecadcce4e9b4c9fda11",
+      "kind": "IMPLEMENTS",
+      "source": "018ee776d552d3070be2825d",
+      "target": "9efc834d5b9e3e1aec692e2a"
+    },
+    {
+      "evidence": {
+        "line": 1,
+        "method": "python_ast",
+        "path": "app/main.py"
+      },
+      "id": "326d309d3363836d0f0d0679",
+      "kind": "IMPLEMENTS",
+      "source": "e931f4eab742695d7985bfe1",
+      "target": "2a5ceb8e215f89fc00a30acf"
+    },
+    {
+      "evidence": {
+        "line": 1,
+        "method": "python_ast",
+        "path": "app/api/orders.py"
+      },
+      "id": "48fefff88fb99ee32d31a6c8",
+      "kind": "IMPLEMENTS",
+      "source": "8846c270c226e20ec75d4159",
+      "target": "de845c4a294e592d882156ce"
+    },
+    {
+      "evidence": {
+        "line": 1,
+        "method": "python_ast",
+        "path": "app/services/__init__.py"
+      },
+      "id": "70b306e8f453fac33a23aba8",
+      "kind": "IMPLEMENTS",
+      "source": "ca117ef189c32f5d0b88b4ee",
+      "target": "0f7016eb645fe378a6869fc2"
+    },
+    {
+      "evidence": {
+        "line": 1,
+        "method": "python_ast",
+        "path": "app/services/helpers.py"
+      },
+      "id": "788030064b720e888993d6b9",
+      "kind": "IMPLEMENTS",
+      "source": "c279aadcc1704964405da788",
+      "target": "ceb8b808746f65257e8d79a9"
+    },
+    {
+      "evidence": {
+        "line": 1,
+        "method": "python_ast",
+        "path": "app/__init__.py"
+      },
+      "id": "9e6eff7679b37acd63a70264",
+      "kind": "IMPLEMENTS",
+      "source": "e5adb2979033c6570e9f664c",
+      "target": "6a352eac8e85968103d099b9"
+    },
+    {
+      "evidence": {
+        "line": 14,
+        "method": "python_ast",
+        "path": "app/api/orders.py"
+      },
+      "id": "a6c9ff00033ccb717f957ad0",
+      "kind": "IMPLEMENTS",
+      "source": "72979266fdab234e0256717e",
+      "target": "a5285817760f50eefcd2529e"
+    },
+    {
+      "evidence": {
+        "line": 1,
+        "method": "python_ast",
+        "path": "tests/test_orders.py"
+      },
+      "id": "ad84837851fb293320935ae0",
+      "kind": "IMPLEMENTS",
+      "source": "f05b04c49bef3e3cf4d864b2",
+      "target": "70f64391ce55e0abea757756"
+    },
+    {
+      "evidence": {
+        "line": 1,
+        "method": "python_ast",
+        "path": "app/auth.py"
+      },
+      "id": "c1ba4a3335acf2d2d5e302cf",
+      "kind": "IMPLEMENTS",
+      "source": "df1770850b915742626cdfc7",
+      "target": "00c67a1a9d4018e499642be7"
+    },
+    {
+      "evidence": {
+        "line": 1,
+        "method": "python_ast",
+        "path": "app/services/orders.py"
+      },
+      "id": "e04da4e78e6464654b6a4ba4",
+      "kind": "IMPLEMENTS",
+      "source": "5ea2df8205271eaec6aeed48",
+      "target": "f76a2d8f5e8fa3bb84230122"
+    },
+    {
+      "evidence": {
+        "line": 1,
+        "method": "python_ast",
+        "path": "app/api/__init__.py"
+      },
+      "id": "e8675f22f77cbf42bc207e26",
+      "kind": "IMPLEMENTS",
+      "source": "af0bc1a2f8d704d30845637c",
+      "target": "8402a991a6321e6cc81bb327"
+    },
+    {
+      "evidence": {
+        "line": 9,
+        "method": "python_ast",
+        "path": "app/api/orders.py"
+      },
+      "id": "ed9c8579d9c5c81176281aa1",
+      "kind": "IMPLEMENTS",
+      "source": "7bef62c16f4ccc24babc983c",
+      "target": "f2c2855f1f485ea92fe71ed4"
+    },
+    {
+      "evidence": {
+        "line": 1,
+        "method": "python_ast",
+        "path": "migrations/versions/0001_init.py"
+      },
+      "id": "ff0b6abd1178e95745190030",
+      "kind": "IMPLEMENTS",
+      "source": "504afc422d772dac02bc91e9",
+      "target": "10ef38e50cf917330ebb065d"
+    },
+    {
+      "evidence": {
+        "line": 3,
+        "method": "python_ast",
+        "path": "app/services/orders.py"
+      },
+      "id": "2d8d304708bc7dd0e007d597",
+      "kind": "IMPORTS",
+      "source": "5ea2df8205271eaec6aeed48",
+      "target": "c279aadcc1704964405da788"
+    },
+    {
+      "evidence": {
+        "line": 2,
+        "method": "python_ast",
+        "path": "app/main.py"
+      },
+      "id": "320911318cb27b5b89a46c90",
+      "kind": "IMPORTS",
+      "source": "e931f4eab742695d7985bfe1",
+      "target": "8846c270c226e20ec75d4159"
+    },
+    {
+      "evidence": {
+        "line": 3,
+        "method": "python_ast",
+        "path": "app/api/orders.py"
+      },
+      "id": "5207f5e6192deff9442f352d",
+      "kind": "IMPORTS",
+      "source": "8846c270c226e20ec75d4159",
+      "target": "df1770850b915742626cdfc7"
+    },
+    {
+      "evidence": {
+        "line": 2,
+        "method": "python_ast",
+        "path": "app/api/orders.py"
+      },
+      "id": "72c02811027ed0ab6e730f1e",
+      "kind": "IMPORTS",
+      "source": "8846c270c226e20ec75d4159",
+      "target": "5ea2df8205271eaec6aeed48"
+    },
+    {
+      "evidence": {
+        "line": 2,
+        "method": "python_ast",
+        "path": "app/services/orders.py"
+      },
+      "id": "9f4c633587f5bc9a0da495ca",
+      "kind": "IMPORTS",
+      "source": "5ea2df8205271eaec6aeed48",
+      "target": "018ee776d552d3070be2825d"
+    },
+    {
+      "evidence": {
+        "line": 2,
+        "method": "heuristic_regex",
+        "path": "web/server.js"
+      },
+      "id": "a4fdcf65e783fdfb7924a393",
+      "kind": "IMPORTS",
+      "source": "dd9a6ad067720872e61981cb",
+      "target": "83d8993e270a34556c50de80"
+    },
+    {
+      "evidence": {
+        "line": 1,
+        "method": "python_ast",
+        "path": "app/services/helpers.py"
+      },
+      "id": "fc3903ab0d68bccb57aef6ff",
+      "kind": "IMPORTS",
+      "source": "c279aadcc1704964405da788",
+      "target": "5ea2df8205271eaec6aeed48"
+    },
+    {
+      "evidence": {
+        "basis": "declared foreign key",
+        "column": "customer_id",
+        "line": 16,
+        "method": "python_ast",
+        "path": "app/db/models.py"
+      },
+      "id": "8e3365a7347756e0a754d0a5",
+      "kind": "REFERENCES",
+      "source": "4ec5cdf2c12f58fad5b22df6",
+      "target": "8b6c3c0f4c8a5541d81a2230"
+    },
+    {
+      "evidence": {
+        "basis": "declared foreign key",
+        "column": null,
+        "line": 3,
+        "method": "heuristic_regex",
+        "path": "db/schema.sql"
+      },
+      "id": "a5eb026ed99b13fabe3ccead",
+      "kind": "REFERENCES",
+      "source": "60b12163a794b43c68b44332",
+      "target": "4ec5cdf2c12f58fad5b22df6"
+    },
+    {
+      "evidence": {
+        "basis": "declared ORM relationship",
+        "line": 17,
+        "method": "python_ast",
+        "path": "app/db/models.py"
+      },
+      "id": "59b0cb3690c307f05f91c4dc",
+      "kind": "RELATED_TO",
+      "source": "5a3c7ab85eb150868dced7b1",
+      "target": "8b0251f71d7dc4e34c53efda"
+    },
+    {
+      "evidence": {
+        "basis": "migration DDL",
+        "line": 9,
+        "method": "python_ast",
+        "path": "migrations/versions/0001_init.py"
+      },
+      "id": "6465d25c04eb8d605b141714",
+      "kind": "WRITES_TO",
+      "source": "504afc422d772dac02bc91e9",
+      "target": "8b6c3c0f4c8a5541d81a2230"
+    },
+    {
+      "evidence": {
+        "basis": "migration DDL",
+        "line": 10,
+        "method": "python_ast",
+        "path": "migrations/versions/0001_init.py"
+      },
+      "id": "727c3d7381b91a41576826ee",
+      "kind": "WRITES_TO",
+      "source": "504afc422d772dac02bc91e9",
+      "target": "4ec5cdf2c12f58fad5b22df6"
+    }
+  ],
+  "limit": 500,
+  "nodes": [
+    {
+      "attrs": {
+        "decorators": [],
+        "signature": null,
+        "support": "full",
+        "symbol_kind": "class"
+      },
+      "id": "8b0251f71d7dc4e34c53efda",
+      "kind": "class",
+      "line_end": 10,
+      "line_start": 7,
+      "name": "Customer",
+      "path": "app/db/models.py"
+    },
+    {
+      "attrs": {
+        "decorators": [],
+        "signature": null,
+        "support": "full",
+        "symbol_kind": "class"
+      },
+      "id": "5a3c7ab85eb150868dced7b1",
+      "kind": "class",
+      "line_end": 17,
+      "line_start": 13,
+      "name": "Order",
+      "path": "app/db/models.py"
+    },
+    {
+      "attrs": {
+        "files": 6,
+        "layer": null,
+        "layer_basis": null
+      },
+      "id": "41078a65a60b6620783599af",
+      "kind": "component",
+      "line_end": null,
+      "line_start": null,
+      "name": "(root)",
+      "path": null
+    },
+    {
+      "attrs": {
+        "files": 4,
+        "layer": null,
+        "layer_basis": null
+      },
+      "id": "4650bf5a0821b56adb07b906",
+      "kind": "component",
+      "line_end": null,
+      "line_start": null,
+      "name": "app",
+      "path": null
+    },
+    {
+      "attrs": {
+        "files": 2,
+        "layer": "interface",
+        "layer_basis": "inferred (directory naming)"
+      },
+      "id": "e89a91062ef0c2820b3129f4",
+      "kind": "component",
+      "line_end": null,
+      "line_start": null,
+      "name": "app/api",
+      "path": null
+    },
+    {
+      "attrs": {
+        "files": 2,
+        "layer": "data",
+        "layer_basis": "inferred (directory naming)"
+      },
+      "id": "18a917e18626505b376ffeaf",
+      "kind": "component",
+      "line_end": null,
+      "line_start": null,
+      "name": "app/db",
+      "path": null
+    },
+    {
+      "attrs": {
+        "files": 3,
+        "layer": "domain",
+        "layer_basis": "inferred (directory naming)"
+      },
+      "id": "30586694acf04194a1616768",
+      "kind": "component",
+      "line_end": null,
+      "line_start": null,
+      "name": "app/services",
+      "path": null
+    },
+    {
+      "attrs": {
+        "files": 1,
+        "layer": "data",
+        "layer_basis": "inferred (directory naming)"
+      },
+      "id": "a1908e34d39a9490f84c3a2d",
+      "kind": "component",
+      "line_end": null,
+      "line_start": null,
+      "name": "db",
+      "path": null
+    },
+    {
+      "attrs": {
+        "files": 1,
+        "layer": null,
+        "layer_basis": null
+      },
+      "id": "bf12f9898afc5f2c3af78ce4",
+      "kind": "component",
+      "line_end": null,
+      "line_start": null,
+      "name": "migrations",
+      "path": null
+    },
+    {
+      "attrs": {
+        "files": 1,
+        "layer": null,
+        "layer_basis": null
+      },
+      "id": "c438d8ec33e26234cb393e7f",
+      "kind": "component",
+      "line_end": null,
+      "line_start": null,
+      "name": "src",
+      "path": null
+    },
+    {
+      "attrs": {
+        "files": 1,
+        "layer": null,
+        "layer_basis": null
+      },
+      "id": "6f07c8500fcdf77d67a9dead",
+      "kind": "component",
+      "line_end": null,
+      "line_start": null,
+      "name": "static",
+      "path": null
+    },
+    {
+      "attrs": {
+        "files": 1,
+        "layer": "tests",
+        "layer_basis": "inferred (directory naming)"
+      },
+      "id": "404b2485c7553421c6fe1686",
+      "kind": "component",
+      "line_end": null,
+      "line_start": null,
+      "name": "tests",
+      "path": null
+    },
+    {
+      "attrs": {
+        "files": 2,
+        "layer": "interface",
+        "layer_basis": "inferred (directory naming)"
+      },
+      "id": "1ad2a849e846bf7b6ee204ad",
+      "kind": "component",
+      "line_end": null,
+      "line_start": null,
+      "name": "web",
+      "path": null
+    },
+    {
+      "attrs": {
+        "ecosystem": "npm",
+        "pinned": false,
+        "scope": "runtime",
+        "spec": "^4.18.0"
+      },
+      "id": "dece9f91f198bbd6bea36ad8",
+      "kind": "dependency",
+      "line_end": null,
+      "line_start": null,
+      "name": "express",
+      "path": null
+    },
+    {
+      "attrs": {
+        "ecosystem": "pypi",
+        "pinned": false,
+        "scope": "runtime",
+        "spec": ">=0.100"
+      },
+      "id": "0d84c822cc6382d910862651",
+      "kind": "dependency",
+      "line_end": null,
+      "line_start": null,
+      "name": "fastapi",
+      "path": null
+    },
+    {
+      "attrs": {
+        "ecosystem": "npm",
+        "pinned": true,
+        "scope": "development",
+        "spec": "29.0.0"
+      },
+      "id": "be4d02314c3d9e772614d2d4",
+      "kind": "dependency",
+      "line_end": null,
+      "line_start": null,
+      "name": "jest",
+      "path": null
+    },
+    {
+      "attrs": {
+        "ecosystem": "npm",
+        "pinned": false,
+        "scope": "runtime",
+        "spec": "*"
+      },
+      "id": "0668773d48ebecf6792f7268",
+      "kind": "dependency",
+      "line_end": null,
+      "line_start": null,
+      "name": "left-pad",
+      "path": null
+    },
+    {
+      "attrs": {
+        "ecosystem": "pypi",
+        "pinned": false,
+        "scope": "optional:dev",
+        "spec": null
+      },
+      "id": "35a0a153e6b54af87403f183",
+      "kind": "dependency",
+      "line_end": null,
+      "line_start": null,
+      "name": "pytest",
+      "path": null
+    },
+    {
+      "attrs": {
+        "ecosystem": "pypi",
+        "pinned": true,
+        "scope": "runtime",
+        "spec": "==2.31.0"
+      },
+      "id": "55ae370c50fc8f8410be2a6f",
+      "kind": "dependency",
+      "line_end": null,
+      "line_start": null,
+      "name": "requests",
+      "path": null
+    },
+    {
+      "attrs": {
+        "ecosystem": "pypi",
+        "pinned": true,
+        "scope": "runtime",
+        "spec": "==2.0.36"
+      },
+      "id": "2808d796a2f6138e07f26da1",
+      "kind": "dependency",
+      "line_end": null,
+      "line_start": null,
+      "name": "sqlalchemy",
+      "path": null
+    },
+    {
+      "attrs": {},
+      "id": "3b8f20c8b3320e54913a9d40",
+      "kind": "directory",
+      "line_end": null,
+      "line_start": null,
+      "name": "app",
+      "path": "app"
+    },
+    {
+      "attrs": {},
+      "id": "2af51032d77456e2c2c08147",
+      "kind": "directory",
+      "line_end": null,
+      "line_start": null,
+      "name": "api",
+      "path": "app/api"
+    },
+    {
+      "attrs": {},
+      "id": "0cbadb8af4366b14a18347b6",
+      "kind": "directory",
+      "line_end": null,
+      "line_start": null,
+      "name": "db",
+      "path": "app/db"
+    },
+    {
+      "attrs": {},
+      "id": "bfbc4fe8227a59b3b411e1f3",
+      "kind": "directory",
+      "line_end": null,
+      "line_start": null,
+      "name": "services",
+      "path": "app/services"
+    },
+    {
+      "attrs": {},
+      "id": "44c61237d39e1cf3a8e5ab0a",
+      "kind": "directory",
+      "line_end": null,
+      "line_start": null,
+      "name": "db",
+      "path": "db"
+    },
+    {
+      "attrs": {},
+      "id": "a069946bcd8bbd3bfc52df7e",
+      "kind": "directory",
+      "line_end": null,
+      "line_start": null,
+      "name": "migrations",
+      "path": "migrations"
+    },
+    {
+      "attrs": {},
+      "id": "cf3cd30693d29a63be22c0ba",
+      "kind": "directory",
+      "line_end": null,
+      "line_start": null,
+      "name": "versions",
+      "path": "migrations/versions"
+    },
+    {
+      "attrs": {},
+      "id": "64b2cdb21b87ca363f9c4f91",
+      "kind": "directory",
+      "line_end": null,
+      "line_start": null,
+      "name": "src",
+      "path": "src"
+    },
+    {
+      "attrs": {},
+      "id": "485ddb7c21d70876ac97b2da",
+      "kind": "directory",
+      "line_end": null,
+      "line_start": null,
+      "name": "static",
+      "path": "static"
+    },
+    {
+      "attrs": {},
+      "id": "a3ee1d863abc492f41912ff0",
+      "kind": "directory",
+      "line_end": null,
+      "line_start": null,
+      "name": "tests",
+      "path": "tests"
+    },
+    {
+      "attrs": {},
+      "id": "a6bffd7ae6042b1f540ba175",
+      "kind": "directory",
+      "line_end": null,
+      "line_start": null,
+      "name": "web",
+      "path": "web"
+    },
+    {
+      "attrs": {
+        "auth": [
+          "get_current_user"
+        ],
+        "framework": "fastapi",
+        "method": "GET",
+        "request_model": null,
+        "response_model": null,
+        "route": "/orders/",
+        "support": "full"
+      },
+      "id": "f2c2855f1f485ea92fe71ed4",
+      "kind": "endpoint",
+      "line_end": 10,
+      "line_start": 9,
+      "name": "GET /orders/",
+      "path": "app/api/orders.py"
+    },
+    {
+      "attrs": {
+        "auth": [
+          "get_current_user"
+        ],
+        "framework": "fastapi",
+        "method": "POST",
+        "request_model": "OrderIn",
+        "response_model": "dict",
+        "route": "/orders/",
+        "support": "full"
+      },
+      "id": "a5285817760f50eefcd2529e",
+      "kind": "endpoint",
+      "line_end": 15,
+      "line_start": 14,
+      "name": "POST /orders/",
+      "path": "app/api/orders.py"
+    },
+    {
+      "attrs": {
+        "auth": [],
+        "framework": "express",
+        "method": "GET",
+        "request_model": null,
+        "response_model": null,
+        "route": "/health",
+        "support": "heuristic"
+      },
+      "id": "a5d8aec0eb27499621c30b7b",
+      "kind": "endpoint",
+      "line_end": 4,
+      "line_start": 4,
+      "name": "GET /health",
+      "path": "web/server.js"
+    },
+    {
+      "attrs": {
+        "auth": [],
+        "framework": "express",
+        "method": "POST",
+        "request_model": null,
+        "response_model": null,
+        "route": "/items",
+        "support": "heuristic"
+      },
+      "id": "09f0824477909df98ae76771",
+      "kind": "endpoint",
+      "line_end": 5,
+      "line_start": 5,
+      "name": "POST /items",
+      "path": "web/server.js"
+    },
+    {
+      "attrs": {
+        "category": "configuration",
+        "content_status": "secret_excluded",
+        "language": "unknown",
+        "size": 34
+      },
+      "id": "56c17ad5d9463672f323ab46",
+      "kind": "file",
+      "line_end": null,
+      "line_start": null,
+      "name": ".env",
+      "path": ".env"
+    },
+    {
+      "attrs": {
+        "category": "documentation",
+        "content_status": "stored",
+        "language": "markdown",
+        "size": 74
+      },
+      "id": "a451623ea511a512c23c810f",
+      "kind": "file",
+      "line_end": null,
+      "line_start": null,
+      "name": "README.md",
+      "path": "README.md"
+    },
+    {
+      "attrs": {
+        "category": "source",
+        "content_status": "stored",
+        "language": "python",
+        "size": 0
+      },
+      "id": "e5adb2979033c6570e9f664c",
+      "kind": "file",
+      "line_end": null,
+      "line_start": null,
+      "name": "__init__.py",
+      "path": "app/__init__.py"
+    },
+    {
+      "attrs": {
+        "category": "source",
+        "content_status": "stored",
+        "language": "python",
+        "size": 0
+      },
+      "id": "af0bc1a2f8d704d30845637c",
+      "kind": "file",
+      "line_end": null,
+      "line_start": null,
+      "name": "__init__.py",
+      "path": "app/api/__init__.py"
+    },
+    {
+      "attrs": {
+        "category": "source",
+        "content_status": "stored",
+        "language": "python",
+        "size": 396
+      },
+      "id": "8846c270c226e20ec75d4159",
+      "kind": "file",
+      "line_end": null,
+      "line_start": null,
+      "name": "orders.py",
+      "path": "app/api/orders.py"
+    },
+    {
+      "attrs": {
+        "category": "source",
+        "content_status": "stored",
+        "language": "python",
+        "size": 40
+      },
+      "id": "df1770850b915742626cdfc7",
+      "kind": "file",
+      "line_end": null,
+      "line_start": null,
+      "name": "auth.py",
+      "path": "app/auth.py"
+    },
+    {
+      "attrs": {
+        "category": "source",
+        "content_status": "stored",
+        "language": "python",
+        "size": 0
+      },
+      "id": "5dd70110de8fc299e4e8ec58",
+      "kind": "file",
+      "line_end": null,
+      "line_start": null,
+      "name": "__init__.py",
+      "path": "app/db/__init__.py"
+    },
+    {
+      "attrs": {
+        "category": "source",
+        "content_status": "stored",
+        "language": "python",
+        "size": 476
+      },
+      "id": "018ee776d552d3070be2825d",
+      "kind": "file",
+      "line_end": null,
+      "line_start": null,
+      "name": "models.py",
+      "path": "app/db/models.py"
+    },
+    {
+      "attrs": {
+        "category": "generated",
+        "content_status": "stored",
+        "language": "python",
+        "size": 65
+      },
+      "id": "062020adc11633df8104c66b",
+      "kind": "file",
+      "line_end": null,
+      "line_start": null,
+      "name": "generated_pb2.py",
+      "path": "app/generated_pb2.py"
+    },
+    {
+      "attrs": {
+        "category": "source",
+        "content_status": "stored",
+        "language": "python",
+        "size": 189
+      },
+      "id": "e931f4eab742695d7985bfe1",
+      "kind": "file",
+      "line_end": null,
+      "line_start": null,
+      "name": "main.py",
+      "path": "app/main.py"
+    },
+    {
+      "attrs": {
+        "category": "source",
+        "content_status": "stored",
+        "language": "python",
+        "size": 0
+      },
+      "id": "ca117ef189c32f5d0b88b4ee",
+      "kind": "file",
+      "line_end": null,
+      "line_start": null,
+      "name": "__init__.py",
+      "path": "app/services/__init__.py"
+    },
+    {
+      "attrs": {
+        "category": "source",
+        "content_status": "stored",
+        "language": "python",
+        "size": 64
+      },
+      "id": "c279aadcc1704964405da788",
+      "kind": "file",
+      "line_end": null,
+      "line_start": null,
+      "name": "helpers.py",
+      "path": "app/services/helpers.py"
+    },
+    {
+      "attrs": {
+        "category": "source",
+        "content_status": "stored",
+        "language": "python",
+        "size": 375
+      },
+      "id": "5ea2df8205271eaec6aeed48",
+      "kind": "file",
+      "line_end": null,
+      "line_start": null,
+      "name": "orders.py",
+      "path": "app/services/orders.py"
+    },
+    {
+      "attrs": {
+        "category": "source",
+        "content_status": "stored",
+        "language": "python",
+        "size": 20
+      },
+      "id": "2fb78547562689aa9f32398d",
+      "kind": "file",
+      "line_end": null,
+      "line_start": null,
+      "name": "broken.py",
+      "path": "broken.py"
+    },
+    {
+      "attrs": {
+        "category": "database",
+        "content_status": "stored",
+        "language": "sql",
+        "size": 74
+      },
+      "id": "a03be0d5c6ed527376932b9b",
+      "kind": "file",
+      "line_end": null,
+      "line_start": null,
+      "name": "schema.sql",
+      "path": "db/schema.sql"
+    },
+    {
+      "attrs": {
+        "category": "database",
+        "content_status": "stored",
+        "language": "python",
+        "size": 229
+      },
+      "id": "504afc422d772dac02bc91e9",
+      "kind": "file",
+      "line_end": null,
+      "line_start": null,
+      "name": "0001_init.py",
+      "path": "migrations/versions/0001_init.py"
+    },
+    {
+      "attrs": {
+        "category": "dependencies",
+        "content_status": "stored",
+        "language": "json",
+        "size": 161
+      },
+      "id": "d7f6204f00b61069dcb6653b",
+      "kind": "file",
+      "line_end": null,
+      "line_start": null,
+      "name": "package.json",
+      "path": "package.json"
+    },
+    {
+      "attrs": {
+        "category": "dependencies",
+        "content_status": "stored",
+        "language": "toml",
+        "size": 171
+      },
+      "id": "0ea01f10142a849753317c03",
+      "kind": "file",
+      "line_end": null,
+      "line_start": null,
+      "name": "pyproject.toml",
+      "path": "pyproject.toml"
+    },
+    {
+      "attrs": {
+        "category": "dependencies",
+        "content_status": "stored",
+        "language": "requirements",
+        "size": 35
+      },
+      "id": "9eff2bb9998aa4e313215ef8",
+      "kind": "file",
+      "line_end": null,
+      "line_start": null,
+      "name": "requirements.txt",
+      "path": "requirements.txt"
+    },
+    {
+      "attrs": {
+        "category": "source",
+        "content_status": "stored",
+        "language": "java",
+        "size": 61
+      },
+      "id": "5aa56827d426028da1e7adc8",
+      "kind": "file",
+      "line_end": null,
+      "line_start": null,
+      "name": "Main.java",
+      "path": "src/Main.java"
+    },
+    {
+      "attrs": {
+        "category": "static_asset",
+        "content_status": "binary",
+        "language": "binary",
+        "size": 16
+      },
+      "id": "3c9d00d03554db4f92591056",
+      "kind": "file",
+      "line_end": null,
+      "line_start": null,
+      "name": "logo.png",
+      "path": "static/logo.png"
+    },
+    {
+      "attrs": {
+        "category": "test",
+        "content_status": "stored",
+        "language": "python",
+        "size": 35
+      },
+      "id": "f05b04c49bef3e3cf4d864b2",
+      "kind": "file",
+      "line_end": null,
+      "line_start": null,
+      "name": "test_orders.py",
+      "path": "tests/test_orders.py"
+    },
+    {
+      "attrs": {
+        "category": "source",
+        "content_status": "stored",
+        "language": "javascript",
+        "size": 226
+      },
+      "id": "dd9a6ad067720872e61981cb",
+      "kind": "file",
+      "line_end": null,
+      "line_start": null,
+      "name": "server.js",
+      "path": "web/server.js"
+    },
+    {
+      "attrs": {
+        "category": "source",
+        "content_status": "stored",
+        "language": "javascript",
+        "size": 39
+      },
+      "id": "83d8993e270a34556c50de80",
+      "kind": "file",
+      "line_end": null,
+      "line_start": null,
+      "name": "util.js",
+      "path": "web/util.js"
+    },
+    {
+      "attrs": {
+        "decorators": [
+          "router.post"
+        ],
+        "signature": "(payload: OrderIn, user=Depends(get_current_user))",
+        "support": "full",
+        "symbol_kind": "function"
+      },
+      "id": "72979266fdab234e0256717e",
+      "kind": "function",
+      "line_end": 15,
+      "line_start": 14,
+      "name": "create",
+      "path": "app/api/orders.py"
+    },
+    {
+      "attrs": {
+        "decorators": [
+          "router.get"
+        ],
+        "signature": "(user=Depends(get_current_user))",
+        "support": "full",
+        "symbol_kind": "function"
+      },
+      "id": "7bef62c16f4ccc24babc983c",
+      "kind": "function",
+      "line_end": 10,
+      "line_start": 9,
+      "name": "index",
+      "path": "app/api/orders.py"
+    },
+    {
+      "attrs": {
+        "decorators": [],
+        "signature": "()",
+        "support": "full",
+        "symbol_kind": "function"
+      },
+      "id": "5d6aad0bb85eeaeaed770bbf",
+      "kind": "function",
+      "line_end": 2,
+      "line_start": 1,
+      "name": "get_current_user",
+      "path": "app/auth.py"
+    },
+    {
+      "attrs": {
+        "decorators": [],
+        "signature": "()",
+        "support": "full",
+        "symbol_kind": "function"
+      },
+      "id": "2b23e3a97485737dae48ea4f",
+      "kind": "function",
+      "line_end": 9,
+      "line_start": 8,
+      "name": "run",
+      "path": "app/main.py"
+    },
+    {
+      "attrs": {
+        "decorators": [],
+        "signature": "()",
+        "support": "full",
+        "symbol_kind": "function"
+      },
+      "id": "65c6eaf9c00be1b92326c6a9",
+      "kind": "function",
+      "line_end": 5,
+      "line_start": 4,
+      "name": "noop",
+      "path": "app/services/helpers.py"
+    },
+    {
+      "attrs": {
+        "decorators": [],
+        "signature": "(payload)",
+        "support": "full",
+        "symbol_kind": "function"
+      },
+      "id": "f15ca391c2cdb7d13f48e247",
+      "kind": "function",
+      "line_end": 9,
+      "line_start": 8,
+      "name": "create_order",
+      "path": "app/services/orders.py"
+    },
+    {
+      "attrs": {
+        "decorators": [],
+        "signature": "()",
+        "support": "full",
+        "symbol_kind": "function"
+      },
+      "id": "e0d5931424a211fba3911239",
+      "kind": "function",
+      "line_end": 16,
+      "line_start": 12,
+      "name": "list_orders",
+      "path": "app/services/orders.py"
+    },
+    {
+      "attrs": {
+        "decorators": [],
+        "signature": "(blob, cursor, name)",
+        "support": "full",
+        "symbol_kind": "function"
+      },
+      "id": "26b1dad44d7284e1da071b4a",
+      "kind": "function",
+      "line_end": 21,
+      "line_start": 19,
+      "name": "restore",
+      "path": "app/services/orders.py"
+    },
+    {
+      "attrs": {
+        "decorators": [],
+        "signature": "()",
+        "support": "full",
+        "symbol_kind": "function"
+      },
+      "id": "1af0dfb78ff862eea538f117",
+      "kind": "function",
+      "line_end": 10,
+      "line_start": 8,
+      "name": "upgrade",
+      "path": "migrations/versions/0001_init.py"
+    },
+    {
+      "attrs": {
+        "decorators": [],
+        "signature": "()",
+        "support": "full",
+        "symbol_kind": "function"
+      },
+      "id": "af1a63847d4aa904ca7b5292",
+      "kind": "function",
+      "line_end": 2,
+      "line_start": 1,
+      "name": "test_orders",
+      "path": "tests/test_orders.py"
+    },
+    {
+      "attrs": {
+        "decorators": [],
+        "signature": null,
+        "support": "heuristic",
+        "symbol_kind": "function"
+      },
+      "id": "761aab79f3ecc4919d3b0c8c",
+      "kind": "function",
+      "line_end": 6,
+      "line_start": 6,
+      "name": "handler",
+      "path": "web/server.js"
+    },
+    {
+      "attrs": {
+        "decorators": [],
+        "signature": null,
+        "support": "heuristic",
+        "symbol_kind": "function"
+      },
+      "id": "f5e9cff95ae365cfbb1d1a06",
+      "kind": "function",
+      "line_end": 1,
+      "line_start": 1,
+      "name": "helper",
+      "path": "web/util.js"
+    },
+    {
+      "attrs": {
+        "support": "full"
+      },
+      "id": "6a352eac8e85968103d099b9",
+      "kind": "module",
+      "line_end": 0,
+      "line_start": 1,
+      "name": "app",
+      "path": "app/__init__.py"
+    },
+    {
+      "attrs": {
+        "support": "full"
+      },
+      "id": "8402a991a6321e6cc81bb327",
+      "kind": "module",
+      "line_end": 0,
+      "line_start": 1,
+      "name": "app.api",
+      "path": "app/api/__init__.py"
+    },
+    {
+      "attrs": {
+        "support": "full"
+      },
+      "id": "de845c4a294e592d882156ce",
+      "kind": "module",
+      "line_end": 15,
+      "line_start": 1,
+      "name": "app.api.orders",
+      "path": "app/api/orders.py"
+    },
+    {
+      "attrs": {
+        "support": "full"
+      },
+      "id": "00c67a1a9d4018e499642be7",
+      "kind": "module",
+      "line_end": 2,
+      "line_start": 1,
+      "name": "app.auth",
+      "path": "app/auth.py"
+    },
+    {
+      "attrs": {
+        "support": "full"
+      },
+      "id": "8aba13548d50b8d4d0e16781",
+      "kind": "module",
+      "line_end": 0,
+      "line_start": 1,
+      "name": "app.db",
+      "path": "app/db/__init__.py"
+    },
+    {
+      "attrs": {
+        "support": "full"
+      },
+      "id": "9efc834d5b9e3e1aec692e2a",
+      "kind": "module",
+      "line_end": 17,
+      "line_start": 1,
+      "name": "app.db.models",
+      "path": "app/db/models.py"
+    },
+    {
+      "attrs": {
+        "support": "full"
+      },
+      "id": "2a5ceb8e215f89fc00a30acf",
+      "kind": "module",
+      "line_end": 13,
+      "line_start": 1,
+      "name": "app.main",
+      "path": "app/main.py"
+    },
+    {
+      "attrs": {
+        "support": "full"
+      },
+      "id": "0f7016eb645fe378a6869fc2",
+      "kind": "module",
+      "line_end": 0,
+      "line_start": 1,
+      "name": "app.services",
+      "path": "app/services/__init__.py"
+    },
+    {
+      "attrs": {
+        "support": "full"
+      },
+      "id": "ceb8b808746f65257e8d79a9",
+      "kind": "module",
+      "line_end": 5,
+      "line_start": 1,
+      "name": "app.services.helpers",
+      "path": "app/services/helpers.py"
+    },
+    {
+      "attrs": {
+        "support": "full"
+      },
+      "id": "f76a2d8f5e8fa3bb84230122",
+      "kind": "module",
+      "line_end": 21,
+      "line_start": 1,
+      "name": "app.services.orders",
+      "path": "app/services/orders.py"
+    },
+    {
+      "attrs": {
+        "support": "failed"
+      },
+      "id": "ede27efeb38fb8da6f50d51f",
+      "kind": "module",
+      "line_end": 2,
+      "line_start": 1,
+      "name": "broken",
+      "path": "broken.py"
+    },
+    {
+      "attrs": {
+        "support": "full"
+      },
+      "id": "10ef38e50cf917330ebb065d",
+      "kind": "module",
+      "line_end": 10,
+      "line_start": 1,
+      "name": "migrations.versions.0001_init",
+      "path": "migrations/versions/0001_init.py"
+    },
+    {
+      "attrs": {
+        "support": "full"
+      },
+      "id": "70f64391ce55e0abea757756",
+      "kind": "module",
+      "line_end": 2,
+      "line_start": 1,
+      "name": "tests.test_orders",
+      "path": "tests/test_orders.py"
+    },
+    {
+      "attrs": {
+        "commit_sha": null,
+        "manifest_sha256": "e32ea24b934d2b2e556b19429e09f14b5afe64d6cb1e110b7e6e8a5eebb3c577"
+      },
+      "id": "4e6b2d36f0b351ee8b689f14",
+      "kind": "repository",
+      "line_end": null,
+      "line_start": null,
+      "name": "repository",
+      "path": null
+    },
+    {
+      "attrs": {
+        "columns": [
+          "id",
+          "name"
+        ],
+        "orm": "sqlalchemy",
+        "support": "full"
+      },
+      "id": "8b6c3c0f4c8a5541d81a2230",
+      "kind": "table",
+      "line_end": 10,
+      "line_start": 7,
+      "name": "customers",
+      "path": "app/db/models.py"
+    },
+    {
+      "attrs": {
+        "columns": [
+          "id",
+          "customer_id"
+        ],
+        "orm": "sqlalchemy",
+        "support": "full"
+      },
+      "id": "4ec5cdf2c12f58fad5b22df6",
+      "kind": "table",
+      "line_end": 17,
+      "line_start": 13,
+      "name": "orders",
+      "path": "app/db/models.py"
+    },
+    {
+      "attrs": {
+        "columns": [],
+        "orm": "sql",
+        "support": "heuristic"
+      },
+      "id": "60b12163a794b43c68b44332",
+      "kind": "table",
+      "line_end": 4,
+      "line_start": 1,
+      "name": "invoices",
+      "path": "db/schema.sql"
+    }
+  ],
+  "offset": 0,
+  "schema": "buildsphere.project-xray/1",
+  "snapshot_id": "fcecb403-9c02-40e7-bc0f-76a40465fc98",
+  "statistics": {
+    "edges": 122,
+    "edges_by_kind": {
+      "CALLS": 3,
+      "CONTAINS": 74,
+      "DEPENDS_ON": 12,
+      "EXPOSES": 4,
+      "IMPLEMENTS": 17,
+      "IMPORTS": 7,
+      "REFERENCES": 2,
+      "RELATED_TO": 1,
+      "WRITES_TO": 2
+    },
+    "nodes": 88,
+    "nodes_by_kind": {
+      "class": 2,
+      "component": 11,
+      "dependency": 7,
+      "directory": 11,
+      "endpoint": 4,
+      "file": 24,
+      "function": 12,
+      "module": 13,
+      "repository": 1,
+      "table": 3
+    },
+    "truncated": {
+      "edges": false,
+      "nodes": false,
+      "total_edges": 122,
+      "total_nodes": 88
+    }
+  },
+  "total_nodes": 88
+}

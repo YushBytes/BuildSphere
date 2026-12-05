@@ -1,0 +1,43 @@
+{
+  "items": [
+    {
+      "cancel_requested_at": null,
+      "completed_at": null,
+      "created_at": "2026-12-05T15:42:05.164431",
+      "created_by": "2eb4343d-bea9-4a1d-a2e0-d6bb42fe0f39",
+      "error_code": null,
+      "error_message": null,
+      "id": "61e451de-d4a4-42f2-8f7d-abf4c953bcb1",
+      "idempotency_key": null,
+      "input": {},
+      "project_id": "57ebf02d-3cea-474b-ae18-5efb548c9329",
+      "spec_snapshot_sha256": null,
+      "spec_snapshot_version": null,
+      "started_at": "2026-12-05T15:42:05.176221",
+      "status": "waiting_approval",
+      "workflow_type": "engineering_brief",
+      "workflow_version": 1
+    },
+    {
+      "cancel_requested_at": null,
+      "completed_at": "2026-12-05T15:42:04.684217",
+      "created_at": "2026-12-05T15:42:04.669999",
+      "created_by": "2eb4343d-bea9-4a1d-a2e0-d6bb42fe0f39",
+      "error_code": null,
+      "error_message": null,
+      "id": "a266b20a-b828-4db2-ab66-d8a5577878a6",
+      "idempotency_key": null,
+      "input": {},
+      "project_id": "57ebf02d-3cea-474b-ae18-5efb548c9329",
+      "spec_snapshot_sha256": null,
+      "spec_snapshot_version": null,
+      "started_at": "2026-12-05T15:42:04.684217",
+      "status": "completed",
+      "workflow_type": "engineering_brief",
+      "workflow_version": 1
+    }
+  ],
+  "limit": 20,
+  "offset": 0,
+  "total": 2
+}

@@ -1,0 +1,169 @@
+{
+  "items": [
+    {
+      "category": "security",
+      "confidence": "high",
+      "description": "eval()/new Function()",
+      "evidence": [
+        {
+          "line": 6,
+          "path": "web/server.js"
+        }
+      ],
+      "id": "407dde2c3842312fec56",
+      "recommendation": "Avoid eval/exec on any data that can be influenced externally.",
+      "rule": "dynamic_execution",
+      "severity": "high",
+      "static_indicator": true,
+      "title": "Dynamic code execution"
+    },
+    {
+      "category": "security",
+      "confidence": "medium",
+      "description": "A value matching the 'aws_access_key' pattern appears on this line (value redacted).",
+      "evidence": [
+        {
+          "kind": "aws_access_key",
+          "line": 5,
+          "path": "app/services/orders.py",
+          "value": "[redacted]"
+        }
+      ],
+      "id": "f56a48af01e6bcba3ba0",
+      "recommendation": "Confirm whether this is a real credential; if so, rotate it and load it from a secret store.",
+      "rule": "hardcoded_secret",
+      "severity": "high",
+      "static_indicator": true,
+      "title": "Secret-like value in source"
+    },
+    {
+      "category": "security",
+      "confidence": "medium",
+      "description": "pickle.loads()",
+      "evidence": [
+        {
+          "line": 21,
+          "path": "app/services/orders.py"
+        }
+      ],
+      "id": "08dedda8b5668c05dddc",
+      "recommendation": "Do not deserialize untrusted data with pickle/marshal/yaml.load; use safe formats.",
+      "rule": "unsafe_deserialization",
+      "severity": "high",
+      "static_indicator": true,
+      "title": "Potentially unsafe deserialization"
+    },
+    {
+      "category": "maintainability",
+      "confidence": "high",
+      "description": "broad exception caught and ignored",
+      "evidence": [
+        {
+          "line": 15,
+          "path": "app/services/orders.py"
+        }
+      ],
+      "id": "869470f3f4191edd6c3e",
+      "recommendation": "Log or handle the error, or narrow the exception type.",
+      "rule": "swallowed_exception",
+      "severity": "low",
+      "static_indicator": true,
+      "title": "Exception caught and silently ignored"
+    },
+    {
+      "category": "dependencies",
+      "confidence": "high",
+      "description": "fastapi (no version)",
+      "evidence": [
+        {
+          "dependency": "fastapi",
+          "line": 1,
+          "path": "requirements.txt"
+        }
+      ],
+      "id": "1cc7c8e4989115cf67ee",
+      "recommendation": "Pin versions or commit a lockfile for reproducible builds.",
+      "rule": "unpinned_dependency",
+      "severity": "low",
+      "static_indicator": true,
+      "title": "Dependency without a pinned version"
+    },
+    {
+      "category": "architecture",
+      "confidence": "high",
+      "description": "Import cycle: app/services/helpers.py -> app/services/orders.py",
+      "evidence": [
+        {
+          "line": null,
+          "path": "app/services/helpers.py"
+        },
+        {
+          "line": null,
+          "path": "app/services/orders.py"
+        }
+      ],
+      "id": "1b68825d81b446ad2f2c",
+      "recommendation": "Break the cycle by extracting shared code or inverting a dependency.",
+      "rule": "circular_dependency",
+      "severity": "medium",
+      "static_indicator": true,
+      "title": "Circular module dependency"
+    },
+    {
+      "category": "testing",
+      "confidence": "low",
+      "description": "1 test files for 14 source files",
+      "evidence": [
+        {
+          "line": null,
+          "path": ""
+        }
+      ],
+      "id": "4d7a52183ab3172ea6ca",
+      "recommendation": "Review test coverage for the main modules (coverage was not measured).",
+      "rule": "sparse_tests",
+      "severity": "medium",
+      "static_indicator": true,
+      "title": "Few test files relative to source files"
+    },
+    {
+      "category": "security",
+      "confidence": "medium",
+      "description": "SQL built with string formatting passed to execute()",
+      "evidence": [
+        {
+          "line": 20,
+          "path": "app/services/orders.py"
+        }
+      ],
+      "id": "b386e03a3705f26a7074",
+      "recommendation": "Use parameterized queries; check whether any part of the string is user input.",
+      "rule": "sql_string_construction",
+      "severity": "medium",
+      "static_indicator": true,
+      "title": "SQL built with string formatting"
+    },
+    {
+      "category": "dependencies",
+      "confidence": "high",
+      "description": "left-pad: '*'",
+      "evidence": [
+        {
+          "dependency": "left-pad",
+          "line": 1,
+          "path": "package.json"
+        }
+      ],
+      "id": "45559c8ef520e12be0d6",
+      "recommendation": "Constrain the version range.",
+      "rule": "wildcard_dependency",
+      "severity": "medium",
+      "static_indicator": true,
+      "title": "Dependency allows any version"
+    }
+  ],
+  "limit": 100,
+  "note": "Static indicators, not confirmed vulnerabilities; secret-like values are redacted.",
+  "offset": 0,
+  "total": 9
+}

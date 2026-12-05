@@ -1,0 +1,122 @@
+{
+  "manifests": [
+    {
+      "dependencies": [
+        {
+          "ecosystem": "npm",
+          "line": 1,
+          "manifest": "package.json",
+          "name": "express",
+          "pinned": false,
+          "scope": "runtime",
+          "spec": "^4.18.0"
+        },
+        {
+          "ecosystem": "npm",
+          "line": 1,
+          "manifest": "package.json",
+          "name": "left-pad",
+          "pinned": false,
+          "scope": "runtime",
+          "spec": "*"
+        },
+        {
+          "ecosystem": "npm",
+          "line": 1,
+          "manifest": "package.json",
+          "name": "jest",
+          "pinned": true,
+          "scope": "development",
+          "spec": "29.0.0"
+        }
+      ],
+      "ecosystem": "npm",
+      "entry_points": [],
+      "kind": "manifest",
+      "manifest": "package.json",
+      "note": "declared scripts are listed, never executed",
+      "package": "shop-ui",
+      "scripts_declared": [
+        "postinstall"
+      ],
+      "support": "full"
+    },
+    {
+      "dependencies": [
+        {
+          "ecosystem": "pypi",
+          "line": 3,
+          "manifest": "pyproject.toml",
+          "name": "fastapi",
+          "pinned": false,
+          "scope": "runtime",
+          "spec": ">=0.100"
+        },
+        {
+          "ecosystem": "pypi",
+          "line": 3,
+          "manifest": "pyproject.toml",
+          "name": "sqlalchemy",
+          "pinned": true,
+          "scope": "runtime",
+          "spec": "==2.0.36"
+        },
+        {
+          "ecosystem": "pypi",
+          "line": 6,
+          "manifest": "pyproject.toml",
+          "name": "pytest",
+          "pinned": false,
+          "scope": "optional:dev",
+          "spec": null
+        }
+      ],
+      "ecosystem": "pypi",
+      "entry_points": [
+        "shop = app.main:run"
+      ],
+      "kind": "manifest",
+      "manifest": "pyproject.toml",
+      "package": "shop",
+      "support": "full"
+    },
+    {
+      "dependencies": [
+        {
+          "ecosystem": "pypi",
+          "line": 1,
+          "manifest": "requirements.txt",
+          "name": "fastapi",
+          "pinned": false,
+          "scope": "runtime",
+          "spec": null
+        },
+        {
+          "ecosystem": "pypi",
+          "line": 2,
+          "manifest": "requirements.txt",
+          "name": "requests",
+          "pinned": true,
+          "scope": "runtime",
+          "spec": "==2.31.0"
+        }
+      ],
+      "ecosystem": "pypi",
+      "kind": "manifest",
+      "manifest": "requirements.txt",
+      "support": "full"
+    }
+  ],
+  "note": "Declared dependencies; nothing was installed. No vulnerability verdicts.",
+  "schema": "buildsphere.dependency-report/1",
+  "snapshot": {
+    "analyzer_version": "pi-1.0",
+    "commit_sha": null,
+    "default_branch": null,
+    "id": "fcecb403-9c02-40e7-bc0f-76a40465fc98",
+    "manifest_sha256": "e32ea24b934d2b2e556b19429e09f14b5afe64d6cb1e110b7e6e8a5eebb3c577",
+    "ref": null,
+    "repository_url": null,
+    "source_type": "archive"
+  }
+}

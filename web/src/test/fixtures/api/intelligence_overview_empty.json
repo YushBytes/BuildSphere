@@ -1,0 +1,18 @@
+{
+  "artifacts": {
+    "architecture": null,
+    "feasibility": null,
+    "requirements": null,
+    "specification": null,
+    "srs": null,
+    "technology": null
+  },
+  "clarification_revision": 0,
+  "clarifications": {
+    "answered": 0,
+    "dismissed": 0,
+    "open": 0,
+    "open_blocking": 0
+  },
+  "idea_revision": null
+}

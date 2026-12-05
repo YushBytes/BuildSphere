@@ -1,0 +1,222 @@
+{
+  "items": [
+    {
+      "attrs": {
+        "auth": [
+          "get_current_user"
+        ],
+        "framework": "fastapi",
+        "method": "GET",
+        "request_model": null,
+        "response_model": null,
+        "route": "/orders/",
+        "support": "full"
+      },
+      "id": "f2c2855f1f485ea92fe71ed4",
+      "kind": "endpoint",
+      "line_end": 10,
+      "line_start": 9,
+      "name": "GET /orders/",
+      "path": "app/api/orders.py"
+    },
+    {
+      "attrs": {
+        "auth": [
+          "get_current_user"
+        ],
+        "framework": "fastapi",
+        "method": "POST",
+        "request_model": "OrderIn",
+        "response_model": "dict",
+        "route": "/orders/",
+        "support": "full"
+      },
+      "id": "a5285817760f50eefcd2529e",
+      "kind": "endpoint",
+      "line_end": 15,
+      "line_start": 14,
+      "name": "POST /orders/",
+      "path": "app/api/orders.py"
+    },
+    {
+      "attrs": {
+        "category": "source",
+        "content_status": "stored",
+        "language": "python",
+        "size": 396
+      },
+      "id": "8846c270c226e20ec75d4159",
+      "kind": "file",
+      "line_end": null,
+      "line_start": null,
+      "name": "orders.py",
+      "path": "app/api/orders.py"
+    },
+    {
+      "attrs": {
+        "category": "source",
+        "content_status": "stored",
+        "language": "python",
+        "size": 375
+      },
+      "id": "5ea2df8205271eaec6aeed48",
+      "kind": "file",
+      "line_end": null,
+      "line_start": null,
+      "name": "orders.py",
+      "path": "app/services/orders.py"
+    },
+    {
+      "attrs": {
+        "category": "test",
+        "content_status": "stored",
+        "language": "python",
+        "size": 35
+      },
+      "id": "f05b04c49bef3e3cf4d864b2",
+      "kind": "file",
+      "line_end": null,
+      "line_start": null,
+      "name": "test_orders.py",
+      "path": "tests/test_orders.py"
+    },
+    {
+      "attrs": {
+        "decorators": [
+          "router.post"
+        ],
+        "signature": "(payload: OrderIn, user=Depends(get_current_user))",
+        "support": "full",
+        "symbol_kind": "function"
+      },
+      "id": "72979266fdab234e0256717e",
+      "kind": "function",
+      "line_end": 15,
+      "line_start": 14,
+      "name": "create",
+      "path": "app/api/orders.py"
+    },
+    {
+      "attrs": {
+        "decorators": [
+          "router.get"
+        ],
+        "signature": "(user=Depends(get_current_user))",
+        "support": "full",
+        "symbol_kind": "function"
+      },
+      "id": "7bef62c16f4ccc24babc983c",
+      "kind": "function",
+      "line_end": 10,
+      "line_start": 9,
+      "name": "index",
+      "path": "app/api/orders.py"
+    },
+    {
+      "attrs": {
+        "decorators": [],
+        "signature": "(payload)",
+        "support": "full",
+        "symbol_kind": "function"
+      },
+      "id": "f15ca391c2cdb7d13f48e247",
+      "kind": "function",
+      "line_end": 9,
+      "line_start": 8,
+      "name": "create_order",
+      "path": "app/services/orders.py"
+    },
+    {
+      "attrs": {
+        "decorators": [],
+        "signature": "()",
+        "support": "full",
+        "symbol_kind": "function"
+      },
+      "id": "e0d5931424a211fba3911239",
+      "kind": "function",
+      "line_end": 16,
+      "line_start": 12,
+      "name": "list_orders",
+      "path": "app/services/orders.py"
+    },
+    {
+      "attrs": {
+        "decorators": [],
+        "signature": "(blob, cursor, name)",
+        "support": "full",
+        "symbol_kind": "function"
+      },
+      "id": "26b1dad44d7284e1da071b4a",
+      "kind": "function",
+      "line_end": 21,
+      "line_start": 19,
+      "name": "restore",
+      "path": "app/services/orders.py"
+    },
+    {
+      "attrs": {
+        "decorators": [],
+        "signature": "()",
+        "support": "full",
+        "symbol_kind": "function"
+      },
+      "id": "af1a63847d4aa904ca7b5292",
+      "kind": "function",
+      "line_end": 2,
+      "line_start": 1,
+      "name": "test_orders",
+      "path": "tests/test_orders.py"
+    },
+    {
+      "attrs": {
+        "support": "full"
+      },
+      "id": "de845c4a294e592d882156ce",
+      "kind": "module",
+      "line_end": 15,
+      "line_start": 1,
+      "name": "app.api.orders",
+      "path": "app/api/orders.py"
+    },
+    {
+      "attrs": {
+        "support": "full"
+      },
+      "id": "f76a2d8f5e8fa3bb84230122",
+      "kind": "module",
+      "line_end": 21,
+      "line_start": 1,
+      "name": "app.services.orders",
+      "path": "app/services/orders.py"
+    },
+    {
+      "attrs": {
+        "support": "full"
+      },
+      "id": "70f64391ce55e0abea757756",
+      "kind": "module",
+      "line_end": 2,
+      "line_start": 1,
+      "name": "tests.test_orders",
+      "path": "tests/test_orders.py"
+    },
+    {
+      "attrs": {
+        "columns": [
+          "id",
+          "customer_id"
+        ],
+        "orm": "sqlalchemy",
+        "support": "full"
+      },
+      "id": "4ec5cdf2c12f58fad5b22df6",
+      "kind": "table",
+      "line_end": 17,
+      "line_start": 13,
+      "name": "orders",
+      "path": "app/db/models.py"
+    }
+  ],
+  "total": 15
+}

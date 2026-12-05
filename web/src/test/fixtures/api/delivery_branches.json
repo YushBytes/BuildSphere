@@ -1,0 +1,16 @@
+{
+  "items": [
+    {
+      "default": false,
+      "name": "buildsphere/delivery-e0d9f03f",
+      "protected": false,
+      "sha": "bd8ac4786add28b00fd24a91addc182ece5de23c"
+    },
+    {
+      "default": true,
+      "name": "main",
+      "protected": true,
+      "sha": "e07617251a3a5b9f2c354eee6aade2035112eafa"
+    }
+  ]
+}

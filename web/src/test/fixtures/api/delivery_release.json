@@ -1,0 +1,20 @@
+{
+  "approved_at": "2026-12-05T15:41:54.103467",
+  "approved_by": "2fad42fb-c19d-4505-abd1-8464a3416d9f",
+  "artifact_id": "9d7173e1-247f-43a3-937e-b41e46b671de",
+  "artifact_sha256": "c3d02d3b151fa1ed6cae93b8c510ab9da81c20c01979a73377352f6485ade100",
+  "build_job_id": "14307632-a24f-429b-b991-eafd66a6a76e",
+  "build_run_id": "f6e45c4a-9c0f-466d-9367-52eec76f5b1b",
+  "case_id": "e0d9f03f-3b6b-4135-a651-2746c0fa5e6e",
+  "commit_sha": "bd8ac4786add28b00fd24a91addc182ece5de23c",
+  "created_at": "2026-12-05T15:41:53.327667",
+  "failure_code": null,
+  "id": "75227d87-9902-4356-af51-111b147de04a",
+  "identity": "ab85e27931d48c9b83267afbc24b0a6535234dd68472d16be4148cb769548214",
+  "notes": "Release of commit bd8ac4786add28b00fd24a91addc182ece5de23c (delivery case e0d9f03f-3b6b-4135-a651-2746c0fa5e6e).\n\nVerified by Quality Guardian run 7f9373cf-b80c-400a-b77e-a30f7339fd8b (quick): gate PASS.\nSource revision: acf4330d7d0388640010e2e10695a80a25118d77c674a5a8a83d8636efdbb041.\n\nChanged files:\n- modify: app/core.py\n- create: app/extra.py\n",
+  "provenance_artifact_id": "eabe11b1-05bc-4d33-9ac9-ebc6fde8835a",
+  "quality_run_id": "7f9373cf-b80c-400a-b77e-a30f7339fd8b",
+  "revision_sha256": "acf4330d7d0388640010e2e10695a80a25118d77c674a5a8a83d8636efdbb041",
+  "state": "approved",
+  "version": "commit-bd8ac4786add"
+}

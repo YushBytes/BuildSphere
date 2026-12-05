@@ -1,0 +1,76 @@
+{
+  "classification": {
+    "basis": "Quality Guardian evidence",
+    "category": "LINT_ERROR",
+    "environment_factors": [],
+    "mixed_categories": false,
+    "severity": "low",
+    "source_repairable": true,
+    "targets": [
+      {
+        "basis": "tool_result",
+        "category": "LINT_ERROR",
+        "check_id": "lint",
+        "id": "4c97e4ec-90f2-44ca-b7eb-f7c008d6164a",
+        "kind": "finding",
+        "rule": "ruff.F401",
+        "severity": "low"
+      }
+    ],
+    "verified": true
+  },
+  "diagnosis": {
+    "alternatives": [],
+    "category": "LINT_ERROR",
+    "classification_basis": "Quality Guardian evidence",
+    "environmental_factors": [],
+    "hypotheses": [],
+    "inferences": [],
+    "needs_hypotheses": false,
+    "observations": [
+      {
+        "basis": "tool_result",
+        "evidence": {
+          "check_id": "lint",
+          "evidence_ids": [
+            "277dbaa4-98b5-41f1-bc73-329d44a30b0f",
+            "d8df2cac-dd1c-43a6-8494-f541f2b36eb7",
+            "6d664794-0a5c-4d55-b220-d01333c60152",
+            "f3eea8ee-9117-42d9-b303-18a342d54340"
+          ],
+          "finding_id": "4c97e4ec-90f2-44ca-b7eb-f7c008d6164a"
+        },
+        "statement": "lint reported ruff.F401 at app/core.py:1: F401: `os` imported but unused"
+      }
+    ],
+    "probable_root_cause": {
+      "basis": "tool_result",
+      "confidence": "high",
+      "statement": "F401: `os` imported but unused"
+    },
+    "recommended_action": "propose_repair",
+    "related_dependencies": [],
+    "repairability": "repairable",
+    "schema": "buildsphere.diagnosis/1",
+    "source_locations": [
+      {
+        "line": 1,
+        "path": "app/core.py"
+      }
+    ],
+    "supporting_evidence": [
+      {
+        "check_id": "lint",
+        "evidence_ids": [
+          "277dbaa4-98b5-41f1-bc73-329d44a30b0f",
+          "d8df2cac-dd1c-43a6-8494-f541f2b36eb7",
+          "6d664794-0a5c-4d55-b220-d01333c60152",
+          "f3eea8ee-9117-42d9-b303-18a342d54340"
+        ],
+        "finding_id": "4c97e4ec-90f2-44ca-b7eb-f7c008d6164a"
+      }
+    ],
+    "unknowns": []
+  },
+  "state": "AWAITING_APPROVAL"
+}

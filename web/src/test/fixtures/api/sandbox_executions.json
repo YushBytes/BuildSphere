@@ -1,0 +1,1458 @@
+{
+  "items": [
+    {
+      "approval_reasons": [
+        "command_outside_templates",
+        "initial_execution"
+      ],
+      "approval_source": "quality_plan:bc8aafba-4b19-4960-933a-678dc46495b4",
+      "approved": true,
+      "approved_by": null,
+      "attempts": 1,
+      "backend": "fake/1",
+      "cleanup_status": "done",
+      "collection": {
+        "dropped_outputs": [],
+        "inputs": {
+          "files": 6,
+          "revision_sha256": "34220eb1214d378588a14fb4d3fb2ba0cc558b07641f6469b95270cd7fde632b"
+        },
+        "stderr_bytes": 0,
+        "stdout_bytes": 12
+      },
+      "command": [
+        "python",
+        "-I",
+        "-c",
+        "import sys,zlib,base64;exec(compile(zlib.decompress(base64.b64decode(''.join(sys.argv[3:]))),sys.argv[1],'exec'))",
+        "bsq/lint.ruff@1",
+        "{\"mode\":\"lint\",\"timeout\":270}",
+        "eNrNVVtv2zYUftevIPgkdZaSFkUxGPBDunnAgKwr1rQvhmHQFB0zkUiNpOIYRf77vkPKtzoBsrfqwea58Fy/c5jptrMusPTX6GXVB92M2J23ZsSsHzG/ThzfLztnpfLE2+In6FZlOFW1NWGxcTqoxXIblLS1YhN243qVXV99nF6DIDXhbh9mb+fZ56t/rv76Aib5qBorap/v5e/mRfb31xtI+cXGunvfCakubB8u/u1Fo8OWZ9ZXrbhXtXY+h+qIqUftw8LeT8hlkf129RnXP7xnb9jby3fvs6xWK6ZaHfLaymKcMXw4zfhaOIN0+BzqMdAo2uiwZrZTJoejToR1dWe1SZ64U1SmiiLnBegNh3uDjLW5nfA+rMpfecGEZ6t1ckRfzLPu244CGEFUpJiC0E1eiyCGoPSKaa+ND8JIFQUjRgX1xcEWcREu/VV1LHU+uE3RNSgXL6K6U6F3JqrOShRlPE9u1+JB5a2t+0YNhoPbHjwM104BUa20qRe+U3J3E6EyYwP7ZI2Kd9WjVF1g+Z/x4tQ560bsm2h6Fc/FmYc/RONVCsn1Jqf2J1Ch24M2SuGCqpEw8avWwqM1WubFedwdwWyP0epgUooO/tQCZrs+RJDs/UyGf0A6oIeTIwO/T799+np9XRwndyS+SRenj512iBAth85ZjlQdAqisYB/qzDq25HzPUs7tWdqEPP8xT1builBEPF9enjS3q9KBgDAClbwMJxj/H1ZjIzqnvMKNN0a0e9wNvmaGrRAroGFYFBNgdzMSZ9DnpgDI1CPNf9ob1Wat5Trnrl+tgEvZUjNn0JjTbdJUQAHLZ7QBQMo+iGWDXHjZRkjTvagbYTvYSZeouEUGEVkFHIlOEcdp/86RY+g9HzMerG0WvREPGDmyT6aJ",
+        "B9l3TsmQUrT99DQUWGi4+LL1QbXTR5hDiR6U89oaZEDoIq+/sBkvy4HP5yP2AWrSmpW+hdaumtFyFWzbkN/qhOq2QNSdkiFxYj5pQ844Rk3RdsIybNBHnpJLvY5tjh1u/Q8BybWS92S7LBPmS/StFYFYcXNFkbGlFFBNFDSkKoHKpq8jq0I2ezQ/++2iHEaIz4vnlkl8XU52/X4MZnN+Ml2HZfGMgcOeOevt4J9AEt+eAQoJJNwJ83K3Idg1b5z28UDioSowQ053efF0XIjUlPHQEdwH8sNCJmZqDa97JwKMLFoKsPX7hwNUOoAjNzVIzM+tCjjnxYmXNL4LCmkXGWh6chK6ojM6AK6U5yuhcQBCWR7B5BVYeKndP0s7Dpm9riFpMk4KTO/O6OXSH3s9b8J/eWXjKQ=="
+      ],
+      "completed_at": "2026-12-05T15:41:55.600370",
+      "created_at": "2026-12-05T15:41:54.866881",
+      "duration_ms": 5,
+      "exit_code": 0,
+      "failure_code": null,
+      "failure_message": null,
+      "id": "9fbda6c6-11ca-414c-ae40-5b132b637ae2",
+      "image": "python@sha256:aa943ce411423c7582288f18707ff66eddcbaeb510502d747a72aeb34f30d159",
+      "limits": {
+        "cpu_millicores": 1000,
+        "disk_mib": 512,
+        "max_output_bytes": 52428800,
+        "max_processes": 256,
+        "memory_mib": 1024,
+        "wall_clock_seconds": 300
+      },
+      "network": {
+        "egress_allowlist": [],
+        "mode": "none"
+      },
+      "output_artifact_ids": [
+        "a54fbbad-1658-4791-9fa0-a148ab043689"
+      ],
+      "purpose": "lint",
+      "requires_approval": true,
+      "resources": {
+        "limits": {
+          "cpu_millicores": 1000,
+          "max_processes": 256,
+          "memory_mib": 1024
+        },
+        "reconciled_previous_attempt": false,
+        "runtime": "fake"
+      },
+      "run_id": "6856ee64-92b4-4b37-8938-789519391c09",
+      "runtime_profile": "fake",
+      "spec_sha256": "e0048ce8958cf632c301f61ecc30c2ea8a0137ec537a5ec384c518a4658d9221",
+      "started_at": "2026-12-05T15:41:55.594862",
+      "status": "completed",
+      "stderr_artifact_id": "2245f1f1-03f2-4972-890e-683614874674",
+      "stdout_artifact_id": "fa77bedb-4d42-4a44-9350-45ceb32f1570",
+      "tasks": [
+        {
+          "attempt_count": 0,
+          "completed_at": "2026-12-05T15:41:54.467200",
+          "deadline_at": null,
+          "error_code": null,
+          "error_message": "Approved (quality_plan:bc8aafba-4b19-4960-933a-678dc46495b4).",
+          "id": "65932f05-e8e1-4174-a17e-70aee25172aa",
+          "key": "approval",
+          "lease_expires_at": null,
+          "lease_owner": null,
+          "max_attempts": 3,
+          "next_attempt_at": null,
+          "started_at": null,
+          "status": "succeeded",
+          "task_type": "sandbox.approval",
+          "task_version": 1
+        },
+        {
+          "attempt_count": 1,
+          "completed_at": "2026-12-05T15:41:54.467200",
+          "deadline_at": "2026-12-05T16:11:54.467200",
+          "error_code": null,
+          "error_message": null,
+          "id": "9549c360-621a-43d9-8a28-1ab9ecc2eb0b",
+          "key": "cleanup",
+          "lease_expires_at": null,
+          "lease_owner": null,
+          "max_attempts": 5,
+          "next_attempt_at": null,
+          "started_at": "2026-12-05T15:41:54.467200",
+          "status": "succeeded",
+          "task_type": "sandbox.cleanup",
+          "task_version": 1
+        },
+        {
+          "attempt_count": 1,
+          "completed_at": "2026-12-05T15:41:54.467200",
+          "deadline_at": "2026-12-05T15:56:54.467200",
+          "error_code": null,
+          "error_message": null,
+          "id": "48aaf8b5-0bfc-468d-b5ca-b93d6e612b79",
+          "key": "collect",
+          "lease_expires_at": null,
+          "lease_owner": null,
+          "max_attempts": 3,
+          "next_attempt_at": null,
+          "started_at": "2026-12-05T15:41:54.467200",
+          "status": "succeeded",
+          "task_type": "sandbox.collect",
+          "task_version": 1
+        },
+        {
+          "attempt_count": 1,
+          "completed_at": "2026-12-05T15:41:54.467200",
+          "deadline_at": "2026-12-05T19:41:54.467200",
+          "error_code": null,
+          "error_message": null,
+          "id": "81afecaf-174a-40c9-86d7-717ec035d7e3",
+          "key": "execute",
+          "lease_expires_at": null,
+          "lease_owner": null,
+          "max_attempts": 3,
+          "next_attempt_at": null,
+          "started_at": "2026-12-05T15:41:54.467200",
+          "status": "succeeded",
+          "task_type": "sandbox.execute",
+          "task_version": 1
+        },
+        {
+          "attempt_count": 1,
+          "completed_at": "2026-12-05T15:41:54.467200",
+          "deadline_at": "2026-12-05T15:56:54.852102",
+          "error_code": null,
+          "error_message": null,
+          "id": "79909929-6d33-4264-b5cb-b65fa81b861b",
+          "key": "prepare",
+          "lease_expires_at": null,
+          "lease_owner": null,
+          "max_attempts": 3,
+          "next_attempt_at": null,
+          "started_at": "2026-12-05T15:41:54.467200",
+          "status": "succeeded",
+          "task_type": "sandbox.prepare",
+          "task_version": 1
+        }
+      ],
+      "workspace_id": "c8889d21-6cce-44a1-bb5a-0c4f9a28cf4c",
+      "workspace_revision_sha256": "34220eb1214d378588a14fb4d3fb2ba0cc558b07641f6469b95270cd7fde632b"
+    },
+    {
+      "approval_reasons": [
+        "command_outside_templates",
+        "initial_execution"
+      ],
+      "approval_source": "quality_plan:bc8aafba-4b19-4960-933a-678dc46495b4",
+      "approved": true,
+      "approved_by": null,
+      "attempts": 1,
+      "backend": "fake/1",
+      "cleanup_status": "done",
+      "collection": {
+        "dropped_outputs": [],
+        "inputs": {
+          "files": 6,
+          "revision_sha256": "34220eb1214d378588a14fb4d3fb2ba0cc558b07641f6469b95270cd7fde632b"
+        },
+        "stderr_bytes": 0,
+        "stdout_bytes": 12
+      },
+      "command": [
+        "python",
+        "-I",
+        "-c",
+        "import sys,zlib,base64;exec(compile(zlib.decompress(base64.b64decode(''.join(sys.argv[3:]))),sys.argv[1],'exec'))",
+        "bsq/format.ruff@1",
+        "{\"mode\":\"format\",\"timeout\":270}",
+        "eNrNVVtv2zYUftevIPgkdZaSFkUxGPBDunnAgKwr1rQvhmHQFB0zkUiNpOIYRf77vkPKtzoBsrfqwea58Fy/c5jptrMusPTX6GXVB92M2J23ZsSsHzG/ThzfLztnpfLE2+In6FZlOFW1NWGxcTqoxXIblLS1YhN243qVXV99nF6DIDXhbh9mb+fZ56t/rv76Aib5qBorap/v5e/mRfb31xtI+cXGunvfCakubB8u/u1Fo8OWZ9ZXrbhXtXY+h+qIqUftw8LeT8hlkf129RnXP7xnb9jby3fvs6xWK6ZaHfLaymKcMXw4zfhaOIN0+BzqMdAo2uiwZrZTJoejToR1dWe1SZ64U1SmiiLnBegNh3uDjLW5nfA+rMpfecGEZ6t1ckRfzLPu244CGEFUpJiC0E1eiyCGoPSKaa+ND8JIFQUjRgX1xcEWcREu/VV1LHU+uE3RNSgXL6K6U6F3JqrOShRlPE9u1+JB5a2t+0YNhoPbHjwM104BUa20qRe+U3J3E6EyYwP7ZI2Kd9WjVF1g+Z/x4tQ560bsm2h6Fc/FmYc/RONVCsn1Jqf2J1Ch24M2SuGCqpEw8avWwqM1WubFedwdwWyP0epgUooO/tQCZrs+RJDs/UyGf0A6oIeTIwO/T799+np9XRwndyS+SRenj512iBAth85ZjlQdAqisYB/qzDq25HzPUs7tWdqEPP8xT1builBEPF9enjS3q9KBgDAClbwMJxj/H1ZjIzqnvMKNN0a0e9wNvmaGrRAroGFYFBNgdzMSZ9DnpgDI1CPNf9ob1Wat5Trnrl+tgEvZUjNn0JjTbdJUQAHLZ7QBQMo+iGWDXHjZRkjTvagbYTvYSZeouEUGEVkFHIlOEcdp/86RY+g9HzMerG0WvREPGDmyT6aJ",
+        "B9l3TsmQUrT99DQUWGi4+LL1QbXTR5hDiR6U89oaZEDoIq+/sBkvy4HP5yP2AWrSmpW+hdaumtFyFWzbkN/qhOq2QNSdkiFxYj5pQ844Rk3RdsIybNBHnpJLvY5tjh1u/Q8BybWS92S7LBPmS/StFYFYcXNFkbGlFFBNFDSkKoHKpq8jq0I2ezQ/++2iHEaIz4vnlkl8XU52/X4MZnN+Ml2HZfGMgcOeOevt4J9AEt+eAQoJJNwJ83K3Idg1b5z28UDioSowQ053efF0XIjUlPHQEdwH8sNCJmZqDa97JwKMLFoKsPX7hwNUOoAjNzVIzM+tCjjnxYmXNL4LCmkXGWh6chK6ojM6AK6U5yuhcQBCWR7B5BVYeKndP0s7Dpm9riFpMk4KTO/O6OXSH3s9b8J/eWXjKQ=="
+      ],
+      "completed_at": "2026-12-05T15:41:55.395094",
+      "created_at": "2026-12-05T15:41:54.840784",
+      "duration_ms": 4,
+      "exit_code": 0,
+      "failure_code": null,
+      "failure_message": null,
+      "id": "367d4fc5-769a-42bd-b43f-a334441d3b2f",
+      "image": "python@sha256:aa943ce411423c7582288f18707ff66eddcbaeb510502d747a72aeb34f30d159",
+      "limits": {
+        "cpu_millicores": 1000,
+        "disk_mib": 512,
+        "max_output_bytes": 52428800,
+        "max_processes": 256,
+        "memory_mib": 1024,
+        "wall_clock_seconds": 300
+      },
+      "network": {
+        "egress_allowlist": [],
+        "mode": "none"
+      },
+      "output_artifact_ids": [
+        "246c9b4d-d5be-46b6-96b9-1e0e3933f8cf"
+      ],
+      "purpose": "lint",
+      "requires_approval": true,
+      "resources": {
+        "limits": {
+          "cpu_millicores": 1000,
+          "max_processes": 256,
+          "memory_mib": 1024
+        },
+        "reconciled_previous_attempt": false,
+        "runtime": "fake"
+      },
+      "run_id": "92fe5b85-9bd5-41eb-83cc-22ab3410ed40",
+      "runtime_profile": "fake",
+      "spec_sha256": "0692caab93f8366dd8116d2fbbad9c92cef42bdeb02713caf1c911add5a352b1",
+      "started_at": "2026-12-05T15:41:55.391082",
+      "status": "completed",
+      "stderr_artifact_id": "6dc262eb-b4b1-4188-ab83-10e9cc46d400",
+      "stdout_artifact_id": "da9c6932-ed05-4f17-bb29-c7a8f77eed76",
+      "tasks": [
+        {
+          "attempt_count": 0,
+          "completed_at": "2026-12-05T15:41:54.467200",
+          "deadline_at": null,
+          "error_code": null,
+          "error_message": "Approved (quality_plan:bc8aafba-4b19-4960-933a-678dc46495b4).",
+          "id": "e4f91d0f-601a-4e9e-9036-9e72adc01999",
+          "key": "approval",
+          "lease_expires_at": null,
+          "lease_owner": null,
+          "max_attempts": 3,
+          "next_attempt_at": null,
+          "started_at": null,
+          "status": "succeeded",
+          "task_type": "sandbox.approval",
+          "task_version": 1
+        },
+        {
+          "attempt_count": 1,
+          "completed_at": "2026-12-05T15:41:54.467200",
+          "deadline_at": "2026-12-05T16:11:54.467200",
+          "error_code": null,
+          "error_message": null,
+          "id": "fad1cf44-f6a9-4ab5-abc8-78da2b6a7b5c",
+          "key": "cleanup",
+          "lease_expires_at": null,
+          "lease_owner": null,
+          "max_attempts": 5,
+          "next_attempt_at": null,
+          "started_at": "2026-12-05T15:41:54.467200",
+          "status": "succeeded",
+          "task_type": "sandbox.cleanup",
+          "task_version": 1
+        },
+        {
+          "attempt_count": 1,
+          "completed_at": "2026-12-05T15:41:54.467200",
+          "deadline_at": "2026-12-05T15:56:54.467200",
+          "error_code": null,
+          "error_message": null,
+          "id": "6de4b222-154c-42d3-afa4-f0825279fb65",
+          "key": "collect",
+          "lease_expires_at": null,
+          "lease_owner": null,
+          "max_attempts": 3,
+          "next_attempt_at": null,
+          "started_at": "2026-12-05T15:41:54.467200",
+          "status": "succeeded",
+          "task_type": "sandbox.collect",
+          "task_version": 1
+        },
+        {
+          "attempt_count": 1,
+          "completed_at": "2026-12-05T15:41:54.467200",
+          "deadline_at": "2026-12-05T19:41:54.467200",
+          "error_code": null,
+          "error_message": null,
+          "id": "ac22842e-f5d9-46a4-ae59-632b9d20c4c5",
+          "key": "execute",
+          "lease_expires_at": null,
+          "lease_owner": null,
+          "max_attempts": 3,
+          "next_attempt_at": null,
+          "started_at": "2026-12-05T15:41:54.467200",
+          "status": "succeeded",
+          "task_type": "sandbox.execute",
+          "task_version": 1
+        },
+        {
+          "attempt_count": 1,
+          "completed_at": "2026-12-05T15:41:54.467200",
+          "deadline_at": "2026-12-05T15:56:54.826219",
+          "error_code": null,
+          "error_message": null,
+          "id": "9c3e3bf4-ebdc-4938-9664-ffb8e3fc43c9",
+          "key": "prepare",
+          "lease_expires_at": null,
+          "lease_owner": null,
+          "max_attempts": 3,
+          "next_attempt_at": null,
+          "started_at": "2026-12-05T15:41:54.467200",
+          "status": "succeeded",
+          "task_type": "sandbox.prepare",
+          "task_version": 1
+        }
+      ],
+      "workspace_id": "c8889d21-6cce-44a1-bb5a-0c4f9a28cf4c",
+      "workspace_revision_sha256": "34220eb1214d378588a14fb4d3fb2ba0cc558b07641f6469b95270cd7fde632b"
+    },
+    {
+      "approval_reasons": [
+        "command_outside_templates",
+        "initial_execution"
+      ],
+      "approval_source": "quality_plan:bc8aafba-4b19-4960-933a-678dc46495b4",
+      "approved": true,
+      "approved_by": null,
+      "attempts": 1,
+      "backend": "fake/1",
+      "cleanup_status": "done",
+      "collection": {
+        "dropped_outputs": [],
+        "inputs": {
+          "files": 6,
+          "revision_sha256": "34220eb1214d378588a14fb4d3fb2ba0cc558b07641f6469b95270cd7fde632b"
+        },
+        "stderr_bytes": 0,
+        "stdout_bytes": 12
+      },
+      "command": [
+        "python",
+        "-I",
+        "-c",
+        "import sys,zlib,base64;exec(compile(zlib.decompress(base64.b64decode(''.join(sys.argv[3:]))),sys.argv[1],'exec'))",
+        "bsq/tests.unittest@1",
+        "{\"start\":\".\",\"timeout\":270}",
+        "eNqVVttu3DYQfddXEHyigrXiBGlRuNgHt3WKAM4FsZOXxUKgJa7NWCJVkvIFRv69Z0hJu/LaQbIPK4k8c+HM4cxkuu2sCyw9Gn1R9EE3C/bNW7Ng1i+Yv0orvr/onK2Up7V7/AXdqgxvRW1NKG+dDqq8uA+qsrViS3buepWdHv91cooPgkl3ebN6tc4+HX8+fn+GRbJRNFbWXkz7r9d59vHLOXb5y1vrrn0nK/XS9uHlf71sdLjnmfVFK69VrZ0XgC6YutM+lPZ6SSbz7O/jTxD//Q17wV4dvn6TZbXaMNXqIGpb5UcZww9vK34lncFx+Brw6GjcutXhitlOGQFDnQxXxTerTbLEnaIwFeQ5z/F9y2He4MTaXC55HzYHf/CcSc82V8kQ/eI5677tyIEFtvLkU5C6EbUMcnBKb5j22vggTaXixoJRQH2+1UWrcJceRR1DLQazybsG4eJ5hDsVemcidHWAoBytk9kreaNEa+u+UYPi4O63FgaxOSGKjTZ16TtVjZJwlRkb2AdrVJRVd5XqAhPvouCJc9Yt2FfZ9Cq+53sW3srGq+SS642g9CdSIdsDGqFwQdU4MK0XrYVFa3Ql8n2/O6LZxNFiq7KSHeypEmq7PkSSTHaWwxOUDsjhckfBPydfP3w5Pc13D7ezfZ4ET+467eAhUg7M3hkpOkTQqoB+wJl17ILzaUk5Ny1pE4R4fE52MAYhj3w+PJwltyvSCxFhga9kZXiD8l/QGhPROeUVJF4Y2U68G2ytDNvAV1DDsLhNhB3vSLyDXpgcJBtLikVU9aWRKB7BgZcXsrpesN7oAE6HWDqiLCivXBCHVG+KSxWq21rkeVZJr6jWTBxYrRf7PMiqRnrPPivfN0GMyotz/KW18cbjdFEV7Qivmg2U",
+        "4XWHl7RYlOE5tkVI3ykn8mKrKeqYLJQON2SrHCfqQ2Vb4oBzS2LDjr3WXxJno1XwodRmY8tgSx8cyomI6YvqH1WGtNF3dAsV7hATA40433oao1fIDoWsFg9c1/woKis0gotaMTiG1clFjpx6eUlrcG118Aa8OFovJpXzH697J4O2pmw9JJ7jGfIpQ3BDUHgZ+H4S84mF37ehlHV91ld0157J1pCKHVxE/DlElDKRcsA7METVfKb7LYovqsIsWQjj0wZG8Bb2hJUNQLCS9ndNxfr3c4YS9IdmFEGesHJ2rbuZEackGs8zESPwDPaEJQ9QF08ERooBNz/ZHToCLucvBfOx0A9Pu/WBq0GObZLgPJ9fzLj/s6zZl3iOP1NmeT/JQFMU4kPlxD0Yeomgote3aPQOVXKsoVLjoo5NI2YZgqk8Fukhhq+zd/8en35+v9hRmY9I2UjXCrpraYpa8QHB17Fixk5HtVLb4iyWkXcfYQiFI/SehionDc9o5lKujEzysbBmUytFmpsy9pD4RpUljW9jaxnesZFa9LS1xSWh0Zv9Vp3sAzIr16dxdVZsMVICleBFrX1lb4BIR6dOIXgsxJSZguYxtJOgnFnuIoY1wpCpF0V3T9Bgu7JRN6opMUguSfyRezvhIfqrfCyIsQsq6oJjbUsC4930MLVaoxHOzhEHkqFLDZcIM5Vsmp24PB1meLCflGyYSHYZNc1MQ65HaszJg1Yfh+EHnpCo3emFAmRtg+8HTv0dL3xMEEUPofco94SHb8NX4TtM5SJfHa6/AxO7DhDxuTr6DQGbGgifxRWg2ffq6DVhf7atPB5fJiNpyitptqaORyP2SETiww0NpEgAGs3/RqQn2g=="
+      ],
+      "completed_at": "2026-12-05T15:41:55.194588",
+      "created_at": "2026-12-05T15:41:54.781659",
+      "duration_ms": 6,
+      "exit_code": 0,
+      "failure_code": null,
+      "failure_message": null,
+      "id": "a15ae307-e42a-4f97-a904-dd3da918909d",
+      "image": "python@sha256:aa943ce411423c7582288f18707ff66eddcbaeb510502d747a72aeb34f30d159",
+      "limits": {
+        "cpu_millicores": 1000,
+        "disk_mib": 512,
+        "max_output_bytes": 52428800,
+        "max_processes": 256,
+        "memory_mib": 1024,
+        "wall_clock_seconds": 300
+      },
+      "network": {
+        "egress_allowlist": [],
+        "mode": "none"
+      },
+      "output_artifact_ids": [
+        "ffb9f283-d3c9-4148-b728-1e6cc9f0f9f5"
+      ],
+      "purpose": "test",
+      "requires_approval": true,
+      "resources": {
+        "limits": {
+          "cpu_millicores": 1000,
+          "max_processes": 256,
+          "memory_mib": 1024
+        },
+        "reconciled_previous_attempt": false,
+        "runtime": "fake"
+      },
+      "run_id": "29713540-583f-495c-9609-0c7021a47779",
+      "runtime_profile": "fake",
+      "spec_sha256": "c1c37ccc00287b80fdd294899972213cbcfee7b9565c904917a64830239a7728",
+      "started_at": "2026-12-05T15:41:55.188092",
+      "status": "completed",
+      "stderr_artifact_id": "3725a520-2ca6-44ca-9550-21ac1723aa8b",
+      "stdout_artifact_id": "ed157ede-d56c-4846-878f-df618305a0a1",
+      "tasks": [
+        {
+          "attempt_count": 0,
+          "completed_at": "2026-12-05T15:41:54.467200",
+          "deadline_at": null,
+          "error_code": null,
+          "error_message": "Approved (quality_plan:bc8aafba-4b19-4960-933a-678dc46495b4).",
+          "id": "1b184f6b-57d3-435d-aa4a-1f0832d711a0",
+          "key": "approval",
+          "lease_expires_at": null,
+          "lease_owner": null,
+          "max_attempts": 3,
+          "next_attempt_at": null,
+          "started_at": null,
+          "status": "succeeded",
+          "task_type": "sandbox.approval",
+          "task_version": 1
+        },
+        {
+          "attempt_count": 1,
+          "completed_at": "2026-12-05T15:41:54.467200",
+          "deadline_at": "2026-12-05T16:11:54.467200",
+          "error_code": null,
+          "error_message": null,
+          "id": "42b1484c-6eb3-4083-9678-3b1b9dd5bff7",
+          "key": "cleanup",
+          "lease_expires_at": null,
+          "lease_owner": null,
+          "max_attempts": 5,
+          "next_attempt_at": null,
+          "started_at": "2026-12-05T15:41:54.467200",
+          "status": "succeeded",
+          "task_type": "sandbox.cleanup",
+          "task_version": 1
+        },
+        {
+          "attempt_count": 1,
+          "completed_at": "2026-12-05T15:41:54.467200",
+          "deadline_at": "2026-12-05T15:56:54.467200",
+          "error_code": null,
+          "error_message": null,
+          "id": "dd7ab754-956b-46d8-87c2-9a9ac15fe7c2",
+          "key": "collect",
+          "lease_expires_at": null,
+          "lease_owner": null,
+          "max_attempts": 3,
+          "next_attempt_at": null,
+          "started_at": "2026-12-05T15:41:54.467200",
+          "status": "succeeded",
+          "task_type": "sandbox.collect",
+          "task_version": 1
+        },
+        {
+          "attempt_count": 1,
+          "completed_at": "2026-12-05T15:41:54.467200",
+          "deadline_at": "2026-12-05T19:41:54.467200",
+          "error_code": null,
+          "error_message": null,
+          "id": "ac8ab197-18ce-4573-8407-081ef931516d",
+          "key": "execute",
+          "lease_expires_at": null,
+          "lease_owner": null,
+          "max_attempts": 3,
+          "next_attempt_at": null,
+          "started_at": "2026-12-05T15:41:54.467200",
+          "status": "succeeded",
+          "task_type": "sandbox.execute",
+          "task_version": 1
+        },
+        {
+          "attempt_count": 1,
+          "completed_at": "2026-12-05T15:41:54.467200",
+          "deadline_at": "2026-12-05T15:56:54.767698",
+          "error_code": null,
+          "error_message": null,
+          "id": "b7f6e2cc-e69f-4313-abb1-0af8e7f7880c",
+          "key": "prepare",
+          "lease_expires_at": null,
+          "lease_owner": null,
+          "max_attempts": 3,
+          "next_attempt_at": null,
+          "started_at": "2026-12-05T15:41:54.467200",
+          "status": "succeeded",
+          "task_type": "sandbox.prepare",
+          "task_version": 1
+        }
+      ],
+      "workspace_id": "c8889d21-6cce-44a1-bb5a-0c4f9a28cf4c",
+      "workspace_revision_sha256": "34220eb1214d378588a14fb4d3fb2ba0cc558b07641f6469b95270cd7fde632b"
+    },
+    {
+      "approval_reasons": [
+        "command_outside_templates",
+        "initial_execution"
+      ],
+      "approval_source": "quality_plan:bc8aafba-4b19-4960-933a-678dc46495b4",
+      "approved": true,
+      "approved_by": null,
+      "attempts": 1,
+      "backend": "fake/1",
+      "cleanup_status": "done",
+      "collection": {
+        "dropped_outputs": [],
+        "inputs": {
+          "files": 6,
+          "revision_sha256": "34220eb1214d378588a14fb4d3fb2ba0cc558b07641f6469b95270cd7fde632b"
+        },
+        "stderr_bytes": 0,
+        "stdout_bytes": 12
+      },
+      "command": [
+        "python",
+        "-I",
+        "-c",
+        "import sys,zlib,base64;exec(compile(zlib.decompress(base64.b64decode(''.join(sys.argv[3:]))),sys.argv[1],'exec'))",
+        "bsq/build.python@1",
+        "{\"timeout\":270}",
+        "eNqdVUtv4zYQvutXEOxF2iqKk26LwoUPaTcFFk23iybZi2EItDi2uZFIlqRsC8H+986Q8iMboGjrg0UOh9+8vhlmqrPGBZY+rVpWfVBtyT57o0tmfMn8Jkl8v7TONOBJNuBfUB1kuKqk0aHeORWgXg4BGiOBzdiD6yG7u/n59g43pCbceju/WmQfb/68+f0ehWSjao2QPj+eXy+K7I/HBzzllzvjnrwVDVyaPlz+1YtWhYFnxledeAKpnM9RtWSwVz7U5mlGJovsl5uPeP2Ht+wNu5pcv80yCSsGnQq5NE0xzRj+cDXnG+E0hsMXqB4djUc7FTbMWNA5GrIibKrPRulkiTugNFXkOS9wv+NoXmPESq9nvA+rix95wYRnq00yRL8Yp+w7Sw6UeFQkn4JQbS5FEKNTasWUV9oHoRuIByWjhPrihEVSdJc+lYypzkezybsW08WLqO4g9E5H1fkFJmW6SGY3Ygt5Z2Tfwggc3HCyMF57SYhqpbSsvYXmcBNdZdoE9sFoiHdh34ANLH8fL946Z1zJPom2h7guXln4VbQekkuu1zmVP5EKqz1qYypcAIkBk7zqDFo0WjV58dpvSzQ7crQ6QTbCoj2oEdb2IZLkaGc2fpHSAWs4OwN4d/vpw+PdXXEe3NnxQ7p4u7fKoYdYctR5FSNlhwjaVIiP6sw4tuT8KALnjiKlQ55/HSe7OCShiHyeTF4U11ZpQUQocZesjCsE/w+osRDWgQe88UaL7si70dZcsxX6itTQLB4TYQ89EnvQ57pAkt3/9p468JlXaxWIlxq9qxNvPO3r2g6NaDZQ17StgtnH7xb0lhaH7/hZ9qqVtJBoIyp2gx3qiMC/ZED0wnnUmF4HtDtflGyS/QN1KApnDKaJZgg2pGopGE3B",
+        "7ET7lPOKH+YEKsynNCC8IbhcxhxI0qYzSoGMfYCCGLfQaS+r6IGncRIBU91iBjF5pD9CRvNn7YGQBEBaFWh5QLADP1OiX4NzV+keTi2AlUBXX8ytFCiBFfNrHAGny5Stb2fs6ih60U4vRyHh0YBZvp5uJ8DOYiT5aoOcFDLH8Tjegj00WLb4TCi9AXwp0qhm7JvDNf8T07AFx0i5x5l3xB9b737QQezjKHnVbFEtsqASFt2V+TMn23x6cKFVGnBHXUdLbVCGDPZiTWIfXE5HnV8X8+l3k8niS/G1/fw0ykr2iERCTr+LAziNt//vVJoRZ+6EwQL5U1R1TYWra3QnPmDPHEkVeo9K3AlNvRCMaXH7zEmT5HYIG6MvxrymdnJe4YM1jc/wuKu8xec0L+YYbDk6TZpSNYFgVvg4geTExhQFAxzXCC+8h9iNkbeoGplEZY5qlOW4mE+/x0QeoWXvREC7dUcq/3YqYeB/A6HWsco="
+      ],
+      "completed_at": "2026-12-05T15:41:55.001127",
+      "created_at": "2026-12-05T15:41:54.725286",
+      "duration_ms": 4,
+      "exit_code": 0,
+      "failure_code": null,
+      "failure_message": null,
+      "id": "9069a5c3-cd78-450d-9ff5-431d341ab564",
+      "image": "python@sha256:aa943ce411423c7582288f18707ff66eddcbaeb510502d747a72aeb34f30d159",
+      "limits": {
+        "cpu_millicores": 1000,
+        "disk_mib": 512,
+        "max_output_bytes": 52428800,
+        "max_processes": 256,
+        "memory_mib": 1024,
+        "wall_clock_seconds": 300
+      },
+      "network": {
+        "egress_allowlist": [],
+        "mode": "none"
+      },
+      "output_artifact_ids": [
+        "3494b189-a8e4-4062-b497-a14ed17100c2"
+      ],
+      "purpose": "build",
+      "requires_approval": true,
+      "resources": {
+        "limits": {
+          "cpu_millicores": 1000,
+          "max_processes": 256,
+          "memory_mib": 1024
+        },
+        "reconciled_previous_attempt": false,
+        "runtime": "fake"
+      },
+      "run_id": "87dc503a-30c1-48fa-a281-e84822f07442",
+      "runtime_profile": "fake",
+      "spec_sha256": "9d0b347ef42bdd90359f8d26bec3edb6506623073cab3b090e28cca5f7cab75d",
+      "started_at": "2026-12-05T15:41:54.996952",
+      "status": "completed",
+      "stderr_artifact_id": "a6509d6e-d33d-4dab-8839-bd83a3e400b3",
+      "stdout_artifact_id": "962def54-3568-443f-b03d-85998083c0cf",
+      "tasks": [
+        {
+          "attempt_count": 0,
+          "completed_at": "2026-12-05T15:41:54.467200",
+          "deadline_at": null,
+          "error_code": null,
+          "error_message": "Approved (quality_plan:bc8aafba-4b19-4960-933a-678dc46495b4).",
+          "id": "7c2eb6e4-5d59-4d17-984b-b9889427edbf",
+          "key": "approval",
+          "lease_expires_at": null,
+          "lease_owner": null,
+          "max_attempts": 3,
+          "next_attempt_at": null,
+          "started_at": null,
+          "status": "succeeded",
+          "task_type": "sandbox.approval",
+          "task_version": 1
+        },
+        {
+          "attempt_count": 1,
+          "completed_at": "2026-12-05T15:41:54.467200",
+          "deadline_at": "2026-12-05T16:11:54.467200",
+          "error_code": null,
+          "error_message": null,
+          "id": "b4929a1d-697c-4219-80ad-e59f626c7956",
+          "key": "cleanup",
+          "lease_expires_at": null,
+          "lease_owner": null,
+          "max_attempts": 5,
+          "next_attempt_at": null,
+          "started_at": "2026-12-05T15:41:54.467200",
+          "status": "succeeded",
+          "task_type": "sandbox.cleanup",
+          "task_version": 1
+        },
+        {
+          "attempt_count": 1,
+          "completed_at": "2026-12-05T15:41:54.467200",
+          "deadline_at": "2026-12-05T15:56:54.467200",
+          "error_code": null,
+          "error_message": null,
+          "id": "a89aab4f-6839-4d7e-ba8e-d429b73ed093",
+          "key": "collect",
+          "lease_expires_at": null,
+          "lease_owner": null,
+          "max_attempts": 3,
+          "next_attempt_at": null,
+          "started_at": "2026-12-05T15:41:54.467200",
+          "status": "succeeded",
+          "task_type": "sandbox.collect",
+          "task_version": 1
+        },
+        {
+          "attempt_count": 1,
+          "completed_at": "2026-12-05T15:41:54.467200",
+          "deadline_at": "2026-12-05T19:41:54.467200",
+          "error_code": null,
+          "error_message": null,
+          "id": "90c8ec56-b3a5-40d8-a951-da952976c776",
+          "key": "execute",
+          "lease_expires_at": null,
+          "lease_owner": null,
+          "max_attempts": 3,
+          "next_attempt_at": null,
+          "started_at": "2026-12-05T15:41:54.467200",
+          "status": "succeeded",
+          "task_type": "sandbox.execute",
+          "task_version": 1
+        },
+        {
+          "attempt_count": 1,
+          "completed_at": "2026-12-05T15:41:54.467200",
+          "deadline_at": "2026-12-05T15:56:54.711262",
+          "error_code": null,
+          "error_message": null,
+          "id": "92e6c3a4-8b8d-4acf-82cd-df5ff88c06e3",
+          "key": "prepare",
+          "lease_expires_at": null,
+          "lease_owner": null,
+          "max_attempts": 3,
+          "next_attempt_at": null,
+          "started_at": "2026-12-05T15:41:54.467200",
+          "status": "succeeded",
+          "task_type": "sandbox.prepare",
+          "task_version": 1
+        }
+      ],
+      "workspace_id": "c8889d21-6cce-44a1-bb5a-0c4f9a28cf4c",
+      "workspace_revision_sha256": "34220eb1214d378588a14fb4d3fb2ba0cc558b07641f6469b95270cd7fde632b"
+    },
+    {
+      "approval_reasons": [
+        "command_outside_templates",
+        "initial_execution"
+      ],
+      "approval_source": "delivery:e0d9f03f-3b6b-4135-a651-2746c0fa5e6e:ae941a736bdd56f4",
+      "approved": true,
+      "approved_by": null,
+      "attempts": 1,
+      "backend": "fake/1",
+      "cleanup_status": "done",
+      "collection": {
+        "dropped_outputs": [],
+        "inputs": {
+          "files": 5,
+          "revision_sha256": "acf4330d7d0388640010e2e10695a80a25118d77c674a5a8a83d8636efdbb041"
+        },
+        "stderr_bytes": 0,
+        "stdout_bytes": 10
+      },
+      "command": [
+        "python",
+        "-I",
+        "-c",
+        "import sys,zlib,base64;exec(compile(zlib.decompress(base64.b64decode(''.join(sys.argv[3:]))),sys.argv[1],'exec'))",
+        "bsq/delivery.build@1",
+        "{\"v\": 1}",
+        "eNqdVlFP5DYQft9fYeWhStQQ4HRcW6StdFWPEw8tEnB9WaHImzgbs0kc2Q7LUvHf+43t7G5YdK2K4M6Jx9/MfN/MOLNSVKzla5FzXdTyScSVbIRJLmcMP1EUucdLZpS2omSNNJapisU9t3XKllsrTMrEsygGy5eNSDL2u7BCt7KDpSyY5TpbvXjDDHAOVrY94NjqRfaMG5avXlImlVtKldIZ8uqebeVOaL5hc9rNfiOk65s4ce830tZklKledC50tXycwzplrSrFPNpEKauUbrmdk9m3u/vPt/nVze0fn+8TcgBfPlX6gSHziZXc8sO8mOyYZ2Jn7BLpKkVxAfme62s8OWKSI6PMyBeR+mVrZTuuB1mG1UqWQGqQBflOUnbmf4+hho63Arb+WHgIzE4MiQFsnamfLi6YrA7TEY0R2Pj08ePkGKnFy5IyjQkinVDuAvO5qcF+R4/VS/YV2l4RDGFRjPMo2mmyJFGCVkDCe6JkjnQL1fZaGNOIJ9HMf3ESrV72pAN5o6UVMSTOVsI+8WYQcQhKCzvojmI72JrNQrXV3NSNXKbs0aguZQp1ayyHc7M1s5tv90Ti6Ubptel5IU6BcrocZFNGM2Uy6pBSahPDkOoCxZ2r9fxeDyKZ3d7c0GmYkfiZFryhRYwXiKPYlBSgqx4c1Vpp/K9FNRhBki8e0vA3o/qDl1CCUhNvxlPlllSFAN3wZh2TUyrtplGbRnZrM7/iEDU07nh4cfkAF75549IVeEko4z6VRck6ZellHKEKLbSJ8rzfFryoRZ5HgdzdURoB8Xg+2UsDpJEBaSiieHx8VLKL93klybSJAhUZ79HDZbynccfiuygpIwoS9iOLMJ62LbkEobAQhVV6G027cIwYuK3CmCv3abkWQmaBph3d",
+        "B3FWQ9McSDyNhYz3zhD3pBh8FgQQIsa7vkGJUWZG9KD79CBWY/3phorTHUsOKSapaCe7y6/vbr98jY3NUIvUWN+nlcJyVBECx+5qaLh2tfWGqUJ1VnaDOHTrvXTEMfuVnf83TzXXdGN0639z4KaGn+COpkgvI9f6VT31RBMI9FSuycp4wgzcZnBvCAyV3KMApoet3k5f+FjansaUH/jAgHeak+iCEmHmsqsFBk7o9MOT4rkQvWXx3baz/PkL9XXK/qKh49Yuftgcu/QjYGTr74jqA2x536BL4AFzg1urYwCEl51CSH+qTiQUIUFQ2XuTZHH54ezs4XUfoJs2o4vYQfsMl0o1BzXDfsAtcH5+nowTKqMmALHhawBkv/NxMNsLRoMTYp8aNehCZP66pxGyeSMhNPOTO0Als5Z3shKu3hcLtEEY0Jmp+YeLT2jQrBbPpVzBJEbS7mpMHvwljXRwN+1u5Yd3IhrhM5r3LiL8I7pClbJbzaPBVic/T0Mkw6wc2h6iOFgwPKK8YtbiXldrREsd5EVkvPPTM7TAO2Gg2cHo/wuCGn2gKCLN3Wl0VIfb0Q08yKtXT4tzXB2RWuOVWlNlFApbVrR0qt/amty+LcGIaysrXlgY7eovcrfdsZBeDtfOE31GHScqHRX7xC19BOXuUxBwpOeIATdr2ZX7mE98GCfBIHo9zmFUqAkffoZQQjvnXh7s+sXi8uKMeAoyuW5zK79xhB2I8zQ/CW0kRDF9I5HjAo3mi+EfGDhl3g=="
+      ],
+      "completed_at": "2026-12-05T15:41:53.530860",
+      "created_at": "2026-12-05T15:41:53.429463",
+      "duration_ms": 5,
+      "exit_code": 0,
+      "failure_code": null,
+      "failure_message": null,
+      "id": "14307632-a24f-429b-b991-eafd66a6a76e",
+      "image": "python@sha256:aa943ce411423c7582288f18707ff66eddcbaeb510502d747a72aeb34f30d159",
+      "limits": {
+        "cpu_millicores": 1000,
+        "disk_mib": 512,
+        "max_output_bytes": 52428800,
+        "max_processes": 64,
+        "memory_mib": 1024,
+        "wall_clock_seconds": 600
+      },
+      "network": {
+        "egress_allowlist": [],
+        "mode": "none"
+      },
+      "output_artifact_ids": [
+        "c030618a-91b9-4b2c-b489-f298a996d296",
+        "f2175a4a-81e2-40e9-9e2b-0842fc425df5",
+        "9d7173e1-247f-43a3-937e-b41e46b671de"
+      ],
+      "purpose": "build",
+      "requires_approval": true,
+      "resources": {
+        "limits": {
+          "cpu_millicores": 1000,
+          "max_processes": 64,
+          "memory_mib": 1024
+        },
+        "reconciled_previous_attempt": false,
+        "runtime": "fake"
+      },
+      "run_id": "0b5b9098-1928-4fa3-b26c-11b24929aa26",
+      "runtime_profile": "fake",
+      "spec_sha256": "a91c52de37d89b39e5e4403f7be215a49c40376a6b904c8bb92f6a73e55df7ad",
+      "started_at": "2026-12-05T15:41:53.525411",
+      "status": "completed",
+      "stderr_artifact_id": "166b133d-ad8e-4f8f-b797-1dc05fa2f74b",
+      "stdout_artifact_id": "1bbc5a66-9f29-4e93-adc8-9e9716e869f5",
+      "tasks": [
+        {
+          "attempt_count": 0,
+          "completed_at": "2026-12-05T15:41:53.340769",
+          "deadline_at": null,
+          "error_code": null,
+          "error_message": "Approved (delivery:e0d9f03f-3b6b-4135-a651-2746c0fa5e6e:ae941a736bdd56f4).",
+          "id": "55e2a0de-8d07-4eca-ac98-699f8791a660",
+          "key": "approval",
+          "lease_expires_at": null,
+          "lease_owner": null,
+          "max_attempts": 3,
+          "next_attempt_at": null,
+          "started_at": null,
+          "status": "succeeded",
+          "task_type": "sandbox.approval",
+          "task_version": 1
+        },
+        {
+          "attempt_count": 1,
+          "completed_at": "2026-12-05T15:41:53.340769",
+          "deadline_at": "2026-12-05T16:11:53.340769",
+          "error_code": null,
+          "error_message": null,
+          "id": "801aae89-f404-4315-a4c0-ccf6f49fa8fa",
+          "key": "cleanup",
+          "lease_expires_at": null,
+          "lease_owner": null,
+          "max_attempts": 5,
+          "next_attempt_at": null,
+          "started_at": "2026-12-05T15:41:53.340769",
+          "status": "succeeded",
+          "task_type": "sandbox.cleanup",
+          "task_version": 1
+        },
+        {
+          "attempt_count": 1,
+          "completed_at": "2026-12-05T15:41:53.340769",
+          "deadline_at": "2026-12-05T15:56:53.340769",
+          "error_code": null,
+          "error_message": null,
+          "id": "809efeed-d64a-4c94-8144-922acfac8a71",
+          "key": "collect",
+          "lease_expires_at": null,
+          "lease_owner": null,
+          "max_attempts": 3,
+          "next_attempt_at": null,
+          "started_at": "2026-12-05T15:41:53.340769",
+          "status": "succeeded",
+          "task_type": "sandbox.collect",
+          "task_version": 1
+        },
+        {
+          "attempt_count": 1,
+          "completed_at": "2026-12-05T15:41:53.340769",
+          "deadline_at": "2026-12-05T19:41:53.340769",
+          "error_code": null,
+          "error_message": null,
+          "id": "f294d3ad-f059-45d0-8413-198533538ad0",
+          "key": "execute",
+          "lease_expires_at": null,
+          "lease_owner": null,
+          "max_attempts": 3,
+          "next_attempt_at": null,
+          "started_at": "2026-12-05T15:41:53.340769",
+          "status": "succeeded",
+          "task_type": "sandbox.execute",
+          "task_version": 1
+        },
+        {
+          "attempt_count": 1,
+          "completed_at": "2026-12-05T15:41:53.340769",
+          "deadline_at": "2026-12-05T15:56:53.416444",
+          "error_code": null,
+          "error_message": null,
+          "id": "cecf6928-0ea0-47eb-85a1-e3893f8d34a9",
+          "key": "prepare",
+          "lease_expires_at": null,
+          "lease_owner": null,
+          "max_attempts": 3,
+          "next_attempt_at": null,
+          "started_at": "2026-12-05T15:41:53.340769",
+          "status": "succeeded",
+          "task_type": "sandbox.prepare",
+          "task_version": 1
+        }
+      ],
+      "workspace_id": "decef9ec-6833-4b38-af7f-07065bf01f6d",
+      "workspace_revision_sha256": "acf4330d7d0388640010e2e10695a80a25118d77c674a5a8a83d8636efdbb041"
+    },
+    {
+      "approval_reasons": [
+        "command_outside_templates",
+        "initial_execution"
+      ],
+      "approval_source": "quality_plan:7f9373cf-b80c-400a-b77e-a30f7339fd8b",
+      "approved": true,
+      "approved_by": null,
+      "attempts": 1,
+      "backend": "fake/1",
+      "cleanup_status": "done",
+      "collection": {
+        "dropped_outputs": [],
+        "inputs": {
+          "files": 5,
+          "revision_sha256": "acf4330d7d0388640010e2e10695a80a25118d77c674a5a8a83d8636efdbb041"
+        },
+        "stderr_bytes": 0,
+        "stdout_bytes": 12
+      },
+      "command": [
+        "python",
+        "-I",
+        "-c",
+        "import sys,zlib,base64;exec(compile(zlib.decompress(base64.b64decode(''.join(sys.argv[3:]))),sys.argv[1],'exec'))",
+        "bsq/lint.ruff@1",
+        "{\"mode\":\"lint\",\"timeout\":270}",
+        "eNrNVVtv2zYUftevIPgkdZaSFkUxGPBDunnAgKwr1rQvhmHQFB0zkUiNpOIYRf77vkPKtzoBsrfqwea58Fy/c5jptrMusPTX6GXVB92M2J23ZsSsHzG/ThzfLztnpfLE2+In6FZlOFW1NWGxcTqoxXIblLS1YhN243qVXV99nF6DIDXhbh9mb+fZ56t/rv76Aib5qBorap/v5e/mRfb31xtI+cXGunvfCakubB8u/u1Fo8OWZ9ZXrbhXtXY+h+qIqUftw8LeT8hlkf129RnXP7xnb9jby3fvs6xWK6ZaHfLaymKcMXw4zfhaOIN0+BzqMdAo2uiwZrZTJoejToR1dWe1SZ64U1SmiiLnBegNh3uDjLW5nfA+rMpfecGEZ6t1ckRfzLPu244CGEFUpJiC0E1eiyCGoPSKaa+ND8JIFQUjRgX1xcEWcREu/VV1LHU+uE3RNSgXL6K6U6F3JqrOShRlPE9u1+JB5a2t+0YNhoPbHjwM104BUa20qRe+U3J3E6EyYwP7ZI2Kd9WjVF1g+Z/x4tQ560bsm2h6Fc/FmYc/RONVCsn1Jqf2J1Ch24M2SuGCqpEw8avWwqM1WubFedwdwWyP0epgUooO/tQCZrs+RJDs/UyGf0A6oIeTIwO/T799+np9XRwndyS+SRenj512iBAth85ZjlQdAqisYB/qzDq25HzPUs7tWdqEPP8xT1builBEPF9enjS3q9KBgDAClbwMJxj/H1ZjIzqnvMKNN0a0e9wNvmaGrRAroGFYFBNgdzMSZ9DnpgDI1CPNf9ob1Wat5Trnrl+tgEvZUjNn0JjTbdJUQAHLZ7QBQMo+iGWDXHjZRkjTvagbYTvYSZeouEUGEVkFHIlOEcdp/86RY+g9HzMerG0WvREPGDmyT6aJ",
+        "B9l3TsmQUrT99DQUWGi4+LL1QbXTR5hDiR6U89oaZEDoIq+/sBkvy4HP5yP2AWrSmpW+hdaumtFyFWzbkN/qhOq2QNSdkiFxYj5pQ844Rk3RdsIybNBHnpJLvY5tjh1u/Q8BybWS92S7LBPmS/StFYFYcXNFkbGlFFBNFDSkKoHKpq8jq0I2ezQ/++2iHEaIz4vnlkl8XU52/X4MZnN+Ml2HZfGMgcOeOevt4J9AEt+eAQoJJNwJ83K3Idg1b5z28UDioSowQ053efF0XIjUlPHQEdwH8sNCJmZqDa97JwKMLFoKsPX7hwNUOoAjNzVIzM+tCjjnxYmXNL4LCmkXGWh6chK6ojM6AK6U5yuhcQBCWR7B5BVYeKndP0s7Dpm9riFpMk4KTO/O6OXSH3s9b8J/eWXjKQ=="
+      ],
+      "completed_at": "2026-12-05T15:41:52.174144",
+      "created_at": "2026-12-05T15:41:51.435992",
+      "duration_ms": 4,
+      "exit_code": 0,
+      "failure_code": null,
+      "failure_message": null,
+      "id": "c8327468-cfc9-4ec9-8057-ab442093ddde",
+      "image": "python@sha256:aa943ce411423c7582288f18707ff66eddcbaeb510502d747a72aeb34f30d159",
+      "limits": {
+        "cpu_millicores": 1000,
+        "disk_mib": 512,
+        "max_output_bytes": 52428800,
+        "max_processes": 256,
+        "memory_mib": 1024,
+        "wall_clock_seconds": 300
+      },
+      "network": {
+        "egress_allowlist": [],
+        "mode": "none"
+      },
+      "output_artifact_ids": [
+        "799a79f2-366c-45c6-ac1d-da2ec5817e5e"
+      ],
+      "purpose": "lint",
+      "requires_approval": true,
+      "resources": {
+        "limits": {
+          "cpu_millicores": 1000,
+          "max_processes": 256,
+          "memory_mib": 1024
+        },
+        "reconciled_previous_attempt": false,
+        "runtime": "fake"
+      },
+      "run_id": "fb53c329-d15b-4eb1-95f4-c2f0ffe96724",
+      "runtime_profile": "fake",
+      "spec_sha256": "8e62baabd82784bc9e964c0bbec80fe6f369418da6f9d1771ec8506c7d7987a0",
+      "started_at": "2026-12-05T15:41:52.169564",
+      "status": "completed",
+      "stderr_artifact_id": "ad38b344-fa4a-40d7-a7b6-466c7b017cdf",
+      "stdout_artifact_id": "49c80600-3360-4f14-ba6d-ef3b6b043e1c",
+      "tasks": [
+        {
+          "attempt_count": 0,
+          "completed_at": "2026-12-05T15:41:51.075170",
+          "deadline_at": null,
+          "error_code": null,
+          "error_message": "Approved (quality_plan:7f9373cf-b80c-400a-b77e-a30f7339fd8b).",
+          "id": "c8e61175-37f1-4183-81df-1d145d84b47e",
+          "key": "approval",
+          "lease_expires_at": null,
+          "lease_owner": null,
+          "max_attempts": 3,
+          "next_attempt_at": null,
+          "started_at": null,
+          "status": "succeeded",
+          "task_type": "sandbox.approval",
+          "task_version": 1
+        },
+        {
+          "attempt_count": 1,
+          "completed_at": "2026-12-05T15:41:51.075170",
+          "deadline_at": "2026-12-05T16:11:51.075170",
+          "error_code": null,
+          "error_message": null,
+          "id": "0f48d875-146e-40ec-815f-9b00e8cb28b0",
+          "key": "cleanup",
+          "lease_expires_at": null,
+          "lease_owner": null,
+          "max_attempts": 5,
+          "next_attempt_at": null,
+          "started_at": "2026-12-05T15:41:51.075170",
+          "status": "succeeded",
+          "task_type": "sandbox.cleanup",
+          "task_version": 1
+        },
+        {
+          "attempt_count": 1,
+          "completed_at": "2026-12-05T15:41:51.075170",
+          "deadline_at": "2026-12-05T15:56:51.075170",
+          "error_code": null,
+          "error_message": null,
+          "id": "e3743133-7e01-4af2-8ca3-07cd3babe1ea",
+          "key": "collect",
+          "lease_expires_at": null,
+          "lease_owner": null,
+          "max_attempts": 3,
+          "next_attempt_at": null,
+          "started_at": "2026-12-05T15:41:51.075170",
+          "status": "succeeded",
+          "task_type": "sandbox.collect",
+          "task_version": 1
+        },
+        {
+          "attempt_count": 1,
+          "completed_at": "2026-12-05T15:41:51.075170",
+          "deadline_at": "2026-12-05T19:41:51.075170",
+          "error_code": null,
+          "error_message": null,
+          "id": "a5feb508-bb22-4b09-8189-9571a41396df",
+          "key": "execute",
+          "lease_expires_at": null,
+          "lease_owner": null,
+          "max_attempts": 3,
+          "next_attempt_at": null,
+          "started_at": "2026-12-05T15:41:51.075170",
+          "status": "succeeded",
+          "task_type": "sandbox.execute",
+          "task_version": 1
+        },
+        {
+          "attempt_count": 1,
+          "completed_at": "2026-12-05T15:41:51.075170",
+          "deadline_at": "2026-12-05T15:56:51.423623",
+          "error_code": null,
+          "error_message": null,
+          "id": "5e84d3c3-071d-44d5-beff-a3387ac84bae",
+          "key": "prepare",
+          "lease_expires_at": null,
+          "lease_owner": null,
+          "max_attempts": 3,
+          "next_attempt_at": null,
+          "started_at": "2026-12-05T15:41:51.075170",
+          "status": "succeeded",
+          "task_type": "sandbox.prepare",
+          "task_version": 1
+        }
+      ],
+      "workspace_id": "d8c3d1b3-f29c-4ea1-a987-797c5bbab575",
+      "workspace_revision_sha256": "acf4330d7d0388640010e2e10695a80a25118d77c674a5a8a83d8636efdbb041"
+    },
+    {
+      "approval_reasons": [
+        "command_outside_templates",
+        "initial_execution"
+      ],
+      "approval_source": "quality_plan:7f9373cf-b80c-400a-b77e-a30f7339fd8b",
+      "approved": true,
+      "approved_by": null,
+      "attempts": 1,
+      "backend": "fake/1",
+      "cleanup_status": "done",
+      "collection": {
+        "dropped_outputs": [],
+        "inputs": {
+          "files": 5,
+          "revision_sha256": "acf4330d7d0388640010e2e10695a80a25118d77c674a5a8a83d8636efdbb041"
+        },
+        "stderr_bytes": 0,
+        "stdout_bytes": 12
+      },
+      "command": [
+        "python",
+        "-I",
+        "-c",
+        "import sys,zlib,base64;exec(compile(zlib.decompress(base64.b64decode(''.join(sys.argv[3:]))),sys.argv[1],'exec'))",
+        "bsq/format.ruff@1",
+        "{\"mode\":\"format\",\"timeout\":270}",
+        "eNrNVVtv2zYUftevIPgkdZaSFkUxGPBDunnAgKwr1rQvhmHQFB0zkUiNpOIYRf77vkPKtzoBsrfqwea58Fy/c5jptrMusPTX6GXVB92M2J23ZsSsHzG/ThzfLztnpfLE2+In6FZlOFW1NWGxcTqoxXIblLS1YhN243qVXV99nF6DIDXhbh9mb+fZ56t/rv76Aib5qBorap/v5e/mRfb31xtI+cXGunvfCakubB8u/u1Fo8OWZ9ZXrbhXtXY+h+qIqUftw8LeT8hlkf129RnXP7xnb9jby3fvs6xWK6ZaHfLaymKcMXw4zfhaOIN0+BzqMdAo2uiwZrZTJoejToR1dWe1SZ64U1SmiiLnBegNh3uDjLW5nfA+rMpfecGEZ6t1ckRfzLPu244CGEFUpJiC0E1eiyCGoPSKaa+ND8JIFQUjRgX1xcEWcREu/VV1LHU+uE3RNSgXL6K6U6F3JqrOShRlPE9u1+JB5a2t+0YNhoPbHjwM104BUa20qRe+U3J3E6EyYwP7ZI2Kd9WjVF1g+Z/x4tQ560bsm2h6Fc/FmYc/RONVCsn1Jqf2J1Ch24M2SuGCqpEw8avWwqM1WubFedwdwWyP0epgUooO/tQCZrs+RJDs/UyGf0A6oIeTIwO/T799+np9XRwndyS+SRenj512iBAth85ZjlQdAqisYB/qzDq25HzPUs7tWdqEPP8xT1builBEPF9enjS3q9KBgDAClbwMJxj/H1ZjIzqnvMKNN0a0e9wNvmaGrRAroGFYFBNgdzMSZ9DnpgDI1CPNf9ob1Wat5Trnrl+tgEvZUjNn0JjTbdJUQAHLZ7QBQMo+iGWDXHjZRkjTvagbYTvYSZeouEUGEVkFHIlOEcdp/86RY+g9HzMerG0WvREPGDmyT6aJ",
+        "B9l3TsmQUrT99DQUWGi4+LL1QbXTR5hDiR6U89oaZEDoIq+/sBkvy4HP5yP2AWrSmpW+hdaumtFyFWzbkN/qhOq2QNSdkiFxYj5pQ844Rk3RdsIybNBHnpJLvY5tjh1u/Q8BybWS92S7LBPmS/StFYFYcXNFkbGlFFBNFDSkKoHKpq8jq0I2ezQ/++2iHEaIz4vnlkl8XU52/X4MZnN+Ml2HZfGMgcOeOevt4J9AEt+eAQoJJNwJ83K3Idg1b5z28UDioSowQ053efF0XIjUlPHQEdwH8sNCJmZqDa97JwKMLFoKsPX7hwNUOoAjNzVIzM+tCjjnxYmXNL4LCmkXGWh6chK6ojM6AK6U5yuhcQBCWR7B5BVYeKndP0s7Dpm9riFpMk4KTO/O6OXSH3s9b8J/eWXjKQ=="
+      ],
+      "completed_at": "2026-12-05T15:41:51.988856",
+      "created_at": "2026-12-05T15:41:51.415308",
+      "duration_ms": 3,
+      "exit_code": 0,
+      "failure_code": null,
+      "failure_message": null,
+      "id": "838e4e3a-803b-4dcb-8a23-a9379886118d",
+      "image": "python@sha256:aa943ce411423c7582288f18707ff66eddcbaeb510502d747a72aeb34f30d159",
+      "limits": {
+        "cpu_millicores": 1000,
+        "disk_mib": 512,
+        "max_output_bytes": 52428800,
+        "max_processes": 256,
+        "memory_mib": 1024,
+        "wall_clock_seconds": 300
+      },
+      "network": {
+        "egress_allowlist": [],
+        "mode": "none"
+      },
+      "output_artifact_ids": [
+        "dda4113d-cd35-4b94-8fbe-3fc041dbdad1"
+      ],
+      "purpose": "lint",
+      "requires_approval": true,
+      "resources": {
+        "limits": {
+          "cpu_millicores": 1000,
+          "max_processes": 256,
+          "memory_mib": 1024
+        },
+        "reconciled_previous_attempt": false,
+        "runtime": "fake"
+      },
+      "run_id": "ccb18c70-c619-42c8-b535-3205c4e6c4e2",
+      "runtime_profile": "fake",
+      "spec_sha256": "80a7144acaafc8eabdf1b6e49631fbe085ea1e24267203020f4f1f360d0a9a7a",
+      "started_at": "2026-12-05T15:41:51.985159",
+      "status": "completed",
+      "stderr_artifact_id": "9ecb42d0-2da5-4d35-818a-492496ad6254",
+      "stdout_artifact_id": "d946b12e-4fa1-4b3c-950b-10b36d394e73",
+      "tasks": [
+        {
+          "attempt_count": 0,
+          "completed_at": "2026-12-05T15:41:51.075170",
+          "deadline_at": null,
+          "error_code": null,
+          "error_message": "Approved (quality_plan:7f9373cf-b80c-400a-b77e-a30f7339fd8b).",
+          "id": "1746dfb6-41b6-4af9-a70d-c4d3ff7aedc4",
+          "key": "approval",
+          "lease_expires_at": null,
+          "lease_owner": null,
+          "max_attempts": 3,
+          "next_attempt_at": null,
+          "started_at": null,
+          "status": "succeeded",
+          "task_type": "sandbox.approval",
+          "task_version": 1
+        },
+        {
+          "attempt_count": 1,
+          "completed_at": "2026-12-05T15:41:51.075170",
+          "deadline_at": "2026-12-05T16:11:51.075170",
+          "error_code": null,
+          "error_message": null,
+          "id": "36e885bc-f7e9-4413-a295-7005c56d8adb",
+          "key": "cleanup",
+          "lease_expires_at": null,
+          "lease_owner": null,
+          "max_attempts": 5,
+          "next_attempt_at": null,
+          "started_at": "2026-12-05T15:41:51.075170",
+          "status": "succeeded",
+          "task_type": "sandbox.cleanup",
+          "task_version": 1
+        },
+        {
+          "attempt_count": 1,
+          "completed_at": "2026-12-05T15:41:51.075170",
+          "deadline_at": "2026-12-05T15:56:51.075170",
+          "error_code": null,
+          "error_message": null,
+          "id": "fc3fb7e8-d194-4437-8d49-6b3b121a06f0",
+          "key": "collect",
+          "lease_expires_at": null,
+          "lease_owner": null,
+          "max_attempts": 3,
+          "next_attempt_at": null,
+          "started_at": "2026-12-05T15:41:51.075170",
+          "status": "succeeded",
+          "task_type": "sandbox.collect",
+          "task_version": 1
+        },
+        {
+          "attempt_count": 1,
+          "completed_at": "2026-12-05T15:41:51.075170",
+          "deadline_at": "2026-12-05T19:41:51.075170",
+          "error_code": null,
+          "error_message": null,
+          "id": "e4ccae16-fa9b-4459-8165-4ecb47ee1086",
+          "key": "execute",
+          "lease_expires_at": null,
+          "lease_owner": null,
+          "max_attempts": 3,
+          "next_attempt_at": null,
+          "started_at": "2026-12-05T15:41:51.075170",
+          "status": "succeeded",
+          "task_type": "sandbox.execute",
+          "task_version": 1
+        },
+        {
+          "attempt_count": 1,
+          "completed_at": "2026-12-05T15:41:51.075170",
+          "deadline_at": "2026-12-05T15:56:51.401716",
+          "error_code": null,
+          "error_message": null,
+          "id": "e8beb09f-68e2-4fee-acc0-2ef3179a53bb",
+          "key": "prepare",
+          "lease_expires_at": null,
+          "lease_owner": null,
+          "max_attempts": 3,
+          "next_attempt_at": null,
+          "started_at": "2026-12-05T15:41:51.075170",
+          "status": "succeeded",
+          "task_type": "sandbox.prepare",
+          "task_version": 1
+        }
+      ],
+      "workspace_id": "d8c3d1b3-f29c-4ea1-a987-797c5bbab575",
+      "workspace_revision_sha256": "acf4330d7d0388640010e2e10695a80a25118d77c674a5a8a83d8636efdbb041"
+    },
+    {
+      "approval_reasons": [
+        "command_outside_templates",
+        "initial_execution"
+      ],
+      "approval_source": "quality_plan:7f9373cf-b80c-400a-b77e-a30f7339fd8b",
+      "approved": true,
+      "approved_by": null,
+      "attempts": 1,
+      "backend": "fake/1",
+      "cleanup_status": "done",
+      "collection": {
+        "dropped_outputs": [],
+        "inputs": {
+          "files": 5,
+          "revision_sha256": "acf4330d7d0388640010e2e10695a80a25118d77c674a5a8a83d8636efdbb041"
+        },
+        "stderr_bytes": 0,
+        "stdout_bytes": 12
+      },
+      "command": [
+        "python",
+        "-I",
+        "-c",
+        "import sys,zlib,base64;exec(compile(zlib.decompress(base64.b64decode(''.join(sys.argv[3:]))),sys.argv[1],'exec'))",
+        "bsq/tests.unittest@1",
+        "{\"start\":\".\",\"timeout\":270}",
+        "eNqVVttu3DYQfddXEHyigrXiBGlRuNgHt3WKAM4FsZOXxUKgJa7NWCJVkvIFRv69Z0hJu/LaQbIPK4k8c+HM4cxkuu2sCyw9Gn1R9EE3C/bNW7Ng1i+Yv0orvr/onK2Up7V7/AXdqgxvRW1NKG+dDqq8uA+qsrViS3buepWdHv91cooPgkl3ebN6tc4+HX8+fn+GRbJRNFbWXkz7r9d59vHLOXb5y1vrrn0nK/XS9uHlf71sdLjnmfVFK69VrZ0XgC6YutM+lPZ6SSbz7O/jTxD//Q17wV4dvn6TZbXaMNXqIGpb5UcZww9vK34lncFx+Brw6GjcutXhitlOGQFDnQxXxTerTbLEnaIwFeQ5z/F9y2He4MTaXC55HzYHf/CcSc82V8kQ/eI5677tyIEFtvLkU5C6EbUMcnBKb5j22vggTaXixoJRQH2+1UWrcJceRR1DLQazybsG4eJ5hDsVemcidHWAoBytk9kreaNEa+u+UYPi4O63FgaxOSGKjTZ16TtVjZJwlRkb2AdrVJRVd5XqAhPvouCJc9Yt2FfZ9Cq+53sW3srGq+SS642g9CdSIdsDGqFwQdU4MK0XrYVFa3Ql8n2/O6LZxNFiq7KSHeypEmq7PkSSTHaWwxOUDsjhckfBPydfP3w5Pc13D7ezfZ4ET+467eAhUg7M3hkpOkTQqoB+wJl17ILzaUk5Ny1pE4R4fE52MAYhj3w+PJwltyvSCxFhga9kZXiD8l/QGhPROeUVJF4Y2U68G2ytDNvAV1DDsLhNhB3vSLyDXpgcJBtLikVU9aWRKB7BgZcXsrpesN7oAE6HWDqiLCivXBCHVG+KSxWq21rkeVZJr6jWTBxYrRf7PMiqRnrPPivfN0GMyotz/KW18cbjdFEV7Qivmg2U",
+        "4XWHl7RYlOE5tkVI3ykn8mKrKeqYLJQON2SrHCfqQ2Vb4oBzS2LDjr3WXxJno1XwodRmY8tgSx8cyomI6YvqH1WGtNF3dAsV7hATA40433oao1fIDoWsFg9c1/woKis0gotaMTiG1clFjpx6eUlrcG118Aa8OFovJpXzH697J4O2pmw9JJ7jGfIpQ3BDUHgZ+H4S84mF37ehlHV91ld0157J1pCKHVxE/DlElDKRcsA7METVfKb7LYovqsIsWQjj0wZG8Bb2hJUNQLCS9ndNxfr3c4YS9IdmFEGesHJ2rbuZEackGs8zESPwDPaEJQ9QF08ERooBNz/ZHToCLucvBfOx0A9Pu/WBq0GObZLgPJ9fzLj/s6zZl3iOP1NmeT/JQFMU4kPlxD0Yeomgote3aPQOVXKsoVLjoo5NI2YZgqk8Fukhhq+zd/8en35+v9hRmY9I2UjXCrpraYpa8QHB17Fixk5HtVLb4iyWkXcfYQiFI/SehionDc9o5lKujEzysbBmUytFmpsy9pD4RpUljW9jaxnesZFa9LS1xSWh0Zv9Vp3sAzIr16dxdVZsMVICleBFrX1lb4BIR6dOIXgsxJSZguYxtJOgnFnuIoY1wpCpF0V3T9Bgu7JRN6opMUguSfyRezvhIfqrfCyIsQsq6oJjbUsC4930MLVaoxHOzhEHkqFLDZcIM5Vsmp24PB1meLCflGyYSHYZNc1MQ65HaszJg1Yfh+EHnpCo3emFAmRtg+8HTv0dL3xMEEUPofco94SHb8NX4TtM5SJfHa6/AxO7DhDxuTr6DQGbGgifxRWg2ffq6DVhf7atPB5fJiNpyitptqaORyP2SETiww0NpEgAGs3/RqQn2g=="
+      ],
+      "completed_at": "2026-12-05T15:41:51.795547",
+      "created_at": "2026-12-05T15:41:51.363835",
+      "duration_ms": 4,
+      "exit_code": 0,
+      "failure_code": null,
+      "failure_message": null,
+      "id": "364a69d0-6338-41db-97f9-4e79c2b21efd",
+      "image": "python@sha256:aa943ce411423c7582288f18707ff66eddcbaeb510502d747a72aeb34f30d159",
+      "limits": {
+        "cpu_millicores": 1000,
+        "disk_mib": 512,
+        "max_output_bytes": 52428800,
+        "max_processes": 256,
+        "memory_mib": 1024,
+        "wall_clock_seconds": 300
+      },
+      "network": {
+        "egress_allowlist": [],
+        "mode": "none"
+      },
+      "output_artifact_ids": [
+        "547d668e-28b8-4264-be42-b8dd59afcb09"
+      ],
+      "purpose": "test",
+      "requires_approval": true,
+      "resources": {
+        "limits": {
+          "cpu_millicores": 1000,
+          "max_processes": 256,
+          "memory_mib": 1024
+        },
+        "reconciled_previous_attempt": false,
+        "runtime": "fake"
+      },
+      "run_id": "92886a07-288b-4475-bf31-d3fd7a603835",
+      "runtime_profile": "fake",
+      "spec_sha256": "939d0aaf3cb37ae55f7b080f3a9c39b7b92be7c4877c56bf6c49d35278ace484",
+      "started_at": "2026-12-05T15:41:51.791029",
+      "status": "completed",
+      "stderr_artifact_id": "c5af8d5c-7772-4523-9090-7bc852a7f163",
+      "stdout_artifact_id": "cfec3747-653e-4e0a-9689-2831d0f3295e",
+      "tasks": [
+        {
+          "attempt_count": 0,
+          "completed_at": "2026-12-05T15:41:51.075170",
+          "deadline_at": null,
+          "error_code": null,
+          "error_message": "Approved (quality_plan:7f9373cf-b80c-400a-b77e-a30f7339fd8b).",
+          "id": "c1240962-7837-4d6e-a9fb-15b3db004c82",
+          "key": "approval",
+          "lease_expires_at": null,
+          "lease_owner": null,
+          "max_attempts": 3,
+          "next_attempt_at": null,
+          "started_at": null,
+          "status": "succeeded",
+          "task_type": "sandbox.approval",
+          "task_version": 1
+        },
+        {
+          "attempt_count": 1,
+          "completed_at": "2026-12-05T15:41:51.075170",
+          "deadline_at": "2026-12-05T16:11:51.075170",
+          "error_code": null,
+          "error_message": null,
+          "id": "7192c38b-d248-4c56-814f-73b8e78ab13a",
+          "key": "cleanup",
+          "lease_expires_at": null,
+          "lease_owner": null,
+          "max_attempts": 5,
+          "next_attempt_at": null,
+          "started_at": "2026-12-05T15:41:51.075170",
+          "status": "succeeded",
+          "task_type": "sandbox.cleanup",
+          "task_version": 1
+        },
+        {
+          "attempt_count": 1,
+          "completed_at": "2026-12-05T15:41:51.075170",
+          "deadline_at": "2026-12-05T15:56:51.075170",
+          "error_code": null,
+          "error_message": null,
+          "id": "8fc1b697-f402-428d-bea6-7bd16542d54a",
+          "key": "collect",
+          "lease_expires_at": null,
+          "lease_owner": null,
+          "max_attempts": 3,
+          "next_attempt_at": null,
+          "started_at": "2026-12-05T15:41:51.075170",
+          "status": "succeeded",
+          "task_type": "sandbox.collect",
+          "task_version": 1
+        },
+        {
+          "attempt_count": 1,
+          "completed_at": "2026-12-05T15:41:51.075170",
+          "deadline_at": "2026-12-05T19:41:51.075170",
+          "error_code": null,
+          "error_message": null,
+          "id": "1d25bd30-a70d-4d21-a6d9-e6b139c2e42f",
+          "key": "execute",
+          "lease_expires_at": null,
+          "lease_owner": null,
+          "max_attempts": 3,
+          "next_attempt_at": null,
+          "started_at": "2026-12-05T15:41:51.075170",
+          "status": "succeeded",
+          "task_type": "sandbox.execute",
+          "task_version": 1
+        },
+        {
+          "attempt_count": 1,
+          "completed_at": "2026-12-05T15:41:51.075170",
+          "deadline_at": "2026-12-05T15:56:51.348108",
+          "error_code": null,
+          "error_message": null,
+          "id": "c263d310-26b7-4180-8d7a-6b1fac03cd6c",
+          "key": "prepare",
+          "lease_expires_at": null,
+          "lease_owner": null,
+          "max_attempts": 3,
+          "next_attempt_at": null,
+          "started_at": "2026-12-05T15:41:51.075170",
+          "status": "succeeded",
+          "task_type": "sandbox.prepare",
+          "task_version": 1
+        }
+      ],
+      "workspace_id": "d8c3d1b3-f29c-4ea1-a987-797c5bbab575",
+      "workspace_revision_sha256": "acf4330d7d0388640010e2e10695a80a25118d77c674a5a8a83d8636efdbb041"
+    },
+    {
+      "approval_reasons": [
+        "command_outside_templates",
+        "initial_execution"
+      ],
+      "approval_source": "quality_plan:7f9373cf-b80c-400a-b77e-a30f7339fd8b",
+      "approved": true,
+      "approved_by": null,
+      "attempts": 1,
+      "backend": "fake/1",
+      "cleanup_status": "done",
+      "collection": {
+        "dropped_outputs": [],
+        "inputs": {
+          "files": 5,
+          "revision_sha256": "acf4330d7d0388640010e2e10695a80a25118d77c674a5a8a83d8636efdbb041"
+        },
+        "stderr_bytes": 0,
+        "stdout_bytes": 12
+      },
+      "command": [
+        "python",
+        "-I",
+        "-c",
+        "import sys,zlib,base64;exec(compile(zlib.decompress(base64.b64decode(''.join(sys.argv[3:]))),sys.argv[1],'exec'))",
+        "bsq/build.python@1",
+        "{\"timeout\":270}",
+        "eNqdVUtv4zYQvutXEOxF2iqKk26LwoUPaTcFFk23iybZi2EItDi2uZFIlqRsC8H+986Q8iMboGjrg0UOh9+8vhlmqrPGBZY+rVpWfVBtyT57o0tmfMn8Jkl8v7TONOBJNuBfUB1kuKqk0aHeORWgXg4BGiOBzdiD6yG7u/n59g43pCbceju/WmQfb/68+f0ehWSjao2QPj+eXy+K7I/HBzzllzvjnrwVDVyaPlz+1YtWhYFnxledeAKpnM9RtWSwVz7U5mlGJovsl5uPeP2Ht+wNu5pcv80yCSsGnQq5NE0xzRj+cDXnG+E0hsMXqB4djUc7FTbMWNA5GrIibKrPRulkiTugNFXkOS9wv+NoXmPESq9nvA+rix95wYRnq00yRL8Yp+w7Sw6UeFQkn4JQbS5FEKNTasWUV9oHoRuIByWjhPrihEVSdJc+lYypzkezybsW08WLqO4g9E5H1fkFJmW6SGY3Ygt5Z2Tfwggc3HCyMF57SYhqpbSsvYXmcBNdZdoE9sFoiHdh34ANLH8fL946Z1zJPom2h7guXln4VbQekkuu1zmVP5EKqz1qYypcAIkBk7zqDFo0WjV58dpvSzQ7crQ6QTbCoj2oEdb2IZLkaGc2fpHSAWs4OwN4d/vpw+PdXXEe3NnxQ7p4u7fKoYdYctR5FSNlhwjaVIiP6sw4tuT8KALnjiKlQ55/HSe7OCShiHyeTF4U11ZpQUQocZesjCsE/w+osRDWgQe88UaL7si70dZcsxX6itTQLB4TYQ89EnvQ57pAkt3/9p468JlXaxWIlxq9qxNvPO3r2g6NaDZQ17StgtnH7xb0lhaH7/hZ9qqVtJBoIyp2gx3qiMC/ZED0wnnUmF4HtDtflGyS/QN1KApnDKaJZgg2pGopGE3B",
+        "7ET7lPOKH+YEKsynNCC8IbhcxhxI0qYzSoGMfYCCGLfQaS+r6IGncRIBU91iBjF5pD9CRvNn7YGQBEBaFWh5QLADP1OiX4NzV+keTi2AlUBXX8ytFCiBFfNrHAGny5Stb2fs6ih60U4vRyHh0YBZvp5uJ8DOYiT5aoOcFDLH8Tjegj00WLb4TCi9AXwp0qhm7JvDNf8T07AFx0i5x5l3xB9b737QQezjKHnVbFEtsqASFt2V+TMn23x6cKFVGnBHXUdLbVCGDPZiTWIfXE5HnV8X8+l3k8niS/G1/fw0ykr2iERCTr+LAziNt//vVJoRZ+6EwQL5U1R1TYWra3QnPmDPHEkVeo9K3AlNvRCMaXH7zEmT5HYIG6MvxrymdnJe4YM1jc/wuKu8xec0L+YYbDk6TZpSNYFgVvg4geTExhQFAxzXCC+8h9iNkbeoGplEZY5qlOW4mE+/x0QeoWXvREC7dUcq/3YqYeB/A6HWsco="
+      ],
+      "completed_at": "2026-12-05T15:41:51.561193",
+      "created_at": "2026-12-05T15:41:51.311788",
+      "duration_ms": 4,
+      "exit_code": 0,
+      "failure_code": null,
+      "failure_message": null,
+      "id": "31806169-25a4-49b7-9c7a-4f644e6d4819",
+      "image": "python@sha256:aa943ce411423c7582288f18707ff66eddcbaeb510502d747a72aeb34f30d159",
+      "limits": {
+        "cpu_millicores": 1000,
+        "disk_mib": 512,
+        "max_output_bytes": 52428800,
+        "max_processes": 256,
+        "memory_mib": 1024,
+        "wall_clock_seconds": 300
+      },
+      "network": {
+        "egress_allowlist": [],
+        "mode": "none"
+      },
+      "output_artifact_ids": [
+        "e467209a-5dcc-4cac-9577-d86a870bbbe8"
+      ],
+      "purpose": "build",
+      "requires_approval": true,
+      "resources": {
+        "limits": {
+          "cpu_millicores": 1000,
+          "max_processes": 256,
+          "memory_mib": 1024
+        },
+        "reconciled_previous_attempt": false,
+        "runtime": "fake"
+      },
+      "run_id": "e16372df-edb1-45bc-9ca7-2df1cd2fb89d",
+      "runtime_profile": "fake",
+      "spec_sha256": "85f829f77884f27aabb4bfe4399122c588a0da2f30315df5b20cd41231e7235c",
+      "started_at": "2026-12-05T15:41:51.557167",
+      "status": "completed",
+      "stderr_artifact_id": "25b3c1a1-5f1d-4797-8e21-2777466090e9",
+      "stdout_artifact_id": "574b9859-c89d-45b5-b314-f692fbd06415",
+      "tasks": [
+        {
+          "attempt_count": 0,
+          "completed_at": "2026-12-05T15:41:51.075170",
+          "deadline_at": null,
+          "error_code": null,
+          "error_message": "Approved (quality_plan:7f9373cf-b80c-400a-b77e-a30f7339fd8b).",
+          "id": "4bb14897-74f0-424b-a847-e151800642a6",
+          "key": "approval",
+          "lease_expires_at": null,
+          "lease_owner": null,
+          "max_attempts": 3,
+          "next_attempt_at": null,
+          "started_at": null,
+          "status": "succeeded",
+          "task_type": "sandbox.approval",
+          "task_version": 1
+        },
+        {
+          "attempt_count": 1,
+          "completed_at": "2026-12-05T15:41:51.075170",
+          "deadline_at": "2026-12-05T16:11:51.075170",
+          "error_code": null,
+          "error_message": null,
+          "id": "80d614b8-367b-4cc7-9d07-95ad82769e9b",
+          "key": "cleanup",
+          "lease_expires_at": null,
+          "lease_owner": null,
+          "max_attempts": 5,
+          "next_attempt_at": null,
+          "started_at": "2026-12-05T15:41:51.075170",
+          "status": "succeeded",
+          "task_type": "sandbox.cleanup",
+          "task_version": 1
+        },
+        {
+          "attempt_count": 1,
+          "completed_at": "2026-12-05T15:41:51.075170",
+          "deadline_at": "2026-12-05T15:56:51.075170",
+          "error_code": null,
+          "error_message": null,
+          "id": "4eeb1bf9-505c-49cd-b302-3b678a1d5dce",
+          "key": "collect",
+          "lease_expires_at": null,
+          "lease_owner": null,
+          "max_attempts": 3,
+          "next_attempt_at": null,
+          "started_at": "2026-12-05T15:41:51.075170",
+          "status": "succeeded",
+          "task_type": "sandbox.collect",
+          "task_version": 1
+        },
+        {
+          "attempt_count": 1,
+          "completed_at": "2026-12-05T15:41:51.075170",
+          "deadline_at": "2026-12-05T19:41:51.075170",
+          "error_code": null,
+          "error_message": null,
+          "id": "2d6faed6-514f-43d2-b6d2-98fec2121cbc",
+          "key": "execute",
+          "lease_expires_at": null,
+          "lease_owner": null,
+          "max_attempts": 3,
+          "next_attempt_at": null,
+          "started_at": "2026-12-05T15:41:51.075170",
+          "status": "succeeded",
+          "task_type": "sandbox.execute",
+          "task_version": 1
+        },
+        {
+          "attempt_count": 1,
+          "completed_at": "2026-12-05T15:41:51.075170",
+          "deadline_at": "2026-12-05T15:56:51.295472",
+          "error_code": null,
+          "error_message": null,
+          "id": "cb22cc28-11bb-4480-ba7e-1b692473470b",
+          "key": "prepare",
+          "lease_expires_at": null,
+          "lease_owner": null,
+          "max_attempts": 3,
+          "next_attempt_at": null,
+          "started_at": "2026-12-05T15:41:51.075170",
+          "status": "succeeded",
+          "task_type": "sandbox.prepare",
+          "task_version": 1
+        }
+      ],
+      "workspace_id": "d8c3d1b3-f29c-4ea1-a987-797c5bbab575",
+      "workspace_revision_sha256": "acf4330d7d0388640010e2e10695a80a25118d77c674a5a8a83d8636efdbb041"
+    }
+  ],
+  "limit": 50,
+  "offset": 0,
+  "total": 9
+}

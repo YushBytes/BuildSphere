@@ -1,0 +1,1192 @@
+{
+  "run_events": [
+    {
+      "actor": "user:295663f1-17ba-464b-aadf-d96ffe20dbdd",
+      "at": "2026-12-05T15:42:00.385225",
+      "payload": {
+        "snapshot_version": null,
+        "version": 1,
+        "workflow": "recovery_analysis"
+      },
+      "run_id": "c09adcc9-b68c-4fd3-bf05-76736bf8e3c2",
+      "seq": 1,
+      "type": "RUN_CREATED"
+    },
+    {
+      "actor": "engine",
+      "at": "2026-12-05T15:42:00.386739",
+      "payload": {
+        "task": "init"
+      },
+      "run_id": "c09adcc9-b68c-4fd3-bf05-76736bf8e3c2",
+      "seq": 2,
+      "type": "TASK_READY"
+    },
+    {
+      "actor": "worker:re-test-worker",
+      "at": "2026-12-05T15:42:00.516457",
+      "payload": {
+        "attempt": 1,
+        "recovered": false,
+        "task": "init"
+      },
+      "run_id": "c09adcc9-b68c-4fd3-bf05-76736bf8e3c2",
+      "seq": 3,
+      "type": "TASK_CLAIMED"
+    },
+    {
+      "actor": "engine",
+      "at": "2026-12-05T15:42:00.518464",
+      "payload": {
+        "status": "running"
+      },
+      "run_id": "c09adcc9-b68c-4fd3-bf05-76736bf8e3c2",
+      "seq": 4,
+      "type": "RUN_RUNNING"
+    },
+    {
+      "actor": "worker:re-test-worker",
+      "at": "2026-12-05T15:42:00.525173",
+      "payload": {
+        "attempt": 1,
+        "task": "init"
+      },
+      "run_id": "c09adcc9-b68c-4fd3-bf05-76736bf8e3c2",
+      "seq": 5,
+      "type": "TASK_STARTED"
+    },
+    {
+      "actor": "recovery",
+      "at": "2026-12-05T15:42:00.545750",
+      "payload": {
+        "case_id": "1a9fe5f4-d936-40ed-8343-c12c06e2af7b",
+        "from": "CREATED",
+        "reason": "baseline verified",
+        "to": "ANALYZING"
+      },
+      "run_id": "c09adcc9-b68c-4fd3-bf05-76736bf8e3c2",
+      "seq": 6,
+      "type": "RECOVERY_STATE_CHANGED"
+    },
+    {
+      "actor": "worker:re-test-worker",
+      "at": "2026-12-05T15:42:00.552497",
+      "payload": {
+        "task": "init"
+      },
+      "run_id": "c09adcc9-b68c-4fd3-bf05-76736bf8e3c2",
+      "seq": 7,
+      "type": "TASK_SUCCEEDED"
+    },
+    {
+      "actor": "engine",
+      "at": "2026-12-05T15:42:00.554746",
+      "payload": {
+        "task": "context"
+      },
+      "run_id": "c09adcc9-b68c-4fd3-bf05-76736bf8e3c2",
+      "seq": 8,
+      "type": "TASK_READY"
+    },
+    {
+      "actor": "worker:re-test-worker",
+      "at": "2026-12-05T15:42:00.564077",
+      "payload": {
+        "attempt": 1,
+        "recovered": false,
+        "task": "context"
+      },
+      "run_id": "c09adcc9-b68c-4fd3-bf05-76736bf8e3c2",
+      "seq": 9,
+      "type": "TASK_CLAIMED"
+    },
+    {
+      "actor": "worker:re-test-worker",
+      "at": "2026-12-05T15:42:00.572648",
+      "payload": {
+        "attempt": 1,
+        "task": "context"
+      },
+      "run_id": "c09adcc9-b68c-4fd3-bf05-76736bf8e3c2",
+      "seq": 10,
+      "type": "TASK_STARTED"
+    },
+    {
+      "actor": "worker:re-test-worker",
+      "at": "2026-12-05T15:42:00.606427",
+      "payload": {
+        "task": "context"
+      },
+      "run_id": "c09adcc9-b68c-4fd3-bf05-76736bf8e3c2",
+      "seq": 11,
+      "type": "TASK_SUCCEEDED"
+    },
+    {
+      "actor": "engine",
+      "at": "2026-12-05T15:42:00.608773",
+      "payload": {
+        "task": "classify"
+      },
+      "run_id": "c09adcc9-b68c-4fd3-bf05-76736bf8e3c2",
+      "seq": 12,
+      "type": "TASK_READY"
+    },
+    {
+      "actor": "worker:re-test-worker",
+      "at": "2026-12-05T15:42:00.615776",
+      "payload": {
+        "attempt": 1,
+        "recovered": false,
+        "task": "classify"
+      },
+      "run_id": "c09adcc9-b68c-4fd3-bf05-76736bf8e3c2",
+      "seq": 13,
+      "type": "TASK_CLAIMED"
+    },
+    {
+      "actor": "worker:re-test-worker",
+      "at": "2026-12-05T15:42:00.623470",
+      "payload": {
+        "attempt": 1,
+        "task": "classify"
+      },
+      "run_id": "c09adcc9-b68c-4fd3-bf05-76736bf8e3c2",
+      "seq": 14,
+      "type": "TASK_STARTED"
+    },
+    {
+      "actor": "recovery",
+      "at": "2026-12-05T15:42:00.646717",
+      "payload": {
+        "case_id": "1a9fe5f4-d936-40ed-8343-c12c06e2af7b",
+        "category": "LINT_ERROR",
+        "source_repairable": true,
+        "verified": true
+      },
+      "run_id": "c09adcc9-b68c-4fd3-bf05-76736bf8e3c2",
+      "seq": 15,
+      "type": "RECOVERY_CLASSIFIED"
+    },
+    {
+      "actor": "worker:re-test-worker",
+      "at": "2026-12-05T15:42:00.654575",
+      "payload": {
+        "task": "classify"
+      },
+      "run_id": "c09adcc9-b68c-4fd3-bf05-76736bf8e3c2",
+      "seq": 16,
+      "type": "TASK_SUCCEEDED"
+    },
+    {
+      "actor": "engine",
+      "at": "2026-12-05T15:42:00.657734",
+      "payload": {
+        "task": "diagnose"
+      },
+      "run_id": "c09adcc9-b68c-4fd3-bf05-76736bf8e3c2",
+      "seq": 17,
+      "type": "TASK_READY"
+    },
+    {
+      "actor": "worker:re-test-worker",
+      "at": "2026-12-05T15:42:00.666217",
+      "payload": {
+        "attempt": 1,
+        "recovered": false,
+        "task": "diagnose"
+      },
+      "run_id": "c09adcc9-b68c-4fd3-bf05-76736bf8e3c2",
+      "seq": 18,
+      "type": "TASK_CLAIMED"
+    },
+    {
+      "actor": "worker:re-test-worker",
+      "at": "2026-12-05T15:42:00.672421",
+      "payload": {
+        "attempt": 1,
+        "task": "diagnose"
+      },
+      "run_id": "c09adcc9-b68c-4fd3-bf05-76736bf8e3c2",
+      "seq": 19,
+      "type": "TASK_STARTED"
+    },
+    {
+      "actor": "recovery",
+      "at": "2026-12-05T15:42:00.686786",
+      "payload": {
+        "case_id": "1a9fe5f4-d936-40ed-8343-c12c06e2af7b",
+        "from": "ANALYZING",
+        "reason": "diagnosis recorded",
+        "to": "DIAGNOSED"
+      },
+      "run_id": "c09adcc9-b68c-4fd3-bf05-76736bf8e3c2",
+      "seq": 20,
+      "type": "RECOVERY_STATE_CHANGED"
+    },
+    {
+      "actor": "worker:re-test-worker",
+      "at": "2026-12-05T15:42:00.693703",
+      "payload": {
+        "task": "diagnose"
+      },
+      "run_id": "c09adcc9-b68c-4fd3-bf05-76736bf8e3c2",
+      "seq": 21,
+      "type": "TASK_SUCCEEDED"
+    },
+    {
+      "actor": "engine",
+      "at": "2026-12-05T15:42:00.695726",
+      "payload": {
+        "task": "propose"
+      },
+      "run_id": "c09adcc9-b68c-4fd3-bf05-76736bf8e3c2",
+      "seq": 22,
+      "type": "TASK_READY"
+    },
+    {
+      "actor": "worker:re-test-worker",
+      "at": "2026-12-05T15:42:00.703284",
+      "payload": {
+        "attempt": 1,
+        "recovered": false,
+        "task": "propose"
+      },
+      "run_id": "c09adcc9-b68c-4fd3-bf05-76736bf8e3c2",
+      "seq": 23,
+      "type": "TASK_CLAIMED"
+    },
+    {
+      "actor": "worker:re-test-worker",
+      "at": "2026-12-05T15:42:00.709224",
+      "payload": {
+        "attempt": 1,
+        "task": "propose"
+      },
+      "run_id": "c09adcc9-b68c-4fd3-bf05-76736bf8e3c2",
+      "seq": 24,
+      "type": "TASK_STARTED"
+    },
+    {
+      "actor": "worker:re-test-worker",
+      "at": "2026-12-05T15:42:00.744322",
+      "payload": {
+        "task": "propose"
+      },
+      "run_id": "c09adcc9-b68c-4fd3-bf05-76736bf8e3c2",
+      "seq": 25,
+      "type": "TASK_SUCCEEDED"
+    },
+    {
+      "actor": "engine",
+      "at": "2026-12-05T15:42:00.747474",
+      "payload": {
+        "task": "validate"
+      },
+      "run_id": "c09adcc9-b68c-4fd3-bf05-76736bf8e3c2",
+      "seq": 26,
+      "type": "TASK_READY"
+    },
+    {
+      "actor": "worker:re-test-worker",
+      "at": "2026-12-05T15:42:00.755584",
+      "payload": {
+        "attempt": 1,
+        "recovered": false,
+        "task": "validate"
+      },
+      "run_id": "c09adcc9-b68c-4fd3-bf05-76736bf8e3c2",
+      "seq": 27,
+      "type": "TASK_CLAIMED"
+    },
+    {
+      "actor": "worker:re-test-worker",
+      "at": "2026-12-05T15:42:00.763037",
+      "payload": {
+        "attempt": 1,
+        "task": "validate"
+      },
+      "run_id": "c09adcc9-b68c-4fd3-bf05-76736bf8e3c2",
+      "seq": 28,
+      "type": "TASK_STARTED"
+    },
+    {
+      "actor": "recovery",
+      "at": "2026-12-05T15:42:00.825382",
+      "payload": {
+        "case_id": "1a9fe5f4-d936-40ed-8343-c12c06e2af7b",
+        "from": "DIAGNOSED",
+        "reason": "proposal r1 ready (risk LOW)",
+        "to": "PROPOSAL_READY"
+      },
+      "run_id": "c09adcc9-b68c-4fd3-bf05-76736bf8e3c2",
+      "seq": 29,
+      "type": "RECOVERY_STATE_CHANGED"
+    },
+    {
+      "actor": "worker:re-test-worker",
+      "at": "2026-12-05T15:42:00.833884",
+      "payload": {
+        "task": "validate"
+      },
+      "run_id": "c09adcc9-b68c-4fd3-bf05-76736bf8e3c2",
+      "seq": 30,
+      "type": "TASK_SUCCEEDED"
+    },
+    {
+      "actor": "engine",
+      "at": "2026-12-05T15:42:00.837565",
+      "payload": {
+        "task": "report"
+      },
+      "run_id": "c09adcc9-b68c-4fd3-bf05-76736bf8e3c2",
+      "seq": 31,
+      "type": "TASK_READY"
+    },
+    {
+      "actor": "worker:re-test-worker",
+      "at": "2026-12-05T15:42:00.847377",
+      "payload": {
+        "attempt": 1,
+        "recovered": false,
+        "task": "report"
+      },
+      "run_id": "c09adcc9-b68c-4fd3-bf05-76736bf8e3c2",
+      "seq": 32,
+      "type": "TASK_CLAIMED"
+    },
+    {
+      "actor": "worker:re-test-worker",
+      "at": "2026-12-05T15:42:00.856437",
+      "payload": {
+        "attempt": 1,
+        "task": "report"
+      },
+      "run_id": "c09adcc9-b68c-4fd3-bf05-76736bf8e3c2",
+      "seq": 33,
+      "type": "TASK_STARTED"
+    },
+    {
+      "actor": "worker:re-test-worker",
+      "at": "2026-12-05T15:42:00.905483",
+      "payload": {
+        "task": "report"
+      },
+      "run_id": "c09adcc9-b68c-4fd3-bf05-76736bf8e3c2",
+      "seq": 34,
+      "type": "TASK_SUCCEEDED"
+    },
+    {
+      "actor": "engine",
+      "at": "2026-12-05T15:42:00.908629",
+      "payload": {
+        "status": "completed"
+      },
+      "run_id": "c09adcc9-b68c-4fd3-bf05-76736bf8e3c2",
+      "seq": 35,
+      "type": "RUN_COMPLETED"
+    },
+    {
+      "actor": "user:295663f1-17ba-464b-aadf-d96ffe20dbdd",
+      "at": "2026-12-05T15:42:01.066214",
+      "payload": {
+        "snapshot_version": null,
+        "version": 1,
+        "workflow": "recovery_repair"
+      },
+      "run_id": "55c8d81b-0964-4f95-9565-05a53a26b559",
+      "seq": 1,
+      "type": "RUN_CREATED"
+    },
+    {
+      "actor": "engine",
+      "at": "2026-12-05T15:42:01.067639",
+      "payload": {
+        "task": "authorize"
+      },
+      "run_id": "55c8d81b-0964-4f95-9565-05a53a26b559",
+      "seq": 2,
+      "type": "TASK_READY"
+    },
+    {
+      "actor": "worker:re-test-worker",
+      "at": "2026-12-05T15:42:01.085802",
+      "payload": {
+        "attempt": 1,
+        "recovered": false,
+        "task": "authorize"
+      },
+      "run_id": "55c8d81b-0964-4f95-9565-05a53a26b559",
+      "seq": 3,
+      "type": "TASK_CLAIMED"
+    },
+    {
+      "actor": "engine",
+      "at": "2026-12-05T15:42:01.087826",
+      "payload": {
+        "status": "running"
+      },
+      "run_id": "55c8d81b-0964-4f95-9565-05a53a26b559",
+      "seq": 4,
+      "type": "RUN_RUNNING"
+    },
+    {
+      "actor": "worker:re-test-worker",
+      "at": "2026-12-05T15:42:01.095214",
+      "payload": {
+        "attempt": 1,
+        "task": "authorize"
+      },
+      "run_id": "55c8d81b-0964-4f95-9565-05a53a26b559",
+      "seq": 5,
+      "type": "TASK_STARTED"
+    },
+    {
+      "actor": "recovery",
+      "at": "2026-12-05T15:42:01.121291",
+      "payload": {
+        "case_id": "1a9fe5f4-d936-40ed-8343-c12c06e2af7b",
+        "from": "APPROVED",
+        "reason": "approval verified; applying in the sandbox",
+        "to": "APPLYING"
+      },
+      "run_id": "55c8d81b-0964-4f95-9565-05a53a26b559",
+      "seq": 6,
+      "type": "RECOVERY_STATE_CHANGED"
+    },
+    {
+      "actor": "worker:re-test-worker",
+      "at": "2026-12-05T15:42:01.128932",
+      "payload": {
+        "task": "authorize"
+      },
+      "run_id": "55c8d81b-0964-4f95-9565-05a53a26b559",
+      "seq": 7,
+      "type": "TASK_SUCCEEDED"
+    },
+    {
+      "actor": "engine",
+      "at": "2026-12-05T15:42:01.130931",
+      "payload": {
+        "task": "prepare"
+      },
+      "run_id": "55c8d81b-0964-4f95-9565-05a53a26b559",
+      "seq": 8,
+      "type": "TASK_READY"
+    },
+    {
+      "actor": "worker:re-test-worker",
+      "at": "2026-12-05T15:42:01.140599",
+      "payload": {
+        "attempt": 1,
+        "recovered": false,
+        "task": "prepare"
+      },
+      "run_id": "55c8d81b-0964-4f95-9565-05a53a26b559",
+      "seq": 9,
+      "type": "TASK_CLAIMED"
+    },
+    {
+      "actor": "worker:re-test-worker",
+      "at": "2026-12-05T15:42:01.148864",
+      "payload": {
+        "attempt": 1,
+        "task": "prepare"
+      },
+      "run_id": "55c8d81b-0964-4f95-9565-05a53a26b559",
+      "seq": 10,
+      "type": "TASK_STARTED"
+    },
+    {
+      "actor": "worker:re-test-worker",
+      "at": "2026-12-05T15:42:01.181697",
+      "payload": {
+        "task": "prepare"
+      },
+      "run_id": "55c8d81b-0964-4f95-9565-05a53a26b559",
+      "seq": 11,
+      "type": "TASK_SUCCEEDED"
+    },
+    {
+      "actor": "engine",
+      "at": "2026-12-05T15:42:01.183697",
+      "payload": {
+        "task": "apply"
+      },
+      "run_id": "55c8d81b-0964-4f95-9565-05a53a26b559",
+      "seq": 12,
+      "type": "TASK_READY"
+    },
+    {
+      "actor": "worker:re-test-worker",
+      "at": "2026-12-05T15:42:01.191751",
+      "payload": {
+        "attempt": 1,
+        "recovered": false,
+        "task": "apply"
+      },
+      "run_id": "55c8d81b-0964-4f95-9565-05a53a26b559",
+      "seq": 13,
+      "type": "TASK_CLAIMED"
+    },
+    {
+      "actor": "worker:re-test-worker",
+      "at": "2026-12-05T15:42:01.198818",
+      "payload": {
+        "attempt": 1,
+        "task": "apply"
+      },
+      "run_id": "55c8d81b-0964-4f95-9565-05a53a26b559",
+      "seq": 14,
+      "type": "TASK_STARTED"
+    },
+    {
+      "actor": "recovery",
+      "at": "2026-12-05T15:42:01.233929",
+      "payload": {
+        "case_id": "1a9fe5f4-d936-40ed-8343-c12c06e2af7b",
+        "child_id": "25cdffba-478b-4813-ad2e-80e4d2a170b9",
+        "child_run_id": "10f479b1-4e72-4e9f-8df0-bebb358cce95",
+        "kind": "sandbox"
+      },
+      "run_id": "55c8d81b-0964-4f95-9565-05a53a26b559",
+      "seq": 15,
+      "type": "RECOVERY_CHILD_STARTED"
+    },
+    {
+      "actor": "worker:re-test-worker",
+      "at": "2026-12-05T15:42:01.248678",
+      "payload": {
+        "reason": "waiting for a child run",
+        "task": "apply"
+      },
+      "run_id": "55c8d81b-0964-4f95-9565-05a53a26b559",
+      "seq": 16,
+      "type": "TASK_SUSPENDED"
+    },
+    {
+      "actor": "engine",
+      "at": "2026-12-05T15:42:01.251723",
+      "payload": {
+        "status": "waiting_approval"
+      },
+      "run_id": "55c8d81b-0964-4f95-9565-05a53a26b559",
+      "seq": 17,
+      "type": "RUN_WAITING_APPROVAL"
+    },
+    {
+      "actor": "system:recovery",
+      "at": "2026-12-05T15:42:01.473847",
+      "payload": {
+        "task": "apply"
+      },
+      "run_id": "55c8d81b-0964-4f95-9565-05a53a26b559",
+      "seq": 18,
+      "type": "TASK_RESUMED"
+    },
+    {
+      "actor": "engine",
+      "at": "2026-12-05T15:42:01.475846",
+      "payload": {
+        "status": "running"
+      },
+      "run_id": "55c8d81b-0964-4f95-9565-05a53a26b559",
+      "seq": 19,
+      "type": "RUN_RUNNING"
+    },
+    {
+      "actor": "worker:re-test-worker",
+      "at": "2026-12-05T15:42:01.485206",
+      "payload": {
+        "attempt": 2,
+        "recovered": false,
+        "task": "apply"
+      },
+      "run_id": "55c8d81b-0964-4f95-9565-05a53a26b559",
+      "seq": 20,
+      "type": "TASK_CLAIMED"
+    },
+    {
+      "actor": "worker:re-test-worker",
+      "at": "2026-12-05T15:42:01.493700",
+      "payload": {
+        "attempt": 2,
+        "task": "apply"
+      },
+      "run_id": "55c8d81b-0964-4f95-9565-05a53a26b559",
+      "seq": 21,
+      "type": "TASK_STARTED"
+    },
+    {
+      "actor": "worker:re-test-worker",
+      "at": "2026-12-05T15:42:01.507381",
+      "payload": {
+        "task": "apply"
+      },
+      "run_id": "55c8d81b-0964-4f95-9565-05a53a26b559",
+      "seq": 22,
+      "type": "TASK_SUCCEEDED"
+    },
+    {
+      "actor": "engine",
+      "at": "2026-12-05T15:42:01.510568",
+      "payload": {
+        "task": "capture"
+      },
+      "run_id": "55c8d81b-0964-4f95-9565-05a53a26b559",
+      "seq": 23,
+      "type": "TASK_READY"
+    },
+    {
+      "actor": "worker:re-test-worker",
+      "at": "2026-12-05T15:42:01.518336",
+      "payload": {
+        "attempt": 1,
+        "recovered": false,
+        "task": "capture"
+      },
+      "run_id": "55c8d81b-0964-4f95-9565-05a53a26b559",
+      "seq": 24,
+      "type": "TASK_CLAIMED"
+    },
+    {
+      "actor": "worker:re-test-worker",
+      "at": "2026-12-05T15:42:01.525721",
+      "payload": {
+        "attempt": 1,
+        "task": "capture"
+      },
+      "run_id": "55c8d81b-0964-4f95-9565-05a53a26b559",
+      "seq": 25,
+      "type": "TASK_STARTED"
+    },
+    {
+      "actor": "recovery",
+      "at": "2026-12-05T15:42:01.571974",
+      "payload": {
+        "case_id": "1a9fe5f4-d936-40ed-8343-c12c06e2af7b",
+        "from": "APPLYING",
+        "reason": "patch applied in the sandbox; hashes verified",
+        "to": "APPLIED"
+      },
+      "run_id": "55c8d81b-0964-4f95-9565-05a53a26b559",
+      "seq": 26,
+      "type": "RECOVERY_STATE_CHANGED"
+    },
+    {
+      "actor": "worker:re-test-worker",
+      "at": "2026-12-05T15:42:01.578503",
+      "payload": {
+        "task": "capture"
+      },
+      "run_id": "55c8d81b-0964-4f95-9565-05a53a26b559",
+      "seq": 27,
+      "type": "TASK_SUCCEEDED"
+    },
+    {
+      "actor": "engine",
+      "at": "2026-12-05T15:42:01.580511",
+      "payload": {
+        "task": "verify"
+      },
+      "run_id": "55c8d81b-0964-4f95-9565-05a53a26b559",
+      "seq": 28,
+      "type": "TASK_READY"
+    },
+    {
+      "actor": "worker:re-test-worker",
+      "at": "2026-12-05T15:42:01.589182",
+      "payload": {
+        "attempt": 1,
+        "recovered": false,
+        "task": "verify"
+      },
+      "run_id": "55c8d81b-0964-4f95-9565-05a53a26b559",
+      "seq": 29,
+      "type": "TASK_CLAIMED"
+    },
+    {
+      "actor": "worker:re-test-worker",
+      "at": "2026-12-05T15:42:01.596470",
+      "payload": {
+        "attempt": 1,
+        "task": "verify"
+      },
+      "run_id": "55c8d81b-0964-4f95-9565-05a53a26b559",
+      "seq": 30,
+      "type": "TASK_STARTED"
+    },
+    {
+      "actor": "recovery",
+      "at": "2026-12-05T15:42:01.637501",
+      "payload": {
+        "case_id": "1a9fe5f4-d936-40ed-8343-c12c06e2af7b",
+        "child_id": "b8961d53-69a5-4e0a-a404-5cb1c18963ae",
+        "child_run_id": "a4864f65-b3e3-49a4-af90-0cf7d536da18",
+        "kind": "quality"
+      },
+      "run_id": "55c8d81b-0964-4f95-9565-05a53a26b559",
+      "seq": 31,
+      "type": "RECOVERY_CHILD_STARTED"
+    },
+    {
+      "actor": "recovery",
+      "at": "2026-12-05T15:42:01.645009",
+      "payload": {
+        "case_id": "1a9fe5f4-d936-40ed-8343-c12c06e2af7b",
+        "from": "APPLIED",
+        "reason": "Quality Guardian verification started",
+        "to": "VERIFYING"
+      },
+      "run_id": "55c8d81b-0964-4f95-9565-05a53a26b559",
+      "seq": 32,
+      "type": "RECOVERY_STATE_CHANGED"
+    },
+    {
+      "actor": "worker:re-test-worker",
+      "at": "2026-12-05T15:42:01.654809",
+      "payload": {
+        "reason": "waiting for a child run",
+        "task": "verify"
+      },
+      "run_id": "55c8d81b-0964-4f95-9565-05a53a26b559",
+      "seq": 33,
+      "type": "TASK_SUSPENDED"
+    },
+    {
+      "actor": "engine",
+      "at": "2026-12-05T15:42:01.656999",
+      "payload": {
+        "status": "waiting_approval"
+      },
+      "run_id": "55c8d81b-0964-4f95-9565-05a53a26b559",
+      "seq": 34,
+      "type": "RUN_WAITING_APPROVAL"
+    },
+    {
+      "actor": "system:recovery",
+      "at": "2026-12-05T15:42:03.436250",
+      "payload": {
+        "task": "verify"
+      },
+      "run_id": "55c8d81b-0964-4f95-9565-05a53a26b559",
+      "seq": 35,
+      "type": "TASK_RESUMED"
+    },
+    {
+      "actor": "engine",
+      "at": "2026-12-05T15:42:03.438247",
+      "payload": {
+        "status": "running"
+      },
+      "run_id": "55c8d81b-0964-4f95-9565-05a53a26b559",
+      "seq": 36,
+      "type": "RUN_RUNNING"
+    },
+    {
+      "actor": "worker:re-test-worker",
+      "at": "2026-12-05T15:42:03.445540",
+      "payload": {
+        "attempt": 2,
+        "recovered": false,
+        "task": "verify"
+      },
+      "run_id": "55c8d81b-0964-4f95-9565-05a53a26b559",
+      "seq": 37,
+      "type": "TASK_CLAIMED"
+    },
+    {
+      "actor": "worker:re-test-worker",
+      "at": "2026-12-05T15:42:03.453960",
+      "payload": {
+        "attempt": 2,
+        "task": "verify"
+      },
+      "run_id": "55c8d81b-0964-4f95-9565-05a53a26b559",
+      "seq": 38,
+      "type": "TASK_STARTED"
+    },
+    {
+      "actor": "worker:re-test-worker",
+      "at": "2026-12-05T15:42:03.467545",
+      "payload": {
+        "task": "verify"
+      },
+      "run_id": "55c8d81b-0964-4f95-9565-05a53a26b559",
+      "seq": 39,
+      "type": "TASK_SUCCEEDED"
+    },
+    {
+      "actor": "engine",
+      "at": "2026-12-05T15:42:03.470545",
+      "payload": {
+        "task": "compare"
+      },
+      "run_id": "55c8d81b-0964-4f95-9565-05a53a26b559",
+      "seq": 40,
+      "type": "TASK_READY"
+    },
+    {
+      "actor": "worker:re-test-worker",
+      "at": "2026-12-05T15:42:03.480922",
+      "payload": {
+        "attempt": 1,
+        "recovered": false,
+        "task": "compare"
+      },
+      "run_id": "55c8d81b-0964-4f95-9565-05a53a26b559",
+      "seq": 41,
+      "type": "TASK_CLAIMED"
+    },
+    {
+      "actor": "worker:re-test-worker",
+      "at": "2026-12-05T15:42:03.489258",
+      "payload": {
+        "attempt": 1,
+        "task": "compare"
+      },
+      "run_id": "55c8d81b-0964-4f95-9565-05a53a26b559",
+      "seq": 42,
+      "type": "TASK_STARTED"
+    },
+    {
+      "actor": "worker:re-test-worker",
+      "at": "2026-12-05T15:42:03.520373",
+      "payload": {
+        "task": "compare"
+      },
+      "run_id": "55c8d81b-0964-4f95-9565-05a53a26b559",
+      "seq": 43,
+      "type": "TASK_SUCCEEDED"
+    },
+    {
+      "actor": "engine",
+      "at": "2026-12-05T15:42:03.523372",
+      "payload": {
+        "task": "outcome"
+      },
+      "run_id": "55c8d81b-0964-4f95-9565-05a53a26b559",
+      "seq": 44,
+      "type": "TASK_READY"
+    },
+    {
+      "actor": "worker:re-test-worker",
+      "at": "2026-12-05T15:42:03.532448",
+      "payload": {
+        "attempt": 1,
+        "recovered": false,
+        "task": "outcome"
+      },
+      "run_id": "55c8d81b-0964-4f95-9565-05a53a26b559",
+      "seq": 45,
+      "type": "TASK_CLAIMED"
+    },
+    {
+      "actor": "worker:re-test-worker",
+      "at": "2026-12-05T15:42:03.541665",
+      "payload": {
+        "attempt": 1,
+        "task": "outcome"
+      },
+      "run_id": "55c8d81b-0964-4f95-9565-05a53a26b559",
+      "seq": 46,
+      "type": "TASK_STARTED"
+    },
+    {
+      "actor": "recovery",
+      "at": "2026-12-05T15:42:03.563428",
+      "payload": {
+        "case_id": "1a9fe5f4-d936-40ed-8343-c12c06e2af7b",
+        "from": "VERIFYING",
+        "reason": "verification outcome VERIFIED: all targets resolved, no regressions, quality gate PASS on the repaired revision",
+        "to": "VERIFIED"
+      },
+      "run_id": "55c8d81b-0964-4f95-9565-05a53a26b559",
+      "seq": 47,
+      "type": "RECOVERY_STATE_CHANGED"
+    },
+    {
+      "actor": "worker:re-test-worker",
+      "at": "2026-12-05T15:42:03.571374",
+      "payload": {
+        "task": "outcome"
+      },
+      "run_id": "55c8d81b-0964-4f95-9565-05a53a26b559",
+      "seq": 48,
+      "type": "TASK_SUCCEEDED"
+    },
+    {
+      "actor": "engine",
+      "at": "2026-12-05T15:42:03.574537",
+      "payload": {
+        "task": "rollback"
+      },
+      "run_id": "55c8d81b-0964-4f95-9565-05a53a26b559",
+      "seq": 49,
+      "type": "TASK_READY"
+    },
+    {
+      "actor": "worker:re-test-worker",
+      "at": "2026-12-05T15:42:03.586013",
+      "payload": {
+        "attempt": 1,
+        "recovered": false,
+        "task": "rollback"
+      },
+      "run_id": "55c8d81b-0964-4f95-9565-05a53a26b559",
+      "seq": 50,
+      "type": "TASK_CLAIMED"
+    },
+    {
+      "actor": "worker:re-test-worker",
+      "at": "2026-12-05T15:42:03.595100",
+      "payload": {
+        "attempt": 1,
+        "task": "rollback"
+      },
+      "run_id": "55c8d81b-0964-4f95-9565-05a53a26b559",
+      "seq": 51,
+      "type": "TASK_STARTED"
+    },
+    {
+      "actor": "worker:re-test-worker",
+      "at": "2026-12-05T15:42:03.606796",
+      "payload": {
+        "task": "rollback"
+      },
+      "run_id": "55c8d81b-0964-4f95-9565-05a53a26b559",
+      "seq": 52,
+      "type": "TASK_SUCCEEDED"
+    },
+    {
+      "actor": "engine",
+      "at": "2026-12-05T15:42:03.608022",
+      "payload": {
+        "task": "report"
+      },
+      "run_id": "55c8d81b-0964-4f95-9565-05a53a26b559",
+      "seq": 53,
+      "type": "TASK_READY"
+    },
+    {
+      "actor": "worker:re-test-worker",
+      "at": "2026-12-05T15:42:03.616905",
+      "payload": {
+        "attempt": 1,
+        "recovered": false,
+        "task": "report"
+      },
+      "run_id": "55c8d81b-0964-4f95-9565-05a53a26b559",
+      "seq": 54,
+      "type": "TASK_CLAIMED"
+    },
+    {
+      "actor": "worker:re-test-worker",
+      "at": "2026-12-05T15:42:03.624706",
+      "payload": {
+        "attempt": 1,
+        "task": "report"
+      },
+      "run_id": "55c8d81b-0964-4f95-9565-05a53a26b559",
+      "seq": 55,
+      "type": "TASK_STARTED"
+    },
+    {
+      "actor": "worker:re-test-worker",
+      "at": "2026-12-05T15:42:03.661170",
+      "payload": {
+        "task": "report"
+      },
+      "run_id": "55c8d81b-0964-4f95-9565-05a53a26b559",
+      "seq": 56,
+      "type": "TASK_SUCCEEDED"
+    },
+    {
+      "actor": "engine",
+      "at": "2026-12-05T15:42:03.663188",
+      "payload": {
+        "task": "cleanup"
+      },
+      "run_id": "55c8d81b-0964-4f95-9565-05a53a26b559",
+      "seq": 57,
+      "type": "TASK_READY"
+    },
+    {
+      "actor": "worker:re-test-worker",
+      "at": "2026-12-05T15:42:03.671479",
+      "payload": {
+        "attempt": 1,
+        "recovered": false,
+        "task": "cleanup"
+      },
+      "run_id": "55c8d81b-0964-4f95-9565-05a53a26b559",
+      "seq": 58,
+      "type": "TASK_CLAIMED"
+    },
+    {
+      "actor": "worker:re-test-worker",
+      "at": "2026-12-05T15:42:03.677537",
+      "payload": {
+        "attempt": 1,
+        "task": "cleanup"
+      },
+      "run_id": "55c8d81b-0964-4f95-9565-05a53a26b559",
+      "seq": 59,
+      "type": "TASK_STARTED"
+    },
+    {
+      "actor": "recovery",
+      "at": "2026-12-05T15:42:03.693351",
+      "payload": {
+        "attempt_id": "b5825f54-6a16-4fdf-8d2b-f5edfaee5057",
+        "case_id": "1a9fe5f4-d936-40ed-8343-c12c06e2af7b",
+        "sandbox_cleanup": true
+      },
+      "run_id": "55c8d81b-0964-4f95-9565-05a53a26b559",
+      "seq": 60,
+      "type": "RECOVERY_CLEANED"
+    },
+    {
+      "actor": "worker:re-test-worker",
+      "at": "2026-12-05T15:42:03.700216",
+      "payload": {
+        "task": "cleanup"
+      },
+      "run_id": "55c8d81b-0964-4f95-9565-05a53a26b559",
+      "seq": 61,
+      "type": "TASK_SUCCEEDED"
+    },
+    {
+      "actor": "engine",
+      "at": "2026-12-05T15:42:03.702397",
+      "payload": {
+        "status": "completed"
+      },
+      "run_id": "55c8d81b-0964-4f95-9565-05a53a26b559",
+      "seq": 62,
+      "type": "RUN_COMPLETED"
+    }
+  ],
+  "state_history": [
+    {
+      "actor": "user:295663f1-17ba-464b-aadf-d96ffe20dbdd",
+      "created_at": "2026-12-05T15:42:00.376273",
+      "details": {
+        "origin": "quality"
+      },
+      "from_state": null,
+      "reason": "case created",
+      "seq": 1,
+      "to_state": "CREATED"
+    },
+    {
+      "actor": "recovery",
+      "created_at": "2026-12-05T15:42:00.543235",
+      "details": {
+        "files": 4
+      },
+      "from_state": "CREATED",
+      "reason": "baseline verified",
+      "seq": 2,
+      "to_state": "ANALYZING"
+    },
+    {
+      "actor": "recovery",
+      "created_at": "2026-12-05T15:42:00.684735",
+      "details": {
+        "note": "deterministic",
+        "repairability": "repairable"
+      },
+      "from_state": "ANALYZING",
+      "reason": "diagnosis recorded",
+      "seq": 3,
+      "to_state": "DIAGNOSED"
+    },
+    {
+      "actor": "recovery",
+      "created_at": "2026-12-05T15:42:00.824382",
+      "details": {
+        "proposal_id": "54ee6b47-e5d6-46cf-8aca-020870137f63",
+        "proposal_sha256": "f43ce85b61684011963ebe14ad25dc3720f0770b2667b62c6e79e57ffe936188"
+      },
+      "from_state": "DIAGNOSED",
+      "reason": "proposal r1 ready (risk LOW)",
+      "seq": 4,
+      "to_state": "PROPOSAL_READY"
+    },
+    {
+      "actor": "user:295663f1-17ba-464b-aadf-d96ffe20dbdd",
+      "created_at": "2026-12-05T15:42:00.934033",
+      "details": {
+        "proposal_id": "54ee6b47-e5d6-46cf-8aca-020870137f63",
+        "proposal_sha256": "f43ce85b61684011963ebe14ad25dc3720f0770b2667b62c6e79e57ffe936188",
+        "risk": "LOW"
+      },
+      "from_state": "PROPOSAL_READY",
+      "reason": "approval requested",
+      "seq": 5,
+      "to_state": "AWAITING_APPROVAL"
+    },
+    {
+      "actor": "user:295663f1-17ba-464b-aadf-d96ffe20dbdd",
+      "created_at": "2026-12-05T15:42:01.041017",
+      "details": {
+        "acknowledged_high_risk": false,
+        "approval_id": "adc3717f-e5bd-44bf-a563-9fc4a7071305",
+        "proposal_id": "54ee6b47-e5d6-46cf-8aca-020870137f63",
+        "proposal_sha256": "f43ce85b61684011963ebe14ad25dc3720f0770b2667b62c6e79e57ffe936188",
+        "risk": "LOW"
+      },
+      "from_state": "AWAITING_APPROVAL",
+      "reason": "proposal r1 approved",
+      "seq": 6,
+      "to_state": "APPROVED"
+    },
+    {
+      "actor": "recovery",
+      "created_at": "2026-12-05T15:42:01.118783",
+      "details": {
+        "proposal_sha256": "f43ce85b61684011963ebe14ad25dc3720f0770b2667b62c6e79e57ffe936188"
+      },
+      "from_state": "APPROVED",
+      "reason": "approval verified; applying in the sandbox",
+      "seq": 7,
+      "to_state": "APPLYING"
+    },
+    {
+      "actor": "recovery",
+      "created_at": "2026-12-05T15:42:01.569005",
+      "details": {
+        "repaired_revision_sha256": "34d81e59e6efc875f6ade9ecc2997dc68830ea5b45a83ed9f4ed26c639a7c25b"
+      },
+      "from_state": "APPLYING",
+      "reason": "patch applied in the sandbox; hashes verified",
+      "seq": 8,
+      "to_state": "APPLIED"
+    },
+    {
+      "actor": "recovery",
+      "created_at": "2026-12-05T15:42:01.643501",
+      "details": {
+        "quality_run_id": "b8961d53-69a5-4e0a-a404-5cb1c18963ae"
+      },
+      "from_state": "APPLIED",
+      "reason": "Quality Guardian verification started",
+      "seq": 9,
+      "to_state": "VERIFYING"
+    },
+    {
+      "actor": "recovery",
+      "created_at": "2026-12-05T15:42:03.560933",
+      "details": {
+        "outcome": "VERIFIED",
+        "reasons": [
+          "all targets resolved, no regressions, quality gate PASS on the repaired revision"
+        ]
+      },
+      "from_state": "VERIFYING",
+      "reason": "verification outcome VERIFIED: all targets resolved, no regressions, quality gate PASS on the repaired revision",
+      "seq": 10,
+      "to_state": "VERIFIED"
+    }
+  ]
+}

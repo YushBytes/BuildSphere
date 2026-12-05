@@ -1,0 +1,423 @@
+{
+  "items": [
+    {
+      "case": {
+        "base_head_sha": "c793887f570c0382b7250247ef5ba363a24610f2",
+        "branch": "buildsphere/delivery-52cc6a0e",
+        "branch_mode": "new",
+        "changeset_sha256": "b94cae2b2471de805726c816a07c8c9b7a663760e3b85ab0904607b2edf0a38c",
+        "changeset_summary": {
+          "already_applied": 0,
+          "bytes": 76,
+          "conflicts": 0,
+          "create": 1,
+          "delete": 0,
+          "modify": 1,
+          "problems": 0
+        },
+        "commit_message": "BuildSphere delivery of verified revision 34220eb1214d\n\nBuildSphere-Delivery: 52cc6a0e-36c7-4397-aaf8-13210cd823e6\nBuildSphere-Revision: 34220eb1214d378588a14fb4d3fb2ba0cc558b07641f6469b95270cd7fde632b\nBuildSphere-Quality-Run: bc8aafba-4b19-4960-933a-678dc46495b4\n",
+        "commit_sha": null,
+        "completed_at": null,
+        "created_at": "2026-12-05T15:41:56.185057",
+        "created_by": "2fad42fb-c19d-4505-abd1-8464a3416d9f",
+        "current_deployment_id": null,
+        "current_release_id": null,
+        "eligibility": {
+          "checks": [
+            {
+              "check": "quality_run_completed",
+              "detail": "quality run is completed",
+              "ok": true
+            },
+            {
+              "check": "manifest_verified",
+              "detail": "input manifest hash-verified and reproduces the revision",
+              "ok": true
+            },
+            {
+              "check": "quality_profile",
+              "detail": "quick vs required quick",
+              "ok": true
+            },
+            {
+              "check": "quality_gate",
+              "detail": "latest gate decision: PASS",
+              "ok": true
+            },
+            {
+              "check": "repository_authorized",
+              "detail": "acme/svc-capture-ed27f18a",
+              "ok": true
+            },
+            {
+              "check": "branch_authorized",
+              "detail": "buildsphere/delivery-52cc6a0e",
+              "ok": true
+            }
+          ],
+          "eligible": true,
+          "problems": [],
+          "waiver_used": false
+        },
+        "failure_code": null,
+        "failure_message": null,
+        "gate_decision_id": "d7dc53a7-e9a7-48da-a195-67bbc4e87e0c",
+        "id": "52cc6a0e-36c7-4397-aaf8-13210cd823e6",
+        "outcome": null,
+        "policy_version": "project-3",
+        "project_id": "f18f516e-9f01-4a1e-868a-16966d1f4ffd",
+        "pushed_at": null,
+        "quality_run_id": "bc8aafba-4b19-4960-933a-678dc46495b4",
+        "recovery_case_id": null,
+        "repository_id": "6267234d-a478-48c3-b806-72091d639693",
+        "revision_sha256": "34220eb1214d378588a14fb4d3fb2ba0cc558b07641f6469b95270cd7fde632b",
+        "snapshot_id": "ed27f18a-499b-4a07-99c5-198e6964e827",
+        "stage": "repository",
+        "state": "AWAITING_APPROVAL",
+        "state_version": 3,
+        "validation_run_id": "82690b82-250c-47cf-bb69-6d1a122c4603",
+        "waiver": {}
+      },
+      "history": [
+        {
+          "actor": "user:2fad42fb-c19d-4505-abd1-8464a3416d9f",
+          "at": "2026-12-05T15:41:56.187055",
+          "details": {
+            "branch": "buildsphere/delivery-52cc6a0e",
+            "quality_run_id": "bc8aafba-4b19-4960-933a-678dc46495b4",
+            "repository": "acme/svc-capture-ed27f18a"
+          },
+          "from": null,
+          "reason": "delivery case created",
+          "seq": 1,
+          "to": "CREATED"
+        },
+        {
+          "actor": "delivery",
+          "at": "2026-12-05T15:41:56.227441",
+          "details": {},
+          "from": "CREATED",
+          "reason": "eligibility and change-set validation started",
+          "seq": 2,
+          "to": "VALIDATING"
+        },
+        {
+          "actor": "delivery",
+          "at": "2026-12-05T15:41:56.261249",
+          "details": {
+            "changeset_sha256": "b94cae2b2471de805726c816a07c8c9b7a663760e3b85ab0904607b2edf0a38c",
+            "summary": {
+              "already_applied": 0,
+              "bytes": 76,
+              "conflicts": 0,
+              "create": 1,
+              "delete": 0,
+              "modify": 1,
+              "problems": 0
+            }
+          },
+          "from": "VALIDATING",
+          "reason": "eligible; change set computed against the target head",
+          "seq": 3,
+          "to": "READY"
+        },
+        {
+          "actor": "delivery",
+          "at": "2026-12-05T15:41:56.268773",
+          "details": {
+            "changeset_sha256": "b94cae2b2471de805726c816a07c8c9b7a663760e3b85ab0904607b2edf0a38c"
+          },
+          "from": "READY",
+          "reason": "waiting for an owner/admin to approve the exact change set",
+          "seq": 4,
+          "to": "AWAITING_APPROVAL"
+        }
+      ]
+    },
+    {
+      "case": {
+        "base_head_sha": "e07617251a3a5b9f2c354eee6aade2035112eafa",
+        "branch": "buildsphere/delivery-e0d9f03f",
+        "branch_mode": "new",
+        "changeset_sha256": "ae941a736bdd56f4181179eb34fe310bd69f38f4ef99a777cd96c7ea7854a792",
+        "changeset_summary": {
+          "already_applied": 0,
+          "bytes": 76,
+          "conflicts": 0,
+          "create": 1,
+          "delete": 0,
+          "modify": 1,
+          "problems": 0
+        },
+        "commit_message": "BuildSphere delivery of verified revision acf4330d7d03\n\nBuildSphere-Delivery: e0d9f03f-3b6b-4135-a651-2746c0fa5e6e\nBuildSphere-Revision: acf4330d7d0388640010e2e10695a80a25118d77c674a5a8a83d8636efdbb041\nBuildSphere-Quality-Run: 7f9373cf-b80c-400a-b77e-a30f7339fd8b\n",
+        "commit_sha": "bd8ac4786add28b00fd24a91addc182ece5de23c",
+        "completed_at": "2026-12-05T15:41:54.018535",
+        "created_at": "2026-12-05T15:41:52.799118",
+        "created_by": "2fad42fb-c19d-4505-abd1-8464a3416d9f",
+        "current_deployment_id": "522c6cfe-ba77-4380-a5f7-964716b0a4e4",
+        "current_release_id": "75227d87-9902-4356-af51-111b147de04a",
+        "eligibility": {
+          "checks": [
+            {
+              "check": "quality_run_completed",
+              "detail": "quality run is completed",
+              "ok": true
+            },
+            {
+              "check": "manifest_verified",
+              "detail": "input manifest hash-verified and reproduces the revision",
+              "ok": true
+            },
+            {
+              "check": "quality_profile",
+              "detail": "quick vs required quick",
+              "ok": true
+            },
+            {
+              "check": "quality_gate",
+              "detail": "latest gate decision: PASS",
+              "ok": true
+            },
+            {
+              "check": "repository_authorized",
+              "detail": "acme/svc-1efa40ed46",
+              "ok": true
+            },
+            {
+              "check": "branch_authorized",
+              "detail": "buildsphere/delivery-e0d9f03f",
+              "ok": true
+            }
+          ],
+          "eligible": true,
+          "problems": [],
+          "waiver_used": false
+        },
+        "failure_code": null,
+        "failure_message": null,
+        "gate_decision_id": "2d3c89e6-fb55-4889-befd-f010896dfda5",
+        "id": "e0d9f03f-3b6b-4135-a651-2746c0fa5e6e",
+        "outcome": "SUCCEEDED",
+        "policy_version": "project-1",
+        "project_id": "f18f516e-9f01-4a1e-868a-16966d1f4ffd",
+        "pushed_at": "2026-12-05T15:41:53.239716",
+        "quality_run_id": "7f9373cf-b80c-400a-b77e-a30f7339fd8b",
+        "recovery_case_id": null,
+        "repository_id": "19d893c5-1f00-421a-9f9a-a5be65decfbc",
+        "revision_sha256": "acf4330d7d0388640010e2e10695a80a25118d77c674a5a8a83d8636efdbb041",
+        "snapshot_id": "e38c6746-c515-478d-8aae-c8ef17579728",
+        "stage": "deployment",
+        "state": "AWAITING_APPROVAL",
+        "state_version": 16,
+        "validation_run_id": "4e569b9f-2ee9-43f1-83da-a640611459fd",
+        "waiver": {}
+      },
+      "history": [
+        {
+          "actor": "user:2fad42fb-c19d-4505-abd1-8464a3416d9f",
+          "at": "2026-12-05T15:41:52.800120",
+          "details": {
+            "branch": "buildsphere/delivery-e0d9f03f",
+            "quality_run_id": "7f9373cf-b80c-400a-b77e-a30f7339fd8b",
+            "repository": "acme/svc-1efa40ed46"
+          },
+          "from": null,
+          "reason": "delivery case created",
+          "seq": 1,
+          "to": "CREATED"
+        },
+        {
+          "actor": "delivery",
+          "at": "2026-12-05T15:41:52.855227",
+          "details": {},
+          "from": "CREATED",
+          "reason": "eligibility and change-set validation started",
+          "seq": 2,
+          "to": "VALIDATING"
+        },
+        {
+          "actor": "delivery",
+          "at": "2026-12-05T15:41:52.896477",
+          "details": {
+            "changeset_sha256": "ae941a736bdd56f4181179eb34fe310bd69f38f4ef99a777cd96c7ea7854a792",
+            "summary": {
+              "already_applied": 0,
+              "bytes": 76,
+              "conflicts": 0,
+              "create": 1,
+              "delete": 0,
+              "modify": 1,
+              "problems": 0
+            }
+          },
+          "from": "VALIDATING",
+          "reason": "eligible; change set computed against the target head",
+          "seq": 3,
+          "to": "READY"
+        },
+        {
+          "actor": "delivery",
+          "at": "2026-12-05T15:41:52.905339",
+          "details": {
+            "changeset_sha256": "ae941a736bdd56f4181179eb34fe310bd69f38f4ef99a777cd96c7ea7854a792"
+          },
+          "from": "READY",
+          "reason": "waiting for an owner/admin to approve the exact change set",
+          "seq": 4,
+          "to": "AWAITING_APPROVAL"
+        },
+        {
+          "actor": "user:2fad42fb-c19d-4505-abd1-8464a3416d9f",
+          "at": "2026-12-05T15:41:53.014276",
+          "details": {
+            "approval_id": "f0e8a73f-e217-4958-8596-120216f855ff",
+            "changeset_sha256": "ae941a736bdd56f4181179eb34fe310bd69f38f4ef99a777cd96c7ea7854a792"
+          },
+          "from": "AWAITING_APPROVAL",
+          "reason": "change set approved",
+          "seq": 5,
+          "to": "APPROVED"
+        },
+        {
+          "actor": "delivery",
+          "at": "2026-12-05T15:41:53.136024",
+          "details": {
+            "approval_id": "f0e8a73f-e217-4958-8596-120216f855ff"
+          },
+          "from": "APPROVED",
+          "reason": "re-verifying the gate, the approval and the target head",
+          "seq": 6,
+          "to": "PREPARING"
+        },
+        {
+          "actor": "delivery",
+          "at": "2026-12-05T15:41:53.149768",
+          "details": {
+            "files": 2,
+            "head": "e07617251a3a5b9f2c354eee6aade2035112eafa"
+          },
+          "from": "PREPARING",
+          "reason": "change set staged on the approved target head; every content hash re-verified",
+          "seq": 7,
+          "to": "REPOSITORY_UPDATED"
+        },
+        {
+          "actor": "delivery",
+          "at": "2026-12-05T15:41:53.199173",
+          "details": {
+            "commit_sha": "bd8ac4786add28b00fd24a91addc182ece5de23c"
+          },
+          "from": "REPOSITORY_UPDATED",
+          "reason": "commit created and verified (parent, every path, nothing else)",
+          "seq": 8,
+          "to": "COMMITTED"
+        },
+        {
+          "actor": "delivery",
+          "at": "2026-12-05T15:41:53.244261",
+          "details": {
+            "branch": "buildsphere/delivery-e0d9f03f",
+            "commit_sha": "bd8ac4786add28b00fd24a91addc182ece5de23c"
+          },
+          "from": "COMMITTED",
+          "reason": "buildsphere/delivery-e0d9f03f now points at the verified commit",
+          "seq": 9,
+          "to": "PUSHED"
+        },
+        {
+          "actor": "delivery",
+          "at": "2026-12-05T15:41:53.375075",
+          "details": {
+            "release_id": "75227d87-9902-4356-af51-111b147de04a",
+            "version": "commit-bd8ac4786add"
+          },
+          "from": "PUSHED",
+          "reason": "release commit-bd8ac4786add prepared (identity ab85e27931d4)",
+          "seq": 10,
+          "to": "RELEASE_PREPARED"
+        },
+        {
+          "actor": "delivery",
+          "at": "2026-12-05T15:41:53.411279",
+          "details": {
+            "harness": "bsq/delivery.build@1",
+            "image": "python-3.12"
+          },
+          "from": "RELEASE_PREPARED",
+          "reason": "building in the Assembly Sandbox (network none)",
+          "seq": 11,
+          "to": "BUILDING"
+        },
+        {
+          "actor": "delivery",
+          "at": "2026-12-05T15:41:53.736062",
+          "details": {
+            "artifact_sha256": "c3d02d3b151fa1ed6cae93b8c510ab9da81c20c01979a73377352f6485ade100",
+            "release_id": "75227d87-9902-4356-af51-111b147de04a"
+          },
+          "from": "BUILDING",
+          "reason": "artifact c3d02d3b151f verified against the revision",
+          "seq": 12,
+          "to": "ARTIFACT_READY"
+        },
+        {
+          "actor": "delivery",
+          "at": "2026-12-05T15:41:53.946587",
+          "details": {
+            "artifact_sha256": "c3d02d3b151fa1ed6cae93b8c510ab9da81c20c01979a73377352f6485ade100",
+            "deployment_id": "bbc62428-c2c9-4ef8-bae3-e2f86c426cec"
+          },
+          "from": "ARTIFACT_READY",
+          "reason": "deploying commit-bd8ac4786add to dev",
+          "seq": 13,
+          "to": "DEPLOYING"
+        },
+        {
+          "actor": "delivery",
+          "at": "2026-12-05T15:41:53.971540",
+          "details": {
+            "deployment_id": "bbc62428-c2c9-4ef8-bae3-e2f86c426cec",
+            "provider_deployment_id": "fd-4570af5ea4bd"
+          },
+          "from": "DEPLOYING",
+          "reason": "commit-bd8ac4786add deployed to dev (provider fake)",
+          "seq": 14,
+          "to": "DEPLOYED"
+        },
+        {
+          "actor": "delivery",
+          "at": "2026-12-05T15:41:54.009819",
+          "details": {},
+          "from": "DEPLOYED",
+          "reason": "verifying deployment health",
+          "seq": 15,
+          "to": "VERIFYING"
+        },
+        {
+          "actor": "delivery",
+          "at": "2026-12-05T15:41:54.023902",
+          "details": {
+            "deployment_id": "bbc62428-c2c9-4ef8-bae3-e2f86c426cec",
+            "health": "PASS"
+          },
+          "from": "VERIFYING",
+          "reason": "deployment to dev verified healthy",
+          "seq": 16,
+          "to": "SUCCEEDED"
+        },
+        {
+          "actor": "delivery",
+          "at": "2026-12-05T15:41:54.180509",
+          "details": {
+            "deployment_id": "522c6cfe-ba77-4380-a5f7-964716b0a4e4",
+            "plan_sha256": "ec613e31019d57112a64c35ccb5a449e6cb370905ce3a0697ee9184de5d7f37c"
+          },
+          "from": "SUCCEEDED",
+          "reason": "deployment to production needs an explicit admin approval",
+          "seq": 17,
+          "to": "AWAITING_APPROVAL"
+        }
+      ]
+    }
+  ]
+}

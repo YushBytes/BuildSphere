@@ -1,0 +1,75 @@
+{
+  "baseline_run_id": "8738e4d9-6bef-4fa8-8268-47112d03b202",
+  "check_changes": [
+    {
+      "base": "passed",
+      "check_id": "build",
+      "repaired": "passed"
+    },
+    {
+      "base": "passed",
+      "check_id": "format",
+      "repaired": "passed"
+    },
+    {
+      "base": "failed",
+      "check_id": "lint",
+      "repaired": "passed"
+    },
+    {
+      "base": "completed",
+      "check_id": "secrets",
+      "repaired": "completed"
+    },
+    {
+      "base": "completed",
+      "check_id": "sast",
+      "repaired": "completed"
+    },
+    {
+      "base": "passed",
+      "check_id": "tests",
+      "repaired": "passed"
+    }
+  ],
+  "check_regressions": [],
+  "comparable": true,
+  "head_gate": {
+    "blocking_fingerprints": [],
+    "outcome": "PASS"
+  },
+  "head_meta": {
+    "gate_outcome": "PASS",
+    "guardian_version": "qg-1.0",
+    "id": "b8961d53-69a5-4e0a-a404-5cb1c18963ae",
+    "profile_key": "quick@1",
+    "revision_sha256": "34d81e59e6efc875f6ade9ecc2997dc68830ea5b45a83ed9f4ed26c639a7c25b",
+    "status": "completed"
+  },
+  "incomplete_checks": [],
+  "limitations": [],
+  "new": [],
+  "not_reverified": [],
+  "remaining": [],
+  "resolved": [
+    {
+      "check_id": "lint",
+      "fingerprint": "cd7e62e115500f3ffc26bc34",
+      "id": "4c97e4ec-90f2-44ca-b7eb-f7c008d6164a",
+      "line_start": 1,
+      "path": "app/core.py",
+      "rule": "ruff.F401",
+      "severity": "low",
+      "title": "F401: `os` imported but unused"
+    }
+  ],
+  "schema": "buildsphere.recovery-comparison/1",
+  "severity_changes": [],
+  "targets": [
+    {
+      "finding_id": "4c97e4ec-90f2-44ca-b7eb-f7c008d6164a",
+      "result": "resolved"
+    }
+  ],
+  "verification_run_id": "b8961d53-69a5-4e0a-a404-5cb1c18963ae"
+}

@@ -1,0 +1,122 @@
+{
+  "analysis_run_id": "c09adcc9-b68c-4fd3-bf05-76736bf8e3c2",
+  "attempts": [
+    {
+      "id": "b5825f54-6a16-4fdf-8d2b-f5edfaee5057",
+      "outcome": "VERIFIED",
+      "repaired_revision_sha256": "34d81e59e6efc875f6ade9ecc2997dc68830ea5b45a83ed9f4ed26c639a7c25b",
+      "run_id": "55c8d81b-0964-4f95-9565-05a53a26b559",
+      "status": "completed",
+      "verification_quality_run_id": "b8961d53-69a5-4e0a-a404-5cb1c18963ae"
+    }
+  ],
+  "base_revision_sha256": "59391c8b3798e9f7e7ff7e187113dce00738337bf588ee937295492eb56321bb",
+  "base_workspace_id": "eae3ca86-0bbf-4650-833d-0fb1a0d5e208",
+  "category": "LINT_ERROR",
+  "classification": {
+    "basis": "Quality Guardian evidence",
+    "category": "LINT_ERROR",
+    "environment_factors": [],
+    "mixed_categories": false,
+    "severity": "low",
+    "source_repairable": true,
+    "targets": [
+      {
+        "basis": "tool_result",
+        "category": "LINT_ERROR",
+        "check_id": "lint",
+        "id": "4c97e4ec-90f2-44ca-b7eb-f7c008d6164a",
+        "kind": "finding",
+        "rule": "ruff.F401",
+        "severity": "low"
+      }
+    ],
+    "verified": true
+  },
+  "completed_at": "2026-12-05T15:42:03.556856",
+  "created_at": "2026-12-05T15:42:00.376273",
+  "created_by": "295663f1-17ba-464b-aadf-d96ffe20dbdd",
+  "current_proposal_id": "54ee6b47-e5d6-46cf-8aca-020870137f63",
+  "current_revision_sha256": "34d81e59e6efc875f6ade9ecc2997dc68830ea5b45a83ed9f4ed26c639a7c25b",
+  "description": "lint: F401: `os` imported but unused",
+  "diagnosis": {
+    "alternatives": [],
+    "category": "LINT_ERROR",
+    "classification_basis": "Quality Guardian evidence",
+    "environmental_factors": [],
+    "hypotheses": [],
+    "inferences": [],
+    "needs_hypotheses": false,
+    "observations": [
+      {
+        "basis": "tool_result",
+        "evidence": {
+          "check_id": "lint",
+          "evidence_ids": [
+            "277dbaa4-98b5-41f1-bc73-329d44a30b0f",
+            "d8df2cac-dd1c-43a6-8494-f541f2b36eb7",
+            "6d664794-0a5c-4d55-b220-d01333c60152",
+            "f3eea8ee-9117-42d9-b303-18a342d54340"
+          ],
+          "finding_id": "4c97e4ec-90f2-44ca-b7eb-f7c008d6164a"
+        },
+        "statement": "lint reported ruff.F401 at app/core.py:1: F401: `os` imported but unused"
+      }
+    ],
+    "probable_root_cause": {
+      "basis": "tool_result",
+      "confidence": "high",
+      "statement": "F401: `os` imported but unused"
+    },
+    "recommended_action": "propose_repair",
+    "related_dependencies": [],
+    "repairability": "repairable",
+    "schema": "buildsphere.diagnosis/1",
+    "source_locations": [
+      {
+        "line": 1,
+        "path": "app/core.py"
+      }
+    ],
+    "supporting_evidence": [
+      {
+        "check_id": "lint",
+        "evidence_ids": [
+          "277dbaa4-98b5-41f1-bc73-329d44a30b0f",
+          "d8df2cac-dd1c-43a6-8494-f541f2b36eb7",
+          "6d664794-0a5c-4d55-b220-d01333c60152",
+          "f3eea8ee-9117-42d9-b303-18a342d54340"
+        ],
+        "finding_id": "4c97e4ec-90f2-44ca-b7eb-f7c008d6164a"
+      }
+    ],
+    "unknowns": []
+  },
+  "failure_code": null,
+  "failure_message": null,
+  "id": "1a9fe5f4-d936-40ed-8343-c12c06e2af7b",
+  "origin": "quality",
+  "outcome": "VERIFIED",
+  "policy_version": "default-1",
+  "proposals": [
+    {
+      "id": "54ee6b47-e5d6-46cf-8aca-020870137f63",
+      "proposal_sha256": "f43ce85b61684011963ebe14ad25dc3720f0770b2667b62c6e79e57ffe936188",
+      "revision": 1,
+      "risk": "LOW",
+      "status": "applied"
+    }
+  ],
+  "proposals_generated": 1,
+  "quality_run_id": "8738e4d9-6bef-4fa8-8268-47112d03b202",
+  "severity": "low",
+  "snapshot_id": "7e01b489-9726-4112-b7b9-d27441387d08",
+  "state": "VERIFIED",
+  "target_check_ids": [],
+  "target_finding_ids": [
+    "4c97e4ec-90f2-44ca-b7eb-f7c008d6164a"
+  ],
+  "target_fingerprints": [
+    "cd7e62e115500f3ffc26bc34"
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "artifacts": {
+    "architecture": {
+      "created_at": "2026-12-05T15:42:05.481962",
+      "generated_by": "llm",
+      "stale": false,
+      "stale_reasons": [],
+      "version": 2
+    },
+    "feasibility": {
+      "created_at": "2026-12-05T15:42:05.372182",
+      "generated_by": "llm",
+      "stale": false,
+      "stale_reasons": [],
+      "version": 2
+    },
+    "requirements": {
+      "created_at": "2026-12-05T15:42:05.219770",
+      "generated_by": "llm",
+      "stale": false,
+      "stale_reasons": [],
+      "version": 2
+    },
+    "specification": {
+      "created_at": "2026-12-05T15:42:05.529256",
+      "decision": null,
+      "generated_by": "system",
+      "ready_for_planning": true,
+      "stale": false,
+      "stale_reasons": [],
+      "version": 2
+    },
+    "srs": {
+      "created_at": "2026-12-05T15:42:05.320831",
+      "generated_by": "llm",
+      "stale": false,
+      "stale_reasons": [],
+      "version": 2
+    },
+    "technology": {
+      "created_at": "2026-12-05T15:42:05.424031",
+      "generated_by": "llm",
+      "stale": false,
+      "stale_reasons": [],
+      "version": 2
+    }
+  },
+  "clarification_revision": 5,
+  "clarifications": {
+    "answered": 5,
+    "dismissed": 0,
+    "open": 0,
+    "open_blocking": 0
+  },
+  "idea_revision": 1
+}

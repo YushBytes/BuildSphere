@@ -1,0 +1,129 @@
+{
+  "items": [
+    {
+      "attempt": 1,
+      "created_at": "2026-12-05T15:41:57.496943",
+      "duration_ms": 0,
+      "error_code": null,
+      "input": {},
+      "input_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "kind": "tool_call",
+      "result": {
+        "case_id": "52cc6a0e-36c7-4397-aaf8-13210cd823e6",
+        "deployments": [],
+        "eligibility_checks": [
+          {
+            "check": "quality_run_completed",
+            "detail": "quality run is completed",
+            "ok": true
+          },
+          {
+            "check": "manifest_verified",
+            "detail": "input manifest hash-verified and reproduces the revision",
+            "ok": true
+          },
+          {
+            "check": "quality_profile",
+            "detail": "quick vs required quick",
+            "ok": true
+          },
+          {
+            "check": "quality_gate",
+            "detail": "latest gate decision: PASS",
+            "ok": true
+          },
+          {
+            "check": "repository_authorized",
+            "detail": "acme/svc-capture-ed27f18a",
+            "ok": true
+          },
+          {
+            "check": "branch_authorized",
+            "detail": "buildsphere/delivery-52cc6a0e",
+            "ok": true
+          }
+        ],
+        "files": [
+          {
+            "new_git_sha": "4c2d043433fc9034162263996307f6c2937e9888",
+            "op": "modify",
+            "path": "app/core.py",
+            "status": "pending"
+          },
+          {
+            "new_git_sha": "b15b1b0797d64623135bb2d04a67bae078fa44c2",
+            "op": "create",
+            "path": "app/extra.py",
+            "status": "pending"
+          }
+        ],
+        "limitations": [
+          "Builds support Python source archives only (no wheels, no other ecosystems).",
+          "No production secret vault is integrated: deployments that need secrets fail closed in production.",
+          "Repository commits are never reverted automatically (no history rewrite); revert through a new delivery.",
+          "Database and data migrations performed by the deployed application are not rolled back.",
+          "External side effects of the failed deployment (messages sent, caches, third-party calls) are not undone."
+        ],
+        "quality": {
+          "gate_decision_id": "d7dc53a7-e9a7-48da-a195-67bbc4e87e0c",
+          "gate_outcome": "PASS",
+          "id": "bc8aafba-4b19-4960-933a-678dc46495b4",
+          "input_kind": "workspace",
+          "profile_id": "quick",
+          "revision_sha256": "34220eb1214d378588a14fb4d3fb2ba0cc558b07641f6469b95270cd7fde632b",
+          "snapshot_id": "ed27f18a-499b-4a07-99c5-198e6964e827",
+          "status": "completed"
+        },
+        "recovery": null,
+        "releases": [],
+        "repository": {
+          "base_head_sha": "c793887f570c0382b7250247ef5ba363a24610f2",
+          "branch": "buildsphere/delivery-52cc6a0e",
+          "branch_mode": "new",
+          "changeset_artifact_id": "f96145d5-4e80-43fb-886b-199ad14a03be",
+          "changeset_sha256": "b94cae2b2471de805726c816a07c8c9b7a663760e3b85ab0904607b2edf0a38c",
+          "commit_sha": null,
+          "default_branch": "main",
+          "full_name": "acme/svc-capture-ed27f18a",
+          "id": "6267234d-a478-48c3-b806-72091d639693",
+          "private": false,
+          "provider": "fake",
+          "pushed_at": null,
+          "status": "active",
+          "summary": {
+            "already_applied": 0,
+            "bytes": 76,
+            "conflicts": 0,
+            "create": 1,
+            "delete": 0,
+            "modify": 1,
+            "problems": 0
+          }
+        },
+        "stage": "repository",
+        "state": "AWAITING_APPROVAL",
+        "waiver": null
+      },
+      "seq": 1,
+      "status": "executed",
+      "step": 1,
+      "tool": "delivery.get_case@1"
+    },
+    {
+      "attempt": 1,
+      "created_at": "2026-12-05T15:41:57.535185",
+      "duration_ms": null,
+      "error_code": null,
+      "input": null,
+      "input_sha256": null,
+      "kind": "final",
+      "result": {
+        "output_sha256": "942c2172fff7100649182ff9f12b8818f6586677dcab53100253705ef24a15e2"
+      },
+      "seq": 2,
+      "status": "accepted",
+      "step": 2,
+      "tool": null
+    }
+  ]
+}

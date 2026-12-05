@@ -1,0 +1,103 @@
+{
+  "edges": [
+    {
+      "evidence": {
+        "line": 7,
+        "method": "python_ast",
+        "path": "app/db/models.py"
+      },
+      "id": "1941b7d0ffcf108c13d0f9a8",
+      "kind": "IMPLEMENTS",
+      "source": "8b0251f71d7dc4e34c53efda",
+      "target": "8b6c3c0f4c8a5541d81a2230"
+    },
+    {
+      "evidence": {
+        "basis": "declared ORM relationship",
+        "line": 17,
+        "method": "python_ast",
+        "path": "app/db/models.py"
+      },
+      "id": "59b0cb3690c307f05f91c4dc",
+      "kind": "RELATED_TO",
+      "source": "5a3c7ab85eb150868dced7b1",
+      "target": "8b0251f71d7dc4e34c53efda"
+    },
+    {
+      "evidence": {
+        "line": 7,
+        "method": "python_ast",
+        "path": "app/db/models.py"
+      },
+      "id": "a93160aed67e394bfffa7014",
+      "kind": "CONTAINS",
+      "source": "018ee776d552d3070be2825d",
+      "target": "8b0251f71d7dc4e34c53efda"
+    }
+  ],
+  "neighbors": [
+    {
+      "attrs": {
+        "category": "source",
+        "content_status": "stored",
+        "language": "python",
+        "size": 476
+      },
+      "depth": 1,
+      "id": "018ee776d552d3070be2825d",
+      "kind": "file",
+      "line_end": null,
+      "line_start": null,
+      "name": "models.py",
+      "path": "app/db/models.py"
+    },
+    {
+      "attrs": {
+        "decorators": [],
+        "signature": null,
+        "support": "full",
+        "symbol_kind": "class"
+      },
+      "depth": 1,
+      "id": "5a3c7ab85eb150868dced7b1",
+      "kind": "class",
+      "line_end": 17,
+      "line_start": 13,
+      "name": "Order",
+      "path": "app/db/models.py"
+    },
+    {
+      "attrs": {
+        "columns": [
+          "id",
+          "name"
+        ],
+        "orm": "sqlalchemy",
+        "support": "full"
+      },
+      "depth": 1,
+      "id": "8b6c3c0f4c8a5541d81a2230",
+      "kind": "table",
+      "line_end": 10,
+      "line_start": 7,
+      "name": "customers",
+      "path": "app/db/models.py"
+    }
+  ],
+  "node": {
+    "attrs": {
+      "decorators": [],
+      "signature": null,
+      "support": "full",
+      "symbol_kind": "class"
+    },
+    "depth": 0,
+    "id": "8b0251f71d7dc4e34c53efda",
+    "kind": "class",
+    "line_end": 10,
+    "line_start": 7,
+    "name": "Customer",
+    "path": "app/db/models.py"
+  },
+  "truncated": false
+}

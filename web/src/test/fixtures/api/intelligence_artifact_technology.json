@@ -1,0 +1,233 @@
+{
+  "based_on": {
+    "requirements": 2
+  },
+  "content": {
+    "considered_constraints": [
+      "Small budget"
+    ],
+    "preference_notes": [],
+    "recommendations": [
+      {
+        "advantages": [
+          "Simple"
+        ],
+        "alternatives": [
+          {
+            "reason_not_selected": "Higher cost",
+            "technology": "Alternative"
+          }
+        ],
+        "applicability": "recommended",
+        "category": "frontend",
+        "rationale": "Chosen for frontend because of the requirements and budget.",
+        "requirement_ids": [
+          "CON-001"
+        ],
+        "technology": "Option for frontend",
+        "trade_offs": [
+          "Less flexible at large scale"
+        ]
+      },
+      {
+        "advantages": [
+          "Simple"
+        ],
+        "alternatives": [
+          {
+            "reason_not_selected": "Higher cost",
+            "technology": "Alternative"
+          }
+        ],
+        "applicability": "recommended",
+        "category": "backend",
+        "rationale": "Chosen for backend because of the requirements and budget.",
+        "requirement_ids": [
+          "CON-001"
+        ],
+        "technology": "Option for backend",
+        "trade_offs": [
+          "Less flexible at large scale"
+        ]
+      },
+      {
+        "advantages": [
+          "Simple"
+        ],
+        "alternatives": [
+          {
+            "reason_not_selected": "Higher cost",
+            "technology": "Alternative"
+          }
+        ],
+        "applicability": "recommended",
+        "category": "database",
+        "rationale": "Chosen for database because of the requirements and budget.",
+        "requirement_ids": [
+          "CON-001"
+        ],
+        "technology": "Option for database",
+        "trade_offs": [
+          "Less flexible at large scale"
+        ]
+      },
+      {
+        "advantages": [
+          "Simple"
+        ],
+        "alternatives": [
+          {
+            "reason_not_selected": "Higher cost",
+            "technology": "Alternative"
+          }
+        ],
+        "applicability": "recommended",
+        "category": "authentication",
+        "rationale": "Chosen for authentication because of the requirements and budget.",
+        "requirement_ids": [
+          "CON-001"
+        ],
+        "technology": "Option for authentication",
+        "trade_offs": [
+          "Less flexible at large scale"
+        ]
+      },
+      {
+        "advantages": [
+          "Simple"
+        ],
+        "alternatives": [
+          {
+            "reason_not_selected": "Higher cost",
+            "technology": "Alternative"
+          }
+        ],
+        "applicability": "recommended",
+        "category": "storage",
+        "rationale": "Chosen for storage because of the requirements and budget.",
+        "requirement_ids": [
+          "CON-001"
+        ],
+        "technology": "Option for storage",
+        "trade_offs": [
+          "Less flexible at large scale"
+        ]
+      },
+      {
+        "advantages": [
+          "Simple"
+        ],
+        "alternatives": [
+          {
+            "reason_not_selected": "Higher cost",
+            "technology": "Alternative"
+          }
+        ],
+        "applicability": "not_needed",
+        "category": "ai_llm",
+        "rationale": "Chosen for ai_llm because of the requirements and budget.",
+        "requirement_ids": [],
+        "technology": "None",
+        "trade_offs": []
+      },
+      {
+        "advantages": [
+          "Simple"
+        ],
+        "alternatives": [
+          {
+            "reason_not_selected": "Higher cost",
+            "technology": "Alternative"
+          }
+        ],
+        "applicability": "recommended",
+        "category": "background_jobs",
+        "rationale": "Chosen for background_jobs because of the requirements and budget.",
+        "requirement_ids": [
+          "CON-001"
+        ],
+        "technology": "Option for background_jobs",
+        "trade_offs": [
+          "Less flexible at large scale"
+        ]
+      },
+      {
+        "advantages": [
+          "Simple"
+        ],
+        "alternatives": [
+          {
+            "reason_not_selected": "Higher cost",
+            "technology": "Alternative"
+          }
+        ],
+        "applicability": "recommended",
+        "category": "hosting",
+        "rationale": "Chosen for hosting because of the requirements and budget.",
+        "requirement_ids": [
+          "CON-001"
+        ],
+        "technology": "Option for hosting",
+        "trade_offs": [
+          "Less flexible at large scale"
+        ]
+      },
+      {
+        "advantages": [
+          "Simple"
+        ],
+        "alternatives": [
+          {
+            "reason_not_selected": "Higher cost",
+            "technology": "Alternative"
+          }
+        ],
+        "applicability": "recommended",
+        "category": "monitoring",
+        "rationale": "Chosen for monitoring because of the requirements and budget.",
+        "requirement_ids": [
+          "CON-001"
+        ],
+        "technology": "Option for monitoring",
+        "trade_offs": [
+          "Less flexible at large scale"
+        ]
+      },
+      {
+        "advantages": [
+          "Simple"
+        ],
+        "alternatives": [
+          {
+            "reason_not_selected": "Higher cost",
+            "technology": "Alternative"
+          }
+        ],
+        "applicability": "recommended",
+        "category": "testing",
+        "rationale": "Chosen for testing because of the requirements and budget.",
+        "requirement_ids": [
+          "CON-001"
+        ],
+        "technology": "Option for testing",
+        "trade_offs": [
+          "Less flexible at large scale"
+        ]
+      }
+    ],
+    "summary": "A small, conventional stack that fits the budget constraint."
+  },
+  "content_sha256": "4a7f65052603ae8b324543776a47cf8cc38365eb566a2f84632964a210663d34",
+  "created_at": "2026-12-05T15:42:05.424031",
+  "created_by": "2eb4343d-bea9-4a1d-a2e0-d6bb42fe0f39",
+  "generated_by": "llm",
+  "id": "7a5e37bf-ff9b-4045-a5cf-7ae0f21805a8",
+  "idea_revision": 1,
+  "kind": "technology",
+  "model": "fake-model-1",
+  "provider": "fake",
+  "schema_version": "1.1",
+  "usage": null,
+  "version": 2,
+  "warnings": []
+}

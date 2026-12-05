@@ -1,0 +1,320 @@
+{
+  "items": [
+    {
+      "accept_risk_max_severity": "high",
+      "checks": [
+        {
+          "executes_code": true,
+          "id": "build",
+          "required": true,
+          "title": "Build verification"
+        },
+        {
+          "executes_code": true,
+          "id": "format",
+          "required": true,
+          "title": "Formatting"
+        },
+        {
+          "executes_code": true,
+          "id": "lint",
+          "required": true,
+          "title": "Lint"
+        },
+        {
+          "executes_code": false,
+          "id": "secrets",
+          "required": true,
+          "title": "Secret detection"
+        },
+        {
+          "executes_code": false,
+          "id": "sast",
+          "required": false,
+          "title": "Static security analysis"
+        },
+        {
+          "executes_code": true,
+          "id": "tests",
+          "required": false,
+          "title": "Test execution"
+        }
+      ],
+      "description": "Rapid developer feedback: syntax/build validation, formatting, lint, secrets, static security indicators and unit tests where configured.",
+      "gate_rules": [
+        {
+          "category": "secrets",
+          "kinds": null,
+          "min_confidence": "low",
+          "min_severity": "high"
+        },
+        {
+          "category": "security",
+          "kinds": null,
+          "min_confidence": "low",
+          "min_severity": "critical"
+        }
+      ],
+      "id": "quick",
+      "key": "quick@1",
+      "limits": {
+        "cpu_millicores": 1000,
+        "max_processes": 256,
+        "memory_mib": 1024,
+        "wall_clock_seconds": 300
+      },
+      "min_conclusive_ratio": 1.0,
+      "title": "Quick Check",
+      "version": 1
+    },
+    {
+      "accept_risk_max_severity": "high",
+      "checks": [
+        {
+          "executes_code": true,
+          "id": "build",
+          "required": true,
+          "title": "Build verification"
+        },
+        {
+          "executes_code": true,
+          "id": "tests",
+          "required": true,
+          "title": "Test execution"
+        },
+        {
+          "executes_code": true,
+          "id": "lint",
+          "required": true,
+          "title": "Lint"
+        },
+        {
+          "executes_code": true,
+          "id": "format",
+          "required": true,
+          "title": "Formatting"
+        },
+        {
+          "executes_code": true,
+          "id": "typecheck",
+          "required": true,
+          "title": "Type checking"
+        },
+        {
+          "executes_code": false,
+          "id": "dependency_vulnerabilities",
+          "required": true,
+          "title": "Dependency vulnerabilities"
+        },
+        {
+          "executes_code": false,
+          "id": "secrets",
+          "required": true,
+          "title": "Secret detection"
+        },
+        {
+          "executes_code": false,
+          "id": "sast",
+          "required": true,
+          "title": "Static security analysis"
+        },
+        {
+          "executes_code": false,
+          "id": "architecture",
+          "required": true,
+          "title": "Architecture policy"
+        }
+      ],
+      "description": "Ordinary engineering changes: build, tests, lint, formatting, type checking, dependency vulnerabilities, secrets, static security and architecture policy.",
+      "gate_rules": [
+        {
+          "category": "secrets",
+          "kinds": null,
+          "min_confidence": "low",
+          "min_severity": "high"
+        },
+        {
+          "category": "security",
+          "kinds": null,
+          "min_confidence": "low",
+          "min_severity": "critical"
+        },
+        {
+          "category": "dependencies",
+          "kinds": [
+            "scanner_result"
+          ],
+          "min_confidence": "low",
+          "min_severity": "high"
+        },
+        {
+          "category": "architecture",
+          "kinds": [
+            "policy_violation"
+          ],
+          "min_confidence": "low",
+          "min_severity": "medium"
+        }
+      ],
+      "id": "standard",
+      "key": "standard@1",
+      "limits": {
+        "cpu_millicores": 2000,
+        "max_processes": 512,
+        "memory_mib": 2048,
+        "wall_clock_seconds": 900
+      },
+      "min_conclusive_ratio": 1.0,
+      "title": "Standard Verification",
+      "version": 1
+    },
+    {
+      "accept_risk_max_severity": "medium",
+      "checks": [
+        {
+          "executes_code": true,
+          "id": "build",
+          "required": true,
+          "title": "Build verification"
+        },
+        {
+          "executes_code": true,
+          "id": "tests",
+          "required": true,
+          "title": "Test execution"
+        },
+        {
+          "executes_code": true,
+          "id": "lint",
+          "required": true,
+          "title": "Lint"
+        },
+        {
+          "executes_code": true,
+          "id": "format",
+          "required": true,
+          "title": "Formatting"
+        },
+        {
+          "executes_code": true,
+          "id": "typecheck",
+          "required": true,
+          "title": "Type checking"
+        },
+        {
+          "executes_code": false,
+          "id": "dependency_vulnerabilities",
+          "required": true,
+          "title": "Dependency vulnerabilities"
+        },
+        {
+          "executes_code": false,
+          "id": "secrets",
+          "required": true,
+          "title": "Secret detection"
+        },
+        {
+          "executes_code": false,
+          "id": "sast",
+          "required": true,
+          "title": "Static security analysis"
+        },
+        {
+          "executes_code": false,
+          "id": "architecture",
+          "required": true,
+          "title": "Architecture policy"
+        },
+        {
+          "executes_code": false,
+          "id": "api_contract",
+          "required": true,
+          "title": "API contract"
+        },
+        {
+          "executes_code": false,
+          "id": "migrations_static",
+          "required": true,
+          "title": "Migration graph"
+        },
+        {
+          "executes_code": true,
+          "id": "migrations_runtime",
+          "required": true,
+          "title": "Migration upgrade/downgrade"
+        },
+        {
+          "executes_code": false,
+          "id": "accessibility",
+          "required": false,
+          "title": "Accessibility (static)"
+        },
+        {
+          "executes_code": false,
+          "id": "performance",
+          "required": false,
+          "title": "Performance signals"
+        }
+      ],
+      "description": "Release candidates: everything in Standard plus API contract, migration graph and disposable-database migration checks, stricter security thresholds, accessibility and performance signals.",
+      "gate_rules": [
+        {
+          "category": "secrets",
+          "kinds": null,
+          "min_confidence": "low",
+          "min_severity": "high"
+        },
+        {
+          "category": "security",
+          "kinds": null,
+          "min_confidence": "high",
+          "min_severity": "high"
+        },
+        {
+          "category": "dependencies",
+          "kinds": [
+            "scanner_result"
+          ],
+          "min_confidence": "low",
+          "min_severity": "medium"
+        },
+        {
+          "category": "architecture",
+          "kinds": [
+            "policy_violation"
+          ],
+          "min_confidence": "low",
+          "min_severity": "medium"
+        },
+        {
+          "category": "api",
+          "kinds": [
+            "policy_violation"
+          ],
+          "min_confidence": "low",
+          "min_severity": "high"
+        },
+        {
+          "category": "migrations",
+          "kinds": [
+            "policy_violation"
+          ],
+          "min_confidence": "low",
+          "min_severity": "high"
+        }
+      ],
+      "id": "comprehensive",
+      "key": "comprehensive@1",
+      "limits": {
+        "cpu_millicores": 4000,
+        "max_processes": 1024,
+        "memory_mib": 4096,
+        "wall_clock_seconds": 1800
+      },
+      "min_conclusive_ratio": 1.0,
+      "title": "Comprehensive Verification",
+      "version": 1
+    }
+  ],
+  "project_override": null
+}
