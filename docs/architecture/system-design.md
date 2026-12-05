@@ -27,6 +27,8 @@ src/
   sandbox/           Assembly Sandbox: workspaces, policy, runtime backends (Docker, fake), reconciliation (Phase 6)
   quality/           Quality Guardian: profiles, planning, harnesses, static checks, result parsing, gate, reports (Phase 7)
   recovery/          Recovery Engine: cases, classification, diagnosis, patches, risk, comparison, reports (Phase 8)
+  delivery/          Delivery Platform: eligibility, change sets, providers (GitHub, fakes), credential boundary,
+                     releases, build harness, SSRF-guarded health (Phase 9)
   workflows/         composition: Boom workflows, handlers, async APIs, agent tools, worker CLI
 ```
 
@@ -57,7 +59,8 @@ See [`../security/SECURITY_OVERVIEW.md`](../security/SECURITY_OVERVIEW.md) for t
   `e90bd74c3729` (platform) → `c4f2a8d91b3e` (legacy Boom) → `5b8e1d2f9a40` (Boom fix) → `7c3d9e4a1f20`
   (Intelligence) → `9b2e5d7c3a10` (trust/approvals) → `b3c4d5e6f7a8` (task engine) → `c4d5e6f7a8b9` (usage
   ledger) → `d5e6f7a8b9c0` (artifacts) → `e6f7a8b9c0d1` (Agent Runtime) → `f7a8b9c0d1e2` (Project Intelligence) → `a8b9c0d1e2f3`
-  (Assembly Sandbox) → `b9c0d1e2f3a4` (Quality Guardian) → `c0d1e2f3a4b5` (Recovery Engine).
+  (Assembly Sandbox) → `b9c0d1e2f3a4` (Quality Guardian) → `c0d1e2f3a4b5` (Recovery Engine) → `d1e2f3a4b5c6`
+  (Delivery Platform).
 - Every revision is verified with upgrade → `alembic check` (no drift) → downgrade → upgrade. A dedicated test builds the schema **with Alembic** and round-trips every enum and Intelligence table through the ORM.
 
 ## Reliability properties

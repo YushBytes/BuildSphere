@@ -13,31 +13,27 @@ _Last updated: 2026-12-05._
 | 6 | Assembly Sandbox | ✅ Completed, with deferred items | [`PHASE_6_ASSEMBLY_SANDBOX.md`](../phases/PHASE_6_ASSEMBLY_SANDBOX.md) |
 | 7 | Quality Guardian | ✅ Completed, with deferred items | [`PHASE_7_QUALITY_GUARDIAN.md`](../phases/PHASE_7_QUALITY_GUARDIAN.md) |
 | 8 | Recovery Engine | ✅ Completed, with deferred items | [`PHASE_8_RECOVERY_ENGINE.md`](../phases/PHASE_8_RECOVERY_ENGINE.md) |
-| 9 | Delivery Platform | Not started | — |
+| 9 | Delivery Platform | ✅ Completed, with deferred items (pending CI confirmation) | [`PHASE_9_DELIVERY_PLATFORM.md`](../phases/PHASE_9_DELIVERY_PLATFORM.md) |
 | 10 | User Experience Platform | Not started | — |
 | 11 | End-to-End Integration | Not started | — |
 | 12 | Production Hardening and BuildSphere Bench | Not started | — |
 
-## Latest verification (Phase 8)
+## Latest verification (Phase 9)
 
 | Check | Result |
 |---|---|
-| Test suite, SQLite | 836 passed, 17 skipped locally (14 opt-in real-runtime tests, 2 PostgreSQL-only, 1 symlink test Windows does not permit) |
-| Test suite, PostgreSQL 16 (disposable container, incl. PostgreSQL-integration tests) | 841 passed, 15 skipped locally |
-| Alembic | upgrade → check (no drift) → downgrade → upgrade, PostgreSQL 16 and SQLite |
-| Lint / format / types | ruff baseline + strict: pass; format: pass; mypy: no issues (136 files) |
-| Real runtime, `standard` profile (runc) | Recovery real tests: 2 passed with the digest-pinned tool image (deterministic F401 repair ends VERIFIED on real evidence) |
-| Real runtime, `hardened` profile (gVisor) | CI `sandbox-real` (gVisor `release-20261130.0`): sandbox 9, quality 3, recovery 2 passed; not run locally |
-| Compose integration (Agent Runtime; Project Intelligence; Assembly Sandbox; Quality Guardian; Recovery Engine) | all five pass locally; CI `docker` job |
-| Migrations | linear chain of 13 revisions, head `c0d1e2f3a4b5` (Recovery Engine) |
-| GitHub Actions | Run 47410430575 on `d8f7fbd`: all four jobs green; PostgreSQL 842 passed / 14 skipped, SQLite 837 passed / 16 skipped (details in [`PHASE_8`](../phases/PHASE_8_RECOVERY_ENGINE.md#test-evidence)) |
+| Local, final code | delivery + agent inventory tests 122 passed / 2 skipped; real runtime (runc `standard`, not gVisor) build harness 1 passed; all six compose smokes pass; Alembic round trips clean on PostgreSQL 16 and SQLite; ruff, format, mypy (152 files) pass |
+| Local full suites | SQLite 907 passed / 19 skipped on a pre-final revision (not final evidence); disposable PostgreSQL run **ABORTED** at ~86% by system memory pressure (neither pass nor fail) |
+| Real runtime, `hardened` profile (gVisor) | CI `sandbox-real` only (not run locally): pending |
+| Migrations | linear chain of 14 revisions, head `d1e2f3a4b5c6` (Delivery Platform) |
+| GitHub Actions | pending: full PostgreSQL and SQLite suites, gVisor, lint, types, pip-audit, Docker/compose |
 
 ## Open items carried forward
 
 | Item | Blocks |
 |---|---|
 | Real end-user authentication (managed provider; vendor not chosen; boundary in place, ADR-012) | Any exposure to real users |
-| Credentials vault + `platform_credentials` constraint fix | Private repository import (Project Intelligence), Delivery Platform |
+| Credentials vault / secret provider (no vendor selected; Delivery Platform fails closed, ADR-018) | Private repository import, live repository writes and secret-using deployments |
 | Member invitation / role management endpoints | Multi-user organizations |
 | Per-client rate limiting (spend is budget-bounded; body size limited) | Public exposure |
 | Usage reservation reconciliation sweep (ADR-008) | Long-running operations hygiene |
@@ -52,7 +48,7 @@ _Last updated: 2026-12-05._
 | Vulnerability coverage depends on an operator-installed offline advisory bundle; no network-backed feed (ADR-016) | Current vulnerability data |
 | Quality Guardian execution checks beyond Python (toolchain images, dependency caches) | Verifying non-Python projects |
 | Non-SQLite disposable databases, runtime API tests, browser accessibility scans, benchmarks (ADR-016) | Deeper verification |
-| Promotion of verified repairs into workspaces/branches/commits (ADR-017) | Delivering repairs (Phase 9) |
+| Live deployment providers, pull requests, wheels/non-Python builds, signed provenance, repository-side rollback (ADR-018) | Real deployments and richer releases |
 | Repairs for dependency, secret and environment categories; formatter-generated fixes (ADR-017) | Broader automated repair |
 | Intelligence UI (no frontend exists) | Phase 10 |
 | Intelligence output-quality evaluation (datasets, scoring) | Confidence in model output beyond schema validity |

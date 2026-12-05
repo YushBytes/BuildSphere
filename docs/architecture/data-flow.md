@@ -163,3 +163,31 @@ sequenceDiagram
     QG-->>W: checks, findings, gate
     W->>W: compare (line-mapped) -> outcome -> rollback (policy) -> report -> cleanup
 ```
+
+## Delivery Platform: from a verified revision to a verified deployment (Phase 9)
+
+```mermaid
+sequenceDiagram
+    actor U as Owner/admin
+    participant API as API
+    participant W as Boom worker
+    participant RP as Repository provider (GitHub / fake)
+    participant SB as Assembly Sandbox
+    participant DP as Deployment provider (fake only)
+
+    U->>API: POST /delivery/cases {quality_run_id, repository_id, recovery_case_id?}
+    API->>W: repository_delivery@1
+    W->>W: validate: eligibility (gate PASS on the exact revision, VERIFIED recovery, allow lists)
+    W->>RP: branch heads + target tree
+    W->>W: change set vs target head (conflicts, paths, symlinks, binary, secrets, deletions) -> hash
+    U->>API: POST /cases/{id}/approval {changeset_sha256}
+    W->>RP: apply: head unchanged? -> commit (verified object by object) -> new branch / fast-forward (never forced)
+    U->>API: POST /cases/{id}/releases -> release_workflow@1
+    W->>SB: build harness job on the verified revision (network none)
+    W->>W: collect: archive hash + every member == revision manifest -> provenance
+    U->>API: POST /releases/{id}/approval (required for production)
+    U->>API: POST /cases/{id}/deployments -> deployment_workflow@1
+    U->>API: POST /deployments/{id}/approval {plan_sha256} (production: always)
+    W->>DP: submit (idempotent; secrets resolved at use, fail closed) -> status (artifact hash must match)
+    W->>W: verify: provider health + SSRF-guarded HTTP check -> SUCCEEDED / NEEDS_HUMAN_REVIEW / FAILED -> rollback
+```

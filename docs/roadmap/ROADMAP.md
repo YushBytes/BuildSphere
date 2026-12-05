@@ -60,7 +60,7 @@ permission limits and orchestrated by Boom.
 | 6 | Assembly Sandbox | ✅ Completed (deferred items below) |
 | 7 | Quality Guardian | ✅ Completed (deferred items below) |
 | 8 | Recovery Engine | ✅ Completed (deferred items below) |
-| 9 | Delivery Platform | Planned |
+| 9 | Delivery Platform | ✅ Completed (deferred items below) |
 | 10 | User Experience Platform | Planned |
 | 11 | End-to-End Integration | Planned |
 | 12 | Production Hardening and BuildSphere Bench | Planned |
@@ -224,9 +224,39 @@ commits (Phase 9); repairs for dependency, secret and environment
 categories; sandboxed formatter-generated fixes; binary changes;
 multi-attempt autonomous loops; external security assessment.
 
-### Phases 9–12
+### Phase 9 — Delivery Platform ✅
 
-- **9 Delivery Platform** — builds on the credentials vault.
+Delivered (details and evidence:
+[`../phases/PHASE_9_DELIVERY_PLATFORM.md`](../phases/PHASE_9_DELIVERY_PLATFORM.md)):
+delivery cases with a 22-state, audited, compare-and-set state machine,
+bound to a Quality Guardian run (exact revision, latest gate decision,
+verified input manifest) and optionally a VERIFIED recovery case;
+deterministic eligibility in which FAIL/BLOCKED/INCOMPLETE gates block
+delivery unless an owner/admin records an audited waiver under a policy
+that allows it; hash-bound change sets with reviewable diffs, conflict,
+stale-target, path, symlink, binary, secret and deletion checks; approved
+commits on dedicated branches, verified object by object, fast-forward
+only, never forced; a provider-neutral repository interface with a GitHub
+adapter (REST git data API) and deterministic fake providers; releases
+with deterministic identities and policy-driven versions; Python
+source-archive builds in the Assembly Sandbox with re-verified artifacts
+and provenance; environments (development, staging, production) and
+deployments through a provider-neutral interface (fake provider only),
+production requiring an approved release and an explicit plan approval;
+a fail-closed credential/secret boundary (no vault selected; development
+references separated); SSRF-guarded health verification (INCOMPLETE when
+no check is available); verified, authorized rollback with reported
+limitations; versioned delivery policies; three Boom workflows; a
+read-only Release Analyst agent; chained JSON/Markdown reports. ADR-018.
+
+**Deferred:** a production vault or credential provider and a GitHub App
+(live repository writes and private repositories are unavailable in
+production until then); live deployment providers; pull-request creation;
+wheels and non-Python builds; signed provenance; binary transfer;
+environment promotion workflows; repository-side rollback.
+
+### Phases 10–12
+
 - **10 User Experience Platform**, **11 End-to-End Integration**,
   **12 Production Hardening and BuildSphere Bench**.
 
@@ -241,7 +271,7 @@ multi-attempt autonomous loops; external security assessment.
 | Assembly Sandbox | `src/sandbox/`, `src/workflows/sandbox*.py`, `src/boom/sandbox_contract.py` | Implemented (Phase 6); network allowlists and previews deferred |
 | Quality Guardian | `src/quality/`, `src/workflows/quality*.py`, `docker/quality-tools/` | Implemented (Phase 7); execution checks for Python only |
 | Recovery Engine | `src/recovery/`, `src/workflows/recovery*.py` | Implemented (Phase 8); every repair needs a human approval |
-| Delivery Platform | `platform_credentials` table (schema only) | Not implemented |
+| Delivery Platform | `src/delivery/`, `src/workflows/delivery*.py` | Implemented (Phase 9); fake deployment provider only; live writes need a credential provider |
 
 ## Development workflow
 
