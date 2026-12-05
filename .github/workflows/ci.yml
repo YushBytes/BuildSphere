@@ -15,7 +15,7 @@ concurrency:
 env:
   # No real LLM key in CI: tests use deterministic fakes and conftest forces a fake key.
   GEMINI_API_KEY: ci-fake-key
-  NEW_CODE: src/intelligence src/llm src/boom/engine src/boom/specification_intake.py src/boom/planning.py src/boom/sandbox_contract.py src/platform/identity.py src/platform/services/auth.py src/workflows src/agents src/project_intel src/sandbox src/quality src/recovery src/platform/usage src/platform/artifacts src/platform/workspace.py src/platform/api/limits.py src/platform/api/retired.py tests/intelligence tests/boom tests/usage tests/artifacts tests/workflows tests/agents tests/project_intel tests/sandbox tests/quality tests/recovery tests/workflow_support.py tests/test_llm_providers.py tests/test_api_service.py tests/test_path_containment.py tests/test_identity.py scripts
+  NEW_CODE: src/intelligence src/llm src/boom/engine src/boom/specification_intake.py src/boom/planning.py src/boom/sandbox_contract.py src/platform/identity.py src/platform/services/auth.py src/workflows src/agents src/project_intel src/sandbox src/quality src/recovery src/delivery src/platform/usage src/platform/artifacts src/platform/workspace.py src/platform/api/limits.py src/platform/api/retired.py tests/intelligence tests/boom tests/usage tests/artifacts tests/workflows tests/agents tests/project_intel tests/sandbox tests/quality tests/recovery tests/delivery tests/workflow_support.py tests/test_llm_providers.py tests/test_api_service.py tests/test_path_containment.py tests/test_identity.py scripts
 
 jobs:
   quality:
@@ -97,7 +97,7 @@ jobs:
         run: pytest -q -rs
 
   sandbox-real:
-    name: Assembly Sandbox + Quality Guardian + Recovery Engine on a real runtime (gVisor runsc, hardened profile)
+    name: Assembly Sandbox + Quality Guardian + Recovery Engine + Delivery builds on a real runtime (gVisor runsc, hardened profile)
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -141,9 +141,14 @@ jobs:
           BUILDSPHERE_SANDBOX_REAL: "1"
           BUILDSPHERE_SANDBOX_PROFILE: hardened
         run: pytest -q -rs tests/recovery/test_docker_real.py
+      - name: Delivery Platform release builds in the hardened sandbox (real build harness; fake repository/deployment providers)
+        env:
+          BUILDSPHERE_SANDBOX_REAL: "1"
+          BUILDSPHERE_SANDBOX_PROFILE: hardened
+        run: pytest -q -rs tests/delivery/test_docker_real.py
 
   docker:
-    name: Docker image build + compose integration (agents, project intelligence, sandbox, quality, recovery; fake LLM + fake runtime)
+    name: Docker image build + compose integration (agents, project intelligence, sandbox, quality, recovery, delivery; fake LLM + fake runtime + fake delivery providers)
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -163,6 +168,7 @@ jobs:
           python3 scripts/compose_sandbox_smoke.py --base-url http://127.0.0.1:18000
           python3 scripts/compose_quality_smoke.py --base-url http://127.0.0.1:18000
           python3 scripts/compose_recovery_smoke.py --base-url http://127.0.0.1:18000
+          python3 scripts/compose_delivery_smoke.py --base-url http://127.0.0.1:18000
       - name: Compose logs on failure
         if: failure()
         run: docker compose -f docker-compose.agent-smoke.yml -p bs-agent-smoke --env-file /tmp/empty.env logs --no-color | tail -200

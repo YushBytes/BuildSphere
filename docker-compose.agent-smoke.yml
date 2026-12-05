@@ -1,4 +1,4 @@
-# Agent Runtime integration test stack (Phase 4-6): the real image, PostgreSQL,
+# Agent Runtime integration test stack (Phase 4-9): the real image, PostgreSQL,
 # migrations, API and Boom worker, with the DETERMINISTIC FAKE LLM provider and
 # the DETERMINISTIC FAKE sandbox backend (Phase 6; it never starts a process).
 # No provider key is used and no network call to any LLM is possible. No Docker
@@ -24,6 +24,8 @@ x-app: &app
     LLM_BUDGET_POLICY: enforce
     WORKSPACE_ROOT: /app/outputs
     SANDBOX_BACKEND: fake
+    # Phase 9: deterministic FAKE repository/deployment providers (file-backed; never a live service).
+    DELIVERY_FAKE_PROVIDERS: "true"
     FAKE_LLM_SCRIPT: >-
       {"requirements_analyst": [
         {"action": "tool_call", "tool": "project.get_metadata", "input": {}},
