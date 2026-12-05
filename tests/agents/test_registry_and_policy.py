@@ -112,6 +112,7 @@ def test_builtin_registry_is_valid_and_pins_tools():
         "architecture_analyst@1",
         "engineering_planner@1",
         "quality_analyst@1",
+        "release_analyst@1",
         "repair_planner@1",
         "repository_analyst@1",
         "requirements_analyst@1",

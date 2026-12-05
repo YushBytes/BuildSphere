@@ -30,6 +30,7 @@ from src.workflows.api import router as workflows_router
 from src.workflows.project_intel_api import router as project_intel_router
 from src.workflows.quality_api import router as quality_router
 from src.workflows.recovery_api import router as recovery_router
+from src.workflows.delivery_api import router as delivery_router
 from src.workflows.sandbox_api import router as sandbox_router
 from src.workflows.agents import build_agent_registry
 from src.workflows.definitions import build_registry
@@ -74,6 +75,7 @@ app.include_router(project_intel_router)
 app.include_router(sandbox_router)
 app.include_router(quality_router)
 app.include_router(recovery_router)
+app.include_router(delivery_router)
 app.include_router(legacy_ai_router())
 
 

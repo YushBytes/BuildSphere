@@ -32,6 +32,8 @@ class Permission(StrEnum):
     QUALITY_READ = "quality.read"
     # Phase 8: read-only access to one recovery case (baseline files in its change scope).
     RECOVERY_READ = "recovery.read"
+    # Phase 9: read-only access to one delivery case (no secrets, no credential references).
+    DELIVERY_READ = "delivery.read"
     # Declared so policy can name and refuse them; nothing in Phase 4 grants them.
     MODIFY_PROJECT_FILES = "project.files.modify"  # direct host file access: never granted (workspace.write)
     EXECUTE_COMMANDS = "commands.execute"  # direct host execution: never granted (sandbox.execute)
