@@ -1,0 +1,105 @@
+/**
+ * LIVE end-to-end (Phase 11): a real browser, the real production build and a REAL BuildSphere backend. No request is
+ * intercepted or mocked. Proves the frontend and backend agree on contracts, identity, tenant isolation and honest
+ * provider status, end to end through the server-side proxy.
+ */
+import { randomUUID } from "node:crypto";
+
+import { type Browser, expect, type Page, test } from "@playwright/test";
+
+const KEY = process.env.LIVE_API_KEY ?? "";
+const run = randomUUID().slice(0, 8);
+
+async function onboard(page: Page, who: string) {
+  await page.goto("/onboarding");
+  await page.getByLabel(/^Name/).fill(`${who} ${run}`);
+  await page.getByLabel(/^Email/).fill(`${who.toLowerCase()}-${run}@example.com`);
+  await page.getByRole("button", { name: "Create and continue" }).click();
+  await expect(page).not.toHaveURL(/onboarding/);
+}
+
+async function workspaceAndProject(page: Page, who: string): Promise<{ id: string; name: string }> {
+  await page.goto("/settings");
+  await page.getByLabel(/Create (a|another) workspace/).fill(`${who} Workspace ${run}`);
+  await page.getByRole("button", { name: "Create", exact: true }).click();
+  await expect(page.getByText(`${who} Workspace ${run}`, { exact: true }).filter({ visible: true }).first()).toBeVisible();
+  const name = `${who} Project ${run}`;
+  await page.goto("/projects/new");
+  await page.getByLabel(/^Name/).fill(name);
+  await page.getByLabel("Description").fill("Live end-to-end project");
+  await page.getByRole("button", { name: "Create project" }).click();
+  await page.waitForURL(/\/projects\/[0-9a-f-]{36}/);
+  const id = /\/projects\/([0-9a-f-]{36})/.exec(page.url())?.[1] ?? "";
+  expect(id).not.toBe("");
+  return { id, name };
+}
+
+async function fresh(browser: Browser): Promise<Page> {
+  return (await browser.newContext()).newPage();
+}
+
+test("a person onboards, creates a workspace and project, and their idea persists in the real backend", async ({ browser }) => {
+  const page = await fresh(browser);
+  await onboard(page, "Alice");
+  const project = await workspaceAndProject(page, "Alice");
+  await page.goto(`/projects/${project.id}/intelligence`);
+  await page.getByLabel(/^Title/).fill("Class booking");
+  await page.getByLabel(/^Description/).first().fill("Members book gym classes and pay online.");
+  await page.getByRole("button", { name: "Submit idea" }).click();
+  await expect(page.getByRole("button", { name: "Save idea" })).toBeVisible();
+  await page.reload();  // persisted server-side, not just in the page
+  await expect(page.getByLabel(/^Title/)).toHaveValue("Class booking");
+  // Honest provider status from the real capability endpoint: fake providers are labelled, never shown as live.
+  await page.goto(`/projects/${project.id}/deployments`);
+  await expect(page.getByText("No live deployment provider is integrated")).toBeVisible();
+  await expect(page.getByText(/deterministic FAKE provider .* not real deployments/)).toBeVisible();
+  await page.goto("/approvals");
+  await expect(page.getByText("Nothing is waiting for a decision")).toBeVisible();
+});
+
+test("another organization's project is not visible, in the UI or through the proxy", async ({ browser }) => {
+  const alice = await fresh(browser);
+  await onboard(alice, "Owner");
+  const project = await workspaceAndProject(alice, "Owner");
+  const mallory = await fresh(browser);
+  await onboard(mallory, "Mallory");
+  await mallory.goto(`/projects/${project.id}`);
+  await expect(mallory.getByText(project.name)).toHaveCount(0);
+  for (const path of ["runs", "intelligence/overview", "delivery/cases", "quality/runs", "agent-approvals"]) {
+    const r = await mallory.request.get(`/api/bs/v1/projects/${project.id}/${path}`);
+    expect([403, 404], path).toContain(r.status());
+  }
+  expect([403, 404]).toContain((await mallory.request.get(`/api/bs/platform/projects/${project.id}/audit-logs`)).status());
+});
+
+test("an identity the API does not accept is sent back to onboarding", async ({ browser, baseURL }) => {
+  const context = await browser.newContext();
+  await context.addCookies([{ name: "bs_dev_user", value: randomUUID(), url: baseURL ?? "http://127.0.0.1:3200", httpOnly: true }]);
+  const page = await context.newPage();
+  await page.goto("/");
+  await page.waitForURL(/\/onboarding\?reason=identity/);
+  await expect(page.getByText("Your identity was not accepted")).toBeVisible();
+});
+
+test("the proxy is not open, marks content inert, and the server key never reaches the browser", async ({ browser }) => {
+  const page = await fresh(browser);
+  const health = await page.request.get("/api/bs/health");
+  expect(health.status()).toBe(200);
+  expect(health.headers()["content-security-policy"]).toContain("default-src 'none'");
+  expect((await page.request.get("/api/bs/docs")).status()).toBe(404);
+  expect((await page.request.get("/api/bs/openapi.json")).status()).toBe(404);
+  expect((await page.request.get("/api/bs/v1/projects/x/runs")).status()).toBe(401); // no identity
+  await onboard(page, "Bob");
+  const urls = new Set<string>();
+  page.on("response", (r) => {
+    if (r.url().includes("/_next/static/") && r.url().endsWith(".js")) urls.add(r.url());
+  });
+  await page.goto("/");
+  await page.goto("/settings");
+  await expect(page.getByText("Account and identity")).toBeVisible();
+  const texts = [await page.content()];
+  for (const url of urls) texts.push(await (await page.request.get(url)).text());
+  expect(KEY.length).toBeGreaterThan(0);
+  expect(urls.size).toBeGreaterThan(0);
+  for (const text of texts) expect(text.includes(KEY)).toBe(false);
+});

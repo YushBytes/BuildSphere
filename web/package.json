@@ -14,7 +14,8 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
-    "e2e": "playwright test"
+    "e2e": "playwright test",
+    "scan:bundle": "node scripts/scan-bundle.mjs"
   },
   "dependencies": {
     "@tanstack/react-query": "5.108.5",
