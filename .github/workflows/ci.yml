@@ -15,7 +15,7 @@ concurrency:
 env:
   # No real LLM key in CI: tests use deterministic fakes and conftest forces a fake key.
   GEMINI_API_KEY: ci-fake-key
-  NEW_CODE: src/intelligence src/llm src/boom/engine src/boom/specification_intake.py src/boom/planning.py src/boom/sandbox_contract.py src/platform/identity.py src/platform/services/auth.py src/workflows src/agents src/project_intel src/sandbox src/quality src/recovery src/delivery src/platform/usage src/platform/artifacts src/platform/workspace.py src/platform/api/limits.py src/platform/api/retired.py tests/intelligence tests/boom tests/usage tests/artifacts tests/workflows tests/agents tests/project_intel tests/sandbox tests/quality tests/recovery tests/delivery tests/frontend_contract tests/workflow_support.py tests/test_llm_providers.py tests/test_api_service.py tests/test_path_containment.py tests/test_identity.py scripts
+  NEW_CODE: src/intelligence src/llm src/boom/engine src/boom/specification_intake.py src/boom/planning.py src/boom/sandbox_contract.py src/platform/identity.py src/platform/services/auth.py src/workflows src/agents src/project_intel src/sandbox src/quality src/recovery src/delivery src/platform/usage src/platform/artifacts src/platform/workspace.py src/platform/api/limits.py src/platform/api/retired.py tests/intelligence tests/boom tests/usage tests/artifacts tests/workflows tests/agents tests/project_intel tests/sandbox tests/quality tests/recovery tests/delivery tests/frontend_contract tests/integration tests/workflow_support.py tests/test_llm_providers.py tests/test_api_service.py tests/test_path_containment.py tests/test_identity.py scripts
 
 jobs:
   quality:
@@ -88,13 +88,54 @@ jobs:
           alembic check
           alembic downgrade base
           alembic upgrade head
-      - name: Test suite on PostgreSQL (including integration and migrated-schema tests)
+      - name: Test suite on PostgreSQL (including migrated-schema tests; cross-system integration runs in its own job)
         env:
           BUILDSPHERE_TEST_DATABASE_URL: ${{ env.PG }}/bs_suite
           TEST_DATABASE_URL: ${{ env.PG }}/bs_integration
-        run: pytest -q -rs
+        run: pytest -q -rs --ignore=tests/integration
       - name: Test suite on SQLite
-        run: pytest -q -rs
+        run: pytest -q -rs --ignore=tests/integration
+
+  integration:
+    name: Cross-system integration and security (lifecycle, tenant isolation, failures; PostgreSQL 16 + SQLite)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: ci_only
+          POSTGRES_DB: bs_integration_suite
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - name: Install
+        run: pip install -e ".[dev]"
+      - name: Alembic round trip on SQLite (upgrade, drift check, downgrade, upgrade)
+        env:
+          DATABASE_URL: sqlite:///./alembic-roundtrip.db
+        run: |
+          alembic upgrade head
+          alembic check
+          alembic downgrade base
+          alembic upgrade head
+      - name: Canonical lifecycle, multi-tenant isolation, integrity and failure paths on PostgreSQL
+        env:
+          BUILDSPHERE_TEST_DATABASE_URL: postgresql+psycopg2://postgres:ci_only@localhost:5432/bs_integration_suite
+        run: pytest -q -rs tests/integration
+      - name: The same on SQLite
+        run: pytest -q -rs tests/integration
 
   sandbox-real:
     name: Assembly Sandbox + Quality Guardian + Recovery Engine + Delivery builds on a real runtime (gVisor runsc, hardened profile)
@@ -169,6 +210,29 @@ jobs:
           python3 scripts/compose_quality_smoke.py --base-url http://127.0.0.1:18000
           python3 scripts/compose_recovery_smoke.py --base-url http://127.0.0.1:18000
           python3 scripts/compose_delivery_smoke.py --base-url http://127.0.0.1:18000
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - name: Live browser end-to-end against the compose stack (real API, PostgreSQL and worker; nothing intercepted)
+        working-directory: web
+        env:
+          LIVE_API_URL: http://127.0.0.1:18000
+          LIVE_API_KEY: smoke-test-api-key
+          NEXT_TELEMETRY_DISABLED: "1"
+        run: |
+          npm ci
+          npm run build
+          npx playwright install --with-deps chromium
+          npx playwright test -c playwright.live.config.ts
+      - name: Live Playwright report on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report-live
+          path: web/playwright-report-live
+          retention-days: 7
       - name: Compose logs on failure
         if: failure()
         run: docker compose -f docker-compose.agent-smoke.yml -p bs-agent-smoke --env-file /tmp/empty.env logs --no-color | tail -200
@@ -201,7 +265,12 @@ jobs:
       - name: Production build
         env:
           NEXT_TELEMETRY_DISABLED: "1"
+          BUILDSPHERE_API_KEY: ci-bundle-scan-canary-value # present at build time; the scan proves it is not inlined
         run: npm run build
+      - name: Client bundle secret scan (no server-only code, key values or credentials in browser assets)
+        env:
+          BUILDSPHERE_API_KEY: ci-bundle-scan-canary-value
+        run: npm run scan:bundle
       - name: Dependency audit
         run: npm audit --audit-level=high
       - name: Install Playwright Chromium
