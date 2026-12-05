@@ -68,7 +68,7 @@ The API audit used the live OpenAPI schema (163 routes) plus responses captured 
 | Production build succeeds | ✅ | Local build; CI `frontend` job |
 | Tests pass | ✅ | Below |
 | Documentation complete | ✅ | Six documents plus README and status updates |
-| Final commit pushed, CI green on the exact SHA | See the final report | GitHub Actions |
+| Final commit pushed, CI green on the exact SHA | ✅ | [Run 47542403442](https://github.com/YushBytes/BuildSphere/actions/runs/47542403442) on `c690546`, all jobs green |
 
 ## Test evidence (local, Windows)
 
@@ -83,7 +83,18 @@ The API audit used the live OpenAPI schema (163 routes) plus responses captured 
 | Real backend smoke through the proxy (local API, fake LLM, runtime and providers) | Identity required without a user; open-proxy guard; user, workspace and project creation; validation errors passed through; httpOnly identity cookie; all main pages 200; security headers present |
 | Backend | `tests/platform/test_platform_api.py` 24 passed; capture module skips by default; ruff baseline and strict, format, mypy (152 files) pass |
 
-The full backend suites (PostgreSQL and SQLite) and all CI jobs run on the pushed commit.
+## CI evidence
+
+Run [47542403442](https://github.com/YushBytes/BuildSphere/actions/runs/47542403442) on `c690546` (head of the Phase 10 commits): **all five jobs green**.
+
+| Job | Result |
+|---|---|
+| Frontend (new) | ESLint and strict type check pass; Vitest 62 passed (6 files); production build succeeded; npm audit 0 vulnerabilities; Playwright end-to-end 13 passed / 1 skipped (Chromium desktop + Pixel 7) |
+| Backend tests, PostgreSQL 16 | 914 passed, 20 skipped (Alembic round trip clean) |
+| Backend tests, SQLite | 909 passed, 22 skipped |
+| Lint, types, dependency audit | ruff baseline + strict, format, mypy pass; pip-audit: no known vulnerabilities |
+| Real runtime (gVisor `release-20261130.0`) | sandbox, quality, recovery and delivery real-runtime tests pass |
+| Docker + compose | image build and all six compose smokes PASS |
 
 ## Deferred and limitations
 

@@ -14,7 +14,7 @@ _Last updated: 2026-12-05._
 | 7 | Quality Guardian | ✅ Completed, with deferred items | [`PHASE_7_QUALITY_GUARDIAN.md`](../phases/PHASE_7_QUALITY_GUARDIAN.md) |
 | 8 | Recovery Engine | ✅ Completed, with deferred items | [`PHASE_8_RECOVERY_ENGINE.md`](../phases/PHASE_8_RECOVERY_ENGINE.md) |
 | 9 | Delivery Platform | ✅ Completed, with deferred items | [`PHASE_9_DELIVERY_PLATFORM.md`](../phases/PHASE_9_DELIVERY_PLATFORM.md) |
-| 10 | User Experience Platform | ✅ Completed, with deferred items (pending CI confirmation) | [`PHASE_10_USER_EXPERIENCE_PLATFORM.md`](../phases/PHASE_10_USER_EXPERIENCE_PLATFORM.md) |
+| 10 | User Experience Platform | ✅ Completed, with deferred items | [`PHASE_10_USER_EXPERIENCE_PLATFORM.md`](../phases/PHASE_10_USER_EXPERIENCE_PLATFORM.md) |
 | 11 | End-to-End Integration | Not started | — |
 | 12 | Production Hardening and BuildSphere Bench | Not started | — |
 
@@ -25,7 +25,7 @@ _Last updated: 2026-12-05._
 | Frontend, local | Vitest 62 passed; Playwright end-to-end 13 passed / 1 skipped (desktop-only keyboard check on the mobile profile); ESLint 0 problems; TypeScript strict 0 errors; production build succeeded (32 routes); npm audit 0 vulnerabilities |
 | Real backend smoke, local | Proxy and identity verified against a local API (fake LLM, runtime and providers): identity required, open-proxy guard, user, workspace and project creation, validation pass-through, httpOnly cookie, pages 200, security headers |
 | Backend, local | `tests/platform/test_platform_api.py` 24 passed (new organizations listing); ruff baseline and strict, format, mypy (152 files) pass |
-| GitHub Actions | pending: backend suites (PostgreSQL, SQLite), gVisor, compose, lint and audit, and the new `frontend` job |
+| GitHub Actions | Run [47542403442](https://github.com/YushBytes/BuildSphere/actions/runs/47542403442) on `c690546`: all five jobs green; frontend (Vitest 62, build, audit 0, Playwright 13 passed / 1 skipped); PostgreSQL 914 passed / 20 skipped; SQLite 909 passed / 22 skipped; gVisor and six compose smokes pass; pip-audit clean |
 
 ### Previous verification (Phase 9)
 
