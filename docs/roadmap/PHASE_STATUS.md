@@ -25,7 +25,7 @@ _Last updated: 2026-12-06._
 | Integration, local | `tests/integration` 14 passed (lifecycle, tenant isolation over 168 project-scoped operations, cross-system integrity and failures) |
 | Frontend, local | Vitest 65 passed; build; bundle secret scan passed; Playwright (captured) 13 passed / 1 skipped; Playwright live 4 passed against a real API |
 | Full suite, local | SQLite 908 passed / 23 skipped (excluding `tests/integration`, which ran separately); PostgreSQL left to CI |
-| GitHub Actions | _pending_ |
+| GitHub Actions | Run [47570848132](https://github.com/YushBytes/BuildSphere/actions/runs/47570848132) on `23a39bf`: all six jobs green. Integration 14 passed on PostgreSQL 16 and 14 on SQLite (plus a SQLite Alembic round trip); full suite PostgreSQL 914 passed / 20 skipped, SQLite 909 passed / 22 skipped; gVisor sandbox 9, quality 3, recovery 2, delivery 2; six compose smokes PASS; **live browser e2e against the compose stack 4 passed**; frontend Vitest 65, bundle scan passed (45 assets), Playwright 13 passed; npm audit 0; pip-audit clean |
 
 ### Previous verification (Phase 10)
 

@@ -61,7 +61,7 @@ recaptured from the real backend.
 | No secrets in the browser | ✅ | Bundle scan (canary key at build time); live e2e checks HTML and scripts |
 | Frontend works against the real backend | ✅ | `web/e2e-live` (4 tests) |
 | Fake providers never presented as live | ✅ | Lifecycle report labels; live e2e capability text |
-| CI green on the final commit | See [Verification](#verification) | |
+| CI green on the final commit | ✅ | [Verification](#verification) |
 
 ## Verification
 
@@ -72,7 +72,7 @@ recaptured from the real backend.
 | Full suite, local (SQLite, excluding `tests/integration`) | 908 passed / 23 skipped (all opt-in: real runtime, fixture capture, PostgreSQL URL) in 10 min 45 s, on the final backend code |
 | Frontend, local | Vitest 65 passed; ESLint 0; TypeScript strict 0; production build OK; bundle scan passed (45 assets; planted leak detected); Playwright (captured) 13 passed / 1 skipped; **Playwright live 4 passed** against a real API on a fresh Alembic-migrated database |
 | Lint and types | ruff baseline, strict (incl. `tests/integration`) and format pass; mypy 152 files clean |
-| GitHub Actions | _pending_ |
+| GitHub Actions | Run [47570848132](https://github.com/YushBytes/BuildSphere/actions/runs/47570848132) on `23a39bf`: all six jobs green. Integration 14 passed on PostgreSQL 16 and 14 on SQLite (plus a SQLite Alembic round trip); full suite PostgreSQL 914 passed / 20 skipped, SQLite 909 passed / 22 skipped; gVisor sandbox 9, quality 3, recovery 2, delivery 2; six compose smokes PASS; **live browser e2e against the compose stack 4 passed**; frontend Vitest 65, bundle scan passed (45 assets), Playwright 13 passed; npm audit 0; pip-audit clean |
 
 ## Not done in this phase (unchanged limits)
 
