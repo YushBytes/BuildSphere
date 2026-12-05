@@ -639,3 +639,5 @@ def register(
         registry.register_handler(handler(session_factory, factory))
     registry.register_workflow(sandbox_execution_workflow())
     registry.register_workflow(reconcile_workflow())
+    registry.set_workflow_owner(WORKFLOW, "sandbox")
+    registry.set_workflow_owner(RECONCILE_WORKFLOW, "sandbox")

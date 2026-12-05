@@ -157,6 +157,18 @@ class Registry:
         self._handlers: dict[tuple[str, int], TaskHandler] = {}
         self._workflows: dict[tuple[str, int], WorkflowDefinition] = {}
         self._run_finished_hooks: list[Callable[[Session, Any], None]] = []
+        self._owners: dict[str, str] = {}
+
+    def set_workflow_owner(self, workflow_type: str, owner: str) -> None:
+        """
+        Marks a workflow as managed by a domain system (Phase 11). Such runs carry domain state (cases, jobs,
+        quality runs) that only the owning system may change, so the generic run cancel/resume endpoints refuse
+        them and point to the owner's own action, which also applies the owner's authorization.
+        """
+        self._owners[workflow_type] = owner
+
+    def workflow_owner(self, workflow_type: str) -> str | None:
+        return self._owners.get(workflow_type)
 
     def add_run_finished_hook(self, hook: Callable[[Session, Any], None]) -> None:
         """

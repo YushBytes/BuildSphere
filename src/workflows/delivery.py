@@ -2596,6 +2596,7 @@ def register(registry: Any, session_factory: Callable[[], Session]) -> None:
         registry.register_handler(h)
     for wf in (repository_workflow(), release_workflow(), deployment_workflow()):
         registry.register_workflow(wf)
+        registry.set_workflow_owner(wf.workflow_type, "delivery")
     registry.add_run_finished_hook(_hook(session_factory, registry))
     install_fake_runtime_support()
 

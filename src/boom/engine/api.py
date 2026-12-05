@@ -14,7 +14,7 @@ from datetime import datetime
 from typing import Any
 
 from fastapi import APIRouter, Depends, Header, HTTPException, Query, Request
-from fastapi.responses import StreamingResponse
+from fastapi.responses import JSONResponse, StreamingResponse
 from pydantic import BaseModel, ConfigDict
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
@@ -101,6 +101,34 @@ class RunRead(BaseModel):
     started_at: datetime | None
     completed_at: datetime | None
     cancel_requested_at: datetime | None
+    # Phase 11: the domain system that owns this run's state (None for generic runs: briefs, plans, agents, imports).
+    managed_by: str | None = None
+
+
+# Where an owned run is cancelled instead (the owner's action applies the owner's authorization and state).
+OWNER_ACTIONS = {
+    "sandbox": "POST /v1/projects/{project_id}/sandbox/executions/{job_id}/cancel",
+    "quality": "POST /v1/projects/{project_id}/quality/runs/{quality_run_id}/cancel",
+    "recovery": "POST /v1/projects/{project_id}/recovery/cases/{case_id}/cancel",
+    "delivery": "POST /v1/projects/{project_id}/delivery/cases/{case_id}/cancel",
+}
+
+
+def _read(run: WorkflowRun, registry: Registry) -> RunRead:
+    return RunRead.model_validate(run).model_copy(update={"managed_by": registry.workflow_owner(run.workflow_type)})
+
+
+def _refuse_owned(run: WorkflowRun, registry: Registry, action: str) -> JSONResponse | None:
+    owner = registry.workflow_owner(run.workflow_type)
+    if owner is None:
+        return None
+    detail = (
+        f"This {run.workflow_type} run is managed by {owner}; cancel it through {OWNER_ACTIONS[owner]}."
+        if action == "cancel"
+        else f"This {run.workflow_type} run is managed by {owner} and cannot be resumed generically; start a new "
+        "operation from that system."
+    )
+    return JSONResponse(status_code=409, content={"code": "managed_by_domain", "detail": detail, "managed_by": owner})
 
 
 class RunDetail(RunRead):
@@ -125,6 +153,7 @@ def _run(db: Session, project: Project, run_id: str) -> WorkflowRun:
 def list_runs(
     project: Project = Depends(get_authorized_project),
     db: Session = Depends(get_db),
+    registry: Registry = Depends(get_registry),
     limit: int = Query(20, ge=1, le=100),
     offset: int = Query(0, ge=0),
     status: str | None = Query(None),
@@ -134,14 +163,19 @@ def list_runs(
         stmt = stmt.where(WorkflowRun.status == status)
     total = db.execute(select(func.count()).select_from(stmt.subquery())).scalar_one()
     items = db.execute(stmt.order_by(WorkflowRun.created_at.desc()).limit(limit).offset(offset)).scalars().all()
-    return RunPage(items=[RunRead.model_validate(r) for r in items], total=total, limit=limit, offset=offset)
+    return RunPage(items=[_read(r, registry) for r in items], total=total, limit=limit, offset=offset)
 
 
 @router.get("/{run_id}", response_model=RunDetail)
-def get_run(run_id: str, project: Project = Depends(get_authorized_project), db: Session = Depends(get_db)):
+def get_run(
+    run_id: str,
+    project: Project = Depends(get_authorized_project),
+    db: Session = Depends(get_db),
+    registry: Registry = Depends(get_registry),
+):
     run = _run(db, project, run_id)
     return RunDetail.model_validate(
-        {**RunRead.model_validate(run).model_dump(), "tasks": [TaskSummary.model_validate(t) for t in run.tasks]}
+        {**_read(run, registry).model_dump(), "tasks": [TaskSummary.model_validate(t) for t in run.tasks]}
     )
 
 
@@ -180,9 +214,11 @@ def cancel_run(
     user: User = Depends(get_current_user),
     registry: Registry = Depends(get_registry),
 ):
-    _run(db, project, run_id)
+    refused = _refuse_owned(_run(db, project, run_id), registry, "cancel")
+    if refused is not None:
+        return refused
     try:
-        return service.cancel_run(db, registry, run_id, actor=f"user:{user.id}")
+        return _read(service.cancel_run(db, registry, run_id, actor=f"user:{user.id}"), registry)
     except service.InvalidRunState as exc:
         raise HTTPException(status_code=409, detail=str(exc)) from None
 
@@ -195,9 +231,11 @@ def resume_run(
     user: User = Depends(get_current_user),
     registry: Registry = Depends(get_registry),
 ):
-    _run(db, project, run_id)
+    refused = _refuse_owned(_run(db, project, run_id), registry, "resume")
+    if refused is not None:
+        return refused
     try:
-        return service.resume_run(db, registry, run_id, actor=f"user:{user.id}")
+        return _read(service.resume_run(db, registry, run_id, actor=f"user:{user.id}"), registry)
     except service.InvalidRunState as exc:
         raise HTTPException(status_code=409, detail=str(exc)) from None
 

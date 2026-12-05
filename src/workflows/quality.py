@@ -1686,6 +1686,7 @@ def register(registry: Any, session_factory: Callable[[], Session]) -> None:
     for h in handlers:
         registry.register_handler(h)
     registry.register_workflow(quality_workflow())
+    registry.set_workflow_owner(WORKFLOW, "quality")
     registry.add_run_finished_hook(_hook(session_factory, registry))
 
 
