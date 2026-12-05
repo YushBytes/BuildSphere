@@ -52,4 +52,5 @@ Further reading:
 - [`recovery-engine.md`](recovery-engine.md): Recovery Engine design
 - [`delivery-platform.md`](delivery-platform.md): Delivery Platform design
 - [`user-experience-platform.md`](user-experience-platform.md): the web application (Phase 10)
+- [`END_TO_END_INTEGRATION.md`](END_TO_END_INTEGRATION.md): how the systems compose; hand-off, hash and ownership rules (Phase 11)
 - [`../decisions/`](../decisions/): architecture decision records (ADR-001 to ADR-017)

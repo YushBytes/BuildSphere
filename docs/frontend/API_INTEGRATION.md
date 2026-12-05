@@ -117,7 +117,7 @@ For up to 12 active projects, polled every 30 s:
 | Recovery proposals | cases with state `AWAITING_APPROVAL` |
 | Repository delivery and deployment plans | `delivery/cases?state=AWAITING_APPROVAL` (by stage) |
 | Releases | releases with state `ready` |
-| Agent tool calls | executions with status `waiting_approval` |
+| Agent tool calls | `agent-approvals?status=pending` (Phase 11; read-only list, decided on the execution page) |
 
 Each item links to the page that shows the exact operation; decisions are always made there.
 

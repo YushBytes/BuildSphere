@@ -25,6 +25,7 @@ Base: `/v1/projects/{project_id}`
 | `GET` | `/agent-executions/{execution_id}` | Structured result (below) |
 | `GET` | `/agent-executions/{execution_id}/actions` | Ordered history: step, kind, tool, status, sanitized input and result, error code, attempt, duration |
 | `GET` | `/agent-executions/{execution_id}/approvals` | Approval requests, with the exact input being authorized and its `operation_sha256` |
+| `GET` | `/agent-approvals?status&limit` | Phase 11. Read-only list of the project's agent tool approvals (`status`: `pending`, `approved`, `rejected`, `expired`; `limit` ≤ 200), each with `execution_id` and `agent_id`. Member |
 | `POST` | `/agent-approvals/{approval_id}/decision` | **Owner/admin.** Body `{"decision": "approved"\|"rejected", "operation_sha256": "<64 hex>", "note"?}` |
 
 `POST /agent-executions` errors:

@@ -275,10 +275,27 @@ explicitly overridden. One backend addition: `GET /platform/organizations`.
 management (no backend); policy editors; trend charts (no time series);
 live deployment providers and a secret vault (Phase 9 limits).
 
-### Phases 11–12
+### Phase 11 — End-to-End Integration ✅
 
-- **11 End-to-End Integration**, **12 Production Hardening and
-  BuildSphere Bench**.
+Delivered (details and evidence:
+[`../phases/PHASE_11_END_TO_END_INTEGRATION.md`](../phases/PHASE_11_END_TO_END_INTEGRATION.md)):
+an integration audit from source (ten findings, all resolved); a canonical
+30-step lifecycle test from idea to deployment through the public API;
+an OpenAPI-driven multi-tenant isolation matrix over every project-scoped
+route; cross-system integrity and failure tests (all 20 failure scenarios
+mapped); workflow ownership so the generic run controls cannot bypass a
+domain system; a read-only project-level agent approvals list; a fix that
+records deployment integrity failures; frontend fixes (agent status,
+engineering plan, ownership, invalid identity, an identity-switch race);
+a client-bundle secret scan; and a live browser e2e against the compose
+stack. New CI `integration` job.
+
+**Deferred:** production authentication, secrets vault and live providers
+(unchanged limits); role restriction of generic run controls.
+
+### Phase 12
+
+- **12 Production Hardening and BuildSphere Bench** (not started).
 
 ## How existing code maps to the systems
 

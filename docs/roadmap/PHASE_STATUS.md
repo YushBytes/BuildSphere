@@ -1,6 +1,6 @@
 # Phase status
 
-_Last updated: 2026-12-05._
+_Last updated: 2026-12-06._
 
 | Phase | Name | Status | Evidence |
 |---|---|---|---|
@@ -15,10 +15,19 @@ _Last updated: 2026-12-05._
 | 8 | Recovery Engine | ✅ Completed, with deferred items | [`PHASE_8_RECOVERY_ENGINE.md`](../phases/PHASE_8_RECOVERY_ENGINE.md) |
 | 9 | Delivery Platform | ✅ Completed, with deferred items | [`PHASE_9_DELIVERY_PLATFORM.md`](../phases/PHASE_9_DELIVERY_PLATFORM.md) |
 | 10 | User Experience Platform | ✅ Completed, with deferred items | [`PHASE_10_USER_EXPERIENCE_PLATFORM.md`](../phases/PHASE_10_USER_EXPERIENCE_PLATFORM.md) |
-| 11 | End-to-End Integration | Not started | — |
+| 11 | End-to-End Integration | ✅ Completed, with deferred items | [`PHASE_11_END_TO_END_INTEGRATION.md`](../phases/PHASE_11_END_TO_END_INTEGRATION.md) |
 | 12 | Production Hardening and BuildSphere Bench | Not started | — |
 
-## Latest verification (Phase 10)
+## Latest verification (Phase 11)
+
+| Check | Result |
+|---|---|
+| Integration, local | `tests/integration` 14 passed (lifecycle, tenant isolation over 168 project-scoped operations, cross-system integrity and failures) |
+| Frontend, local | Vitest 65 passed; build; bundle secret scan passed; Playwright (captured) 13 passed / 1 skipped; Playwright live 4 passed against a real API |
+| Full suite, local | SQLite 908 passed / 23 skipped (excluding `tests/integration`, which ran separately); PostgreSQL left to CI |
+| GitHub Actions | _pending_ |
+
+### Previous verification (Phase 10)
 
 | Check | Result |
 |---|---|
@@ -46,7 +55,7 @@ _Last updated: 2026-12-05._
 | Member invitation / role management endpoints | Multi-user organizations |
 | Per-client rate limiting (spend is budget-bounded; body size limited) | Public exposure |
 | Usage reservation reconciliation sweep (ADR-008) | Long-running operations hygiene |
-| Run cancel/resume restricted by role (any member today) | Multi-user organizations |
+| Run cancel/resume restricted by role for generic runs (any member today; runs owned by Sandbox, Quality, Recovery and Delivery are controlled only through their own systems since Phase 11) | Multi-user organizations |
 | Sandbox network allowlists (egress proxy), preview servers, dependency caches (ADR-015) | Dependency installation from registries, live previews |
 | Dedicated sandbox worker host with gVisor (deployment) | Production use of the Assembly Sandbox |
 | External security assessment of the sandbox | Exposure to untrusted users |

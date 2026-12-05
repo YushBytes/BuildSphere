@@ -50,7 +50,7 @@ The backend had no way to discover a user's workspaces: there was a route to cre
 - Authentication: development identity only. A production build is unusable without the explicit override.
 - Notifications and member invitations: no backend.
 - Live deployments, a secret vault and private repositories: not integrated (Phase 9 limits).
-- Pending agent tool approvals: there is no project-wide list endpoint, so the Approval Center finds executions in `waiting_approval` and links to them.
+- Pending agent tool approvals come from the read-only `GET /v1/projects/{id}/agent-approvals?status=pending` (Phase 11); decisions stay on the execution page.
 - Cross-project views (dashboard, approvals) cover at most the 12 most recent active projects (health covers 6), to bound the request fan-out.
 - Audit logs are returned as complete lists by the API and are paged in the browser.
 - Delivery policies, budgets, quality policies and suppressions are shown read-only or with the existing mutation endpoints. There is no policy editor UI; policy changes use the API.

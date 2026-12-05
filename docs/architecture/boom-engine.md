@@ -11,7 +11,7 @@ Boom is BuildSphere's durable orchestration engine. Since Phase 3 it runs **gene
 | `src/boom/engine/registry.py` | `Registry`, `WorkflowDefinition`, `TaskSpec`, handler protocol, `TaskContext`, `TaskOutcome`, `TaskFailure`, `GateDecision` |
 | `src/boom/engine/service.py` | Create, advance, claim, start, heartbeat, complete, gates, cancel, resume, events |
 | `src/boom/engine/worker.py` | `TaskWorker`: claim, heartbeat, run handler, complete |
-| `src/boom/engine/api.py` | `/v1/projects/{id}/runs`: read, cancel, resume, SSE events |
+| `src/boom/engine/api.py` | `/v1/projects/{id}/runs`: read, cancel, resume, SSE events. Runs of workflows owned by a domain system (`Registry.set_workflow_owner`: sandbox, quality, recovery, delivery) report `managed_by` and are refused by the generic cancel/resume with `409 managed_by_domain` (Phase 11) |
 | `src/boom/specification_intake.py` | `accept_snapshot()`: independent re-validation of an approved specification |
 | `src/boom/planning.py` | Deterministic engineering plan from an accepted specification |
 | `src/boom/sandbox_contract.py` | `SandboxJobSpec` v1: contract only, never executed |

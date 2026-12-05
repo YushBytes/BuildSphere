@@ -42,8 +42,10 @@ Base: `/v1/projects/{project_id}/runs`
 | `GET` | `` | Paginated (`limit` ≤ 200, `offset`), optional `status` filter |
 | `GET` | `/{run_id}` | Run with task summaries |
 | `GET` | `/{run_id}/tasks/{task_id}` | Task detail: input, result, dependencies, attempts |
-| `POST` | `/{run_id}/cancel` | Durable, cooperative cancellation. `409` if already terminal |
-| `POST` | `/{run_id}/resume` | Re-runs failed, cancelled and upstream-skipped tasks. `409` unless failed or cancelled |
+| `POST` | `/{run_id}/cancel` | Durable, cooperative cancellation. `409` if already terminal. `409 {"code": "managed_by_domain", "managed_by": "<system>"}` for runs owned by Sandbox, Quality, Recovery or Delivery: cancel those through their own endpoints (Phase 11) |
+| `POST` | `/{run_id}/resume` | Re-runs failed, cancelled and upstream-skipped tasks. `409` unless failed or cancelled; `409 managed_by_domain` for owned runs |
+
+Every run carries `managed_by`: the owning system (`sandbox`, `quality`, `recovery`, `delivery`) or `null` for generic runs (briefs, plans, repository analysis, agents).
 | `GET` | `/{run_id}/events` | Server-Sent Events, ordered by gapless `id` (sequence). Resume with `Last-Event-ID` or `?after=`. The stream ends with `STREAM_END` after 15 s or when the run is terminal |
 
 ## Usage and budgets ([ADR-008](../decisions/ADR-008-llm-usage-ledger.md))
