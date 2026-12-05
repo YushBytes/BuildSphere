@@ -97,6 +97,18 @@ def test_nonmember_cannot_access_organization(client):
     assert r.status_code == 403
 
 
+def test_list_my_organizations_returns_only_own_memberships(client):
+    owner_id = _create_user(client, "lister@example.com")
+    stranger_id = _create_user(client, "other-lister@example.com")
+    mine = client.post("/platform/organizations", json={"name": "Mine"}, headers=auth(owner_id)).json()
+    client.post("/platform/organizations", json={"name": "Theirs"}, headers=auth(stranger_id))
+
+    r = client.get("/platform/organizations", headers=auth(owner_id))
+    assert r.status_code == 200
+    assert [(m["organization"]["id"], m["role"]) for m in r.json()] == [(mine["id"], "owner")]
+    assert client.get("/platform/organizations", headers={"X-API-Key": API_KEY}).status_code == 401
+
+
 def test_get_nonexistent_organization_is_404(client):
     user_id = _create_user(client)
     r = client.get("/platform/organizations/does-not-exist", headers=auth(user_id))

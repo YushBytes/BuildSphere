@@ -24,6 +24,13 @@ class OrganizationRead(BaseModel):
     updated_at: datetime
 
 
+class OrganizationMembershipRead(BaseModel):
+    """An organization the current user belongs to, with the user's role (Phase 10: workspace discovery)."""
+
+    organization: OrganizationRead
+    role: MembershipRole
+
+
 class OrganizationMemberRead(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 

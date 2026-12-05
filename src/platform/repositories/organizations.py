@@ -39,6 +39,16 @@ def get_membership(db: Session, *, organization_id: str, user_id: str) -> Option
     ).scalar_one_or_none()
 
 
+def list_for_user(db: Session, user_id: str) -> List[OrganizationMembership]:
+    stmt = (
+        select(OrganizationMembership)
+        .options(joinedload(OrganizationMembership.organization))
+        .where(OrganizationMembership.user_id == user_id)
+        .order_by(OrganizationMembership.created_at)
+    )
+    return list(db.execute(stmt).scalars().unique().all())
+
+
 def list_members(db: Session, organization_id: str) -> List[OrganizationMembership]:
     return list(
         db.execute(
