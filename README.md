@@ -2,7 +2,7 @@
 
 **BuildSphere is an AI-powered software engineering and delivery platform** (formerly *LaunchPad AI*). Its long-term goal is to understand, plan, build, validate, repair and deliver software through controlled, observable engineering workflows. It is not meant to be another prompt-to-code generator.
 
-> **Status: foundation, Intelligence, Boom orchestration, Agent Runtime, Project Intelligence, Assembly Sandbox, Quality Guardian, Recovery Engine and Delivery Platform.** Phases 0–9 of the [roadmap](docs/roadmap/ROADMAP.md) are complete; Phase 10 onward has not started. BuildSphere is **not production-ready**: there is no real end-user authentication and no secrets vault yet (see [Security](docs/security/SECURITY_OVERVIEW.md)).
+> **Status: foundation, Intelligence, Boom orchestration, Agent Runtime, Project Intelligence, Assembly Sandbox, Quality Guardian, Recovery Engine, Delivery Platform and the web application.** Phases 0–10 of the [roadmap](docs/roadmap/ROADMAP.md) are complete; Phase 11 onward has not started. BuildSphere is **not production-ready**: there is no real end-user authentication and no secrets vault yet (see [Security](docs/security/SECURITY_OVERVIEW.md)).
 
 ## What it does today
 
@@ -22,9 +22,9 @@
 | **Quality Guardian:** evidence-driven verification of a frozen snapshot or workspace revision with versioned profiles (quick, standard, comprehensive); build, tests (pytest/unittest), lint, formatting, type checking and Alembic migrations run as Assembly Sandbox jobs approved per plan hash; static secret detection (redacted), static security indicators, dependency vulnerabilities from an offline advisory bundle, API contract, migration graph, architecture policy and accessibility checks; deterministic gate where missing evidence never passes; audited waivers; JSON/Markdown reports; read-only Quality Analyst agent | ✅ Implemented ([design](docs/architecture/quality-guardian.md), [API](docs/api/quality-guardian-api.md), [security](docs/security/QUALITY_GUARDIAN_SECURITY.md)). Execution checks for Python only; other ecosystems reported as not supported |
 | **Recovery Engine:** recovery cases from Quality Guardian findings (or manual reports) on an immutable baseline; deterministic failure classification (environment failures never get a source patch); diagnosis that separates verified observations from AI hypotheses; minimal structured patches bound to content hashes; deterministic risk (PROHIBITED never approvable, HIGH needs acknowledgement); exact owner/admin approval of the proposal hash; application in the Assembly Sandbox as a new revision; independent Quality Guardian verification with line-mapped regression comparison; rollback that preserves history | ✅ Implemented ([design](docs/architecture/recovery-engine.md), [API](docs/api/recovery-engine-api.md), [security](docs/security/RECOVERY_ENGINE_SECURITY.md)). Every repair needs a human approval; verified repairs are delivered through the Delivery Platform |
 | **Delivery Platform:** delivery cases bound to a Quality Guardian gate on the exact revision (and a VERIFIED recovery case for repairs); deterministic eligibility (failing gates block delivery; audited admin waivers only under policy); hash-bound change sets with diffs, conflict, stale-target, path, symlink, binary, secret and deletion checks; approved commits on dedicated branches, verified object by object, never force-pushed; GitHub adapter and deterministic fake providers; releases; Python source-archive builds in the Assembly Sandbox with verified provenance; environments and deployments (fake provider only; production needs an approved release and an explicit plan approval); SSRF-guarded health checks; verified rollback; fail-closed credential boundary | ✅ Implemented ([design](docs/architecture/delivery-platform.md), [API](docs/api/delivery-platform-api.md), [security](docs/security/DELIVERY_PLATFORM_SECURITY.md)). No live deployment provider and no secrets vault: live repository writes and secret-using deployments are unavailable in production |
-| Frontend / UI | ⏳ None. BuildSphere is API-only today |
+| **Web application (User Experience Platform):** Next.js frontend in `web/` for every system above (dashboard, projects, Intelligence, Project Intelligence, Project X-Ray, workflows, agents, sandbox, quality, recovery, delivery, releases, deployments, approvals, activity, settings); real data only; exact-hash approvals with confirmation; fake providers labelled; API key held server-side behind an allow-listed proxy | ✅ Implemented ([architecture](docs/architecture/user-experience-platform.md), [frontend docs](docs/frontend/)). Development identity only: no authentication provider is selected |
 
-**Not implemented (do not assume otherwise):** production authentication (no managed identity provider is chosen; `X-User-Id` is an **unverified development identity stub**), a credentials vault (so live private-repository access, live repository writes and secret-using deployments are unavailable in production), any live deployment provider (only a deterministic fake provider exists), private repository import, network access from sandboxed jobs, preview servers, any execution outside the Assembly Sandbox (the API and ordinary worker code never run project code), autonomous code modification without approval (every repair and every delivery needs an exact human approval), force pushes or automatic default-branch commits, and a frontend. The sandbox has not been independently security-assessed. BuildSphere is **not production-ready**.
+**Not implemented (do not assume otherwise):** production authentication (no managed identity provider is chosen; `X-User-Id` is an **unverified development identity stub**), a credentials vault (so live private-repository access, live repository writes and secret-using deployments are unavailable in production), any live deployment provider (only a deterministic fake provider exists), private repository import, network access from sandboxed jobs, preview servers, any execution outside the Assembly Sandbox (the API and ordinary worker code never run project code), autonomous code modification without approval (every repair and every delivery needs an exact human approval), force pushes or automatic default-branch commits. The sandbox has not been independently security-assessed. BuildSphere is **not production-ready**.
 
 Architecture overview: [`docs/architecture/overview.md`](docs/architecture/overview.md).
 
@@ -132,6 +132,16 @@ curl -X POST localhost:8000/v1/projects/$PROJECT_ID/intelligence/brief-runs -H "
 
 The full flow (clarifications, approval, planning) is in [`docs/api/intelligence-api.md`](docs/api/intelligence-api.md) and [`docs/api/workflows-api.md`](docs/api/workflows-api.md).
 
+## Web application
+
+The frontend lives in `web/` (Next.js 16, TypeScript strict, Tailwind 4). See the [development guide](docs/frontend/DEVELOPMENT_GUIDE.md):
+
+```bash
+cd web && cp .env.example .env.local   # set BUILDSPHERE_API_URL and BUILDSPHERE_API_KEY (server-side only)
+npm ci && npm run dev                   # http://localhost:3000
+npm run lint && npm run typecheck && npm test && npm run build && npm run e2e
+```
+
 ## Testing
 
 ```bash
@@ -173,7 +183,7 @@ Summary; the detailed, evidence-backed status (including all deferred items) is 
 | 7 | Quality Guardian | ✅ Complete, with deferred items ([evidence](docs/phases/PHASE_7_QUALITY_GUARDIAN.md)) |
 | 8 | Recovery Engine | ✅ Complete, with deferred items ([evidence](docs/phases/PHASE_8_RECOVERY_ENGINE.md)) |
 | 9 | Delivery Platform | ✅ Complete, with deferred items ([evidence](docs/phases/PHASE_9_DELIVERY_PLATFORM.md)) |
-| 10 | User Experience Platform | Not started |
+| 10 | User Experience Platform | ✅ Complete, with deferred items ([evidence](docs/phases/PHASE_10_USER_EXPERIENCE_PLATFORM.md)) |
 | 11 | End-to-End Integration | Not started |
 | 12 | Production Hardening and BuildSphere Bench | Not started |
 

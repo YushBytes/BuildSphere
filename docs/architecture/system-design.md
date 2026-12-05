@@ -30,6 +30,7 @@ src/
   delivery/          Delivery Platform: eligibility, change sets, providers (GitHub, fakes), credential boundary,
                      releases, build harness, SSRF-guarded health (Phase 9)
   workflows/         composition: Boom workflows, handlers, async APIs, agent tools, worker CLI
+web/                 the web application (Phase 10): Next.js App Router, server-side API proxy, identity adapter
 ```
 
 Rules:

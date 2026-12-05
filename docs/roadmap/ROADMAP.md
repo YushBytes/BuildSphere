@@ -61,7 +61,7 @@ permission limits and orchestrated by Boom.
 | 7 | Quality Guardian | ✅ Completed (deferred items below) |
 | 8 | Recovery Engine | ✅ Completed (deferred items below) |
 | 9 | Delivery Platform | ✅ Completed (deferred items below) |
-| 10 | User Experience Platform | Planned |
+| 10 | User Experience Platform | ✅ Completed (deferred items below) |
 | 11 | End-to-End Integration | Planned |
 | 12 | Production Hardening and BuildSphere Bench | Planned |
 
@@ -255,10 +255,30 @@ production until then); live deployment providers; pull-request creation;
 wheels and non-Python builds; signed provenance; binary transfer;
 environment promotion workflows; repository-side rollback.
 
-### Phases 10–12
+### Phase 10 — User Experience Platform ✅
 
-- **10 User Experience Platform**, **11 End-to-End Integration**,
-  **12 Production Hardening and BuildSphere Bench**.
+Delivered (details and evidence:
+[`../phases/PHASE_10_USER_EXPERIENCE_PLATFORM.md`](../phases/PHASE_10_USER_EXPERIENCE_PLATFORM.md)):
+the BuildSphere web application (`web/`, Next.js 16, TypeScript strict,
+Tailwind 4): an application shell and design system; a dashboard built
+from real data; projects; the Intelligence workflow with hash-bound brief
+approval; Project Intelligence; an evidence-backed Project X-Ray graph
+with an accessible table view; Boom workflow monitoring with live SSE
+events; agent, sandbox, quality, recovery, delivery, release and
+deployment interfaces with exact-hash approvals behind confirmation; an
+Approval Center; activity and settings. The API key stays on the server
+behind an allow-listed proxy; a provider-neutral identity adapter labels
+the development identity and refuses it in production builds unless
+explicitly overridden. One backend addition: `GET /platform/organizations`.
+
+**Deferred:** an authentication provider; notifications and member
+management (no backend); policy editors; trend charts (no time series);
+live deployment providers and a secret vault (Phase 9 limits).
+
+### Phases 11–12
+
+- **11 End-to-End Integration**, **12 Production Hardening and
+  BuildSphere Bench**.
 
 ## How existing code maps to the systems
 

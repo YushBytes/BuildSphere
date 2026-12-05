@@ -51,4 +51,5 @@ Further reading:
 - [`quality-guardian.md`](quality-guardian.md): Quality Guardian design
 - [`recovery-engine.md`](recovery-engine.md): Recovery Engine design
 - [`delivery-platform.md`](delivery-platform.md): Delivery Platform design
+- [`user-experience-platform.md`](user-experience-platform.md): the web application (Phase 10)
 - [`../decisions/`](../decisions/): architecture decision records (ADR-001 to ADR-017)
