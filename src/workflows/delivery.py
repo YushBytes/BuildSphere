@@ -1840,10 +1840,9 @@ class DeployHandler(_Handler):
                 ),
             )
 
-        if d.plan.get("requires_approval") and approval is None:
-            return fail("APPROVAL_INVALID", "No valid approval for this exact deployment plan.")
-        if artifact is None or hashlib.sha256(artifact).hexdigest() != d.artifact_sha256:
-            return fail("ARTIFACT_INTEGRITY_FAILED", "The release artifact failed verification; nothing was deployed.")
+        # Record the attempt first (case DEPLOYING), so every refusal below is a legal DEPLOYING -> FAILED transition
+        # with the deployment marked failed; the provider is only called after every check has passed (Phase 11 fix:
+        # an integrity failure used to crash on ARTIFACT_READY -> FAILED and leave the deployment stuck "approved").
         if case.state != "DEPLOYING":
             self._move(
                 ctx,
@@ -1855,6 +1854,10 @@ class DeployHandler(_Handler):
                 stage="deployment",
                 extra=lambda s: _dep_set(s, d.id, state="deploying", approval_id=approval.id if approval else None),
             )
+        if d.plan.get("requires_approval") and approval is None:
+            return fail("APPROVAL_INVALID", "No valid approval for this exact deployment plan; nothing was deployed.")
+        if artifact is None or hashlib.sha256(artifact).hexdigest() != d.artifact_sha256:
+            return fail("ARTIFACT_INTEGRITY_FAILED", "The release artifact failed verification; nothing was deployed.")
         secrets: dict[str, str] = {}
         provider_secret = get_secret_provider()
         for ref_id, name, kind, locator in ref_rows:
