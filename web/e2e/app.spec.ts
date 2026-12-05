@@ -1,0 +1,203 @@
+/**
+ * End-to-end: the real production build in a real browser (desktop and mobile). The identity goes through the real
+ * server-side session route (development identity, explicitly allowed for this test server); BuildSphere API calls are
+ * answered at the browser's /api/bs boundary with responses captured from the real backend. No backend, LLM or cloud
+ * credentials are used.
+ */
+import { expect, type Page, test } from "@playwright/test";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+
+const FIXTURES = join(__dirname, "..", "src", "test", "fixtures", "api");
+const fx = (name: string) => JSON.parse(readFileSync(join(FIXTURES, `${name}.json`), "utf-8"));
+
+const USER = "295663f1-17ba-464b-aadf-d96ffe20dbdd";
+const P = "11111111-2222-4333-8444-555555555555";
+const v1 = `v1/projects/${P}`;
+
+type Route = unknown | ((body: unknown) => { status?: number; body: unknown; contentType?: string });
+
+async function api(page: Page, routes: Record<string, Route>) {
+  const posted: { path: string; body: unknown }[] = [];
+  await page.route("**/api/bs/**", async (route) => {
+    const req = route.request();
+    const url = new URL(req.url());
+    const path = url.pathname.replace(/^\/api\/bs\//, "");
+    const key = [`${req.method()} ${path}${url.search}`, `${req.method()} ${path}`].find((k) => k in routes);
+    const body = req.postData() ? JSON.parse(req.postData() as string) : undefined;
+    if (req.method() !== "GET") posted.push({ path, body });
+    if (!key) return route.fulfill({ status: 404, json: { code: "not_mocked", detail: `${req.method()} ${path}` } });
+    const handler = routes[key];
+    if (typeof handler === "function") {
+      const r = (handler as (b: unknown) => { status?: number; body: unknown; contentType?: string })(body);
+      return typeof r.body === "string"
+        ? route.fulfill({ status: r.status ?? 200, body: r.body, contentType: r.contentType ?? "text/plain" })
+        : route.fulfill({ status: r.status ?? 200, json: r.body });
+    }
+    return route.fulfill({ json: handler });
+  });
+  return posted;
+}
+
+const org = () => fx("platform_organizations")[0].organization.id as string;
+const project = () => ({ ...fx("platform_project"), id: P, name: "Gym Booking" });
+
+function base(): Record<string, Route> {
+  return {
+    "GET platform/organizations": fx("platform_organizations"),
+    "GET platform/users/me": fx("platform_me"),
+    [`GET platform/organizations/${org()}/projects`]: [project()],
+    [`GET platform/projects/${P}`]: project(),
+    [`GET platform/organizations/${org()}/audit-logs`]: fx("organization_audit_logs"),
+    [`GET platform/projects/${P}/audit-logs`]: fx("project_audit_logs"),
+    [`GET ${v1}/runs`]: fx("runs_page"),
+    [`GET ${v1}/quality/runs`]: fx("quality_runs"),
+    [`GET ${v1}/recovery/cases`]: fx("recovery_cases"),
+    [`GET ${v1}/delivery/cases`]: fx("delivery_cases"),
+    [`GET ${v1}/delivery/deployments`]: fx("delivery_deployments"),
+    [`GET ${v1}/delivery/releases`]: fx("delivery_releases"),
+    [`GET ${v1}/sandbox/executions`]: fx("sandbox_executions"),
+    [`GET ${v1}/agent-executions`]: fx("agent_executions"),
+    [`GET ${v1}/intelligence`]: fx("intelligence_overview"),
+  };
+}
+
+test.beforeEach(async ({ context, baseURL }) => {
+  await context.addCookies([{ name: "bs_dev_user", value: USER, url: baseURL as string, httpOnly: true, sameSite: "Strict" }]);
+});
+
+async function openNav(page: Page) {
+  const menu = page.getByRole("button", { name: "Open navigation" });
+  if (await menu.isVisible()) await menu.click();
+}
+
+test("dashboard, projects and project creation", async ({ page }) => {
+  const created = { ...project(), id: "22222222-2222-4333-8444-555555555555", name: "New Service" };
+  const posted = await api(page, { ...base(), [`POST platform/organizations/${org()}/projects`]: created, [`GET platform/projects/${created.id}`]: created });
+  await page.goto("/");
+  await expect(page.getByRole("heading", { name: "Dashboard" })).toBeVisible();
+  await expect(page.getByText(/Development mode: the identity is an unverified development stub|UNVERIFIED development identity/)).toBeVisible();
+  await expect(page.getByRole("link", { name: /^Pending approvals/ })).toBeVisible();
+  await openNav(page);
+  await page.getByRole("link", { name: "Projects", exact: true }).first().click();
+  await expect(page.getByRole("heading", { name: "Projects" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Gym Booking" })).toBeVisible();
+  await page.getByRole("link", { name: "New project" }).first().click();
+  await page.getByLabel(/^Name/).fill("New Service");
+  await page.getByRole("button", { name: "Create project" }).click();
+  await expect(page).toHaveURL(new RegExp(`/projects/${created.id}$`));
+  expect(posted.find((p) => p.path.endsWith("/projects"))?.body).toEqual({ name: "New Service", description: null });
+});
+
+test("Intelligence workflow: start a brief and review generated artifacts", async ({ page }) => {
+  const run = fx("intelligence_brief_run_waiting");
+  const posted = await api(page, {
+    ...base(),
+    [`GET ${v1}/intelligence/idea`]: fx("intelligence_idea"),
+    [`POST ${v1}/intelligence/brief-runs`]: run,
+    [`GET ${v1}/intelligence/brief-runs/${run.id}`]: run,
+    [`GET ${v1}/intelligence/artifacts/requirements`]: fx("intelligence_artifact_requirements"),
+    [`GET ${v1}/intelligence/artifacts/architecture`]: fx("intelligence_artifact_architecture"),
+  });
+  await page.goto(`/projects/${P}/intelligence`);
+  await expect(page.getByRole("heading", { name: "BuildSphere Intelligence" })).toBeVisible();
+  await page.getByRole("button", { name: "Generate Engineering Brief" }).click();
+  await expect(page.getByText("Latest Engineering Brief run")).toBeVisible();
+  expect(posted.some((p) => p.path.endsWith("/brief-runs"))).toBe(true);
+  await page.getByRole("button", { name: /2\. Requirements/ }).click();
+  await expect(page.getByText("Book a class")).toBeVisible();
+  await page.getByRole("button", { name: /7\. Architecture/ }).click();
+  await expect(page.getByText("Components", { exact: true })).toBeVisible();
+});
+
+test("Project Intelligence and workflow status", async ({ page }) => {
+  const analyses = fx("repo_analyses");
+  const a = analyses.items[0];
+  const runDetail = fx("run_detail");
+  const events = fx("run_events_raw");
+  await api(page, {
+    ...base(),
+    [`GET ${v1}/repository/analyses`]: analyses,
+    [`GET ${v1}/repository/imports`]: fx("repo_imports"),
+    [`GET ${v1}/repository/snapshots/${a.snapshot_id}`]: fx("repo_snapshot"),
+    [`GET ${v1}/repository/analyses/${a.id}/reports/architecture`]: fx("repo_report_architecture"),
+    [`GET ${v1}/runs/${runDetail.id}`]: runDetail,
+    [`GET ${v1}/runs/${runDetail.id}/events?after=0`]: () => ({ body: events.body, contentType: "text/event-stream" }),
+  });
+  await page.goto(`/projects/${P}/repository`);
+  await expect(page.getByText("Languages (files)")).toBeVisible();
+  await page.getByRole("tab", { name: "Architecture" }).click();
+  await expect(page.getByText("What static analysis could not determine")).toBeVisible();
+  await page.goto(`/projects/${P}/workflows/${runDetail.id}`);
+  await expect(page.getByText("Event timeline")).toBeVisible();
+  await expect(page.getByText("RUN_CREATED")).toBeVisible();
+});
+
+test("Project X-Ray renders the real graph and its accessible table", async ({ page }) => {
+  const analyses = fx("repo_analyses");
+  const a = analyses.items[0];
+  await api(page, { ...base(), [`GET ${v1}/repository/analyses`]: analyses, [`GET ${v1}/repository/analyses/${a.id}/graph`]: fx("graph") });
+  await page.goto(`/projects/${P}/xray`);
+  await expect(page.getByRole("group", { name: /Project graph: \d+ nodes/ })).toBeVisible();
+  await page.getByRole("tab", { name: /Nodes/ }).click();
+  await expect(page.getByRole("table", { name: "Graph nodes" })).toBeVisible();
+});
+
+test("Quality report and Recovery proposal review", async ({ page }) => {
+  const q = fx("quality_run");
+  const rc = fx("recovery_case_awaiting");
+  const proposal = fx("recovery_proposal");
+  await api(page, {
+    ...base(),
+    [`GET ${v1}/quality/runs/${q.id}`]: q,
+    [`GET ${v1}/quality/runs/${q.id}/gate`]: fx("quality_gate"),
+    [`GET ${v1}/quality/runs/${q.id}/checks`]: fx("quality_checks"),
+    [`GET ${v1}/quality/runs/${q.id}/plan`]: fx("quality_plan"),
+    [`GET ${v1}/recovery/cases/${rc.id}`]: rc,
+    [`GET ${v1}/recovery/cases/${rc.id}/proposals/${rc.current_proposal_id}`]: proposal,
+    [`GET ${v1}/recovery/cases/${rc.id}/events`]: fx("recovery_events"),
+  });
+  await page.goto(`/projects/${P}/quality/${q.id}`);
+  await expect(page.getByText("Current decision")).toBeVisible();
+  await expect(page.getByRole("link", { name: "Markdown report" })).toHaveAttribute("href", new RegExp(`/quality/runs/${q.id}/report\\?format=markdown`));
+  await page.goto(`/projects/${P}/recovery/${rc.id}`);
+  await expect(page.getByText("A repair proposal is waiting for your decision")).toBeVisible();
+  await page.getByRole("tab", { name: "Proposal" }).click();
+  await expect(page.getByText("Exact changes")).toBeVisible();
+  await expect(page.getByText("recomputed and valid")).toBeVisible();
+});
+
+test("Delivery case review, deployment capabilities and honest provider status", async ({ page }) => {
+  const dc = fx("delivery_case_awaiting");
+  await api(page, {
+    ...base(),
+    [`GET ${v1}/delivery/cases/${dc.id}`]: dc,
+    [`GET ${v1}/delivery/cases/${dc.id}/changeset`]: fx("delivery_changeset_awaiting"),
+    [`GET ${v1}/delivery/cases/${dc.id}/events`]: fx("delivery_case_events"),
+    [`GET ${v1}/delivery/cases/${dc.id}/report`]: fx("delivery_report"),
+    [`GET ${v1}/delivery/capabilities`]: fx("delivery_capabilities"),
+    [`GET ${v1}/delivery/environments`]: fx("delivery_environments"),
+    [`GET ${v1}/delivery/targets`]: fx("delivery_targets"),
+  });
+  await page.goto(`/projects/${P}/delivery/${dc.id}`);
+  await expect(page.getByText("The change set is waiting for an owner/admin decision")).toBeVisible();
+  await page.getByRole("button", { name: "Review and approve" }).click();
+  const dialog = page.getByRole("dialog");
+  await expect(dialog.getByRole("button", { name: "Approve change set" })).toBeDisabled();
+  await dialog.getByRole("button", { name: "Cancel" }).click();
+  await page.goto(`/projects/${P}/deployments`);
+  await expect(page.getByText("No live deployment provider is integrated")).toBeVisible();
+  await expect(page.getByText(/not real deployments and never reach a real environment/)).toBeVisible();
+  await expect(page.getByText("fake · not live").first()).toBeVisible();
+});
+
+test("keyboard: skip link and focusable navigation", async ({ page, isMobile }) => {
+  test.skip(isMobile, "keyboard navigation is a desktop check");
+  await api(page, base());
+  await page.goto("/");
+  await expect(page.getByRole("heading", { name: "Dashboard" })).toBeVisible();
+  await page.keyboard.press("Tab");
+  await expect(page.getByRole("link", { name: "Skip to content" })).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(page.locator("#main")).toBeVisible();
+});
