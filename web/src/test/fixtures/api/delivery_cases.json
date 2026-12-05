@@ -2,9 +2,9 @@
   "items": [
     {
       "base_head_sha": "c793887f570c0382b7250247ef5ba363a24610f2",
-      "branch": "buildsphere/delivery-52cc6a0e",
+      "branch": "buildsphere/delivery-6b525a06",
       "branch_mode": "new",
-      "changeset_sha256": "b94cae2b2471de805726c816a07c8c9b7a663760e3b85ab0904607b2edf0a38c",
+      "changeset_sha256": "15b4bc0c830a9c6df048e664b73beefcc23fda76713226c45b2e75fe3656c5ca",
       "changeset_summary": {
         "already_applied": 0,
         "bytes": 76,
@@ -14,11 +14,11 @@
         "modify": 1,
         "problems": 0
       },
-      "commit_message": "BuildSphere delivery of verified revision 34220eb1214d\n\nBuildSphere-Delivery: 52cc6a0e-36c7-4397-aaf8-13210cd823e6\nBuildSphere-Revision: 34220eb1214d378588a14fb4d3fb2ba0cc558b07641f6469b95270cd7fde632b\nBuildSphere-Quality-Run: bc8aafba-4b19-4960-933a-678dc46495b4\n",
+      "commit_message": "BuildSphere delivery of verified revision 34220eb1214d\n\nBuildSphere-Delivery: 6b525a06-a81a-4ef6-91af-1d44f5f54faa\nBuildSphere-Revision: 34220eb1214d378588a14fb4d3fb2ba0cc558b07641f6469b95270cd7fde632b\nBuildSphere-Quality-Run: fa1afafc-5f3f-4c55-8f05-5a4521453afc\n",
       "commit_sha": null,
       "completed_at": null,
-      "created_at": "2026-12-05T15:41:56.185057",
-      "created_by": "2fad42fb-c19d-4505-abd1-8464a3416d9f",
+      "created_at": "2026-12-05T20:58:24.551268",
+      "created_by": "1740eaa5-76c1-4013-993f-53f851e5cadd",
       "current_deployment_id": null,
       "current_release_id": null,
       "eligibility": {
@@ -45,12 +45,12 @@
           },
           {
             "check": "repository_authorized",
-            "detail": "acme/svc-capture-ed27f18a",
+            "detail": "acme/svc-capture-ce645b75",
             "ok": true
           },
           {
             "check": "branch_authorized",
-            "detail": "buildsphere/delivery-52cc6a0e",
+            "detail": "buildsphere/delivery-6b525a06",
             "ok": true
           }
         ],
@@ -60,28 +60,28 @@
       },
       "failure_code": null,
       "failure_message": null,
-      "gate_decision_id": "d7dc53a7-e9a7-48da-a195-67bbc4e87e0c",
-      "id": "52cc6a0e-36c7-4397-aaf8-13210cd823e6",
+      "gate_decision_id": "f5a2e529-506a-4bc5-8685-a5d5a4b3f5cc",
+      "id": "6b525a06-a81a-4ef6-91af-1d44f5f54faa",
       "outcome": null,
       "policy_version": "project-3",
-      "project_id": "f18f516e-9f01-4a1e-868a-16966d1f4ffd",
+      "project_id": "265d0de5-dd38-4879-8d99-420fcdf5c44e",
       "pushed_at": null,
-      "quality_run_id": "bc8aafba-4b19-4960-933a-678dc46495b4",
+      "quality_run_id": "fa1afafc-5f3f-4c55-8f05-5a4521453afc",
       "recovery_case_id": null,
-      "repository_id": "6267234d-a478-48c3-b806-72091d639693",
+      "repository_id": "078e3a8c-0081-46fd-ae8f-6f9d48799339",
       "revision_sha256": "34220eb1214d378588a14fb4d3fb2ba0cc558b07641f6469b95270cd7fde632b",
-      "snapshot_id": "ed27f18a-499b-4a07-99c5-198e6964e827",
+      "snapshot_id": "ce645b75-f412-4ef0-b442-7d4f3fdd5bf4",
       "stage": "repository",
       "state": "AWAITING_APPROVAL",
       "state_version": 3,
-      "validation_run_id": "82690b82-250c-47cf-bb69-6d1a122c4603",
+      "validation_run_id": "9f76453c-840a-4fa3-8a29-39b65b9a175b",
       "waiver": {}
     },
     {
       "base_head_sha": "e07617251a3a5b9f2c354eee6aade2035112eafa",
-      "branch": "buildsphere/delivery-e0d9f03f",
+      "branch": "buildsphere/delivery-17f1fb06",
       "branch_mode": "new",
-      "changeset_sha256": "ae941a736bdd56f4181179eb34fe310bd69f38f4ef99a777cd96c7ea7854a792",
+      "changeset_sha256": "da23a3f322a52b204f50c456fa2035987c52f7c26d0362f5fa4210b0a816add9",
       "changeset_summary": {
         "already_applied": 0,
         "bytes": 76,
@@ -91,13 +91,13 @@
         "modify": 1,
         "problems": 0
       },
-      "commit_message": "BuildSphere delivery of verified revision acf4330d7d03\n\nBuildSphere-Delivery: e0d9f03f-3b6b-4135-a651-2746c0fa5e6e\nBuildSphere-Revision: acf4330d7d0388640010e2e10695a80a25118d77c674a5a8a83d8636efdbb041\nBuildSphere-Quality-Run: 7f9373cf-b80c-400a-b77e-a30f7339fd8b\n",
-      "commit_sha": "bd8ac4786add28b00fd24a91addc182ece5de23c",
-      "completed_at": "2026-12-05T15:41:54.018535",
-      "created_at": "2026-12-05T15:41:52.799118",
-      "created_by": "2fad42fb-c19d-4505-abd1-8464a3416d9f",
-      "current_deployment_id": "522c6cfe-ba77-4380-a5f7-964716b0a4e4",
-      "current_release_id": "75227d87-9902-4356-af51-111b147de04a",
+      "commit_message": "BuildSphere delivery of verified revision acf4330d7d03\n\nBuildSphere-Delivery: 17f1fb06-d28a-4f30-9bae-bf8bfcb27615\nBuildSphere-Revision: acf4330d7d0388640010e2e10695a80a25118d77c674a5a8a83d8636efdbb041\nBuildSphere-Quality-Run: 916112e3-483f-41f0-9234-724c1851b34e\n",
+      "commit_sha": "f5a635b28a48372b1d69f8a9d4419d3595ab83cd",
+      "completed_at": "2026-12-05T20:58:21.792205",
+      "created_at": "2026-12-05T20:58:20.592550",
+      "created_by": "1740eaa5-76c1-4013-993f-53f851e5cadd",
+      "current_deployment_id": "9580ad35-8ba2-41f9-9d63-de47283a5b0c",
+      "current_release_id": "ae7fe646-c341-4009-9006-ac87da6e9b3b",
       "eligibility": {
         "checks": [
           {
@@ -122,12 +122,12 @@
           },
           {
             "check": "repository_authorized",
-            "detail": "acme/svc-1efa40ed46",
+            "detail": "acme/svc-4193a8898c",
             "ok": true
           },
           {
             "check": "branch_authorized",
-            "detail": "buildsphere/delivery-e0d9f03f",
+            "detail": "buildsphere/delivery-17f1fb06",
             "ok": true
           }
         ],
@@ -137,21 +137,21 @@
       },
       "failure_code": null,
       "failure_message": null,
-      "gate_decision_id": "2d3c89e6-fb55-4889-befd-f010896dfda5",
-      "id": "e0d9f03f-3b6b-4135-a651-2746c0fa5e6e",
+      "gate_decision_id": "9c8b44f5-353a-4231-8067-b9948d296864",
+      "id": "17f1fb06-d28a-4f30-9bae-bf8bfcb27615",
       "outcome": "SUCCEEDED",
       "policy_version": "project-1",
-      "project_id": "f18f516e-9f01-4a1e-868a-16966d1f4ffd",
-      "pushed_at": "2026-12-05T15:41:53.239716",
-      "quality_run_id": "7f9373cf-b80c-400a-b77e-a30f7339fd8b",
+      "project_id": "265d0de5-dd38-4879-8d99-420fcdf5c44e",
+      "pushed_at": "2026-12-05T20:58:20.976214",
+      "quality_run_id": "916112e3-483f-41f0-9234-724c1851b34e",
       "recovery_case_id": null,
-      "repository_id": "19d893c5-1f00-421a-9f9a-a5be65decfbc",
+      "repository_id": "f853232c-c6dc-46b9-afb1-369c1580773a",
       "revision_sha256": "acf4330d7d0388640010e2e10695a80a25118d77c674a5a8a83d8636efdbb041",
-      "snapshot_id": "e38c6746-c515-478d-8aae-c8ef17579728",
+      "snapshot_id": "bf02e5fa-a664-45b9-9477-efd98ecbc648",
       "stage": "deployment",
       "state": "AWAITING_APPROVAL",
       "state_version": 16,
-      "validation_run_id": "4e569b9f-2ee9-43f1-83da-a640611459fd",
+      "validation_run_id": "3bc45ef4-b9b7-402e-8970-1cabe29ecf69",
       "waiver": {}
     }
   ],

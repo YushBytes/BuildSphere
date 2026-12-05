@@ -43,19 +43,19 @@ async function pendingFor(project: Project, signal: AbortSignal): Promise<Pendin
   const p = project.id;
   const base = `/projects/${p}`;
   const safe = <T,>(promise: Promise<T>, fallback: T) => promise.catch(() => fallback);
-  const [briefs, qruns, jobs, rcases, dcases, releases, executions] = await Promise.all([
+  const [briefs, qruns, jobs, rcases, dcases, releases, agentApprovals] = await Promise.all([
     safe(runs.list(p, { status: "waiting_approval", limit: 20 }, signal), { items: [], total: 0, limit: 20, offset: 0 }),
     safe(quality.runs(p, { status: "awaiting_approval", limit: 20 }, signal), { items: [], total: 0, limit: 20, offset: 0 }),
     safe(sandbox.executions(p, signal), { items: [], total: 0, limit: 50, offset: 0 }),
     safe(recovery.cases(p, signal), { items: [], total: 0, limit: 50, offset: 0 }),
     safe(delivery.cases(p, { state: "AWAITING_APPROVAL" }, signal), { items: [], total: 0, limit: 50, offset: 0 }),
     safe(delivery.releases(p, signal), { items: [] }),
-    safe(agents.executions(p, signal), { items: [], total: 0, limit: 50, offset: 0 }),
+    safe(agents.projectApprovals(p, "pending", signal), { items: [] }),
   ]);
   const out: PendingApproval[] = [];
   for (const r of briefs.items.filter((r) => r.workflow_type === "engineering_brief")) {
     out.push({ key: `brief:${r.id}`, system: "Engineering Brief", project, title: "Engineering Brief snapshot awaiting approval", hash: null, hashLabel: "snapshot hash",
-      href: `${base}/intelligence?run=${r.id}`, createdAt: r.created_at, requirement: "Project member; approves the exact snapshot hash" });
+      href: `${base}/intelligence?run=${r.id}`, createdAt: r.created_at, requirement: "Owner/admin; approves the exact snapshot hash" });
   }
   for (const q of qruns.items) {
     out.push({ key: `quality:${q.id}`, system: "Quality plan", project, title: `Quality run plan (${q.profile.id})`, hash: q.plan_sha256, hashLabel: "plan hash",
@@ -82,9 +82,10 @@ async function pendingFor(project: Project, signal: AbortSignal): Promise<Pendin
     out.push({ key: `release:${r.id}`, system: "Release", project, title: `Release ${r.version} ready for approval`, hash: r.artifact_sha256, hashLabel: "artifact hash",
       href: `${base}/releases?release=${r.id}`, createdAt: r.created_at, requirement: "Owner/admin; required before any production deployment" });
   }
-  for (const e of itemsOf(executions).filter((e) => e.status === "waiting_approval")) {
-    out.push({ key: `agent:${e.execution_id}`, system: "Agent tool call", project, title: `${e.agent_id} is waiting for a tool approval`, hash: null, hashLabel: "operation hash",
-      href: `${base}/agents/${e.execution_id}`, createdAt: e.created_at, requirement: "Project member as configured; approves the exact operation hash" });
+  for (const a of agentApprovals.items) {
+    out.push({ key: `agent:${a.id}`, system: "Agent tool call", project, title: `${a.agent_id ?? "Agent"} requests ${String(a.tool ?? "a tool call")}`,
+      hash: a.operation_sha256, hashLabel: "operation hash", href: `${base}/agents/${a.execution_id}`, createdAt: a.requested_at,
+      requirement: "Owner/admin; approves the exact operation hash" });
   }
   return out;
 }

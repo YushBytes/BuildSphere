@@ -4,32 +4,32 @@
     "harness": "bsq/delivery.build@1",
     "harness_template_sha256": "9455678069076ec4ba507d8ae94411493d19b6c37835c01a5a12083a63abcde2",
     "image_ref": "python@sha256:aa943ce411423c7582288f18707ff66eddcbaeb510502d747a72aeb34f30d159",
-    "job_id": "14307632-a24f-429b-b991-eafd66a6a76e",
+    "job_id": "7b354361-123d-423c-955f-cdc9185adccf",
     "network": "none",
     "python": "fake-runtime",
-    "run_id": "0b5b9098-1928-4fa3-b26c-11b24929aa26",
+    "run_id": "6eda8cab-bdca-4853-a22b-2cd56baafcb9",
     "runtime_profile": "fake",
-    "spec_sha256": "a91c52de37d89b39e5e4403f7be215a49c40376a6b904c8bb92f6a73e55df7ad"
+    "spec_sha256": "e71f4176ec7d6d40047c2cb2b1dbdb69c8bd170ccacd76bef5b7269401acd4cc"
   },
-  "built_at": "2026-12-05T15:41:53.723847+00:00",
+  "built_at": "2026-12-05T20:58:21.470061+00:00",
   "quality": {
-    "gate_decision_id": "2d3c89e6-fb55-4889-befd-f010896dfda5",
-    "run_id": "7f9373cf-b80c-400a-b77e-a30f7339fd8b"
+    "gate_decision_id": "9c8b44f5-353a-4231-8067-b9948d296864",
+    "run_id": "916112e3-483f-41f0-9234-724c1851b34e"
   },
   "recovery": {
     "case_id": null
   },
   "release": {
-    "id": "75227d87-9902-4356-af51-111b147de04a",
-    "identity": "ab85e27931d48c9b83267afbc24b0a6535234dd68472d16be4148cb769548214",
-    "version": "commit-bd8ac4786add"
+    "id": "ae7fe646-c341-4009-9006-ac87da6e9b3b",
+    "identity": "9d7f07bbc74570fa814a61e4e83407e48d9b66dd61345dd417ac0a34924f8485",
+    "version": "commit-f5a635b28a48"
   },
   "repository": {
-    "branch": "buildsphere/delivery-e0d9f03f",
-    "commit_sha": "bd8ac4786add28b00fd24a91addc182ece5de23c",
+    "branch": "buildsphere/delivery-17f1fb06",
+    "commit_sha": "f5a635b28a48372b1d69f8a9d4419d3595ab83cd",
     "default_branch": "main",
-    "full_name": "acme/svc-1efa40ed46",
-    "id": "19d893c5-1f00-421a-9f9a-a5be65decfbc",
+    "full_name": "acme/svc-4193a8898c",
+    "id": "f853232c-c6dc-46b9-afb1-369c1580773a",
     "private": false,
     "provider": "fake",
     "status": "active"
@@ -37,12 +37,12 @@
   "schema": "buildsphere.provenance/1",
   "source": {
     "files": 5,
-    "manifest_artifact_id": "df3d05fe-df07-4857-81df-a89a50d5749a",
+    "manifest_artifact_id": "a3d91a6a-dc23-4fe2-bf8b-7d272c1a16cd",
     "revision_sha256": "acf4330d7d0388640010e2e10695a80a25118d77c674a5a8a83d8636efdbb041",
-    "snapshot_id": "e38c6746-c515-478d-8aae-c8ef17579728"
+    "snapshot_id": "bf02e5fa-a664-45b9-9477-efd98ecbc648"
   },
   "subject": {
-    "artifact_id": "9d7173e1-247f-43a3-937e-b41e46b671de",
+    "artifact_id": "5d13344b-c0b0-400b-894c-0678e785d44c",
     "ecosystem": "python",
     "kind": "python-source-archive",
     "sha256": "c3d02d3b151fa1ed6cae93b8c510ab9da81c20c01979a73377352f6485ade100",

@@ -5,6 +5,7 @@ import { Play } from "lucide-react";
 import { useParams, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 
+import { EngineeringPlan } from "@/components/intelligence/engineering-plan";
 import { CodeBlock } from "@/components/ui/code";
 import { TabPanel, Tabs } from "@/components/ui/data";
 import { ConfirmDialog } from "@/components/ui/dialog";
@@ -88,6 +89,15 @@ export default function IntelligencePage() {
             {stage === "clarifications" && <ClarificationsStage projectId={projectId} />}
             {["requirements", "srs", "feasibility", "technology", "architecture"].includes(stage) && <ArtifactStage projectId={projectId} kind={stage} />}
             {stage === "brief" && <SpecificationStage projectId={projectId} run={brief.data} />}
+            {stage === "brief" && (
+              <EngineeringPlan
+                projectId={projectId}
+                approvedVersion={(() => {
+                  const spec = o.artifacts.specification as { decision?: string | null; version?: number } | null | undefined;
+                  return spec?.decision === "approved" && typeof spec.version === "number" ? spec.version : null;
+                })()}
+              />
+            )}
           </>
         )}
       </QueryState>

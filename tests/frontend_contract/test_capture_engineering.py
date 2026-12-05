@@ -184,6 +184,7 @@ def test_capture_delivery_quality_sandbox_agents(client, db, project, user, deli
     save(
         "agent_approvals", client.get(f"/v1/projects/{pid}/agent-executions/{ex['execution_id']}/approvals", headers=h)
     )
+    save("agent_project_approvals", client.get(f"/v1/projects/{pid}/agent-approvals", headers=h))  # Phase 11
 
 
 def test_capture_recovery(client, db, project, user, delivery):  # noqa: F811

@@ -38,6 +38,11 @@ export const runs = {
   resume: (projectId: string, runId: string) => request<T.Run>(`${v1(projectId)}/runs/${runId}/resume`, { method: "POST" }),
 };
 
+export const planning = {
+  /** engineering_plan@1 from an approved Engineering Brief snapshot (re-validated by the task when it runs). */
+  start: (p: string, snapshotVersion: number) => request<T.Run>(`${v1(p)}/planning-runs`, { method: "POST", body: { snapshot_version: snapshotVersion } }),
+};
+
 export const artifacts = {
   list: (projectId: string, params: { limit?: number; offset?: number; artifact_type?: string } = {}, signal?: AbortSignal) =>
     request<Page<T.Json & { id: string; name: string; artifact_type: string; sha256: string; size_bytes: number; media_type: string; created_at: string; run_id: string | null }>>(
@@ -94,6 +99,10 @@ export const agents = {
   execution: (p: string, id: string, signal?: AbortSignal) => request<T.AgentExecution>(`${v1(p)}/agent-executions/${id}`, { signal }),
   actions: (p: string, id: string, signal?: AbortSignal) => request<{ items: T.AgentAction[] }>(`${v1(p)}/agent-executions/${id}/actions`, { signal }),
   approvals: (p: string, id: string, signal?: AbortSignal) => request<{ items: T.AgentApproval[] }>(`${v1(p)}/agent-executions/${id}/approvals`, { signal }),
+  /** Phase 11: every agent tool approval of the project (read-only; decisions use `decide`). */
+  projectApprovals: (p: string, status?: "pending" | "approved" | "rejected" | "expired", signal?: AbortSignal) =>
+    request<{ items: (T.AgentApproval & { execution_id: string; agent_id: string | null; requested_at: string })[] }>(
+      `${v1(p)}/agent-approvals${query({ status })}`, { signal }),
   decide: (p: string, approvalId: string, body: { decision: "approved" | "rejected"; operation_sha256: string; note?: string }) =>
     request<T.Json>(`${v1(p)}/agent-approvals/${approvalId}/decision`, { method: "POST", body }),
 };

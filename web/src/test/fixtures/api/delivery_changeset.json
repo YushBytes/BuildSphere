@@ -1,10 +1,10 @@
 {
   "base_branch": "main",
-  "branch": "buildsphere/delivery-e0d9f03f",
+  "branch": "buildsphere/delivery-17f1fb06",
   "branch_mode": "new",
-  "case_id": "e0d9f03f-3b6b-4135-a651-2746c0fa5e6e",
-  "changeset_sha256": "ae941a736bdd56f4181179eb34fe310bd69f38f4ef99a777cd96c7ea7854a792",
-  "commit_message": "BuildSphere delivery of verified revision acf4330d7d03\n\nBuildSphere-Delivery: e0d9f03f-3b6b-4135-a651-2746c0fa5e6e\nBuildSphere-Revision: acf4330d7d0388640010e2e10695a80a25118d77c674a5a8a83d8636efdbb041\nBuildSphere-Quality-Run: 7f9373cf-b80c-400a-b77e-a30f7339fd8b\n",
+  "case_id": "17f1fb06-d28a-4f30-9bae-bf8bfcb27615",
+  "changeset_sha256": "da23a3f322a52b204f50c456fa2035987c52f7c26d0362f5fa4210b0a816add9",
+  "commit_message": "BuildSphere delivery of verified revision acf4330d7d03\n\nBuildSphere-Delivery: 17f1fb06-d28a-4f30-9bae-bf8bfcb27615\nBuildSphere-Revision: acf4330d7d0388640010e2e10695a80a25118d77c674a5a8a83d8636efdbb041\nBuildSphere-Quality-Run: 916112e3-483f-41f0-9234-724c1851b34e\n",
   "conflicts": [],
   "diffs": {
     "app/core.py": "--- a/app/core.py\n+++ b/app/core.py\n@@ -1,2 +1,6 @@\n def add(a, b):\n     return a + b\n+\n+\n+def sub(a, b):\n+    return a - b\n",
@@ -34,7 +34,7 @@
   ],
   "problems": [],
   "provider": "fake",
-  "repository": "acme/svc-1efa40ed46",
+  "repository": "acme/svc-4193a8898c",
   "revision_sha256": "acf4330d7d0388640010e2e10695a80a25118d77c674a5a8a83d8636efdbb041",
   "schema": "buildsphere.changeset/1",
   "summary": {

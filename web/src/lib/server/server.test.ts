@@ -78,6 +78,9 @@ describe("API proxy", () => {
     expect(h.get("x-api-key")).toBe("server-side-key");
     expect(h.get("x-user-id")).toBe(USER);
     expect(h.get("cookie")).toBeNull();
+    // Proxied content can never execute as a document (Phase 11).
+    expect(r.headers.get("content-security-policy")).toBe("default-src 'none'; frame-ancestors 'none'; sandbox");
+    expect(r.headers.get("x-content-type-options")).toBe("nosniff");
   });
 
   it("refuses unknown paths (no open proxy)", async () => {

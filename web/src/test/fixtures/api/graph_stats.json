@@ -1,5 +1,5 @@
 {
-  "analysis_id": "7feb9a91-3229-4451-9139-bd9af2a6992d",
+  "analysis_id": "f7cc2fe6-93f0-40fa-b900-60e9057cc80e",
   "edges": 122,
   "edges_by_kind": {
     "CALLS": 3,
@@ -25,7 +25,7 @@
     "repository": 1,
     "table": 3
   },
-  "snapshot_id": "fcecb403-9c02-40e7-bc0f-76a40465fc98",
+  "snapshot_id": "459f3194-9c11-4f24-9110-257094341ec1",
   "truncated": {
     "edges": false,
     "nodes": false,

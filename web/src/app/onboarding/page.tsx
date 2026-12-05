@@ -1,8 +1,8 @@
 "use client";
 
 import { Hexagon } from "lucide-react";
-import { useRouter } from "next/navigation";
-import { type FormEvent, useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
+import { type FormEvent, Suspense, useState } from "react";
 
 import { useSession } from "@/components/providers";
 import { DevIdentityBanner } from "@/components/shell/app-shell";
@@ -18,6 +18,15 @@ import { platform } from "@/lib/api/endpoints";
  * server. In `none` mode (the default for production builds) the app explains that it cannot be used yet.
  */
 export default function OnboardingPage() {
+  return (
+    <Suspense fallback={<LoadingBlock rows={3} label="Loading" />}>
+      <Onboarding />
+    </Suspense>
+  );
+}
+
+function Onboarding() {
+  const identityRejected = useSearchParams().get("reason") === "identity";
   const { session, loading, selectUser } = useSession();
   const router = useRouter();
   const [email, setEmail] = useState("");
@@ -51,6 +60,12 @@ export default function OnboardingPage() {
           An engineering platform that turns ideas and repositories into verified, approved and delivered software, with every
           decision recorded.
         </p>
+        {identityRejected && (
+          <Notice tone="warning" title="Your identity was not accepted" className="mb-4">
+            The BuildSphere API rejected the current identity (for example, the user does not exist on this server). Choose or create an
+            identity again. Nothing was changed.
+          </Notice>
+        )}
         {loading || !session ? (
           <LoadingBlock rows={3} label="Checking configuration" />
         ) : !session.apiConfigured ? (

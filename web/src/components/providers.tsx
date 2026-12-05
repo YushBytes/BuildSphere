@@ -1,6 +1,6 @@
 "use client";
 
-import { QueryClient, QueryClientProvider, useQuery, useQueryClient } from "@tanstack/react-query";
+import { MutationCache, QueryCache, QueryClient, QueryClientProvider, useQuery, useQueryClient } from "@tanstack/react-query";
 import { createContext, type ReactNode, useCallback, useContext, useEffect, useMemo, useState } from "react";
 
 import { ApiError } from "@/lib/api/client";
@@ -18,8 +18,19 @@ export interface Session {
   reason: string | null;
 }
 
+/** Raised when the API says the identity is missing or invalid (expired cookie, deleted user, changed server). */
+export const IDENTITY_INVALID_EVENT = "bs-identity-invalid";
+
+function signalIdentity(error: unknown) {
+  if (error instanceof ApiError && error.status === 401 && typeof window !== "undefined") {
+    window.dispatchEvent(new Event(IDENTITY_INVALID_EVENT));
+  }
+}
+
 function makeClient() {
   return new QueryClient({
+    queryCache: new QueryCache({ onError: signalIdentity }),
+    mutationCache: new MutationCache({ onError: signalIdentity }),
     defaultOptions: {
       queries: {
         staleTime: 15_000,
@@ -70,16 +81,17 @@ async function sessionCall(method: "GET" | "POST" | "DELETE", body?: unknown): P
 function SessionProvider({ children }: { children: ReactNode }) {
   const client = useQueryClient();
   const query = useQuery({ queryKey: ["session"], queryFn: () => sessionCall("GET"), staleTime: Infinity });
-  const selectUser = useCallback(async (userId: string) => {
-    const s = await sessionCall("POST", { userId });
-    client.clear();
+  // Switching identity drops every cached response of the previous identity but keeps the session query itself:
+  // clearing it would detach the long-lived observer above, which would keep showing the old identity (Phase 11 fix).
+  const switchTo = useCallback((s: Session) => {
+    const others = { predicate: (q: { queryKey: readonly unknown[] }) => q.queryKey[0] !== "session" };
+    void client.cancelQueries(others);
+    client.removeQueries(others);
+    client.getMutationCache().clear();
     client.setQueryData(["session"], s);
   }, [client]);
-  const clearUser = useCallback(async () => {
-    const s = await sessionCall("DELETE");
-    client.clear();
-    client.setQueryData(["session"], s);
-  }, [client]);
+  const selectUser = useCallback(async (userId: string) => switchTo(await sessionCall("POST", { userId })), [switchTo]);
+  const clearUser = useCallback(async () => switchTo(await sessionCall("DELETE")), [switchTo]);
   const value = useMemo(() => ({ session: query.data, loading: query.isPending, selectUser, clearUser }), [query.data, query.isPending, selectUser, clearUser]);
   return <SessionContext.Provider value={value}>{children}</SessionContext.Provider>;
 }

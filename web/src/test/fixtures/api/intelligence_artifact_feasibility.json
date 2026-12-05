@@ -93,10 +93,10 @@
     "summary": "Standard web application; the main risk is payment integration."
   },
   "content_sha256": "932f6e3b1656eeb1ed721b7e72bc314a45c8f2026680bad2ef1b98ff2c4a02db",
-  "created_at": "2026-12-05T15:42:05.372182",
-  "created_by": "2eb4343d-bea9-4a1d-a2e0-d6bb42fe0f39",
+  "created_at": "2026-12-05T20:58:35.326419",
+  "created_by": "37eec7f3-36ec-4bf6-b12a-eff790b4cc40",
   "generated_by": "llm",
-  "id": "a179811a-1201-401d-8006-77bee7644fec",
+  "id": "d912cc3b-fddd-4111-8024-31df0ddd98f4",
   "idea_revision": 1,
   "kind": "feasibility",
   "model": "fake-model-1",

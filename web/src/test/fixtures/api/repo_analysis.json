@@ -1,22 +1,22 @@
 {
   "analyzer_version": "pi-1.0",
-  "completed_at": "2026-12-05T15:42:22.527810",
-  "created_at": "2026-12-05T15:42:21.838690",
-  "id": "7feb9a91-3229-4451-9139-bd9af2a6992d",
-  "run_id": "a3cc144f-fc98-4782-899f-0d4f6663dae6",
-  "snapshot_id": "fcecb403-9c02-40e7-bc0f-76a40465fc98",
+  "completed_at": "2026-12-05T20:58:52.725088",
+  "created_at": "2026-12-05T20:58:51.976946",
+  "id": "f7cc2fe6-93f0-40fa-b900-60e9057cc80e",
+  "run_id": "d364edfb-9e0d-43c7-a40f-ce6097a6422f",
+  "snapshot_id": "459f3194-9c11-4f24-9110-257094341ec1",
   "stats": {
     "docs": {
-      "api": "667925fe-cb89-4faa-9df1-5e414781ef5e",
-      "architecture": "6b9ab73e-ece0-4d7f-88b3-ba82f9047dc1",
-      "database": "d6e8fa29-5436-4365-8cf9-31b94dde6ae9",
-      "dependencies": "d76d32c5-fc1b-4c0f-b2c1-3ce56f51c070",
-      "modules": "21a77295-21dc-4df4-8625-82dcc4156832",
-      "onboarding": "48167f72-c4cd-4fe2-967a-f0a3faea92cb",
-      "overview": "c37561c6-7dcb-4ea7-a20a-0866d9ac53fa",
-      "risks": "be2026c8-ff9f-4c9f-becc-63360f9d776f",
-      "structure": "8049707f-7402-4d2e-9f8e-b00b9e20f390",
-      "technology-stack": "b715ed6a-684c-4a81-b164-ad99fa28138c"
+      "api": "1fe93130-c621-4f8d-b6c0-88506aa37fa5",
+      "architecture": "01f353e8-a7f6-4aba-ae75-98321746779a",
+      "database": "70c8cf61-f04e-4d8b-b3c2-4697b280f9fd",
+      "dependencies": "c0c110e3-171a-460c-845b-1de9b9a192d5",
+      "modules": "9c2809f4-f0cb-4f9e-b76f-ffd1e43e77ec",
+      "onboarding": "ec337e3c-dff5-444b-b0f3-d43759515ae4",
+      "overview": "79a4d643-db63-456b-8a7d-4c222be0e1b7",
+      "risks": "1a5bade9-e870-45c5-8d57-3407e3a43d1f",
+      "structure": "508d60e7-3dcf-4539-9c5e-50260f034931",
+      "technology-stack": "479b4971-808c-4be6-8a3e-be81f10c1179"
     },
     "findings_by_severity": {
       "high": 3,
@@ -59,13 +59,13 @@
   },
   "status": "ready",
   "steps": {
-    "api_db": "1a2eebe0-e582-4c1f-8c86-8d9679110d47",
-    "architecture": "0b099101-7f54-4bba-892c-8ace439ef8f8",
-    "dependencies": "e9220f1a-f95b-4b77-bd91-520f4ce46b09",
-    "graph": "e813f236-7a6a-444d-8e6a-90cfdc326f20",
-    "inventory": "eb567e8d-2ac2-4375-a94a-69fba78aa576",
-    "report": "268055be-a7ff-47f5-9229-916c58f52e43",
-    "risks": "1d57fd5f-29a2-4ef2-b1cf-441ad6eed8de",
-    "static": "9c769aa7-d898-4d1a-9afa-6fd2c0e4ba14"
+    "api_db": "5c2882bd-e44f-4e7d-988f-3a373b04815c",
+    "architecture": "adc74ead-9d82-44be-917b-1b32d40a61d9",
+    "dependencies": "21ead875-8692-49d6-9b54-b885ed3a83a9",
+    "graph": "9995a3ab-ddbd-4007-bb42-7c070bd37057",
+    "inventory": "d0a5cd7d-aab4-42dd-8f2e-a61eebad8e9c",
+    "report": "212310c1-0860-4f34-b93f-8f1dbeb36551",
+    "risks": "d8011218-5a7d-4a31-be59-c7bc3bc2eff9",
+    "static": "8d86891a-cf4f-4669-ab45-9ebbcb898f17"
   }
 }

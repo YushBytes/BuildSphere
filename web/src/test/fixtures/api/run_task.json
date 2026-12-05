@@ -6,18 +6,18 @@
       "error_code": null,
       "error_message": null,
       "fencing_token": 1,
-      "finished_at": "2026-12-05T15:42:05.176221",
-      "started_at": "2026-12-05T15:42:05.176221",
+      "finished_at": "2026-12-05T20:58:35.092738",
+      "started_at": "2026-12-05T20:58:35.092738",
       "status": "succeeded",
       "worker_id": "test-worker"
     }
   ],
-  "completed_at": "2026-12-05T15:42:05.176221",
-  "deadline_at": "2026-12-05T16:02:05.164431",
+  "completed_at": "2026-12-05T20:58:35.092738",
+  "deadline_at": "2026-12-05T21:18:35.076226",
   "depends_on": [],
   "error_code": null,
   "error_message": null,
-  "id": "cedbf107-6040-4f3a-98f0-2767ee91b97a",
+  "id": "d118fa59-f1ef-4af9-b9dd-2d74252bd405",
   "input": {},
   "key": "requirements",
   "lease_expires_at": null,
@@ -25,11 +25,11 @@
   "max_attempts": 3,
   "next_attempt_at": null,
   "result": {
-    "artifact_id": "3134d0e1-4837-4978-990e-f5de2d0dd2c1",
+    "artifact_id": "4c93ba61-04fb-4f6e-81d1-7607c985b20a",
     "kind": "requirements",
     "version": 2
   },
-  "started_at": "2026-12-05T15:42:05.176221",
+  "started_at": "2026-12-05T20:58:35.092738",
   "status": "succeeded",
   "task_type": "intelligence.requirements",
   "task_version": 1

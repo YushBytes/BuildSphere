@@ -1,28 +1,28 @@
 {
   "artifacts": {
     "architecture": {
-      "created_at": "2026-12-05T15:42:05.481962",
+      "created_at": "2026-12-05T20:58:35.456701",
       "generated_by": "llm",
       "stale": false,
       "stale_reasons": [],
       "version": 2
     },
     "feasibility": {
-      "created_at": "2026-12-05T15:42:05.372182",
+      "created_at": "2026-12-05T20:58:35.326419",
       "generated_by": "llm",
       "stale": false,
       "stale_reasons": [],
       "version": 2
     },
     "requirements": {
-      "created_at": "2026-12-05T15:42:05.219770",
+      "created_at": "2026-12-05T20:58:35.150488",
       "generated_by": "llm",
       "stale": false,
       "stale_reasons": [],
       "version": 2
     },
     "specification": {
-      "created_at": "2026-12-05T15:42:05.529256",
+      "created_at": "2026-12-05T20:58:35.511230",
       "decision": null,
       "generated_by": "system",
       "ready_for_planning": true,
@@ -31,14 +31,14 @@
       "version": 2
     },
     "srs": {
-      "created_at": "2026-12-05T15:42:05.320831",
+      "created_at": "2026-12-05T20:58:35.271897",
       "generated_by": "llm",
       "stale": false,
       "stale_reasons": [],
       "version": 2
     },
     "technology": {
-      "created_at": "2026-12-05T15:42:05.424031",
+      "created_at": "2026-12-05T20:58:35.386447",
       "generated_by": "llm",
       "stale": false,
       "stale_reasons": [],

@@ -158,6 +158,21 @@ describe("workflow inspection", () => {
     expect(await screen.findByText("RUN_CREATED")).toBeInTheDocument();
     expect(screen.getAllByText("TASK_SUCCEEDED").length).toBeGreaterThan(0);
   });
+
+  it("does not offer generic controls for runs owned by a domain system", async () => {
+    const run = { ...fixture<Record<string, unknown> & { id: string }>("run_detail"), status: "running", completed_at: null, managed_by: "delivery" };
+    navigation.params = { projectId: P, runId: run.id };
+    mockApi({
+      ...baseRoutes(),
+      [`GET ${v1}/runs/${run.id}`]: run,
+      [`GET ${v1}/runs/${run.id}/events?after=0`]: () => new Response("", { headers: { "content-type": "text/event-stream" } }),
+    });
+    const { default: RunPage } = await import("@/app/(app)/projects/[projectId]/workflows/[runId]/page");
+    renderPage(<RunPage />);
+    expect(await screen.findByText("Managed by Delivery")).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /Cancel run/ })).not.toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Open Delivery" })).toHaveAttribute("href", `/projects/${P}/delivery`);
+  });
 });
 
 describe("Quality Guardian", () => {
@@ -282,15 +297,23 @@ describe("Approval Center", () => {
       [`GET ${p}/recovery/cases`]: { items: [fixture("recovery_case_awaiting")], total: 1, limit: 50, offset: 0 },
       [`GET ${p}/delivery/cases`]: { items: [dAwaiting], total: 1, limit: 50, offset: 0 },
       [`GET ${p}/delivery/releases`]: { items: [] },
-      [`GET ${p}/agent-executions`]: { items: [], total: 0, limit: 50, offset: 0 },
+      // Phase 11: the project-level agent approvals list (real shape: fixture agent_project_approvals + one pending item).
+      [`GET ${p}/agent-approvals?status=pending`]: {
+        items: [...fixture<{ items: unknown[] }>("agent_project_approvals").items, {
+          id: "ap-1", execution_id: "ex-1", agent_id: "engineering_planner", tool: "plan.propose_changes",
+          operation_sha256: "e".repeat(64), status: "pending", requested_at: "2026-12-01T10:00:00+00:00",
+          expires_at: "2026-12-02T10:00:00+00:00", decided_by: null, decided_at: null, note: null,
+        }],
+      },
     });
     const { default: ApprovalsPage } = await import("@/app/(app)/approvals/page");
     renderPage(<ApprovalsPage />);
-    for (const system of ["Quality plan", "Sandbox execution", "Recovery proposal", "Repository delivery"]) {
+    for (const system of ["Quality plan", "Sandbox execution", "Recovery proposal", "Repository delivery", "Agent tool call"]) {
       expect(await screen.findByText(system, { selector: "span" })).toBeInTheDocument();
     }
-    expect(screen.getByText("4 pending")).toBeInTheDocument();
-    expect(screen.getAllByRole("link", { name: /Review/ })).toHaveLength(4);
+    expect(screen.getByText("5 pending")).toBeInTheDocument();
+    expect(screen.getByText("engineering_planner requests plan.propose_changes")).toBeInTheDocument();
+    expect(screen.getAllByRole("link", { name: /Review/ })).toHaveLength(5);
     expect(screen.queryByRole("button", { name: /^approve/i })).not.toBeInTheDocument();
   });
 });

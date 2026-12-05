@@ -3,7 +3,7 @@
     "answers": [],
     "blocks_architecture": true,
     "category": "authentication",
-    "created_at": "2026-12-05T15:42:04.801547",
+    "created_at": "2026-12-05T20:58:34.649247",
     "dismissal_reason": null,
     "id": "Q-001",
     "priority": "medium",
@@ -13,13 +13,13 @@
     "requirements_version": 1,
     "source": "rule",
     "status": "open",
-    "updated_at": "2026-12-05T15:42:04.801547"
+    "updated_at": "2026-12-05T20:58:34.649247"
   },
   {
     "answers": [],
     "blocks_architecture": true,
     "category": "payments",
-    "created_at": "2026-12-05T15:42:04.804362",
+    "created_at": "2026-12-05T20:58:34.651250",
     "dismissal_reason": null,
     "id": "Q-002",
     "priority": "high",
@@ -32,13 +32,13 @@
     "requirements_version": 1,
     "source": "rule",
     "status": "open",
-    "updated_at": "2026-12-05T15:42:04.804362"
+    "updated_at": "2026-12-05T20:58:34.651250"
   },
   {
     "answers": [],
     "blocks_architecture": true,
     "category": "deployment",
-    "created_at": "2026-12-05T15:42:04.804362",
+    "created_at": "2026-12-05T20:58:34.651250",
     "dismissal_reason": null,
     "id": "Q-003",
     "priority": "medium",
@@ -48,13 +48,13 @@
     "requirements_version": 1,
     "source": "rule",
     "status": "open",
-    "updated_at": "2026-12-05T15:42:04.804362"
+    "updated_at": "2026-12-05T20:58:34.651250"
   },
   {
     "answers": [],
     "blocks_architecture": false,
     "category": "scale",
-    "created_at": "2026-12-05T15:42:04.805362",
+    "created_at": "2026-12-05T20:58:34.651250",
     "dismissal_reason": null,
     "id": "Q-004",
     "priority": "low",
@@ -64,13 +64,13 @@
     "requirements_version": 1,
     "source": "rule",
     "status": "open",
-    "updated_at": "2026-12-05T15:42:04.805362"
+    "updated_at": "2026-12-05T20:58:34.651250"
   },
   {
     "answers": [],
     "blocks_architecture": false,
     "category": "scope",
-    "created_at": "2026-12-05T15:42:04.805362",
+    "created_at": "2026-12-05T20:58:34.651250",
     "dismissal_reason": null,
     "id": "Q-005",
     "priority": "medium",
@@ -82,6 +82,6 @@
     "requirements_version": 1,
     "source": "llm",
     "status": "open",
-    "updated_at": "2026-12-05T15:42:04.805362"
+    "updated_at": "2026-12-05T20:58:34.651250"
   }
 ]

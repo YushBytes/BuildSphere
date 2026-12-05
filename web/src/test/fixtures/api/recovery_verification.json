@@ -1,19 +1,19 @@
 {
-  "attempt_id": "b5825f54-6a16-4fdf-8d2b-f5edfaee5057",
+  "attempt_id": "ac3fac10-6be0-4834-93e4-79d4661b7578",
   "evidence": {
-    "base_manifest_artifact_id": "2e10ebe3-f8cf-4c69-ac22-e5cd815d06f3",
-    "comparison_artifact_id": "6555f602-dcf1-4bef-84ce-753bb3e77078",
+    "base_manifest_artifact_id": "9b809ea3-bc8d-4ea0-988a-eba449092092",
+    "comparison_artifact_id": "aad72e5b-13c4-4d2e-949d-83d82af71356",
     "outcome_reasons": [
       "all targets resolved, no regressions, quality gate PASS on the repaired revision"
     ],
-    "patch_artifact_id": "75c8ee30-c24e-4467-a382-095743ed659e",
+    "patch_artifact_id": "79c325da-8be6-4750-9f41-668ea87f2608",
     "runtime_profile": "fake",
     "sandbox_cleanup": "done",
     "sandbox_output_ids": [
-      "eb9cc11a-3ffe-4ec0-9cf3-03f9731cc167",
-      "6310ab05-715f-4c83-a8f6-f675d7d8935f"
+      "b4ea9e74-54d3-494e-8f1b-6138b8272392",
+      "01a4130a-a051-4dd5-a655-23a8112df904"
     ],
-    "sandbox_spec_sha256": "053f7bd076c66f95318a2d4d1133f3e1b70c92c1d2463f521eba2623ddd4ff0f"
+    "sandbox_spec_sha256": "c75baca83dc5adb11856d3ed117f1ad7cf784a7c8914f4d3123453def8b4ddea"
   },
   "gate": {
     "blocking_fingerprints": [],
@@ -27,9 +27,9 @@
   "state": "VERIFIED",
   "targets": [
     {
-      "finding_id": "4c97e4ec-90f2-44ca-b7eb-f7c008d6164a",
+      "finding_id": "7a84f682-0060-498d-aea2-f69f16a69611",
       "result": "resolved"
     }
   ],
-  "verification_quality_run_id": "b8961d53-69a5-4e0a-a404-5cb1c18963ae"
+  "verification_quality_run_id": "682e08a2-9179-45bf-ad40-29c70b50f808"
 }

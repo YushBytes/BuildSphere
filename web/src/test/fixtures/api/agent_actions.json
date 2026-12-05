@@ -2,14 +2,14 @@
   "items": [
     {
       "attempt": 1,
-      "created_at": "2026-12-05T15:41:57.496943",
+      "created_at": "2026-12-05T20:58:26.074757",
       "duration_ms": 0,
       "error_code": null,
       "input": {},
       "input_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
       "kind": "tool_call",
       "result": {
-        "case_id": "52cc6a0e-36c7-4397-aaf8-13210cd823e6",
+        "case_id": "6b525a06-a81a-4ef6-91af-1d44f5f54faa",
         "deployments": [],
         "eligibility_checks": [
           {
@@ -34,12 +34,12 @@
           },
           {
             "check": "repository_authorized",
-            "detail": "acme/svc-capture-ed27f18a",
+            "detail": "acme/svc-capture-ce645b75",
             "ok": true
           },
           {
             "check": "branch_authorized",
-            "detail": "buildsphere/delivery-52cc6a0e",
+            "detail": "buildsphere/delivery-6b525a06",
             "ok": true
           }
         ],
@@ -65,27 +65,27 @@
           "External side effects of the failed deployment (messages sent, caches, third-party calls) are not undone."
         ],
         "quality": {
-          "gate_decision_id": "d7dc53a7-e9a7-48da-a195-67bbc4e87e0c",
+          "gate_decision_id": "f5a2e529-506a-4bc5-8685-a5d5a4b3f5cc",
           "gate_outcome": "PASS",
-          "id": "bc8aafba-4b19-4960-933a-678dc46495b4",
+          "id": "fa1afafc-5f3f-4c55-8f05-5a4521453afc",
           "input_kind": "workspace",
           "profile_id": "quick",
           "revision_sha256": "34220eb1214d378588a14fb4d3fb2ba0cc558b07641f6469b95270cd7fde632b",
-          "snapshot_id": "ed27f18a-499b-4a07-99c5-198e6964e827",
+          "snapshot_id": "ce645b75-f412-4ef0-b442-7d4f3fdd5bf4",
           "status": "completed"
         },
         "recovery": null,
         "releases": [],
         "repository": {
           "base_head_sha": "c793887f570c0382b7250247ef5ba363a24610f2",
-          "branch": "buildsphere/delivery-52cc6a0e",
+          "branch": "buildsphere/delivery-6b525a06",
           "branch_mode": "new",
-          "changeset_artifact_id": "f96145d5-4e80-43fb-886b-199ad14a03be",
-          "changeset_sha256": "b94cae2b2471de805726c816a07c8c9b7a663760e3b85ab0904607b2edf0a38c",
+          "changeset_artifact_id": "29aa5884-f48b-4250-b3d8-ac974844bf2d",
+          "changeset_sha256": "15b4bc0c830a9c6df048e664b73beefcc23fda76713226c45b2e75fe3656c5ca",
           "commit_sha": null,
           "default_branch": "main",
-          "full_name": "acme/svc-capture-ed27f18a",
-          "id": "6267234d-a478-48c3-b806-72091d639693",
+          "full_name": "acme/svc-capture-ce645b75",
+          "id": "078e3a8c-0081-46fd-ae8f-6f9d48799339",
           "private": false,
           "provider": "fake",
           "pushed_at": null,
@@ -111,7 +111,7 @@
     },
     {
       "attempt": 1,
-      "created_at": "2026-12-05T15:41:57.535185",
+      "created_at": "2026-12-05T20:58:26.115725",
       "duration_ms": null,
       "error_code": null,
       "input": null,

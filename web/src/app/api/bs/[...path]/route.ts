@@ -85,6 +85,9 @@ async function forward(request: NextRequest, context: { params: Promise<{ path: 
     if (value) out.set(name, value);
   }
   if (streaming) out.set("cache-control", "no-cache, no-transform");
+  // Proxied API content is data, never a document: even if a browser rendered it, nothing could run or load.
+  out.set("content-security-policy", "default-src 'none'; frame-ancestors 'none'; sandbox");
+  out.set("x-content-type-options", "nosniff");
   return new Response(upstream.body, { status: upstream.status, headers: out });
 }
 

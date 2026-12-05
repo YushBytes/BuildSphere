@@ -6,7 +6,7 @@ import Link from "next/link";
 import { useParams, usePathname, useRouter } from "next/navigation";
 import { type ReactNode, useEffect, useState } from "react";
 
-import { useRole, useSession, useTheme, useWorkspace } from "@/components/providers";
+import { IDENTITY_INVALID_EVENT, useRole, useSession, useTheme, useWorkspace } from "@/components/providers";
 import { Button } from "@/components/ui/primitives";
 import { LoadingBlock } from "@/components/ui/states";
 import { platform } from "@/lib/api/endpoints";
@@ -39,6 +39,12 @@ export function AppShell({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (!loading && session && (!session.userId || !session.apiConfigured)) router.replace("/onboarding");
   }, [loading, session, router]);
+  // An identity the API no longer accepts (deleted user, other backend, expired cookie) is never retried silently.
+  useEffect(() => {
+    const onInvalid = () => router.replace("/onboarding?reason=identity");
+    window.addEventListener(IDENTITY_INVALID_EVENT, onInvalid);
+    return () => window.removeEventListener(IDENTITY_INVALID_EVENT, onInvalid);
+  }, [router]);
 
   if (loading || !session?.userId) {
     return (

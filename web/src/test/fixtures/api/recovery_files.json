@@ -12,7 +12,7 @@
       "reason": "Remove unused imports reported by ruff F401."
     }
   ],
-  "proposal_id": "54ee6b47-e5d6-46cf-8aca-020870137f63",
+  "proposal_id": "87cc1dc8-a320-455e-a168-54e6fd124f38",
   "repaired_revision_sha256": "34d81e59e6efc875f6ade9ecc2997dc68830ea5b45a83ed9f4ed26c639a7c25b",
   "rolled_back": false
 }

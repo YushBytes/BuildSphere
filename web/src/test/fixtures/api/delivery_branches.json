@@ -2,9 +2,9 @@
   "items": [
     {
       "default": false,
-      "name": "buildsphere/delivery-e0d9f03f",
+      "name": "buildsphere/delivery-17f1fb06",
       "protected": false,
-      "sha": "bd8ac4786add28b00fd24a91addc182ece5de23c"
+      "sha": "f5a635b28a48372b1d69f8a9d4419d3595ab83cd"
     },
     {
       "default": true,

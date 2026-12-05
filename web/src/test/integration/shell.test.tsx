@@ -1,4 +1,4 @@
-import { screen, waitFor } from "@testing-library/react";
+import { act, screen, waitFor } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { baseRoutes, mockApi, navigation, renderPage, SESSION } from "@/test/utils";
@@ -51,6 +51,35 @@ describe("application shell", () => {
     renderPage(<AppShell><p>content</p></AppShell>);
     await waitFor(() => expect(navigation.replace).toHaveBeenCalledWith("/onboarding"));
     expect(screen.queryByText("content")).not.toBeInTheDocument();
+  });
+
+  it("session consumers see a newly selected identity (the browser race itself is covered by the live e2e)", async () => {
+    const chosen = "9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d";
+    vi.stubGlobal("fetch", vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
+      const url = String(input);
+      if (url.endsWith("/api/session")) {
+        return Response.json({ ...SESSION, userId: init?.method === "POST" ? chosen : null });
+      }
+      return Response.json({ code: "not_mocked", detail: url }, { status: 404 });
+    }));
+    const { useSession } = await import("@/components/providers");
+    let select: ((id: string) => Promise<void>) | null = null;
+    function Probe() {
+      const { session, selectUser } = useSession();
+      select = selectUser;
+      return <p>user: {session?.userId ?? "none"}</p>;
+    }
+    renderPage(<Probe />);
+    expect(await screen.findByText("user: none")).toBeInTheDocument();
+    await act(async () => { await select?.(chosen); });
+    expect(await screen.findByText(`user: ${chosen}`)).toBeInTheDocument();
+  });
+
+  it("sends people to onboarding when the API rejects their identity", async () => {
+    mockApi({ ...baseRoutes(), "GET platform/organizations": () => Response.json({ code: "invalid_identity", detail: "Unknown user" }, { status: 401 }) });
+    const { AppShell } = await import("@/components/shell/app-shell");
+    renderPage(<AppShell><p>content</p></AppShell>);
+    await waitFor(() => expect(navigation.replace).toHaveBeenCalledWith("/onboarding?reason=identity"));
   });
 
   it("warns loudly when a production build uses the development identity", async () => {

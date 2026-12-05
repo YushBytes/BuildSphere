@@ -1,6 +1,6 @@
 {
   "current": {
-    "created_at": "2026-12-05T15:41:56.003491",
+    "created_at": "2026-12-05T20:58:24.331839",
     "decided_by": null,
     "decision": {
       "blocked_checks": [],
@@ -27,14 +27,14 @@
         "value": 100
       }
     },
-    "id": "d7dc53a7-e9a7-48da-a195-67bbc4e87e0c",
+    "id": "f5a2e529-506a-4bc5-8685-a5d5a4b3f5cc",
     "outcome": "PASS",
     "policy_version": "gate-1",
     "trigger": "automatic"
   },
   "history": [
     {
-      "created_at": "2026-12-05T15:41:56.003491",
+      "created_at": "2026-12-05T20:58:24.331839",
       "decided_by": null,
       "decision": {
         "blocked_checks": [],
@@ -61,7 +61,7 @@
           "value": 100
         }
       },
-      "id": "d7dc53a7-e9a7-48da-a195-67bbc4e87e0c",
+      "id": "f5a2e529-506a-4bc5-8685-a5d5a4b3f5cc",
       "outcome": "PASS",
       "policy_version": "gate-1",
       "trigger": "automatic"

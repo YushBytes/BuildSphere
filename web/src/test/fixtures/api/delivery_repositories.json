@@ -3,8 +3,8 @@
     {
       "credential_ref_set": false,
       "default_branch": "main",
-      "full_name": "acme/svc-1efa40ed46",
-      "id": "19d893c5-1f00-421a-9f9a-a5be65decfbc",
+      "full_name": "acme/svc-4193a8898c",
+      "id": "f853232c-c6dc-46b9-afb1-369c1580773a",
       "private": false,
       "provider": "fake",
       "status": "active"
@@ -12,8 +12,8 @@
     {
       "credential_ref_set": false,
       "default_branch": "main",
-      "full_name": "acme/svc-capture-ed27f18a",
-      "id": "6267234d-a478-48c3-b806-72091d639693",
+      "full_name": "acme/svc-capture-ce645b75",
+      "id": "078e3a8c-0081-46fd-ae8f-6f9d48799339",
       "private": false,
       "provider": "fake",
       "status": "active"

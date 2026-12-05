@@ -3,13 +3,13 @@
     {
       "analyzer_version": "qg-1.0",
       "check_id": "build",
-      "completed_at": "2026-12-05T15:41:55.772966",
+      "completed_at": "2026-12-05T20:58:24.054988",
       "details": {
         "evidence_ids": [
-          "211eb923-df15-41ea-b09a-bebc916af885",
-          "7e512766-57a3-450c-b1f9-ec7b9bb2ec13",
-          "4242ebd9-e342-4c59-bc2c-ff137c8adcb0",
-          "4c5b736d-d606-4655-b143-07aab7a961c6"
+          "3a323afc-c9a3-47e0-80d8-9df978e012d2",
+          "093eddb6-e1e7-4c76-bf4f-24f30948069b",
+          "0d56435f-ebb2-4628-b299-2c9c89176c65",
+          "41653af2-6ef2-4287-bf00-39f9b8232707"
         ],
         "harness": {
           "label": "bsq/build.python@1",
@@ -26,7 +26,7 @@
         },
         "sandbox": {
           "backend": "fake/1",
-          "duration_ms": 4,
+          "duration_ms": 5,
           "exit_code": 0,
           "image": "python@sha256:aa943ce411423c7582288f18707ff66eddcbaeb510502d747a72aeb34f30d159",
           "job_failure_code": null,
@@ -41,14 +41,14 @@
           },
           "oom_killed": false,
           "runtime_profile": "fake",
-          "sandbox_job_id": "9069a5c3-cd78-450d-9ff5-431d341ab564",
-          "spec_sha256": "9d0b347ef42bdd90359f8d26bec3edb6506623073cab3b090e28cca5f7cab75d"
+          "sandbox_job_id": "1bc42a13-d56a-4c63-8aa5-5b2274cb3e1b",
+          "spec_sha256": "c1198d973c69e8d4172707902c027768bf53c8ad34c986f2f0226dcb38fe390c"
         },
-        "spec_sha256": "9d0b347ef42bdd90359f8d26bec3edb6506623073cab3b090e28cca5f7cab75d"
+        "spec_sha256": "c1198d973c69e8d4172707902c027768bf53c8ad34c986f2f0226dcb38fe390c"
       },
-      "duration_ms": 1041,
+      "duration_ms": 1281,
       "family": "build",
-      "id": "057950c1-2452-4f48-a25f-ea2c3021e0b0",
+      "id": "3637dd94-875c-4c2d-ac72-d4e7907f766c",
       "metrics": {
         "duration_ms": null,
         "errors": 0,
@@ -56,9 +56,9 @@
       },
       "reason_code": null,
       "required": true,
-      "sandbox_job_id": "9069a5c3-cd78-450d-9ff5-431d341ab564",
-      "sandbox_run_id": "87dc503a-30c1-48fa-a281-e84822f07442",
-      "started_at": "2026-12-05T15:41:54.731275",
+      "sandbox_job_id": "1bc42a13-d56a-4c63-8aa5-5b2274cb3e1b",
+      "sandbox_run_id": "8ad28f72-3658-4241-9ae0-9a7bfacf9d4f",
+      "started_at": "2026-12-05T20:58:22.773042",
       "status": "passed",
       "summary": "All 3 Python files compile (byte-compilation in the sandbox; packaging builds that need registry access are not run).",
       "tool": {
@@ -69,13 +69,13 @@
     {
       "analyzer_version": "qg-1.0",
       "check_id": "format",
-      "completed_at": "2026-12-05T15:41:55.912772",
+      "completed_at": "2026-12-05T20:58:24.217559",
       "details": {
         "evidence_ids": [
-          "1062b259-ef82-4c2f-97fe-4f1ce5b26e0f",
-          "c10836ad-f316-4511-9f45-449f2454a1aa",
-          "0fe218fe-bf90-442b-a59e-7401a5a73093",
-          "54324a30-3ed2-4b93-a064-c570dd10ad9e"
+          "010fb458-6641-4694-a828-b9047103a7ce",
+          "c817a7c6-650f-40d5-91e7-0d7b1cf93f0a",
+          "6914fa4d-ed3a-4788-9ab1-31b5e7dfc821",
+          "8f435517-2408-432f-83b7-1542bade6591"
         ],
         "harness": {
           "label": "bsq/format.ruff@1",
@@ -107,23 +107,23 @@
           },
           "oom_killed": false,
           "runtime_profile": "fake",
-          "sandbox_job_id": "367d4fc5-769a-42bd-b43f-a334441d3b2f",
-          "spec_sha256": "0692caab93f8366dd8116d2fbbad9c92cef42bdeb02713caf1c911add5a352b1"
+          "sandbox_job_id": "00575d12-8248-49e5-b7a4-3374455682e0",
+          "spec_sha256": "63285878f12aa3c2247c3b009541c411eecca81ed444c70f9f0ffde7b8f105d5"
         },
-        "spec_sha256": "0692caab93f8366dd8116d2fbbad9c92cef42bdeb02713caf1c911add5a352b1"
+        "spec_sha256": "63285878f12aa3c2247c3b009541c411eecca81ed444c70f9f0ffde7b8f105d5"
       },
-      "duration_ms": 1066,
+      "duration_ms": 1288,
       "family": "lint",
-      "id": "692324fc-5fc7-47a4-baa0-7113e8c7099f",
+      "id": "4d502edb-f9aa-4b06-8ee1-8f9cfb8f458c",
       "metrics": {
         "duration_ms": null,
         "unformatted_files": 0
       },
       "reason_code": null,
       "required": true,
-      "sandbox_job_id": "367d4fc5-769a-42bd-b43f-a334441d3b2f",
-      "sandbox_run_id": "92fe5b85-9bd5-41eb-83cc-22ab3410ed40",
-      "started_at": "2026-12-05T15:41:54.846432",
+      "sandbox_job_id": "00575d12-8248-49e5-b7a4-3374455682e0",
+      "sandbox_run_id": "82094755-aeb0-4c0b-8482-6cb140276032",
+      "started_at": "2026-12-05T20:58:22.928774",
       "status": "passed",
       "summary": "All files are formatted.",
       "tool": {
@@ -133,14 +133,14 @@
     {
       "analyzer_version": "qg-1.0",
       "check_id": "lint",
-      "completed_at": "2026-12-05T15:41:55.925393",
+      "completed_at": "2026-12-05T20:58:24.235083",
       "details": {
         "config_files": null,
         "evidence_ids": [
-          "5c423633-3e4b-4253-98e1-d6bdb64fc43f",
-          "1431a21d-da90-4f0b-8002-98811172ad96",
-          "1960eb30-ba33-4036-b3a6-8b71e2c29d2f",
-          "55978e99-9862-42e8-9aef-821d12cec832"
+          "32cc6c0f-bd1c-44dd-8aa8-0810805dc13a",
+          "0202b852-132c-4ec0-b131-ffabfdbd7cee",
+          "9e1eb0ea-8eaa-4f17-8e62-0ff085ce9c3b",
+          "06b37189-8c90-4f40-b8dd-c3ba44a5e65c"
         ],
         "harness": {
           "label": "bsq/lint.ruff@1",
@@ -172,23 +172,23 @@
           },
           "oom_killed": false,
           "runtime_profile": "fake",
-          "sandbox_job_id": "9fbda6c6-11ca-414c-ae40-5b132b637ae2",
-          "spec_sha256": "e0048ce8958cf632c301f61ecc30c2ea8a0137ec537a5ec384c518a4658d9221"
+          "sandbox_job_id": "f49db0d8-13ab-478e-91e4-81b44390bc9e",
+          "spec_sha256": "b74bdf62b7f493ce244d8004f20e105b2a4d66ee2913ee3e1df199fa894ade9c"
         },
-        "spec_sha256": "e0048ce8958cf632c301f61ecc30c2ea8a0137ec537a5ec384c518a4658d9221"
+        "spec_sha256": "b74bdf62b7f493ce244d8004f20e105b2a4d66ee2913ee3e1df199fa894ade9c"
       },
-      "duration_ms": 1052,
+      "duration_ms": 1274,
       "family": "lint",
-      "id": "bb6d3e38-1557-4c44-bd1b-63905c7fce65",
+      "id": "15121c6d-1f11-44c4-8e6c-22180a1ce9ce",
       "metrics": {
         "duration_ms": null,
         "violations": 0
       },
       "reason_code": null,
       "required": true,
-      "sandbox_job_id": "9fbda6c6-11ca-414c-ae40-5b132b637ae2",
-      "sandbox_run_id": "6856ee64-92b4-4b37-8938-789519391c09",
-      "started_at": "2026-12-05T15:41:54.872881",
+      "sandbox_job_id": "f49db0d8-13ab-478e-91e4-81b44390bc9e",
+      "sandbox_run_id": "27e513bc-782f-45d6-93ec-1e8f3e98f0ca",
+      "started_at": "2026-12-05T20:58:22.960804",
       "status": "passed",
       "summary": "No lint violations.",
       "tool": {
@@ -199,12 +199,12 @@
     {
       "analyzer_version": "qg-1.0",
       "check_id": "sast",
-      "completed_at": "2026-12-05T15:41:54.582067",
+      "completed_at": "2026-12-05T20:58:22.594649",
       "details": {
         "config": 0,
         "coverage": "Python: AST rules (static indicators). JavaScript/TypeScript and configuration: pattern rules (heuristics). Other languages: not analyzed.",
         "evidence_ids": [
-          "ecc6a331-8ef9-4a10-8c28-3b34a9062959"
+          "772fa2b3-b9f6-4f84-bdcd-832a66883685"
         ],
         "javascript": 0,
         "parse_failures": 0,
@@ -219,7 +219,7 @@
       },
       "duration_ms": 0,
       "family": "sast",
-      "id": "4276c6f6-d42b-4deb-bc02-de84a3368608",
+      "id": "13321182-4e77-442a-965a-177bc30cc1ad",
       "metrics": {
         "config": 0,
         "javascript": 0,
@@ -230,7 +230,7 @@
       "required": false,
       "sandbox_job_id": null,
       "sandbox_run_id": null,
-      "started_at": "2026-12-05T15:41:54.582067",
+      "started_at": "2026-12-05T20:58:22.594649",
       "status": "completed",
       "summary": "0 static indicator(s)/heuristic(s) in 4 files.",
       "tool": {}
@@ -238,12 +238,12 @@
     {
       "analyzer_version": "qg-1.0",
       "check_id": "secrets",
-      "completed_at": "2026-12-05T15:41:54.528080",
+      "completed_at": "2026-12-05T20:58:22.527580",
       "details": {
         "detector_version": "secrets-1",
         "detectors": 15,
         "evidence_ids": [
-          "9d727028-c7b9-4300-a6f3-46971e7439ec"
+          "46fab67b-d818-4b8e-8921-f93f34c5c34d"
         ],
         "files_scanned": 6,
         "plan": {
@@ -255,7 +255,7 @@
       },
       "duration_ms": 0,
       "family": "secrets",
-      "id": "f56ae74d-34a9-4f67-805a-8edb5fe3b4fe",
+      "id": "4a6431f3-e901-4ddf-bca0-fac5ca24721b",
       "metrics": {
         "findings": 0
       },
@@ -263,7 +263,7 @@
       "required": true,
       "sandbox_job_id": null,
       "sandbox_run_id": null,
-      "started_at": "2026-12-05T15:41:54.528080",
+      "started_at": "2026-12-05T20:58:22.527580",
       "status": "completed",
       "summary": "Scanned 6 files: 0 potential secret(s) (values redacted).",
       "tool": {}
@@ -271,7 +271,7 @@
     {
       "analyzer_version": "qg-1.0",
       "check_id": "tests",
-      "completed_at": "2026-12-05T15:41:55.827190",
+      "completed_at": "2026-12-05T20:58:24.118917",
       "details": {
         "cases": [
           {
@@ -286,10 +286,10 @@
         ],
         "cases_truncated": false,
         "evidence_ids": [
-          "d2de93b9-d7fd-41b4-9406-91dfaca4b006",
-          "22b3e04d-3e11-4d52-9d1e-77f3a74298bc",
-          "f72f4a57-fb2b-4b0c-afef-a20d995e1004",
-          "bb6f1304-1fa7-4e67-919f-5177bb1556d0"
+          "7b597d2c-16e0-46b0-b428-50c449a5f74b",
+          "a6851a4d-377b-4289-a67f-9fa955702789",
+          "337a98ab-4788-4872-99d4-3f76906cc9cb",
+          "705db498-dde4-4f0d-ab77-0897fef10235"
         ],
         "exit_code": null,
         "harness": {
@@ -324,14 +324,14 @@
           },
           "oom_killed": false,
           "runtime_profile": "fake",
-          "sandbox_job_id": "a15ae307-e42a-4f97-a904-dd3da918909d",
-          "spec_sha256": "c1c37ccc00287b80fdd294899972213cbcfee7b9565c904917a64830239a7728"
+          "sandbox_job_id": "8cb90e68-2ba9-4a78-9f97-0272c2888583",
+          "spec_sha256": "7bf5746d1533a20981f70e5b1298431fdeb156c1a54bc9cb9919ea05f323fba7"
         },
-        "spec_sha256": "c1c37ccc00287b80fdd294899972213cbcfee7b9565c904917a64830239a7728"
+        "spec_sha256": "7bf5746d1533a20981f70e5b1298431fdeb156c1a54bc9cb9919ea05f323fba7"
       },
-      "duration_ms": 1041,
+      "duration_ms": 1266,
       "family": "tests",
-      "id": "98b16cd4-a1a7-43ca-96f9-68fbaacb7f4f",
+      "id": "7f487f66-b5da-4911-b89a-4b5837a03569",
       "metrics": {
         "collection_errors": 0,
         "duration_ms": null,
@@ -344,9 +344,9 @@
       },
       "reason_code": null,
       "required": false,
-      "sandbox_job_id": "a15ae307-e42a-4f97-a904-dd3da918909d",
-      "sandbox_run_id": "29713540-583f-495c-9609-0c7021a47779",
-      "started_at": "2026-12-05T15:41:54.786144",
+      "sandbox_job_id": "8cb90e68-2ba9-4a78-9f97-0272c2888583",
+      "sandbox_run_id": "800db38f-e138-4232-85c2-cd456f5cd1cb",
+      "started_at": "2026-12-05T20:58:22.852341",
       "status": "passed",
       "summary": "1 passed, 0 skipped.",
       "tool": {

@@ -1,8 +1,8 @@
 {
-  "analysis_run_id": "c09adcc9-b68c-4fd3-bf05-76736bf8e3c2",
+  "analysis_run_id": "0f95e02c-aa29-4cd9-9565-1194ec3d807d",
   "attempts": [],
   "base_revision_sha256": "59391c8b3798e9f7e7ff7e187113dce00738337bf588ee937295492eb56321bb",
-  "base_workspace_id": "eae3ca86-0bbf-4650-833d-0fb1a0d5e208",
+  "base_workspace_id": "f1d5c4c1-922a-4c21-8724-96a87ff04c30",
   "category": "LINT_ERROR",
   "classification": {
     "basis": "Quality Guardian evidence",
@@ -16,7 +16,7 @@
         "basis": "tool_result",
         "category": "LINT_ERROR",
         "check_id": "lint",
-        "id": "4c97e4ec-90f2-44ca-b7eb-f7c008d6164a",
+        "id": "7a84f682-0060-498d-aea2-f69f16a69611",
         "kind": "finding",
         "rule": "ruff.F401",
         "severity": "low"
@@ -25,9 +25,9 @@
     "verified": true
   },
   "completed_at": null,
-  "created_at": "2026-12-05T15:42:00.376273",
-  "created_by": "295663f1-17ba-464b-aadf-d96ffe20dbdd",
-  "current_proposal_id": "54ee6b47-e5d6-46cf-8aca-020870137f63",
+  "created_at": "2026-12-05T20:58:29.545231",
+  "created_by": "9ba44778-19b9-4218-a208-b1fc3a982409",
+  "current_proposal_id": "87cc1dc8-a320-455e-a168-54e6fd124f38",
   "current_revision_sha256": "59391c8b3798e9f7e7ff7e187113dce00738337bf588ee937295492eb56321bb",
   "description": "lint: F401: `os` imported but unused",
   "diagnosis": {
@@ -44,12 +44,12 @@
         "evidence": {
           "check_id": "lint",
           "evidence_ids": [
-            "277dbaa4-98b5-41f1-bc73-329d44a30b0f",
-            "d8df2cac-dd1c-43a6-8494-f541f2b36eb7",
-            "6d664794-0a5c-4d55-b220-d01333c60152",
-            "f3eea8ee-9117-42d9-b303-18a342d54340"
+            "9a92d20b-6e0a-49e1-a0af-a0bf8c42762a",
+            "1ca79458-3bce-4e47-91bd-54dd58bdee1f",
+            "077fad9f-256b-4af8-bb42-3895c7974ee1",
+            "a649d6f9-15c4-42cc-a799-59492740429e"
           ],
-          "finding_id": "4c97e4ec-90f2-44ca-b7eb-f7c008d6164a"
+          "finding_id": "7a84f682-0060-498d-aea2-f69f16a69611"
         },
         "statement": "lint reported ruff.F401 at app/core.py:1: F401: `os` imported but unused"
       }
@@ -73,39 +73,39 @@
       {
         "check_id": "lint",
         "evidence_ids": [
-          "277dbaa4-98b5-41f1-bc73-329d44a30b0f",
-          "d8df2cac-dd1c-43a6-8494-f541f2b36eb7",
-          "6d664794-0a5c-4d55-b220-d01333c60152",
-          "f3eea8ee-9117-42d9-b303-18a342d54340"
+          "9a92d20b-6e0a-49e1-a0af-a0bf8c42762a",
+          "1ca79458-3bce-4e47-91bd-54dd58bdee1f",
+          "077fad9f-256b-4af8-bb42-3895c7974ee1",
+          "a649d6f9-15c4-42cc-a799-59492740429e"
         ],
-        "finding_id": "4c97e4ec-90f2-44ca-b7eb-f7c008d6164a"
+        "finding_id": "7a84f682-0060-498d-aea2-f69f16a69611"
       }
     ],
     "unknowns": []
   },
   "failure_code": null,
   "failure_message": null,
-  "id": "1a9fe5f4-d936-40ed-8343-c12c06e2af7b",
+  "id": "af49b463-692d-4c3e-add7-7737e3f9c288",
   "origin": "quality",
   "outcome": null,
   "policy_version": "default-1",
   "proposals": [
     {
-      "id": "54ee6b47-e5d6-46cf-8aca-020870137f63",
-      "proposal_sha256": "f43ce85b61684011963ebe14ad25dc3720f0770b2667b62c6e79e57ffe936188",
+      "id": "87cc1dc8-a320-455e-a168-54e6fd124f38",
+      "proposal_sha256": "b2980723c9c0427b0557771eb378e5047a36a47c381ecce90955e186d45ca02d",
       "revision": 1,
       "risk": "LOW",
       "status": "ready"
     }
   ],
   "proposals_generated": 1,
-  "quality_run_id": "8738e4d9-6bef-4fa8-8268-47112d03b202",
+  "quality_run_id": "33c9944f-3cf0-44d3-b0d1-8d8b83159421",
   "severity": "low",
-  "snapshot_id": "7e01b489-9726-4112-b7b9-d27441387d08",
+  "snapshot_id": "d1b328dd-5f49-4ac3-851a-3e4ad81f7d27",
   "state": "AWAITING_APPROVAL",
   "target_check_ids": [],
   "target_finding_ids": [
-    "4c97e4ec-90f2-44ca-b7eb-f7c008d6164a"
+    "7a84f682-0060-498d-aea2-f69f16a69611"
   ],
   "target_fingerprints": [
     "cd7e62e115500f3ffc26bc34"

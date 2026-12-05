@@ -21,7 +21,7 @@ export default function AgentExecutionPage() {
   const execution = useQuery({
     queryKey: ["agent-execution", projectId, executionId],
     queryFn: ({ signal }) => agents.execution(projectId, executionId, signal),
-    refetchInterval: (q) => (q.state.data && ["queued", "running", "waiting_approval"].includes(q.state.data.status) ? 3000 : false),
+    refetchInterval: (q) => (q.state.data && ["queued", "running", "awaiting_approval"].includes(q.state.data.status) ? 3000 : false),
   });
   const actions = useQuery({ queryKey: ["agent-actions", projectId, executionId], queryFn: ({ signal }) => agents.actions(projectId, executionId, signal) });
   const approvals = useQuery({ queryKey: ["agent-approvals", projectId, executionId], queryFn: ({ signal }) => agents.approvals(projectId, executionId, signal) });

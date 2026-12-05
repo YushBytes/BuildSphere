@@ -235,10 +235,10 @@
     ]
   },
   "content_sha256": "97121ab52440ae3abd845bf155854691e279fa21ece257dd492e112229f0892f",
-  "created_at": "2026-12-05T15:42:05.219770",
-  "created_by": "2eb4343d-bea9-4a1d-a2e0-d6bb42fe0f39",
+  "created_at": "2026-12-05T20:58:35.150488",
+  "created_by": "37eec7f3-36ec-4bf6-b12a-eff790b4cc40",
   "generated_by": "llm",
-  "id": "3134d0e1-4837-4978-990e-f5de2d0dd2c1",
+  "id": "4c93ba61-04fb-4f6e-81d1-7607c985b20a",
   "idea_revision": 1,
   "kind": "requirements",
   "model": "fake-model-1",

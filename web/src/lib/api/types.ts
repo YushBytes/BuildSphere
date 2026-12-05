@@ -119,6 +119,10 @@ export interface Run {
   started_at: string | null;
   completed_at: string | null;
   created_by?: string | null;
+  /** Phase 11: the domain system that owns this run (its cancel/resume go through that system), null for generic runs. */
+  managed_by?: string | null;
+  spec_snapshot_version?: number | null;
+  spec_snapshot_sha256?: string | null;
 }
 export interface RunDetail extends Run {
   tasks: TaskSummary[];

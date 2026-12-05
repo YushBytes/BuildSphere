@@ -145,7 +145,7 @@
   },
   "artifacts": [
     {
-      "artifact_id": "3134d0e1-4837-4978-990e-f5de2d0dd2c1",
+      "artifact_id": "4c93ba61-04fb-4f6e-81d1-7607c985b20a",
       "based_on": {
         "clarifications": 5,
         "idea": 1
@@ -156,7 +156,7 @@
       "version": 2
     },
     {
-      "artifact_id": "9f71c222-b93a-4d61-b9a3-313d9d95e3e0",
+      "artifact_id": "1818881b-dfe0-49f9-aee3-d35ba60cb43c",
       "based_on": {
         "requirements": 2
       },
@@ -166,7 +166,7 @@
       "version": 2
     },
     {
-      "artifact_id": "a179811a-1201-401d-8006-77bee7644fec",
+      "artifact_id": "d912cc3b-fddd-4111-8024-31df0ddd98f4",
       "based_on": {
         "requirements": 2
       },
@@ -176,7 +176,7 @@
       "version": 2
     },
     {
-      "artifact_id": "7a5e37bf-ff9b-4045-a5cf-7ae0f21805a8",
+      "artifact_id": "6f98fb8a-a341-48fc-b020-121afa80b5e8",
       "based_on": {
         "requirements": 2
       },
@@ -186,7 +186,7 @@
       "version": 2
     },
     {
-      "artifact_id": "5e4236ca-d63a-4c7e-b7ed-1b762fe486c2",
+      "artifact_id": "9eb44092-811f-447d-8829-faa8a1c519d8",
       "based_on": {
         "requirements": 2,
         "technology": 2
@@ -376,11 +376,11 @@
     "overall_assessment": "feasible_with_risks",
     "summary": "Standard web application; the main risk is payment integration."
   },
-  "generated_at": "2026-12-05T15:42:05.687704Z",
+  "generated_at": "2026-12-05T20:58:35.713181Z",
   "project": {
     "name": "Test Project",
-    "organization_id": "e0bdac96-7985-4e72-ac19-588c7cf79f40",
-    "project_id": "57ebf02d-3cea-474b-ae18-5efb548c9329"
+    "organization_id": "c6a4852a-d3cd-499b-9072-394b0a614b48",
+    "project_id": "c427579f-3017-4e1b-b230-ba4404f20cef"
   },
   "requirements": {
     "assumptions": [

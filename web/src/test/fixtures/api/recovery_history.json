@@ -3,10 +3,10 @@
     {
       "attempts": [
         {
-          "apply_job_id": "25cdffba-478b-4813-ad2e-80e4d2a170b9",
-          "approval_id": "adc3717f-e5bd-44bf-a563-9fc4a7071305",
+          "apply_job_id": "d8fea6e3-9a0c-4290-b60c-0cde73cee2df",
+          "approval_id": "a9512f18-0bef-4e9b-ad3a-0d72a513576c",
           "comparison": {
-            "baseline_run_id": "8738e4d9-6bef-4fa8-8268-47112d03b202",
+            "baseline_run_id": "33c9944f-3cf0-44d3-b0d1-8d8b83159421",
             "check_changes": [
               {
                 "base": "passed",
@@ -48,7 +48,7 @@
             "head_meta": {
               "gate_outcome": "PASS",
               "guardian_version": "qg-1.0",
-              "id": "b8961d53-69a5-4e0a-a404-5cb1c18963ae",
+              "id": "682e08a2-9179-45bf-ad40-29c70b50f808",
               "profile_key": "quick@1",
               "revision_sha256": "34d81e59e6efc875f6ade9ecc2997dc68830ea5b45a83ed9f4ed26c639a7c25b",
               "status": "completed"
@@ -62,7 +62,7 @@
               {
                 "check_id": "lint",
                 "fingerprint": "cd7e62e115500f3ffc26bc34",
-                "id": "4c97e4ec-90f2-44ca-b7eb-f7c008d6164a",
+                "id": "7a84f682-0060-498d-aea2-f69f16a69611",
                 "line_start": 1,
                 "path": "app/core.py",
                 "rule": "ruff.F401",
@@ -74,44 +74,44 @@
             "severity_changes": [],
             "targets": [
               {
-                "finding_id": "4c97e4ec-90f2-44ca-b7eb-f7c008d6164a",
+                "finding_id": "7a84f682-0060-498d-aea2-f69f16a69611",
                 "result": "resolved"
               }
             ],
-            "verification_run_id": "b8961d53-69a5-4e0a-a404-5cb1c18963ae"
+            "verification_run_id": "682e08a2-9179-45bf-ad40-29c70b50f808"
           },
-          "completed_at": "2026-12-05T15:42:03.690877",
-          "created_at": "2026-12-05T15:42:01.074572",
+          "completed_at": "2026-12-05T20:58:33.407089",
+          "created_at": "2026-12-05T20:58:30.410661",
           "evidence": {
-            "base_manifest_artifact_id": "2e10ebe3-f8cf-4c69-ac22-e5cd815d06f3",
-            "comparison_artifact_id": "6555f602-dcf1-4bef-84ce-753bb3e77078",
+            "base_manifest_artifact_id": "9b809ea3-bc8d-4ea0-988a-eba449092092",
+            "comparison_artifact_id": "aad72e5b-13c4-4d2e-949d-83d82af71356",
             "outcome_reasons": [
               "all targets resolved, no regressions, quality gate PASS on the repaired revision"
             ],
-            "patch_artifact_id": "75c8ee30-c24e-4467-a382-095743ed659e",
+            "patch_artifact_id": "79c325da-8be6-4750-9f41-668ea87f2608",
             "runtime_profile": "fake",
             "sandbox_cleanup": "done",
             "sandbox_output_ids": [
-              "eb9cc11a-3ffe-4ec0-9cf3-03f9731cc167",
-              "6310ab05-715f-4c83-a8f6-f675d7d8935f"
+              "b4ea9e74-54d3-494e-8f1b-6138b8272392",
+              "01a4130a-a051-4dd5-a655-23a8112df904"
             ],
-            "sandbox_spec_sha256": "053f7bd076c66f95318a2d4d1133f3e1b70c92c1d2463f521eba2623ddd4ff0f"
+            "sandbox_spec_sha256": "c75baca83dc5adb11856d3ed117f1ad7cf784a7c8914f4d3123453def8b4ddea"
           },
-          "id": "b5825f54-6a16-4fdf-8d2b-f5edfaee5057",
+          "id": "ac3fac10-6be0-4834-93e4-79d4661b7578",
           "outcome": "VERIFIED",
-          "proposal_id": "54ee6b47-e5d6-46cf-8aca-020870137f63",
-          "repair_workspace_id": "9c0683a8-ce44-4f42-9752-cbf0a9c9bdef",
+          "proposal_id": "87cc1dc8-a320-455e-a168-54e6fd124f38",
+          "repair_workspace_id": "7cc60e52-f25b-4699-939b-6bc4241a80f0",
           "repaired_revision_sha256": "34d81e59e6efc875f6ade9ecc2997dc68830ea5b45a83ed9f4ed26c639a7c25b",
           "rollback": {},
-          "run_id": "55c8d81b-0964-4f95-9565-05a53a26b559",
+          "run_id": "db8c6bc8-2dc9-4248-8fd4-2d657d421d8e",
           "status": "completed",
-          "verification_quality_run_id": "b8961d53-69a5-4e0a-a404-5cb1c18963ae"
+          "verification_quality_run_id": "682e08a2-9179-45bf-ad40-29c70b50f808"
         }
       ],
       "case": {
-        "analysis_run_id": "c09adcc9-b68c-4fd3-bf05-76736bf8e3c2",
+        "analysis_run_id": "0f95e02c-aa29-4cd9-9565-1194ec3d807d",
         "base_revision_sha256": "59391c8b3798e9f7e7ff7e187113dce00738337bf588ee937295492eb56321bb",
-        "base_workspace_id": "eae3ca86-0bbf-4650-833d-0fb1a0d5e208",
+        "base_workspace_id": "f1d5c4c1-922a-4c21-8724-96a87ff04c30",
         "category": "LINT_ERROR",
         "classification": {
           "basis": "Quality Guardian evidence",
@@ -125,7 +125,7 @@
               "basis": "tool_result",
               "category": "LINT_ERROR",
               "check_id": "lint",
-              "id": "4c97e4ec-90f2-44ca-b7eb-f7c008d6164a",
+              "id": "7a84f682-0060-498d-aea2-f69f16a69611",
               "kind": "finding",
               "rule": "ruff.F401",
               "severity": "low"
@@ -133,10 +133,10 @@
           ],
           "verified": true
         },
-        "completed_at": "2026-12-05T15:42:03.556856",
-        "created_at": "2026-12-05T15:42:00.376273",
-        "created_by": "295663f1-17ba-464b-aadf-d96ffe20dbdd",
-        "current_proposal_id": "54ee6b47-e5d6-46cf-8aca-020870137f63",
+        "completed_at": "2026-12-05T20:58:33.263157",
+        "created_at": "2026-12-05T20:58:29.545231",
+        "created_by": "9ba44778-19b9-4218-a208-b1fc3a982409",
+        "current_proposal_id": "87cc1dc8-a320-455e-a168-54e6fd124f38",
         "current_revision_sha256": "34d81e59e6efc875f6ade9ecc2997dc68830ea5b45a83ed9f4ed26c639a7c25b",
         "description": "lint: F401: `os` imported but unused",
         "diagnosis": {
@@ -153,12 +153,12 @@
               "evidence": {
                 "check_id": "lint",
                 "evidence_ids": [
-                  "277dbaa4-98b5-41f1-bc73-329d44a30b0f",
-                  "d8df2cac-dd1c-43a6-8494-f541f2b36eb7",
-                  "6d664794-0a5c-4d55-b220-d01333c60152",
-                  "f3eea8ee-9117-42d9-b303-18a342d54340"
+                  "9a92d20b-6e0a-49e1-a0af-a0bf8c42762a",
+                  "1ca79458-3bce-4e47-91bd-54dd58bdee1f",
+                  "077fad9f-256b-4af8-bb42-3895c7974ee1",
+                  "a649d6f9-15c4-42cc-a799-59492740429e"
                 ],
-                "finding_id": "4c97e4ec-90f2-44ca-b7eb-f7c008d6164a"
+                "finding_id": "7a84f682-0060-498d-aea2-f69f16a69611"
               },
               "statement": "lint reported ruff.F401 at app/core.py:1: F401: `os` imported but unused"
             }
@@ -182,30 +182,30 @@
             {
               "check_id": "lint",
               "evidence_ids": [
-                "277dbaa4-98b5-41f1-bc73-329d44a30b0f",
-                "d8df2cac-dd1c-43a6-8494-f541f2b36eb7",
-                "6d664794-0a5c-4d55-b220-d01333c60152",
-                "f3eea8ee-9117-42d9-b303-18a342d54340"
+                "9a92d20b-6e0a-49e1-a0af-a0bf8c42762a",
+                "1ca79458-3bce-4e47-91bd-54dd58bdee1f",
+                "077fad9f-256b-4af8-bb42-3895c7974ee1",
+                "a649d6f9-15c4-42cc-a799-59492740429e"
               ],
-              "finding_id": "4c97e4ec-90f2-44ca-b7eb-f7c008d6164a"
+              "finding_id": "7a84f682-0060-498d-aea2-f69f16a69611"
             }
           ],
           "unknowns": []
         },
         "failure_code": null,
         "failure_message": null,
-        "id": "1a9fe5f4-d936-40ed-8343-c12c06e2af7b",
+        "id": "af49b463-692d-4c3e-add7-7737e3f9c288",
         "origin": "quality",
         "outcome": "VERIFIED",
         "policy_version": "default-1",
         "proposals_generated": 1,
-        "quality_run_id": "8738e4d9-6bef-4fa8-8268-47112d03b202",
+        "quality_run_id": "33c9944f-3cf0-44d3-b0d1-8d8b83159421",
         "severity": "low",
-        "snapshot_id": "7e01b489-9726-4112-b7b9-d27441387d08",
+        "snapshot_id": "d1b328dd-5f49-4ac3-851a-3e4ad81f7d27",
         "state": "VERIFIED",
         "target_check_ids": [],
         "target_finding_ids": [
-          "4c97e4ec-90f2-44ca-b7eb-f7c008d6164a"
+          "7a84f682-0060-498d-aea2-f69f16a69611"
         ],
         "target_fingerprints": [
           "cd7e62e115500f3ffc26bc34"
@@ -213,8 +213,8 @@
       },
       "history": [
         {
-          "actor": "user:295663f1-17ba-464b-aadf-d96ffe20dbdd",
-          "created_at": "2026-12-05T15:42:00.376273",
+          "actor": "user:9ba44778-19b9-4218-a208-b1fc3a982409",
+          "created_at": "2026-12-05T20:58:29.545231",
           "details": {
             "origin": "quality"
           },
@@ -225,7 +225,7 @@
         },
         {
           "actor": "recovery",
-          "created_at": "2026-12-05T15:42:00.543235",
+          "created_at": "2026-12-05T20:58:29.759990",
           "details": {
             "files": 4
           },
@@ -236,7 +236,7 @@
         },
         {
           "actor": "recovery",
-          "created_at": "2026-12-05T15:42:00.684735",
+          "created_at": "2026-12-05T20:58:29.945550",
           "details": {
             "note": "deterministic",
             "repairability": "repairable"
@@ -248,10 +248,10 @@
         },
         {
           "actor": "recovery",
-          "created_at": "2026-12-05T15:42:00.824382",
+          "created_at": "2026-12-05T20:58:30.107737",
           "details": {
-            "proposal_id": "54ee6b47-e5d6-46cf-8aca-020870137f63",
-            "proposal_sha256": "f43ce85b61684011963ebe14ad25dc3720f0770b2667b62c6e79e57ffe936188"
+            "proposal_id": "87cc1dc8-a320-455e-a168-54e6fd124f38",
+            "proposal_sha256": "b2980723c9c0427b0557771eb378e5047a36a47c381ecce90955e186d45ca02d"
           },
           "from_state": "DIAGNOSED",
           "reason": "proposal r1 ready (risk LOW)",
@@ -259,11 +259,11 @@
           "to_state": "PROPOSAL_READY"
         },
         {
-          "actor": "user:295663f1-17ba-464b-aadf-d96ffe20dbdd",
-          "created_at": "2026-12-05T15:42:00.934033",
+          "actor": "user:9ba44778-19b9-4218-a208-b1fc3a982409",
+          "created_at": "2026-12-05T20:58:30.220960",
           "details": {
-            "proposal_id": "54ee6b47-e5d6-46cf-8aca-020870137f63",
-            "proposal_sha256": "f43ce85b61684011963ebe14ad25dc3720f0770b2667b62c6e79e57ffe936188",
+            "proposal_id": "87cc1dc8-a320-455e-a168-54e6fd124f38",
+            "proposal_sha256": "b2980723c9c0427b0557771eb378e5047a36a47c381ecce90955e186d45ca02d",
             "risk": "LOW"
           },
           "from_state": "PROPOSAL_READY",
@@ -272,13 +272,13 @@
           "to_state": "AWAITING_APPROVAL"
         },
         {
-          "actor": "user:295663f1-17ba-464b-aadf-d96ffe20dbdd",
-          "created_at": "2026-12-05T15:42:01.041017",
+          "actor": "user:9ba44778-19b9-4218-a208-b1fc3a982409",
+          "created_at": "2026-12-05T20:58:30.372853",
           "details": {
             "acknowledged_high_risk": false,
-            "approval_id": "adc3717f-e5bd-44bf-a563-9fc4a7071305",
-            "proposal_id": "54ee6b47-e5d6-46cf-8aca-020870137f63",
-            "proposal_sha256": "f43ce85b61684011963ebe14ad25dc3720f0770b2667b62c6e79e57ffe936188",
+            "approval_id": "a9512f18-0bef-4e9b-ad3a-0d72a513576c",
+            "proposal_id": "87cc1dc8-a320-455e-a168-54e6fd124f38",
+            "proposal_sha256": "b2980723c9c0427b0557771eb378e5047a36a47c381ecce90955e186d45ca02d",
             "risk": "LOW"
           },
           "from_state": "AWAITING_APPROVAL",
@@ -288,9 +288,9 @@
         },
         {
           "actor": "recovery",
-          "created_at": "2026-12-05T15:42:01.118783",
+          "created_at": "2026-12-05T20:58:30.461842",
           "details": {
-            "proposal_sha256": "f43ce85b61684011963ebe14ad25dc3720f0770b2667b62c6e79e57ffe936188"
+            "proposal_sha256": "b2980723c9c0427b0557771eb378e5047a36a47c381ecce90955e186d45ca02d"
           },
           "from_state": "APPROVED",
           "reason": "approval verified; applying in the sandbox",
@@ -299,7 +299,7 @@
         },
         {
           "actor": "recovery",
-          "created_at": "2026-12-05T15:42:01.569005",
+          "created_at": "2026-12-05T20:58:30.994177",
           "details": {
             "repaired_revision_sha256": "34d81e59e6efc875f6ade9ecc2997dc68830ea5b45a83ed9f4ed26c639a7c25b"
           },
@@ -310,9 +310,9 @@
         },
         {
           "actor": "recovery",
-          "created_at": "2026-12-05T15:42:01.643501",
+          "created_at": "2026-12-05T20:58:31.078325",
           "details": {
-            "quality_run_id": "b8961d53-69a5-4e0a-a404-5cb1c18963ae"
+            "quality_run_id": "682e08a2-9179-45bf-ad40-29c70b50f808"
           },
           "from_state": "APPLIED",
           "reason": "Quality Guardian verification started",
@@ -321,7 +321,7 @@
         },
         {
           "actor": "recovery",
-          "created_at": "2026-12-05T15:42:03.560933",
+          "created_at": "2026-12-05T20:58:33.267683",
           "details": {
             "outcome": "VERIFIED",
             "reasons": [

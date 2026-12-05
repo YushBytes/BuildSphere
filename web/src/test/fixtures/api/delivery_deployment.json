@@ -1,12 +1,12 @@
 {
   "approval_id": null,
   "artifact_sha256": "c3d02d3b151fa1ed6cae93b8c510ab9da81c20c01979a73377352f6485ade100",
-  "case_id": "e0d9f03f-3b6b-4135-a651-2746c0fa5e6e",
-  "completed_at": "2026-12-05T15:41:54.020040",
-  "created_at": "2026-12-05T15:41:53.838102",
-  "environment_id": "42977d8b-d9da-4097-ae4a-ca3772d258c8",
+  "case_id": "17f1fb06-d28a-4f30-9bae-bf8bfcb27615",
+  "completed_at": "2026-12-05T20:58:21.795224",
+  "created_at": "2026-12-05T20:58:21.587190",
+  "environment_id": "05782f9f-c923-46aa-a5f0-8b8d521fd426",
   "health": {
-    "checked_at": "2026-12-05T15:41:54.017535+00:00",
+    "checked_at": "2026-12-05T20:58:21.792205+00:00",
     "checks": [
       {
         "active": true,
@@ -18,42 +18,42 @@
     ],
     "status": "PASS"
   },
-  "id": "bbc62428-c2c9-4ef8-bae3-e2f86c426cec",
+  "id": "24baea99-2f06-4b2f-b51a-aa351a4d6b7a",
   "kind": "deploy",
   "plan": {
     "artifact_sha256": "c3d02d3b151fa1ed6cae93b8c510ab9da81c20c01979a73377352f6485ade100",
-    "case_id": "e0d9f03f-3b6b-4135-a651-2746c0fa5e6e",
-    "commit_sha": "bd8ac4786add28b00fd24a91addc182ece5de23c",
+    "case_id": "17f1fb06-d28a-4f30-9bae-bf8bfcb27615",
+    "commit_sha": "f5a635b28a48372b1d69f8a9d4419d3595ab83cd",
     "environment": {
-      "id": "42977d8b-d9da-4097-ae4a-ca3772d258c8",
+      "id": "05782f9f-c923-46aa-a5f0-8b8d521fd426",
       "kind": "development",
       "name": "dev"
     },
     "previous_deployment_id": null,
-    "release_id": "75227d87-9902-4356-af51-111b147de04a",
-    "release_version": "commit-bd8ac4786add",
+    "release_id": "ae7fe646-c341-4009-9006-ac87da6e9b3b",
+    "release_version": "commit-f5a635b28a48",
     "requires_approval": false,
     "rollback": "manual",
     "schema": "buildsphere.deployment-plan/1",
     "secret_refs": [],
     "target": {
-      "id": "1ea9352f-d297-4a5b-a7aa-a72bf747a1dd",
+      "id": "4d3081ee-ba9e-489b-8d85-361583bce82d",
       "name": "fake-dev",
       "provider": "fake"
     },
     "timeout_seconds": 600
   },
-  "plan_sha256": "02a7e63657f954f68947fe0e269894417f8e57c6da0cf20fe6ea778422de9916",
+  "plan_sha256": "d2d1adf8e0b4acab6eb56ec4982c39c11db9768b278e6e7674751de17d61db3b",
   "previous_deployment_id": null,
-  "provider_deployment_id": "fd-4570af5ea4bd",
-  "release_id": "75227d87-9902-4356-af51-111b147de04a",
+  "provider_deployment_id": "fd-0ace369d2d1b",
+  "release_id": "ae7fe646-c341-4009-9006-ac87da6e9b3b",
   "rollback_of_id": null,
-  "run_id": "b3355e04-da8d-41d2-bec6-af03e1a773a7",
+  "run_id": "910a88ba-fbec-4014-a406-e3a0b3f172af",
   "state": "succeeded",
   "status_detail": {
     "kind": "deploy",
     "provider_state": "ready"
   },
-  "target_id": "1ea9352f-d297-4a5b-a7aa-a72bf747a1dd",
-  "url": "https://fake-dev.fake-deploy.invalid/fd-4570af5ea4bd"
+  "target_id": "4d3081ee-ba9e-489b-8d85-361583bce82d",
+  "url": "https://fake-dev.fake-deploy.invalid/fd-0ace369d2d1b"
 }

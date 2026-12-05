@@ -3,13 +3,13 @@
     "answers": [
       {
         "answer": "Answer for Q-001",
-        "answered_by": "2eb4343d-bea9-4a1d-a2e0-d6bb42fe0f39",
-        "created_at": "2026-12-05T15:42:05.141406"
+        "answered_by": "37eec7f3-36ec-4bf6-b12a-eff790b4cc40",
+        "created_at": "2026-12-05T20:58:35.052143"
       }
     ],
     "blocks_architecture": true,
     "category": "authentication",
-    "created_at": "2026-12-05T15:42:04.801547",
+    "created_at": "2026-12-05T20:58:34.649247",
     "dismissal_reason": null,
     "id": "Q-001",
     "priority": "medium",
@@ -19,19 +19,19 @@
     "requirements_version": 1,
     "source": "rule",
     "status": "answered",
-    "updated_at": "2026-12-05T15:42:05.143408"
+    "updated_at": "2026-12-05T20:58:35.053154"
   },
   {
     "answers": [
       {
         "answer": "Answer for Q-002",
-        "answered_by": "2eb4343d-bea9-4a1d-a2e0-d6bb42fe0f39",
-        "created_at": "2026-12-05T15:42:05.144408"
+        "answered_by": "37eec7f3-36ec-4bf6-b12a-eff790b4cc40",
+        "created_at": "2026-12-05T20:58:35.053154"
       }
     ],
     "blocks_architecture": true,
     "category": "payments",
-    "created_at": "2026-12-05T15:42:04.804362",
+    "created_at": "2026-12-05T20:58:34.651250",
     "dismissal_reason": null,
     "id": "Q-002",
     "priority": "high",
@@ -44,19 +44,19 @@
     "requirements_version": 1,
     "source": "rule",
     "status": "answered",
-    "updated_at": "2026-12-05T15:42:05.144914"
+    "updated_at": "2026-12-05T20:58:35.054696"
   },
   {
     "answers": [
       {
         "answer": "Answer for Q-003",
-        "answered_by": "2eb4343d-bea9-4a1d-a2e0-d6bb42fe0f39",
-        "created_at": "2026-12-05T15:42:05.144914"
+        "answered_by": "37eec7f3-36ec-4bf6-b12a-eff790b4cc40",
+        "created_at": "2026-12-05T20:58:35.054696"
       }
     ],
     "blocks_architecture": true,
     "category": "deployment",
-    "created_at": "2026-12-05T15:42:04.804362",
+    "created_at": "2026-12-05T20:58:34.651250",
     "dismissal_reason": null,
     "id": "Q-003",
     "priority": "medium",
@@ -66,19 +66,19 @@
     "requirements_version": 1,
     "source": "rule",
     "status": "answered",
-    "updated_at": "2026-12-05T15:42:05.144914"
+    "updated_at": "2026-12-05T20:58:35.055710"
   },
   {
     "answers": [
       {
         "answer": "Answer for Q-004",
-        "answered_by": "2eb4343d-bea9-4a1d-a2e0-d6bb42fe0f39",
-        "created_at": "2026-12-05T15:42:05.144914"
+        "answered_by": "37eec7f3-36ec-4bf6-b12a-eff790b4cc40",
+        "created_at": "2026-12-05T20:58:35.055710"
       }
     ],
     "blocks_architecture": false,
     "category": "scale",
-    "created_at": "2026-12-05T15:42:04.805362",
+    "created_at": "2026-12-05T20:58:34.651250",
     "dismissal_reason": null,
     "id": "Q-004",
     "priority": "low",
@@ -88,19 +88,19 @@
     "requirements_version": 1,
     "source": "rule",
     "status": "answered",
-    "updated_at": "2026-12-05T15:42:05.145920"
+    "updated_at": "2026-12-05T20:58:35.055710"
   },
   {
     "answers": [
       {
         "answer": "Answer for Q-005",
-        "answered_by": "2eb4343d-bea9-4a1d-a2e0-d6bb42fe0f39",
-        "created_at": "2026-12-05T15:42:05.145920"
+        "answered_by": "37eec7f3-36ec-4bf6-b12a-eff790b4cc40",
+        "created_at": "2026-12-05T20:58:35.055710"
       }
     ],
     "blocks_architecture": false,
     "category": "scope",
-    "created_at": "2026-12-05T15:42:04.805362",
+    "created_at": "2026-12-05T20:58:34.651250",
     "dismissal_reason": null,
     "id": "Q-005",
     "priority": "medium",
@@ -112,6 +112,6 @@
     "requirements_version": 1,
     "source": "llm",
     "status": "answered",
-    "updated_at": "2026-12-05T15:42:05.145920"
+    "updated_at": "2026-12-05T20:58:35.056710"
   }
 ]

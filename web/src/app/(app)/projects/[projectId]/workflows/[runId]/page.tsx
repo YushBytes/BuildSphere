@@ -20,6 +20,9 @@ import { TERMINAL_RUN } from "@/lib/status";
 
 type Live = "connecting" | "live" | "ended" | "unavailable";
 
+const OWNER_LABEL: Record<string, string> = { sandbox: "Assembly Sandbox", quality: "Quality Guardian", recovery: "Recovery Engine", delivery: "Delivery" };
+const OWNER_PAGE: Record<string, string> = { sandbox: "sandbox", quality: "quality", recovery: "recovery", delivery: "delivery" };
+
 export default function RunDetailPage() {
   const { projectId, runId } = useParams<{ projectId: string; runId: string }>();
   const client = useQueryClient();
@@ -66,11 +69,18 @@ export default function RunDetailPage() {
               description={`Run ${r.id} · created ${relativeTime(r.created_at)}`}
               actions={
                 <>
-                  {!terminal && <Button variant="danger" onClick={() => setAction("cancel")}><Ban className="size-3.5" aria-hidden /> Cancel run</Button>}
-                  {r.status === "failed" && <Button onClick={() => setAction("resume")}><Play className="size-3.5" aria-hidden /> Resume</Button>}
+                  {!terminal && !r.managed_by && <Button variant="danger" onClick={() => setAction("cancel")}><Ban className="size-3.5" aria-hidden /> Cancel run</Button>}
+                  {r.status === "failed" && !r.managed_by && <Button onClick={() => setAction("resume")}><Play className="size-3.5" aria-hidden /> Resume</Button>}
                 </>
               }
             />
+            {r.managed_by && (
+              <Notice tone="info" title={`Managed by ${OWNER_LABEL[r.managed_by] ?? r.managed_by}`}>
+                This run carries {OWNER_LABEL[r.managed_by] ?? r.managed_by} state, so it is cancelled from that system&apos;s own page (which also
+                updates its case or job and applies its own permissions). The generic run controls are not offered.
+                {OWNER_PAGE[r.managed_by] && <> <a className="text-accent" href={`/projects/${projectId}/${OWNER_PAGE[r.managed_by]}`}>Open {OWNER_LABEL[r.managed_by]}</a></>}
+              </Notice>
+            )}
             {r.cancel_requested_at && !terminal && <Notice tone="warning" title="Cancellation requested">Running tasks stop cooperatively at their next checkpoint.</Notice>}
             {waiting.length > 0 && <Notice tone="warning" title="Suspended for approval">{waiting.map((t) => t.key).join(", ")} {waiting.length === 1 ? "is" : "are"} waiting for a person; no worker is held while waiting.</Notice>}
             {r.error_code && <Notice tone="danger" title={r.error_code}>{r.error_message}</Notice>}

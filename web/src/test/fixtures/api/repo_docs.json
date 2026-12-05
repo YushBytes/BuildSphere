@@ -1,43 +1,43 @@
 {
   "items": [
     {
-      "artifact_id": "667925fe-cb89-4faa-9df1-5e414781ef5e",
+      "artifact_id": "1fe93130-c621-4f8d-b6c0-88506aa37fa5",
       "name": "api"
     },
     {
-      "artifact_id": "6b9ab73e-ece0-4d7f-88b3-ba82f9047dc1",
+      "artifact_id": "01f353e8-a7f6-4aba-ae75-98321746779a",
       "name": "architecture"
     },
     {
-      "artifact_id": "d6e8fa29-5436-4365-8cf9-31b94dde6ae9",
+      "artifact_id": "70c8cf61-f04e-4d8b-b3c2-4697b280f9fd",
       "name": "database"
     },
     {
-      "artifact_id": "d76d32c5-fc1b-4c0f-b2c1-3ce56f51c070",
+      "artifact_id": "c0c110e3-171a-460c-845b-1de9b9a192d5",
       "name": "dependencies"
     },
     {
-      "artifact_id": "21a77295-21dc-4df4-8625-82dcc4156832",
+      "artifact_id": "9c2809f4-f0cb-4f9e-b76f-ffd1e43e77ec",
       "name": "modules"
     },
     {
-      "artifact_id": "48167f72-c4cd-4fe2-967a-f0a3faea92cb",
+      "artifact_id": "ec337e3c-dff5-444b-b0f3-d43759515ae4",
       "name": "onboarding"
     },
     {
-      "artifact_id": "c37561c6-7dcb-4ea7-a20a-0866d9ac53fa",
+      "artifact_id": "79a4d643-db63-456b-8a7d-4c222be0e1b7",
       "name": "overview"
     },
     {
-      "artifact_id": "be2026c8-ff9f-4c9f-becc-63360f9d776f",
+      "artifact_id": "1a5bade9-e870-45c5-8d57-3407e3a43d1f",
       "name": "risks"
     },
     {
-      "artifact_id": "8049707f-7402-4d2e-9f8e-b00b9e20f390",
+      "artifact_id": "508d60e7-3dcf-4539-9c5e-50260f034931",
       "name": "structure"
     },
     {
-      "artifact_id": "b715ed6a-684c-4a81-b164-ad99fa28138c",
+      "artifact_id": "479b4971-808c-4be6-8a3e-be81f10c1179",
       "name": "technology-stack"
     }
   ]
