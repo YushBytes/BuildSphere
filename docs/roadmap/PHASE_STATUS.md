@@ -13,7 +13,7 @@ _Last updated: 2026-12-05._
 | 6 | Assembly Sandbox | ✅ Completed, with deferred items | [`PHASE_6_ASSEMBLY_SANDBOX.md`](../phases/PHASE_6_ASSEMBLY_SANDBOX.md) |
 | 7 | Quality Guardian | ✅ Completed, with deferred items | [`PHASE_7_QUALITY_GUARDIAN.md`](../phases/PHASE_7_QUALITY_GUARDIAN.md) |
 | 8 | Recovery Engine | ✅ Completed, with deferred items | [`PHASE_8_RECOVERY_ENGINE.md`](../phases/PHASE_8_RECOVERY_ENGINE.md) |
-| 9 | Delivery Platform | ✅ Completed, with deferred items (pending CI confirmation) | [`PHASE_9_DELIVERY_PLATFORM.md`](../phases/PHASE_9_DELIVERY_PLATFORM.md) |
+| 9 | Delivery Platform | ✅ Completed, with deferred items | [`PHASE_9_DELIVERY_PLATFORM.md`](../phases/PHASE_9_DELIVERY_PLATFORM.md) |
 | 10 | User Experience Platform | Not started | — |
 | 11 | End-to-End Integration | Not started | — |
 | 12 | Production Hardening and BuildSphere Bench | Not started | — |
@@ -24,9 +24,9 @@ _Last updated: 2026-12-05._
 |---|---|
 | Local, final code | delivery + agent inventory tests 122 passed / 2 skipped; real runtime (runc `standard`, not gVisor) build harness 1 passed; all six compose smokes pass; Alembic round trips clean on PostgreSQL 16 and SQLite; ruff, format, mypy (152 files) pass |
 | Local full suites | SQLite 907 passed / 19 skipped on a pre-final revision (not final evidence); disposable PostgreSQL run **ABORTED** at ~86% by system memory pressure (neither pass nor fail) |
-| Real runtime, `hardened` profile (gVisor) | CI `sandbox-real` only (not run locally): pending |
+| Real runtime, `hardened` profile (gVisor) | CI `sandbox-real` (gVisor `release-20261130.0`): sandbox 9, quality 3, recovery 2, delivery 2 passed; not run locally |
 | Migrations | linear chain of 14 revisions, head `d1e2f3a4b5c6` (Delivery Platform) |
-| GitHub Actions | pending: full PostgreSQL and SQLite suites, gVisor, lint, types, pip-audit, Docker/compose |
+| GitHub Actions | Run [47519617751](https://github.com/YushBytes/BuildSphere/actions/runs/47519617751) on `bd57155`: all four jobs green; PostgreSQL 913 passed / 16 skipped, SQLite 908 passed / 18 skipped; pip-audit clean; six compose smokes PASS |
 
 ## Open items carried forward
 

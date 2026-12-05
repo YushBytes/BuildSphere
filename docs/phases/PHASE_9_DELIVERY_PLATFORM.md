@@ -111,4 +111,12 @@ Reused, not duplicated:
 
 ### CI (GitHub Actions, Linux; real runtime = gVisor `runsc` `hardened` profile)
 
-Pending: recorded after the pushed commit's run completes.
+Run [47519617751](https://github.com/YushBytes/BuildSphere/actions/runs/47519617751) on `bd57155` (head of the Phase 9 commits): **all four jobs green**.
+
+| Job / step | Result |
+|---|---|
+| Test suite on PostgreSQL 16 (incl. integration and migrated-schema tests) | 913 passed, 16 skipped |
+| Test suite on SQLite | 908 passed, 18 skipped |
+| Lint, types, dependency audit | ruff baseline + strict, format, mypy: pass; pip-audit: no known vulnerabilities |
+| Real runtime, gVisor `runsc` `release-20261130.0`, `hardened` | sandbox 9 passed, quality 3 passed, recovery 2 passed, **delivery 2 passed** (real build harness; full real chain: Quality Guardian gate PASS -> delivery -> sandbox build -> verified artifact, with the digest-pinned tool image) |
+| Docker image + compose integration | all six smokes PASS (agents, project intelligence, sandbox, quality, recovery, delivery) |
