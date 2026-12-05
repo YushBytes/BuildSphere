@@ -74,6 +74,23 @@ def _quality() -> dict[str, Any]:
     }
 
 
+def _delivery(environment: str) -> dict[str, Any]:
+    # Delivery Platform (Phase 9, ADR-018). No production vault is selected: the secret provider defaults to
+    # `disabled` (fail closed). `dev_env` and the deterministic fake providers are refused in production.
+    production = environment.lower() == "production"
+    secrets = _choice("DELIVERY_SECRET_PROVIDER", "disabled", ("disabled", "dev_env"))
+    fakes = _flag(os.getenv("DELIVERY_FAKE_PROVIDERS", "false"))
+    if production and secrets == "dev_env":
+        raise ValueError("DELIVERY_SECRET_PROVIDER=dev_env is not allowed when ENVIRONMENT=production")
+    if production and fakes:
+        raise ValueError("DELIVERY_FAKE_PROVIDERS is not allowed when ENVIRONMENT=production")
+    return {
+        "delivery_secret_provider": secrets, "delivery_fake_providers": fakes,
+        "delivery_build_image": os.getenv("DELIVERY_BUILD_IMAGE", "python-3.12").strip(),
+        "delivery_max_artifact_bytes": _positive("DELIVERY_MAX_ARTIFACT_BYTES", 50 * 1024 * 1024),
+    }
+
+
 def _choice(name: str, default: str, allowed: tuple[str, ...]) -> str:
     value = os.getenv(name, default).strip().lower()
     if value not in allowed:
@@ -213,6 +230,11 @@ class Settings:
     quality_tool_image: str = "python-3.12"
     quality_advisory_db: str = ""
     quality_max_findings: int = 5000
+    # Delivery Platform (Phase 9, ADR-018).
+    delivery_secret_provider: str = "disabled"  # disabled | dev_env (non-production only)
+    delivery_fake_providers: bool = False  # deterministic fake repository/deployment providers (dev/tests only)
+    delivery_build_image: str = "python-3.12"
+    delivery_max_artifact_bytes: int = 50 * 1024 * 1024
 
     @property
     def is_production(self) -> bool:
@@ -267,6 +289,7 @@ def get_settings() -> Settings:
         pi_github_strategy=_choice("PI_GITHUB_STRATEGY", "tarball", ("tarball", "api")),
         **_sandbox(environment),
         **_quality(),
+        **_delivery(environment),
         allow_dev_identity_header=os.getenv(
             "ALLOW_DEV_IDENTITY_HEADER", dev_header_default
         ).strip().lower() in ("1", "true", "yes"),

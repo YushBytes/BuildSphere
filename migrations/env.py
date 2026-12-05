@@ -21,6 +21,7 @@ import src.project_intel.models  # noqa: F401 — Project Intelligence (Phase 5)
 import src.sandbox.models  # noqa: F401 — Assembly Sandbox (Phase 6)
 import src.quality.models  # noqa: F401 — Quality Guardian (Phase 7)
 import src.recovery.models  # noqa: F401 — Recovery Engine (Phase 8)
+import src.delivery.models  # noqa: F401 — Delivery Platform (Phase 9)
 
 # this is the Alembic Config object, which provides
 # access to the values within the .ini file in use.
