@@ -4,6 +4,8 @@ from sqlalchemy.orm import Session
 
 from src.boom.models import BoomRun
 from src.boom.repositories import runs as boom_runs_repo
+from src.config import get_settings
+from src.platform import ratelimit
 from src.platform.database import get_db
 from src.platform.models import Job, OrganizationMembership, Project, User
 from src.platform.services.auth import get_current_user
@@ -20,20 +22,26 @@ __all__ = [
 def get_org_membership(
     organization_id: str, db: Session = Depends(get_db), user: User = Depends(get_current_user),
 ) -> OrganizationMembership:
-    return authorization.require_membership(db, organization_id=organization_id, user=user)
+    membership = authorization.require_membership(db, organization_id=organization_id, user=user)
+    ratelimit.check(f"org:{organization_id}", get_settings().rate_limit_org_per_minute)
+    return membership
 
 
 def get_authorized_project(
     project_id: str, db: Session = Depends(get_db), user: User = Depends(get_current_user),
 ) -> Project:
-    return authorization.require_project_access(db, project_id=project_id, user=user)
+    project = authorization.require_project_access(db, project_id=project_id, user=user)
+    ratelimit.check(f"org:{project.organization_id}", get_settings().rate_limit_org_per_minute)
+    return project
 
 
 def get_admin_project(
     project_id: str, db: Session = Depends(get_db), user: User = Depends(get_current_user),
 ) -> Project:
     """Project access restricted to OWNER/ADMIN — for settings, status, archive and plugin changes."""
-    return authorization.require_project_admin(db, project_id=project_id, user=user)
+    project = authorization.require_project_admin(db, project_id=project_id, user=user)
+    ratelimit.check(f"org:{project.organization_id}", get_settings().rate_limit_org_per_minute)
+    return project
 
 
 def get_job_with_access(

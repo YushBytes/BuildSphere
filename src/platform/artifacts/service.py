@@ -22,7 +22,7 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from src.config import get_settings
-from src.platform.workspace import project_root, read_file_contained, write_file_atomic
+from src.platform.workspace import project_root, read_file_contained, write_content_addressed
 from src.security import UnsafePathError
 
 from .models import Artifact
@@ -101,7 +101,7 @@ def register(
     base = project_root(_root(), organization_id, project_id)
     relative = _blob_relative(sha)
     if not _blob_matches(base, relative, sha, len(data)):
-        write_file_atomic(base, relative, data)  # new content, or repairs a damaged shared blob
+        write_content_addressed(base, relative, data, sha)  # new content, or repairs a damaged shared blob
 
     version = (
         db.execute(

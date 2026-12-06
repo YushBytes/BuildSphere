@@ -13,6 +13,9 @@ dependencies = [
     "alembic==1.14.0",
     "psycopg2-binary==2.9.10",
     "email-validator==2.2.0",
+    # Phase 12: OIDC ID-token verification and GitHub App JWTs (established JOSE implementation; no homemade crypto).
+    "PyJWT==2.15.1",
+    "cryptography==50.0.1",
 ]
 
 [project.optional-dependencies]
@@ -59,7 +62,9 @@ files = ["src/intelligence", "src/llm", "src/boom/specification_intake.py", "src
          "src/platform/workspace.py", "src/platform/api/limits.py", "src/platform/api/retired.py",
          "src/platform/usage", "src/platform/artifacts",
          "src/workflows", "src/boom/planning.py", "src/boom/sandbox_contract.py", "src/platform/identity.py",
-         "src/platform/services/auth.py", "src/agents", "src/project_intel", "src/sandbox", "src/quality", "src/recovery", "src/delivery"]
+         "src/platform/services/auth.py", "src/agents", "src/project_intel", "src/sandbox", "src/quality", "src/recovery", "src/delivery",
+         "src/platform/auth", "src/platform/secrets", "src/platform/ratelimit.py", "src/platform/observability.py",
+         "src/platform/readiness.py", "src/platform/readiness_api.py", "src/platform/backup.py", "src/platform/health.py"]
 plugins = ["pydantic.mypy"]
 check_untyped_defs = true
 warn_unused_ignores = true

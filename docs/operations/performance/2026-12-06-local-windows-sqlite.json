@@ -1,0 +1,80 @@
+{
+  "environment": {
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "cpus": 12,
+    "database": "sqlite",
+    "in_process_asgi": true,
+    "note": "In-process ASGI client (no network hop); results describe this machine only, not production capacity."
+  },
+  "results": [
+    {
+      "workload": "read (8 threads)",
+      "requests": 400,
+      "errors": 0,
+      "error_rate": 0.0,
+      "p50_ms": 42.53,
+      "p95_ms": 91.56,
+      "p99_ms": 177.81,
+      "mean_ms": 48.72,
+      "throughput_rps": 157.6,
+      "wall_seconds": 2.54
+    },
+    {
+      "workload": "read with database rate limiting (8 threads)",
+      "requests": 400,
+      "errors": 0,
+      "error_rate": 0.0,
+      "p50_ms": 33.72,
+      "p95_ms": 465.09,
+      "p99_ms": 2473.01,
+      "mean_ms": 151.32,
+      "throughput_rps": 48.4,
+      "wall_seconds": 8.26
+    },
+    {
+      "workload": "write: idea upsert + overview (4 threads)",
+      "requests": 100,
+      "errors": 0,
+      "error_rate": 0.0,
+      "p50_ms": 29.46,
+      "p95_ms": 40.44,
+      "p99_ms": null,
+      "mean_ms": 28.03,
+      "throughput_rps": 139.2,
+      "wall_seconds": 0.72,
+      "version_conflicts_409": 1
+    },
+    {
+      "workload": "workflow: 12 repository imports, 4 workers",
+      "requests": 12,
+      "errors": 0,
+      "error_rate": 0.0,
+      "p50_ms": 4444.67,
+      "p95_ms": 4546.07,
+      "p99_ms": null,
+      "mean_ms": 4376.4,
+      "throughput_rps": 2.5,
+      "wall_seconds": 4.75,
+      "runs_completed": 12,
+      "runs_started": 12,
+      "note": "latency = time from worker start until each run finished"
+    },
+    {
+      "workload": "budget: 80 concurrent reservations, limit 50",
+      "requests": 80,
+      "errors": 0,
+      "error_rate": 0.0,
+      "p50_ms": 4.6,
+      "p95_ms": 400.04,
+      "p99_ms": null,
+      "mean_ms": 41.71,
+      "throughput_rps": 165.8,
+      "wall_seconds": 0.48,
+      "granted": 50,
+      "denied": 30,
+      "ledger_rows": 50,
+      "limit_held": true
+    }
+  ]
+}

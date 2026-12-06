@@ -398,7 +398,7 @@ def _repo(db: Session, case: DeliveryCase) -> DeliveryRepository:
 
 
 def provider_for(r: DeliveryRepository) -> Any:
-    return repository_provider(r.provider, r.credential_ref)
+    return repository_provider(r.provider, r.credential_ref, repository=r.name)
 
 
 # ── creation ─────────────────────────────────────────────────────────────────
@@ -422,7 +422,9 @@ def connect_repository(
             blobs = BlobStore(organization_id, project_id)
             fake.seed(req.owner, req.name, {p: blobs.get(s, MAX_BLOB) for p, s in snap_files.items()})
     try:
-        info = repository_provider(req.provider, req.credential_ref).repository(req.owner, req.name)
+        info = repository_provider(req.provider, req.credential_ref, repository=req.name).repository(
+            req.owner, req.name
+        )
     except ProviderError as exc:
         raise DeliveryError(exc.code, exc.message, 502 if exc.retryable else 409) from None
     if info.private and not req.credential_ref:
@@ -1861,6 +1863,29 @@ class DeployHandler(_Handler):
         secrets: dict[str, str] = {}
         provider_secret = get_secret_provider()
         for ref_id, name, kind, locator in ref_rows:
+            if kind == "managed":
+                # Platform secret (Phase 12): re-checked against this exact organization, project, environment and
+                # purpose, active and at its current version; every access audited, the value never stored.
+                from src.platform.database import get_session_factory
+                from src.platform.secrets import service as platform_secrets
+
+                sdb = get_session_factory()()
+                try:
+                    secrets[name] = platform_secrets.resolve(
+                        sdb,
+                        locator,
+                        organization_id=case.organization_id,
+                        project_id=case.project_id,
+                        environment_id=env.id,
+                        purpose="deployment",
+                        actor=f"delivery:{d.id}",
+                    )
+                except platform_secrets.SecretError as exc:
+                    return fail(exc.code, f"Secret {name}: {exc.message}; nothing was deployed.")
+                finally:
+                    sdb.close()
+                self._write(ctx, _touch_ref(ref_id))
+                continue
             if kind != "dev_env" or provider_secret.name != "dev_env":
                 return fail(
                     "SECRET_PROVIDER_UNAVAILABLE",

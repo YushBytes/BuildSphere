@@ -31,7 +31,8 @@ _SUPPRESS = re.compile(r"#\s*(noqa|type:\s*ignore|nosec|pylint:\s*disable|pyrigh
 _AUTH = re.compile(
     r"get_current_user|require_api_key|login_required|permission_required|requires_auth|"
     r"authorize|authenticate|verify_password|check_password|require_project|get_admin_project|"
-    r"get_authorized_project|csrf",
+    r"get_authorized_project|csrf|require_admin|require_role|require_permission|require_owner|has_permission|"
+    r"check_permission|is_authorized|require_initiator_or_admin",
     re.I,
 )
 _AUDIT = re.compile(r"audit\.record\(|audit_log|AuditLog\(")

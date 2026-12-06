@@ -21,7 +21,7 @@ from typing import Any
 
 from src.config import get_settings
 from src.intelligence.contracts import canonical_bytes, sha256_hex
-from src.platform.workspace import project_root, read_file_contained, write_file_atomic
+from src.platform.workspace import project_root, read_file_contained, write_content_addressed
 
 from . import analyzers, dependencies, inventory
 from .archive import ArchiveEntry, ArchiveLimits, read_archive
@@ -75,8 +75,12 @@ class BlobStore:
     def put(self, data: bytes) -> str:
         sha = hashlib.sha256(data).hexdigest()
         target = self.base / self._rel(sha)
-        if not target.exists() or hashlib.sha256(target.read_bytes()).hexdigest() != sha:
-            write_file_atomic(self.base, self._rel(sha), data)
+        try:
+            if target.exists() and hashlib.sha256(target.read_bytes()).hexdigest() == sha:
+                return sha
+        except OSError:
+            pass  # another writer is publishing the same blob right now; the tolerant write below settles it
+        write_content_addressed(self.base, self._rel(sha), data, sha)
         return sha
 
     def get(self, sha: str, max_bytes: int) -> bytes:

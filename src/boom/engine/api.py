@@ -22,6 +22,7 @@ from sqlalchemy.orm import Session
 from src.auth import require_api_key
 from src.platform.api.deps import get_authorized_project, get_db
 from src.platform.models import Project, User
+from src.platform.services import authorization
 from src.platform.services.auth import get_current_user
 
 from . import service
@@ -214,9 +215,11 @@ def cancel_run(
     user: User = Depends(get_current_user),
     registry: Registry = Depends(get_registry),
 ):
-    refused = _refuse_owned(_run(db, project, run_id), registry, "cancel")
+    run = _run(db, project, run_id)
+    refused = _refuse_owned(run, registry, "cancel")
     if refused is not None:
         return refused
+    authorization.require_initiator_or_admin(db, project=project, user=user, created_by=run.created_by, action="cancel")
     try:
         return _read(service.cancel_run(db, registry, run_id, actor=f"user:{user.id}"), registry)
     except service.InvalidRunState as exc:
@@ -231,9 +234,11 @@ def resume_run(
     user: User = Depends(get_current_user),
     registry: Registry = Depends(get_registry),
 ):
-    refused = _refuse_owned(_run(db, project, run_id), registry, "resume")
+    run = _run(db, project, run_id)
+    refused = _refuse_owned(run, registry, "resume")
     if refused is not None:
         return refused
+    authorization.require_initiator_or_admin(db, project=project, user=user, created_by=run.created_by, action="resume")
     try:
         return _read(service.resume_run(db, registry, run_id, actor=f"user:{user.id}"), registry)
     except service.InvalidRunState as exc:

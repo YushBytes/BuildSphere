@@ -457,6 +457,21 @@ def create_secret_ref(
         validate_locator(payload.provider, payload.locator)
     except ProviderError as exc:
         return _error(422, exc.code.lower(), exc.message)
+    if payload.provider == "managed":
+        from src.platform.secrets.models import PlatformSecret
+
+        managed = db.get(PlatformSecret, payload.locator.split(":", 1)[1])
+        if (
+            managed is None
+            or managed.organization_id != project.organization_id
+            or managed.project_id not in (None, project.id)
+            or managed.environment_id not in (None, env.id)
+        ):
+            return _error(404, "secret_not_found", "No such secret in this project and environment.")
+        if managed.state != "active":
+            return _error(409, "secret_revoked", "The secret was revoked and cannot be referenced.")
+        if managed.purpose not in ("deployment", "other"):
+            return _error(422, "secret_purpose_mismatch", f"The secret is for {managed.purpose}, not deployment.")
     if db.execute(
         select(DeliverySecretRef.id).where(
             DeliverySecretRef.environment_id == env.id, DeliverySecretRef.name == payload.name

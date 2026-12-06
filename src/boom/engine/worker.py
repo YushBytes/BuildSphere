@@ -65,6 +65,12 @@ class TaskWorker:
             db.close()
 
     def _execute(self, db, claim: service.Claim) -> None:
+        from src.platform.observability import log_context
+
+        with log_context(run_id=claim.run_id, task_id=claim.task_id):
+            self._execute_in_context(db, claim)
+
+    def _execute_in_context(self, db, claim: service.Claim) -> None:
         if not service.start(db, claim, now=self.clock()):
             return
         ctx = service.build_context(db, claim, self.clock)
@@ -149,9 +155,36 @@ class TaskWorker:
         db.rollback()
         return key
 
-    def run_forever(self, *, poll_interval: float = 1.0, stop: threading.Event | None = None) -> None:
+    def housekeeping(self) -> None:
+        """
+        Periodic, idempotent maintenance (Phase 12): a liveness heartbeat for readiness checks, settling abandoned
+        usage reservations (ADR-008) and purging expired login states. Failures are logged, never fatal.
+        """
+        from src.config import get_settings
+        from src.platform.auth.service import purge_expired
+        from src.platform.health import record_worker_heartbeat
+        from src.platform.usage.service import reconcile_stale_reservations
+
+        db = self.session_factory()
+        try:
+            record_worker_heartbeat(db, self.worker_id)
+            reconcile_stale_reservations(db, older_than_seconds=get_settings().usage_reservation_stale_seconds)
+            purge_expired(db)
+        except Exception:  # noqa: BLE001
+            db.rollback()
+            logger.exception("Worker housekeeping failed")
+        finally:
+            db.close()
+
+    def run_forever(
+        self, *, poll_interval: float = 1.0, stop: threading.Event | None = None, housekeeping_interval: float = 30.0
+    ) -> None:
         stop = stop or threading.Event()
+        last_housekeeping = 0.0
         while not stop.is_set():
+            if time.monotonic() - last_housekeeping >= housekeeping_interval:
+                self.housekeeping()
+                last_housekeeping = time.monotonic()
             try:
                 worked = self.run_once()
             except Exception:  # noqa: BLE001 — keep the worker alive; the task's lease will expire and be recovered

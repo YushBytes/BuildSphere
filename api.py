@@ -9,11 +9,13 @@ Surfaces:
 The original LaunchPad AI endpoints are retired and answer 410 (ADR-010).
 """
 
+import hmac
 import logging
 import os
 
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse, PlainTextResponse
 
 from src.boom.engine.api import router as boom_runs_router
 from src.config import get_settings
@@ -24,6 +26,10 @@ from src.platform.api.error_handlers import register_exception_handlers
 from src.platform.api.limits import MaxBodySizeMiddleware
 from src.platform.api.retired import legacy_ai_router
 from src.platform.api.router import platform_router
+from src.platform.auth.api import router as auth_router
+from src.platform.readiness_api import router as readiness_router
+from src.platform.secrets.api import router as secrets_router
+from src.platform.observability import RequestContextMiddleware, configure_logging, render_metrics
 from src.platform.usage.api import router as usage_router
 from src.workflows.agents_api import router as agents_router
 from src.workflows.api import router as workflows_router
@@ -36,6 +42,7 @@ from src.workflows.agents import build_agent_registry
 from src.workflows.definitions import build_registry
 
 settings = get_settings()
+configure_logging(settings.log_format)
 logger = logging.getLogger("buildsphere.api")
 
 app = FastAPI(
@@ -57,6 +64,8 @@ app.add_middleware(
     # Repository archive uploads (Phase 5) get their own, separately configured limit.
     overrides=[(r"/v1/projects/[^/]+/repository/imports/archive", settings.pi_max_archive_bytes)],
 )
+# Outermost: request id, IP/auth-route rate limits, access metrics and logs (Phase 12).
+app.add_middleware(RequestContextMiddleware)
 
 # Handlers and workflows the run API and brief/planning endpoints resolve against.
 app.state.agent_registry = build_agent_registry()
@@ -64,7 +73,10 @@ app.state.boom_registry = build_registry(agent_registry=app.state.agent_registry
 
 register_exception_handlers(app)
 register_intelligence_error_handlers(app)
+app.include_router(auth_router)
 app.include_router(platform_router)
+app.include_router(secrets_router)
+app.include_router(readiness_router)
 app.include_router(intelligence_router)
 app.include_router(boom_runs_router)
 app.include_router(usage_router)
@@ -99,6 +111,66 @@ def _database_check() -> str:
     except Exception:
         logger.exception("Health check: platform database unreachable")
         return "error"
+
+
+def _migrations_check() -> str:
+    """'ok' when the database schema is at the Alembic head this code expects, else 'behind' / 'error'."""
+    if not settings.database_url:
+        return "not_configured"
+    try:
+        from alembic.config import Config
+        from alembic.runtime.migration import MigrationContext
+        from alembic.script import ScriptDirectory
+
+        from src.platform.database import get_engine
+
+        heads = set(ScriptDirectory.from_config(Config(os.path.join(os.path.dirname(__file__), "alembic.ini"))).get_heads())
+        with get_engine().connect() as conn:
+            current = set(MigrationContext.configure(conn).get_current_heads())
+        return "ok" if current == heads else "behind"
+    except Exception:
+        logger.exception("Readiness: migration state unavailable")
+        return "error"
+
+
+@app.get("/health/live")
+def health_live():
+    """Liveness: the process is serving requests. No dependency is checked (a restart would not fix one)."""
+    return {"status": "alive"}
+
+
+@app.get("/health/ready")
+def health_ready():
+    """
+    Readiness: the dependencies this instance needs to serve traffic. Reports states only, never connection
+    strings, versions or configuration values. 503 while not ready.
+    """
+    checks = {"database": _database_check(), "migrations": _migrations_check()}
+    if settings.auth_mode == "oidc":
+        checks["authentication"] = "ok" if settings.oidc_issuer and settings.oidc_client_id else "not_configured"
+    ready = all(v == "ok" for v in checks.values())
+    return JSONResponse(status_code=200 if ready else 503, content={"status": "ready" if ready else "not_ready", "checks": checks})
+
+
+def _metrics_allowed(request: Request) -> bool:
+    auth = request.headers.get("authorization", "")
+    if settings.metrics_token and auth.startswith("Bearer ") and hmac.compare_digest(auth[7:], settings.metrics_token):
+        return True
+    key = request.headers.get("x-api-key", "")
+    return bool(settings.api_key and key and hmac.compare_digest(key, settings.api_key))
+
+
+@app.get("/metrics", include_in_schema=False)
+def metrics(request: Request):
+    if not _metrics_allowed(request):
+        return JSONResponse(status_code=401, content={"detail": "Missing or invalid metrics credentials."})
+    from src.platform.database import get_session_factory
+
+    db = get_session_factory()()
+    try:
+        return PlainTextResponse(render_metrics(db), media_type="text/plain; version=0.0.4")
+    finally:
+        db.close()
 
 
 @app.get("/health")

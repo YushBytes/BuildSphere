@@ -271,6 +271,84 @@ class LedgerMeter:
             db.close()
 
 
+def reconcile_stale_reservations(db: Session, *, older_than_seconds: int, now: datetime | None = None) -> int:
+    """
+    Settles reservations left `reserved` by a crashed or killed process (ADR-008 sweep, Phase 12).
+
+    They are charged at their full reserved size (`usage_estimated`, outcome `abandoned`), never released: a
+    provider call may have happened before the crash, so releasing them would let usage bypass the budget.
+    Idempotent (only `reserved` rows change) and safe to run concurrently with live settlements, which always win
+    for rows younger than the threshold.
+    """
+    now = now or datetime.now(UTC)
+    cutoff = now - timedelta(seconds=older_than_seconds)
+    result = db.execute(
+        update(UsageLedgerEntry)
+        .where(UsageLedgerEntry.status == "reserved", UsageLedgerEntry.started_at < cutoff)
+        .values(
+            status="settled",
+            outcome="abandoned",
+            failure_category="RESERVATION_ABANDONED",
+            input_tokens=UsageLedgerEntry.reserved_input_tokens,
+            output_tokens=UsageLedgerEntry.reserved_output_tokens,
+            cost_micros=UsageLedgerEntry.reserved_cost_micros,
+            cost_known=UsageLedgerEntry.reserved_cost_micros.is_not(None),
+            usage_estimated=True,
+            completed_at=now,
+        )
+        .execution_options(synchronize_session=False)
+    )
+    db.commit()
+    count = int(result.rowcount or 0)
+    if count:
+        logger.warning("Settled %d abandoned usage reservation(s) at their reserved size", count)
+    return count
+
+
+def organization_usage(db: Session, organization_id: str, *, since: datetime | None = None) -> dict:
+    """Organization-level totals, separating provider-reported usage from estimates and known from unknown cost."""
+    q = select(
+        func.count(),
+        func.coalesce(func.sum(UsageLedgerEntry.input_tokens), 0),
+        func.coalesce(func.sum(UsageLedgerEntry.output_tokens), 0),
+        func.coalesce(
+            func.sum(case((UsageLedgerEntry.cost_known.is_(True), UsageLedgerEntry.cost_micros), else_=0)), 0
+        ),
+        func.coalesce(func.sum(case((UsageLedgerEntry.usage_estimated.is_(True), 1), else_=0)), 0),
+        func.coalesce(func.sum(case((UsageLedgerEntry.cost_known.is_(False), 1), else_=0)), 0),
+        func.coalesce(func.sum(case((UsageLedgerEntry.status == "reserved", 1), else_=0)), 0),
+    ).where(UsageLedgerEntry.organization_id == organization_id)
+    if since is not None:
+        q = q.where(UsageLedgerEntry.started_at >= since)
+    attempts, tin, tout, cost, estimated, unknown_cost, pending = db.execute(q).one()
+    per_project = db.execute(
+        select(
+            UsageLedgerEntry.project_id,
+            func.count(),
+            func.coalesce(
+                func.sum(
+                    func.coalesce(UsageLedgerEntry.input_tokens, 0) + func.coalesce(UsageLedgerEntry.output_tokens, 0)
+                ),
+                0,
+            ),
+        )
+        .where(UsageLedgerEntry.organization_id == organization_id)
+        .group_by(UsageLedgerEntry.project_id)
+    ).all()
+    return {
+        "provider_attempts": int(attempts),
+        "input_tokens": int(tin),
+        "output_tokens": int(tout),
+        "known_cost_micros": int(cost),
+        "attempts_with_estimated_usage": int(estimated),
+        "attempts_with_unknown_cost": int(unknown_cost),
+        "pending_reservations": int(pending),
+        "cost_basis": "Cost is computed from configured LLM_PRICING; it is an estimate, not a provider invoice. "
+        "Attempts with unknown pricing are counted but contribute no cost.",
+        "projects": [{"project_id": p, "provider_attempts": int(n), "tokens": int(t)} for p, n, t in per_project],
+    }
+
+
 # ── Budget administration and visibility ───────────────────────────────────
 
 

@@ -58,6 +58,8 @@ def get_secret_provider() -> DisabledSecretProvider | DevEnvSecretProvider:
 
 
 def validate_locator(provider: str, locator: str) -> None:
+    if provider == "managed" and not re.fullmatch(r"secret:[0-9a-f-]{36}", locator or ""):
+        raise ProviderError("INVALID_SECRET_REFERENCE", "Managed references look like secret:<id>.")
     if provider == "dev_env" and not _LOCATOR.match(locator):
         raise ProviderError("INVALID_SECRET_REFERENCE", f"Development references must be env:{DEV_PREFIX}<NAME>.")
     if provider == "vault":

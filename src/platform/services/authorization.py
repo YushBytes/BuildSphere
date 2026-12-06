@@ -57,6 +57,19 @@ def require_project_admin(db: Session, *, project_id: str, user: User) -> Projec
     return project
 
 
+def require_initiator_or_admin(db: Session, *, project: Project, user: User, created_by: str | None, action: str) -> None:
+    """
+    Least privilege for stopping or re-running work (Phase 12): the member who started it, or an owner/admin.
+    Other members can see the work but not cancel or resume it.
+    """
+    membership = organizations_repo.get_membership(db, organization_id=project.organization_id, user_id=user.id)
+    if membership is None:
+        raise ForbiddenError(f"User {user.id} does not have access to project {project.id}.")
+    if membership.role in PROJECT_ADMIN_ROLES or (created_by is not None and created_by == user.id):
+        return
+    raise ForbiddenError(f"Only the member who started this work or an owner/admin can {action} it.")
+
+
 def _project_and_membership(db: Session, *, project_id: str, user: User):
     project = projects_repo.get_by_id(db, project_id)
     if project is None:

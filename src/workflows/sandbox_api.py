@@ -25,7 +25,7 @@ from src.boom.engine.models import Task
 from src.platform.api.deps import get_admin_project, get_authorized_project, get_db
 from src.platform.artifacts import service as artifacts
 from src.platform.models import Project, User
-from src.platform.services import audit
+from src.platform.services import audit, authorization
 from src.platform.services.auth import get_current_user
 from src.platform.services.errors import NotFoundError
 from src.sandbox import service as sandbox
@@ -383,6 +383,7 @@ def cancel_execution(
     registry: Registry = Depends(get_registry),
 ):
     job = _job(db, project, job_id)
+    authorization.require_initiator_or_admin(db, project=project, user=user, created_by=job.created_by, action="cancel")
     if job.status in TERMINAL_JOB_STATES:
         return _error(409, "already_finished", f"The execution is already {job.status}.")
     cancel_job(db, registry, job_id, actor=f"user:{user.id}")

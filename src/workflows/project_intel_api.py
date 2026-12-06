@@ -26,6 +26,7 @@ from src.config import get_settings
 from src.platform.api.deps import get_authorized_project, get_db
 from src.platform.artifacts import service as artifacts
 from src.platform.models import Project, User
+from src.platform.services import authorization
 from src.platform.services.auth import get_current_user
 from src.platform.services.errors import NotFoundError
 from src.project_intel import graph
@@ -233,6 +234,7 @@ def cancel_import(
     registry: Registry = Depends(get_registry),
 ):
     run = _import_run(db, project, run_id)
+    authorization.require_initiator_or_admin(db, project=project, user=user, created_by=run.created_by, action="cancel")
     try:
         engine.cancel_run(db, registry, run.id, actor=f"user:{user.id}")
     except engine.InvalidRunState as exc:

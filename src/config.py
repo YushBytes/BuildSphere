@@ -91,6 +91,13 @@ def _delivery(environment: str) -> dict[str, Any]:
     }
 
 
+def _secret_provider(environment: str) -> str:
+    provider = _choice("SECRET_PROVIDER", "disabled", ("disabled", "vault", "memory"))
+    if provider == "memory" and environment.lower() == "production":
+        raise ValueError("SECRET_PROVIDER=memory is a test provider and is not allowed when ENVIRONMENT=production")
+    return provider
+
+
 def _choice(name: str, default: str, allowed: tuple[str, ...]) -> str:
     value = os.getenv(name, default).strip().lower()
     if value not in allowed:
@@ -112,14 +119,74 @@ def _llm_provider(environment: str) -> str:
     return provider
 
 
-def _auth_mode() -> str:
-    mode = os.getenv("AUTH_MODE", "dev_header").strip().lower()
+def _auth_mode(environment: str) -> str:
+    # Production defaults to OIDC and can never use the development identity (Phase 12, ADR-019).
+    default = "oidc" if environment.lower() == "production" else "dev_header"
+    mode = os.getenv("AUTH_MODE", default).strip().lower()
     from src.platform.identity import SUPPORTED_AUTH_MODES
 
     if mode not in SUPPORTED_AUTH_MODES:
-        # Fail closed: an unimplemented mode must never fall back to trusting a header.
+        # Fail closed: an unknown mode must never fall back to trusting a header.
         raise ValueError(f"AUTH_MODE must be one of {SUPPORTED_AUTH_MODES}; got {mode!r}")
     return mode
+
+
+def _algorithms(raw: str) -> tuple[str, ...]:
+    from src.platform.auth.oidc import ALLOWED_ALGORITHMS
+
+    algs = tuple(a.strip() for a in raw.split(",") if a.strip())
+    bad = [a for a in algs if a not in ALLOWED_ALGORITHMS]
+    if bad or not algs:
+        raise ValueError(f"OIDC_ALGORITHMS must be a subset of {ALLOWED_ALGORITHMS}; got {raw!r}")
+    return algs
+
+
+def _rate_limits() -> dict[str, Any]:
+    backend = _choice("RATE_LIMIT_BACKEND", "database", ("database", "disabled"))
+    return {
+        "rate_limit_backend": backend,
+        "rate_limit_ip_per_minute": _positive("RATE_LIMIT_IP_PER_MINUTE", 1200),
+        "rate_limit_user_per_minute": _positive("RATE_LIMIT_USER_PER_MINUTE", 600),
+        "rate_limit_org_per_minute": _positive("RATE_LIMIT_ORG_PER_MINUTE", 3000),
+        "rate_limit_auth_per_minute": _positive("RATE_LIMIT_AUTH_PER_MINUTE", 30),
+        "rate_limit_write_per_minute": _positive("RATE_LIMIT_WRITE_PER_MINUTE", 240),
+        "rate_limit_trust_forwarded": _flag(os.getenv("RATE_LIMIT_TRUST_FORWARDED", "false")),
+    }
+
+
+def production_problems(s: "Settings") -> list[str]:
+    """
+    Every reason this configuration must not run as ENVIRONMENT=production (Phase 12). Startup fails when the
+    list is not empty, so insecure or development settings can never be deployed silently.
+    """
+    problems: list[str] = []
+    if s.auth_mode != "oidc":
+        problems.append("AUTH_MODE must be oidc (the development identity is never accepted in production)")
+    if s.allow_dev_identity_header:
+        problems.append("ALLOW_DEV_IDENTITY_HEADER must be false")
+    if not s.oidc_issuer.startswith("https://"):
+        problems.append("OIDC_ISSUER must be an https:// issuer")
+    if not s.oidc_client_id:
+        problems.append("OIDC_CLIENT_ID is required")
+    if not s.oidc_redirect_uri.startswith("https://"):
+        problems.append("OIDC_REDIRECT_URI must be an https:// URL")
+    if len(s.api_key) < 32:
+        problems.append("API_KEY must be at least 32 characters")
+    if not s.database_url.startswith("postgresql"):
+        problems.append("DATABASE_URL must point to PostgreSQL")
+    if any(o == "*" or not o.startswith("https://") for o in s.cors_allowed_origins):
+        problems.append("CORS_ALLOWED_ORIGINS must list https:// origins only (no wildcard)")
+    if s.rate_limit_backend != "database":
+        problems.append("RATE_LIMIT_BACKEND must be database (shared across workers and instances)")
+    if s.secret_provider not in ("disabled", "vault"):
+        problems.append("SECRET_PROVIDER must be vault (or disabled, which fails closed)")
+    if s.secret_provider == "vault" and not s.vault_address.startswith("https://"):
+        problems.append("VAULT_ADDR must be an https:// address")
+    if s.fake_llm_script:
+        problems.append("FAKE_LLM_SCRIPT must be empty")
+    if s.metrics_token and len(s.metrics_token) < 32:
+        problems.append("METRICS_TOKEN must be at least 32 characters when set")
+    return problems
 
 
 def _budget_policy(environment: str) -> str:
@@ -192,6 +259,42 @@ class Settings:
     allow_dev_identity_header: bool = True
     # Identity resolution mode (src/platform/identity.py, ADR-012). Only "dev_header" exists.
     auth_mode: str = "dev_header"
+    # OIDC relying party (Phase 12, ADR-019). The client secret is a bootstrap secret from the environment.
+    oidc_issuer: str = ""
+    oidc_client_id: str = ""
+    oidc_client_secret: str = ""
+    oidc_redirect_uri: str = ""
+    oidc_scopes: str = "openid email profile"
+    oidc_algorithms: tuple = ("RS256", "ES256", "PS256")
+    oidc_clock_skew_seconds: int = 60
+    # New verified identities become users only when enabled; never linked to an existing user by e-mail.
+    oidc_auto_provision: bool = False
+    auth_session_ttl_seconds: int = 8 * 3600
+    auth_session_idle_seconds: int = 3600
+    auth_login_state_ttl_seconds: int = 600
+    # Rate limiting (Phase 12): fixed one-minute windows in the shared database (all workers/instances).
+    rate_limit_backend: str = "database"
+    rate_limit_ip_per_minute: int = 1200
+    rate_limit_user_per_minute: int = 600
+    rate_limit_org_per_minute: int = 3000
+    rate_limit_auth_per_minute: int = 30
+    rate_limit_write_per_minute: int = 240
+    rate_limit_trust_forwarded: bool = False
+    # Platform secrets (Phase 12, ADR-020): disabled (fail closed) | vault (HashiCorp Vault KV v2) | memory (tests).
+    secret_provider: str = "disabled"
+    vault_address: str = ""
+    vault_token: str = ""
+    vault_mount: str = "secret"
+    vault_namespace: str = ""
+    # GitHub App repository credentials (Phase 12): app id plus a secret reference to its private key.
+    github_app_id: str = ""
+    github_app_private_key_ref: str = ""
+    # Usage reservations left "reserved" longer than this are settled at their reserved size (ADR-008).
+    usage_reservation_stale_seconds: int = 3600
+    # Bearer token for /metrics (empty: the endpoint requires the service API key).
+    metrics_token: str = ""
+    # Structured JSON logs (one object per line).
+    log_format: str = "text"
     # How long an agent tool-approval request stays decidable (ADR-013).
     agent_approval_ttl_seconds: int = 86_400
     # Deterministic fake LLM script (JSON), only with LLM_PROVIDER=fake outside production.
@@ -251,7 +354,7 @@ def get_settings() -> Settings:
     environment = os.getenv("ENVIRONMENT", "development")
     dev_header_default = "false" if environment.lower() == "production" else "true"
 
-    return Settings(
+    settings = Settings(
         environment=environment,
         gemini_api_key=os.getenv("GEMINI_API_KEY", ""),
         gemini_model=os.getenv("GEMINI_MODEL", "gemini-2.5-flash"),
@@ -270,7 +373,29 @@ def get_settings() -> Settings:
         workspace_root=workspace_root,
         database_url=os.getenv("DATABASE_URL", ""),
         max_request_bytes=int(os.getenv("MAX_REQUEST_BYTES", "1048576")),
-        auth_mode=_auth_mode(),
+        auth_mode=_auth_mode(environment),
+        oidc_issuer=os.getenv("OIDC_ISSUER", "").strip(),
+        oidc_client_id=os.getenv("OIDC_CLIENT_ID", "").strip(),
+        oidc_client_secret=os.getenv("OIDC_CLIENT_SECRET", ""),
+        oidc_redirect_uri=os.getenv("OIDC_REDIRECT_URI", "").strip(),
+        oidc_scopes=os.getenv("OIDC_SCOPES", "openid email profile").strip(),
+        oidc_algorithms=_algorithms(os.getenv("OIDC_ALGORITHMS", "RS256,ES256,PS256")),
+        oidc_clock_skew_seconds=min(300, _positive("OIDC_CLOCK_SKEW_SECONDS", 60)),
+        oidc_auto_provision=_flag(os.getenv("OIDC_AUTO_PROVISION", "false")),
+        auth_session_ttl_seconds=min(7 * 86400, _positive("AUTH_SESSION_TTL_SECONDS", 8 * 3600)),
+        auth_session_idle_seconds=min(86400, _positive("AUTH_SESSION_IDLE_SECONDS", 3600)),
+        auth_login_state_ttl_seconds=min(1800, _positive("AUTH_LOGIN_STATE_TTL_SECONDS", 600)),
+        **_rate_limits(),
+        secret_provider=_secret_provider(environment),
+        vault_address=os.getenv("VAULT_ADDR", "").strip(),
+        vault_token=os.getenv("VAULT_TOKEN", ""),
+        vault_mount=os.getenv("VAULT_KV_MOUNT", "secret").strip() or "secret",
+        vault_namespace=os.getenv("VAULT_NAMESPACE", "").strip(),
+        github_app_id=os.getenv("GITHUB_APP_ID", "").strip(),
+        github_app_private_key_ref=os.getenv("GITHUB_APP_PRIVATE_KEY_REF", "").strip(),
+        usage_reservation_stale_seconds=_positive("USAGE_RESERVATION_STALE_SECONDS", 3600),
+        metrics_token=os.getenv("METRICS_TOKEN", ""),
+        log_format=_choice("LOG_FORMAT", "text", ("text", "json")),
         agent_approval_ttl_seconds=max(60, int(os.getenv("AGENT_APPROVAL_TTL_SECONDS", "86400"))),
         fake_llm_script=os.getenv("FAKE_LLM_SCRIPT", ""),
         pi_max_files=_positive("PI_MAX_FILES", 5000),
@@ -294,3 +419,6 @@ def get_settings() -> Settings:
             "ALLOW_DEV_IDENTITY_HEADER", dev_header_default
         ).strip().lower() in ("1", "true", "yes"),
     )
+    if settings.is_production and (problems := production_problems(settings)):
+        raise ValueError("Refusing to start with an insecure production configuration: " + "; ".join(problems))
+    return settings

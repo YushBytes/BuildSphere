@@ -166,6 +166,13 @@ def get_budgets(organization_id: str, db: Session = Depends(get_db), user: User 
     return service.list_budgets(db, organization_id)
 
 
+@router.get("/platform/organizations/{organization_id}/usage")
+def get_organization_usage(organization_id: str, db: Session = Depends(get_db), user: User = Depends(get_current_user)):
+    """Phase 12: organization totals (owner/admin), separating estimated usage and unknown cost from reported usage."""
+    _require_org_admin(db, organization_id, user)
+    return service.organization_usage(db, organization_id)
+
+
 @router.get("/v1/projects/{project_id}/usage", response_model=ProjectUsage)
 def get_project_usage(
     project: Project = Depends(get_authorized_project),

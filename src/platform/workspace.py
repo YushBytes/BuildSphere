@@ -80,6 +80,34 @@ def write_file_atomic(base: Path, relative: str, data: bytes) -> Path:
     return target
 
 
+def write_content_addressed(base: Path, relative: str, data: bytes, sha256: str, *, attempts: int = 5) -> Path:
+    """
+    Publishes content-addressed bytes (relative path derived from their SHA-256), tolerating concurrent writers of
+    the SAME content (Phase 12): on Windows, replacing a file another writer is replacing fails transiently, and a
+    file in its delete-pending state can make path resolution misreport containment. Because the name is the hash,
+    a concurrent identical write is success as soon as the stored bytes verify. Containment and the hash are always
+    re-checked; anything else is re-raised.
+    """
+    import hashlib
+    import time
+
+    last: BaseException | None = None
+    for attempt in range(attempts):
+        try:
+            return write_file_atomic(base, relative, data)
+        except (PermissionError, UnsafePathError) as exc:
+            last = exc
+            time.sleep(0.02 * (attempt + 1))
+            try:
+                stored = read_file_contained(base, relative, max_bytes=len(data) + 1)
+            except (OSError, UnsafePathError):
+                continue
+            if hashlib.sha256(stored).hexdigest() == sha256:
+                return contained_path(Path(base), relative)
+    assert last is not None
+    raise last
+
+
 def read_file_contained(base: Path, relative: str, *, max_bytes: int) -> bytes:
     target = contained_path(Path(base), relative)
     _refuse_links(target)

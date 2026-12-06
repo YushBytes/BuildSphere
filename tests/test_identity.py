@@ -21,10 +21,12 @@ def test_missing_or_malformed_identity_resolves_to_none(headers):
     assert DevHeaderResolver().resolve(_request(headers)) is None
 
 
-def test_unimplemented_modes_are_refused(monkeypatch):
+def test_unknown_modes_are_refused(monkeypatch):
     with pytest.raises(ValueError, match="not supported"):
-        resolver_for("oidc")
-    monkeypatch.setenv("AUTH_MODE", "oidc")
+        resolver_for("saml")
+    with pytest.raises(ValueError, match="database session"):
+        resolver_for("oidc")  # the session resolver needs the database; it never falls back to a header
+    monkeypatch.setenv("AUTH_MODE", "header-trust")
     config_module.get_settings.cache_clear()
     try:
         with pytest.raises(ValueError, match="AUTH_MODE"):

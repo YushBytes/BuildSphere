@@ -29,7 +29,7 @@ from src.platform.api.deps import get_admin_project, get_authorized_project, get
 from src.platform.artifacts import service as artifacts
 from src.platform.database import get_session_factory
 from src.platform.models import Project, User
-from src.platform.services import audit
+from src.platform.services import audit, authorization
 from src.platform.services.auth import get_current_user
 from src.platform.services.errors import NotFoundError
 from src.recovery import policy as rpolicy
@@ -544,6 +544,7 @@ def cancel(
     registry: Registry = Depends(get_registry),
 ):
     c = _case(db, project, case_id)
+    authorization.require_initiator_or_admin(db, project=project, user=user, created_by=c.created_by, action="cancel")
     try:
         rw.cancel_case(db, registry, c.id, actor=f"user:{user.id}", reason="cancelled by a person")
     except (IllegalTransition, rw.StaleState) as exc:

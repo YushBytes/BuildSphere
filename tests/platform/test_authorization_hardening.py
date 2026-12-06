@@ -94,15 +94,16 @@ def settings_env(monkeypatch):
     config_module.get_settings.cache_clear()
 
 
-def test_dev_identity_header_refused_in_production_by_default(client, user, settings_env):
-    settings_env(ENVIRONMENT="production", LLM_BUDGET_POLICY="enforce", ALLOW_DEV_IDENTITY_HEADER=None)
-    r = client.get("/platform/users/me", headers=auth(user.id))
-    assert r.status_code == 503
+def test_production_never_starts_with_the_development_identity(settings_env):
+    """Phase 12: there is no override; the development identity cannot run in production at all."""
+    from src import config as config_module
 
-
-def test_dev_identity_header_can_be_explicitly_enabled_in_production(client, user, settings_env):
-    settings_env(ENVIRONMENT="production", LLM_BUDGET_POLICY="enforce", ALLOW_DEV_IDENTITY_HEADER="true")
-    assert client.get("/platform/users/me", headers=auth(user.id)).status_code == 200
+    for env in ({"ALLOW_DEV_IDENTITY_HEADER": None, "AUTH_MODE": None},
+                {"ALLOW_DEV_IDENTITY_HEADER": "true", "AUTH_MODE": "dev_header"}):
+        settings_env(ENVIRONMENT="production", LLM_BUDGET_POLICY="enforce", **env)
+        with pytest.raises(ValueError, match="insecure production configuration"):
+            config_module.get_settings()
+    settings_env(ENVIRONMENT="development", AUTH_MODE=None, ALLOW_DEV_IDENTITY_HEADER=None)
 
 
 def test_dev_identity_header_can_be_disabled_in_development(client, user, settings_env):

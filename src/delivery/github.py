@@ -223,7 +223,9 @@ class GitHubProvider:
         return BranchInfo(name, sha, current.protected)
 
 
-def repository_provider(provider: str, credential_ref: str | None, *, transport: Transport | None = None) -> Any:
+def repository_provider(
+    provider: str, credential_ref: str | None, *, transport: Transport | None = None, repository: str | None = None
+) -> Any:
     from src.config import get_settings
 
     from .credentials import get_secret_provider
@@ -234,6 +236,19 @@ def repository_provider(provider: str, credential_ref: str | None, *, transport:
             raise ProviderError("PROVIDER_UNAVAILABLE", "Fake providers are disabled.")
         return FakeRepositoryProvider()
     if provider == "github":
+        if credential_ref and credential_ref.startswith("github-app:"):
+            # Phase 12: a short-lived installation token for exactly this repository (contents:write only).
+            from .github_app import REFERENCE, load_app_credentials
+
+            m = REFERENCE.match(credential_ref)
+            if not m or not repository:
+                raise ProviderError(
+                    "INVALID_SECRET_REFERENCE", "GitHub App references look like github-app:<installation id>."
+                )
+            app_token = load_app_credentials().installation_token(m.group(1), repository=repository).token
+            return (
+                GitHubProvider(token=app_token, transport=transport) if transport else GitHubProvider(token=app_token)
+            )
         token = get_secret_provider().resolve(credential_ref) if credential_ref else None
         return GitHubProvider(token=token, transport=transport) if transport else GitHubProvider(token=token)
     raise ProviderError("PROVIDER_UNAVAILABLE", f"Repository provider {provider!r} is not supported.")

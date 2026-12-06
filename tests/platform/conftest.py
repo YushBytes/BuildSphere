@@ -30,6 +30,10 @@ import src.sandbox.models  # noqa: F401 — Assembly Sandbox (Phase 6)
 import src.quality.models  # noqa: F401 — Quality Guardian (Phase 7)
 import src.recovery.models  # noqa: F401 — Recovery Engine (Phase 8)
 import src.delivery.models  # noqa: F401 — Delivery Platform (Phase 9)
+import src.platform.auth.models  # noqa: F401 — authentication and sessions (Phase 12)
+import src.platform.ratelimit  # noqa: F401 — rate-limit windows (Phase 12)
+import src.platform.secrets.models  # noqa: F401 — platform secret metadata (Phase 12)
+import src.platform.health  # noqa: F401 — worker heartbeats (Phase 12)
 
 
 @pytest.fixture()

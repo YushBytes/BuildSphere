@@ -132,8 +132,12 @@ class SecretRefCreate(_Strict):
     name: str = Field(min_length=1, max_length=80, pattern=r"^[A-Z][A-Z0-9_]{0,79}$")
     environment_id: str = Field(min_length=1, max_length=36)
     purpose: Literal["deployment"] = "deployment"
-    provider: Literal["dev_env", "vault"]
-    locator: str = Field(min_length=1, max_length=200)  # e.g. env:BUILDSPHERE_DEV_SECRET_X (dev) - never a value
+    # managed: a platform secret (secret:<id>, Phase 12); dev_env: development only; vault: a declaration that
+    # never resolves (use managed secrets backed by the configured store instead).
+    provider: Literal["managed", "dev_env", "vault"]
+    locator: str = Field(
+        min_length=1, max_length=200
+    )  # e.g. secret:<id> or env:BUILDSPHERE_DEV_SECRET_X - never a value
 
 
 class ReleaseCreate(_Strict):

@@ -24,6 +24,9 @@ os.environ["LLM_BUDGET_POLICY"] = "unrestricted"
 # tests/usage/test_metering.py with an injected sleep.
 os.environ["LLM_MAX_ATTEMPTS"] = "1"
 os.environ["WORKSPACE_ROOT"] = str(_TEST_WORKSPACE)
+# Rate limiting is exercised by tests/security/test_rate_limits.py, which enables it explicitly; the rest of the
+# suite issues hundreds of requests per user in seconds and must not depend on window timing.
+os.environ["RATE_LIMIT_BACKEND"] = "disabled"
 # The platform `db` fixture DROPS AND RECREATES ALL TABLES in this database
 # for every test (tests/platform/conftest.py). By default it is a fresh
 # SQLite file. To run the whole suite on PostgreSQL, point
