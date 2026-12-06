@@ -103,36 +103,42 @@ def register(
     if not _blob_matches(base, relative, sha, len(data)):
         write_content_addressed(base, relative, data, sha)  # new content, or repairs a damaged shared blob
 
-    version = (
-        db.execute(
-            select(func.max(Artifact.version)).where(Artifact.project_id == project_id, Artifact.name == name)
-        ).scalar_one()
-        or 0
-    ) + 1
-    artifact = Artifact(
-        organization_id=organization_id,
-        project_id=project_id,
-        run_id=run_id,
-        task_id=task_id,
-        attempt_number=attempt_number,
-        artifact_type=artifact_type,
-        name=name,
-        version=version,
-        media_type=media_type,
-        size_bytes=len(data),
-        sha256=sha,
-        storage_backend=BACKEND,
-        storage_ref=relative,
-        metadata_json=meta,
-        created_by=created_by,
-    )
-    db.add(artifact)
-    try:
-        with db.begin_nested():
-            db.flush()
-    except IntegrityError as exc:
-        raise ArtifactConflict(f"concurrent registration of {name!r} v{version}; retry") from exc
-    return artifact
+    # Version allocation races with concurrent registrations of the same name (two workers importing identical
+    # content). Each attempt takes the next free version inside a savepoint; a collision retries with the new
+    # maximum instead of failing the task (Phase 12: found by the performance smoke on PostgreSQL).
+    for attempt in range(5):
+        version = (
+            db.execute(
+                select(func.max(Artifact.version)).where(Artifact.project_id == project_id, Artifact.name == name)
+            ).scalar_one()
+            or 0
+        ) + 1
+        artifact = Artifact(
+            organization_id=organization_id,
+            project_id=project_id,
+            run_id=run_id,
+            task_id=task_id,
+            attempt_number=attempt_number,
+            artifact_type=artifact_type,
+            name=name,
+            version=version,
+            media_type=media_type,
+            size_bytes=len(data),
+            sha256=sha,
+            storage_backend=BACKEND,
+            storage_ref=relative,
+            metadata_json=meta,
+            created_by=created_by,
+        )
+        try:
+            with db.begin_nested():
+                db.add(artifact)
+                db.flush()
+            return artifact
+        except IntegrityError as exc:
+            if attempt == 4:
+                raise ArtifactConflict(f"concurrent registration of {name!r} v{version}; retry") from exc
+    raise AssertionError("unreachable")
 
 
 def read(db: Session, artifact: Artifact) -> ArtifactContent:
