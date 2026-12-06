@@ -1,6 +1,6 @@
 # Phase status
 
-_Last updated: 2026-12-06._
+_Last updated: 2026-12-06 (Phase 12)._
 
 | Phase | Name | Status | Evidence |
 |---|---|---|---|
@@ -16,9 +16,18 @@ _Last updated: 2026-12-06._
 | 9 | Delivery Platform | ✅ Completed, with deferred items | [`PHASE_9_DELIVERY_PLATFORM.md`](../phases/PHASE_9_DELIVERY_PLATFORM.md) |
 | 10 | User Experience Platform | ✅ Completed, with deferred items | [`PHASE_10_USER_EXPERIENCE_PLATFORM.md`](../phases/PHASE_10_USER_EXPERIENCE_PLATFORM.md) |
 | 11 | End-to-End Integration | ✅ Completed, with deferred items | [`PHASE_11_END_TO_END_INTEGRATION.md`](../phases/PHASE_11_END_TO_END_INTEGRATION.md) |
-| 12 | Production Hardening and BuildSphere Bench | Not started | — |
+| 12 | Production Hardening and BuildSphere Bench | ✅ Completed, with external blockers | [`PHASE_12_PRODUCTION_HARDENING_AND_BENCH.md`](../phases/PHASE_12_PRODUCTION_HARDENING_AND_BENCH.md) |
 
-## Latest verification (Phase 11)
+## Latest verification (Phase 12)
+
+| Check | Result |
+|---|---|
+| Backend, local | SQLite 1019 passed / 25 skipped; integration 14 passed |
+| Frontend, local | Vitest 75; build; bundle scan passed; live e2e against a real API and worker (4 + Bench) |
+| Bench smoke, local | 29/31 passed twice, identical digest (scripted mode) |
+| GitHub Actions | _pending_ |
+
+### Previous verification (Phase 11)
 
 | Check | Result |
 |---|---|
@@ -50,12 +59,9 @@ _Last updated: 2026-12-06._
 
 | Item | Blocks |
 |---|---|
-| Real end-user authentication (managed provider; vendor not chosen; boundary in place, ADR-012) | Any exposure to real users |
-| Credentials vault / secret provider (no vendor selected; Delivery Platform fails closed, ADR-018) | Private repository import, live repository writes and secret-using deployments |
+| Real identity provider configured and exercised (OIDC boundary implemented and tested, ADR-019) | Any exposure to real users |
+| Secret store configured and exercised (Vault KV v2 adapter implemented and tested, ADR-020) | Live repository writes and secret-using deployments |
 | Member invitation / role management endpoints | Multi-user organizations |
-| Per-client rate limiting (spend is budget-bounded; body size limited) | Public exposure |
-| Usage reservation reconciliation sweep (ADR-008) | Long-running operations hygiene |
-| Run cancel/resume restricted by role for generic runs (any member today; runs owned by Sandbox, Quality, Recovery and Delivery are controlled only through their own systems since Phase 11) | Multi-user organizations |
 | Sandbox network allowlists (egress proxy), preview servers, dependency caches (ADR-015) | Dependency installation from registries, live previews |
 | Dedicated sandbox worker host with gVisor (deployment) | Production use of the Assembly Sandbox |
 | External security assessment of the sandbox | Exposure to untrusted users |
@@ -66,7 +72,11 @@ _Last updated: 2026-12-06._
 | Vulnerability coverage depends on an operator-installed offline advisory bundle; no network-backed feed (ADR-016) | Current vulnerability data |
 | Quality Guardian execution checks beyond Python (toolchain images, dependency caches) | Verifying non-Python projects |
 | Non-SQLite disposable databases, runtime API tests, browser accessibility scans, benchmarks (ADR-016) | Deeper verification |
-| Live deployment providers, pull requests, wheels/non-Python builds, signed provenance, repository-side rollback (ADR-018) | Real deployments and richer releases |
+| Live deployment providers (contract and suite in place, ADR-021), pull requests, wheels/non-Python builds, signed provenance, repository-side rollback (ADR-018) | Real deployments and richer releases |
+| GitHub App configured and a live write exercised (adapter implemented, ADR-021) | Live repository writes |
+| Configured-mode Bench runs (AI quality); execution-based Bench tasks | Measuring model quality |
+| Lock file for transitive Python dependencies | Reproducible dependency resolution |
+| External security assessment; production infrastructure (dedicated gVisor host, off-host backups) | Real users |
 | Repairs for dependency, secret and environment categories; formatter-generated fixes (ADR-017) | Broader automated repair |
 | Authentication provider for the web application (development identity only, ADR-012) | Any exposure of the web UI to real users |
 | Notifications, member invitations and role management (no backend endpoints) | Multi-user collaboration in the UI |

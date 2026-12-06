@@ -34,15 +34,15 @@ BuildSphere is **not production-ready**. This page lists the controls that exist
 
 ## Known limitations
 
-1. **No real end-user authentication.** `dev_header` lets anyone holding the API key act as any user wherever it is enabled. A managed identity provider has been chosen in principle, but no vendor yet (ADR-012).
-2. **No secrets vault.** `platform_credentials` is schema only. Its unique constraint includes a nullable `project_id`, so PostgreSQL accepts duplicate org-wide rows. It is unused.
+1. **No identity provider configured yet.** Phase 12 implemented OIDC authentication with verified ID tokens and server-side sessions (ADR-019), and production refuses the `dev_header` stub at startup. Until an operator registers BuildSphere with a provider, only development deployments can be used, and they use the unverified development identity.
+2. **No secret store configured yet.** Phase 12 added a secret-store contract with a Vault KV v2 adapter and managed secrets (ADR-020); without a configured store every secret operation fails closed. The legacy `platform_credentials` table is still unused schema.
 3. **No member-management endpoints.**
-4. **No per-client rate limiting.** Spend is bounded by budgets, but request rates are not limited.
-5. **Any project member can cancel or resume any run in the project.** Approval and budgets are admin-only.
-6. **Orphaned reservations.** If a process dies between reserving and settling, the reservation keeps counting at its reserved size. This fails safe but is pessimistic until a reconciliation sweep exists. Per-task and per-run token caps are best-effort under `unrestricted`.
+4. **Rate limiting** is enforced per IP, authentication route, user, write and organization (Phase 12). On SQLite its tail latency is high; production requires PostgreSQL.
+5. **Cancel and resume** need the member who started the work or an owner/admin (Phase 12).
+6. **Orphaned reservations** are settled at their reserved size by worker housekeeping (Phase 12). Per-task and per-run token caps are best-effort under `unrestricted`.
 7. **Prompt injection** is mitigated, not solved. Output is validated for structure, not truth.
 8. **TOCTOU in the filesystem.** A process that can modify the workspace concurrently could race the link checks. Nothing BuildSphere writes is executed.
-9. **CORS** uses an allowlist with credentials. There is no CSRF protection, because no browser session authentication exists.
+9. **CORS** uses an allowlist. Browser sessions live on the web server (httpOnly, SameSite=Lax cookies); the API itself takes Bearer sessions only from the web server, so it has no cookie-based CSRF surface. OIDC logins are bound to the browser that started them.
 
 ## Phase 3 security review (2026-12-03)
 

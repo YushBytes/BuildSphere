@@ -293,9 +293,28 @@ stack. New CI `integration` job.
 **Deferred:** production authentication, secrets vault and live providers
 (unchanged limits); role restriction of generic run controls.
 
-### Phase 12
+### Phase 12 — Production Hardening and BuildSphere Bench ✅
 
-- **12 Production Hardening and BuildSphere Bench** (not started).
+Delivered (details and evidence:
+[`../phases/PHASE_12_PRODUCTION_HARDENING_AND_BENCH.md`](../phases/PHASE_12_PRODUCTION_HARDENING_AND_BENCH.md)):
+
+- a production readiness audit;
+- a provider-neutral OIDC relying party with server-side sessions; production refuses the development identity;
+- least-privilege cancel and resume;
+- a secret-store contract with a Vault KV v2 adapter and managed secrets;
+- a GitHub App repository credential adapter and a deployment-provider contract suite;
+- database-backed rate limiting, usage-reservation reconciliation and organization usage;
+- production startup validation;
+- request ids, JSON logs, bounded metrics and split health;
+- backup, restore and verification tooling;
+- a measured performance smoke;
+- an in-product readiness evaluation;
+- **BuildSphere Bench**: versioned datasets, evaluators over the real components, pinned runs in Boom, immutable
+  results, reports, compatible comparisons, regression detection, API and UI.
+
+**External blockers (not fabricated):** a real identity provider, secret store, GitHub App and deployment platform;
+production infrastructure and an external security assessment. Configured-mode (AI-quality) Bench runs need live LLM
+calls.
 
 ## How existing code maps to the systems
 

@@ -2,7 +2,7 @@
 
 **BuildSphere is an AI-powered software engineering and delivery platform** (formerly *LaunchPad AI*). Its long-term goal is to understand, plan, build, validate, repair and deliver software through controlled, observable engineering workflows. It is not meant to be another prompt-to-code generator.
 
-> **Status: foundation, Intelligence, Boom orchestration, Agent Runtime, Project Intelligence, Assembly Sandbox, Quality Guardian, Recovery Engine, Delivery Platform, the web application and end-to-end integration.** Phases 0–11 of the [roadmap](docs/roadmap/ROADMAP.md) are complete; Phase 12 has not started. BuildSphere is **not production-ready**: there is no real end-user authentication and no secrets vault yet (see [Security](docs/security/SECURITY_OVERVIEW.md)).
+> **Status: foundation, Intelligence, Boom orchestration, Agent Runtime, Project Intelligence, Assembly Sandbox, Quality Guardian, Recovery Engine, Delivery Platform, the web application, end-to-end integration, production hardening and BuildSphere Bench.** Phases 0–12 of the [roadmap](docs/roadmap/ROADMAP.md) are complete. BuildSphere is **not production-ready**: OIDC authentication, a secret-store adapter and live-provider adapters are implemented and tested, but no real identity provider, secret store or live provider has been configured or exercised (see [readiness](docs/phases/PHASE_12_PRODUCTION_READINESS_AUDIT.md) and [Security](docs/security/SECURITY_OVERVIEW.md)).
 
 ## What it does today
 
@@ -89,7 +89,7 @@ alembic downgrade -1      # roll back one revision
 alembic check             # verify models and migrations agree
 ```
 
-History (linear; head `f7a8b9c0d1e2`):
+History (linear; head `f3a4b5c6d7e8`):
 
 | Revision | Parent | Phase | Purpose |
 |---|---|---|---|
@@ -106,7 +106,9 @@ History (linear; head `f7a8b9c0d1e2`):
 | `a8b9c0d1e2f3` | `f7a8b9c0d1e2` | 6 | Assembly Sandbox (workspaces, workspace files, jobs, concurrency slots) |
 | `b9c0d1e2f3a4` | `a8b9c0d1e2f3` | 7 | Quality Guardian (runs, checks, findings, finding states, evidence, gate decisions, reports, policies) |
 | `c0d1e2f3a4b5` | `b9c0d1e2f3a4` | 8 | Recovery Engine (cases, events, proposals, approvals, attempts, links, reports, policies; quality plan-approval delegation columns) |
-| `d1e2f3a4b5c6` | `c0d1e2f3a4b5` | 12 | Delivery Platform (repositories, cases, events, approvals, releases, targets, environments, secret references, deployments, links, reports, policies; no secret values) |
+| `d1e2f3a4b5c6` | `c0d1e2f3a4b5` | 9 | Delivery Platform (repositories, cases, events, approvals, releases, targets, environments, secret references, deployments, links, reports, policies; no secret values) |
+| `e2f3a4b5c6d7` | `d1e2f3a4b5c6` | 12 | Production hardening (OIDC identities, login states, sessions, rate-limit windows, secret metadata and versions, worker heartbeats; hashes and references only) |
+| `f3a4b5c6d7e8` | `e2f3a4b5c6d7` | 12 | BuildSphere Bench (suites, tasks, pinned runs, insert-only results) |
 
 ### Using the API
 
@@ -159,12 +161,13 @@ Latest results: [`docs/roadmap/PHASE_STATUS.md`](docs/roadmap/PHASE_STATUS.md).
 
 | Topic | Location |
 |---|---|
-| Architecture | [`overview`](docs/architecture/overview.md), [`Boom Engine`](docs/architecture/boom-engine.md), [`Agent Runtime`](docs/architecture/agent-runtime.md), [`Project Intelligence`](docs/architecture/project-intelligence.md), [`Assembly Sandbox`](docs/architecture/assembly-sandbox.md), [`Quality Guardian`](docs/architecture/quality-guardian.md), [`Recovery Engine`](docs/architecture/recovery-engine.md), [`Delivery Platform`](docs/architecture/delivery-platform.md), [`Intelligence`](docs/architecture/intelligence-architecture.md), [`end-to-end integration`](docs/architecture/END_TO_END_INTEGRATION.md), [all](docs/architecture/) |
+| Architecture | [`overview`](docs/architecture/overview.md), [`Boom Engine`](docs/architecture/boom-engine.md), [`Agent Runtime`](docs/architecture/agent-runtime.md), [`Project Intelligence`](docs/architecture/project-intelligence.md), [`Assembly Sandbox`](docs/architecture/assembly-sandbox.md), [`Quality Guardian`](docs/architecture/quality-guardian.md), [`Recovery Engine`](docs/architecture/recovery-engine.md), [`Delivery Platform`](docs/architecture/delivery-platform.md), [`Intelligence`](docs/architecture/intelligence-architecture.md), [`end-to-end integration`](docs/architecture/END_TO_END_INTEGRATION.md), [`production security`](docs/architecture/PRODUCTION_SECURITY_ARCHITECTURE.md), [`BuildSphere Bench`](docs/architecture/BUILDSPHERE_BENCH.md), [all](docs/architecture/) |
 | API | [`Intelligence`](docs/api/intelligence-api.md), [`workflows, runs, usage, artifacts`](docs/api/workflows-api.md), [`Agent Runtime`](docs/api/agent-runtime-api.md), [`Project Intelligence`](docs/api/project-intelligence-api.md), [`Assembly Sandbox`](docs/api/assembly-sandbox-api.md), [`Quality Guardian`](docs/api/quality-guardian-api.md), [`Recovery Engine`](docs/api/recovery-engine-api.md), [`Delivery Platform`](docs/api/delivery-platform-api.md), OpenAPI at `/docs` |
 | Decisions | [`docs/decisions/`](docs/decisions/) (ADR-001 to ADR-017) |
 | Security | [`SECURITY_OVERVIEW.md`](docs/security/SECURITY_OVERVIEW.md), [`AGENT_RUNTIME_SECURITY.md`](docs/security/AGENT_RUNTIME_SECURITY.md), [`PROJECT_INTELLIGENCE_SECURITY.md`](docs/security/PROJECT_INTELLIGENCE_SECURITY.md), [`ASSEMBLY_SANDBOX_SECURITY.md`](docs/security/ASSEMBLY_SANDBOX_SECURITY.md), [`QUALITY_GUARDIAN_SECURITY.md`](docs/security/QUALITY_GUARDIAN_SECURITY.md), [`RECOVERY_ENGINE_SECURITY.md`](docs/security/RECOVERY_ENGINE_SECURITY.md), [`DELIVERY_PLATFORM_SECURITY.md`](docs/security/DELIVERY_PLATFORM_SECURITY.md) |
-| Phase acceptance evidence | [`Phase 3`](docs/phases/PHASE_3_BOOM_ENGINE_ORCHESTRATION.md), [`Phase 4`](docs/phases/PHASE_4_AGENT_RUNTIME.md), [`Phase 5`](docs/phases/PHASE_5_PROJECT_INTELLIGENCE.md), [`Phase 6`](docs/phases/PHASE_6_ASSEMBLY_SANDBOX.md), [`Phase 7`](docs/phases/PHASE_7_QUALITY_GUARDIAN.md), [`Phase 8`](docs/phases/PHASE_8_RECOVERY_ENGINE.md), [`Phase 9`](docs/phases/PHASE_9_DELIVERY_PLATFORM.md), [`Phase 10`](docs/phases/PHASE_10_USER_EXPERIENCE_PLATFORM.md), [`Phase 11`](docs/phases/PHASE_11_END_TO_END_INTEGRATION.md), [all phases](docs/phases/) |
-| Testing | [`INTEGRATION_TEST_STRATEGY.md`](docs/testing/INTEGRATION_TEST_STRATEGY.md) (layers, determinism, failure-scenario coverage) |
+| Phase acceptance evidence | [`Phase 3`](docs/phases/PHASE_3_BOOM_ENGINE_ORCHESTRATION.md), [`Phase 4`](docs/phases/PHASE_4_AGENT_RUNTIME.md), [`Phase 5`](docs/phases/PHASE_5_PROJECT_INTELLIGENCE.md), [`Phase 6`](docs/phases/PHASE_6_ASSEMBLY_SANDBOX.md), [`Phase 7`](docs/phases/PHASE_7_QUALITY_GUARDIAN.md), [`Phase 8`](docs/phases/PHASE_8_RECOVERY_ENGINE.md), [`Phase 9`](docs/phases/PHASE_9_DELIVERY_PLATFORM.md), [`Phase 10`](docs/phases/PHASE_10_USER_EXPERIENCE_PLATFORM.md), [`Phase 11`](docs/phases/PHASE_11_END_TO_END_INTEGRATION.md), [`Phase 12`](docs/phases/PHASE_12_PRODUCTION_HARDENING_AND_BENCH.md), [all phases](docs/phases/) |
+| Testing | [`INTEGRATION_TEST_STRATEGY.md`](docs/testing/INTEGRATION_TEST_STRATEGY.md) (layers, determinism, failure-scenario coverage), [`BUILDSHERE_BENCH_EVALUATION.md`](docs/testing/BUILDSHERE_BENCH_EVALUATION.md) (Bench metrics and results) |
+| Operations | [`BACKUP_AND_DISASTER_RECOVERY.md`](docs/operations/BACKUP_AND_DISASTER_RECOVERY.md), [`OBSERVABILITY_AND_RUNBOOKS.md`](docs/operations/OBSERVABILITY_AND_RUNBOOKS.md) (health, logs, metrics, runbooks, measured performance) |
 | Roadmap and status | [`ROADMAP.md`](docs/roadmap/ROADMAP.md) (plan), [`PHASE_STATUS.md`](docs/roadmap/PHASE_STATUS.md) (detailed, evidence-backed status) |
 | Published contracts | [`packages/contracts/`](packages/contracts/) |
 
@@ -186,7 +189,7 @@ Summary; the detailed, evidence-backed status (including all deferred items) is 
 | 9 | Delivery Platform | ✅ Complete, with deferred items ([evidence](docs/phases/PHASE_9_DELIVERY_PLATFORM.md)) |
 | 10 | User Experience Platform | ✅ Complete, with deferred items ([evidence](docs/phases/PHASE_10_USER_EXPERIENCE_PLATFORM.md)) |
 | 11 | End-to-End Integration | ✅ Complete, with deferred items ([evidence](docs/phases/PHASE_11_END_TO_END_INTEGRATION.md)) |
-| 12 | Production Hardening and BuildSphere Bench | Not started |
+| 12 | Production Hardening and BuildSphere Bench | ✅ Complete, with external blockers ([evidence](docs/phases/PHASE_12_PRODUCTION_HARDENING_AND_BENCH.md)) |
 
 ## Contributing
 

@@ -12,7 +12,10 @@ Unless noted, loading shows a skeleton and errors show the backend's `code`/`det
 
 | UI | Endpoint | Role | Notes |
 |---|---|---|---|
-| Onboarding: create user | `POST /platform/users` | API key only | The only call allowed without an identity |
+| Onboarding: create user | `POST /platform/users` | API key only | Development mode only: the only call allowed without an identity. Refused by the web server in `oidc` mode |
+| Sign in / out (Phase 12) | `/api/auth/login`, `/api/auth/callback`, `/api/auth/logout` (web server) → `POST /auth/oidc/login`, `/auth/oidc/callback`, `/auth/logout` | none / session | Tokens stay in httpOnly cookies; the proxy forwards `Authorization: Bearer` |
+| Readiness (Phase 12) | `GET /platform/readiness` | owner/admin | Real checks with evidence; no overall percentage |
+| Bench (Phase 12) | `/v1/bench/suites…`, `/v1/projects/{id}/bench/…` | member (start: owner/admin) | Pages: overview, run detail, compare |
 | Account menu, Settings | `GET /platform/users/me` | member | |
 | Workspace selector | `GET /platform/organizations` | member | **Added in Phase 10**; returns only the caller's memberships |
 | Settings: create workspace | `POST /platform/organizations` | member | |
