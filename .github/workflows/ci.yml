@@ -82,7 +82,9 @@ jobs:
         run: pip install -e ".[dev]"
       - name: Create disposable databases
         run: |
-          sudo apt-get install -y -q postgresql-client >/dev/null
+          # Client tools must match the PostgreSQL 16 server (newer pg_dump output may not restore into 16).
+          sudo apt-get install -y -q postgresql-client-16 >/dev/null
+          echo "PG_BIN_DIR=/usr/lib/postgresql/16/bin" >> "$GITHUB_ENV"
           PGPASSWORD=ci_only psql -h localhost -U postgres -c "CREATE DATABASE bs_integration;" -c "CREATE DATABASE bs_alembic;"
       - name: Alembic round trip on PostgreSQL (upgrade, drift check, downgrade, upgrade)
         env:
@@ -174,7 +176,8 @@ jobs:
       - name: Install
         run: |
           pip install -e ".[dev]"
-          sudo apt-get install -y -q postgresql-client >/dev/null
+          sudo apt-get install -y -q postgresql-client-16 >/dev/null
+          echo "PG_BIN_DIR=/usr/lib/postgresql/16/bin" >> "$GITHUB_ENV"
           PGPASSWORD=ci_only psql -h localhost -U postgres -c "CREATE DATABASE bs_bench;" -c "CREATE DATABASE bs_perf;" \
             -c "CREATE DATABASE bs_backup_src;" -c "CREATE DATABASE bs_backup_dst;"
       - name: Production configuration preflight refuses insecure settings and accepts a hardened one

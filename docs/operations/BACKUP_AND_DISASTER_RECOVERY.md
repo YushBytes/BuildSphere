@@ -43,7 +43,7 @@ DATABASE_URL=postgresql+psycopg2://... WORKSPACE_ROOT=/srv/buildsphere/outputs \
   python scripts/backup_restore.py backup --out /backups/$(date -u +%Y-%m-%dT%H%M)
 ```
 
-The output directory must be new and empty. The command prints table and artifact counts and the Alembic revision.
+Use PostgreSQL client tools of the **same major version as the server** (set `PG_BIN_DIR`, for example `/usr/lib/postgresql/16/bin`). The tool refuses a `pg_dump` newer than the server, because newer dump output may not restore into an older server. CI found exactly this: pg_dump 17 writes `SET transaction_timeout`, which PostgreSQL 16 rejects. The output directory must be new and empty. The command prints table and artifact counts and the Alembic revision.
 It never prints the database URL. It also records a marker so the readiness view can show the last backup.
 
 ### Verify a backup (before relying on it)

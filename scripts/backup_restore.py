@@ -14,6 +14,7 @@ Output is JSON and never contains the database URL or any credential.
 import argparse
 import json
 import os
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -24,10 +25,47 @@ sys.path.insert(0, str(ROOT))
 from src.platform.backup import BackupError, backup, load_manifest, pg_connection, restore, verify  # noqa: E402
 
 
+def _tool(name: str) -> str:
+    """pg_dump/pg_restore, from PG_BIN_DIR when set (use client tools of the SAME major version as the server)."""
+    bin_dir = os.environ.get("PG_BIN_DIR", "").strip()
+    return str(Path(bin_dir) / name) if bin_dir else name
+
+
+def _client_major(name: str) -> int:
+    out = subprocess.run([_tool(name), "--version"], capture_output=True, text=True, timeout=30, check=False).stdout
+    match = re.search(r"(\d+)(?:\.\d+)?", out)
+    if not match:
+        raise BackupError(f"Could not determine the {name} version.")
+    return int(match.group(1))
+
+
+def _server_major(database_url: str) -> int:
+    from sqlalchemy import create_engine, text
+
+    engine = create_engine(database_url)
+    try:
+        with engine.connect() as conn:
+            return int(conn.execute(text("SHOW server_version_num")).scalar_one()) // 10000
+    finally:
+        engine.dispose()
+
+
+def _check_versions(name: str, database_url: str) -> None:
+    """A dump made by newer client tools may not restore into an older server (e.g. pg_dump 17 writes
+    `SET transaction_timeout`, unknown to PostgreSQL 16). Refuse instead of producing an unrestorable backup."""
+    client, server = _client_major(name), _server_major(database_url)
+    if client > server:
+        raise BackupError(
+            f"{name} {client} is newer than the PostgreSQL {server} server; set PG_BIN_DIR to the "
+            f"PostgreSQL {server} client tools (for example /usr/lib/postgresql/{server}/bin)."
+        )
+
+
 def pg_dump(database_url: str, out: Path) -> None:
+    _check_versions("pg_dump", database_url)
     args, env = pg_connection(database_url)
     result = subprocess.run(
-        ["pg_dump", "-Fc", "--no-owner", "--no-privileges", "-f", str(out), *args],
+        [_tool("pg_dump"), "-Fc", "--no-owner", "--no-privileges", "-f", str(out), *args],
         env=env,
         capture_output=True,
         text=True,
@@ -39,9 +77,10 @@ def pg_dump(database_url: str, out: Path) -> None:
 
 
 def pg_restore(database_url: str, dump: Path) -> None:
+    _check_versions("pg_restore", database_url)
     args, env = pg_connection(database_url)
     result = subprocess.run(
-        ["pg_restore", "--no-owner", "--no-privileges", "--exit-on-error", *args, str(dump)],
+        [_tool("pg_restore"), "--no-owner", "--no-privileges", "--exit-on-error", *args, str(dump)],
         env=env,
         capture_output=True,
         text=True,

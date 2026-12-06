@@ -51,7 +51,9 @@ def _now() -> str:
 
 def write_marker(workspace_root: Path, name: str, data: dict[str, Any]) -> None:
     """Records the outcome of a backup or restore test (metadata only) for the readiness view."""
-    (Path(workspace_root) / name).write_text(json.dumps({**data, "at": _now()}), encoding="utf-8")
+    root = Path(workspace_root)
+    root.mkdir(parents=True, exist_ok=True)  # a fresh restore target may not exist yet
+    (root / name).write_text(json.dumps({**data, "at": _now()}), encoding="utf-8")
 
 
 def _marker(name: str) -> dict[str, Any] | None:
