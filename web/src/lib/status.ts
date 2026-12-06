@@ -10,7 +10,7 @@ const set = (tone: Tone, ...names: string[]) => names.forEach((n) => (TONES[n.to
 
 set("success", "pass", "passed", "succeeded", "success", "completed", "verified", "ready", "approved", "pushed", "artifact_ready",
   "deployed", "active", "accepted", "resolved", "healthy", "published", "rolled_back", "answered", "done", "valid", "eligible", "executed");
-set("danger", "fail", "failed", "failed_verification", "rejected", "error", "unhealthy", "cancel_failed", "invalid", "timed_out", "prohibited", "high", "critical");
+set("danger", "fail", "failed", "integrity_failed", "failed_verification", "rejected", "error", "unhealthy", "cancel_failed", "invalid", "timed_out", "prohibited", "high", "critical");
 set("warning", "blocked", "needs_human_review", "awaiting_approval", "waiting_approval", "waiting", "partially_verified", "needs_review",
   "stale", "conflict", "open", "suppressed", "accepted_risk", "medium", "valid_with_warnings", "not_ready", "dismissed", "rolling_back");
 set("info", "running", "queued", "pending", "planned", "created", "validating", "preparing", "repository_updated", "committed",

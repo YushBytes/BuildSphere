@@ -292,6 +292,23 @@ function UserMenu() {
           <Link role="menuitem" href="/settings" onClick={() => setOpen(false)} className="block rounded px-2 py-1.5 text-[13px] text-muted hover:bg-surface-2 hover:text-fg">
             Settings
           </Link>
+          {session?.mode === "oidc" && (
+            <button
+              role="menuitem"
+              type="button"
+              className="block w-full rounded px-2 py-1.5 text-left text-[13px] text-muted hover:bg-surface-2 hover:text-fg"
+              onClick={async () => {
+                setOpen(false);
+                const r = await fetch("/api/auth/logout", { method: "POST" });
+                const out = (await r.json().catch(() => ({}))) as { endSessionUrl?: string | null };
+                await clearUser();
+                if (out.endSessionUrl) window.location.assign(out.endSessionUrl);
+                else router.replace("/onboarding");
+              }}
+            >
+              Sign out
+            </button>
+          )}
           {session?.development && (
             <button
               role="menuitem"

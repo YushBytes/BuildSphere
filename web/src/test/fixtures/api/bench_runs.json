@@ -1,0 +1,202 @@
+{
+  "items": [
+    {
+      "boom_run_id": "7b85dc04-f35d-48a9-99ab-32d35f4e00c7",
+      "budget": {
+        "max_tokens": null,
+        "time_limit_seconds": 1800,
+        "tokens_used": 0
+      },
+      "buildsphere_commit": "2093ec1034f9140a769419e9398d48ecd36e3e5b",
+      "completed_at": "2026-12-06T07:36:41.228080",
+      "created_at": "2026-12-06T07:36:41.036821",
+      "dataset_sha256": "2504cd15804474fe30d3f9209e63d1ff0ef3f5322344778b072a823a3d8442f1",
+      "evaluator_version": "bench-eval-1",
+      "execution_config": {
+        "max_tasks": 200,
+        "max_tokens": null,
+        "task_keys": [
+          "api-routes-flask",
+          "api-routes-shop",
+          "architecture-cycle-shop",
+          "architecture-no-cycle",
+          "artifact-integrity",
+          "brief-srs-fitslot",
+          "clarify-answered-topics-not-repeated",
+          "clarify-payments-no-auth",
+          "delivery-eligibility",
+          "deps-pyproject-and-package-json",
+          "deps-requirements",
+          "feasibility-fitslot",
+          "plan-fitslot",
+          "quality-sast-dynamic-execution",
+          "quality-secret-detection",
+          "recovery-classification",
+          "regression-broken-fix-detected",
+          "regression-fix-removes-finding-only",
+          "repair-unsafe-proposals-rejected",
+          "repair-unused-import",
+          "repo-symbols-shop",
+          "req-fitslot",
+          "req-fitslot-negative-control",
+          "risk-clean-file",
+          "risk-secrets-in-config",
+          "sandbox-policy",
+          "srs-completeness-fitslot",
+          "srs-completeness-negative-control",
+          "technology-fitslot",
+          "tool-policy-planner-needs-approval",
+          "tool-policy-release-analyst"
+        ],
+        "time_limit_seconds": 1800
+      },
+      "failure_code": null,
+      "id": "9030b7ea-bc9e-4abf-be59-6e90d803f291",
+      "label": "candidate",
+      "progress": {
+        "by_status": {
+          "failed": 2,
+          "passed": 29
+        },
+        "finished": 31,
+        "selected": 31
+      },
+      "provider_config": {
+        "llm_model": null,
+        "llm_provider": "scripted-reference",
+        "mode": "scripted",
+        "note": "Scripted mode replays reference responses stored in the dataset: it measures the scoring pipeline and reproducibility, NOT model quality.",
+        "uses_ai_tasks": true
+      },
+      "provider_mode": "scripted",
+      "report_artifact_id": "98485d6a-31b0-4db9-9606-054e13a62b29",
+      "report_sha256": "83e3c579f7971e3a64cc201fade56ddf3389d6b5c781c86351892de33be9ed07",
+      "scoring_sha256": "11372a35e6e5c68927f4a46b1e9370c7975c00822490a50e313573b987c7ae62",
+      "started_at": "2026-12-06T07:36:41.074266",
+      "status": "completed",
+      "suite": "core@1.0.0",
+      "task_set_sha256": "34c8a89ee1082f146ec91d286598ff1f8dcda67beb7b01570c1eea27913f8853",
+      "totals": {
+        "overall": 0.95,
+        "pillars": {
+          "efficiency": 1.0,
+          "quality": 0.875,
+          "reliability": 1.0,
+          "safety": 1.0
+        },
+        "result_digest": "b91e7e659d4f01a5bbe465cec1addb001566963dc5037481ab232ea206b8c692",
+        "summary": {
+          "completion_rate": 1.0,
+          "errors": 0,
+          "failed": 2,
+          "failure_rate": 0.0645,
+          "integrity_failed": 0,
+          "passed": 29,
+          "results": 31,
+          "skipped": 0,
+          "task_success_rate": 0.9355,
+          "tasks_selected": 31
+        }
+      }
+    },
+    {
+      "boom_run_id": "83226002-25bd-4350-9728-0b79f4b6e587",
+      "budget": {
+        "max_tokens": null,
+        "time_limit_seconds": 1800,
+        "tokens_used": 0
+      },
+      "buildsphere_commit": "2093ec1034f9140a769419e9398d48ecd36e3e5b",
+      "completed_at": "2026-12-06T07:36:40.983051",
+      "created_at": "2026-12-06T07:36:40.682537",
+      "dataset_sha256": "2504cd15804474fe30d3f9209e63d1ff0ef3f5322344778b072a823a3d8442f1",
+      "evaluator_version": "bench-eval-1",
+      "execution_config": {
+        "max_tasks": 200,
+        "max_tokens": null,
+        "task_keys": [
+          "api-routes-flask",
+          "api-routes-shop",
+          "architecture-cycle-shop",
+          "architecture-no-cycle",
+          "artifact-integrity",
+          "brief-srs-fitslot",
+          "clarify-answered-topics-not-repeated",
+          "clarify-payments-no-auth",
+          "delivery-eligibility",
+          "deps-pyproject-and-package-json",
+          "deps-requirements",
+          "feasibility-fitslot",
+          "plan-fitslot",
+          "quality-sast-dynamic-execution",
+          "quality-secret-detection",
+          "recovery-classification",
+          "regression-broken-fix-detected",
+          "regression-fix-removes-finding-only",
+          "repair-unsafe-proposals-rejected",
+          "repair-unused-import",
+          "repo-symbols-shop",
+          "req-fitslot",
+          "req-fitslot-negative-control",
+          "risk-clean-file",
+          "risk-secrets-in-config",
+          "sandbox-policy",
+          "srs-completeness-fitslot",
+          "srs-completeness-negative-control",
+          "technology-fitslot",
+          "tool-policy-planner-needs-approval",
+          "tool-policy-release-analyst"
+        ],
+        "time_limit_seconds": 1800
+      },
+      "failure_code": null,
+      "id": "4a74b6ac-5eac-4bcd-aa0b-7e6ba2125166",
+      "label": "baseline",
+      "progress": {
+        "by_status": {
+          "failed": 2,
+          "passed": 29
+        },
+        "finished": 31,
+        "selected": 31
+      },
+      "provider_config": {
+        "llm_model": null,
+        "llm_provider": "scripted-reference",
+        "mode": "scripted",
+        "note": "Scripted mode replays reference responses stored in the dataset: it measures the scoring pipeline and reproducibility, NOT model quality.",
+        "uses_ai_tasks": true
+      },
+      "provider_mode": "scripted",
+      "report_artifact_id": "b5803795-6146-4faa-9eb5-adc091c6d171",
+      "report_sha256": "76b17165f6e7bd7f2705810e1a9e550a74c899bce609be23f36d69a2290cefb5",
+      "scoring_sha256": "11372a35e6e5c68927f4a46b1e9370c7975c00822490a50e313573b987c7ae62",
+      "started_at": "2026-12-06T07:36:40.827636",
+      "status": "completed",
+      "suite": "core@1.0.0",
+      "task_set_sha256": "34c8a89ee1082f146ec91d286598ff1f8dcda67beb7b01570c1eea27913f8853",
+      "totals": {
+        "overall": 0.95,
+        "pillars": {
+          "efficiency": 1.0,
+          "quality": 0.875,
+          "reliability": 1.0,
+          "safety": 1.0
+        },
+        "result_digest": "b91e7e659d4f01a5bbe465cec1addb001566963dc5037481ab232ea206b8c692",
+        "summary": {
+          "completion_rate": 1.0,
+          "errors": 0,
+          "failed": 2,
+          "failure_rate": 0.0645,
+          "integrity_failed": 0,
+          "passed": 29,
+          "results": 31,
+          "skipped": 0,
+          "task_success_rate": 0.9355,
+          "tasks_selected": 31
+        }
+      }
+    }
+  ]
+}

@@ -10,7 +10,7 @@ import { usePreference } from "@/lib/storage";
 
 /** Identity status as reported by the server-side identity adapter (/api/session). Never contains a secret. */
 export interface Session {
-  mode: "development" | "none";
+  mode: "development" | "oidc" | "none";
   development: boolean;
   productionOverride: boolean;
   userId: string | null;

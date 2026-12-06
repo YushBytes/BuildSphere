@@ -1,7 +1,7 @@
 import { cookies } from "next/headers";
 import { type NextRequest, NextResponse } from "next/server";
 
-import { DEV_USER_COOKIE, resolveIdentity } from "@/lib/server/identity";
+import { authMode, resolveIdentity, upstreamIdentity } from "@/lib/server/identity";
 
 /**
  * Server-side proxy to the BuildSphere API (Phase 10). The browser calls /api/bs/<path>; this handler adds the service
@@ -44,15 +44,18 @@ async function forward(request: NextRequest, context: { params: Promise<{ path: 
     return problem(503, "frontend_not_configured", "The web server is not configured with the BuildSphere API URL and key.");
   }
   const jar = await cookies();
-  const identity = resolveIdentity(jar.get(DEV_USER_COOKIE)?.value);
-  // Creating a user is the only call that needs no identity (it is how the development onboarding starts).
-  const anonymousAllowed = joined === "health" || (joined === "platform/users" && request.method === "POST");
-  if (!identity.userId && !anonymousAllowed) {
-    return problem(401, "identity_required", identity.reason ?? "No identity is available.");
+  const mode = authMode().mode;
+  const identityHeaders = upstreamIdentity(jar);
+  // Creating a user needs no identity only in development (it is how the development onboarding starts); with a
+  // real sign-in provider, accounts come from verified logins and nobody can create one anonymously.
+  const anonymousAllowed = joined === "health" || (mode === "development" && joined === "platform/users" && request.method === "POST");
+  if (!identityHeaders && !anonymousAllowed) {
+    const reason = mode === "oidc" ? "Sign in to continue." : resolveIdentity(undefined).reason;
+    return problem(401, "identity_required", reason ?? "No identity is available.");
   }
 
   const headers = new Headers({ "X-API-Key": key });
-  if (identity.userId) headers.set("X-User-Id", identity.userId);
+  for (const [name, value] of Object.entries(identityHeaders ?? {})) headers.set(name, value);
   for (const name of FORWARD_REQUEST_HEADERS) {
     const value = request.headers.get(name);
     if (value) headers.set(name, value);

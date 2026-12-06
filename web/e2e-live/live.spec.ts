@@ -103,3 +103,27 @@ test("the proxy is not open, marks content inert, and the server key never reach
   expect(urls.size).toBeGreaterThan(0);
   for (const text of texts) expect(text.includes(KEY)).toBe(false);
 });
+
+test("an owner runs BuildSphere Bench end to end and sees honest readiness", async ({ browser }) => {
+  const page = await fresh(browser);
+  await onboard(page, "Carol");
+  const project = await workspaceAndProject(page, "Carol");
+  await page.goto(`/projects/${project.id}/bench`);
+  await expect(page.getByRole("heading", { name: "BuildSphere Bench" })).toBeVisible();
+  await page.getByLabel(/^Label/).fill("live-e2e");
+  await page.getByRole("button", { name: "Start run" }).click();
+  await page.waitForURL(new RegExp(`/projects/${project.id}/bench/[0-9a-f-]{36}`));
+  // The run executes on the compose stack's real Boom worker; nothing is mocked.
+  await expect(page.getByText("Scripted mode", { exact: true }).first()).toBeVisible();
+  await expect(page.getByText("Scores appear when the run completes.")).toBeHidden({ timeout: 60_000 });
+  await expect(page.getByText("sandbox-policy")).toBeVisible();
+  await expect(page.getByRole("link", { name: "JSON report" })).toBeVisible();
+  const report = await page.request.get((await page.getByRole("link", { name: "JSON report" }).getAttribute("href")) ?? "");
+  expect(report.status()).toBe(200);
+  const doc = await report.json();
+  expect(doc.provenance.provider.mode).toBe("scripted");
+  expect(doc.summary.tasks_selected).toBe(31);
+  await page.goto("/readiness");
+  await expect(page.getByText(/Not production ready|No critical blockers/)).toBeVisible();
+  await expect(page.getByText("Production authentication (OIDC)")).toBeVisible();
+});

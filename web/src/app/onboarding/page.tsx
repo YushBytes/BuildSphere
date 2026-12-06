@@ -26,7 +26,11 @@ export default function OnboardingPage() {
 }
 
 function Onboarding() {
-  const identityRejected = useSearchParams().get("reason") === "identity";
+  const reason = useSearchParams().get("reason");
+  const identityRejected = reason === "identity";
+  const loginProblem = reason === "login_failed" ? "Sign-in did not complete. Try again." :
+    reason === "not_permitted" ? "Your account is not permitted to use BuildSphere yet. Ask an administrator to link it." :
+    reason === "login_unavailable" ? "Sign-in is temporarily unavailable." : null;
   const { session, loading, selectUser } = useSession();
   const router = useRouter();
   const [email, setEmail] = useState("");
@@ -66,12 +70,26 @@ function Onboarding() {
             identity again. Nothing was changed.
           </Notice>
         )}
+        {loginProblem && (
+          <Notice tone="warning" title="Not signed in" className="mb-4">{loginProblem}</Notice>
+        )}
         {loading || !session ? (
           <LoadingBlock rows={3} label="Checking configuration" />
         ) : !session.apiConfigured ? (
           <Notice tone="danger" title="The web server is not connected to a BuildSphere API">
             Set BUILDSPHERE_API_URL and BUILDSPHERE_API_KEY on the web server (see web/.env.example). The key stays on the server.
           </Notice>
+        ) : session.mode === "oidc" ? (
+          <Panel title="Sign in">
+            <p className="mb-3 text-[13px] text-muted">
+              Sign in with your organization&apos;s identity provider. BuildSphere never sees your password; your session is kept in a
+              secure, httpOnly cookie on this server.
+            </p>
+            {session.reason && session.reason !== "Not signed in." && <p className="mb-3 text-xs text-muted">{session.reason}</p>}
+            <a href="/api/auth/login?return_to=/" className="inline-flex items-center rounded-md border border-transparent bg-accent px-3 py-1.5 text-[13px] font-medium text-[#04101f] hover:bg-accent-strong">
+              Sign in
+            </a>
+          </Panel>
         ) : session.mode === "none" ? (
           <Notice tone="warning" title="Sign-in is not available">
             {session.reason} BuildSphere has no production authentication provider yet; a production build cannot be used until one is

@@ -1,15 +1,20 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const jar = new Map<string, string>();
+const cookieOptions = new Map<string, Record<string, unknown>>();
 vi.mock("next/headers", () => ({
   cookies: async () => ({
     get: (name: string) => (jar.has(name) ? { name, value: jar.get(name) } : undefined),
-    set: (name: string, value: string) => jar.set(name, value),
-    delete: (name: string) => jar.delete(name),
+    set: (name: string, value: string, options?: Record<string, unknown>) => {
+      jar.set(name, value);
+      cookieOptions.set(name, options ?? {});
+    },
+    delete: (name: string | { name: string }) => jar.delete(typeof name === "string" ? name : name.name),
   }),
 }));
 
 const USER = "295663f1-17ba-464b-aadf-d96ffe20dbdd";
+const SESSION = "s".repeat(43);
 const ENV_KEYS = ["NODE_ENV", "BUILDSPHERE_AUTH_MODE", "BUILDSPHERE_ALLOW_DEV_IDENTITY", "BUILDSPHERE_DEV_USER_ID", "BUILDSPHERE_API_URL", "BUILDSPHERE_API_KEY"];
 const saved: Record<string, string | undefined> = {};
 
@@ -138,5 +143,101 @@ describe("session route", () => {
     vi.stubEnv("NODE_ENV", "production");
     const refused = await session.POST(new Request("http://web.test/api/session", { method: "POST", body: JSON.stringify({ userId: USER }) }) as never);
     expect(refused.status).toBe(403);
+  });
+});
+
+describe("OIDC mode (Phase 12)", () => {
+  beforeEach(() => {
+    vi.stubEnv("BUILDSPHERE_AUTH_MODE", "oidc");
+    cookieOptions.clear();
+  });
+
+  it("forwards the session as a bearer token and never a development identity", async () => {
+    jar.set("bs_session", SESSION);
+    jar.set("bs_dev_user", USER);
+    const upstream = vi.fn(async () => Response.json({ ok: true }));
+    vi.stubGlobal("fetch", upstream);
+    expect((await call("v1/projects/p1/runs")).status).toBe(200);
+    const h = new Headers((upstream.mock.calls[0] as unknown as [string, RequestInit])[1].headers);
+    expect(h.get("authorization")).toBe(`Bearer ${SESSION}`);
+    expect(h.get("x-user-id")).toBeNull();
+  });
+
+  it("requires a session and refuses anonymous account creation", async () => {
+    const upstream = vi.fn(async () => Response.json({ ok: true }));
+    vi.stubGlobal("fetch", upstream);
+    expect((await call("v1/projects/p1/runs")).status).toBe(401);
+    expect((await call("platform/users", { method: "POST", body: "{}" })).status).toBe(401);
+    jar.set("bs_session", "not a token!");
+    expect((await call("v1/projects/p1/runs")).status).toBe(401);
+    expect(upstream).not.toHaveBeenCalled();
+  });
+
+  it("starts a login with an httpOnly browser binding and redirects to the provider", async () => {
+    const upstream = vi.fn(async (_url: string, init: RequestInit) => {
+      expect(JSON.parse(String(init.body))).toMatchObject({ return_to: "/projects" });
+      return Response.json({ authorization_url: "https://idp.example.com/authorize?state=x" });
+    });
+    vi.stubGlobal("fetch", upstream);
+    const login = await import("@/app/api/auth/login/route");
+    const url = new URL("http://web.test/api/auth/login?return_to=/projects");
+    const r = await login.GET(Object.assign(new Request(url), { nextUrl: url }) as never);
+    expect(r.status).toBe(307);
+    expect(r.headers.get("location")).toBe("https://idp.example.com/authorize?state=x");
+    expect(jar.get("bs_login")?.length).toBeGreaterThanOrEqual(40);
+    expect(cookieOptions.get("bs_login")).toMatchObject({ httpOnly: true, sameSite: "lax", path: "/api/auth", maxAge: 600 });
+    // Open redirects are refused before the API is even asked.
+    const evil = new URL("http://web.test/api/auth/login?return_to=//evil.example");
+    await login.GET(Object.assign(new Request(evil), { nextUrl: evil }) as never);
+    expect(JSON.parse(String((upstream.mock.calls[1] as unknown as [string, RequestInit])[1].body)).return_to).toBe("/");
+  });
+
+  it("completes a login into an httpOnly, Secure-in-production session cookie", async () => {
+    vi.stubEnv("NODE_ENV", "production");
+    jar.set("bs_login", "b".repeat(43));
+    const expires = new Date(Date.now() + 3600_000).toISOString();
+    vi.stubGlobal("fetch", vi.fn(async () => Response.json({ session_token: SESSION, expires_at: expires, return_to: "/projects" })));
+    const callback = await import("@/app/api/auth/callback/route");
+    const url = new URL("http://web.test/api/auth/callback?code=c&state=s");
+    const r = await callback.GET(Object.assign(new Request(url), { nextUrl: url }) as never);
+    expect(r.headers.get("location")).toBe("http://web.test/projects");
+    expect(jar.get("bs_session")).toBe(SESSION);
+    expect(jar.has("bs_login")).toBe(false);
+    expect(cookieOptions.get("bs_session")).toMatchObject({ httpOnly: true, secure: true, sameSite: "lax", path: "/" });
+  });
+
+  it("sends failed or replayed callbacks back to onboarding without a session", async () => {
+    vi.stubGlobal("fetch", vi.fn(async () => Response.json({ code: "login_rejected" }, { status: 401 })));
+    const callback = await import("@/app/api/auth/callback/route");
+    const noBinding = new URL("http://web.test/api/auth/callback?code=c&state=s");
+    expect((await callback.GET(Object.assign(new Request(noBinding), { nextUrl: noBinding }) as never)).headers.get("location"))
+      .toBe("http://web.test/onboarding?reason=login_failed");
+    jar.set("bs_login", "b".repeat(43));
+    const r = await callback.GET(Object.assign(new Request(noBinding), { nextUrl: noBinding }) as never);
+    expect(r.headers.get("location")).toBe("http://web.test/onboarding?reason=login_failed");
+    expect(jar.has("bs_session")).toBe(false);
+  });
+
+  it("signs out by revoking the server session and clearing the cookie", async () => {
+    jar.set("bs_session", SESSION);
+    const upstream = vi.fn(async () => Response.json({ revoked: true, end_session_url: "https://idp.example.com/logout" }));
+    vi.stubGlobal("fetch", upstream);
+    const logout = await import("@/app/api/auth/logout/route");
+    const r = await logout.POST();
+    expect(await r.json()).toEqual({ signedOut: true, endSessionUrl: "https://idp.example.com/logout" });
+    expect(jar.has("bs_session")).toBe(false);
+    expect(new Headers((upstream.mock.calls[0] as unknown as [string, RequestInit])[1].headers).get("authorization")).toBe(`Bearer ${SESSION}`);
+  });
+
+  it("verifies the session with the API before reporting a signed-in user", async () => {
+    const session = await import("@/app/api/session/route");
+    expect(await (await session.GET()).json()).toMatchObject({ mode: "oidc", userId: null, reason: "Not signed in." });
+    jar.set("bs_session", SESSION);
+    vi.stubGlobal("fetch", vi.fn(async () => Response.json({ detail: "expired" }, { status: 401 })));
+    expect((await (await session.GET()).json()).userId).toBeNull();
+    vi.stubGlobal("fetch", vi.fn(async () => Response.json({ id: USER })));
+    expect((await (await session.GET()).json()).userId).toBe(USER);
+    const choose = await session.POST(new Request("http://web.test/api/session", { method: "POST", body: JSON.stringify({ userId: USER }) }) as never);
+    expect(choose.status).toBe(403); // no identity can be chosen in oidc mode
   });
 });

@@ -1,0 +1,25 @@
+{
+  "baseline": {
+    "buildsphere_commit": "2093ec1034f9140a769419e9398d48ecd36e3e5b",
+    "completed_at": "2026-12-06T07:36:40.983051",
+    "id": "4a74b6ac-5eac-4bcd-aa0b-7e6ba2125166",
+    "label": "baseline",
+    "provider_mode": "scripted",
+    "status": "completed",
+    "suite": "core@1.0.0"
+  },
+  "candidate": {
+    "buildsphere_commit": "2093ec1034f9140a769419e9398d48ecd36e3e5b",
+    "completed_at": "2026-12-06T07:36:41.473842",
+    "id": "3fff5c81-ce62-48ac-869b-53b53b119615",
+    "label": null,
+    "provider_mode": "scripted",
+    "status": "completed",
+    "suite": "core@1.0.0"
+  },
+  "compatible": false,
+  "note": "Runs that differ in dataset, evaluator, scoring or task set are not compared (deltas would mislead).",
+  "reasons": [
+    "different task set"
+  ]
+}

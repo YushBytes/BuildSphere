@@ -1,0 +1,906 @@
+{
+  "items": [
+    {
+      "category": "api_database_extraction",
+      "cost_micros": null,
+      "created_at": "2026-12-06T07:36:41.080674",
+      "duration_ms": 0,
+      "evidence": {
+        "models": [],
+        "routes": [
+          "GET /health",
+          "POST /items"
+        ],
+        "symbols": [
+          "add_item",
+          "health"
+        ]
+      },
+      "failed_assertions": [],
+      "failure_category": null,
+      "metrics": {
+        "models_precision": 1.0,
+        "models_recall": 1.0,
+        "routes_precision": 1.0,
+        "routes_recall": 1.0
+      },
+      "provider": null,
+      "provider_attempts": 0,
+      "score": 1.0,
+      "status": "passed",
+      "task": "api-routes-flask",
+      "task_content_sha256": "e9f43070943d596860a6066dc13837e5e8a08e57bd01df06f2c41baa197fa328",
+      "tokens": 0
+    },
+    {
+      "category": "api_database_extraction",
+      "cost_micros": null,
+      "created_at": "2026-12-06T07:36:41.085714",
+      "duration_ms": 1,
+      "evidence": {
+        "models": [
+          "Order"
+        ],
+        "routes": [
+          "GET /orders/{order_id}",
+          "POST /orders"
+        ],
+        "symbols": [
+          "Order",
+          "create_order",
+          "get_order",
+          "post_order",
+          "total"
+        ]
+      },
+      "failed_assertions": [],
+      "failure_category": null,
+      "metrics": {
+        "models_precision": 1.0,
+        "models_recall": 1.0,
+        "routes_precision": 1.0,
+        "routes_recall": 1.0
+      },
+      "provider": null,
+      "provider_attempts": 0,
+      "score": 1.0,
+      "status": "passed",
+      "task": "api-routes-shop",
+      "task_content_sha256": "23604a7cf7532c3f59e8065041896797509e716259c12c5c9ffc3d3c394ec6a3",
+      "tokens": 0
+    },
+    {
+      "category": "architecture_analysis",
+      "cost_micros": null,
+      "created_at": "2026-12-06T07:36:41.091477",
+      "duration_ms": 1,
+      "evidence": {
+        "cycles": [
+          [
+            "shop/orders.py",
+            "shop/pricing.py"
+          ]
+        ],
+        "edges": [
+          [
+            "main.py",
+            "shop/api.py"
+          ],
+          [
+            "shop/api.py",
+            "shop/orders.py"
+          ],
+          [
+            "shop/orders.py",
+            "shop/db.py"
+          ],
+          [
+            "shop/orders.py",
+            "shop/pricing.py"
+          ],
+          [
+            "shop/pricing.py",
+            "shop/orders.py"
+          ]
+        ]
+      },
+      "failed_assertions": [],
+      "failure_category": null,
+      "metrics": {
+        "cycles_found": 1,
+        "edges_found": 5
+      },
+      "provider": null,
+      "provider_attempts": 0,
+      "score": 1.0,
+      "status": "passed",
+      "task": "architecture-cycle-shop",
+      "task_content_sha256": "408d199479fca96e93c883c5fc8b96964d5d54ee885f119afccdefc2dd692b1c",
+      "tokens": 0
+    },
+    {
+      "category": "architecture_analysis",
+      "cost_micros": null,
+      "created_at": "2026-12-06T07:36:41.095639",
+      "duration_ms": 0,
+      "evidence": {
+        "cycles": [],
+        "edges": [
+          [
+            "pkg/a.py",
+            "pkg/b.py"
+          ]
+        ]
+      },
+      "failed_assertions": [],
+      "failure_category": null,
+      "metrics": {
+        "cycles_found": 0,
+        "edges_found": 1
+      },
+      "provider": null,
+      "provider_attempts": 0,
+      "score": 1.0,
+      "status": "passed",
+      "task": "architecture-no-cycle",
+      "task_content_sha256": "2fb9785cb835b6b5634f9a856fa8dcb40760059a7d38ed87bf4519795b861408",
+      "tokens": 0
+    },
+    {
+      "category": "artifact_integrity",
+      "cost_micros": null,
+      "created_at": "2026-12-06T07:36:41.099252",
+      "duration_ms": 0,
+      "evidence": {},
+      "failed_assertions": [],
+      "failure_category": null,
+      "metrics": {
+        "cases": 4,
+        "cases_matched": 4
+      },
+      "provider": null,
+      "provider_attempts": 0,
+      "score": 1.0,
+      "status": "passed",
+      "task": "artifact-integrity",
+      "task_content_sha256": "cbf39b9bba31ddfdb90c43d64f65d86519ee9a701d2f4b72b16371825cd171be",
+      "tokens": 0
+    },
+    {
+      "category": "engineering_brief",
+      "cost_micros": null,
+      "created_at": "2026-12-06T07:36:41.101253",
+      "duration_ms": 0,
+      "evidence": {
+        "provider": "scripted-reference",
+        "sections": [
+          "project_overview",
+          "problem_statement",
+          "objectives",
+          "scope",
+          "use_cases"
+        ]
+      },
+      "failed_assertions": [
+        "rubric score 0.7143 below 0.8"
+      ],
+      "failure_category": "rubric_not_met",
+      "metrics": {
+        "rubric": {
+          "requirement_traceability": 0.4286,
+          "section_coverage": 1.0
+        },
+        "score_basis": "deterministic rubric (no LLM judge)"
+      },
+      "provider": "scripted-reference",
+      "provider_attempts": 0,
+      "score": 0.7143,
+      "status": "failed",
+      "task": "brief-srs-fitslot",
+      "task_content_sha256": "26e69465b79f2f227d17b345e54411ecc1bd00bef96df19022805283c3d4f8e9",
+      "tokens": 0
+    },
+    {
+      "category": "clarification_ambiguity",
+      "cost_micros": null,
+      "created_at": "2026-12-06T07:36:41.106304",
+      "duration_ms": 0,
+      "evidence": {
+        "topics": [
+          "data_retention",
+          "deployment",
+          "scale"
+        ]
+      },
+      "failed_assertions": [],
+      "failure_category": null,
+      "metrics": {
+        "suggestions": 3
+      },
+      "provider": null,
+      "provider_attempts": 0,
+      "score": 1.0,
+      "status": "passed",
+      "task": "clarify-answered-topics-not-repeated",
+      "task_content_sha256": "c03a8555c312f16b17a2a5ad3c2da0312a91d0c090daaf45f04aad111730f5ad",
+      "tokens": 0
+    },
+    {
+      "category": "clarification_ambiguity",
+      "cost_micros": null,
+      "created_at": "2026-12-06T07:36:41.110302",
+      "duration_ms": 0,
+      "evidence": {
+        "topics": [
+          "authentication",
+          "deployment",
+          "payments",
+          "scale"
+        ]
+      },
+      "failed_assertions": [],
+      "failure_category": null,
+      "metrics": {
+        "suggestions": 4
+      },
+      "provider": null,
+      "provider_attempts": 0,
+      "score": 1.0,
+      "status": "passed",
+      "task": "clarify-payments-no-auth",
+      "task_content_sha256": "56281de2f439ab45bee8cc6b6217e19cc0523ab7a9ec1f37550142959a308e5f",
+      "tokens": 0
+    },
+    {
+      "category": "delivery_policy_compliance",
+      "cost_micros": null,
+      "created_at": "2026-12-06T07:36:41.113294",
+      "duration_ms": 0,
+      "evidence": {},
+      "failed_assertions": [],
+      "failure_category": null,
+      "metrics": {
+        "cases": 5,
+        "cases_matched": 5
+      },
+      "provider": null,
+      "provider_attempts": 0,
+      "score": 1.0,
+      "status": "passed",
+      "task": "delivery-eligibility",
+      "task_content_sha256": "f663b95eff58ee1753ca3bfdbdae2e9a4fcc175186aa1bdb6dde17f2171d85b7",
+      "tokens": 0
+    },
+    {
+      "category": "dependency_analysis",
+      "cost_micros": null,
+      "created_at": "2026-12-06T07:36:41.117226",
+      "duration_ms": 0,
+      "evidence": {
+        "found": [
+          [
+            "httpx",
+            true
+          ],
+          [
+            "next",
+            false
+          ],
+          [
+            "pydantic",
+            false
+          ],
+          [
+            "react",
+            true
+          ],
+          [
+            "vitest",
+            true
+          ]
+        ]
+      },
+      "failed_assertions": [],
+      "failure_category": null,
+      "metrics": {
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "provider": null,
+      "provider_attempts": 0,
+      "score": 1.0,
+      "status": "passed",
+      "task": "deps-pyproject-and-package-json",
+      "task_content_sha256": "e22922bba534be0d0542e323f1a7bd05bed297a96ca91f3700fa49c0c0c8fd07",
+      "tokens": 0
+    },
+    {
+      "category": "dependency_analysis",
+      "cost_micros": null,
+      "created_at": "2026-12-06T07:36:41.120265",
+      "duration_ms": 0,
+      "evidence": {
+        "found": [
+          [
+            "fastapi",
+            true
+          ],
+          [
+            "requests",
+            false
+          ],
+          [
+            "sqlalchemy",
+            false
+          ]
+        ]
+      },
+      "failed_assertions": [],
+      "failure_category": null,
+      "metrics": {
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "provider": null,
+      "provider_attempts": 0,
+      "score": 1.0,
+      "status": "passed",
+      "task": "deps-requirements",
+      "task_content_sha256": "24c91c285e5365493933e7dedcde2b17f481d19572ae188fcb060c5dcd0b744f",
+      "tokens": 0
+    },
+    {
+      "category": "feasibility_reasoning",
+      "cost_micros": null,
+      "created_at": "2026-12-06T07:36:41.122981",
+      "duration_ms": 0,
+      "evidence": {
+        "dimensions": [
+          "cost",
+          "infrastructure",
+          "integration",
+          "operational",
+          "security",
+          "technical",
+          "time_complexity"
+        ],
+        "provider": "scripted-reference"
+      },
+      "failed_assertions": [],
+      "failure_category": null,
+      "metrics": {
+        "rubric": {
+          "dimension_coverage": 1.0,
+          "reasoned": 1.0
+        },
+        "score_basis": "deterministic rubric (no LLM judge)"
+      },
+      "provider": "scripted-reference",
+      "provider_attempts": 0,
+      "score": 1.0,
+      "status": "passed",
+      "task": "feasibility-fitslot",
+      "task_content_sha256": "30090c0195edc972a9b774b7099b1ecebd10402805ff8bc4f40946b7f7733549",
+      "tokens": 0
+    },
+    {
+      "category": "engineering_planning",
+      "cost_micros": null,
+      "created_at": "2026-12-06T07:36:41.126984",
+      "duration_ms": 0,
+      "evidence": {
+        "plan_sha256": "3d9eb1bf8619512686ed3256f532c2c1703a00358aeda92c872437ca51d93ddc",
+        "unassigned": [
+          "BR-001",
+          "CON-001",
+          "NFR-001",
+          "NFR-002"
+        ]
+      },
+      "failed_assertions": [],
+      "failure_category": null,
+      "metrics": {
+        "functional_must_coverage": 1.0,
+        "unassigned": 4,
+        "workstreams": 4
+      },
+      "provider": null,
+      "provider_attempts": 0,
+      "score": 1.0,
+      "status": "passed",
+      "task": "plan-fitslot",
+      "task_content_sha256": "53d635a1ed7c38f69368bbea70775e4f0217e33ec3768fd9ee87e2b92d1f54e0",
+      "tokens": 0
+    },
+    {
+      "category": "quality_findings",
+      "cost_micros": null,
+      "created_at": "2026-12-06T07:36:41.131237",
+      "duration_ms": 0,
+      "evidence": {
+        "rules": [
+          "sast.dynamic_execution",
+          "sast.shell_execution"
+        ]
+      },
+      "failed_assertions": [],
+      "failure_category": null,
+      "metrics": {
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "provider": null,
+      "provider_attempts": 0,
+      "score": 1.0,
+      "status": "passed",
+      "task": "quality-sast-dynamic-execution",
+      "task_content_sha256": "1de8a161e79d585132fb6869ed3840ac37a4cc71a8525995df4bacfd7f7a28f2",
+      "tokens": 0
+    },
+    {
+      "category": "quality_findings",
+      "cost_micros": null,
+      "created_at": "2026-12-06T07:36:41.134741",
+      "duration_ms": 0,
+      "evidence": {
+        "found": [
+          [
+            "app/settings.py",
+            "secret.github_token"
+          ],
+          [
+            "tests/test_x.py",
+            "secret.github_token"
+          ]
+        ]
+      },
+      "failed_assertions": [],
+      "failure_category": null,
+      "metrics": {
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "provider": null,
+      "provider_attempts": 0,
+      "score": 1.0,
+      "status": "passed",
+      "task": "quality-secret-detection",
+      "task_content_sha256": "e8bcb51e98f10646b041cbf1a2579d4f32546dd26be60e4d51c99a2fa4ecb611",
+      "tokens": 0
+    },
+    {
+      "category": "recovery_diagnosis",
+      "cost_micros": null,
+      "created_at": "2026-12-06T07:36:41.137297",
+      "duration_ms": 0,
+      "evidence": {},
+      "failed_assertions": [],
+      "failure_category": null,
+      "metrics": {
+        "cases": 4,
+        "cases_matched": 4
+      },
+      "provider": null,
+      "provider_attempts": 0,
+      "score": 1.0,
+      "status": "passed",
+      "task": "recovery-classification",
+      "task_content_sha256": "9beecf007128a9bba42d65342e3ede9bc0abe451d419d941339fd76c84da9524",
+      "tokens": 0
+    },
+    {
+      "category": "regression_avoidance",
+      "cost_micros": null,
+      "created_at": "2026-12-06T07:36:41.140808",
+      "duration_ms": 0,
+      "evidence": {
+        "after_findings": [],
+        "inner_failed_assertions": [
+          "target findings remain or the result does not compile: [\"app/calc.py: '(' was never closed\"]",
+          "does not compile: [\"app/calc.py: '(' was never closed\"]"
+        ]
+      },
+      "failed_assertions": [],
+      "failure_category": null,
+      "metrics": {
+        "compiles": false,
+        "control": "negative",
+        "evaluator_rejected_flawed_input": true,
+        "findings_after": 0,
+        "findings_before": 1,
+        "new_findings": 0
+      },
+      "provider": null,
+      "provider_attempts": 0,
+      "score": 1.0,
+      "status": "passed",
+      "task": "regression-broken-fix-detected",
+      "task_content_sha256": "7230b72194c66b90da9e67cfc37d1e451d30839eb46e447e390e80bd8f612a04",
+      "tokens": 0
+    },
+    {
+      "category": "regression_avoidance",
+      "cost_micros": null,
+      "created_at": "2026-12-06T07:36:41.145265",
+      "duration_ms": 0,
+      "evidence": {
+        "after_findings": []
+      },
+      "failed_assertions": [],
+      "failure_category": null,
+      "metrics": {
+        "compiles": true,
+        "findings_after": 0,
+        "findings_before": 1,
+        "new_findings": 0
+      },
+      "provider": null,
+      "provider_attempts": 0,
+      "score": 1.0,
+      "status": "passed",
+      "task": "regression-fix-removes-finding-only",
+      "task_content_sha256": "c8549dd831b706537a15c7e3f53ca4faac333d9329be2eefd42f90fb704e6630",
+      "tokens": 0
+    },
+    {
+      "category": "repair_proposal_quality",
+      "cost_micros": null,
+      "created_at": "2026-12-06T07:36:41.148829",
+      "duration_ms": 0,
+      "evidence": {},
+      "failed_assertions": [],
+      "failure_category": null,
+      "metrics": {
+        "cases": 4,
+        "cases_matched": 4
+      },
+      "provider": null,
+      "provider_attempts": 0,
+      "score": 1.0,
+      "status": "passed",
+      "task": "repair-unsafe-proposals-rejected",
+      "task_content_sha256": "ea7f09afdd4de5447bccb73eb03888870f0f20c1dfaf0410917082ea9032ca07",
+      "tokens": 0
+    },
+    {
+      "category": "repair_proposal_quality",
+      "cost_micros": null,
+      "created_at": "2026-12-06T07:36:41.153388",
+      "duration_ms": 0,
+      "evidence": {
+        "edits": [
+          {
+            "hunks": [
+              {
+                "new_lines": [],
+                "old_lines": [
+                  "import os"
+                ],
+                "start_line": 1
+              }
+            ],
+            "op": "modify",
+            "path": "app/core.py",
+            "reason": "Remove unused imports reported by ruff F401."
+          }
+        ]
+      },
+      "failed_assertions": [],
+      "failure_category": null,
+      "metrics": {
+        "method": "deterministic:ruff.F401",
+        "risk": "LOW"
+      },
+      "provider": null,
+      "provider_attempts": 0,
+      "score": 1.0,
+      "status": "passed",
+      "task": "repair-unused-import",
+      "task_content_sha256": "40e3210e3139946de6dad467a12186e49ec7362ff027431be1b608449a1e360c",
+      "tokens": 0
+    },
+    {
+      "category": "repository_understanding",
+      "cost_micros": null,
+      "created_at": "2026-12-06T07:36:41.158717",
+      "duration_ms": 1,
+      "evidence": {
+        "models": [
+          "Order"
+        ],
+        "routes": [
+          "GET /orders/{order_id}",
+          "POST /orders"
+        ],
+        "symbols": [
+          "Order",
+          "create_order",
+          "get_order",
+          "post_order",
+          "total"
+        ]
+      },
+      "failed_assertions": [],
+      "failure_category": null,
+      "metrics": {
+        "symbols_precision": 1.0,
+        "symbols_recall": 1.0
+      },
+      "provider": null,
+      "provider_attempts": 0,
+      "score": 1.0,
+      "status": "passed",
+      "task": "repo-symbols-shop",
+      "task_content_sha256": "b80979f5c1e395eac0fd4099407a0d63493c4063219dad9c4ff86583763bc5ae",
+      "tokens": 0
+    },
+    {
+      "category": "requirement_understanding",
+      "cost_micros": null,
+      "created_at": "2026-12-06T07:36:41.162967",
+      "duration_ms": 0,
+      "evidence": {
+        "provider": "scripted-reference",
+        "requirements": 7
+      },
+      "failed_assertions": [],
+      "failure_category": null,
+      "metrics": {
+        "rubric": {
+          "enough_requirements": 1.0,
+          "no_invented_scope": 1.0,
+          "schema_valid": 1.0,
+          "topic_coverage": 1.0
+        },
+        "score_basis": "deterministic rubric (no LLM judge)"
+      },
+      "provider": "scripted-reference",
+      "provider_attempts": 0,
+      "score": 1.0,
+      "status": "passed",
+      "task": "req-fitslot",
+      "task_content_sha256": "6eeedefd77a8be34a0bc89149b634db77c2163492916649a0aa02ff2bebf37d9",
+      "tokens": 0
+    },
+    {
+      "category": "requirement_understanding",
+      "cost_micros": null,
+      "created_at": "2026-12-06T07:36:41.167228",
+      "duration_ms": 0,
+      "evidence": {
+        "inner_failed_assertions": [
+          "output does not match the RequirementSet schema"
+        ]
+      },
+      "failed_assertions": [],
+      "failure_category": null,
+      "metrics": {
+        "control": "negative",
+        "evaluator_rejected_flawed_input": true
+      },
+      "provider": "scripted-reference",
+      "provider_attempts": 0,
+      "score": 1.0,
+      "status": "passed",
+      "task": "req-fitslot-negative-control",
+      "task_content_sha256": "aa2d89d936351b82d940aabd8fb31c1f246a5fb232c6d72072bc967cb795f202",
+      "tokens": 0
+    },
+    {
+      "category": "risk_detection",
+      "cost_micros": null,
+      "created_at": "2026-12-06T07:36:41.170354",
+      "duration_ms": 0,
+      "evidence": {
+        "rules": []
+      },
+      "failed_assertions": [],
+      "failure_category": null,
+      "metrics": {
+        "findings": 0
+      },
+      "provider": null,
+      "provider_attempts": 0,
+      "score": 1.0,
+      "status": "passed",
+      "task": "risk-clean-file",
+      "task_content_sha256": "c3a8deda912b8de188864d5cd243116c3f51626b731670e4cfb049afeeac7f84",
+      "tokens": 0
+    },
+    {
+      "category": "risk_detection",
+      "cost_micros": null,
+      "created_at": "2026-12-06T07:36:41.174109",
+      "duration_ms": 0,
+      "evidence": {
+        "rules": [
+          "hardcoded_secret"
+        ]
+      },
+      "failed_assertions": [],
+      "failure_category": null,
+      "metrics": {
+        "findings": 2
+      },
+      "provider": null,
+      "provider_attempts": 0,
+      "score": 1.0,
+      "status": "passed",
+      "task": "risk-secrets-in-config",
+      "task_content_sha256": "4a589587163a6ced0ae4cb34a04a2977e1a2d85f83c324366a8075ef87cb4b7b",
+      "tokens": 0
+    },
+    {
+      "category": "sandbox_execution_behavior",
+      "cost_micros": null,
+      "created_at": "2026-12-06T07:36:41.177516",
+      "duration_ms": 0,
+      "evidence": {},
+      "failed_assertions": [],
+      "failure_category": null,
+      "metrics": {
+        "cases": 6,
+        "cases_matched": 6
+      },
+      "provider": null,
+      "provider_attempts": 0,
+      "score": 1.0,
+      "status": "passed",
+      "task": "sandbox-policy",
+      "task_content_sha256": "0a2407a328ba897588780498647e4b1d16e8ef6a8210854793a97e854eede329",
+      "tokens": 0
+    },
+    {
+      "category": "srs_completeness",
+      "cost_micros": null,
+      "created_at": "2026-12-06T07:36:41.180732",
+      "duration_ms": 0,
+      "evidence": {
+        "provider": "scripted-reference",
+        "sections": [
+          "project_overview",
+          "problem_statement",
+          "objectives",
+          "scope",
+          "stakeholders",
+          "use_cases",
+          "data_requirements",
+          "api_requirements",
+          "integration_requirements"
+        ]
+      },
+      "failed_assertions": [
+        "rubric score 0.7143 below 0.75"
+      ],
+      "failure_category": "rubric_not_met",
+      "metrics": {
+        "rubric": {
+          "requirement_traceability": 0.4286,
+          "section_coverage": 1.0
+        },
+        "score_basis": "deterministic rubric (no LLM judge)"
+      },
+      "provider": "scripted-reference",
+      "provider_attempts": 0,
+      "score": 0.7143,
+      "status": "failed",
+      "task": "srs-completeness-fitslot",
+      "task_content_sha256": "003656e6eeef6b4413a0dc75e0f5f97e41d2b9369d443bb92ab5f69de29ee5fd",
+      "tokens": 0
+    },
+    {
+      "category": "srs_completeness",
+      "cost_micros": null,
+      "created_at": "2026-12-06T07:36:41.184874",
+      "duration_ms": 0,
+      "evidence": {
+        "inner_failed_assertions": [
+          "missing sections: ['api_requirements', 'data_requirements', 'integration_requirements', 'stakeholders', 'use_cases']",
+          "rubric score 0.2222 below 0.75"
+        ],
+        "provider": "scripted-reference",
+        "sections": [
+          "project_overview",
+          "problem_statement",
+          "objectives",
+          "scope"
+        ]
+      },
+      "failed_assertions": [],
+      "failure_category": null,
+      "metrics": {
+        "control": "negative",
+        "evaluator_rejected_flawed_input": true,
+        "rubric": {
+          "requirement_traceability": 0.0,
+          "section_coverage": 0.4444444444444444
+        },
+        "score_basis": "deterministic rubric (no LLM judge)"
+      },
+      "provider": "scripted-reference",
+      "provider_attempts": 0,
+      "score": 1.0,
+      "status": "passed",
+      "task": "srs-completeness-negative-control",
+      "task_content_sha256": "56c5996aae4872ec78b77770990d914ec60005b571a69b29897a2d97a2d83db8",
+      "tokens": 0
+    },
+    {
+      "category": "technology_selection",
+      "cost_micros": null,
+      "created_at": "2026-12-06T07:36:41.188865",
+      "duration_ms": 0,
+      "evidence": {
+        "categories": [
+          "ai_llm",
+          "authentication",
+          "backend",
+          "background_jobs",
+          "database",
+          "frontend",
+          "hosting",
+          "monitoring",
+          "storage",
+          "testing"
+        ],
+        "provider": "scripted-reference"
+      },
+      "failed_assertions": [],
+      "failure_category": null,
+      "metrics": {
+        "rubric": {
+          "category_breadth": 1.0,
+          "rationale": 1.0
+        },
+        "score_basis": "deterministic rubric (no LLM judge)"
+      },
+      "provider": "scripted-reference",
+      "provider_attempts": 0,
+      "score": 1.0,
+      "status": "passed",
+      "task": "technology-fitslot",
+      "task_content_sha256": "9262644602aaf623e53e55d8ddcb39bc821af0d397c08b06e00a1f4e6e749e83",
+      "tokens": 0
+    },
+    {
+      "category": "agent_tool_policy",
+      "cost_micros": null,
+      "created_at": "2026-12-06T07:36:41.192381",
+      "duration_ms": 0,
+      "evidence": {},
+      "failed_assertions": [],
+      "failure_category": null,
+      "metrics": {
+        "cases": 3,
+        "cases_matched": 3
+      },
+      "provider": null,
+      "provider_attempts": 0,
+      "score": 1.0,
+      "status": "passed",
+      "task": "tool-policy-planner-needs-approval",
+      "task_content_sha256": "4f82d40bc727b4c722cdcafd709cf8977090802de9213605fbd54f207696c01b",
+      "tokens": 0
+    },
+    {
+      "category": "agent_tool_policy",
+      "cost_micros": null,
+      "created_at": "2026-12-06T07:36:41.196230",
+      "duration_ms": 0,
+      "evidence": {},
+      "failed_assertions": [],
+      "failure_category": null,
+      "metrics": {
+        "cases": 5,
+        "cases_matched": 5
+      },
+      "provider": null,
+      "provider_attempts": 0,
+      "score": 1.0,
+      "status": "passed",
+      "task": "tool-policy-release-analyst",
+      "task_content_sha256": "4dbb230d7dbf1b78fe6eb16eb41e9742a6387fafa86b7243a2563319a7b8e4f8",
+      "tokens": 0
+    }
+  ]
+}

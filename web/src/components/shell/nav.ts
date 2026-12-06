@@ -4,7 +4,9 @@ import {
   Boxes,
   Brain,
   CheckCheck,
+  FlaskConical,
   FolderGit2,
+  Gauge,
   GitPullRequestArrow,
   LayoutDashboard,
   type LucideIcon,
@@ -32,6 +34,7 @@ export const GLOBAL_NAV: NavItem[] = [
   { label: "Projects", icon: FolderGit2, href: "/projects", description: "All projects in this workspace" },
   { label: "Approvals", icon: CheckCheck, href: "/approvals", description: "Decisions waiting for you" },
   { label: "Activity", icon: Activity, href: "/activity", description: "Audit history" },
+  { label: "Readiness", icon: Gauge, href: "/readiness", description: "Production readiness of this deployment" },
   { label: "Settings", icon: Settings, href: "/settings", description: "Workspace, identity and capabilities" },
 ];
 
@@ -48,8 +51,9 @@ export const PROJECT_NAV: NavItem[] = [
   { label: "Releases", icon: PackageCheck, projectPath: "releases", description: "Release artifacts" },
   { label: "Deployments", icon: Rocket, projectPath: "deployments", description: "Environments and deployments" },
   { label: "Artifacts", icon: Boxes, projectPath: "artifacts", description: "Stored artifacts" },
+  { label: "Bench", icon: FlaskConical, projectPath: "bench", description: "BuildSphere Bench evaluations" },
 ];
 
 export const SECTION_LABELS: Record<string, string> = Object.fromEntries(
-  [...PROJECT_NAV.map((n) => [n.projectPath ?? "", n.label]), ["activity", "Activity"], ["settings", "Settings"], ["new", "New"]],
+  [...PROJECT_NAV.map((n) => [n.projectPath ?? "", n.label]), ["activity", "Activity"], ["settings", "Settings"], ["readiness", "Readiness"], ["compare", "Compare"], ["new", "New"]],
 );

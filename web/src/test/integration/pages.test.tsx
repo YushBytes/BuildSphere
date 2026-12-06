@@ -317,3 +317,50 @@ describe("Approval Center", () => {
     expect(screen.queryByRole("button", { name: /^approve/i })).not.toBeInTheDocument();
   });
 });
+
+describe("BuildSphere Bench (Phase 12)", () => {
+  it("shows a run's real results, provenance and the scripted-mode label", async () => {
+    const run = fixture<{ id: string; label: string }>("bench_run");
+    navigation.params = { projectId: P, runId: run.id };
+    mockApi({
+      ...baseRoutes(),
+      [`GET ${v1}/bench/runs/${run.id}`]: run,
+      [`GET ${v1}/bench/runs/${run.id}/results`]: fixture("bench_results"),
+    });
+    const { default: RunPage } = await import("@/app/(app)/projects/[projectId]/bench/[runId]/page");
+    renderPage(<RunPage />);
+    expect(await screen.findByText("Scripted mode")).toBeInTheDocument();
+    expect(await screen.findByText("srs-completeness-fitslot")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "JSON report" })).toHaveAttribute("href", expect.stringContaining(`/bench/runs/${run.id}/report?format=json`));
+    await userEvent.click(screen.getByRole("button", { name: "Not passed" }));
+    await waitFor(() => expect(screen.queryByText("sandbox-policy")).not.toBeInTheDocument());
+    expect(screen.getByText("brief-srs-fitslot")).toBeInTheDocument();
+  });
+
+  it("compares compatible runs and refuses incompatible ones", async () => {
+    const cmp = fixture<{ baseline: { id: string }; candidate: { id: string } }>("bench_compare");
+    navigation.search = new URLSearchParams({ baseline: cmp.baseline.id, candidate: cmp.candidate.id });
+    mockApi({ ...baseRoutes(), [`GET ${v1}/bench/compare?baseline=${cmp.baseline.id}&candidate=${cmp.candidate.id}`]: cmp });
+    const { default: ComparePage } = await import("@/app/(app)/projects/[projectId]/bench/compare/page");
+    const view = renderPage(<ComparePage />);
+    expect(await screen.findByText("identical result digest")).toBeInTheDocument();
+    expect(screen.getByText("Regressions (0)")).toBeInTheDocument();
+    view.unmount();
+    const bad = fixture<{ baseline: { id: string }; candidate: { id: string } }>("bench_compare_incompatible");
+    navigation.search = new URLSearchParams({ baseline: bad.baseline.id, candidate: bad.candidate.id });
+    mockApi({ ...baseRoutes(), [`GET ${v1}/bench/compare?baseline=${bad.baseline.id}&candidate=${bad.candidate.id}`]: bad });
+    renderPage(<ComparePage />);
+    expect(await screen.findByText("These runs cannot be compared")).toBeInTheDocument();
+    expect(screen.queryByText(/Regressions \(/)).not.toBeInTheDocument();
+  });
+
+  it("lists readiness checks with evidence and no overall percentage", async () => {
+    mockApi({ ...baseRoutes(), "GET platform/readiness": fixture("readiness") });
+    const { default: ReadinessPage } = await import("@/app/(app)/readiness/page");
+    renderPage(<ReadinessPage />);
+    expect(await screen.findByText("Not production ready: critical blockers remain.")).toBeInTheDocument();
+    expect(screen.getByText("Production authentication (OIDC)")).toBeInTheDocument();
+    expect(screen.getAllByText(/Evidence:/).length).toBeGreaterThan(10);
+    expect(screen.queryByText(/% ready/i)).not.toBeInTheDocument();
+  });
+});

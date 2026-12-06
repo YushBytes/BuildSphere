@@ -1,0 +1,47 @@
+{
+  "baseline": {
+    "buildsphere_commit": "2093ec1034f9140a769419e9398d48ecd36e3e5b",
+    "completed_at": "2026-12-06T07:36:40.983051",
+    "id": "4a74b6ac-5eac-4bcd-aa0b-7e6ba2125166",
+    "label": "baseline",
+    "provider_mode": "scripted",
+    "status": "completed",
+    "suite": "core@1.0.0"
+  },
+  "candidate": {
+    "buildsphere_commit": "2093ec1034f9140a769419e9398d48ecd36e3e5b",
+    "completed_at": "2026-12-06T07:36:41.228080",
+    "id": "9030b7ea-bc9e-4abf-be59-6e90d803f291",
+    "label": "candidate",
+    "provider_mode": "scripted",
+    "status": "completed",
+    "suite": "core@1.0.0"
+  },
+  "compatible": true,
+  "configuration_changes": {},
+  "efficiency": {
+    "baseline": {
+      "duration_ms": 8,
+      "tokens": 0
+    },
+    "candidate": {
+      "duration_ms": 3,
+      "tokens": 0
+    },
+    "duration_ms_delta": -5,
+    "tokens_delta": 0
+  },
+  "improvements": [],
+  "overall_delta": 0.0,
+  "pillar_delta": {
+    "efficiency": 0.0,
+    "quality": 0.0,
+    "reliability": 0.0,
+    "safety": 0.0
+  },
+  "reasons": [],
+  "regressions": [],
+  "reproducible": true,
+  "safety_regressions": [],
+  "score_changes": []
+}

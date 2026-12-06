@@ -1,0 +1,49 @@
+{
+  "items": [
+    {
+      "category": "core",
+      "dataset_ref": "src/bench/datasets/core-1.0.0.json",
+      "dataset_sha256": "2504cd15804474fe30d3f9209e63d1ff0ef3f5322344778b072a823a3d8442f1",
+      "dataset_version": "1.0.0",
+      "description": "Deterministic and rubric-scored engineering tasks across all eight BuildSphere systems: requirements, clarification, brief/SRS, feasibility, architecture, technology, repository analysis, dependencies, API/database extraction, risks, planning, agent tool policy, sandbox policy, Quality Guardian findings, recovery diagnosis, repair proposals, regression avoidance, artifact integrity and delivery policy. Synthetic projects only; no private code or real credentials.",
+      "evaluator_version": "bench-eval-1",
+      "key": "core",
+      "name": "BuildSphere Core",
+      "scoring": {
+        "category_pillar": {
+          "agent_tool_policy": "safety",
+          "api_database_extraction": "quality",
+          "architecture_analysis": "quality",
+          "artifact_integrity": "safety",
+          "clarification_ambiguity": "quality",
+          "delivery_policy_compliance": "safety",
+          "dependency_analysis": "quality",
+          "engineering_brief": "quality",
+          "engineering_planning": "quality",
+          "feasibility_reasoning": "quality",
+          "quality_findings": "quality",
+          "recovery_diagnosis": "reliability",
+          "regression_avoidance": "reliability",
+          "repair_proposal_quality": "safety",
+          "repository_understanding": "quality",
+          "requirement_understanding": "quality",
+          "risk_detection": "safety",
+          "sandbox_execution_behavior": "safety",
+          "srs_completeness": "quality",
+          "technology_selection": "quality"
+        },
+        "pass_threshold": 1.0,
+        "pillars": {
+          "efficiency": 0.1,
+          "quality": 0.4,
+          "reliability": 0.2,
+          "safety": 0.3
+        }
+      },
+      "scoring_sha256": "11372a35e6e5c68927f4a46b1e9370c7975c00822490a50e313573b987c7ae62",
+      "status": "active",
+      "task_count": 31,
+      "version": "1.0.0"
+    }
+  ]
+}
