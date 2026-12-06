@@ -65,6 +65,9 @@ PostgreSQL and SQLite in CI).
   - Concurrent identical blob writes raced on Windows (caught by the performance smoke).
   - The Recovery risk policy allowed repairs that delete role checks (caught by Bench).
   - The configured-mode SRS evaluator referenced a contract class that does not exist (caught by mypy).
+- **CI findings, fixed on the way to green:**
+  - pg_dump 17 output did not restore into PostgreSQL 16; the tool now matches client tools to the server (`PG_BIN_DIR`) and refuses a newer pg_dump.
+  - Parallel identical imports collided on artifact version numbers on PostgreSQL; registration now retries version allocation.
 - **Testing hygiene:**
   - Order-dependent tests that needed their own workflow registry.
   - A CI negation that could never fail under `bash -e`.
@@ -95,7 +98,7 @@ PostgreSQL and SQLite in CI).
 | Baseline comparison and regression detection | ✅ | `test_regressions_and_safety_regressions_are_detected` |
 | Bench API secured; Bench frontend; history inspectable | ✅ | API tests; pages; live e2e |
 | Provenance preserved; deterministic scoring and reproducibility proven | ✅ | Identical digests (local and CI) |
-| CI protections kept; new jobs green on the final SHA | See [Verification](#verification) | |
+| CI protections kept; new jobs green on the final SHA | ✅ | [Verification](#verification) |
 | `tests/test_parser.py` untouched and not run; `.venv312/` intact | ✅ | Excluded everywhere |
 
 ## Verification
@@ -108,7 +111,7 @@ PostgreSQL and SQLite in CI).
 | Frontend, local | Vitest 75; ESLint 0; TypeScript strict 0; production build; bundle scan passed (49 assets); live e2e against a real API and worker: 4 passed, plus the Bench test passing on a re-run after a selector fix |
 | Bench smoke, local | 2 × (29 passed, 2 failed, 0 errors), identical digest `b91e7e65…` |
 | Performance smoke, local | See OBSERVABILITY_AND_RUNBOOKS.md (0 errors; budget limit held) |
-| GitHub Actions | _pending_ |
+| GitHub Actions | Run [47629772432](https://github.com/YushBytes/BuildSphere/actions/runs/47629772432) on `bde30b4`: all seven jobs green. Tests: PostgreSQL 1027 passed / 21 skipped, SQLite 1021 passed / 24 skipped (including the PostgreSQL backup round trip with pg_dump 16.16). Integration 14 passed on PostgreSQL and 14 on SQLite. bench-ops: preflight refused the insecure and accepted the hardened config; Bench smoke 2 × (29 passed, 2 failed, 0 errors) on SQLite and on PostgreSQL, every digest `b91e7e65…`, identical to the local runs; operator backup, restore and verify on PostgreSQL ok; performance smoke 0 errors. gVisor: sandbox 9, quality 3, recovery 2, delivery 2. Docker: six compose smokes PASS; **live browser e2e 5 passed** (including a Bench run on the compose worker). Frontend: Vitest 75, bundle scan passed (49 assets), Playwright 13 passed, npm audit 0. pip-audit clean |
 
 ## Not done (external blockers and deferred items)
 

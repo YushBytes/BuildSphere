@@ -25,7 +25,7 @@ _Last updated: 2026-12-06 (Phase 12)._
 | Backend, local | SQLite 1019 passed / 25 skipped; integration 14 passed |
 | Frontend, local | Vitest 75; build; bundle scan passed; live e2e against a real API and worker (4 + Bench) |
 | Bench smoke, local | 29/31 passed twice, identical digest (scripted mode) |
-| GitHub Actions | _pending_ |
+| GitHub Actions | Run [47629772432](https://github.com/YushBytes/BuildSphere/actions/runs/47629772432) on `bde30b4`: all seven jobs green. Tests: PostgreSQL 1027 passed / 21 skipped, SQLite 1021 passed / 24 skipped (including the PostgreSQL backup round trip with pg_dump 16.16). Integration 14 passed on PostgreSQL and 14 on SQLite. bench-ops: preflight refused the insecure and accepted the hardened config; Bench smoke 2 × (29 passed, 2 failed, 0 errors) on SQLite and on PostgreSQL, every digest `b91e7e65…`, identical to the local runs; operator backup, restore and verify on PostgreSQL ok; performance smoke 0 errors. gVisor: sandbox 9, quality 3, recovery 2, delivery 2. Docker: six compose smokes PASS; **live browser e2e 5 passed** (including a Bench run on the compose worker). Frontend: Vitest 75, bundle scan passed (49 assets), Playwright 13 passed, npm audit 0. pip-audit clean |
 
 ### Previous verification (Phase 11)
 

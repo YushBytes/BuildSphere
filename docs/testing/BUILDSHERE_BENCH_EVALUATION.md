@@ -74,7 +74,7 @@ has been made: no live LLM calls were permitted in this phase.
 |---|---|---|---|---|---|---|---|---|
 | Local smoke A | Windows 11, Python 3.12.10, SQLite | 29 | 2 | 0 | 0.9355 | 0.875 / 1.0 / 1.0 / 1.0 | 0.95 | `b91e7e65…` |
 | Local smoke B | same | 29 | 2 | 0 | 0.9355 | identical | identical | `b91e7e65…` (identical) |
-| CI smoke (SQLite and PostgreSQL) | GitHub Actions ubuntu-latest | see the Phase 12 report | | | | | | |
+| CI smoke, 2 runs each on SQLite and PostgreSQL 16 | GitHub Actions ubuntu-latest (Linux, Python 3.12.16) | 29 | 2 | 0 | 0.9355 | 0.875 / 1.0 / 1.0 / 1.0 | 0.95 | `b91e7e65…` in all four (identical to local) |
 
 Report: [`bench-results/2026-12-06-local-scripted-core-1.0.0.md`](bench-results/2026-12-06-local-scripted-core-1.0.0.md).
 

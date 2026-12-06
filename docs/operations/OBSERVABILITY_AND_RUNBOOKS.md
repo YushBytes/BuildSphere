@@ -122,7 +122,20 @@ Findings and fixes from these measurements:
 
 ### CI (GitHub Actions ubuntu-latest, PostgreSQL 16)
 
-Recorded per commit in the `bench-and-performance` artifact; the Phase 12 report quotes the final commit's numbers.
+Recorded per commit in the `bench-and-performance` artifact. Run 47629772432 (`bde30b4`): Linux, 2 CPUs, Python
+3.12.16, PostgreSQL 16 (`performance/2026-12-06-ci-linux-postgresql16.json`):
+
+| Workload | Requests | Errors | p50 ms | p95 ms | p99 ms | Throughput |
+|---|---|---|---|---|---|---|
+| Authenticated reads, 8 threads | 400 | 0 | 52.3 | 82.1 | 231.1 | 135.7 req/s |
+| The same with database rate limiting | 400 | 0 | 92.4 | 209.4 | 292.6 | 75.5 req/s |
+| Idea upsert and overview, 4 threads | 100 | 0 (1 expected 409) | 40.5 | 54.4 | n/a | 95.6 req/s |
+| 12 repository imports, 4 workers, end to end | 12 runs | 0 | 3366.4 | 3470.0 | n/a | 3.4 runs/s |
+| 80 concurrent LLM reservations against a limit of 50 | 80 | 0 | 20.4 | 67.0 | n/a | 50 granted, 30 denied; limit held exactly |
+
+On PostgreSQL the limiter's tail stays bounded: p99 293 ms, against 2.5 s on SQLite. It costs about 40 ms at the
+median on this 2-CPU runner. The import workload failed in an earlier CI run (an artifact version race) and was
+fixed before this run.
 
 ### Not measured in this phase
 
