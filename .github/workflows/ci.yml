@@ -15,7 +15,7 @@ concurrency:
 env:
   # No real LLM key in CI: tests use deterministic fakes and conftest forces a fake key.
   GEMINI_API_KEY: ci-fake-key
-  NEW_CODE: src/intelligence src/llm src/boom/engine src/boom/specification_intake.py src/boom/planning.py src/boom/sandbox_contract.py src/platform/identity.py src/platform/services/auth.py src/workflows src/agents src/project_intel src/sandbox src/quality src/recovery src/delivery src/platform/usage src/platform/artifacts src/platform/workspace.py src/platform/api/limits.py src/platform/api/retired.py tests/intelligence tests/boom tests/usage tests/artifacts tests/workflows tests/agents tests/project_intel tests/sandbox tests/quality tests/recovery tests/delivery tests/frontend_contract tests/integration tests/workflow_support.py tests/test_llm_providers.py tests/test_api_service.py tests/test_path_containment.py tests/test_identity.py scripts
+  NEW_CODE: src/intelligence src/llm src/boom/engine src/boom/specification_intake.py src/boom/planning.py src/boom/sandbox_contract.py src/platform/identity.py src/platform/services/auth.py src/workflows src/agents src/project_intel src/sandbox src/quality src/recovery src/delivery src/platform/usage src/platform/artifacts src/platform/workspace.py src/platform/api/limits.py src/platform/api/retired.py tests/intelligence tests/boom tests/usage tests/artifacts tests/workflows tests/agents tests/project_intel tests/sandbox tests/quality tests/recovery tests/delivery tests/frontend_contract tests/integration tests/security tests/bench tests/operations tests/recovery/test_risk_authorization.py tests/delivery/test_managed_secrets.py src/bench src/platform/auth src/platform/secrets src/platform/ratelimit.py src/platform/observability.py src/platform/readiness.py src/platform/readiness_api.py src/platform/backup.py src/platform/health.py src/platform/services/auth.py tests/workflow_support.py tests/test_llm_providers.py tests/test_api_service.py tests/test_path_containment.py tests/test_identity.py scripts
 
 jobs:
   quality:
@@ -24,6 +24,8 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -69,6 +71,8 @@ jobs:
       PG: postgresql+psycopg2://postgres:ci_only@localhost:5432
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -115,6 +119,8 @@ jobs:
           --health-retries 10
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -137,12 +143,92 @@ jobs:
       - name: The same on SQLite
         run: pytest -q -rs tests/integration
 
+  bench-ops:
+    name: BuildSphere Bench, backup/restore, performance and production-config checks (PostgreSQL 16 + SQLite)
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: ci_only
+          POSTGRES_DB: bs_ops
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      PG: postgresql+psycopg2://postgres:ci_only@localhost:5432
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - name: Install
+        run: |
+          pip install -e ".[dev]"
+          sudo apt-get install -y -q postgresql-client >/dev/null
+          PGPASSWORD=ci_only psql -h localhost -U postgres -c "CREATE DATABASE bs_bench;" -c "CREATE DATABASE bs_perf;" \
+            -c "CREATE DATABASE bs_backup_src;" -c "CREATE DATABASE bs_backup_dst;"
+      - name: Production configuration preflight refuses insecure settings and accepts a hardened one
+        run: |
+          if ENVIRONMENT=production API_KEY=short DATABASE_URL=sqlite:///x.db python scripts/check_production_config.py; then
+            echo "an insecure production configuration was accepted"; exit 1
+          fi
+          ENVIRONMENT=production LLM_BUDGET_POLICY=enforce AUTH_MODE=oidc OIDC_ISSUER=https://login.example.com \
+            OIDC_CLIENT_ID=buildsphere OIDC_REDIRECT_URI=https://app.example.com/api/auth/callback \
+            API_KEY=ci-preflight-placeholder-0123456789abcdef DATABASE_URL=$PG/bs_ops \
+            CORS_ALLOWED_ORIGINS=https://app.example.com python scripts/check_production_config.py
+      - name: Deterministic BuildSphere Bench smoke (scripted mode, run twice, reproducibility) on SQLite
+        env:
+          DATABASE_URL: sqlite:///./bench-smoke.db
+          WORKSPACE_ROOT: ${{ runner.temp }}/bench-sqlite
+        run: python scripts/bench_smoke.py --out bench-reports/sqlite
+      - name: The same on PostgreSQL
+        env:
+          DATABASE_URL: ${{ env.PG }}/bs_bench
+          WORKSPACE_ROOT: ${{ runner.temp }}/bench-pg
+        run: python scripts/bench_smoke.py --out bench-reports/postgresql
+      - name: Backup, restore into an empty database and verify with the operator tool (PostgreSQL)
+        env:
+          WORKSPACE_ROOT: ${{ runner.temp }}/backup-src
+        run: |
+          DATABASE_URL=$PG/bs_backup_src alembic upgrade head
+          DATABASE_URL=$PG/bs_backup_src python scripts/backup_restore.py backup --out ${{ runner.temp }}/backup
+          python scripts/backup_restore.py verify-backup --backup ${{ runner.temp }}/backup
+          python scripts/backup_restore.py restore --backup ${{ runner.temp }}/backup --database-url $PG/bs_backup_dst \
+            --workspace-root ${{ runner.temp }}/backup-dst
+          python scripts/backup_restore.py verify --database-url $PG/bs_backup_dst --workspace-root ${{ runner.temp }}/backup-dst
+      - name: Performance and concurrency smoke (measures only; PostgreSQL)
+        env:
+          DATABASE_URL: ${{ env.PG }}/bs_perf
+          WORKSPACE_ROOT: ${{ runner.temp }}/perf
+        run: python scripts/perf_smoke.py --out perf-postgresql.json
+      - name: Bench reports and performance measurements
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bench-and-performance
+          path: |
+            bench-reports
+            perf-postgresql.json
+          retention-days: 14
+
   sandbox-real:
     name: Assembly Sandbox + Quality Guardian + Recovery Engine + Delivery builds on a real runtime (gVisor runsc, hardened profile)
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -194,6 +280,8 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - name: Build image
         run: docker build -t buildsphere:ci .
       - name: Validate compose file
@@ -249,6 +337,8 @@ jobs:
         working-directory: web
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: "24"
