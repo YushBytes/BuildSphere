@@ -63,7 +63,7 @@ files = ["src/intelligence", "src/llm", "src/boom/specification_intake.py", "src
          "src/platform/usage", "src/platform/artifacts",
          "src/workflows", "src/boom/planning.py", "src/boom/sandbox_contract.py", "src/platform/identity.py",
          "src/platform/services/auth.py", "src/agents", "src/project_intel", "src/sandbox", "src/quality", "src/recovery", "src/delivery",
-         "src/platform/auth", "src/platform/secrets", "src/platform/ratelimit.py", "src/platform/observability.py",
+         "src/bench", "src/platform/auth", "src/platform/secrets", "src/platform/ratelimit.py", "src/platform/observability.py",
          "src/platform/readiness.py", "src/platform/readiness_api.py", "src/platform/backup.py", "src/platform/health.py"]
 plugins = ["pydantic.mypy"]
 check_untyped_defs = true

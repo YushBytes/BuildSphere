@@ -123,4 +123,7 @@ def build_registry(
     quality.register(registry, sessions)
     recovery.register(registry, sessions)
     delivery.register(registry, sessions)
+    from src.bench import workflow as bench_workflow
+
+    bench_workflow.register(registry, sessions)
     return registry

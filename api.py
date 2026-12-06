@@ -17,6 +17,7 @@ from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse, PlainTextResponse
 
+from src.bench.api import router as bench_router
 from src.boom.engine.api import router as boom_runs_router
 from src.config import get_settings
 from src.intelligence.api import register_intelligence_error_handlers
@@ -77,6 +78,7 @@ app.include_router(auth_router)
 app.include_router(platform_router)
 app.include_router(secrets_router)
 app.include_router(readiness_router)
+app.include_router(bench_router)
 app.include_router(intelligence_router)
 app.include_router(boom_runs_router)
 app.include_router(usage_router)

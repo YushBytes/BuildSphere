@@ -112,6 +112,7 @@ OWNER_ACTIONS = {
     "quality": "POST /v1/projects/{project_id}/quality/runs/{quality_run_id}/cancel",
     "recovery": "POST /v1/projects/{project_id}/recovery/cases/{case_id}/cancel",
     "delivery": "POST /v1/projects/{project_id}/delivery/cases/{case_id}/cancel",
+    "bench": "POST /v1/projects/{project_id}/bench/runs/{bench_run_id}/cancel",
 }
 
 

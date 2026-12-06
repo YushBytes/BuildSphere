@@ -26,6 +26,7 @@ import src.platform.auth.models  # noqa: F401 — authentication and sessions (P
 import src.platform.ratelimit  # noqa: F401 — rate-limit windows (Phase 12)
 import src.platform.secrets.models  # noqa: F401 — platform secret metadata (Phase 12)
 import src.platform.health  # noqa: F401 — worker heartbeats (Phase 12)
+import src.bench.models  # noqa: F401 — BuildSphere Bench (Phase 12)
 
 # this is the Alembic Config object, which provides
 # access to the values within the .ini file in use.
