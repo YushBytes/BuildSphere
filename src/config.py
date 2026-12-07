@@ -75,8 +75,9 @@ def _quality() -> dict[str, Any]:
 
 
 def _delivery(environment: str) -> dict[str, Any]:
-    # Delivery Platform (Phase 9, ADR-018). No production vault is selected: the secret provider defaults to
-    # `disabled` (fail closed). `dev_env` and the deterministic fake providers are refused in production.
+    # Delivery Platform's legacy env credential provider defaults to `disabled` (fail closed). Managed
+    # credentials resolve through the platform SECRET_PROVIDER contract. `dev_env` and fake providers are
+    # refused in production.
     production = environment.lower() == "production"
     secrets = _choice("DELIVERY_SECRET_PROVIDER", "disabled", ("disabled", "dev_env"))
     fakes = _flag(os.getenv("DELIVERY_FAKE_PROVIDERS", "false"))
@@ -252,12 +253,10 @@ class Settings:
     # Platform database (SQLAlchemy connection URL, e.g. postgresql+psycopg2://...)
     database_url: str = ""
 
-    # The X-User-Id header is a development identity stub, NOT authentication
-    # (see src/platform/services/auth.py). It is honored by default only
-    # outside production; in production it is refused unless explicitly
-    # re-enabled, so the stub can't be deployed by accident.
+    # The X-User-Id header is an unverified development stub, NOT authentication. It is honored only
+    # outside production; production_problems() refuses it with no override.
     allow_dev_identity_header: bool = True
-    # Identity resolution mode (src/platform/identity.py, ADR-012). Only "dev_header" exists.
+    # Identity resolution mode (src/platform/identity.py, ADR-019): dev_header or provider-neutral OIDC.
     auth_mode: str = "dev_header"
     # OIDC relying party (Phase 12, ADR-019). The client secret is a bootstrap secret from the environment.
     oidc_issuer: str = ""

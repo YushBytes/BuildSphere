@@ -1,15 +1,15 @@
 """
-Credential and secret boundary (Phase 9, ADR-018).
+Credential and secret boundary (Phase 9, ADR-018; managed secrets in ADR-020).
 
-No production vault or managed authentication provider has been chosen
-(ADR-012), so BuildSphere does not pretend one exists:
+This module handles legacy environment references. Managed `secret:<id>` references are resolved by the Delivery
+workflow through `src.platform.secrets`; the configured platform store can be Vault KV v2. Do not confuse the
+legacy `DELIVERY_SECRET_PROVIDER` setting with the managed platform secret store:
 
-- `disabled` (default; the only option in production): every resolution fails
-  closed with SECRET_PROVIDER_UNAVAILABLE. Live private-repository access, repository
-  writes and deployments that need secrets are therefore unavailable in production.
+- `disabled` (default): legacy env-reference resolution fails closed.
 - `dev_env` (development/test only, refused when ENVIRONMENT=production): resolves
-  `env:BUILDSPHERE_DEV_SECRET_<NAME>` from the process environment. The prefix is
-  mandatory, so no other environment variable (API keys, database URLs) can be read.
+  `env:BUILDSPHERE_DEV_SECRET_<NAME>` from the process environment. The prefix is mandatory.
+- A `vault:<path>` declaration in this legacy provider is not a Vault adapter and does not resolve. Configure
+  `SECRET_PROVIDER=vault` and use managed secret references for secret-backed delivery.
 
 Resolved values are returned to the caller for immediate use only: they are never
 persisted, logged, emitted, reported or placed into LLM context.
@@ -32,8 +32,8 @@ class DisabledSecretProvider:
     def resolve(self, locator: str) -> str:
         raise ProviderError(
             "SECRET_PROVIDER_UNAVAILABLE",
-            "No credential/secret provider is configured; operations "
-            "that need credentials are unavailable (no production vault has been selected).",
+            "No legacy environment credential provider is configured; operations "
+            "that need this credential reference are unavailable.",
         )
 
 

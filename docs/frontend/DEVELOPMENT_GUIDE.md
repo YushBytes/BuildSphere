@@ -13,7 +13,7 @@ Copy `web/.env.example` to `web/.env.local`. Every variable is read on the serve
 |---|---|
 | `BUILDSPHERE_API_URL` | Base URL of the API, e.g. `http://127.0.0.1:8000` |
 | `BUILDSPHERE_API_KEY` | The API's service key (`API_KEY` on the backend). Never sent to the browser |
-| `BUILDSPHERE_AUTH_MODE` | `development` or `none` (default: development outside production builds) |
+| `BUILDSPHERE_AUTH_MODE` | `development`, `oidc`, or `none`; production build refuses development identity by default |
 | `BUILDSPHERE_DEV_USER_ID` | Optional default development user |
 | `BUILDSPHERE_ALLOW_DEV_IDENTITY` | `true` lets a production build use the development identity (red banner) |
 

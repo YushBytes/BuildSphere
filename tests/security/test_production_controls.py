@@ -98,8 +98,17 @@ def test_development_conveniences_are_refused_in_production(env, override, messa
 # ── rate limiting ───────────────────────────────────────────────────────────
 
 
-def test_per_user_limits_answer_429_with_retry_after(client, user, env):
+def test_per_user_limits_answer_429_with_retry_after(client, user, env, monkeypatch):
     env(RATE_LIMIT_BACKEND="database", RATE_LIMIT_USER_PER_MINUTE="5", RATE_LIMIT_IP_PER_MINUTE="1000")
+    # Keep every request in the same fixed window even when the test runs near a minute boundary.
+    fixed_now = datetime(2026, 1, 1, 12, 0, 30, tzinfo=UTC)
+
+    class FrozenDateTime(datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return fixed_now if tz else fixed_now.replace(tzinfo=None)
+
+    monkeypatch.setattr(ratelimit, "datetime", FrozenDateTime)
     codes = [client.get("/platform/users/me", headers=auth(user.id)).status_code for _ in range(7)]
     assert codes[:5] == [200] * 5 and codes[5:] == [429, 429]
     r = client.get("/platform/users/me", headers=auth(user.id))

@@ -1,13 +1,13 @@
 # Security overview
 
-BuildSphere is **not production-ready**. This page lists the controls that exist and the limitations that remain. _Updated for Phase 3 (2026-12-03)._
+BuildSphere is **not production-ready**. This page lists the controls that exist and the limitations that remain. _Updated for Phase 12 (2026-12-07)._
 
 ## Controls in place
 
 | Area | Control | Evidence |
 |---|---|---|
 | Service access | `X-API-Key` on every non-public endpoint; constant-time comparison; 503 if unset | `src/auth.py`, API tests |
-| Identity boundary | `AUTH_MODE` with a provider-neutral `IdentityResolver`. The only mode, `dev_header`, yields an explicitly **unverified** principal and is refused in production unless `ALLOW_DEV_IDENTITY_HEADER=true`. Unknown modes fail at startup. A missing identity returns 401 | `src/platform/identity.py`, `tests/test_identity.py`, ADR-012 |
+| Identity boundary | Provider-neutral `IdentityResolver`: `dev_header` for unverified development identity; OIDC for verified ID-token/session authentication. Production refuses the development header with no override; unknown modes fail at startup. A missing identity returns 401 | `src/platform/identity.py`, `src/platform/auth/oidc.py`, `tests/security/test_oidc_authentication.py`, ADR-019 |
 | Tenant isolation | Organization membership is checked on every project-scoped route: platform, Intelligence, runs, brief and planning runs, usage, artifacts. Other organizations get 403 with no content; foreign run, task or artifact ids get 404 | Cross-organization tests in `tests/boom`, `tests/intelligence`, `tests/usage`, `tests/artifacts` |
 | Roles | Owner or admin is required for project settings, specification decisions, brief-run approval and budget changes | `test_authorization_hardening.py`, `tests/intelligence/test_api.py`, `tests/usage/test_ledger.py` |
 | Approval integrity | Approvals are bound to a snapshot's id and SHA-256 (`bs-json-c14n/1`). Boom re-verifies hash, contract, readiness, approval and currency when a planning run is created and again when it executes. The workflow gate never approves by itself | ADR-009, `tests/intelligence/test_readiness_and_intake.py`, `tests/workflows` |
@@ -34,8 +34,8 @@ BuildSphere is **not production-ready**. This page lists the controls that exist
 
 ## Known limitations
 
-1. **No identity provider configured yet.** Phase 12 implemented OIDC authentication with verified ID tokens and server-side sessions (ADR-019), and production refuses the `dev_header` stub at startup. Until an operator registers BuildSphere with a provider, only development deployments can be used, and they use the unverified development identity.
-2. **No secret store configured yet.** Phase 12 added a secret-store contract with a Vault KV v2 adapter and managed secrets (ADR-020); without a configured store every secret operation fails closed. The legacy `platform_credentials` table is still unused schema.
+1. **No identity provider configured yet.** Phase 12 implemented OIDC authentication with verified ID tokens and server-side sessions (ADR-019), and production refuses the `dev_header` stub at startup. Until an operator registers BuildSphere with a provider and verifies a login, production user authentication is not operationally ready.
+2. **No secret store configured yet.** Phase 12 added a secret-store contract with a Vault KV v2 adapter and managed secrets (ADR-020); without a configured store secret operations fail closed. The legacy `platform_credentials` table is still unused schema.
 3. **No member-management endpoints.**
 4. **Rate limiting** is enforced per IP, authentication route, user, write and organization (Phase 12). On SQLite its tail latency is high; production requires PostgreSQL.
 5. **Cancel and resume** need the member who started the work or an owner/admin (Phase 12).
