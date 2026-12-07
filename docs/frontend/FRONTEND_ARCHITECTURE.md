@@ -28,7 +28,7 @@ web/
     (app)/page.tsx                dashboard
     (app)/projects/…              list, new, [projectId]/{overview, intelligence, repository, xray, workflows[/runId],
                                   agents[/executionId], sandbox[/jobId], quality[/runId], recovery[/caseId],
-                                  delivery[/caseId], releases, deployments, artifacts, activity}
+                                  delivery[/caseId], releases, deployments, artifacts, activity, secrets}
     (app)/approvals, activity, settings
     (app)/error.tsx, loading.tsx, not-found.tsx
   src/components/

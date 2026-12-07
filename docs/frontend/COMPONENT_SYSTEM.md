@@ -1,6 +1,6 @@
 # Component system
 
-A small, consistent design system for a dense engineering product: dark-first, calm, precise. Components use semantic tokens only, never raw colours.
+A compact design system for a dense engineering product: graphite dark surfaces, warm light surfaces, readable system typography and one restrained blue action color. Components use semantic tokens only, never raw colours.
 
 ## Tokens (`web/src/app/globals.css`)
 
@@ -49,7 +49,8 @@ The five quality gate outcomes (PASS, FAIL, BLOCKED, INCOMPLETE, NOT_APPLICABLE)
 
 | Component | Use |
 |---|---|
-| `components/shell/*` | Sidebar (collapsible; project section disabled until a project is in context), top bar (breadcrumbs, workspace selector, theme, account menu), development-identity banner |
+| `components/shell/*` | Grouped navigation, workspace and project context, breadcrumbs, theme/account controls, development-identity banner and Ctrl/Cmd-K page navigation |
+| `components/shell/project-context.ts` | Project selection preference and route-aware project context |
 | `components/delivery/capabilities.tsx` | `CapabilityNotice` (what is actually available) and `ProviderBadge` ("fake · not live") |
 | `components/delivery/register-environment.tsx` | Admin registration of targets and environments |
 | `components/audit/audit-table.tsx` | Read-only audit history with filters; sensitive metadata keys are never shown |

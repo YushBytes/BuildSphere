@@ -1,7 +1,7 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
-import { ChevronRight, ChevronsLeft, ChevronsRight, Hexagon, Menu, Moon, Sun, TriangleAlert, X } from "lucide-react";
+import { ChevronRight, ChevronsLeft, ChevronsRight, Command, Hexagon, Menu, Moon, Sun, TriangleAlert, X } from "lucide-react";
 import Link from "next/link";
 import { useParams, usePathname, useRouter } from "next/navigation";
 import { type ReactNode, useEffect, useState } from "react";
@@ -11,21 +11,13 @@ import { Button } from "@/components/ui/primitives";
 import { LoadingBlock } from "@/components/ui/states";
 import { platform } from "@/lib/api/endpoints";
 import { shortId } from "@/lib/format";
+import { useProjects } from "@/lib/hooks";
 import { usePreference } from "@/lib/storage";
 import { cn } from "@/lib/utils";
 
+import { CommandMenu } from "./command-menu";
 import { GLOBAL_NAV, type NavItem, PROJECT_NAV, SECTION_LABELS } from "./nav";
-
-const LAST_PROJECT = "bs.project";
-
-function useProjectContext(): string | null {
-  const params = useParams<{ projectId?: string }>();
-  const [last, setLast] = usePreference(LAST_PROJECT);
-  useEffect(() => {
-    if (params.projectId && params.projectId !== last) setLast(params.projectId);
-  }, [params.projectId, last, setLast]);
-  return params.projectId ?? last;
-}
+import { useProjectContext } from "./project-context";
 
 export function AppShell({ children }: { children: ReactNode }) {
   const { session, loading } = useSession();
@@ -54,7 +46,7 @@ export function AppShell({ children }: { children: ReactNode }) {
     );
   }
   return (
-    <div className="flex min-h-screen flex-col">
+    <div className="flex min-h-screen flex-col bg-bg">
       <DevIdentityBanner />
       <div className="flex flex-1">
         <Sidebar
@@ -65,11 +57,12 @@ export function AppShell({ children }: { children: ReactNode }) {
         />
         <div className="flex min-w-0 flex-1 flex-col">
           <Topbar onOpenMenu={() => setMobileOpenOn(pathname)} />
-          <main id="main" className="mx-auto w-full max-w-[1400px] flex-1 px-4 py-5 md:px-6">
+          <main id="main" className="mx-auto w-full max-w-[1560px] flex-1 px-4 py-6 md:px-7 lg:px-9">
             {children}
           </main>
         </div>
       </div>
+      <CommandMenu />
     </div>
   );
 }
@@ -111,8 +104,8 @@ function NavLink({ item, href, active, collapsed, disabled }: { item: NavItem; h
     </>
   );
   const cls = cn(
-    "flex h-8 items-center gap-2.5 rounded-md px-2.5 text-[13px] transition-colors",
-    active ? "bg-accent-bg text-fg" : "text-muted hover:bg-surface-2 hover:text-fg",
+    "group flex h-9 items-center gap-2.5 rounded-md px-2.5 text-[13px] transition-colors",
+    active ? "bg-accent-bg text-fg shadow-[inset_2px_0_0_var(--accent)]" : "text-muted hover:bg-surface-2 hover:text-fg",
     collapsed && "md:justify-center md:px-0",
   );
   if (disabled || !href) {
@@ -139,46 +132,51 @@ function Sidebar({ collapsed, mobileOpen, onCloseMobile, onToggle }: { collapsed
       <aside
         aria-label="Primary"
         className={cn(
-          "fixed inset-y-0 left-0 z-40 flex w-60 flex-col border-r border-border bg-surface transition-transform md:sticky md:top-0 md:h-screen md:translate-x-0",
+          "fixed inset-y-0 left-0 z-40 flex w-[268px] flex-col border-r border-border bg-surface transition-[width,transform] md:sticky md:top-0 md:h-screen md:translate-x-0",
           mobileOpen ? "translate-x-0" : "-translate-x-full",
-          collapsed ? "md:w-14" : "md:w-60",
+          collapsed ? "md:w-[68px]" : "md:w-[268px]",
         )}
       >
-        <div className={cn("flex h-12 items-center gap-2 border-b border-border px-3", collapsed && "md:justify-center md:px-0")}>
-          <Hexagon className="size-5 shrink-0 text-accent" aria-hidden strokeWidth={2.2} />
-          <span className={cn("text-sm font-semibold tracking-tight", collapsed && "md:sr-only")}>BuildSphere</span>
+        <div className={cn("flex h-[60px] items-center gap-2.5 border-b border-border px-4", collapsed && "md:justify-center md:px-0")}>
+          <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-accent text-accent-contrast shadow-sm"><Hexagon className="size-[18px]" aria-hidden strokeWidth={2.2} /></span>
+          <span className={cn("min-w-0", collapsed && "md:sr-only")}>
+            <span className="block text-[13px] font-semibold tracking-tight text-fg">BuildSphere</span>
+            <span className="block text-[10px] font-medium uppercase tracking-[0.13em] text-subtle">Engineering platform</span>
+          </span>
           <button type="button" className="ml-auto rounded p-1 text-muted hover:text-fg md:hidden" onClick={onCloseMobile} aria-label="Close navigation">
             <X className="size-4" aria-hidden />
           </button>
         </div>
-        <nav className="flex-1 space-y-4 overflow-y-auto p-2" aria-label="Main navigation">
-          <ul className="space-y-0.5">
-            {GLOBAL_NAV.map((item) => (
-              <li key={item.label}>
-                <NavLink item={item} href={item.href ?? null} collapsed={collapsed} active={isGlobalActive(item.href ?? "", pathname)} />
-              </li>
-            ))}
-          </ul>
-          <div>
-            <p className={cn("mb-1 truncate px-2.5 text-[11px] font-medium uppercase tracking-wide text-subtle", collapsed && "md:sr-only")}>
-              {projectId ? (project.data?.name ?? `Project ${shortId(projectId)}`) : "Project (none selected)"}
+        <nav className="flex-1 space-y-5 overflow-y-auto px-3 py-5" aria-label="Main navigation">
+          {[...new Set(GLOBAL_NAV.map((item) => item.group))].map((group) => (
+            <section key={group} aria-label={group}>
+              <p className={cn("mb-1.5 px-2.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-subtle", collapsed && "md:sr-only")}>{group}</p>
+              <ul className="space-y-0.5">
+                {GLOBAL_NAV.filter((item) => item.group === group).map((item) => (
+                  <li key={item.label}><NavLink item={item} href={item.href ?? null} collapsed={collapsed} active={isGlobalActive(item.href ?? "", pathname)} /></li>
+                ))}
+              </ul>
+            </section>
+          ))}
+          <section aria-label="Project tools" className="border-t border-border pt-4">
+            <p className={cn("mb-1 truncate px-2.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-subtle", collapsed && "md:sr-only")}>
+              {projectId ? (project.data?.name ?? `Project ${shortId(projectId)}`) : "Project tools"}
             </p>
-            <ul className="space-y-0.5">
-              {PROJECT_NAV.map((item) => {
+            {[...new Set(PROJECT_NAV.map((item) => item.group))].map((group) => <div key={group} className="mb-3 last:mb-0">
+              <p className={cn("mb-1 px-2.5 text-[10px] font-medium uppercase tracking-[0.12em] text-subtle/80", collapsed && "md:sr-only")}>{group}</p>
+              <ul className="space-y-0.5">
+              {PROJECT_NAV.filter((item) => item.group === group).map((item) => {
                 const href = projectId ? `/projects/${projectId}/${item.projectPath}` : null;
-                return (
-                  <li key={item.label}>
-                    <NavLink item={item} href={href} collapsed={collapsed} disabled={!projectId} active={Boolean(href && pathname.startsWith(href))} />
-                  </li>
-                );
+                return <li key={item.label}><NavLink item={item} href={href} collapsed={collapsed} disabled={!projectId} active={Boolean(href && pathname.startsWith(href))} /></li>;
               })}
-            </ul>
-          </div>
+              </ul>
+            </div>)}
+          </section>
         </nav>
         <button
           type="button"
           onClick={onToggle}
-          className="hidden h-9 items-center justify-center gap-2 border-t border-border text-xs text-muted hover:text-fg md:flex"
+          className="hidden h-11 items-center justify-center gap-2 border-t border-border text-xs text-muted hover:bg-surface-2 hover:text-fg md:flex"
           aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
         >
           {collapsed ? <ChevronsRight className="size-4" aria-hidden /> : <><ChevronsLeft className="size-4" aria-hidden /> Collapse</>}
@@ -223,18 +221,22 @@ function Breadcrumbs() {
 function Topbar({ onOpenMenu }: { onOpenMenu: () => void }) {
   const { memberships, current, setCurrent } = useWorkspace();
   const { theme, setTheme } = useTheme();
+  const projects = useProjects();
+  const selectedProject = useProjectContext();
+  const router = useRouter();
   return (
-    <header className="sticky top-0 z-20 flex h-12 items-center gap-3 border-b border-border bg-bg/90 px-3 backdrop-blur md:px-6">
-      <button type="button" className="rounded p-1 text-muted hover:text-fg md:hidden" onClick={onOpenMenu} aria-label="Open navigation">
+    <header className="sticky top-0 z-20 flex h-[60px] items-center gap-3 border-b border-border bg-bg/95 px-3 backdrop-blur-xl md:px-7 lg:px-9">
+      <button type="button" className="flex size-10 items-center justify-center rounded-lg text-muted hover:bg-surface-2 hover:text-fg md:hidden" onClick={onOpenMenu} aria-label="Open navigation">
         <Menu className="size-5" aria-hidden />
       </button>
       <Breadcrumbs />
       <div className="ml-auto flex items-center gap-2">
         {memberships.length > 0 && (
-          <label className="hidden items-center gap-1.5 text-xs text-muted sm:flex">
-            <span>Workspace</span>
+          <label className="hidden items-center gap-1.5 text-xs text-muted md:flex">
+            <span className="sr-only">Workspace</span>
             <select
-              className="h-7 max-w-[180px] rounded-md border border-border bg-surface-2 px-2 text-xs text-fg"
+              aria-label="Select workspace"
+              className="h-9 max-w-[180px] rounded-lg border border-border bg-surface px-2.5 text-xs text-fg hover:border-border-strong"
               value={current?.organization.id ?? ""}
               onChange={(e) => setCurrent(e.target.value)}
             >
@@ -244,7 +246,17 @@ function Topbar({ onOpenMenu }: { onOpenMenu: () => void }) {
             </select>
           </label>
         )}
-        <Button variant="ghost" size="sm" onClick={() => setTheme(theme === "dark" ? "light" : "dark")} aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}>
+        {(projects.data?.filter((p) => !p.is_archived).length ?? 0) > 0 && <label className="hidden items-center gap-1.5 text-xs text-muted lg:flex">
+          <span className="sr-only">Project</span>
+          <select aria-label="Select project" value={selectedProject ?? ""} onChange={(e) => e.target.value && router.push(`/projects/${e.target.value}`)} className="h-9 max-w-[190px] rounded-lg border border-border bg-surface px-2.5 text-xs text-fg hover:border-border-strong">
+            <option value="" disabled>Select project</option>
+            {projects.data?.filter((p) => !p.is_archived).map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
+          </select>
+        </label>}
+        <button type="button" onClick={() => window.dispatchEvent(new Event("bs-open-command"))} aria-label="Open page search (Ctrl K)" className="hidden h-9 items-center gap-2 rounded-lg border border-border bg-surface px-2.5 text-xs text-muted hover:border-border-strong hover:text-fg xl:flex">
+          <Command className="size-3.5" aria-hidden /> <span>Search pages</span><kbd className="rounded border border-border-strong bg-surface-2 px-1 py-0.5 font-mono text-[10px]">Ctrl K</kbd>
+        </button>
+        <Button variant="ghost" size="md" onClick={() => setTheme(theme === "dark" ? "light" : "dark")} aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`} className="size-9 px-0">
           {theme === "dark" ? <Sun className="size-4" aria-hidden /> : <Moon className="size-4" aria-hidden />}
         </Button>
         <UserMenu />

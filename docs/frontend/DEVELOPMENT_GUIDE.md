@@ -56,7 +56,7 @@ npx playwright install chromium && npm run e2e   # end-to-end on the production 
 | Unit | `src/lib/**/*.test.ts` | API client (errors, retries, timeout, cancellation, validation), status vocabulary, formatting, stage derivation, X-Ray layout, SSE parsing, blocking reasons, identity adapter, proxy and session routes |
 | Component | `src/components/components.test.tsx` | Status badges, confirmation dialog (disabled until confirmed; shows backend refusal; closes only on success), query states, tables, tabs, diffs, audit filtering |
 | Integration | `src/test/integration/*.test.tsx` | Real pages with real providers and API client; the API is answered with captured responses. Covers project creation, Intelligence approval (exact hash), Project Intelligence, workflow events, Quality, Recovery approval (exact hash), Delivery approval and blocking reasons, deployment capabilities, Approval Center, shell |
-| End-to-end | `e2e/app.spec.ts` | The production build in Chromium (desktop and Pixel 7): navigation, project creation, Intelligence, Project Intelligence, X-Ray, workflow status, Quality report, Recovery proposal, Delivery review, deployment capabilities, keyboard skip link |
+| End-to-end | `e2e/app.spec.ts` | The production build in Chromium (desktop and Pixel 7): navigation, project creation, Intelligence, Project Intelligence, X-Ray, write-only secret storage, workflow status, Quality report, Recovery proposal, Delivery review, deployment capabilities, keyboard skip link. Major route captures are saved in `docs/frontend-rebuild/screenshots/`. |
 
 No test calls a live backend, LLM or cloud provider.
 

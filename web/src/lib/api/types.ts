@@ -63,6 +63,47 @@ export interface Budget {
   enabled: boolean;
   updated_at: string;
 }
+export interface BudgetWrite {
+  scope_type: "organization" | "project" | "member" | "run" | "task";
+  scope_id?: string | null;
+  period: "hour" | "day" | "month" | "total";
+  limit_requests?: number | null;
+  limit_tokens?: number | null;
+  limit_cost_micros?: number | null;
+  enabled?: boolean;
+}
+export interface OrganizationUsage {
+  provider_attempts: number;
+  input_tokens: number;
+  output_tokens: number;
+  known_cost_micros: number;
+  attempts_with_estimated_usage: number;
+  attempts_with_unknown_cost: number;
+  pending_reservations: number;
+  cost_basis: string;
+  projects: { project_id: string | null; provider_attempts: number; tokens: number }[];
+}
+export interface SecretProvider {
+  provider: string;
+  production_grade: boolean;
+  configured: boolean;
+}
+export interface ProjectSecret {
+  id: string;
+  reference: string;
+  name: string;
+  purpose: "repository" | "deployment" | "provider" | "other";
+  provider: string;
+  project_id: string;
+  environment_id: string | null;
+  version: number;
+  state: "active" | "revoked" | "deleted" | string;
+  created_at: string;
+  rotated_at: string | null;
+  revoked_at: string | null;
+  last_accessed_at: string | null;
+  access_count: number;
+}
 export interface UsageEntry {
   id: string;
   provider: string;
@@ -281,6 +322,14 @@ export interface Graph {
   edges: GraphEdge[];
   total_nodes: number;
   statistics: { nodes: number; edges: number; nodes_by_kind: Record<string, number>; edges_by_kind: Record<string, number>; truncated: Json };
+}
+export interface GraphTraversal {
+  root: string;
+  depth: number;
+  direction: "out" | "in" | "both";
+  truncated: boolean;
+  nodes: GraphNode[];
+  edges: GraphEdge[];
 }
 
 // ── Agents ──────────────────────────────────────────────────────────────────

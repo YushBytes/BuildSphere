@@ -23,6 +23,7 @@ import {
 export interface NavItem {
   label: string;
   icon: LucideIcon;
+  group?: string;
   /** Global route, or a project sub-route (resolved against the current project). */
   href?: string;
   projectPath?: string;
@@ -30,28 +31,29 @@ export interface NavItem {
 }
 
 export const GLOBAL_NAV: NavItem[] = [
-  { label: "Dashboard", icon: LayoutDashboard, href: "/", description: "What is running and what needs attention" },
-  { label: "Projects", icon: FolderGit2, href: "/projects", description: "All projects in this workspace" },
-  { label: "Approvals", icon: CheckCheck, href: "/approvals", description: "Decisions waiting for you" },
-  { label: "Activity", icon: Activity, href: "/activity", description: "Audit history" },
-  { label: "Readiness", icon: Gauge, href: "/readiness", description: "Production readiness of this deployment" },
-  { label: "Settings", icon: Settings, href: "/settings", description: "Workspace, identity and capabilities" },
+  { label: "Dashboard", icon: LayoutDashboard, group: "Workspace", href: "/", description: "What is running and what needs attention" },
+  { label: "Projects", icon: FolderGit2, group: "Workspace", href: "/projects", description: "All projects in this workspace" },
+  { label: "Approvals", icon: CheckCheck, group: "Workspace", href: "/approvals", description: "Decisions waiting for you" },
+  { label: "Activity", icon: Activity, group: "Workspace", href: "/activity", description: "Audit history" },
+  { label: "Readiness", icon: Gauge, group: "Platform", href: "/readiness", description: "Production readiness of this deployment" },
+  { label: "Settings", icon: Settings, group: "Platform", href: "/settings", description: "Workspace, identity and capabilities" },
 ];
 
 export const PROJECT_NAV: NavItem[] = [
-  { label: "Intelligence", icon: Brain, projectPath: "intelligence", description: "Idea to Engineering Brief" },
-  { label: "Project Intelligence", icon: FolderGit2, projectPath: "repository", description: "Repository analysis" },
-  { label: "Project X-Ray", icon: Network, projectPath: "xray", description: "Evidence-backed project graph" },
-  { label: "Workflows", icon: Workflow, projectPath: "workflows", description: "Boom runs and tasks" },
-  { label: "Agents", icon: Bot, projectPath: "agents", description: "Agent executions" },
-  { label: "Sandbox", icon: SquareTerminal, projectPath: "sandbox", description: "Isolated executions" },
-  { label: "Quality", icon: ShieldCheck, projectPath: "quality", description: "Quality Guardian runs" },
-  { label: "Recovery", icon: Wrench, projectPath: "recovery", description: "Recovery cases" },
-  { label: "Delivery", icon: GitPullRequestArrow, projectPath: "delivery", description: "Delivery cases" },
-  { label: "Releases", icon: PackageCheck, projectPath: "releases", description: "Release artifacts" },
-  { label: "Deployments", icon: Rocket, projectPath: "deployments", description: "Environments and deployments" },
-  { label: "Artifacts", icon: Boxes, projectPath: "artifacts", description: "Stored artifacts" },
-  { label: "Bench", icon: FlaskConical, projectPath: "bench", description: "BuildSphere Bench evaluations" },
+  { label: "Intelligence", icon: Brain, group: "Understand", projectPath: "intelligence", description: "Idea to Engineering Brief" },
+  { label: "Project Intelligence", icon: FolderGit2, group: "Understand", projectPath: "repository", description: "Repository analysis" },
+  { label: "Project X-Ray", icon: Network, group: "Understand", projectPath: "xray", description: "Evidence-backed project graph" },
+  { label: "Workflows", icon: Workflow, group: "Build", projectPath: "workflows", description: "Boom runs and tasks" },
+  { label: "Agents", icon: Bot, group: "Build", projectPath: "agents", description: "Agent executions" },
+  { label: "Sandbox", icon: SquareTerminal, group: "Build", projectPath: "sandbox", description: "Isolated executions" },
+  { label: "Quality", icon: ShieldCheck, group: "Verify", projectPath: "quality", description: "Quality Guardian runs" },
+  { label: "Recovery", icon: Wrench, group: "Verify", projectPath: "recovery", description: "Recovery cases" },
+  { label: "Delivery", icon: GitPullRequestArrow, group: "Deliver", projectPath: "delivery", description: "Delivery cases" },
+  { label: "Secrets", icon: ShieldCheck, group: "Deliver", projectPath: "secrets", description: "Write-only project secret lifecycle" },
+  { label: "Releases", icon: PackageCheck, group: "Deliver", projectPath: "releases", description: "Release artifacts" },
+  { label: "Deployments", icon: Rocket, group: "Deliver", projectPath: "deployments", description: "Environments and deployments" },
+  { label: "Artifacts", icon: Boxes, group: "Deliver", projectPath: "artifacts", description: "Stored artifacts" },
+  { label: "Bench", icon: FlaskConical, group: "Platform", projectPath: "bench", description: "BuildSphere Bench evaluations" },
 ];
 
 export const SECTION_LABELS: Record<string, string> = Object.fromEntries(

@@ -8,13 +8,13 @@ import { labelOf, type Tone, toneOf } from "@/lib/status";
 import { cn } from "@/lib/utils";
 
 const TONE_CLASS: Record<Tone, string> = {
-  success: "text-success bg-success-bg border-success/30",
-  danger: "text-danger bg-danger-bg border-danger/30",
-  warning: "text-warning bg-warning-bg border-warning/30",
-  info: "text-info bg-info-bg border-info/30",
+  success: "text-success bg-success-bg border-success/25",
+  danger: "text-danger bg-danger-bg border-danger/25",
+  warning: "text-warning bg-warning-bg border-warning/25",
+  info: "text-info bg-info-bg border-info/25",
   neutral: "text-neutral bg-neutral-bg border-border",
-  incomplete: "text-incomplete bg-incomplete-bg border-incomplete/30",
-  accent: "text-accent bg-accent-bg border-accent/30",
+  incomplete: "text-incomplete bg-incomplete-bg border-incomplete/25",
+  accent: "text-accent bg-accent-bg border-accent/25",
 };
 const TONE_TEXT: Record<Tone, string> = {
   success: "text-success",
@@ -56,8 +56,8 @@ export function StatusBadge({ status, label, className }: { status: string | nul
 
 type Variant = "primary" | "secondary" | "ghost" | "danger";
 const VARIANT: Record<Variant, string> = {
-  primary: "bg-accent text-[#04101f] hover:bg-accent-strong border-transparent font-medium",
-  secondary: "bg-surface-2 text-fg hover:bg-surface-3 border-border",
+  primary: "bg-accent text-accent-contrast hover:bg-accent-strong border-transparent font-semibold shadow-sm hover:shadow-md",
+  secondary: "bg-surface text-fg hover:bg-surface-2 border-border hover:border-border-strong",
   ghost: "bg-transparent text-muted hover:text-fg hover:bg-surface-2 border-transparent",
   danger: "bg-danger-bg text-danger hover:bg-danger/20 border-danger/40 font-medium",
 };
@@ -68,8 +68,8 @@ export function Button({ variant = "secondary", size = "md", className, children
       type="button"
       {...props}
       className={cn(
-        "inline-flex items-center justify-center gap-1.5 rounded-md border transition-colors disabled:cursor-not-allowed disabled:opacity-50",
-        size === "sm" ? "h-7 px-2 text-xs" : "h-8 px-3 text-[13px]",
+        "inline-flex items-center justify-center gap-1.5 rounded-lg border transition-[background-color,border-color,color,box-shadow,transform] disabled:cursor-not-allowed disabled:opacity-50",
+        size === "sm" ? "h-8 px-2.5 text-xs" : "h-9 px-3.5 text-[13px]",
         VARIANT[variant],
         className,
       )}
@@ -81,7 +81,7 @@ export function Button({ variant = "secondary", size = "md", className, children
 
 export function ButtonLink({ href, variant = "secondary", children, className }: { href: string; variant?: Variant; children: ReactNode; className?: string }) {
   return (
-    <Link href={href} className={cn("inline-flex h-8 items-center gap-1.5 rounded-md border px-3 text-[13px] transition-colors", VARIANT[variant], className)}>
+    <Link href={href} className={cn("inline-flex h-9 items-center gap-1.5 rounded-lg border px-3.5 text-[13px] transition-colors", VARIANT[variant], className)}>
       {children}
     </Link>
   );
@@ -97,17 +97,17 @@ export function Panel({ title, description, actions, children, className, bodyCl
   id?: string;
 }) {
   return (
-    <section aria-labelledby={title && id ? `${id}-title` : undefined} className={cn("rounded-lg border border-border bg-surface", className)}>
+    <section aria-labelledby={title && id ? `${id}-title` : undefined} className={cn("rounded-xl border border-border bg-surface shadow-[0_1px_1px_rgba(0,0,0,0.05)]", className)}>
       {(title || actions) && (
-        <header className="flex flex-wrap items-start justify-between gap-2 border-b border-border px-4 py-2.5">
+        <header className="flex flex-wrap items-start justify-between gap-3 border-b border-border px-5 py-3.5">
           <div className="min-w-0">
-            {title && <h2 id={id ? `${id}-title` : undefined} className="text-[13px] font-semibold text-fg">{title}</h2>}
-            {description && <p className="mt-0.5 text-xs text-muted">{description}</p>}
+            {title && <h2 id={id ? `${id}-title` : undefined} className="text-sm font-semibold tracking-[-0.01em] text-fg">{title}</h2>}
+            {description && <p className="mt-1 text-[13px] leading-5 text-muted">{description}</p>}
           </div>
           {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
         </header>
       )}
-      <div className={cn("p-4", bodyClassName)}>{children}</div>
+      <div className={cn("p-5", bodyClassName)}>{children}</div>
     </section>
   );
 }
@@ -150,9 +150,9 @@ export function KeyValue({ items, columns = 2 }: { items: [ReactNode, ReactNode]
 
 export function Stat({ label, value, hint, tone, href }: { label: string; value: ReactNode; hint?: ReactNode; tone?: Tone; href?: string }) {
   const body = (
-    <div className="rounded-lg border border-border bg-surface px-4 py-3 transition-colors hover:border-border-strong">
+    <div className="rounded-xl border border-border bg-surface px-4 py-4 transition-colors hover:border-border-strong">
       <div className="text-[11px] uppercase tracking-wide text-subtle">{label}</div>
-      <div className={cn("tabular mt-1 text-2xl font-semibold", tone ? TONE_TEXT[tone] : "text-fg")}>{value}</div>
+      <div className={cn("tabular mt-2 text-[27px] font-semibold leading-none tracking-[-0.04em]", tone ? TONE_TEXT[tone] : "text-fg")}>{value}</div>
       {hint && <div className="mt-0.5 text-xs text-muted">{hint}</div>}
     </div>
   );

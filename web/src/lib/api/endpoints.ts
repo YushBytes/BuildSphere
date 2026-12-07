@@ -25,7 +25,18 @@ export const platform = {
   projectAudit: (projectId: string, signal?: AbortSignal) => request<T.AuditLog[]>(`platform/projects/${projectId}/audit-logs`, { signal }),
   organizationAudit: (orgId: string, signal?: AbortSignal) => request<T.AuditLog[]>(`platform/organizations/${orgId}/audit-logs`, { signal }),
   budgets: (orgId: string, signal?: AbortSignal) => request<T.Budget[]>(`platform/organizations/${orgId}/budgets`, { signal }),
+  putBudget: (orgId: string, body: T.BudgetWrite) => request<T.Budget>(`platform/organizations/${orgId}/budgets`, { method: "PUT", body }),
+  organizationUsage: (orgId: string, signal?: AbortSignal) => request<T.OrganizationUsage>(`platform/organizations/${orgId}/usage`, { signal }),
   usage: (projectId: string, signal?: AbortSignal) => request<T.ProjectUsage>(`${v1(projectId)}/usage`, { signal }),
+  secretProvider: (signal?: AbortSignal) => request<T.SecretProvider>("v1/secrets/provider", { signal }),
+  projectSecrets: (projectId: string, signal?: AbortSignal) => request<{ items: T.ProjectSecret[] }>(`${v1(projectId)}/secrets`, { signal }),
+  createSecret: (projectId: string, body: { name: string; purpose: T.ProjectSecret["purpose"]; value: string; environment_id?: string | null }) =>
+    request<T.ProjectSecret>(`${v1(projectId)}/secrets`, { method: "POST", body }),
+  rotateSecret: (projectId: string, secretId: string, value: string) =>
+    request<T.ProjectSecret>(`${v1(projectId)}/secrets/${secretId}/rotate`, { method: "POST", body: { value } }),
+  revokeSecret: (projectId: string, secretId: string, reason: string) =>
+    request<T.ProjectSecret>(`${v1(projectId)}/secrets/${secretId}/revoke`, { method: "POST", body: { reason } }),
+  deleteSecret: (projectId: string, secretId: string) => request<void>(`${v1(projectId)}/secrets/${secretId}`, { method: "DELETE" }),
 };
 
 export const runs = {
@@ -86,11 +97,14 @@ export const repository = {
   findings: (p: string, id: string, signal?: AbortSignal) => request<Page<T.RepoFinding> & { note?: string }>(`${v1(p)}/repository/analyses/${id}/findings`, { signal }),
   docs: (p: string, id: string, signal?: AbortSignal) => request<T.Json>(`${v1(p)}/repository/analyses/${id}/docs`, { signal }),
   graph: (p: string, id: string, limit = 500, signal?: AbortSignal) => request<T.Graph>(`${v1(p)}/repository/analyses/${id}/graph${query({ limit })}`, { signal }),
+  graphStats: (p: string, id: string, signal?: AbortSignal) => request<T.Json>(`${v1(p)}/repository/analyses/${id}/graph/stats`, { signal }),
   graphNode: (p: string, id: string, nodeId: string, signal?: AbortSignal) =>
     request<{ node: T.GraphNode; neighbors: T.GraphNode[]; edges: T.GraphEdge[]; truncated: boolean }>(
       `${v1(p)}/repository/analyses/${id}/graph/nodes/${encodeURIComponent(nodeId)}`, { signal }),
   graphSearch: (p: string, id: string, q: string, signal?: AbortSignal) =>
     request<T.Json>(`${v1(p)}/repository/analyses/${id}/graph/search${query({ q })}`, { signal }),
+  graphTraverse: (p: string, id: string, params: { start: string; depth?: number; direction?: "out" | "in" | "both"; edge_kinds?: string; max_nodes?: number }, signal?: AbortSignal) =>
+    request<T.GraphTraversal>(`${v1(p)}/repository/analyses/${id}/graph/traverse${query(params)}`, { signal }),
 };
 
 export const agents = {

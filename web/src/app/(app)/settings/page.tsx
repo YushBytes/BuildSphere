@@ -7,9 +7,9 @@ import { CapabilityNotice } from "@/components/delivery/capabilities";
 import { useRole, useSession, useTheme, useWorkspace } from "@/components/providers";
 import { JsonView } from "@/components/ui/code";
 import { DataTable } from "@/components/ui/data";
-import { Field, Input, Select } from "@/components/ui/form";
+import { Checkbox, Field, Input, Select } from "@/components/ui/form";
 import { PageHeader } from "@/components/ui/page";
-import { Badge, Button, Hash, KeyValue, Notice, Panel } from "@/components/ui/primitives";
+import { Badge, Button, Hash, KeyValue, Notice, Panel, Stat } from "@/components/ui/primitives";
 import { EmptyState, QueryState, Unavailable } from "@/components/ui/states";
 import { ApiError } from "@/lib/api/client";
 import { delivery, platform, quality } from "@/lib/api/endpoints";
@@ -103,10 +103,51 @@ function WorkspaceSection() {
 
 function UsageSection() {
   const { current } = useWorkspace();
+  const { isAdmin } = useRole();
+  const client = useQueryClient();
   const budgets = useQuery({ queryKey: ["budgets", current?.organization.id], queryFn: ({ signal }) => platform.budgets(current?.organization.id as string, signal), enabled: Boolean(current) });
+  const usage = useQuery({ queryKey: ["organization-usage", current?.organization.id], queryFn: ({ signal }) => platform.organizationUsage(current?.organization.id as string, signal), enabled: Boolean(current && isAdmin) });
+  const [scopeType, setScopeType] = useState<"organization" | "project" | "member" | "run" | "task">("organization");
+  const [scopeId, setScopeId] = useState("");
+  const [period, setPeriod] = useState<"hour" | "day" | "month" | "total">("month");
+  const [requests, setRequests] = useState("");
+  const [tokens, setTokens] = useState("");
+  const [cost, setCost] = useState("");
+  const [enabled, setEnabled] = useState(true);
+  const projects = useProjects();
+  const members = useQuery({ queryKey: ["members", current?.organization.id], queryFn: ({ signal }) => platform.members(current?.organization.id as string, signal), enabled: Boolean(current && isAdmin && scopeType === "member") });
+  const save = useMutation({
+    mutationFn: () => platform.putBudget(current?.organization.id as string, {
+      scope_type: scopeType,
+      scope_id: scopeType === "organization" ? null : scopeId.trim(),
+      period,
+      limit_requests: requests === "" ? null : Number(requests),
+      limit_tokens: tokens === "" ? null : Number(tokens),
+      limit_cost_micros: cost === "" ? null : Math.round(Number(cost) * 1_000_000),
+      enabled,
+    }),
+    onSuccess: async () => { await Promise.all([client.invalidateQueries({ queryKey: ["budgets", current?.organization.id] }), client.invalidateQueries({ queryKey: ["organization-usage", current?.organization.id] })]); },
+  });
+  const edit = (budget: import("@/lib/api/types").Budget) => {
+    setScopeType(budget.scope_type as typeof scopeType);
+    setScopeId(budget.scope_type === "organization" ? "" : budget.scope_type === "member" ? budget.scope_id.split(":").at(-1) ?? budget.scope_id : budget.scope_id);
+    setPeriod(budget.period as typeof period);
+    setRequests(budget.limit_requests?.toString() ?? "");
+    setTokens(budget.limit_tokens?.toString() ?? "");
+    setCost(budget.limit_cost_micros === null ? "" : (budget.limit_cost_micros / 1_000_000).toString());
+    setEnabled(budget.enabled);
+  };
+  const reset = () => { setScopeType("organization"); setScopeId(""); setPeriod("month"); setRequests(""); setTokens(""); setCost(""); setEnabled(true); save.reset(); };
   return (
-    <Panel title="LLM usage budgets" description="Spending limits enforced by the backend for metered model calls (the LLM provider itself is configured on the server and not exposed here).">
-      <QueryState query={budgets} isEmpty={(d) => d.length === 0} empty={<EmptyState title="No budgets configured" description="With the enforce policy, model calls are refused until a budget exists (owners/admins set budgets through the API)." />} compact>
+    <Panel title="LLM usage and budgets" description="Backend ledger totals and enforceable limits. Cost uses configured model pricing and is an estimate, not a provider invoice.">
+      {isAdmin && usage.data && <div className="mb-5 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+        <Stat label="Provider attempts" value={formatNumber(usage.data.provider_attempts)} hint={`${formatNumber(usage.data.pending_reservations)} pending reservations`} />
+        <Stat label="Tokens" value={formatNumber(usage.data.input_tokens + usage.data.output_tokens)} hint={`${formatNumber(usage.data.input_tokens)} input · ${formatNumber(usage.data.output_tokens)} output`} />
+        <Stat label="Known cost" value={formatCost(usage.data.known_cost_micros)} hint="Pricing estimate" />
+        <Stat label="Unknown cost attempts" value={formatNumber(usage.data.attempts_with_unknown_cost)} hint={`${formatNumber(usage.data.attempts_with_estimated_usage)} with estimated usage`} />
+      </div>}
+      {isAdmin && usage.data && <p className="mb-4 text-xs text-muted">{usage.data.cost_basis}</p>}
+      <QueryState query={budgets} isEmpty={(d) => d.length === 0} empty={<EmptyState title="No budgets configured" description="When the enforce policy is active, model calls are refused until an organization budget exists." />} compact>
         {(b) => (
           <DataTable caption="Budgets" rows={b} rowKey={(x) => x.id}
             columns={[
@@ -116,9 +157,27 @@ function UsageSection() {
               { key: "t", header: "Tokens", cell: (x) => formatNumber(x.limit_tokens), hideBelow: "sm" },
               { key: "c", header: "Cost", cell: (x) => (x.limit_cost_micros === null ? "—" : formatCost(x.limit_cost_micros)), hideBelow: "md" },
               { key: "e", header: "Enabled", cell: (x) => (x.enabled ? "yes" : "no") },
+              ...(isAdmin ? [{ key: "edit", header: "", cell: (x: typeof b[number]) => <Button size="sm" onClick={() => edit(x)}>Edit</Button> }] : []),
             ]} />
         )}
       </QueryState>
+      {isAdmin ? <form className="mt-5 border-t border-border pt-5" onSubmit={(event) => { event.preventDefault(); save.mutate(); }}>
+        <h3 className="mb-3 text-sm font-semibold">Add or update a budget</h3>
+        <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+          <Field label="Scope">{(p) => <Select {...p} value={scopeType} onChange={(e) => { setScopeType(e.target.value as typeof scopeType); setScopeId(""); }}><option value="organization">Organization</option><option value="project">Project</option><option value="member">Member</option><option value="run">Run</option><option value="task">Task</option></Select>}</Field>
+          {scopeType === "project" ? <Field label="Project" required>{(p) => <Select {...p} value={scopeId} onChange={(e) => setScopeId(e.target.value)}><option value="">Select project</option>{(projects.data ?? []).filter((p) => !p.is_archived).map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}</Select>}</Field> : scopeType === "member" ? <Field label="Member" required>{(p) => <Select {...p} value={scopeId} onChange={(e) => setScopeId(e.target.value)}><option value="">Select member</option>{(members.data ?? []).map((m) => <option key={m.user.id} value={m.user.id}>{m.user.name} · {m.role}</option>)}</Select>}</Field> : scopeType !== "organization" ? <Field label={`${scopeType} id`} required>{(p) => <Input {...p} value={scopeId} onChange={(e) => setScopeId(e.target.value)} maxLength={36} />}</Field> : <div className="flex items-end pb-2 text-xs text-muted">Applies to this organization</div>}
+          <Field label="Period">{(p) => <Select {...p} value={period} onChange={(e) => setPeriod(e.target.value as typeof period)}><option value="hour">Hour</option><option value="day">Day</option><option value="month">Month</option><option value="total">Total</option></Select>}</Field>
+          <Field label="Request limit" hint="Leave empty for no limit">{(p) => <Input {...p} type="number" min="0" step="1" value={requests} onChange={(e) => setRequests(e.target.value)} />}</Field>
+          <Field label="Token limit" hint="Leave empty for no limit">{(p) => <Input {...p} type="number" min="0" step="1" value={tokens} onChange={(e) => setTokens(e.target.value)} />}</Field>
+          <Field label="Cost limit (USD)" hint="Converted to integer micro-dollars">{(p) => <Input {...p} type="number" min="0" step="0.000001" value={cost} onChange={(e) => setCost(e.target.value)} />}</Field>
+        </div>
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
+          <Checkbox checked={enabled} onChange={(e) => setEnabled(e.target.checked)} label="Enforce this budget" />
+          <div className="flex gap-2"><Button type="button" onClick={reset}>Clear form</Button><Button type="submit" variant="primary" disabled={save.isPending || (scopeType !== "organization" && !scopeId.trim())}>{save.isPending ? "Saving…" : "Save budget"}</Button></div>
+        </div>
+        {save.isSuccess && <Notice tone="success" className="mt-3">Budget updated by the backend.</Notice>}
+        {save.error && <Notice tone="danger" className="mt-3">{(save.error as ApiError).detail}</Notice>}
+      </form> : <p className="mt-3 text-xs text-muted">Budget changes and organization usage totals are limited to workspace owners and admins.</p>}
     </Panel>
   );
 }

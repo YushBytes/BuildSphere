@@ -5,7 +5,7 @@
  * credentials are used.
  */
 import { expect, type Page, test } from "@playwright/test";
-import { readFileSync } from "node:fs";
+import { mkdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
 const FIXTURES = join(__dirname, "..", "src", "test", "fixtures", "api");
@@ -71,6 +71,12 @@ async function openNav(page: Page) {
   if (await menu.isVisible()) await menu.click();
 }
 
+async function capture(page: Page, name: string) {
+  const directory = join(__dirname, "..", "..", "docs", "frontend-rebuild", "screenshots");
+  mkdirSync(directory, { recursive: true });
+  await page.screenshot({ path: join(directory, `${name}-${test.info().project.name}.png`), fullPage: true });
+}
+
 test("dashboard, projects and project creation", async ({ page }) => {
   const created = { ...project(), id: "22222222-2222-4333-8444-555555555555", name: "New Service" };
   const posted = await api(page, { ...base(), [`POST platform/organizations/${org()}/projects`]: created, [`GET platform/projects/${created.id}`]: created });
@@ -78,6 +84,7 @@ test("dashboard, projects and project creation", async ({ page }) => {
   await expect(page.getByRole("heading", { name: "Dashboard" })).toBeVisible();
   await expect(page.getByText(/Development mode: the identity is an unverified development stub|UNVERIFIED development identity/)).toBeVisible();
   await expect(page.getByRole("link", { name: /^Pending approvals/ })).toBeVisible();
+  await capture(page, "dashboard");
   await openNav(page);
   await page.getByRole("link", { name: "Projects", exact: true }).first().click();
   await expect(page.getByRole("heading", { name: "Projects" })).toBeVisible();
@@ -108,6 +115,7 @@ test("Intelligence workflow: start a brief and review generated artifacts", asyn
   await expect(page.getByText("Book a class")).toBeVisible();
   await page.getByRole("button", { name: /7\. Architecture/ }).click();
   await expect(page.getByText("Components", { exact: true })).toBeVisible();
+  await capture(page, "engineering-brief");
 });
 
 test("Project Intelligence and workflow status", async ({ page }) => {
@@ -128,6 +136,7 @@ test("Project Intelligence and workflow status", async ({ page }) => {
   await expect(page.getByText("Languages (files)")).toBeVisible();
   await page.getByRole("tab", { name: "Architecture" }).click();
   await expect(page.getByText("What static analysis could not determine")).toBeVisible();
+  await capture(page, "repository-analysis");
   await page.goto(`/projects/${P}/workflows/${runDetail.id}`);
   await expect(page.getByText("Event timeline")).toBeVisible();
   await expect(page.getByText("RUN_CREATED")).toBeVisible();
@@ -141,6 +150,40 @@ test("Project X-Ray renders the real graph and its accessible table", async ({ p
   await expect(page.getByRole("group", { name: /Project graph: \d+ nodes/ })).toBeVisible();
   await page.getByRole("tab", { name: /Nodes/ }).click();
   await expect(page.getByRole("table", { name: "Graph nodes" })).toBeVisible();
+  await capture(page, "xray");
+});
+
+test("write-only project secrets can be stored without displaying their value", async ({ page }) => {
+  const secretValue = "DO_NOT_RENDER_SECRET_TEST_VALUE";
+  const created = {
+    id: "33333333-2222-4333-8444-555555555555", reference: "vault://project/secret/1", name: "TEST_TOKEN",
+    purpose: "provider", provider: "vault", project_id: P, environment_id: null, version: 1, state: "active",
+    created_at: "2026-12-07T00:00:00Z", rotated_at: null, revoked_at: null, last_accessed_at: null,
+  };
+  const stored: typeof created[] = [];
+  const posted = await api(page, {
+    ...base(),
+    "GET v1/secrets/provider": { provider: "vault", production_grade: true, configured: true },
+    [`GET ${v1}/secrets`]: () => ({ body: { items: stored } }),
+    [`GET ${v1}/delivery/environments`]: fx("delivery_environments"),
+    [`POST ${v1}/secrets`]: (body: unknown) => {
+      const result = { ...created, name: (body as { name: string }).name };
+      stored.push(result);
+      return { body: result };
+    },
+  });
+  await page.goto(`/projects/${P}/secrets`);
+  await expect(page.getByRole("heading", { name: "Project secrets" })).toBeVisible();
+  await expect(page.getByText("A production grade provider is configured.")).toBeVisible();
+  await capture(page, "project-secrets");
+  await page.getByLabel("Secret name").fill("test_token");
+  await page.getByLabel("Secret value").fill(secretValue);
+  await page.getByRole("checkbox").check();
+  await page.getByRole("button", { name: "Store secret" }).click();
+  await expect(page.getByText("Server confirmed the change")).toBeVisible();
+  await expect(page.getByText("TEST_TOKEN").first()).toBeVisible();
+  await expect(page.getByText(secretValue)).toHaveCount(0);
+  expect(posted.find((item) => item.path.endsWith("/secrets"))?.body).toMatchObject({ name: "TEST_TOKEN", value: secretValue });
 });
 
 test("Quality report and Recovery proposal review", async ({ page }) => {
@@ -165,6 +208,7 @@ test("Quality report and Recovery proposal review", async ({ page }) => {
   await page.getByRole("tab", { name: "Proposal" }).click();
   await expect(page.getByText("Exact changes")).toBeVisible();
   await expect(page.getByText("recomputed and valid")).toBeVisible();
+  await capture(page, "recovery-proposal");
 });
 
 test("Delivery case review, deployment capabilities and honest provider status", async ({ page }) => {
@@ -181,6 +225,7 @@ test("Delivery case review, deployment capabilities and honest provider status",
   });
   await page.goto(`/projects/${P}/delivery/${dc.id}`);
   await expect(page.getByText("The change set is waiting for an owner/admin decision")).toBeVisible();
+  await capture(page, "delivery-review");
   await page.getByRole("button", { name: "Review and approve" }).click();
   const dialog = page.getByRole("dialog");
   await expect(dialog.getByRole("button", { name: "Approve change set" })).toBeDisabled();

@@ -6,9 +6,9 @@ import { useParams, useSearchParams } from "next/navigation";
 import { useMemo, useState } from "react";
 
 import { DataTable, TabPanel, Tabs } from "@/components/ui/data";
-import { Checkbox, Input } from "@/components/ui/form";
+import { Checkbox, Field, Input, Select } from "@/components/ui/form";
 import { PageHeader } from "@/components/ui/page";
-import { Badge, ButtonLink, KeyValue, Notice, Panel } from "@/components/ui/primitives";
+import { Badge, Button, ButtonLink, KeyValue, Notice, Panel } from "@/components/ui/primitives";
 import { EmptyState, LoadingBlock, QueryState } from "@/components/ui/states";
 import { itemsOf } from "@/lib/api/client";
 import { repository } from "@/lib/api/endpoints";
@@ -28,7 +28,11 @@ export default function XRayPage() {
   const [edgeChoice, setEdgeKinds] = useState<Set<string> | null>(null);
   const [text, setText] = useState("");
   const [selected, setSelected] = useState<string | null>(null);
+  const [traverseStart, setTraverseStart] = useState("");
+  const [traverseDepth, setTraverseDepth] = useState("2");
+  const [traverseDirection, setTraverseDirection] = useState<"out" | "in" | "both">("both");
   const [view, setView] = useState("graph");
+  const stats = useQuery({ queryKey: ["graph-stats", projectId, analysisId], queryFn: ({ signal }) => repository.graphStats(projectId, analysisId as string, signal), enabled: Boolean(analysisId) });
   const kinds = useMemo(
     () => kindChoice ?? new Set(Object.keys(graph.data?.statistics.nodes_by_kind ?? {}).filter((k) => !["directory", "repository"].includes(k))),
     [kindChoice, graph.data],
@@ -36,6 +40,11 @@ export default function XRayPage() {
   const edgeKinds = useMemo(() => edgeChoice ?? new Set(Object.keys(graph.data?.statistics.edges_by_kind ?? {}).filter((k) => k !== "CONTAINS")), [edgeChoice, graph.data]);
   const filtered = useMemo(() => (graph.data ? filterGraph(graph.data.nodes, graph.data.edges, { kinds, edgeKinds, search: text }) : { nodes: [], edges: [] }), [graph.data, kinds, edgeKinds, text]);
   const detail = useQuery({ queryKey: ["graph-node", projectId, analysisId, selected], queryFn: ({ signal }) => repository.graphNode(projectId, analysisId as string, selected as string, signal), enabled: Boolean(selected && analysisId) });
+  const traversal = useQuery({
+    queryKey: ["graph-traverse", projectId, analysisId, traverseStart, traverseDepth, traverseDirection],
+    queryFn: ({ signal }) => repository.graphTraverse(projectId, analysisId as string, { start: traverseStart, depth: Number(traverseDepth), direction: traverseDirection, max_nodes: 500 }, signal),
+    enabled: Boolean(traverseStart && analysisId),
+  });
 
   if (analyses.isPending) return <LoadingBlock rows={6} />;
   if (!analysisId) {
@@ -52,6 +61,8 @@ export default function XRayPage() {
     else next.add(value);
     update(next);
   };
+  const shownNodes = traversal.data?.nodes ?? filtered.nodes;
+  const shownEdges = traversal.data?.edges ?? filtered.edges;
   return (
     <div className="space-y-4">
       <PageHeader title="Project X-Ray" description="Every node and relationship comes from the analysis with its evidence (file, line, method). Nothing is added by the interface." />
@@ -81,21 +92,36 @@ export default function XRayPage() {
                   </div>
                 </fieldset>
                 {(g.statistics.truncated as { nodes?: boolean }).nodes && <Notice tone="warning">The graph was truncated by the API; use search to focus.</Notice>}
+                {traversal.data && <Notice tone={traversal.data.truncated ? "warning" : "accent"} title={`Neighbourhood · depth ${traversal.data.depth} · ${traversal.data.direction}`}>
+                  {traversal.data.nodes.length} nodes and {traversal.data.edges.length} returned from the selected start node.
+                  <Button size="sm" className="ml-2" onClick={() => setTraverseStart("")}>Clear exploration</Button>
+                </Notice>}
+                {selected && <div className="space-y-2 border-t border-border pt-3">
+                  <p className="text-xs font-semibold text-fg">Explore relationships</p>
+                  <Field label="Depth">{(p) => <Select {...p} value={traverseDepth} onChange={(event) => setTraverseDepth(event.target.value)}><option value="1">1 hop</option><option value="2">2 hops</option><option value="3">3 hops</option><option value="4">4 hops</option></Select>}</Field>
+                  <Field label="Direction">{(p) => <Select {...p} value={traverseDirection} onChange={(event) => setTraverseDirection(event.target.value as typeof traverseDirection)}><option value="both">Both directions</option><option value="out">Outgoing</option><option value="in">Incoming</option></Select>}</Field>
+                  <Button size="sm" onClick={() => setTraverseStart(selected)} disabled={traversal.isFetching}>{traversal.isFetching ? "Exploring…" : "Explore selected node"}</Button>
+                  {traversal.isError && traverseStart === selected && <p role="alert" className="text-xs text-danger">{traversal.error.message}</p>}
+                </div>}
               </div>
             </Panel>
             <div className="min-w-0">
-              <Tabs label="X-Ray views" value={view} onChange={setView} tabs={[{ id: "graph", label: "Graph" }, { id: "nodes", label: "Nodes", count: filtered.nodes.length }, { id: "edges", label: "Relationships", count: filtered.edges.length }]} />
+              <div className="mb-3 flex flex-wrap items-center gap-2 text-xs text-muted">
+                <span className="font-medium text-fg">API graph statistics</span>
+                {stats.data ? <><Badge>{String(stats.data.nodes ?? "—")} nodes</Badge><Badge>{String(stats.data.edges ?? "—")} relationships</Badge></> : stats.isError ? <span role="status">Statistics unavailable</span> : <span>Loading…</span>}
+              </div>
+              <Tabs label="X-Ray views" value={view} onChange={setView} tabs={[{ id: "graph", label: "Graph" }, { id: "nodes", label: "Nodes", count: shownNodes.length }, { id: "edges", label: "Relationships", count: shownEdges.length }]} />
               <TabPanel id={view}>
-                {view === "graph" && (filtered.nodes.length ? <GraphCanvas nodes={filtered.nodes} edges={filtered.edges} selected={selected} onSelect={setSelected} /> : <EmptyState title="No nodes match the filters" />)}
+                {view === "graph" && (shownNodes.length ? <GraphCanvas nodes={shownNodes} edges={shownEdges} selected={selected} onSelect={setSelected} /> : <EmptyState title="No nodes match the filters" />)}
                 {view === "nodes" && (
-                  <DataTable caption="Graph nodes" rows={filtered.nodes} rowKey={(n) => n.id} pageSize={50}
+                  <DataTable caption="Graph nodes" rows={shownNodes} rowKey={(n) => n.id} pageSize={50}
                     columns={[
                       { key: "name", header: "Name", cell: (n) => <button type="button" className="font-mono text-xs hover:text-accent" onClick={() => setSelected(n.id)}>{n.name}</button> },
                       { key: "kind", header: "Kind", cell: (n) => <Badge>{n.kind}</Badge> },
                       { key: "path", header: "Location", cell: (n) => <span className="font-mono text-xs text-muted">{n.path ?? "—"}{n.line_start ? `:${n.line_start}` : ""}</span>, hideBelow: "sm" },
                     ]} />
                 )}
-                {view === "edges" && <EdgeTable edges={filtered.edges} names={new Map(g.nodes.map((n) => [n.id, n.name]))} />}
+                {view === "edges" && <EdgeTable edges={shownEdges} names={new Map(g.nodes.map((n) => [n.id, n.name]))} />}
               </TabPanel>
             </div>
             <Panel title="Details" description={selected ? undefined : "Select a node in the graph or the table."}>
