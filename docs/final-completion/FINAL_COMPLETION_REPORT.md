@@ -10,7 +10,7 @@ The audited branch was `main`, at `8edef64981c8387ba6cec111826f8ce9636c8696`, ma
 
 ## 3. GitHub CI Findings
 
-The original [Actions run 47761782770](https://github.com/YushBytes/BuildSphere/actions/runs/47761782770), on the known frontend commit, had six successful jobs. Its Python/PostgreSQL/SQLite job failed only in the SQLite suite: 1 failed, 1020 passed, 24 skipped. `test_per_user_limits_answer_429_with_retry_after` crossed a real UTC minute boundary while issuing requests. The fixed-window limiter correctly started a new window; the test was nondeterministic. Its limiter clock is now frozen for that test, and the original count and response assertions are unchanged. The existing explicit window rollover test remains in place. Focused local verification: 2 passed. Follow-up CI status is pending until pushed and completed.
+The original [Actions run 47761782770](https://github.com/YushBytes/BuildSphere/actions/runs/47761782770), on the known frontend commit, had six successful jobs. Its Python/PostgreSQL/SQLite job failed only in the SQLite suite: 1 failed, 1020 passed, 24 skipped. `test_per_user_limits_answer_429_with_retry_after` crossed a real UTC minute boundary while issuing requests. The fixed-window limiter correctly started a new window; the test was nondeterministic. Its limiter clock is now frozen for that test, and the original count and response assertions are unchanged. The existing explicit window rollover test remains in place. Focused local verification: 2 passed. Follow-up [Actions run 47766326490](https://github.com/YushBytes/BuildSphere/actions/runs/47766326490), on commit `9b060739c9014f9cb18d2eca8081535eb25aebc9`, passed all seven jobs on its latest attempt; its first Python-job attempt was cancelled during SQLite and then rerun successfully.
 
 ## 4. Systems Completed
 
@@ -49,7 +49,7 @@ SQLAlchemy/Alembic, PostgreSQL and SQLite coverage, migration round-trip, backup
 - Full local suite command: `.venv312\\Scripts\\python.exe -m pytest tests --ignore=tests/test_parser.py -q`.
 - Full local result: **1,031 passed, 25 skipped, 3 failed** in 945.17 seconds. All three failures were link-creation tests that require hard-link, symlink, or junction privileges unavailable in this Windows sandbox (`WinError 5`). The affected cases are `tests/recovery/test_units.py::test_harness_refuses_symlink_and_hardlink_escapes` and two directory-link cases in `tests/test_path_containment.py`. Do not interpret this local sandbox limitation as a pass; rely on the subsequent Linux CI run to verify them.
 - On the original Actions run, frontend, Docker/live-browser integration, cross-system integration/security, real gVisor sandbox, operations/Bench, and quality jobs passed. The combined Python job passed PostgreSQL and had the SQLite test-race failure described above.
-- The new Actions run must complete before this report can claim the full CI acceptance criteria.
+- Follow-up Actions run 47766326490 passed all seven jobs on its latest attempt, including PostgreSQL and SQLite.
 
 ## 10. BuildSphere Bench Results
 
@@ -84,11 +84,11 @@ In addition to external blockers, private repository analysis and deeper non-Pyt
 
 ## 16. Git Commits and Push Status
 
-The original frontend commit `8edef64981c8387ba6cec111826f8ce9636c8696` was already on `origin/main`. This report must be updated with the final commit SHA and push verification after the authorized commit is made. User-preserved files are excluded from staging.
+The frontend commit `8edef64981c8387ba6cec111826f8ce9636c8696` was already on `origin/main`. Commit `9b060739c9014f9cb18d2eca8081535eb25aebc9` (`fix(security): stabilize rate limit regression coverage`) was pushed to `main` and verified by Actions run 47766326490. This report-only follow-up commit records that outcome. User-preserved files are excluded from staging.
 
 ## 17. Final GitHub Actions Results
 
-The original run result and diagnosis are documented in [CI failure analysis](CI_FAILURE_ANALYSIS.md). A follow-up run on the fix is required. Update this section with the new run URL, exact commit, per-job outcome and any further corrections before asserting CI is green.
+The original run and diagnosis are documented in [CI failure analysis](CI_FAILURE_ANALYSIS.md). Follow-up run [47766326490](https://github.com/YushBytes/BuildSphere/actions/runs/47766326490), commit `9b060739c9014f9cb18d2eca8081535eb25aebc9`, passed all seven jobs on its latest attempt: quality, frontend, Python/PostgreSQL/SQLite, cross-system integration/security, Bench/operations, real gVisor sandbox, and Docker/live-browser integration. The first attempt's Python job was cancelled during SQLite and succeeded when rerun.
 
 ## 18. Deployment Readiness Verdict
 
