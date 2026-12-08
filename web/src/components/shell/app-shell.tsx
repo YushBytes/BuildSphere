@@ -127,7 +127,7 @@ function Sidebar({ collapsed, mobileOpen, onCloseMobile, onToggle }: { collapsed
   const pathname = usePathname();
   const [mode, setMode] = usePreference("bs.experience");
   const professional = mode === "professional";
-  const primaryTools = ["intelligence", "repository", "xray", "quality", "recovery", "workflows"];
+  const primaryTools = ["intelligence", "repository", "xray", "code", "quality", "recovery", "workflows"];
   const tools = professional ? PROJECT_NAV : PROJECT_NAV.filter(item => primaryTools.includes(item.projectPath ?? "") || pathname.split("/")[3] === item.projectPath);
   const projectId = useProjectContext();
   const project = useQuery({ queryKey: ["project", projectId], queryFn: ({ signal }) => platform.project(projectId as string, signal), enabled: Boolean(projectId) });

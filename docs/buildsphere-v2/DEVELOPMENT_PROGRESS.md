@@ -12,6 +12,10 @@ Project X-Ray already reads analysis-scoped nodes, edges, statistics, detail and
 
 ## Resume point
 
+Current continuation adds /projects/{id}/code with paginated path-prefix browsing, bounded file tabs, symbol-to-line navigation, X-Ray links and shared contextual Copilot. Source retrieval now uses one shared service for both browser previews and AI grounding. Only verified, bounded, credential-screened excerpts are sent to the provider. The excerpt hash and line are recorded in conversation metadata while source text stays out of saved turn context.
+
+Local verification passed typecheck, lint, production build and two desktop/mobile code workspace checks. The source-grounding regression passes through archive import, analysis, selected symbol lookup and the metered recording provider. The existing source/API tests passed before that regression was added. Full acceptance for Phase 7 still needs syntax highlighting, diff exploration and visual refinement. Phase 4 still needs asynchronous requests, streaming, cancellation and approved action tools.
+
 The next milestone adds the goal-first home, persisted Guided/Professional navigation preference, shared project Copilot and bounded source previews from repository files and X-Ray selection. The operational dashboard moves to /overview. Copilot history is private to each person and project. Requests use unique identifiers to prevent duplicate provider calls and the existing budget ledger. The provider must be configured. Context currently covers project status, latest workflow and quality gate, plus selected analysis/node metadata.
 
 Verification for these changes passed 17 Python API tests, 76 frontend tests, lint, strict checks on changed Python files, mypy, typecheck, production build and four desktop/mobile browser checks for home/project creation and X-Ray. Provider transport in the Copilot test is an isolated recording provider. Live AI, streaming, action tools, full source-grounded answers and the remaining X-Ray modes still require work.

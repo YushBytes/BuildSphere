@@ -148,6 +148,7 @@ export default function XRayPage() {
                         ["Support", String(d.node.attrs.support ?? "—")],
                       ]} />
                       {activeAnalysis && d.node.path && <div>
+                        <ButtonLink href={`/projects/${projectId}/code?${new URLSearchParams({ analysis: analysisId as string, file: d.node.path })}`}>Open code workspace</ButtonLink>
                         <Button size="sm" aria-expanded={sourceNode === selected} onClick={() => setSourceNode(sourceNode === selected ? null : selected)}>
                           {sourceNode === selected ? "Close source" : "Open source"}
                         </Button>

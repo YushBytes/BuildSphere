@@ -5,6 +5,7 @@ fencing, tenant isolation and the repository_analyst agent (fake provider, meter
 
 import json
 import os
+from uuid import uuid4
 
 import pytest
 from sqlalchemy import select
@@ -139,6 +140,45 @@ def test_archive_import_runs_the_full_pipeline_through_boom(client, analyzed, pr
     ]
     assert events[0] == "RUN_CREATED" and events[-1] == "RUN_COMPLETED"
     assert db.query(UsageLedgerEntry).count() == 0  # deterministic analysis makes no LLM calls
+
+
+def test_copilot_uses_verified_source_for_selected_symbol(client, analyzed, project, user, monkeypatch):
+    from src.intelligence import copilot
+    from src.llm import LLMClient, LLMResponse
+
+    prompts = []
+
+    class RecordingClient(LLMClient):
+        provider_name = "recording"
+        model_name = "contract-test"
+
+        def generate(self, prompt):
+            return "The selected function is explained using its cited source."
+
+        def complete(self, request):
+            prompts.append(json.loads(request.prompt))
+            return LLMResponse(text=self.generate(request.prompt), provider=self.provider_name, model=self.model_name)
+
+    monkeypatch.setattr(copilot, "get_provider", RecordingClient)
+    graph_url = f"{_base(project)}/analyses/{analyzed['analysis_id']}/graph"
+    nodes = client.get(graph_url, headers=auth(user.id)).json()["nodes"]
+    target = next(n for n in nodes if n["kind"] == "function" and n["name"] == "index")
+    response = client.post(
+        f"/v1/projects/{project.id}/copilot/turns",
+        headers=auth(user.id),
+        json={
+            "request_id": str(uuid4()),
+            "question": "Explain this function.",
+            "analysis_id": analyzed["analysis_id"],
+            "node_id": target["id"],
+        },
+    )
+    assert response.status_code == 200, response.text
+    assert prompts[0]["source_excerpt"]["path"] == target["path"]
+    assert prompts[0]["source_excerpt"]["start_line"] == target["line_start"]
+    assert prompts[0]["source_excerpt"]["lines"]
+    assert "source_excerpt" not in response.json()["context"]
+    assert response.json()["context"]["source_sha256"] == prompts[0]["source_excerpt"]["sha256"]
 
 
 def test_graph_api_filters_searches_and_traverses(client, analyzed, project, user):

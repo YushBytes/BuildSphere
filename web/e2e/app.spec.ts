@@ -167,6 +167,30 @@ test("Project X-Ray renders the real graph and its accessible table", async ({ p
   await page.screenshot({ path: join(screenshotDir, `xray-nodes-${test.info().project.name}.png`), fullPage: true });
 });
 
+test("code workspace opens immutable source and symbol locations", async ({ page }) => {
+  const analyses = fx("repo_analyses");
+  const analysis = analyses.items[0];
+  const graph = fx("graph");
+  const file = graph.nodes.find((node: {kind: string; path: string}) => node.kind === "file" && node.path === "README.md");
+  await api(page, {
+    ...base(),
+    [`GET ${v1}/repository/analyses`]: analyses,
+    [`GET ${v1}/repository/analyses/${analysis.id}/graph`]: graph,
+    [`GET ${v1}/repository/snapshots/${analysis.snapshot_id}/files`]: {
+      items: [{path: file.path, content_status: "stored"}], total: 1, limit: 50, offset: 0,
+    },
+    [`GET ${v1}/repository/snapshots/${analysis.snapshot_id}/source`]: {
+      path: file.path, sha256: "a".repeat(64), language: "markdown",
+      start_line: 1, total_lines: 1, lines: ["# Isolated source-view contract fixture"],
+    },
+    [`GET ${v1}/copilot/turns`]: [],
+  });
+  await page.goto(`/projects/${P}/code`);
+  await page.getByRole("button", { name: "README.md", exact: true }).click();
+  await expect(page.getByLabel("Source of README.md")).toContainText("Isolated source-view contract fixture");
+  await expect(page.getByRole("link", {name: "Explore dependencies"}).first()).toHaveAttribute("href", /xray\?analysis=/);
+});
+
 test("write-only project secrets can be stored without displaying their value", async ({ page }) => {
   const secretValue = "DO_NOT_RENDER_SECRET_TEST_VALUE";
   const created = {

@@ -98,7 +98,7 @@ export const repository = {
   source: (p: string, id: string, path: string, startLine: number, signal?: AbortSignal) =>
     request<{ path: string; sha256: string; language: string; start_line: number; total_lines: number; lines: string[] }>(
       `${v1(p)}/repository/snapshots/${id}/source${query({ path, start_line: startLine })}`, { signal }),
-  files: (p: string, id: string, params: { language?: string; limit?: number; offset?: number } = {}, signal?: AbortSignal) =>
+  files: (p: string, id: string, params: { language?: string; path_prefix?: string; limit?: number; offset?: number } = {}, signal?: AbortSignal) =>
     request<Page<T.SnapshotFile>>(`${v1(p)}/repository/snapshots/${id}/files${query(params)}`, { signal }),
   analyses: (p: string, signal?: AbortSignal) => request<Page<T.Analysis> | T.Analysis[]>(`${v1(p)}/repository/analyses`, { signal }),
   analysis: (p: string, id: string, signal?: AbortSignal) => request<T.Analysis>(`${v1(p)}/repository/analyses/${id}`, { signal }),
