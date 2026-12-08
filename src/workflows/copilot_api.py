@@ -12,20 +12,17 @@ from sqlalchemy.orm import Session
 
 from src.auth import require_api_key
 from src.boom.engine.models import WorkflowRun
-from src.llm import LLMRequest, get_provider
+from src.intelligence.models import CopilotTurn
+from src.intelligence.service import project_assistance_client
+from src.llm import LLMRequest
 from src.llm.errors import LLMError
-from src.llm.metering import MeteredLLMClient
 from src.platform.api.deps import get_authorized_project, get_db
-from src.platform.database import get_session_factory
 from src.platform.models import Project, User
 from src.platform.services.auth import get_current_user
-from src.platform.usage.service import LedgerMeter, UsageScope
 from src.project_intel.models import GraphNode, ProjectAnalysis
 from src.project_intel.source import SourceUnavailable, excerpt
 from src.quality.models import QualityRun
 from src.quality.secrets import redact
-
-from .models import CopilotTurn
 
 router = APIRouter(prefix="/v1/projects/{project_id}/copilot", dependencies=[Depends(require_api_key)])
 
@@ -125,8 +122,8 @@ def ask(
         ):
             raise HTTPException(409, "Request identifier is unavailable.")
         return saved
-    provider = get_provider()
-    if provider.provider_name == "fake":
+    client = project_assistance_client(project, user)
+    if client.provider_name == "fake":
         raise HTTPException(503, "Configure a live AI provider to ask Copilot.")
     turn = CopilotTurn(
         id=str(payload.request_id),
@@ -134,7 +131,7 @@ def ask(
         user_id=user.id,
         question=question,
         status="pending",
-        provider=provider.provider_name,
+        provider=client.provider_name,
         context=context,
     )
     db.add(turn)
@@ -150,7 +147,6 @@ def ask(
         ):
             raise HTTPException(409, "Request identifier is unavailable.") from None
         return saved
-    meter = LedgerMeter(get_session_factory(), UsageScope(project.organization_id, project.id, user.id))
     prompt = json.dumps(
         {
             "context": context,
@@ -160,7 +156,7 @@ def ask(
         }
     )
     try:
-        result = MeteredLLMClient(provider, meter).complete(
+        result = client.complete(
             LLMRequest(
                 prompt=prompt,
                 max_output_tokens=1000,

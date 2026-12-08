@@ -14,7 +14,7 @@ from typing import Any, Literal
 from fastapi import APIRouter, Depends, Header, Query, Request, Response
 from fastapi.responses import JSONResponse, PlainTextResponse
 from pydantic import BaseModel, ConfigDict, Field
-from sqlalchemy import func, select
+from sqlalchemy import case, func, literal, select, union_all
 from sqlalchemy.orm import Session
 
 from src.auth import require_api_key
@@ -373,6 +373,61 @@ def snapshot_analyses(
 
 
 # ── Analyses and reports ────────────────────────────────────────────────────
+
+
+@router.get("/comparison")
+def compare_snapshots(
+    baseline: str = Query(min_length=36, max_length=36),
+    candidate: str = Query(min_length=36, max_length=36),
+    limit: int = Query(50, ge=1, le=200),
+    offset: int = Query(0, ge=0),
+    project: Project = Depends(get_authorized_project),
+    db: Session = Depends(get_db),
+):
+    before = _snapshot(db, project, baseline)
+    after = _snapshot(db, project, candidate)
+    old = select(SnapshotFile).where(SnapshotFile.snapshot_id == before.id).subquery()
+    new = select(SnapshotFile).where(SnapshotFile.snapshot_id == after.id).subquery()
+    changed = (
+        old.c.sha256.is_distinct_from(new.c.sha256)
+        | (old.c.content_status.is_distinct_from(new.c.content_status))
+        | old.c.size_bytes.is_distinct_from(new.c.size_bytes)
+    )
+    updates = (
+        select(
+            new.c.path.label("path"),
+            case((old.c.id.is_(None), "added"), else_="modified").label("change"),
+            old.c.sha256.label("before_sha256"),
+            new.c.sha256.label("after_sha256"),
+        )
+        .select_from(new.outerjoin(old, new.c.path == old.c.path))
+        .where(old.c.id.is_(None) | changed)
+    )
+    removals = (
+        select(
+            old.c.path,
+            literal("removed").label("change"),
+            old.c.sha256.label("before_sha256"),
+            new.c.sha256.label("after_sha256"),
+        )
+        .select_from(old.outerjoin(new, old.c.path == new.c.path))
+        .where(new.c.id.is_(None))
+    )
+    changes = union_all(updates, removals).subquery()
+    counts = {
+        kind: count for kind, count in db.execute(select(changes.c.change, func.count()).group_by(changes.c.change))
+    }
+    rows = db.execute(select(changes).order_by(changes.c.path).limit(limit).offset(offset)).mappings().all()
+    return {
+        "baseline": before.id,
+        "candidate": after.id,
+        "items": [dict(row) for row in rows],
+        "counts": counts,
+        "total": sum(counts.values()),
+        "limit": limit,
+        "offset": offset,
+        "note": "Inventory comparison. Excluded content has no hash and cannot be compared byte for byte.",
+    }
 
 
 def _analysis(db: Session, project: Project, analysis_id: str) -> ProjectAnalysis:

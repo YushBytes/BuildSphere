@@ -167,6 +167,24 @@ test("Project X-Ray renders the real graph and its accessible table", async ({ p
   await page.screenshot({ path: join(screenshotDir, `xray-nodes-${test.info().project.name}.png`), fullPage: true });
 });
 
+test("snapshot comparison uses the selected immutable revisions", async ({ page }) => {
+  const analyses = fx("repo_analyses");
+  const analysis = analyses.items[0];
+  const snapshot = fx("repo_snapshot");
+  await api(page, {
+    ...base(),
+    [`GET ${v1}/repository/analyses`]: analyses,
+    [`GET ${v1}/repository/analyses/${analysis.id}/graph`]: fx("graph"),
+    [`GET ${v1}/repository/snapshots`]: {items:[snapshot],total:1,limit:50,offset:0},
+    [`GET ${v1}/repository/comparison`]: {items:[],counts:{},total:0,limit:50,offset:0,note:"Inventory comparison of the same snapshot."},
+  });
+  await page.goto(`/projects/${P}/xray`);
+  await page.getByText("Compare repository snapshots", {exact:true}).click();
+  await page.getByRole("combobox", {name: "Before", exact:true}).selectOption(snapshot.id);
+  await page.getByRole("combobox", {name: "After", exact:true}).selectOption(snapshot.id);
+  await expect(page.getByText("Inventory comparison of the same snapshot.")).toBeVisible();
+});
+
 test("code workspace opens immutable source and symbol locations", async ({ page }) => {
   const analyses = fx("repo_analyses");
   const analysis = analyses.items[0];

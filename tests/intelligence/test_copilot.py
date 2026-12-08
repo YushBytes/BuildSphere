@@ -2,7 +2,7 @@
 
 from uuid import uuid4
 
-from src.intelligence import copilot
+from src.intelligence import service
 from src.llm import LLMClient
 from src.platform.models import MembershipRole
 from src.platform.repositories import organizations
@@ -20,7 +20,7 @@ def test_personal_project_history_and_request_replay(client, project, user, othe
             prompts.append(prompt)
             return "An answer from the isolated recording transport."
 
-    monkeypatch.setattr(copilot, "get_provider", RecordingClient)
+    monkeypatch.setattr(service, "get_provider", RecordingClient)
     path = f"/v1/projects/{project.id}/copilot/turns"
     body = {"request_id": str(uuid4()), "question": "What is the project status?"}
     assert client.get(path, headers=auth(other_user.id)).status_code == 403

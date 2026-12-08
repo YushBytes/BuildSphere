@@ -15,6 +15,7 @@ import { repository } from "@/lib/api/endpoints";
 import type { GraphEdge } from "@/lib/api/types";
 import { filterGraph } from "@/lib/graph-layout";
 import { SourcePreview } from "@/components/xray/source-preview";
+import { SnapshotComparison } from "@/components/xray/snapshot-comparison";
 
 const GraphCanvas = dynamic(() => import("@/components/xray/graph-canvas"), { ssr: false, loading: () => <LoadingBlock rows={8} label="Loading graph view" /> });
 const CodeCity = dynamic(() => import("@/components/xray/code-city"), { ssr: false, loading: () => <LoadingBlock rows={8} label="Loading code city" /> });
@@ -77,6 +78,10 @@ export default function XRayPage() {
   return (
     <div className="space-y-4">
       <PageHeader title="Project X-Ray" description="Every node and relationship comes from the analysis with its evidence (file, line, method). Nothing is added by the interface." />
+      <details className="rounded-xl border border-border p-4">
+        <summary className="cursor-pointer text-sm font-medium">Compare repository snapshots</summary>
+        <div className="mt-4"><SnapshotComparison projectId={projectId}/></div>
+      </details>
       <QueryState query={graph}>
         {(g) => (
           <div className="grid gap-4 xl:grid-cols-[260px_1fr_320px]">

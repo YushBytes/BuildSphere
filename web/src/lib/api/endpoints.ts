@@ -87,6 +87,9 @@ export const intelligence = {
 };
 
 export const repository = {
+  compare: (p: string, baseline: string, candidate: string, offset: number, signal?: AbortSignal) =>
+    request<Page<{path: string; change: "added" | "modified" | "removed"; before_sha256: string | null; after_sha256: string | null}> & {counts: Record<string,number>; note: string}>(
+      `${v1(p)}/repository/comparison${query({baseline,candidate,offset,limit:50})}`, {signal}),
   imports: (p: string, signal?: AbortSignal) => request<Page<T.ImportRun> | T.ImportRun[]>(`${v1(p)}/repository/imports`, { signal }),
   importRun: (p: string, runId: string, signal?: AbortSignal) => request<T.ImportRun>(`${v1(p)}/repository/imports/${runId}`, { signal }),
   importGithub: (p: string, body: { repository_url: string; ref?: string | null }) =>

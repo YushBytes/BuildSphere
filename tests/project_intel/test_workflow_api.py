@@ -143,7 +143,7 @@ def test_archive_import_runs_the_full_pipeline_through_boom(client, analyzed, pr
 
 
 def test_copilot_uses_verified_source_for_selected_symbol(client, analyzed, project, user, monkeypatch):
-    from src.intelligence import copilot
+    from src.intelligence import service
     from src.llm import LLMClient, LLMResponse
 
     prompts = []
@@ -159,7 +159,7 @@ def test_copilot_uses_verified_source_for_selected_symbol(client, analyzed, proj
             prompts.append(json.loads(request.prompt))
             return LLMResponse(text=self.generate(request.prompt), provider=self.provider_name, model=self.model_name)
 
-    monkeypatch.setattr(copilot, "get_provider", RecordingClient)
+    monkeypatch.setattr(service, "get_provider", RecordingClient)
     graph_url = f"{_base(project)}/analyses/{analyzed['analysis_id']}/graph"
     nodes = client.get(graph_url, headers=auth(user.id)).json()["nodes"]
     target = next(n for n in nodes if n["kind"] == "function" and n["name"] == "index")
@@ -186,6 +186,12 @@ def test_graph_api_filters_searches_and_traverses(client, analyzed, project, use
     full = client.get(base, headers=auth(user.id)).json()
     assert full["schema"] == "buildsphere.project-xray/1" and full["total_nodes"] == len(full["nodes"])
     ids = {n["id"] for n in full["nodes"]}
+    comparison = client.get(
+        f"{_base(project)}/comparison",
+        params={"baseline": analyzed["snapshot_id"], "candidate": analyzed["snapshot_id"]},
+        headers=auth(user.id),
+    )
+    assert comparison.status_code == 200 and comparison.json()["total"] == 0
     assert all(e["source"] in ids and e["target"] in ids for e in full["edges"])
     tables = client.get(f"{base}?node_kinds=table&edge_kinds=REFERENCES", headers=auth(user.id)).json()
     assert {n["name"] for n in tables["nodes"]} == {"customers", "orders", "invoices"}
@@ -224,6 +230,19 @@ def test_reimporting_identical_content_reuses_the_snapshot_and_cached_analysis(c
     assert third["snapshot_id"] != analyzed["snapshot_id"]
     old = client.get(f"{_base(project)}/snapshots/{analyzed['snapshot_id']}", headers=auth(user.id)).json()
     assert old["file_count"] == 24  # previous snapshot unchanged
+    comparison = client.get(
+        f"{_base(project)}/comparison",
+        params={"baseline": analyzed["snapshot_id"], "candidate": third["snapshot_id"]},
+        headers=auth(user.id),
+    ).json()
+    assert comparison["counts"] == {"added": 1}
+    assert comparison["items"][0]["path"] == "app/new.py"
+    reverse = client.get(
+        f"{_base(project)}/comparison",
+        params={"baseline": third["snapshot_id"], "candidate": analyzed["snapshot_id"]},
+        headers=auth(user.id),
+    ).json()
+    assert reverse["counts"] == {"removed": 1}
 
 
 def test_github_import_records_the_commit_sha(client, wired, project, user):
@@ -336,6 +355,7 @@ def test_everything_is_tenant_isolated(client, analyzed, project, user, other_us
         f"/snapshots/{s}",
         f"/snapshots/{s}/files",
         f"/snapshots/{s}/source?path=README.md",
+        f"/comparison?baseline={s}&candidate={s}",
         f"/snapshots/{s}/analyses",
         "/analyses",
         f"/analyses/{a}",

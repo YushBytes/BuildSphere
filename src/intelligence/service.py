@@ -869,6 +869,15 @@ class ProjectSnapshotSource:
         return row is not None and self._svc.snapshot_is_current(self._project, row)
 
 
+def project_assistance_client(project: Project, actor: User) -> MeteredLLMClient:
+    """Use the same metered provider boundary for interactive project assistance."""
+    return MeteredLLMClient(
+        get_provider(),
+        _ledger_meter(project, actor),
+        retry_policy=RetryPolicy(max_attempts=get_settings().llm_max_attempts),
+    )
+
+
 def _ledger_meter(project: Project, actor: User | None) -> UsageMeter:
     from src.platform.database import get_session_factory
     from src.platform.usage.service import LedgerMeter, UsageScope

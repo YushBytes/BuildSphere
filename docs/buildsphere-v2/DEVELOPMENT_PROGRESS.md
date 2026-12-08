@@ -12,6 +12,10 @@ Project X-Ray already reads analysis-scoped nodes, edges, statistics, detail and
 
 ## Resume point
 
+Snapshot comparison now uses project-authorized snapshots, database joins, aggregate change counts and paginated rows. X-Ray offers before/after selectors and side-by-side source previews. Targeted tests passed for identical snapshots, added/removed files and foreign-project denial. Desktop and mobile comparison checks passed after correcting the test locator to use the controls' accessible roles.
+
+CI on 553fa32 found two architectural regressions. The Copilot API now lives in the workflow integration layer and obtains a metered client through IntelligenceService's designated provider boundary. The unchanged architectural guards and the relevant Intelligence tests pass locally (44 tests). A full local Python suite is in progress and must be collected before claiming verification. These fixes preserve the original test expectations.
+
 Current continuation adds /projects/{id}/code with paginated path-prefix browsing, bounded file tabs, symbol-to-line navigation, X-Ray links and shared contextual Copilot. Source retrieval now uses one shared service for both browser previews and AI grounding. Only verified, bounded, credential-screened excerpts are sent to the provider. The excerpt hash and line are recorded in conversation metadata while source text stays out of saved turn context.
 
 Local verification passed typecheck, lint, production build and two desktop/mobile code workspace checks. The source-grounding regression passes through archive import, analysis, selected symbol lookup and the metered recording provider. The existing source/API tests passed before that regression was added. Full acceptance for Phase 7 still needs syntax highlighting, diff exploration and visual refinement. Phase 4 still needs asynchronous requests, streaming, cancellation and approved action tools.
@@ -28,17 +32,17 @@ Reconcile the [existing feature-to-API inventory](../frontend-rebuild/FEATURE_AP
 
 | Phase | Outcome | Status |
 | --- | --- | --- |
-| 2 | Frontend shell and design system | NOT STARTED |
-| 3 | AI-first home and onboarding | NOT STARTED |
-| 4 | Context-aware Copilot | NOT STARTED |
+| 2 | Frontend shell and design system | IN PROGRESS |
+| 3 | AI-first home and onboarding | IN PROGRESS |
+| 4 | Context-aware Copilot | IN PROGRESS |
 | 5 | Guided lifecycle | NOT STARTED |
-| 6 | Six 3D X-Ray modes | NOT STARTED |
-| 7 | Interactive code workspace | NOT STARTED |
+| 6 | Six 3D X-Ray modes | IN PROGRESS |
+| 7 | Interactive code workspace | IN PROGRESS |
 | 8 | Project learning | NOT STARTED |
 | 9 | Agent execution views | NOT STARTED |
 | 10 | Quality, recovery and health | NOT STARTED |
-| 11 | End-to-end backend integration | NOT STARTED |
-| 12 | Performance, security and journey tests | NOT STARTED |
+| 11 | End-to-end backend integration | IN PROGRESS |
+| 12 | Performance, security and journey tests | IN PROGRESS |
 | 13 | Local review, final CI and pull request | NOT STARTED |
 
 ## Local files
