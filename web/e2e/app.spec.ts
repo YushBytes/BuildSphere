@@ -148,9 +148,21 @@ test("Project X-Ray renders the real graph and its accessible table", async ({ p
   await api(page, { ...base(), [`GET ${v1}/repository/analyses`]: analyses, [`GET ${v1}/repository/analyses/${a.id}/graph`]: fx("graph") });
   await page.goto(`/projects/${P}/xray`);
   await expect(page.getByRole("group", { name: /Project graph: \d+ nodes/ })).toBeVisible();
+  await page.getByRole("tab", { name: "3D Code City" }).click();
+  const city = page.getByRole("region", { name: "3D code city" });
+  await expect(city).toBeVisible();
+  const screenshotDir = join(__dirname, "..", "..", "docs", "buildsphere-v2", "screenshots");
+  mkdirSync(screenshotDir, { recursive: true });
+  await city.screenshot({ path: join(screenshotDir, `code-city-${test.info().project.name}.png`) });
+  const building = city.getByRole("button", { name: "README.md", exact: true });
+  await building.focus();
+  await building.press("Enter");
+  await expect(building).toHaveAttribute("aria-pressed", "true");
+  await city.getByRole("button", { name: "Rotate", exact: true }).click();
+  await city.getByRole("button", { name: "Reset view" }).click();
   await page.getByRole("tab", { name: /Nodes/ }).click();
   await expect(page.getByRole("table", { name: "Graph nodes" })).toBeVisible();
-  await capture(page, "xray");
+  await page.screenshot({ path: join(screenshotDir, `xray-nodes-${test.info().project.name}.png`), fullPage: true });
 });
 
 test("write-only project secrets can be stored without displaying their value", async ({ page }) => {

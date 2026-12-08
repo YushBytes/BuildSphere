@@ -9,13 +9,14 @@ import { DataTable, TabPanel, Tabs } from "@/components/ui/data";
 import { Checkbox, Field, Input, Select } from "@/components/ui/form";
 import { PageHeader } from "@/components/ui/page";
 import { Badge, Button, ButtonLink, KeyValue, Notice, Panel } from "@/components/ui/primitives";
-import { EmptyState, LoadingBlock, QueryState } from "@/components/ui/states";
+import { EmptyState, ErrorState, LoadingBlock, QueryState } from "@/components/ui/states";
 import { itemsOf } from "@/lib/api/client";
 import { repository } from "@/lib/api/endpoints";
 import type { GraphEdge } from "@/lib/api/types";
 import { filterGraph } from "@/lib/graph-layout";
 
 const GraphCanvas = dynamic(() => import("@/components/xray/graph-canvas"), { ssr: false, loading: () => <LoadingBlock rows={8} label="Loading graph view" /> });
+const CodeCity = dynamic(() => import("@/components/xray/code-city"), { ssr: false, loading: () => <LoadingBlock rows={8} label="Loading code city" /> });
 
 export default function XRayPage() {
   const { projectId } = useParams<{ projectId: string }>();
@@ -46,7 +47,8 @@ export default function XRayPage() {
     enabled: Boolean(traverseStart && analysisId),
   });
 
-  if (analyses.isPending) return <LoadingBlock rows={6} />;
+  if (!analysisId && analyses.isPending) return <LoadingBlock rows={6} />;
+  if (!analysisId && analyses.isError) return <ErrorState error={analyses.error} onRetry={() => void analyses.refetch()} />;
   if (!analysisId) {
     return (
       <div className="space-y-4">
@@ -110,8 +112,9 @@ export default function XRayPage() {
                 <span className="font-medium text-fg">API graph statistics</span>
                 {stats.data ? <><Badge>{String(stats.data.nodes ?? "—")} nodes</Badge><Badge>{String(stats.data.edges ?? "—")} relationships</Badge></> : stats.isError ? <span role="status">Statistics unavailable</span> : <span>Loading…</span>}
               </div>
-              <Tabs label="X-Ray views" value={view} onChange={setView} tabs={[{ id: "graph", label: "Graph" }, { id: "nodes", label: "Nodes", count: shownNodes.length }, { id: "edges", label: "Relationships", count: shownEdges.length }]} />
+              <Tabs label="X-Ray views" value={view} onChange={setView} tabs={[{ id: "graph", label: "Graph" }, { id: "city", label: "3D Code City" }, { id: "nodes", label: "Nodes", count: shownNodes.length }, { id: "edges", label: "Relationships", count: shownEdges.length }]} />
               <TabPanel id={view}>
+                {view === "city" && <CodeCity nodes={shownNodes} selected={selected} onSelect={setSelected} />}
                 {view === "graph" && (shownNodes.length ? <GraphCanvas nodes={shownNodes} edges={shownEdges} selected={selected} onSelect={setSelected} /> : <EmptyState title="No nodes match the filters" />)}
                 {view === "nodes" && (
                   <DataTable caption="Graph nodes" rows={shownNodes} rowKey={(n) => n.id} pageSize={50}

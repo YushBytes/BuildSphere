@@ -73,6 +73,16 @@ describe("projects", () => {
   });
 });
 
+describe("Project X-Ray", () => {
+  it("shows the analysis access error when the repository inventory is unavailable", async () => {
+    mockApi({ ...baseRoutes(), [`GET ${v1}/repository/analyses`]: () => Response.json({ detail: "Access to this project was denied." }, { status: 403 }) });
+    const { default: XRayPage } = await import("@/app/(app)/projects/[projectId]/xray/page");
+    renderPage(<XRayPage />);
+    expect(await screen.findByRole("alert")).toHaveTextContent("Permission denied");
+    expect(screen.queryByText("No analysed repository yet")).toBeNull();
+  });
+});
+
 describe("BuildSphere Intelligence", () => {
   function routes() {
     const spec = fixture<Record<string, unknown>>("intelligence_specification");
