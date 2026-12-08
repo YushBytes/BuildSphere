@@ -83,6 +83,21 @@ describe("Project X-Ray", () => {
   });
 });
 
+describe("Copilot answer rendering", () => {
+  it("renders code while suppressing provider HTML and remote images", async () => {
+    mockApi({...baseRoutes(), [`GET ${v1}/copilot/turns`]: [{
+      id:"answer",question:"Explain the project.",status:"complete",provider:"recording",
+      created_at:"2026-12-08T00:00:00Z",context:{project:"Test",page:"overview"},
+      answer:'<img src="https://example.com/tracking.png">\n\n![tracking](https://example.com/image.png)\n\n```sh\necho safe\n```',
+    }]});
+    const {Copilot} = await import("@/components/copilot");
+    const {container} = renderPage(<Copilot projectId={P} page="overview"/>);
+    expect(await screen.findByText("echo safe")).toBeInTheDocument();
+    expect(container.querySelector("img")).toBeNull();
+    expect(container.querySelector("script")).toBeNull();
+  });
+});
+
 describe("BuildSphere Intelligence", () => {
   function routes() {
     const spec = fixture<Record<string, unknown>>("intelligence_specification");

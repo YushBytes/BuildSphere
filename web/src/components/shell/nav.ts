@@ -41,6 +41,7 @@ export const GLOBAL_NAV: NavItem[] = [
 ];
 
 export const PROJECT_NAV: NavItem[] = [
+  { label: "Learn my project", icon: Brain, group: "Understand", projectPath: "learn", description: "Explore source, practise explanations and review progress" },
   { label: "Explore code", icon: SquareTerminal, group: "Understand", projectPath: "code", description: "Read source and inspect symbols" },
   { label: "Intelligence", icon: Brain, group: "Understand", projectPath: "intelligence", description: "Idea to Engineering Brief" },
   { label: "Project Intelligence", icon: FolderGit2, group: "Understand", projectPath: "repository", description: "Repository analysis" },

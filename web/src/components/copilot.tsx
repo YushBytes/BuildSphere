@@ -4,32 +4,42 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { ArrowUpRight, MessageSquare } from "lucide-react";
 import { useState } from "react";
 import Link from "next/link";
+import Markdown from "react-markdown";
 import { useSession } from "@/components/providers";
 import { Textarea } from "@/components/ui/form";
 import { Button, Notice } from "@/components/ui/primitives";
 import { QueryState } from "@/components/ui/states";
 import { copilot } from "@/lib/api/endpoints";
 
-export function Copilot({ projectId, page, analysisId, nodeId }: {
-  projectId: string; page: string; analysisId?: string; nodeId?: string;
+export function Copilot({ projectId, page, analysisId, nodeId, suggestions = [] }: {
+  projectId: string; page: string; analysisId?: string; nodeId?: string; suggestions?: string[];
 }) {
   const { session } = useSession();
   const client = useQueryClient();
   const [question, setQuestion] = useState("");
   const [requestId, setRequestId] = useState<string | null>(null);
   const key = ["copilot", session?.userId, projectId];
-  const history = useQuery({ queryKey: key, queryFn: ({ signal }) => copilot.history(projectId, signal),
-    refetchInterval: q => q.state.data?.some(t => t.status === "pending" && Date.now()-Date.parse(t.created_at) < 120_000) ? 3000 : false });
   const ask = useMutation({
     mutationFn: (id: string) => copilot.ask(projectId, { request_id: id, question: question.trim(), page, analysis_id: analysisId, node_id: nodeId }),
     onSuccess: (turn) => { if (turn.status !== "failed") setQuestion(""); setRequestId(null); },
     onSettled: () => client.invalidateQueries({ queryKey: key }),
   });
+  const cancel = useMutation({
+    mutationFn:(id: string) => copilot.cancel(projectId,id),
+    onSuccess:() => client.invalidateQueries({queryKey:key}),
+  });
+  const history = useQuery({ queryKey: key, queryFn: ({ signal }) => copilot.history(projectId, signal),
+    refetchInterval: q => ask.isPending || q.state.data?.some(t => t.status === "pending" && Date.now()-Date.parse(t.created_at) < 120_000) ? 3000 : false });
   return <section className="space-y-3" aria-label="BuildSphere Copilot">
+    {suggestions.length > 0 && <div className="flex flex-wrap gap-2">{suggestions.map(text =>
+      <Button key={text} size="sm" className="h-auto min-h-9 justify-start whitespace-normal py-2 text-left" disabled={ask.isPending} onClick={() => {setQuestion(text); setRequestId(null);}}>{text}</Button>)}</div>}
     <QueryState query={history}>{turns => <div className="max-h-[45vh] space-y-4 overflow-auto" aria-live="polite">
       {turns.map(turn => <article key={turn.id} className="border-l-2 border-border pl-3">
         <p className="text-sm font-semibold">{turn.question}</p>
-        <p className="mt-1 whitespace-pre-wrap text-sm">{turn.answer ?? (turn.status === "pending" ? "Awaiting a provider response." : "This request failed.")}</p>
+        {turn.answer ? <div className="mt-2 space-y-3 break-words text-sm [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:pl-5 [&_pre]:overflow-auto [&_pre]:rounded-lg [&_pre]:bg-code [&_pre]:p-3 [&_code]:font-mono [&_h1]:text-lg [&_h2]:font-semibold [&_h3]:font-semibold">
+          <Markdown skipHtml components={{img:() => null,a:({href,children}) => <a href={href} target="_blank" rel="noopener noreferrer" className="text-accent underline">{children}</a>}}>{turn.answer}</Markdown>
+        </div> : <p className="mt-1 text-sm">{turn.status === "pending" ? "Awaiting a provider response." : turn.status === "cancelled" ? "Request cancelled." : "This request failed."}</p>}
+        {turn.status === "pending" && <Button size="sm" disabled={cancel.isPending} onClick={() => cancel.mutate(turn.id)}>Cancel response</Button>}
         <p className="mt-1 text-xs text-muted">{turn.provider} · {turn.context.project} · {turn.context.path || turn.context.page}</p>
         {turn.context.analysis_id && <Link className="text-xs text-accent underline" href={`/projects/${projectId}/xray?${new URLSearchParams({analysis: turn.context.analysis_id, ...(turn.context.node_id ? {node: turn.context.node_id} : {})})}`}>Inspect cited analysis</Link>}
       </article>)}
@@ -50,5 +60,6 @@ export function Copilot({ projectId, page, analysisId, nodeId }: {
       </div>
     </form>
     {ask.error && <Notice tone="warning" title="Copilot could not answer">{ask.error.message}</Notice>}
+    {cancel.error && <Notice tone="warning" title="Cancellation failed">{cancel.error.message}</Notice>}
   </section>;
 }

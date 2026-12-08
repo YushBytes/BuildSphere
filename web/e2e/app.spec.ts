@@ -59,6 +59,8 @@ function base(): Record<string, Route> {
     [`GET ${v1}/sandbox/executions`]: fx("sandbox_executions"),
     [`GET ${v1}/agent-executions`]: fx("agent_executions"),
     [`GET ${v1}/intelligence`]: fx("intelligence_overview"),
+    [`GET ${v1}/repository/analyses`]: fx("repo_analyses"),
+    [`GET ${v1}/copilot/turns`]: [],
   };
 }
 
@@ -82,6 +84,12 @@ test("dashboard, projects and project creation", async ({ page }) => {
   const posted = await api(page, { ...base(), [`POST platform/organizations/${org()}/projects`]: created, [`GET platform/projects/${created.id}`]: created });
   await page.goto("/");
   await expect(page.getByRole("heading", { name: "What would you like to build or understand today?" })).toBeVisible();
+  await page.getByRole("button", {name: "Hide guide",exact:true}).click();
+  await page.reload();
+  await expect(page.getByRole("button", {name: "Resume project guide",exact:true})).toBeVisible();
+  const homeCaptureDir = join(__dirname, "..", "..", "docs", "buildsphere-v2", "screenshots");
+  mkdirSync(homeCaptureDir, {recursive:true});
+  await page.screenshot({path:join(homeCaptureDir,`home-${test.info().project.name}.png`),fullPage:true});
   await page.getByRole("link", { name: "Open operational dashboard" }).click();
   await expect(page.getByRole("heading", { name: "Dashboard" })).toBeVisible();
   await expect(page.getByText(/Development mode: the identity is an unverified development stub|UNVERIFIED development identity/)).toBeVisible();
@@ -150,6 +158,10 @@ test("Project X-Ray renders the real graph and its accessible table", async ({ p
   await api(page, { ...base(), [`GET ${v1}/repository/analyses`]: analyses, [`GET ${v1}/repository/analyses/${a.id}/graph`]: fx("graph") });
   await page.goto(`/projects/${P}/xray`);
   await expect(page.getByRole("group", { name: /Project graph: \d+ nodes/ })).toBeVisible();
+  await page.getByRole("tab",{name:"Interactive 3D",exact:true}).click();
+  await expect(page.getByLabel("Interactive project architecture scene. Use the graph or node table for keyboard selection.")).toBeVisible();
+  await page.getByRole("combobox",{name:"Visualization",exact:true}).selectOption("network");
+  await page.getByRole("button",{name:"Reset camera",exact:true}).click();
   await page.getByRole("tab", { name: "3D Code City" }).click();
   const city = page.getByRole("region", { name: "3D code city" });
   await expect(city).toBeVisible();
@@ -165,6 +177,26 @@ test("Project X-Ray renders the real graph and its accessible table", async ({ p
   await page.getByRole("tab", { name: /Nodes/ }).click();
   await expect(page.getByRole("table", { name: "Graph nodes" })).toBeVisible();
   await page.screenshot({ path: join(screenshotDir, `xray-nodes-${test.info().project.name}.png`), fullPage: true });
+});
+
+test("learning progress survives reload for the selected repository version", async ({page}) => {
+  const analyses = fx("repo_analyses");
+  const analysis = analyses.items[0];
+  await api(page, {
+    ...base(),
+    [`GET ${v1}/repository/analyses`]: analyses,
+    [`GET ${v1}/repository/analyses/${analysis.id}/graph`]: fx("graph"),
+    [`GET ${v1}/copilot/turns`]: [],
+  });
+  await page.goto(`/projects/${P}/learn`);
+  await expect(page.getByRole("heading",{name:"Learn your project"})).toBeVisible();
+  await page.getByRole("button",{name:"Mark reviewed",exact:true}).click();
+  await page.reload();
+  await expect(page.getByRole("button",{name:"Mark unread",exact:true})).toBeVisible();
+  const learningCaptureDir = join(__dirname, "..", "..", "docs", "buildsphere-v2", "screenshots");
+  mkdirSync(learningCaptureDir, {recursive:true});
+  await page.screenshot({path:join(learningCaptureDir,`learning-${test.info().project.name}.png`),fullPage:true});
+  await expect(page.getByRole("link",{name:"Explore dependencies",exact:true})).toHaveAttribute("href", /analysis=/);
 });
 
 test("snapshot comparison uses the selected immutable revisions", async ({ page }) => {

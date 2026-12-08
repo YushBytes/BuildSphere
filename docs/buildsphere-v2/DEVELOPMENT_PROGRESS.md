@@ -12,6 +12,14 @@ Project X-Ray already reads analysis-scoped nodes, edges, statistics, detail and
 
 ## Resume point
 
+Latest local results are 77 frontend tests, production build, lint, typecheck and the complete browser suite (21 passed, one intentional mobile skip). Six refined home/learning/WebGL checks subsequently passed. Four Copilot cancellation and architecture-guard tests passed after the cancellation changes. The integration suite passed 14 tests.
+
+The broad Python run finished with 1,019 passed, 25 skipped and three Windows sandbox link-creation failures. Re-running those exact three tests outside the sandbox produced two passes and one platform skip. The complete run began before the latest incremental tests were added, so its result is combined with the targeted results above. No protected parser test was run.
+
+The next frontend milestone adds goal selection and hide/resume onboarding, learning topics derived from repository graph nodes, source/dependency links, browser-persisted review progress, extracted-relationship questions and shared Copilot interview prompts. A WebGL renderer now uses Three.js instancing, OrbitControls, bounded input, on-demand rendering, selection, focus, fullscreen and cleanup. Five view options use actual graph inputs. The existing graph, tables and projected city remain accessible alternatives. Markdown answers disable raw HTML and automatic image rendering.
+
+Verification passed the complete browser suite with 21 checks and one intentional mobile keyboard skip. The separate integration suite passed 14 tests. Visual review found overlapping mobile suggestions and an overly tall mobile roadmap. Both were refined and need final screenshot refresh. Copilot response cancellation passed an ownership and late-result regression. Full Python discovery remains running and has reported a failure requiring diagnosis when its output completes.
+
 Snapshot comparison now uses project-authorized snapshots, database joins, aggregate change counts and paginated rows. X-Ray offers before/after selectors and side-by-side source previews. Targeted tests passed for identical snapshots, added/removed files and foreign-project denial. Desktop and mobile comparison checks passed after correcting the test locator to use the controls' accessible roles.
 
 CI on 553fa32 found two architectural regressions. The Copilot API now lives in the workflow integration layer and obtains a metered client through IntelligenceService's designated provider boundary. The unchanged architectural guards and the relevant Intelligence tests pass locally (44 tests). A full local Python suite is in progress and must be collected before claiming verification. These fixes preserve the original test expectations.
@@ -38,7 +46,7 @@ Reconcile the [existing feature-to-API inventory](../frontend-rebuild/FEATURE_AP
 | 5 | Guided lifecycle | NOT STARTED |
 | 6 | Six 3D X-Ray modes | IN PROGRESS |
 | 7 | Interactive code workspace | IN PROGRESS |
-| 8 | Project learning | NOT STARTED |
+| 8 | Project learning | IN PROGRESS |
 | 9 | Agent execution views | NOT STARTED |
 | 10 | Quality, recovery and health | NOT STARTED |
 | 11 | End-to-end backend integration | IN PROGRESS |

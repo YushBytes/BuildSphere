@@ -6,7 +6,7 @@ from uuid import UUID
 
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, ConfigDict, Field, field_validator
-from sqlalchemy import select
+from sqlalchemy import select, update
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
@@ -17,6 +17,7 @@ from src.intelligence.service import project_assistance_client
 from src.llm import LLMRequest
 from src.llm.errors import LLMError
 from src.platform.api.deps import get_authorized_project, get_db
+from src.platform.database import get_session_factory
 from src.platform.models import Project, User
 from src.platform.services.auth import get_current_user
 from src.project_intel.models import GraphNode, ProjectAnalysis
@@ -67,6 +68,24 @@ def history(
     db: Session = Depends(get_db),
 ):
     return list(reversed(db.scalars(_history(project, user).limit(30)).all()))
+
+
+@router.post("/turns/{turn_id}/cancel", response_model=Turn)
+def cancel(
+    turn_id: UUID,
+    project: Project = Depends(get_authorized_project),
+    user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    turn = db.scalar(_history(project, user).where(CopilotTurn.id == str(turn_id)))
+    if turn is None:
+        raise HTTPException(404, "Conversation request not found.")
+    db.execute(
+        update(CopilotTurn).where(CopilotTurn.id == turn.id, CopilotTurn.status == "pending").values(status="cancelled")
+    )
+    db.commit()
+    db.refresh(turn)
+    return turn
 
 
 @router.post("/turns", response_model=Turn)
@@ -155,6 +174,13 @@ def ask(
             "question": question,
         }
     )
+    session_factory = get_session_factory()
+
+    def cancelled() -> bool:
+        with session_factory() as check:
+            return check.scalar(select(CopilotTurn.status).where(CopilotTurn.id == turn.id)) != "pending"
+
+    client.should_stop = cancelled
     try:
         result = client.complete(
             LLMRequest(
@@ -170,10 +196,22 @@ def ask(
         if not result.text.strip():
             raise LLMError("The provider returned an empty answer.")
     except LLMError:
-        turn.status = "failed"
+        db.execute(
+            update(CopilotTurn)
+            .where(CopilotTurn.id == turn.id, CopilotTurn.status == "pending")
+            .values(status="failed")
+        )
         db.commit()
+        db.refresh(turn)
+        if turn.status == "cancelled":
+            return turn
         raise
-    turn.answer = result.text[:12000] if redact(result.text) == result.text else "Sensitive output withheld."
-    turn.status = "complete"
+    answer = result.text[:12000] if redact(result.text) == result.text else "Sensitive output withheld."
+    db.execute(
+        update(CopilotTurn)
+        .where(CopilotTurn.id == turn.id, CopilotTurn.status == "pending")
+        .values(answer=answer, status="complete")
+    )
     db.commit()
+    db.refresh(turn)
     return turn

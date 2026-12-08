@@ -19,6 +19,7 @@ import { SnapshotComparison } from "@/components/xray/snapshot-comparison";
 
 const GraphCanvas = dynamic(() => import("@/components/xray/graph-canvas"), { ssr: false, loading: () => <LoadingBlock rows={8} label="Loading graph view" /> });
 const CodeCity = dynamic(() => import("@/components/xray/code-city"), { ssr: false, loading: () => <LoadingBlock rows={8} label="Loading code city" /> });
+const ProjectScene = dynamic(() => import("@/components/xray/scene"), { ssr: false, loading: () => <LoadingBlock rows={8} label="Loading 3D scene" /> });
 
 export default function XRayPage() {
   const { projectId } = useParams<{ projectId: string }>();
@@ -43,6 +44,7 @@ export default function XRayPage() {
   const [traverseDepth, setTraverseDepth] = useState("2");
   const [traverseDirection, setTraverseDirection] = useState<"out" | "in" | "both">("both");
   const [view, setView] = useState("graph");
+  const [sceneMode,setSceneMode] = useState<"city" | "network" | "architecture" | "flow" | "impact">("city");
   const stats = useQuery({ queryKey: ["graph-stats", projectId, analysisId], queryFn: ({ signal }) => repository.graphStats(projectId, analysisId as string, signal), enabled: Boolean(analysisId) });
   const kinds = useMemo(
     () => kindChoice ?? new Set(Object.keys(graph.data?.statistics.nodes_by_kind ?? {}).filter((k) => !["directory", "repository"].includes(k))),
@@ -126,8 +128,17 @@ export default function XRayPage() {
                 <span className="font-medium text-fg">API graph statistics</span>
                 {stats.data ? <><Badge>{String(stats.data.nodes ?? "—")} nodes</Badge><Badge>{String(stats.data.edges ?? "—")} relationships</Badge></> : stats.isError ? <span role="status">Statistics unavailable</span> : <span>Loading…</span>}
               </div>
-              <Tabs label="X-Ray views" value={view} onChange={setView} tabs={[{ id: "graph", label: "Graph" }, { id: "city", label: "3D Code City" }, { id: "nodes", label: "Nodes", count: shownNodes.length }, { id: "edges", label: "Relationships", count: shownEdges.length }]} />
+              <Tabs label="X-Ray views" value={view} onChange={setView} tabs={[{ id: "graph", label: "Graph" }, { id: "webgl", label: "Interactive 3D" }, { id: "city", label: "3D Code City" }, { id: "nodes", label: "Nodes", count: shownNodes.length }, { id: "edges", label: "Relationships", count: shownEdges.length }]} />
               <TabPanel id={view}>
+                {view === "webgl" && <div className="space-y-3">
+                  <label className="block text-sm">Visualization
+                    <Select value={sceneMode} onChange={e => setSceneMode(e.target.value as typeof sceneMode)}>
+                      <option value="city">Code City</option><option value="network">Dependency Network</option>
+                      <option value="architecture">Architecture</option><option value="flow">Static Execution Flow</option><option value="impact">Dependency Concentration</option>
+                    </Select>
+                  </label>
+                  <ProjectScene nodes={shownNodes} edges={shownEdges} selected={selected} onSelect={setSelected} mode={sceneMode}/>
+                </div>}
                 {view === "city" && <CodeCity nodes={shownNodes} selected={selected} onSelect={setSelected} />}
                 {view === "graph" && (shownNodes.length ? <GraphCanvas nodes={shownNodes} edges={shownEdges} selected={selected} onSelect={setSelected} /> : <EmptyState title="No nodes match the filters" />)}
                 {view === "nodes" && (
