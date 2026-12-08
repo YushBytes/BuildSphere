@@ -31,7 +31,8 @@ export interface NavItem {
 }
 
 export const GLOBAL_NAV: NavItem[] = [
-  { label: "Dashboard", icon: LayoutDashboard, group: "Workspace", href: "/", description: "What is running and what needs attention" },
+  { label: "Home", icon: LayoutDashboard, group: "Workspace", href: "/", description: "Ask about a project or choose a task" },
+  { label: "Dashboard", icon: Gauge, group: "Workspace", href: "/overview", description: "What is running and what needs attention" },
   { label: "Projects", icon: FolderGit2, group: "Workspace", href: "/projects", description: "All projects in this workspace" },
   { label: "Approvals", icon: CheckCheck, group: "Workspace", href: "/approvals", description: "Decisions waiting for you" },
   { label: "Activity", icon: Activity, group: "Workspace", href: "/activity", description: "Audit history" },

@@ -3,7 +3,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { ChevronRight, ChevronsLeft, ChevronsRight, Command, Hexagon, Menu, Moon, Sun, TriangleAlert, X } from "lucide-react";
 import Link from "next/link";
-import { useParams, usePathname, useRouter } from "next/navigation";
+import { useParams, usePathname, useRouter, useSearchParams } from "next/navigation";
 import { type ReactNode, useEffect, useState } from "react";
 
 import { IDENTITY_INVALID_EVENT, useRole, useSession, useTheme, useWorkspace } from "@/components/providers";
@@ -16,6 +16,7 @@ import { usePreference } from "@/lib/storage";
 import { cn } from "@/lib/utils";
 
 import { CommandMenu } from "./command-menu";
+import { Copilot } from "@/components/copilot";
 import { GLOBAL_NAV, type NavItem, PROJECT_NAV, SECTION_LABELS } from "./nav";
 import { useProjectContext } from "./project-context";
 
@@ -124,6 +125,10 @@ function NavLink({ item, href, active, collapsed, disabled }: { item: NavItem; h
 
 function Sidebar({ collapsed, mobileOpen, onCloseMobile, onToggle }: { collapsed: boolean; mobileOpen: boolean; onCloseMobile: () => void; onToggle: () => void }) {
   const pathname = usePathname();
+  const [mode, setMode] = usePreference("bs.experience");
+  const professional = mode === "professional";
+  const primaryTools = ["intelligence", "repository", "xray", "quality", "recovery", "workflows"];
+  const tools = professional ? PROJECT_NAV : PROJECT_NAV.filter(item => primaryTools.includes(item.projectPath ?? "") || pathname.split("/")[3] === item.projectPath);
   const projectId = useProjectContext();
   const project = useQuery({ queryKey: ["project", projectId], queryFn: ({ signal }) => platform.project(projectId as string, signal), enabled: Boolean(projectId) });
   return (
@@ -148,6 +153,12 @@ function Sidebar({ collapsed, mobileOpen, onCloseMobile, onToggle }: { collapsed
           </button>
         </div>
         <nav className="flex-1 space-y-5 overflow-y-auto px-3 py-5" aria-label="Main navigation">
+          <label className="block text-xs text-muted">
+            <span className={collapsed ? "sr-only" : "mb-1 block"}>Experience</span>
+            <select className="w-full rounded-lg border border-border bg-surface-2 p-2 text-fg" value={professional ? "professional" : "guided"} onChange={e => setMode(e.target.value)}>
+              <option value="guided">Guided</option><option value="professional">Professional</option>
+            </select>
+          </label>
           {[...new Set(GLOBAL_NAV.map((item) => item.group))].map((group) => (
             <section key={group} aria-label={group}>
               <p className={cn("mb-1.5 px-2.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-subtle", collapsed && "md:sr-only")}>{group}</p>
@@ -162,10 +173,10 @@ function Sidebar({ collapsed, mobileOpen, onCloseMobile, onToggle }: { collapsed
             <p className={cn("mb-1 truncate px-2.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-subtle", collapsed && "md:sr-only")}>
               {projectId ? (project.data?.name ?? `Project ${shortId(projectId)}`) : "Project tools"}
             </p>
-            {[...new Set(PROJECT_NAV.map((item) => item.group))].map((group) => <div key={group} className="mb-3 last:mb-0">
+            {[...new Set(tools.map((item) => item.group))].map((group) => <div key={group} className="mb-3 last:mb-0">
               <p className={cn("mb-1 px-2.5 text-[10px] font-medium uppercase tracking-[0.12em] text-subtle/80", collapsed && "md:sr-only")}>{group}</p>
               <ul className="space-y-0.5">
-              {PROJECT_NAV.filter((item) => item.group === group).map((item) => {
+              {tools.filter((item) => item.group === group).map((item) => {
                 const href = projectId ? `/projects/${projectId}/${item.projectPath}` : null;
                 return <li key={item.label}><NavLink item={item} href={href} collapsed={collapsed} disabled={!projectId} active={Boolean(href && pathname.startsWith(href))} /></li>;
               })}
@@ -191,7 +202,7 @@ function Breadcrumbs() {
   const params = useParams<{ projectId?: string }>();
   const project = useQuery({ queryKey: ["project", params.projectId], queryFn: ({ signal }) => platform.project(params.projectId as string, signal), enabled: Boolean(params.projectId) });
   const parts = pathname.split("/").filter(Boolean);
-  const crumbs: { label: string; href: string }[] = [{ label: "Dashboard", href: "/" }];
+  const crumbs: { label: string; href: string }[] = [{ label: "Home", href: "/" }];
   let href = "";
   parts.forEach((part, i) => {
     href += `/${part}`;
@@ -219,6 +230,12 @@ function Breadcrumbs() {
 }
 
 function Topbar({ onOpenMenu }: { onOpenMenu: () => void }) {
+  const { projectId } = useParams<{projectId?: string}>();
+  const page = usePathname().split("/")[3] || "overview";
+  const params = useSearchParams();
+  const analysisId = page === "xray" ? params.get("analysis") ?? undefined : undefined;
+  const nodeId = analysisId ? params.get("node") ?? undefined : undefined;
+  const [copilotOpen, setCopilotOpen] = useState(false);
   const { memberships, current, setCurrent } = useWorkspace();
   const { theme, setTheme } = useTheme();
   const projects = useProjects();
@@ -231,6 +248,12 @@ function Topbar({ onOpenMenu }: { onOpenMenu: () => void }) {
       </button>
       <Breadcrumbs />
       <div className="ml-auto flex items-center gap-2">
+        {projectId && <div>
+          <Button size="sm" aria-expanded={copilotOpen} onClick={() => setCopilotOpen(!copilotOpen)}>Copilot</Button>
+          {copilotOpen && <aside aria-label="Project assistance" className="absolute right-2 top-full z-30 mt-1 max-h-[80vh] w-[min(94vw,440px)] overflow-auto rounded-xl border border-border bg-surface p-4 shadow-lg">
+            <Copilot key={`${projectId}/${page}/${analysisId}/${nodeId}`} projectId={projectId} page={page} analysisId={analysisId} nodeId={nodeId} />
+          </aside>}
+        </div>}
         {memberships.length > 0 && (
           <label className="hidden items-center gap-1.5 text-xs text-muted md:flex">
             <span className="sr-only">Workspace</span>

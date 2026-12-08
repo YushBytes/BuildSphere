@@ -14,6 +14,7 @@ import { itemsOf } from "@/lib/api/client";
 import { repository } from "@/lib/api/endpoints";
 import type { GraphEdge } from "@/lib/api/types";
 import { filterGraph } from "@/lib/graph-layout";
+import { SourcePreview } from "@/components/xray/source-preview";
 
 const GraphCanvas = dynamic(() => import("@/components/xray/graph-canvas"), { ssr: false, loading: () => <LoadingBlock rows={8} label="Loading graph view" /> });
 const CodeCity = dynamic(() => import("@/components/xray/code-city"), { ssr: false, loading: () => <LoadingBlock rows={8} label="Loading code city" /> });
@@ -28,7 +29,15 @@ export default function XRayPage() {
   const [kindChoice, setKinds] = useState<Set<string> | null>(null);
   const [edgeChoice, setEdgeKinds] = useState<Set<string> | null>(null);
   const [text, setText] = useState("");
-  const [selected, setSelected] = useState<string | null>(null);
+  const selected = search.get("node");
+  function setSelected(id: string) {
+    const url = new URL(window.location.href);
+    url.searchParams.set("node", id);
+    if (analysisId) url.searchParams.set("analysis", analysisId);
+    window.history.replaceState(null, "", url);
+  }
+  const [sourceNode, setSourceNode] = useState<string | null>(null);
+  const activeAnalysis = itemsOf(analyses.data).find(a => a.id === analysisId);
   const [traverseStart, setTraverseStart] = useState("");
   const [traverseDepth, setTraverseDepth] = useState("2");
   const [traverseDirection, setTraverseDirection] = useState<"out" | "in" | "both">("both");
@@ -138,6 +147,12 @@ export default function XRayPage() {
                         ["Location", d.node.path ? `${d.node.path}${d.node.line_start ? `:${d.node.line_start}–${d.node.line_end}` : ""}` : "—"],
                         ["Support", String(d.node.attrs.support ?? "—")],
                       ]} />
+                      {activeAnalysis && d.node.path && <div>
+                        <Button size="sm" aria-expanded={sourceNode === selected} onClick={() => setSourceNode(sourceNode === selected ? null : selected)}>
+                          {sourceNode === selected ? "Close source" : "Open source"}
+                        </Button>
+                        {sourceNode === selected && <SourcePreview key={`${analysisId}/${d.node.id}`} projectId={projectId} snapshotId={activeAnalysis.snapshot_id} path={d.node.path} line={d.node.line_start ?? 1} />}
+                      </div>}
                       <div>
                         <h3 className="mb-1 text-xs font-semibold uppercase tracking-wide text-subtle">Relationships ({d.edges.length})</h3>
                         <ul className="max-h-80 space-y-1.5 overflow-y-auto">

@@ -27,6 +27,20 @@ def _utcnow() -> datetime:
     return datetime.now(UTC)
 
 
+class CopilotTurn(UUIDPKMixin, Base):
+    __tablename__ = "copilot_turns"
+    __table_args__ = (Index("ix_copilot_history", "project_id", "user_id", "created_at"),)
+
+    project_id: Mapped[str] = mapped_column(ForeignKey("platform_projects.id", ondelete="CASCADE"))
+    user_id: Mapped[str] = mapped_column(ForeignKey("platform_users.id", ondelete="CASCADE"))
+    question: Mapped[str] = mapped_column(Text)
+    answer: Mapped[str | None] = mapped_column(Text)
+    status: Mapped[str] = mapped_column(String(20))
+    provider: Mapped[str] = mapped_column(String(40))
+    context: Mapped[dict] = mapped_column(JSON)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_utcnow)
+
+
 class IdeaRevision(UUIDPKMixin, Base):
     __tablename__ = "intelligence_idea_revisions"
     __table_args__ = (UniqueConstraint("project_id", "revision", name="uq_intelligence_idea_project_revision"),)

@@ -41,6 +41,16 @@ export interface Project {
   created_at: string;
   updated_at: string;
 }
+
+export interface CopilotTurn {
+  id: string;
+  question: string;
+  answer: string | null;
+  status: "pending" | "failed" | "complete";
+  provider: string;
+  context: { project: string; page: string; path?: string; analysis_id?: string; node_id?: string };
+  created_at: string;
+}
 export interface AuditLog {
   id: string;
   organization_id: string | null;

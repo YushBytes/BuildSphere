@@ -94,6 +94,12 @@ def test_archive_import_runs_the_full_pipeline_through_boom(client, analyzed, pr
     assert snap["skipped"] == {"binary": 1, "excluded_directory": 2, "secret_excluded": 1}
     files = client.get(f"{base}/snapshots/{snap['id']}/files?language=python&limit=500", headers=auth(user.id))
     assert files.json()["total"] == 14 and all(f["language"] == "python" for f in files.json()["items"])
+    source_url = f"{base}/snapshots/{snap['id']}/source"
+    file = next(f for f in files.json()["items"] if f["path"] == "app/api/orders.py")
+    excerpt = client.get(source_url, params={"path": file["path"]}, headers=auth(user.id))
+    assert excerpt.status_code == 200
+    assert excerpt.json()["sha256"] == file["sha256"] and excerpt.json()["lines"]
+    assert client.get(source_url, params={"path": ".env"}, headers=auth(user.id)).status_code == 409
     analysis = client.get(f"{base}/analyses/{analyzed['analysis_id']}", headers=auth(user.id)).json()
     assert analysis["status"] == "ready" and set(analysis["steps"]) == {
         "inventory",
@@ -289,6 +295,7 @@ def test_everything_is_tenant_isolated(client, analyzed, project, user, other_us
         "/snapshots",
         f"/snapshots/{s}",
         f"/snapshots/{s}/files",
+        f"/snapshots/{s}/source?path=README.md",
         f"/snapshots/{s}/analyses",
         "/analyses",
         f"/analyses/{a}",
@@ -309,6 +316,7 @@ def test_everything_is_tenant_isolated(client, analyzed, project, user, other_us
     )
     other = _base(project_b)
     for path in (
+        f"/snapshots/{s}/source?path=README.md",
         f"/imports/{analyzed['id']}",
         f"/snapshots/{s}",
         f"/analyses/{a}",

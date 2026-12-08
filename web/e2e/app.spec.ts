@@ -81,6 +81,8 @@ test("dashboard, projects and project creation", async ({ page }) => {
   const created = { ...project(), id: "22222222-2222-4333-8444-555555555555", name: "New Service" };
   const posted = await api(page, { ...base(), [`POST platform/organizations/${org()}/projects`]: created, [`GET platform/projects/${created.id}`]: created });
   await page.goto("/");
+  await expect(page.getByRole("heading", { name: "What would you like to build or understand today?" })).toBeVisible();
+  await page.getByRole("link", { name: "Open operational dashboard" }).click();
   await expect(page.getByRole("heading", { name: "Dashboard" })).toBeVisible();
   await expect(page.getByText(/Development mode: the identity is an unverified development stub|UNVERIFIED development identity/)).toBeVisible();
   await expect(page.getByRole("link", { name: /^Pending approvals/ })).toBeVisible();
@@ -251,7 +253,7 @@ test("Delivery case review, deployment capabilities and honest provider status",
 test("keyboard: skip link and focusable navigation", async ({ page, isMobile }) => {
   test.skip(isMobile, "keyboard navigation is a desktop check");
   await api(page, base());
-  await page.goto("/");
+  await page.goto("/overview");
   await expect(page.getByRole("heading", { name: "Dashboard" })).toBeVisible();
   await page.keyboard.press("Tab");
   await expect(page.getByRole("link", { name: "Skip to content" })).toBeFocused();

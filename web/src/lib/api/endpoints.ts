@@ -8,6 +8,12 @@ import type * as T from "./types";
 
 const v1 = (projectId: string) => `v1/projects/${projectId}`;
 
+export const copilot = {
+  history: (p: string, signal?: AbortSignal) => request<T.CopilotTurn[]>(`${v1(p)}/copilot/turns`, { signal }),
+  ask: (p: string, body: { request_id: string; question: string; page: string; analysis_id?: string; node_id?: string }) =>
+    request<T.CopilotTurn>(`${v1(p)}/copilot/turns`, { method: "POST", body }),
+};
+
 export const platform = {
   me: (signal?: AbortSignal) => request<T.User>("platform/users/me", { signal }),
   createUser: (body: { email: string; name: string }) => request<T.User>("platform/users", { method: "POST", body }),
@@ -89,6 +95,9 @@ export const repository = {
     request<T.ImportRun>(`${v1(p)}/repository/imports/archive`, { method: "POST", rawBody: file, contentType: "application/zip", timeoutMs: 120_000 }),
   snapshots: (p: string, signal?: AbortSignal) => request<Page<T.Snapshot> | T.Snapshot[]>(`${v1(p)}/repository/snapshots`, { signal }),
   snapshot: (p: string, id: string, signal?: AbortSignal) => request<T.Snapshot>(`${v1(p)}/repository/snapshots/${id}`, { signal }),
+  source: (p: string, id: string, path: string, startLine: number, signal?: AbortSignal) =>
+    request<{ path: string; sha256: string; language: string; start_line: number; total_lines: number; lines: string[] }>(
+      `${v1(p)}/repository/snapshots/${id}/source${query({ path, start_line: startLine })}`, { signal }),
   files: (p: string, id: string, params: { language?: string; limit?: number; offset?: number } = {}, signal?: AbortSignal) =>
     request<Page<T.SnapshotFile>>(`${v1(p)}/repository/snapshots/${id}/files${query(params)}`, { signal }),
   analyses: (p: string, signal?: AbortSignal) => request<Page<T.Analysis> | T.Analysis[]>(`${v1(p)}/repository/analyses`, { signal }),

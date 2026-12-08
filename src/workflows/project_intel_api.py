@@ -33,6 +33,9 @@ from src.project_intel import graph
 from src.project_intel.archive import ArchiveError, detect_format
 from src.project_intel.github import GitHubError, parse_repository_url, validate_ref
 from src.project_intel.models import Finding, ProjectAnalysis, RepositorySnapshot, SnapshotFile
+from src.project_intel.service import BlobStore, ImportFailure
+from src.quality.secrets import redact
+from src.security import UnsafePathError
 
 from .project_intel import WORKFLOW
 
@@ -330,6 +333,51 @@ def get_files(
         "limit": limit,
         "offset": offset,
     }
+
+
+class SourceExcerpt(BaseModel):
+    path: str
+    sha256: str
+    language: str
+    start_line: int
+    total_lines: int
+    lines: list[str]
+
+
+@router.get("/snapshots/{snapshot_id}/source", response_model=SourceExcerpt)
+def source_excerpt(
+    snapshot_id: str,
+    response: Response,
+    path: str = Query(min_length=1, max_length=500),
+    start_line: int = Query(1, ge=1),
+    project: Project = Depends(get_authorized_project),
+    db: Session = Depends(get_db),
+):
+    snap = _snapshot(db, project, snapshot_id)
+    record = db.scalar(select(SnapshotFile).where(SnapshotFile.snapshot_id == snap.id, SnapshotFile.path == path))
+    if record is None:
+        raise NotFoundError("File not found in this snapshot.")
+    if record.content_status != "stored" or not record.sha256:
+        return _error(409, "source_unavailable", "Source is unavailable for this inventory entry.")
+    max_bytes = 256 * 1024
+    if record.size_bytes > max_bytes:
+        return _error(413, "source_too_large", "Source preview is limited to 256 KiB per file.")
+    try:
+        source = BlobStore(project.organization_id, project.id).get(record.sha256, max_bytes).decode("utf-8")
+    except (OSError, ImportFailure, UnicodeError, UnsafePathError):
+        return _error(409, "source_unavailable", "The stored source could not be verified.")
+    if redact(source) != source:
+        return _error(409, "sensitive_source", "Preview is unavailable because the file may contain credentials.")
+    lines = source.splitlines()
+    response.headers["Cache-Control"] = "private, no-store"
+    return SourceExcerpt(
+        path=record.path,
+        sha256=record.sha256,
+        language=record.language,
+        start_line=start_line,
+        total_lines=len(lines),
+        lines=lines[start_line - 1 : start_line + 119],
+    )
 
 
 @router.get("/snapshots/{snapshot_id}/analyses")

@@ -12,6 +12,12 @@ Project X-Ray already reads analysis-scoped nodes, edges, statistics, detail and
 
 ## Resume point
 
+The next milestone adds the goal-first home, persisted Guided/Professional navigation preference, shared project Copilot and bounded source previews from repository files and X-Ray selection. The operational dashboard moves to /overview. Copilot history is private to each person and project. Requests use unique identifiers to prevent duplicate provider calls and the existing budget ledger. The provider must be configured. Context currently covers project status, latest workflow and quality gate, plus selected analysis/node metadata.
+
+Verification for these changes passed 17 Python API tests, 76 frontend tests, lint, strict checks on changed Python files, mypy, typecheck, production build and four desktop/mobile browser checks for home/project creation and X-Ray. Provider transport in the Copilot test is an isolated recording provider. Live AI, streaming, action tools, full source-grounded answers and the remaining X-Ray modes still require work.
+
+The local review processes from the prior run have exited and need restarting after applying the new migration. The previous Code City SHA passed six CI jobs and failed the real sandbox runtime job with a missing result. A same-SHA retry has been requested.
+
 Reconcile the [existing feature-to-API inventory](../frontend-rebuild/FEATURE_API_MATRIX.md) with the current router and typed client. Complete the Phase 1 audit, map the six user journeys, then implement the frontend against these contracts. Keep the same-origin proxy, project authorization and digest-bound approvals at every entry point.
 
 ## Subsequent phases
