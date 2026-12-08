@@ -44,7 +44,7 @@ export default function ApprovalsPage() {
         </div>
         <QueryState query={projects} isEmpty={(d) => d.length === 0} empty={<EmptyState title="No projects" />}>
           {() => (pending.loading && pending.items.length === 0 ? <div className="p-4"><LoadingBlock rows={4} /></div> : visible.length === 0 ? (
-            <EmptyState title="Nothing is waiting for a decision" description="New approvals appear here automatically (checked every 30 seconds)." />
+            <EmptyState title={pending.errors ? "No approvals returned from available systems" : "Nothing is waiting for a decision"} description="Approvals are checked every 30 seconds. Open a project to review an unavailable system." />
           ) : (
             <ul className="divide-y divide-border">
               {visible.map((a) => (

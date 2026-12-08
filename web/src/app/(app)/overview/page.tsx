@@ -19,13 +19,12 @@ const HEALTH_PROJECTS = 6;
 
 async function projectHealth(project: Project, signal: AbortSignal) {
   const p = project.id;
-  const none = { items: [], total: 0, limit: 0, offset: 0 };
   const [running, qruns, rcases, dcases, deps] = await Promise.all([
     runs.list(p, { status: "running", limit: 5 }, signal).catch(() => null),
     quality.runs(p, { limit: 1 }, signal).catch(() => null),
     recovery.cases(p, signal).catch(() => null),
-    delivery.cases(p, { limit: 5 }, signal).catch(() => none),
-    delivery.deployments(p, signal).catch(() => ({ items: [] })),
+    delivery.cases(p, { limit: 5 }, signal).catch(() => null),
+    delivery.deployments(p, signal).catch(() => null),
   ]);
   return {
     project,
@@ -35,7 +34,9 @@ async function projectHealth(project: Project, signal: AbortSignal) {
     qualityAvailable: qruns !== null,
     openRecovery: rcases ? itemsOf(rcases).filter((c) => !["VERIFIED", "CANCELLED", "ROLLED_BACK", "REJECTED"].includes(c.state)).length : null,
     deliveries: itemsOf(dcases),
-    deployments: deps.items,
+    deployments: deps?.items ?? [],
+    deliveryAvailable: dcases !== null,
+    deploymentsAvailable: deps !== null,
   };
 }
 
@@ -69,6 +70,13 @@ export default function DashboardPage() {
   const recentDeliveries = rows.flatMap((h) => h.deliveries.map((d) => ({ ...d, project: h.project }))).sort((a, b) => b.created_at.localeCompare(a.created_at)).slice(0, 6);
   const recentDeployments = rows.flatMap((h) => h.deployments.map((d) => ({ ...d, project: h.project }))).sort((a, b) => b.created_at.localeCompare(a.created_at)).slice(0, 6);
   const partial = active.length > HEALTH_PROJECTS;
+  const loadingHealth = health.some(h => h.isPending);
+  const missingHealth = health.some(h => h.isError) || rows.length < Math.min(active.length, HEALTH_PROJECTS);
+  const runningUnknown = missingHealth || rows.some(h => h.running === null);
+  const recoveryUnknown = missingHealth || rows.some(h => h.openRecovery === null);
+  const qualityUnknown = missingHealth || rows.some(h => !h.qualityAvailable);
+  const deliveryUnknown = missingHealth || rows.some(h => !h.deliveryAvailable);
+  const deploymentUnknown = missingHealth || rows.some(h => !h.deploymentsAvailable);
 
   return (
     <div className="space-y-5">
@@ -87,13 +95,14 @@ export default function DashboardPage() {
               <Stat label="Quality gates not passing" value={health.some((h) => h.isPending) ? "…" : failing} tone={failing ? "danger" : undefined} hint={`${gates.length} latest gate${gates.length === 1 ? "" : "s"} checked`} />
               <Stat label="Open recovery cases" value={health.some((h) => h.isPending) ? "…" : recoveryTotal} tone={recoveryTotal ? "warning" : undefined} hint="not yet verified or closed" />
             </div>
+            {(runningUnknown || recoveryUnknown || qualityUnknown || approvals.errors > 0) && !loadingHealth && <p role="status" className="text-xs text-warning">Some systems could not be checked. Unavailable totals are shown as —.</p>}
             {partial && (
               <p className="text-xs text-muted">Health figures cover the {HEALTH_PROJECTS} most recent active projects; open a project for its full status.</p>
             )}
             <div className="grid gap-4 xl:grid-cols-3">
               <Panel title="Needs your attention" description="Pending decisions across systems" className="xl:col-span-2" actions={<Link href="/approvals" className="text-xs text-accent">All approvals</Link>}>
                 {approvals.loading ? <LoadingBlock rows={3} /> : approvals.items.length === 0 ? (
-                  <EmptyState title="Nothing is waiting for you" description="Approvals for briefs, plans, executions, repairs, deliveries, releases and deployments appear here." />
+                  <EmptyState title={approvals.errors ? "Some approvals could not be checked" : "Nothing is waiting for you"} description="Approvals for briefs, plans, executions, repairs, deliveries, releases and deployments appear here." />
                 ) : (
                   <ul className="divide-y divide-border">
                     {approvals.items.slice(0, 6).map((a) => (
@@ -123,14 +132,15 @@ export default function DashboardPage() {
                     { key: "gate", header: "Quality gate", cell: (r) => (r.latestQuality ? <StatusBadge status={r.latestQuality.gate_outcome ?? r.latestQuality.status} /> : <span className="text-xs text-subtle">{r.qualityAvailable ? "No runs" : "Unavailable"}</span>) },
                     { key: "running", header: "Running", cell: (r) => <span className="tabular">{r.running ?? "—"}</span> },
                     { key: "recovery", header: "Open recovery", cell: (r) => <span className="tabular">{r.openRecovery ?? "—"}</span>, hideBelow: "sm" },
-                    { key: "delivery", header: "Latest delivery", cell: (r) => (r.deliveries[0] ? <StatusBadge status={r.deliveries[0].state} /> : <span className="text-xs text-subtle">None</span>), hideBelow: "md" },
+                    { key: "delivery", header: "Latest delivery", cell: (r) => (r.deliveries[0] ? <StatusBadge status={r.deliveries[0].state} /> : <span className="text-xs text-subtle">{r.deliveryAvailable ? "None" : "Unavailable"}</span>), hideBelow: "md" },
                   ]}
                 />
               )}
             </Panel>
             <div className="grid gap-4 lg:grid-cols-2">
               <Panel title="Recent deliveries" bodyClassName="p-0">
-                {recentDeliveries.length === 0 ? <EmptyState title="No deliveries yet" description="Delivery cases start from a verified quality run." /> : (
+                {deliveryUnknown && <p role="status" className="p-3 text-xs text-warning">Some delivery records could not be loaded.</p>}
+                {recentDeliveries.length === 0 ? <EmptyState title={deliveryUnknown ? "Delivery history is incomplete" : "No deliveries yet"} description="Delivery cases start from a verified quality run." /> : (
                   <DataTable caption="Recent deliveries" rows={recentDeliveries} rowKey={(d) => d.id} rowHref={(d) => `/projects/${d.project.id}/delivery/${d.id}`}
                     columns={[
                       { key: "branch", header: "Branch", cell: (d) => <span className="font-mono text-xs">{d.branch}</span> },
@@ -141,7 +151,8 @@ export default function DashboardPage() {
                 )}
               </Panel>
               <Panel title="Recent deployments" description="Fake-provider deployments are labelled; no live deployment provider is integrated" bodyClassName="p-0">
-                {recentDeployments.length === 0 ? <EmptyState title="No deployments yet" /> : (
+                {deploymentUnknown && <p role="status" className="p-3 text-xs text-warning">Some deployment records could not be loaded.</p>}
+                {recentDeployments.length === 0 ? <EmptyState title={deploymentUnknown ? "Deployment history is incomplete" : "No deployments yet"} /> : (
                   <DataTable caption="Recent deployments" rows={recentDeployments} rowKey={(d) => d.id} rowHref={(d) => `/projects/${d.project.id}/deployments?deployment=${d.id}`}
                     columns={[
                       { key: "env", header: "Environment", cell: (d) => d.plan.environment?.name ?? (d.kind === "rollback" ? "rollback" : "—") },

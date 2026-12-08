@@ -1,6 +1,6 @@
-# API contract inventory
+# Current API contract inventory
 
-Generated from the local FastAPI application at the v2 branch point. Unspecified means the OpenAPI operation leaves the response shape open. Consult the implementation before adding a client.
+Generated from the development FastAPI application. All new project routes retain service-key and project-membership dependencies. Copilot history and cancellation additionally restrict access to the initiating person. Consult the route implementation for operations whose response schema is unspecified.
 
 | Method | Path | Request body | Successful response |
 | --- | --- | --- | --- |
@@ -66,6 +66,9 @@ Generated from the local FastAPI application at the v2 branch point. Unspecified
 | POST | `/v1/projects/{project_id}/bench/runs/{run_id}/cancel` | — | 200 unspecified |
 | GET | `/v1/projects/{project_id}/bench/runs/{run_id}/report` | — | 200 unspecified |
 | GET | `/v1/projects/{project_id}/bench/runs/{run_id}/results` | — | 200 unspecified |
+| GET | `/v1/projects/{project_id}/copilot/turns` | — | 200 list[Turn] |
+| POST | `/v1/projects/{project_id}/copilot/turns` | Question | 202 Turn |
+| POST | `/v1/projects/{project_id}/copilot/turns/{turn_id}/cancel` | — | 200 Turn |
 | GET | `/v1/projects/{project_id}/delivery/capabilities` | — | 200 unspecified |
 | POST | `/v1/projects/{project_id}/delivery/cases` | CaseCreate | 202 unspecified |
 | GET | `/v1/projects/{project_id}/delivery/cases` | — | 200 unspecified |
@@ -183,6 +186,7 @@ Generated from the local FastAPI application at the v2 branch point. Unspecified
 | GET | `/v1/projects/{project_id}/repository/analyses/{analysis_id}/graph/stats` | — | 200 unspecified |
 | GET | `/v1/projects/{project_id}/repository/analyses/{analysis_id}/graph/traverse` | — | 200 unspecified |
 | GET | `/v1/projects/{project_id}/repository/analyses/{analysis_id}/reports/{kind}` | — | 200 unspecified |
+| GET | `/v1/projects/{project_id}/repository/comparison` | — | 200 unspecified |
 | GET | `/v1/projects/{project_id}/repository/imports` | — | 200 unspecified |
 | POST | `/v1/projects/{project_id}/repository/imports/archive` | — | 202 unspecified |
 | POST | `/v1/projects/{project_id}/repository/imports/github` | GitHubImport | 202 unspecified |
@@ -193,6 +197,7 @@ Generated from the local FastAPI application at the v2 branch point. Unspecified
 | GET | `/v1/projects/{project_id}/repository/snapshots/{snapshot_id}` | — | 200 unspecified |
 | GET | `/v1/projects/{project_id}/repository/snapshots/{snapshot_id}/analyses` | — | 200 unspecified |
 | GET | `/v1/projects/{project_id}/repository/snapshots/{snapshot_id}/files` | — | 200 unspecified |
+| GET | `/v1/projects/{project_id}/repository/snapshots/{snapshot_id}/source` | — | 200 SourceExcerpt |
 | GET | `/v1/projects/{project_id}/runs` | — | 200 RunPage |
 | GET | `/v1/projects/{project_id}/runs/{run_id}` | — | 200 RunDetail |
 | POST | `/v1/projects/{project_id}/runs/{run_id}/cancel` | — | 200 src__boom__engine__api__RunRead |

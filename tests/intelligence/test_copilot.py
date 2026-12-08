@@ -2,11 +2,29 @@
 
 from uuid import uuid4
 
+from sqlalchemy import select
+
+import api
+from src.boom.engine.models import WorkflowRun
 from src.intelligence import service
 from src.llm import LLMClient
+from src.platform.database import get_session_factory
 from src.platform.models import MembershipRole
 from src.platform.repositories import organizations
 from tests.project_intel.test_workflow_api import auth
+from tests.workflow_support import run_until_settled
+
+
+def settle_request(project_id, request_id):
+    with get_session_factory()() as session:
+        job = session.scalar(
+            select(WorkflowRun).where(
+                WorkflowRun.project_id == project_id,
+                WorkflowRun.idempotency_key == f"copilot:{request_id}",
+            )
+        )
+        run_id = job.id
+    return run_until_settled(api.app.state.boom_registry, run_id)
 
 
 def test_personal_project_history_and_request_replay(client, project, user, other_user, db, monkeypatch):
@@ -25,13 +43,18 @@ def test_personal_project_history_and_request_replay(client, project, user, othe
     body = {"request_id": str(uuid4()), "question": "What is the project status?"}
     assert client.get(path, headers=auth(other_user.id)).status_code == 403
     response = client.post(path, headers=auth(user.id), json=body)
-    assert response.status_code == 200, response.text
+    assert response.status_code == 202, response.text
     assert response.json()["context"]["project"] == project.name
-    assert response.json()["status"] == "complete"
+    assert response.json()["status"] == "pending" and not prompts
     assert client.post(path, headers=auth(user.id), json=body).json()["id"] == response.json()["id"]
+    assert settle_request(project.id, body["request_id"]) == "completed"
+    history = client.get(path, headers=auth(user.id))
+    assert history.headers["cache-control"] == "private, no-store"
+    saved = history.json()[0]
+    assert saved["status"] == "complete"
     assert len(prompts) == 1
 
-    assert client.get(path, headers=auth(user.id)).json() == [response.json()]
+    assert client.get(path, headers=auth(user.id)).json() == [saved]
     organizations.add_member(
         db, organization_id=project.organization_id, user_id=other_user.id, role=MembershipRole.MEMBER
     )
@@ -66,5 +89,69 @@ def test_cancellation_keeps_the_provider_result_out_of_history(client, project, 
             "question": "Explain this project.",
         },
     )
-    assert response.status_code == 200, response.text
-    assert response.json()["status"] == "cancelled" and response.json()["answer"] is None
+    assert response.status_code == 202, response.text
+    assert settle_request(project.id, request_id) == "cancelled"
+    saved = client.get(path, headers=auth(user.id)).json()[0]
+    assert saved["status"] == "cancelled" and saved["answer"] is None
+
+
+def test_worker_failure_settles_the_pending_turn(client, project, user, monkeypatch):
+    from src.llm import LLMUnavailableError
+
+    class UnavailableClient(LLMClient):
+        provider_name = "recording"
+        model_name = "contract-test"
+
+        def generate(self, prompt):
+            raise LLMUnavailableError("Isolated provider failure.")
+
+    monkeypatch.setattr(service, "get_provider", UnavailableClient)
+    path = f"/v1/projects/{project.id}/copilot/turns"
+    request_id = str(uuid4())
+    response = client.post(
+        path,
+        headers=auth(user.id),
+        json={
+            "request_id": request_id,
+            "question": "Explain this project.",
+        },
+    )
+    assert response.status_code == 202
+    assert settle_request(project.id, request_id) == "failed"
+    saved = client.get(path, headers=auth(user.id)).json()[0]
+    assert saved["status"] == "failed" and saved["answer"] is None
+
+
+def test_cancelling_queued_turn_does_not_call_provider(client, project, user, monkeypatch):
+    def forbidden_provider():
+        raise AssertionError("Cancelled queued work must never obtain a provider.")
+
+    monkeypatch.setattr(service, "get_provider", forbidden_provider)
+    path = f"/v1/projects/{project.id}/copilot/turns"
+    request_id = str(uuid4())
+    response = client.post(
+        path,
+        headers=auth(user.id),
+        json={
+            "request_id": request_id,
+            "question": "Explain this project.",
+        },
+    )
+    assert response.status_code == 202
+    with get_session_factory()() as session:
+        job = session.scalar(
+            select(WorkflowRun).where(
+                WorkflowRun.project_id == project.id,
+                WorkflowRun.idempotency_key == f"copilot:{request_id}",
+            )
+        )
+        run_id = job.id
+    assert (
+        client.post(
+            f"/v1/projects/{project.id}/runs/{run_id}/cancel",
+            headers=auth(user.id),
+        ).status_code
+        == 409
+    )
+    assert client.post(f"{path}/{request_id}/cancel", headers=auth(user.id)).json()["status"] == "cancelled"
+    assert settle_request(project.id, request_id) == "cancelled"

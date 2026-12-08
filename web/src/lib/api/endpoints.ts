@@ -12,7 +12,7 @@ export const copilot = {
   cancel: (p: string, id: string) => request<T.CopilotTurn>(`${v1(p)}/copilot/turns/${id}/cancel`, {method:"POST"}),
   history: (p: string, signal?: AbortSignal) => request<T.CopilotTurn[]>(`${v1(p)}/copilot/turns`, { signal }),
   ask: (p: string, body: { request_id: string; question: string; page: string; analysis_id?: string; node_id?: string }) =>
-    request<T.CopilotTurn>(`${v1(p)}/copilot/turns`, { method: "POST", body, timeoutMs:95_000 }),
+    request<T.CopilotTurn>(`${v1(p)}/copilot/turns`, { method: "POST", body }),
 };
 
 export const platform = {

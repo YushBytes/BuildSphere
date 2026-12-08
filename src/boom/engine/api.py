@@ -108,6 +108,7 @@ class RunRead(BaseModel):
 
 # Where an owned run is cancelled instead (the owner's action applies the owner's authorization and state).
 OWNER_ACTIONS = {
+    "copilot": "POST /v1/projects/{project_id}/copilot/turns/{turn_id}/cancel",
     "sandbox": "POST /v1/projects/{project_id}/sandbox/executions/{job_id}/cancel",
     "quality": "POST /v1/projects/{project_id}/quality/runs/{quality_run_id}/cancel",
     "recovery": "POST /v1/projects/{project_id}/recovery/cases/{case_id}/cancel",

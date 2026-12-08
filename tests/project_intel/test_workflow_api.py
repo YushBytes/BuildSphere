@@ -163,22 +163,66 @@ def test_copilot_uses_verified_source_for_selected_symbol(client, analyzed, proj
     graph_url = f"{_base(project)}/analyses/{analyzed['analysis_id']}/graph"
     nodes = client.get(graph_url, headers=auth(user.id)).json()["nodes"]
     target = next(n for n in nodes if n["kind"] == "function" and n["name"] == "index")
+    request_id = str(uuid4())
     response = client.post(
         f"/v1/projects/{project.id}/copilot/turns",
         headers=auth(user.id),
         json={
-            "request_id": str(uuid4()),
+            "request_id": request_id,
             "question": "Explain this function.",
             "analysis_id": analyzed["analysis_id"],
             "node_id": target["id"],
         },
     )
-    assert response.status_code == 200, response.text
+    assert response.status_code == 202, response.text
+    from tests.intelligence.test_copilot import settle_request
+
+    assert settle_request(project.id, request_id) == "completed"
     assert prompts[0]["source_excerpt"]["path"] == target["path"]
     assert prompts[0]["source_excerpt"]["start_line"] == target["line_start"]
     assert prompts[0]["source_excerpt"]["lines"]
     assert "source_excerpt" not in response.json()["context"]
     assert response.json()["context"]["source_sha256"] == prompts[0]["source_excerpt"]["sha256"]
+
+
+def test_copilot_searches_only_registered_repository_evidence(client, analyzed, project, user, monkeypatch):
+    from src.intelligence import service
+    from src.llm import LLMClient, LLMResponse
+    from tests.intelligence.test_copilot import settle_request
+
+    prompts = []
+
+    class SearchClient(LLMClient):
+        provider_name = "recording"
+        model_name = "contract-test"
+
+        def generate(self, prompt):
+            raise AssertionError("The structured provider entry point is required.")
+
+        def complete(self, request):
+            prompts.append(json.loads(request.prompt))
+            text = (
+                json.dumps({"action": "search", "query": "orders"})
+                if request.json_schema
+                else "Orders use the cited files."
+            )
+            return LLMResponse(text=text, provider=self.provider_name, model=self.model_name)
+
+    monkeypatch.setattr(service, "get_provider", SearchClient)
+    request_id = str(uuid4())
+    body = {"request_id": request_id, "question": "Where are orders handled?"}
+    path = f"/v1/projects/{project.id}/copilot/turns"
+    assert client.post(path, headers=auth(user.id), json=body).status_code == 202
+    assert settle_request(project.id, request_id) == "completed"
+    assert len(prompts) == 2
+    assert prompts[1]["search_results"]["total"] > 0
+    assert prompts[1]["search_results"]["sources"]
+    assert "AKIAABCDEFGHIJKLMNOP" not in json.dumps(prompts)
+    turn = client.get(path, headers=auth(user.id)).json()[0]
+    assert turn["context"]["analysis_id"] == analyzed["analysis_id"]
+    assert turn["context"]["citations"]
+    assert client.post(path, headers=auth(user.id), json=body).json()["status"] == "complete"
+    assert len(prompts) == 2
 
 
 def test_graph_api_filters_searches_and_traverses(client, analyzed, project, user):

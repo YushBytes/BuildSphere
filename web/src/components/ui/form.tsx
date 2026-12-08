@@ -21,7 +21,7 @@ export function Field({ label, hint, error, children, required }: { label: strin
 }
 
 export function Input(props: InputHTMLAttributes<HTMLInputElement>) {
-  return <input {...props} className={cn(CONTROL, "h-8", props.className)} />;
+  return <input {...props} className={cn(CONTROL, "h-8 min-h-[44px] sm:min-h-0", props.className)} />;
 }
 
 export function Textarea(props: TextareaHTMLAttributes<HTMLTextAreaElement>) {
@@ -29,13 +29,13 @@ export function Textarea(props: TextareaHTMLAttributes<HTMLTextAreaElement>) {
 }
 
 export function Select(props: SelectHTMLAttributes<HTMLSelectElement>) {
-  return <select {...props} className={cn(CONTROL, "h-8", props.className)} />;
+  return <select {...props} className={cn(CONTROL, "h-8 min-h-[44px] sm:min-h-0", props.className)} />;
 }
 
 export function Checkbox({ label, ...props }: InputHTMLAttributes<HTMLInputElement> & { label: ReactNode }) {
   return (
-    <label className="flex items-start gap-2 text-[13px] text-fg">
-      <input type="checkbox" {...props} className="mt-0.5 size-4 accent-[var(--accent)]" />
+    <label className="flex min-h-[44px] items-center gap-2 text-[13px] text-fg sm:min-h-7">
+      <input type="checkbox" {...props} className="size-[24px] shrink-0 accent-[var(--accent)]" />
       <span>{label}</span>
     </label>
   );

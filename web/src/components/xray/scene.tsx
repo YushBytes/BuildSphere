@@ -6,7 +6,7 @@ import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import type { GraphNode, GraphEdge } from "@/lib/api/types";
 import { Button, Notice } from "@/components/ui/primitives";
 
-export type SceneMode = "city" | "network" | "architecture" | "flow" | "impact";
+export type SceneMode = "city" | "network" | "architecture" | "flow" | "impact" | "changes";
 const capacity = 600;
 
 export default function ProjectScene({ nodes, edges, selected, onSelect, mode }: {
@@ -46,10 +46,11 @@ export default function ProjectScene({ nodes, edges, selected, onSelect, mode }:
       degree.set(edge.source,(degree.get(edge.source) ?? 0)+1);
       degree.set(edge.target,(degree.get(edge.target) ?? 0)+1);
     }
-    const eligible = nodes.filter(n => mode === "city" ? n.kind === "file" : mode === "architecture"
+    const city = mode === "city" || mode === "changes";
+    const eligible = nodes.filter(n => city ? n.kind === "file" : mode === "architecture"
       ? ["component","endpoint","table","dependency"].includes(n.kind) : true);
     const visible = [...eligible].sort((a,b) => (a.path ?? a.kind).localeCompare(b.path ?? b.kind) || a.id.localeCompare(b.id)).slice(0,capacity);
-    const groups = [...new Set(visible.map(n => mode === "city" ? (n.path?.split("/").slice(0,-1).join("/") || "/") : n.kind))];
+    const groups = [...new Set(visible.map(n => city ? (n.path?.split("/").slice(0,-1).join("/") || "/") : n.kind))];
     const geometry = new THREE.BoxGeometry(1,1,1);
     const material = new THREE.MeshBasicMaterial();
     const mesh = new THREE.InstancedMesh(geometry,material,visible.length);
@@ -59,7 +60,7 @@ export default function ProjectScene({ nodes, edges, selected, onSelect, mode }:
     const groupCounts = new Map<string,number>();
     const groupWidth = Math.max(1,Math.ceil(Math.sqrt(visible.length / Math.max(1,groups.length))));
     for (const [index,node] of visible.entries()) {
-      const group = mode === "city" ? (node.path?.split("/").slice(0,-1).join("/") || "/") : node.kind;
+      const group = city ? (node.path?.split("/").slice(0,-1).join("/") || "/") : node.kind;
       const groupIndex = groups.indexOf(group);
       const local = groupCounts.get(group) ?? 0;
       groupCounts.set(group,local+1);
@@ -74,8 +75,8 @@ export default function ProjectScene({ nodes, edges, selected, onSelect, mode }:
       transform.scale.set(1,height,1);
       transform.updateMatrix();
       mesh.setMatrixAt(index,transform.matrix);
-      const color = mode === "impact"
-        ? new THREE.Color().setHSL(.55-Math.min(.5,(degree.get(node.id) ?? 0)/40),.65,.55)
+      const color = mode === "changes" ? node.attrs.change === "added" ? "#58c99a" : node.attrs.change === "removed" ? "#ff7775" : "#67a6ff" : mode === "impact"
+        ? Number(node.attrs.findings_count) > 0 ? "#ff7775" : new THREE.Color().setHSL(.55,.65,.35+Math.min(.3,(degree.get(node.id) ?? 0)/40))
         : new THREE.Color().setHSL(.48+(groupIndex%5)*.035,.55,.55);
       colors.push(new THREE.Color(color));
       mesh.setColorAt(index,node.id === selection.current ? new THREE.Color("#e9b95f") : colors[index]!);
@@ -173,6 +174,6 @@ export default function ProjectScene({ nodes, edges, selected, onSelect, mode }:
     {failure && <Notice tone="warning">Graphics are unavailable. Use the graph or node table to continue exploring.</Notice>}
     <div ref={host} className="h-[420px] overflow-hidden rounded-xl border border-border bg-code"/>
     <p role="status" className="min-h-5 text-xs text-muted">{hovered || "Drag to orbit. Scroll to zoom. Right-drag to pan."}</p>
-    <p className="text-xs text-muted">Up to {capacity} nodes and 4,000 input relationships. Gold indicates selection. {mode === "city" ? "Height shows file bytes on a logarithmic scale. Files are grouped by directory." : mode === "impact" ? "Warm colours indicate more graph connections. This estimates dependency concentration." : "Colours group node kinds."} {mode === "flow" && "Connections show static extracted calls and data access."}</p>
+    <p className="text-xs text-muted">Up to {capacity} nodes and 4,000 input relationships. Gold indicates selection. {mode === "changes" ? "Green files were added, red removed, and blue modified. Heights carry no metric in this view." : mode === "city" ? "Height shows file bytes on a logarithmic scale. Files are grouped by directory." : mode === "impact" ? "Red indicates loaded static findings. Brighter blue indicates more connections. These are review indicators and concentration estimates." : "Colours group node kinds."} {mode === "flow" && "Connections show static extracted calls and data access."}</p>
   </div>;
 }

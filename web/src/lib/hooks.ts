@@ -39,10 +39,11 @@ export interface PendingApproval {
 /** Projects considered for cross-project views (bounded so pages never fan out to every project at once). */
 export const MAX_PROJECTS_SCANNED = 12;
 
-async function pendingFor(project: Project, signal: AbortSignal): Promise<PendingApproval[]> {
+async function pendingFor(project: Project, signal: AbortSignal): Promise<{items:PendingApproval[];failedSources:number}> {
   const p = project.id;
   const base = `/projects/${p}`;
-  const safe = <T,>(promise: Promise<T>, fallback: T) => promise.catch(() => fallback);
+  let failedSources = 0;
+  const safe = <T,>(promise: Promise<T>, fallback: T) => promise.catch(() => {failedSources += 1;return fallback;});
   const [briefs, qruns, jobs, rcases, dcases, releases, agentApprovals] = await Promise.all([
     safe(runs.list(p, { status: "waiting_approval", limit: 20 }, signal), { items: [], total: 0, limit: 20, offset: 0 }),
     safe(quality.runs(p, { status: "awaiting_approval", limit: 20 }, signal), { items: [], total: 0, limit: 20, offset: 0 }),
@@ -87,7 +88,7 @@ async function pendingFor(project: Project, signal: AbortSignal): Promise<Pendin
       hash: a.operation_sha256, hashLabel: "operation hash", href: `${base}/agents/${a.execution_id}`, createdAt: a.requested_at,
       requirement: "Owner/admin; approves the exact operation hash" });
   }
-  return out;
+  return {items:out,failedSources};
 }
 
 export function usePendingApprovals(projects: Project[] | undefined) {
@@ -99,11 +100,11 @@ export function usePendingApprovals(projects: Project[] | undefined) {
       refetchInterval: 30_000,
     })),
   });
-  const items = results.flatMap((r) => r.data ?? []).sort((a, b) => (b.createdAt ?? "").localeCompare(a.createdAt ?? ""));
+  const items = results.flatMap((r) => r.data?.items ?? []).sort((a, b) => (b.createdAt ?? "").localeCompare(a.createdAt ?? ""));
   return {
     items,
     loading: results.some((r) => r.isPending),
-    errors: results.filter((r) => r.isError).length,
+    errors: results.filter((r) => r.isError || (r.data?.failedSources ?? 0) > 0).length,
     scanned: scanned.length,
     truncated: (projects?.length ?? 0) > scanned.length,
   };

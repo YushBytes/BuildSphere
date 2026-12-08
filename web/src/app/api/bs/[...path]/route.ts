@@ -62,8 +62,7 @@ async function forward(request: NextRequest, context: { params: Promise<{ path: 
   }
   const streaming = (request.headers.get("accept") ?? "").includes("text/event-stream");
   const controller = new AbortController();
-  const requestTimeout = /^v1\/projects\/[^/]+\/copilot\/turns$/.test(joined) && request.method === "POST" ? 90_000 : TIMEOUT_MS;
-  const timer = streaming ? null : setTimeout(() => controller.abort(), requestTimeout);
+  const timer = streaming ? null : setTimeout(() => controller.abort(), TIMEOUT_MS);
   request.signal.addEventListener("abort", () => controller.abort());
   const target = `${base.replace(/\/$/, "")}/${joined}${request.nextUrl.search}`;
   let upstream: Response;

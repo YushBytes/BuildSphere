@@ -307,6 +307,16 @@ describe("Delivery", () => {
 });
 
 describe("Approval Center", () => {
+  it("discloses unavailable systems instead of presenting an empty approval queue as complete", async () => {
+    const projects = fixture<Record<string, unknown>[]>("platform_projects");
+    mockApi({...baseRoutes(), [`GET platform/organizations/${orgId()}/projects`]: projects});
+    const {default: ApprovalsPage} = await import("@/app/(app)/approvals/page");
+    renderPage(<ApprovalsPage/>);
+    expect(await screen.findByText(/could not be checked; their approvals may be missing/)).toBeInTheDocument();
+    expect(screen.getByText("No approvals returned from available systems")).toBeInTheDocument();
+    expect(screen.queryByText("Nothing is waiting for a decision")).toBeNull();
+  });
+
   it("collects pending decisions from each system with their exact hashes", async () => {
     const projects = fixture<{ id: string }[]>("platform_projects");
     const pid = projects[0]?.id ?? "";

@@ -57,7 +57,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           onToggle={() => setSidebar(collapsed ? "expanded" : "collapsed")}
         />
         <div className="flex min-w-0 flex-1 flex-col">
-          <Topbar onOpenMenu={() => setMobileOpenOn(pathname)} />
+          <Topbar onOpenMenu={() => setMobileOpenOn(pathname)} navigationOpen={mobileOpen} />
           <main id="main" className="mx-auto w-full max-w-[1560px] flex-1 px-4 py-6 md:px-7 lg:px-9">
             {children}
           </main>
@@ -105,7 +105,7 @@ function NavLink({ item, href, active, collapsed, disabled }: { item: NavItem; h
     </>
   );
   const cls = cn(
-    "group flex h-9 items-center gap-2.5 rounded-md px-2.5 text-[13px] transition-colors",
+    "group flex h-9 min-h-[44px] md:min-h-0 items-center gap-2.5 rounded-md px-2.5 text-[13px] transition-colors",
     active ? "bg-accent-bg text-fg shadow-[inset_2px_0_0_var(--accent)]" : "text-muted hover:bg-surface-2 hover:text-fg",
     collapsed && "md:justify-center md:px-0",
   );
@@ -135,10 +135,11 @@ function Sidebar({ collapsed, mobileOpen, onCloseMobile, onToggle }: { collapsed
     <>
       {mobileOpen && <div className="fixed inset-0 z-30 bg-black/60 md:hidden" onClick={onCloseMobile} aria-hidden />}
       <aside
+        id="primary-navigation"
         aria-label="Primary"
         className={cn(
           "fixed inset-y-0 left-0 z-40 flex w-[268px] flex-col border-r border-border bg-surface transition-[width,transform] md:sticky md:top-0 md:h-screen md:translate-x-0",
-          mobileOpen ? "translate-x-0" : "-translate-x-full",
+          mobileOpen ? "visible translate-x-0" : "invisible -translate-x-full md:visible",
           collapsed ? "md:w-[68px]" : "md:w-[268px]",
         )}
       >
@@ -174,7 +175,7 @@ function Sidebar({ collapsed, mobileOpen, onCloseMobile, onToggle }: { collapsed
               {projectId ? (project.data?.name ?? `Project ${shortId(projectId)}`) : "Project tools"}
             </p>
             {[...new Set(tools.map((item) => item.group))].map((group) => <div key={group} className="mb-3 last:mb-0">
-              <p className={cn("mb-1 px-2.5 text-[10px] font-medium uppercase tracking-[0.12em] text-subtle/80", collapsed && "md:sr-only")}>{group}</p>
+              <p className={cn("mb-1 px-2.5 text-[10px] font-medium uppercase tracking-[0.12em] text-subtle", collapsed && "md:sr-only")}>{group}</p>
               <ul className="space-y-0.5">
               {tools.filter((item) => item.group === group).map((item) => {
                 const href = projectId ? `/projects/${projectId}/${item.projectPath}` : null;
@@ -229,7 +230,7 @@ function Breadcrumbs() {
   );
 }
 
-function Topbar({ onOpenMenu }: { onOpenMenu: () => void }) {
+function Topbar({ onOpenMenu, navigationOpen }: { onOpenMenu: () => void; navigationOpen:boolean }) {
   const { projectId } = useParams<{projectId?: string}>();
   const page = usePathname().split("/")[3] || "overview";
   const params = useSearchParams();
@@ -243,7 +244,7 @@ function Topbar({ onOpenMenu }: { onOpenMenu: () => void }) {
   const router = useRouter();
   return (
     <header className="sticky top-0 z-20 flex h-[60px] items-center gap-3 border-b border-border bg-bg/95 px-3 backdrop-blur-xl md:px-7 lg:px-9">
-      <button type="button" className="flex size-10 items-center justify-center rounded-lg text-muted hover:bg-surface-2 hover:text-fg md:hidden" onClick={onOpenMenu} aria-label="Open navigation">
+      <button type="button" className="flex size-10 items-center justify-center rounded-lg text-muted hover:bg-surface-2 hover:text-fg md:hidden" onClick={onOpenMenu} aria-label="Open navigation" aria-expanded={navigationOpen} aria-controls="primary-navigation">
         <Menu className="size-5" aria-hidden />
       </button>
       <Breadcrumbs />

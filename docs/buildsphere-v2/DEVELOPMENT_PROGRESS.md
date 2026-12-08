@@ -12,6 +12,19 @@ Project X-Ray already reads analysis-scoped nodes, edges, statistics, detail and
 
 ## Resume point
 
+Current milestone verification: 78 frontend tests passed, lint and production build passed, and the complete browser suite passed 23 checks with one intentional mobile keyboard skip. Unchanged WCAG scans cover dark and light themes, Guided and Professional navigation, home, learning, source exploration and the X-Ray node table. The source workspace now lazily loads a read-only CodeMirror editor with language highlighting and Find. Copilot is worker-backed and supports bounded, typed read-only graph search. Streaming and mutation tools remain open.
+
+
+Copilot now has a typed read-only evidence search plan for questions without a selected source. The worker can select the current project's completed analysis, search bounded graph metadata and retrieve up to three credential-screened excerpts. Citations retain verified paths, hashes and line references. Tests confirm the two provider calls, actual graph matches, withheld credential content and replay after automatic analysis resolution.
+
+The core 1.0.0 SRS benchmark failures were reproduced. Both narratives reference three of seven requirements and score 0.7143 against the unchanged 0.75 threshold. The findings are recorded in BENCHMARK_FINDINGS.md. Dataset and scoring behavior were preserved.
+
+The next milestone moves Copilot generation into project_copilot@1 on the existing worker. Submission persists the turn and workflow together. Worker execution re-authorizes membership, reconstructs bounded source evidence, uses the scoped usage ledger and checks the task fence before writing. Completion hooks settle failed or interrupted requests. The API offers person-scoped cancellation, and generic workflow controls refuse domain-owned cancellation.
+
+Local worker checks cover queued submission, replay, source grounding, cancellation before execution, cancellation during the provider call and provider failure. The relevant architecture/Intelligence set passed 47 tests. Workflow and repository API regression tests passed 24 tests. The frontend has 78 passing tests, including Markdown safety and partial approval coverage. Project overview now exposes an evidence-backed eight-stage journey. Operational totals distinguish unavailable results from zero. A paginated 3D snapshot-change view has been added.
+
+Automated WCAG scans passed for home, learning and source exploration. X-Ray initially failed target-size checks on filter checkboxes. Targets were enlarged and the unchanged scan then passed on desktop and mobile. Secondary-text contrast and mobile shared control sizes were improved. Final combined browser verification and the next push remain pending.
+
 Latest local results are 77 frontend tests, production build, lint, typecheck and the complete browser suite (21 passed, one intentional mobile skip). Six refined home/learning/WebGL checks subsequently passed. Four Copilot cancellation and architecture-guard tests passed after the cancellation changes. The integration suite passed 14 tests.
 
 The broad Python run finished with 1,019 passed, 25 skipped and three Windows sandbox link-creation failures. Re-running those exact three tests outside the sandbox produced two passes and one platform skip. The complete run began before the latest incremental tests were added, so its result is combined with the targeted results above. No protected parser test was run.
@@ -43,12 +56,12 @@ Reconcile the [existing feature-to-API inventory](../frontend-rebuild/FEATURE_AP
 | 2 | Frontend shell and design system | IN PROGRESS |
 | 3 | AI-first home and onboarding | IN PROGRESS |
 | 4 | Context-aware Copilot | IN PROGRESS |
-| 5 | Guided lifecycle | NOT STARTED |
+| 5 | Guided lifecycle | IN PROGRESS |
 | 6 | Six 3D X-Ray modes | IN PROGRESS |
 | 7 | Interactive code workspace | IN PROGRESS |
 | 8 | Project learning | IN PROGRESS |
 | 9 | Agent execution views | NOT STARTED |
-| 10 | Quality, recovery and health | NOT STARTED |
+| 10 | Quality, recovery and health | IN PROGRESS |
 | 11 | End-to-end backend integration | IN PROGRESS |
 | 12 | Performance, security and journey tests | IN PROGRESS |
 | 13 | Local review, final CI and pull request | NOT STARTED |

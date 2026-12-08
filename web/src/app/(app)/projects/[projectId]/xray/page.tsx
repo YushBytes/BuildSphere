@@ -58,6 +58,21 @@ export default function XRayPage() {
     queryFn: ({ signal }) => repository.graphTraverse(projectId, analysisId as string, { start: traverseStart, depth: Number(traverseDepth), direction: traverseDirection, max_nodes: 500 }, signal),
     enabled: Boolean(traverseStart && analysisId),
   });
+  const findings = useQuery({
+    queryKey:["repository-findings",projectId,analysisId],
+    queryFn:({signal}) => repository.findings(projectId,analysisId as string,signal),
+    enabled:Boolean(analysisId),
+  });
+  const sceneNodes = useMemo(() => {
+    const counts = new Map<string,number>();
+    for (const finding of findings.data?.items ?? []) {
+      const paths = new Set(finding.evidence.map(e => e.path).filter((path):path is string => typeof path === "string"));
+      for (const path of paths) counts.set(path,(counts.get(path) ?? 0)+1);
+    }
+    return (traversal.data?.nodes ?? filtered.nodes).map(node => ({
+      ...node,attrs:{...node.attrs,findings_count:node.path ? counts.get(node.path) ?? 0 : 0},
+    }));
+  },[findings.data,traversal.data,filtered.nodes]);
 
   if (!analysisId && analyses.isPending) return <LoadingBlock rows={6} />;
   if (!analysisId && analyses.isError) return <ErrorState error={analyses.error} onRetry={() => void analyses.refetch()} />;
@@ -134,10 +149,12 @@ export default function XRayPage() {
                   <label className="block text-sm">Visualization
                     <Select value={sceneMode} onChange={e => setSceneMode(e.target.value as typeof sceneMode)}>
                       <option value="city">Code City</option><option value="network">Dependency Network</option>
-                      <option value="architecture">Architecture</option><option value="flow">Static Execution Flow</option><option value="impact">Dependency Concentration</option>
+                      <option value="architecture">Architecture</option><option value="flow">Static Execution Flow</option><option value="impact">Impact and static findings</option>
                     </Select>
                   </label>
-                  <ProjectScene nodes={shownNodes} edges={shownEdges} selected={selected} onSelect={setSelected} mode={sceneMode}/>
+                  {sceneMode === "impact" && findings.isError && <Notice tone="warning">Static findings could not be loaded. Only dependency concentration is available.</Notice>}
+                  {sceneMode === "impact" && findings.data && findings.data.total > findings.data.items.length && <Notice tone="warning">Indicators cover the loaded findings page. Open repository analysis for additional results.</Notice>}
+                  <ProjectScene nodes={sceneNodes} edges={shownEdges} selected={selected} onSelect={setSelected} mode={sceneMode}/>
                 </div>}
                 {view === "city" && <CodeCity nodes={shownNodes} selected={selected} onSelect={setSelected} />}
                 {view === "graph" && (shownNodes.length ? <GraphCanvas nodes={shownNodes} edges={shownEdges} selected={selected} onSelect={setSelected} /> : <EmptyState title="No nodes match the filters" />)}
@@ -163,6 +180,18 @@ export default function XRayPage() {
                         ["Location", d.node.path ? `${d.node.path}${d.node.line_start ? `:${d.node.line_start}–${d.node.line_end}` : ""}` : "—"],
                         ["Support", String(d.node.attrs.support ?? "—")],
                       ]} />
+                      <details>
+                        <summary className="cursor-pointer text-sm">Static findings for this file</summary>
+                        <QueryState query={findings}>{data => {
+                          const related = data.items.filter(f => f.evidence.some(e => e.path === d.node.path));
+                          return <div className="mt-2 space-y-3">
+                            <p className="text-xs text-muted">Static indicators require review. This view covers {data.items.length} of {data.total} findings.</p>
+                            {related.length ? related.map(f => <article key={f.id} className="rounded border border-border p-2 text-xs">
+                              <p className="font-semibold">{f.title} · {f.severity}</p><p>{f.description}</p><p className="mt-1 text-muted">{f.recommendation}</p>
+                            </article>) : <p className="text-xs">No matching indicators in the loaded results.</p>}
+                          </div>;
+                        }}</QueryState>
+                      </details>
                       {activeAnalysis && d.node.path && <div>
                         <ButtonLink href={`/projects/${projectId}/code?${new URLSearchParams({ analysis: analysisId as string, file: d.node.path })}`}>Open code workspace</ButtonLink>
                         <Button size="sm" aria-expanded={sourceNode === selected} onClick={() => setSourceNode(sourceNode === selected ? null : selected)}>

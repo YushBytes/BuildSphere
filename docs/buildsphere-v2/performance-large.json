@@ -1,0 +1,83 @@
+{
+  "environment": {
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "cpus": 12,
+    "database": "sqlite",
+    "in_process_asgi": true,
+    "note": "In-process ASGI client (no network hop); results describe this machine only, not production capacity."
+  },
+  "results": [
+    {
+      "workload": "read (8 threads)",
+      "requests": 40,
+      "errors": 0,
+      "error_rate": 0.0,
+      "p50_ms": 50.18,
+      "p95_ms": 196.73,
+      "p99_ms": null,
+      "mean_ms": 67.2,
+      "throughput_rps": 89.0,
+      "wall_seconds": 0.45
+    },
+    {
+      "workload": "read with database rate limiting (8 threads)",
+      "requests": 40,
+      "errors": 0,
+      "error_rate": 0.0,
+      "p50_ms": 52.84,
+      "p95_ms": 732.95,
+      "p99_ms": null,
+      "mean_ms": 157.06,
+      "throughput_rps": 33.8,
+      "wall_seconds": 1.18
+    },
+    {
+      "workload": "write: idea upsert + overview (4 threads)",
+      "requests": 20,
+      "errors": 0,
+      "error_rate": 0.0,
+      "p50_ms": 28.62,
+      "p95_ms": 50.89,
+      "p99_ms": null,
+      "mean_ms": 28.83,
+      "throughput_rps": 119.5,
+      "wall_seconds": 0.17,
+      "version_conflicts_409": 1
+    },
+    {
+      "workload": "workflow: 4 repository imports, 4 workers",
+      "requests": 4,
+      "errors": 0,
+      "error_rate": 0.0,
+      "p50_ms": 59315.8,
+      "p95_ms": 59519.14,
+      "p99_ms": null,
+      "mean_ms": 59290.4,
+      "throughput_rps": 0.1,
+      "wall_seconds": 59.62,
+      "runs_completed": 4,
+      "runs_started": 4,
+      "synthetic_python_files": 2500,
+      "archive_bytes": 423349,
+      "cache_behavior": "Repeated identical imports exercise snapshot and analysis reuse.",
+      "note": "latency = time from worker start until each run finished"
+    },
+    {
+      "workload": "budget: 80 concurrent reservations, limit 50",
+      "requests": 80,
+      "errors": 0,
+      "error_rate": 0.0,
+      "p50_ms": 6.8,
+      "p95_ms": 459.18,
+      "p99_ms": null,
+      "mean_ms": 56.59,
+      "throughput_rps": 119.3,
+      "wall_seconds": 0.67,
+      "granted": 50,
+      "denied": 30,
+      "ledger_rows": 50,
+      "limit_held": true
+    }
+  ]
+}

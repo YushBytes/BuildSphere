@@ -22,35 +22,36 @@ export default function CodeWorkspace() {
     <QueryState query={analyses}>{data => {
       const ready = itemsOf(data).filter(a => a.status === "ready");
       const analysis = ready.find(a => a.id === search.get("analysis")) ?? ready[0];
-      return analysis ? <Workspace key={analysis.id} projectId={projectId} analysisId={analysis.id} snapshotId={analysis.snapshot_id} initialPath={search.get("file")} /> :
+      const requestedLine = Number(search.get("line") ?? 1);
+      const initialLine = Number.isSafeInteger(requestedLine) && requestedLine > 0 ? requestedLine : 1;
+      return analysis ? <Workspace key={analysis.id} projectId={projectId} analysisId={analysis.id} snapshotId={analysis.snapshot_id} initialPath={search.get("file")} initialLine={initialLine} /> :
         <EmptyState title="Import a repository to explore its code" action={<ButtonLink href={`/projects/${projectId}/repository`}>Import repository</ButtonLink>} />;
     }}</QueryState>
   </div>;
 }
 
-function Workspace({ projectId, analysisId, snapshotId, initialPath }: {
-  projectId: string; analysisId: string; snapshotId: string; initialPath: string | null;
+function Workspace({ projectId, analysisId, snapshotId, initialPath, initialLine }: {
+  projectId: string; analysisId: string; snapshotId: string; initialPath: string | null; initialLine:number;
 }) {
   const [prefix, setPrefix] = useState("");
   const [offset, setOffset] = useState(0);
   const [tabs, setTabs] = useState<string[]>(initialPath ? [initialPath] : []);
-  const [path, setPath] = useState(initialPath);
+  const path = initialPath;
+  const line = initialLine;
+  const openTabs = [...new Set([...tabs,...(path ? [path] : [])])].slice(-8);
   const files = useQuery({
     queryKey: ["code-files", projectId, snapshotId, prefix, offset],
     queryFn: ({ signal }) => repository.files(projectId, snapshotId, { path_prefix: prefix || undefined, limit: 50, offset }, signal),
   });
   const graph = useQuery({ queryKey: ["graph", projectId, analysisId], queryFn: ({ signal }) => repository.graph(projectId, analysisId, 2000, signal) });
   const symbols = graph.data?.nodes.filter(n => n.path === path) ?? [];
-  const [node, setNode] = useState<string | undefined>();
-  const [line, setLine] = useState(1);
-  function open(file: string) {
-    setPath(file);
-    setTabs(old => old.includes(file) ? old : [...old.slice(-7), file]);
-    setLine(1);
-    setNode(undefined);
+  const node = symbols.find(symbol => symbol.line_start === line && symbol.kind !== "file")?.id ?? symbols.find(symbol => symbol.kind === "file")?.id;
+  function open(file: string, targetLine = 1) {
+    setTabs([...new Set([...openTabs,file])].slice(-8));
     const url = new URL(window.location.href);
     url.searchParams.set("analysis", analysisId);
     url.searchParams.set("file", file);
+    url.searchParams.set("line",String(targetLine));
     window.history.replaceState(null, "", url);
   }
   return <div className="grid gap-4 xl:grid-cols-[230px_minmax(0,1fr)_320px]">
@@ -65,11 +66,11 @@ function Workspace({ projectId, analysisId, snapshotId, initialPath }: {
       </div>}</QueryState>
     </Panel>
     <div className="min-w-0 space-y-3">
-      <nav aria-label="Open files" className="flex gap-2 overflow-auto">{tabs.map(file => <Button key={file} size="sm" aria-pressed={file === path} onClick={() => open(file)}>{file.split("/").at(-1)}</Button>)}</nav>
+      <nav aria-label="Open files" className="flex gap-2 overflow-auto">{openTabs.map(file => <Button key={file} size="sm" aria-pressed={file === path} onClick={() => open(file)}>{file.split("/").at(-1)}</Button>)}</nav>
       {path ? <SourcePreview key={`${path}/${line}`} projectId={projectId} snapshotId={snapshotId} path={path} line={line} /> : <EmptyState title="Choose a file" />}
       {path && <Panel title="Symbols and relationships">
         <QueryState query={graph}>{() => <ul className="max-h-64 overflow-auto">{symbols.map(symbol => <li key={symbol.id} className="flex flex-wrap items-center gap-2 py-2 text-xs">
-          <button className="text-accent underline" onClick={() => { setNode(symbol.id); setLine(symbol.line_start ?? 1); }}>{symbol.name}</button><span>{symbol.kind} · line {symbol.line_start ?? "—"}</span>
+          <button className="text-accent underline" onClick={() => open(symbol.path ?? path ?? "",symbol.line_start ?? 1)}>{symbol.name}</button><span>{symbol.kind} · line {symbol.line_start ?? "—"}</span>
           <Link className="ml-auto underline" href={`/projects/${projectId}/xray?${new URLSearchParams({analysis:analysisId,node:symbol.id})}`}>Explore dependencies</Link>
         </li>)}</ul>}</QueryState>
       </Panel>}

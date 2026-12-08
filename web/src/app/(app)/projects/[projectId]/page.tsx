@@ -16,6 +16,7 @@ import { QueryState } from "@/components/ui/states";
 import { intelligence, platform, quality, runs } from "@/lib/api/endpoints";
 import { formatDateTime, humanize, relativeTime } from "@/lib/format";
 import { useProject } from "@/lib/hooks";
+import { ProjectJourney } from "@/components/project-journey";
 
 export default function ProjectOverviewPage() {
   const { projectId } = useParams<{ projectId: string }>();
@@ -71,6 +72,7 @@ export default function ProjectOverviewPage() {
               </form>
             </Panel>
           )}
+          <ProjectJourney projectId={projectId}/>
           <div className="grid gap-4 lg:grid-cols-3">
             <Panel title="Project" className="lg:col-span-1">
               <KeyValue columns={1} items={[

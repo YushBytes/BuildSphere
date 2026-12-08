@@ -18,6 +18,16 @@
     "scan:bundle": "node scripts/scan-bundle.mjs"
   },
   "dependencies": {
+    "@codemirror/lang-javascript": "6.2.5",
+    "@codemirror/lang-json": "6.0.2",
+    "@codemirror/lang-markdown": "6.5.3",
+    "@codemirror/lang-python": "6.2.1",
+    "@codemirror/lang-sql": "6.10.0",
+    "@codemirror/language": "6.13.1",
+    "@codemirror/search": "6.7.3",
+    "@codemirror/state": "6.7.6",
+    "@codemirror/view": "6.44.2",
+    "@lezer/highlight": "1.2.5",
     "@tanstack/react-query": "5.108.5",
     "lucide-react": "1.88.0",
     "next": "16.5.0",
@@ -29,6 +39,7 @@
     "zod": "4.6.7"
   },
   "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
     "@playwright/test": "1.65.2",
     "@tailwindcss/postcss": "4.3.5",
     "@testing-library/dom": "10.4.2",

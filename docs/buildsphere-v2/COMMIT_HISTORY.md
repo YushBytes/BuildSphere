@@ -4,3 +4,9 @@
 | --- | --- | --- |
 | c66413a575650e04e872781b8c5165a35ada732a | Verified branch point | Fetched origin/main and created the tracking branch. |
 | 964b06d7b4b9951a39860a131b4033da5a144f2b | Development branch CI | Push succeeded. All seven previous job definitions were retained. |
+| abe765a | Product audit and contract inventories | Pushed with the following milestone. |
+| ca5dbe0 | Selectable projected Code City | Local browser checks passed; runtime CI failure investigated. |
+| 553fa32 | Home, Copilot and source previews | Pushed; CI exposed architectural guards fixed in later commits. |
+| 225dee1 | Code exploration and source grounding | Local source and browser checks passed. |
+| f189d1d | Snapshot comparison and service boundaries | Local tests passed; later superseded in CI. |
+| 2f1de69 | WebGL, learning, onboarding and cancellation | Pushed and CI VERIFIED on the exact SHA. |

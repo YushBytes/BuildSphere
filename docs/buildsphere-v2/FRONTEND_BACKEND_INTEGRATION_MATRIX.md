@@ -1,5 +1,19 @@
 # Frontend integration inventory
 
+## Added interactions
+
+| Component and action | Contract | Permission and persistence | Loading, success and error behavior | Verification |
+| --- | --- | --- | --- | --- |
+| Copilot submits a question | POST /v1/projects/{id}/copilot/turns, Question → Turn, HTTP 202 | Project member, personal turn, durable worker job, metered provider | Pending turn polled across navigation, completed answer, failed retry or cancellation | Worker/API replay, cancellation, provider-failure and source-grounding tests |
+| Copilot reads history | GET /v1/projects/{id}/copilot/turns → Turn[] | Current person and project, private/no-store | Query loading/error, last 30 persisted turns | Isolation and cache-header assertions |
+| Copilot cancels | POST /v1/projects/{id}/copilot/turns/{turn}/cancel → Turn | Initiating person in authorized project, engine-owned cancellation | Late answers discarded, errors shown, queued work avoids provider access | Queued and in-flight cancellation tests |
+| Code and X-Ray open source | GET /repository/snapshots/{snapshot}/source, path/start_line → SourceExcerpt | Snapshot belongs to project, stored text, integrity and credential checks | 120-line window, 256 KiB limit, explicit unavailable/error states | Repository API and read-only editor browser tests |
+| X-Ray compares snapshots | GET /repository/comparison, baseline/candidate/limit/offset → page and counts | Both snapshots belong to project, read-only | Paginated changes and source previews, 3D current-page representation, errors visible | Identical/add/remove/foreign-project API tests and browser selection |
+| Learning review toggle | Browser preference per identity/project/analysis | Local UI preference | Review state persists across reload, independent of API analysis status | Desktop/mobile reload test |
+| Journey recommends stages | Existing Intelligence, analyses, run and quality reads | Existing project authorization, no automatic mutation | Evidence labels and links, unavailable status retained | Project creation and overview browser path |
+
+All backend calls use the existing same-origin proxy and server-side service key. The baseline route inventory below remains a reference for existing modules. Full action-level coverage for every preserved engineering route still requires reconciliation.
+
 Static inventory of baseline page entry points and their direct typed client calls. Shared hooks, nested components and server route handlers can issue additional calls. The action-level integration and permission review remains open.
 
 | Route | Direct client operations |

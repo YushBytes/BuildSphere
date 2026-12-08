@@ -104,6 +104,7 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--out", default="perf-results.json")
     parser.add_argument("--scale", type=float, default=1.0)
+    parser.add_argument("--repository-files", type=int, default=40)
     args = parser.parse_args()
     if "DATABASE_URL" not in os.environ:
         print("Set DATABASE_URL to a DISPOSABLE database.")
@@ -116,6 +117,8 @@ def main() -> int:
     from src import config as config_module
 
     config_module.get_settings.cache_clear()
+    if not 1 <= args.repository_files <= config_module.get_settings().pi_max_files - 2:
+        parser.error("Repository file count must fit the configured import limit, including two support files.")
     import api as api_module
     import src.agents.models  # noqa: F401
     import src.boom.engine.models  # noqa: F401
@@ -186,7 +189,7 @@ def main() -> int:
     imports = max(4, int(12 * scale))
     from fastapi.testclient import TestClient
 
-    archive = make_zip(40)
+    archive = make_zip(args.repository_files)
     created = {}
     with TestClient(app) as client:
         for _ in range(imports):
@@ -234,6 +237,9 @@ def main() -> int:
             {
                 "runs_completed": statuses.count("completed"),
                 "runs_started": len(started),
+                "synthetic_python_files": args.repository_files,
+                "archive_bytes": len(archive),
+                "cache_behavior": "Repeated identical imports exercise snapshot and analysis reuse.",
                 "note": "latency = time from worker start until each run finished",
             },
         )

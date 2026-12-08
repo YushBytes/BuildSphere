@@ -48,7 +48,7 @@ export interface CopilotTurn {
   answer: string | null;
   status: "pending" | "failed" | "complete" | "cancelled";
   provider: string;
-  context: { project: string; page: string; path?: string; analysis_id?: string; node_id?: string };
+  context: { project: string; page: string; path?: string; analysis_id?: string; node_id?: string; run_id?: string; search_status?: string; search_matches?: string; citations?: {path:string;sha256:string;line:number}[] };
   created_at: string;
 }
 export interface AuditLog {

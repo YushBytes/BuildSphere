@@ -5,6 +5,7 @@
  * credentials are used.
  */
 import { expect, type Page, test } from "@playwright/test";
+import AxeBuilder from "@axe-core/playwright";
 import { mkdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
@@ -79,6 +80,11 @@ async function capture(page: Page, name: string) {
   await page.screenshot({ path: join(directory, `${name}-${test.info().project.name}.png`), fullPage: true });
 }
 
+async function expectAccessible(page: Page) {
+  const results = await new AxeBuilder({page}).withTags(["wcag2a","wcag2aa","wcag21aa","wcag22aa"]).analyze();
+  expect(results.violations).toEqual([]);
+}
+
 test("dashboard, projects and project creation", async ({ page }) => {
   const created = { ...project(), id: "22222222-2222-4333-8444-555555555555", name: "New Service" };
   const posted = await api(page, { ...base(), [`POST platform/organizations/${org()}/projects`]: created, [`GET platform/projects/${created.id}`]: created });
@@ -87,6 +93,7 @@ test("dashboard, projects and project creation", async ({ page }) => {
   await page.getByRole("button", {name: "Hide guide",exact:true}).click();
   await page.reload();
   await expect(page.getByRole("button", {name: "Resume project guide",exact:true})).toBeVisible();
+  await expectAccessible(page);
   const homeCaptureDir = join(__dirname, "..", "..", "docs", "buildsphere-v2", "screenshots");
   mkdirSync(homeCaptureDir, {recursive:true});
   await page.screenshot({path:join(homeCaptureDir,`home-${test.info().project.name}.png`),fullPage:true});
@@ -104,6 +111,20 @@ test("dashboard, projects and project creation", async ({ page }) => {
   await page.getByRole("button", { name: "Create project" }).click();
   await expect(page).toHaveURL(new RegExp(`/projects/${created.id}$`));
   expect(posted.find((p) => p.path.endsWith("/projects"))?.body).toEqual({ name: "New Service", description: null });
+});
+
+test("light theme and Professional navigation remain accessible", async ({page}) => {
+  await page.addInitScript(() => {
+    localStorage.setItem("bs.theme","light");
+    localStorage.setItem("bs.experience","professional");
+  });
+  await api(page,base());
+  await page.goto("/");
+  await expect(page.getByRole("heading",{name:"What would you like to build or understand today?"})).toBeVisible();
+  await expect(page.locator("html")).toHaveAttribute("data-theme","light");
+  await openNav(page);
+  await expect(page.getByRole("combobox",{name:"Experience",exact:true})).toHaveValue("professional");
+  await expectAccessible(page);
 });
 
 test("Intelligence workflow: start a brief and review generated artifacts", async ({ page }) => {
@@ -155,13 +176,24 @@ test("Project Intelligence and workflow status", async ({ page }) => {
 test("Project X-Ray renders the real graph and its accessible table", async ({ page }) => {
   const analyses = fx("repo_analyses");
   const a = analyses.items[0];
-  await api(page, { ...base(), [`GET ${v1}/repository/analyses`]: analyses, [`GET ${v1}/repository/analyses/${a.id}/graph`]: fx("graph") });
+  const graph = fx("graph");
+  const readme = graph.nodes.find((n: {path:string;kind:string}) => n.path === "README.md" && n.kind === "file");
+  const related = graph.edges.filter((e:{source:string;target:string}) => e.source === readme.id || e.target === readme.id);
+  const neighborIds = new Set(related.flatMap((e:{source:string;target:string}) => [e.source,e.target]));
+  await api(page, { ...base(),
+    [`GET ${v1}/repository/analyses`]: analyses,
+    [`GET ${v1}/repository/analyses/${a.id}/graph`]: graph,
+    [`GET ${v1}/repository/analyses/${a.id}/findings`]: fx("repo_findings"),
+    [`GET ${v1}/repository/analyses/${a.id}/graph/nodes/${readme.id}`]: {node:readme,edges:related,neighbors:graph.nodes.filter((n:{id:string}) => neighborIds.has(n.id) && n.id !== readme.id),truncated:false},
+  });
   await page.goto(`/projects/${P}/xray`);
   await expect(page.getByRole("group", { name: /Project graph: \d+ nodes/ })).toBeVisible();
   await page.getByRole("tab",{name:"Interactive 3D",exact:true}).click();
   await expect(page.getByLabel("Interactive project architecture scene. Use the graph or node table for keyboard selection.")).toBeVisible();
   await page.getByRole("combobox",{name:"Visualization",exact:true}).selectOption("network");
   await page.getByRole("button",{name:"Reset camera",exact:true}).click();
+  await page.getByRole("combobox",{name:"Visualization",exact:true}).selectOption("impact");
+  await expect(page.getByText(/Red indicates loaded static findings/)).toBeVisible();
   await page.getByRole("tab", { name: "3D Code City" }).click();
   const city = page.getByRole("region", { name: "3D code city" });
   await expect(city).toBeVisible();
@@ -176,6 +208,7 @@ test("Project X-Ray renders the real graph and its accessible table", async ({ p
   await city.getByRole("button", { name: "Reset view" }).click();
   await page.getByRole("tab", { name: /Nodes/ }).click();
   await expect(page.getByRole("table", { name: "Graph nodes" })).toBeVisible();
+  await expectAccessible(page);
   await page.screenshot({ path: join(screenshotDir, `xray-nodes-${test.info().project.name}.png`), fullPage: true });
 });
 
@@ -193,6 +226,7 @@ test("learning progress survives reload for the selected repository version", as
   await page.getByRole("button",{name:"Mark reviewed",exact:true}).click();
   await page.reload();
   await expect(page.getByRole("button",{name:"Mark unread",exact:true})).toBeVisible();
+  await expectAccessible(page);
   const learningCaptureDir = join(__dirname, "..", "..", "docs", "buildsphere-v2", "screenshots");
   mkdirSync(learningCaptureDir, {recursive:true});
   await page.screenshot({path:join(learningCaptureDir,`learning-${test.info().project.name}.png`),fullPage:true});
@@ -203,18 +237,21 @@ test("snapshot comparison uses the selected immutable revisions", async ({ page 
   const analyses = fx("repo_analyses");
   const analysis = analyses.items[0];
   const snapshot = fx("repo_snapshot");
+  const newer = {...snapshot,id:"22222222-3333-4444-8555-666666666666"};
   await api(page, {
     ...base(),
     [`GET ${v1}/repository/analyses`]: analyses,
     [`GET ${v1}/repository/analyses/${analysis.id}/graph`]: fx("graph"),
-    [`GET ${v1}/repository/snapshots`]: {items:[snapshot],total:1,limit:50,offset:0},
-    [`GET ${v1}/repository/comparison`]: {items:[],counts:{},total:0,limit:50,offset:0,note:"Inventory comparison of the same snapshot."},
+    [`GET ${v1}/repository/snapshots`]: {items:[snapshot,newer],total:2,limit:50,offset:0},
+    [`GET ${v1}/repository/comparison`]: {items:[{path:"README.md",change:"modified",before_sha256:"a".repeat(64),after_sha256:"b".repeat(64)}],counts:{modified:1},total:1,limit:50,offset:0,note:"Isolated two-snapshot comparison contract."},
   });
   await page.goto(`/projects/${P}/xray`);
   await page.getByText("Compare repository snapshots", {exact:true}).click();
   await page.getByRole("combobox", {name: "Before", exact:true}).selectOption(snapshot.id);
-  await page.getByRole("combobox", {name: "After", exact:true}).selectOption(snapshot.id);
-  await expect(page.getByText("Inventory comparison of the same snapshot.")).toBeVisible();
+  await page.getByRole("combobox", {name: "After", exact:true}).selectOption(newer.id);
+  await expect(page.getByText("Isolated two-snapshot comparison contract.")).toBeVisible();
+  await page.getByRole("button",{name:"Explore these changes in 3D",exact:true}).click();
+  await expect(page.getByLabel("Interactive project architecture scene. Use the graph or node table for keyboard selection.")).toBeVisible();
 });
 
 test("code workspace opens immutable source and symbol locations", async ({ page }) => {
@@ -238,6 +275,17 @@ test("code workspace opens immutable source and symbol locations", async ({ page
   await page.goto(`/projects/${P}/code`);
   await page.getByRole("button", { name: "README.md", exact: true }).click();
   await expect(page.getByLabel("Source of README.md")).toContainText("Isolated source-view contract fixture");
+  const source = page.getByLabel("Source of README.md");
+  await expect(source).toHaveAttribute("aria-readonly","true");
+  const sourceBeforeTyping = await source.textContent();
+  await source.focus();
+  await source.press("x");
+  expect(await source.textContent()).toBe(sourceBeforeTyping);
+  await source.press("Control+f");
+  await expect(page.getByRole("textbox",{name:"Find",exact:true})).toBeVisible();
+  await page.getByRole("textbox",{name:"Find",exact:true}).fill("source");
+  await page.keyboard.press("Escape");
+  await expectAccessible(page);
   await expect(page.getByRole("link", {name: "Explore dependencies"}).first()).toHaveAttribute("href", /xray\?analysis=/);
 });
 

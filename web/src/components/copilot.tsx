@@ -29,7 +29,7 @@ export function Copilot({ projectId, page, analysisId, nodeId, suggestions = [] 
     onSuccess:() => client.invalidateQueries({queryKey:key}),
   });
   const history = useQuery({ queryKey: key, queryFn: ({ signal }) => copilot.history(projectId, signal),
-    refetchInterval: q => ask.isPending || q.state.data?.some(t => t.status === "pending" && Date.now()-Date.parse(t.created_at) < 120_000) ? 3000 : false });
+    refetchInterval: q => ask.isPending || q.state.data?.some(t => t.status === "pending") ? 3000 : false });
   return <section className="space-y-3" aria-label="BuildSphere Copilot">
     {suggestions.length > 0 && <div className="flex flex-wrap gap-2">{suggestions.map(text =>
       <Button key={text} size="sm" className="h-auto min-h-9 justify-start whitespace-normal py-2 text-left" disabled={ask.isPending} onClick={() => {setQuestion(text); setRequestId(null);}}>{text}</Button>)}</div>}
@@ -38,9 +38,14 @@ export function Copilot({ projectId, page, analysisId, nodeId, suggestions = [] 
         <p className="text-sm font-semibold">{turn.question}</p>
         {turn.answer ? <div className="mt-2 space-y-3 break-words text-sm [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:pl-5 [&_pre]:overflow-auto [&_pre]:rounded-lg [&_pre]:bg-code [&_pre]:p-3 [&_code]:font-mono [&_h1]:text-lg [&_h2]:font-semibold [&_h3]:font-semibold">
           <Markdown skipHtml components={{img:() => null,a:({href,children}) => <a href={href} target="_blank" rel="noopener noreferrer" className="text-accent underline">{children}</a>}}>{turn.answer}</Markdown>
-        </div> : <p className="mt-1 text-sm">{turn.status === "pending" ? "Awaiting a provider response." : turn.status === "cancelled" ? "Request cancelled." : "This request failed."}</p>}
+        </div> : <p className="mt-1 text-sm">{turn.status === "pending" ? "Queued or generating. You can leave this page and return." : turn.status === "cancelled" ? "Request cancelled." : "This request failed."}</p>}
         {turn.status === "pending" && <Button size="sm" disabled={cancel.isPending} onClick={() => cancel.mutate(turn.id)}>Cancel response</Button>}
-        <p className="mt-1 text-xs text-muted">{turn.provider} · {turn.context.project} · {turn.context.path || turn.context.page}</p>
+        {turn.status === "failed" && <Button size="sm" onClick={() => {setQuestion(turn.question);setRequestId(null);}}>Retry question</Button>}
+        <p className="mt-1 text-xs text-muted">AI response · {turn.provider} · {turn.context.project} · {turn.context.path || turn.context.page}</p>
+        {turn.context.run_id && <Link className="mr-3 text-xs text-accent underline" href={`/projects/${projectId}/workflows/${turn.context.run_id}`}>View background task</Link>}
+        {turn.context.search_status && <p className="mt-1 text-xs text-muted">{turn.context.search_status}{turn.context.search_matches && ` ${turn.context.search_matches} graph matches.`}</p>}
+        {turn.context.analysis_id && turn.context.citations?.map(citation =>
+          <Link key={`${citation.path}/${citation.line}`} className="mr-3 text-xs text-accent underline" title={`SHA-256 ${citation.sha256}`} href={`/projects/${projectId}/code?${new URLSearchParams({analysis:turn.context.analysis_id as string,file:citation.path,line:String(citation.line)})}`}>{citation.path}:{citation.line}</Link>)}
         {turn.context.analysis_id && <Link className="text-xs text-accent underline" href={`/projects/${projectId}/xray?${new URLSearchParams({analysis: turn.context.analysis_id, ...(turn.context.node_id ? {node: turn.context.node_id} : {})})}`}>Inspect cited analysis</Link>}
       </article>)}
     </div>}</QueryState>
