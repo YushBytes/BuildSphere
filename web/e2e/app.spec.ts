@@ -172,13 +172,15 @@ test("product tour explains supported actions and remembers completion",async ({
   await expect(page.getByRole("button",{name:"Revisit product tour",exact:true})).toBeVisible();
 });
 
-test("home keeps saved conversation behind a disclosure and submits suggested questions once",async ({page}) => {
+test("home keeps saved conversation behind a disclosure and submits suggested questions once",async ({page,isMobile}) => {
   let turns=[{id:"previous-turn",question:"An earlier private question.",answer:"An earlier answer.",status:"complete",provider:"recording",context:{project:"Gym Booking",page:"home"},created_at:"2026-12-09T00:00:00Z"}];
   const posted=await api(page,{...base(),
     [`GET ${v1}/copilot/turns`]:()=>({body:turns}),
-    [`POST ${v1}/copilot/turns`]:(body:unknown)=>{const input=body as {question:string};const turn={...turns[0]!,id:"new-turn",question:input.question,answer:"A source-grounded response."};turns=[...turns,turn];return {body:turn};},
+    [`POST ${v1}/copilot/turns`]:(body:unknown)=>{const input=body as {question:string};const turn={...turns[0]!,id:"new-turn",question:input.question,answer:"# Supported explanation\n\nA source-grounded response."};turns=[...turns,turn];return {body:turn};},
   });
   await page.goto("/");
+  if(isMobile){const target=await page.getByRole("button",{name:"Account menu",exact:true}).boundingBox();expect(target?.width).toBeGreaterThanOrEqual(44);expect(target?.height).toBeGreaterThanOrEqual(44);}
+  await expect(page.getByText("Ask about this project",{exact:true})).toBeVisible();
   await expect(page.getByText("An earlier private question.",{exact:true})).not.toBeVisible();
   await page.getByRole("button",{name:"Where should I start reading the code?",exact:true}).click();
   const prompt=page.getByRole("textbox",{name:"Question for project Copilot",exact:true});
@@ -186,6 +188,7 @@ test("home keeps saved conversation behind a disclosure and submits suggested qu
   await expect(prompt).toHaveValue("Where should I start reading the code?");
   await prompt.press("Control+Enter");
   await expect(page.getByText("A source-grounded response.",{exact:true})).toBeVisible();
+  await expect(page.getByRole("heading",{name:"Supported explanation",level:3,exact:true})).toBeVisible();
   expect(posted).toHaveLength(1);
   expect(posted[0]?.body).toMatchObject({question:"Where should I start reading the code?",page:"home",use_project_memory:false});
   await expectAccessible(page);

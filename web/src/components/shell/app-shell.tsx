@@ -246,7 +246,7 @@ function Topbar({ onOpenMenu, navigationOpen }: { onOpenMenu: () => void; naviga
   const router = useRouter();
   return (
     <header className="sticky top-0 z-20 flex h-[60px] items-center gap-3 border-b border-border bg-bg/95 px-3 backdrop-blur-xl md:px-7 lg:px-9">
-      <button type="button" className="flex size-10 items-center justify-center rounded-lg text-muted hover:bg-surface-2 hover:text-fg md:hidden" onClick={onOpenMenu} aria-label="Open navigation" aria-expanded={navigationOpen} aria-controls="primary-navigation">
+      <button type="button" className="flex size-10 min-h-[44px] min-w-[44px] items-center justify-center rounded-lg text-muted hover:bg-surface-2 hover:text-fg md:hidden" onClick={onOpenMenu} aria-label="Open navigation" aria-expanded={navigationOpen} aria-controls="primary-navigation">
         <Menu className="size-5" aria-hidden />
       </button>
       <Breadcrumbs />
@@ -311,7 +311,7 @@ function UserMenu() {
         aria-haspopup="menu"
         aria-expanded={open}
         onClick={() => setOpen((o) => !o)}
-        className="flex size-7 items-center justify-center rounded-full border border-border bg-surface-2 text-[11px] font-semibold text-fg"
+        className="flex size-7 min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-border bg-surface-2 text-[11px] font-semibold text-fg md:min-h-0 md:min-w-0"
         aria-label="Account menu"
       >
         {initials}

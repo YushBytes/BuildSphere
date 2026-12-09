@@ -2,7 +2,7 @@
 
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { ArrowUpRight, MessageSquare, ShieldCheck } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
 import Markdown from "react-markdown";
 import { useSession } from "@/components/providers";
@@ -34,6 +34,7 @@ export function Copilot({ projectId, page, analysisId, nodeId, suggestions = [] 
   const [projectMemory,setProjectMemory]=useState(false);
   const [clearing,setClearing]=useState(false);
   const [historyOpen,setHistoryOpen]=useState(page !== "home");
+  const questionId=useId();
   const key = ["copilot", session?.userId, projectId];
   const ask = useMutation({
     mutationFn: (id: string) => copilot.ask(projectId, { request_id: id, question: question.trim(), page, analysis_id: analysisId, node_id: nodeId, use_history:memory !== "off", use_project_memory:projectMemory }),
@@ -56,7 +57,8 @@ export function Copilot({ projectId, page, analysisId, nodeId, suggestions = [] 
       setHistoryOpen(true);
       ask.mutate(id);
     }}>
-      <Textarea aria-label="Question for project Copilot" className="border-0 bg-transparent text-base" rows={3} value={question} maxLength={2400} disabled={ask.isPending}
+      <label htmlFor={questionId} className="mb-3 block text-xs font-medium text-muted">Ask about this project</label>
+      <Textarea id={questionId} aria-label="Question for project Copilot" className="border-0 bg-transparent text-base" rows={3} value={question} maxLength={2400} disabled={ask.isPending}
         onKeyDown={e => {if(e.key === "Enter" && (e.metaKey || e.ctrlKey) && !e.nativeEvent.isComposing) {e.preventDefault();e.currentTarget.form?.requestSubmit();}}}
         placeholder={nodeId ? "What does this component do?" : "Ask a question about this project…"}
         onChange={e => { setRequestId(null); setQuestion(e.target.value); }} />
@@ -78,10 +80,10 @@ export function Copilot({ projectId, page, analysisId, nodeId, suggestions = [] 
     <QueryState query={history}>{turns => <div className="max-h-[45vh] space-y-4 overflow-auto" aria-live="polite">
       {turns.length === 0 && <p className="py-4 text-sm text-muted">Your project conversations will appear here. Ask a question to begin.</p>}
       {turns.map(turn => <article key={turn.id} className="rounded-xl border border-border bg-surface p-4">
-        <p className="text-sm font-semibold">{turn.question}</p>
+        <h2 className="text-sm font-semibold">{turn.question}</h2>
         {turn.status === "pending" && (turn.id === streamedTurnId ? <PendingResponse key={turn.id} projectId={projectId} turnId={turn.id} userId={session?.userId}/> : <p className="mt-1 text-xs text-muted">This response is still running. Progress refreshes in the background.</p>)}
         {turn.answer ? <div className="mt-2 space-y-3 break-words text-sm [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:pl-5 [&_pre]:overflow-auto [&_pre]:rounded-lg [&_pre]:bg-code [&_pre]:p-3 [&_code]:font-mono [&_h1]:text-lg [&_h2]:font-semibold [&_h3]:font-semibold">
-          <Markdown skipHtml components={{img:() => null,a:({href,children}) => <a href={href} target="_blank" rel="noopener noreferrer" className="text-accent underline">{children}</a>}}>{turn.answer}</Markdown>
+          <Markdown skipHtml components={{img:() => null,h1:({children})=><h3 className="font-semibold">{children}</h3>,h2:({children})=><h3 className="font-semibold">{children}</h3>,h3:({children})=><h3 className="font-semibold">{children}</h3>,h4:({children})=><h3 className="font-semibold">{children}</h3>,h5:({children})=><h3 className="font-semibold">{children}</h3>,h6:({children})=><h3 className="font-semibold">{children}</h3>,a:({href,children}) => <a href={href} target="_blank" rel="noopener noreferrer" className="text-accent underline">{children}</a>}}>{turn.answer}</Markdown>
         </div> : <p className="mt-1 text-sm">{turn.status === "pending" ? "Queued or generating. You can leave this page and return." : turn.status === "cancelled" ? "Request cancelled." : failureGuidance(turn.failure_code)}</p>}
         {turn.status === "pending" && <Button size="sm" disabled={cancel.isPending} onClick={() => cancel.mutate(turn.id)}>Cancel response</Button>}
         {turn.status === "failed" && <Button size="sm" onClick={() => {setQuestion(turn.question);setRequestId(null);}}>Retry question</Button>}
