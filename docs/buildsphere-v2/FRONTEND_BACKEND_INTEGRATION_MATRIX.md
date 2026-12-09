@@ -61,3 +61,13 @@ Static inventory of baseline page entry points and their direct typed client cal
 | Present project | Loaded immutable graph, source/X-Ray links | Desktop/mobile modal, navigation and export checks |
 
 The review builder composes supported read-only checks. Arbitrary code, custom task types and deployment actions are not accepted.
+
+## Decision, diff and evolution integration
+
+| Interaction | API and persistence | Acceptance |
+| --- | --- | --- |
+| Record/revise decision | GET/POST decisions; shared project rows, audit IDs, preserved revisions | API tenant/replay/credential tests and desktop/mobile reload/revision |
+| Include project memory | use_project_memory on existing Copilot request; three current notes at worker time | Default exclusion, explicit inclusion, replay-mode mismatch tests |
+| Inspect source changes | Existing source API for authorized windows; local bounded LCS presentation | Reconstruction tests, browser highlight/absent/withheld-source checks |
+| Inspect relationship changes | GET repository/relationship-comparison; SQL ID differences and compatible ready analyses | Paging, reverse, version mismatch, authorization and exact revision links |
+| Focus a large graph | Existing graph route extended with q/path_prefix applied before limit | Literal prefix/wildcard tests and browser requests beyond loaded-page scope |

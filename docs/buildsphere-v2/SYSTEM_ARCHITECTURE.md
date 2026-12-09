@@ -4,4 +4,4 @@ Next.js pages use TanStack Query and typed functions in `web/src/lib/api/endpoin
 
 FastAPI registers distinct intelligence, repository, workflow, sandbox, quality, recovery, delivery and benchmark routers. Workers perform asynchronous jobs. Migrations and persisted artifacts supply authoritative history. SSE exposes ordered workflow events. See [cross-system integration](../architecture/END_TO_END_INTEGRATION.md).
 
-Planned additions include project-scoped conversations with citations, bounded source access and a lazy-loaded scene consuming the existing graph. Preserve the original analysis ID with each evidence reference. Store the comparison analysis ID separately when displaying change over time.
+Implemented additions include personal project conversations with citations and private SSE, bounded source access, an append-only shared decision journal and a lazy-loaded scene consuming the existing graph. Preserve the original analysis ID with each evidence reference. Store the comparison analysis ID separately when displaying change over time.

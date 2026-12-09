@@ -290,6 +290,52 @@ def test_reimporting_identical_content_reuses_the_snapshot_and_cached_analysis(c
     assert reverse["counts"] == {"removed": 1}
 
 
+def test_graph_scope_searches_before_the_result_limit(client, analyzed, project, user):
+    path = f"{_base(project)}/analyses/{analyzed['analysis_id']}/graph"
+    response = client.get(path, params={"q": "new_does_not_exist", "limit": 1}, headers=auth(user.id))
+    assert response.status_code == 200 and response.json()["total_nodes"] == 0
+    scoped = client.get(path, params={"path_prefix": "app/services/", "limit": 1}, headers=auth(user.id)).json()
+    assert scoped["total_nodes"] > len(scoped["nodes"]) and len(scoped["nodes"]) == 1
+    assert scoped["nodes"][0]["path"].startswith("app/services/")
+    for literal in ("%", "app/serv%"):
+        result = client.get(path, params={"path_prefix": literal}, headers=auth(user.id)).json()
+        assert result["total_nodes"] == 0
+    assert client.get(path, params={"q": "%"}, headers=auth(user.id)).json()["total_nodes"] == 0
+
+
+def test_relationship_evolution_is_paged_authorized_and_version_aware(client, analyzed, project, user, other_user, db):
+    params = {"baseline": analyzed["snapshot_id"], "candidate": analyzed["snapshot_id"]}
+    path = f"{_base(project)}/relationship-comparison"
+    empty = client.get(path, params=params, headers=auth(user.id))
+    assert empty.status_code == 200 and empty.json()["total"] == 0
+    assert empty.headers["cache-control"] == "private, no-store"
+    changed = make_zip({**SAMPLE_REPO, "app/new.py": "from app.main import run\n\ndef start():\n    run()\n"})
+    status, newer = _run(client, project, user, _upload(client, project, user, changed))
+    assert status == "completed"
+    params["candidate"] = newer["snapshot_id"]
+    result = client.get(path, params={**params, "limit": 1}, headers=auth(user.id)).json()
+    assert result["total"] >= 2 and len(result["items"]) == 1
+    assert result["counts"]["added"] >= 2 and not result["counts"].get("removed")
+    assert result["items"][0]["analysis_id"] == newer["analysis_id"]
+    second = client.get(path, params={**params, "limit": 1, "offset": 1}, headers=auth(user.id)).json()
+    assert second["items"][0]["edge_id"] != result["items"][0]["edge_id"]
+    reverse = client.get(
+        path, params={"baseline": params["candidate"], "candidate": params["baseline"]}, headers=auth(user.id)
+    ).json()
+    assert reverse["counts"] == {"removed": result["counts"]["added"]}
+    assert all(row["analysis_id"] == newer["analysis_id"] for row in reverse["items"])
+    assert client.get(path, params=params, headers=auth(other_user.id)).status_code == 403
+    assert client.get(path, params={**params, "candidate": str(uuid4())}, headers=auth(user.id)).status_code == 404
+    db.expire_all()
+    analysis = db.get(ProjectAnalysis, newer["analysis_id"])
+    analysis.analyzer_version = "pi-future"
+    db.commit()
+    assert client.get(path, params=params, headers=auth(user.id)).json()["code"] == "ANALYZER_MISMATCH"
+    analysis.status = "running"
+    db.commit()
+    assert client.get(path, params=params, headers=auth(user.id)).json()["code"] == "ANALYSIS_REQUIRED"
+
+
 def test_github_import_records_the_commit_sha(client, wired, project, user):
     r = client.post(
         f"{_base(project)}/imports/github",

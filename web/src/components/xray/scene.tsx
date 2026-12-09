@@ -7,7 +7,6 @@ import type { GraphNode, GraphEdge } from "@/lib/api/types";
 import { Button, Notice } from "@/components/ui/primitives";
 
 export type SceneMode = "city" | "network" | "architecture" | "flow" | "impact" | "changes";
-const capacity = 600;
 
 export default function ProjectScene({ nodes, edges, selected, onSelect, mode }: {
   nodes: GraphNode[]; edges: GraphEdge[]; selected: string | null; onSelect: (id: string) => void; mode: SceneMode;
@@ -19,12 +18,13 @@ export default function ProjectScene({ nodes, edges, selected, onSelect, mode }:
   const [failure, setFailure] = useState(false);
   const [fullscreenWarning,setFullscreenWarning]=useState(false);
   const [hovered, setHovered] = useState("");
+  const [capacity,setCapacity]=useState(600);
   const sceneNodes=useMemo(() => {
     const city=mode === "city" || mode === "changes";
     const eligible=nodes.filter(n => city ? n.kind === "file" : mode === "architecture"
       ? ["component","endpoint","table","dependency"].includes(n.kind) : true);
     return {total:eligible.length,visible:[...eligible].sort((a,b) => (a.path ?? a.kind).localeCompare(b.path ?? b.kind) || a.id.localeCompare(b.id)).slice(0,capacity)};
-  },[nodes,mode]);
+  },[nodes,mode,capacity]);
   const visible=sceneNodes.visible;
   const selectionVisible=Boolean(selected && visible.some(n => n.id === selected));
   useEffect(() => { pick.current = onSelect; }, [onSelect]);
@@ -190,6 +190,7 @@ export default function ProjectScene({ nodes, edges, selected, onSelect, mode }:
   }, [visible,edges,mode]);
   return <div className="space-y-2">
     <div className="flex flex-wrap gap-2">
+      <label className="flex items-center gap-2 text-xs">3D detail limit<select className="rounded border border-border bg-surface px-2 py-1 text-fg" value={capacity} onChange={event => setCapacity(Number(event.target.value))}><option value={150}>150 nodes</option><option value={300}>300 nodes</option><option value={600}>600 nodes</option></select></label>
       <Button size="sm" onClick={() => control.current?.reset()}>Reset camera</Button>
       <Button size="sm" disabled={!selectionVisible} onClick={() => control.current?.focus()}>Focus selection</Button>
       <Button size="sm" onClick={() => {

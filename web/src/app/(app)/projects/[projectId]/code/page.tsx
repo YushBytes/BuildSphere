@@ -3,6 +3,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { useParams, useSearchParams } from "next/navigation";
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import { useState } from "react";
 import { Copilot } from "@/components/copilot";
 import { SourcePreview } from "@/components/xray/source-preview";
@@ -12,10 +13,12 @@ import { Button, ButtonLink, Panel } from "@/components/ui/primitives";
 import { EmptyState, QueryState } from "@/components/ui/states";
 import { itemsOf } from "@/lib/api/client";
 import { repository } from "@/lib/api/endpoints";
+const SnapshotComparison=dynamic(() => import("@/components/xray/snapshot-comparison").then(module => module.SnapshotComparison));
 
 export default function CodeWorkspace() {
   const { projectId } = useParams<{ projectId: string }>();
   const search = useSearchParams();
+  const [compare,setCompare]=useState(false);
   const analyses = useQuery({ queryKey: ["analyses", projectId], queryFn: ({ signal }) => repository.analyses(projectId, signal) });
   return <div className="space-y-4">
     <PageHeader title="Explore code" description="Read an immutable repository snapshot and inspect its extracted symbols." />
@@ -27,6 +30,8 @@ export default function CodeWorkspace() {
       return analysis ? <Workspace key={analysis.id} projectId={projectId} analysisId={analysis.id} snapshotId={analysis.snapshot_id} initialPath={search.get("file")} initialLine={initialLine} /> :
         <EmptyState title="Import a repository to explore its code" action={<ButtonLink href={`/projects/${projectId}/repository`}>Import repository</ButtonLink>} />;
     }}</QueryState>
+    <Button aria-expanded={compare} onClick={() => setCompare(!compare)}>Compare repository snapshots</Button>
+    {compare && <SnapshotComparison projectId={projectId}/>}
   </div>;
 }
 

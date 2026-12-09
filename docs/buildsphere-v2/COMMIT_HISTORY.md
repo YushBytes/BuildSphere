@@ -16,3 +16,5 @@
 386de65: scoped agent requests and actual dependency maps. Next milestone adds repository presentation, bounded durable review composition, personal conversation controls and real provider/repository verification evidence.
 
 34e60f3: presentation, confirmed review composition, personal Copilot controls and real Gemini evidence. All seven exact-SHA CI jobs passed. Next milestone adds metered paragraph streaming, private reconnectable SSE, home archive attachment, confirmed Copilot review cards and responsive 3D camera controls.
+
+1e27835: private metered streaming, confirmed review actions, archive attachment and camera fixes. Six CI jobs and PostgreSQL passed; the complete job timed out during SQLite. The next milestone includes shared decisions, opted-in memory, source/relationship comparison, full-analysis graph scoping and a larger unchanged-suite CI allowance.

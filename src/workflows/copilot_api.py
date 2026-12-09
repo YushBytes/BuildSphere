@@ -44,6 +44,7 @@ class Question(BaseModel):
     analysis_id: UUID | None = None
     node_id: str | None = Field(default=None, max_length=40)
     use_history: bool = True
+    use_project_memory: bool = False
 
 
 class Turn(BaseModel):
@@ -219,8 +220,11 @@ def ask(
         "status": project.status.value,
         "page": payload.page,
         "history_mode": "recent" if payload.use_history else "off",
+        "project_memory_mode": "on" if payload.use_project_memory else "off",
     }
-    request_context_keys = ("page", "node_id", "history_mode") + (("analysis_id",) if payload.analysis_id else ())
+    request_context_keys = ("page", "node_id", "history_mode", "project_memory_mode") + (
+        ("analysis_id",) if payload.analysis_id else ()
+    )
     source = None
     if payload.analysis_id:
         analysis = db.get(ProjectAnalysis, str(payload.analysis_id))
@@ -269,7 +273,10 @@ def ask(
             or saved.user_id != user.id
             or saved.question != question
             or any(
-                saved.context.get(key, "recent" if key == "history_mode" else None) != context.get(key)
+                saved.context.get(
+                    key, "recent" if key == "history_mode" else "off" if key == "project_memory_mode" else None
+                )
+                != context.get(key)
                 for key in request_context_keys
             )
         ):
@@ -315,7 +322,10 @@ def ask(
             saved is None
             or saved.question != question
             or any(
-                saved.context.get(key, "recent" if key == "history_mode" else None) != context.get(key)
+                saved.context.get(
+                    key, "recent" if key == "history_mode" else "off" if key == "project_memory_mode" else None
+                )
+                != context.get(key)
                 for key in request_context_keys
             )
         ):

@@ -41,6 +41,25 @@ class CopilotTurn(UUIDPKMixin, Base):
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_utcnow)
 
 
+class ProjectDecision(UUIDPKMixin, Base):
+    """Append-only shared project notes; never a domain approval or execution authority."""
+
+    __tablename__ = "project_decisions"
+    __table_args__ = (
+        Index("ix_project_decisions_history", "project_id", "created_at"),
+        UniqueConstraint("supersedes_id", name="uq_project_decision_successor"),
+    )
+
+    project_id: Mapped[str] = mapped_column(ForeignKey("platform_projects.id", ondelete="CASCADE"))
+    created_by: Mapped[str | None] = mapped_column(ForeignKey("platform_users.id", ondelete="SET NULL"))
+    title: Mapped[str] = mapped_column(String(120))
+    decision: Mapped[str] = mapped_column(Text)
+    rationale: Mapped[str] = mapped_column(Text)
+    analysis_id: Mapped[str | None] = mapped_column(ForeignKey("pi_analyses.id", ondelete="SET NULL"))
+    supersedes_id: Mapped[str | None] = mapped_column(ForeignKey("project_decisions.id", ondelete="CASCADE"))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_utcnow)
+
+
 class IdeaRevision(UUIDPKMixin, Base):
     __tablename__ = "intelligence_idea_revisions"
     __table_args__ = (UniqueConstraint("project_id", "revision", name="uq_intelligence_idea_project_revision"),)

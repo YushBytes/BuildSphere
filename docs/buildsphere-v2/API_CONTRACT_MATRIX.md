@@ -242,3 +242,13 @@ Copilot submission also accepts use_history (default true). DELETE /v1/projects/
 | GET | `/v1/projects/{project_id}/copilot/turns/{turn_id}/events` | — | 200 private SSE snapshots |
 
 The stream requires personal turn ownership. A fresh query enforces active identity and current membership for each snapshot. Sessions end after 15 seconds and reconnect without generating provider work. The response is private and not cacheable. The browser follows one latest pending response per Copilot view and keeps bounded polling fallback.
+
+## Shared decision memory and graph evolution
+
+| Method | Path | Contract |
+| --- | --- | --- |
+| GET | `/v1/projects/{project_id}/decisions` | Private/no-store DecisionPage; limit 1–50, bounded offset |
+| POST | `/v1/projects/{project_id}/decisions` | UUID idempotency, title/decision/rationale bounds, optional authorized analysis and one-successor revision |
+| GET | `/v1/projects/{project_id}/repository/relationship-comparison` | Authorized snapshots, ready compatible analyses, paged extracted non-containment edge changes |
+
+Copilot accepts use_project_memory (default false). Only three current project notes enter opted-in worker context; saved turn metadata retains IDs. Graph reads accept q and a literal path_prefix before the result limit. Existing source credential/integrity checks and approval boundaries remain in force.

@@ -12,8 +12,13 @@ export const copilot = {
   clear: (p:string) => request<void>(`${v1(p)}/copilot/turns`,{method:"DELETE"}),
   cancel: (p: string, id: string) => request<T.CopilotTurn>(`${v1(p)}/copilot/turns/${id}/cancel`, {method:"POST"}),
   history: (p: string, signal?: AbortSignal) => request<T.CopilotTurn[]>(`${v1(p)}/copilot/turns`, { signal }),
-  ask: (p: string, body: { request_id: string; question: string; page: string; analysis_id?: string; node_id?: string; use_history?:boolean }) =>
+  ask: (p: string, body: { request_id: string; question: string; page: string; analysis_id?: string; node_id?: string; use_history?:boolean; use_project_memory?:boolean }) =>
     request<T.CopilotTurn>(`${v1(p)}/copilot/turns`, { method: "POST", body }),
+};
+
+export const decisions = {
+  list:(p:string,offset=0,signal?:AbortSignal) => request<Page<T.ProjectDecision>>(`${v1(p)}/decisions${query({offset,limit:20})}`,{signal}),
+  record:(p:string,body:{request_id:string;title:string;decision:string;rationale:string;supersedes_id?:string;analysis_id?:string}) => request<T.ProjectDecision>(`${v1(p)}/decisions`,{method:"POST",body}),
 };
 
 export const platform = {
@@ -91,6 +96,8 @@ export const intelligence = {
 };
 
 export const repository = {
+  relationshipChanges:(p:string,baseline:string,candidate:string,offset:number,signal?:AbortSignal) =>
+    request<Page<{edge_id:string;kind:string;source_id:string;target_id:string;change:"added"|"removed";analysis_id:string;source_name:string;source_path:string|null;target_name:string;target_path:string|null}> & {counts:Record<string,number>;note:string;analyzer_version:string}>(`${v1(p)}/repository/relationship-comparison${query({baseline,candidate,offset,limit:50})}`,{signal}),
   compare: (p: string, baseline: string, candidate: string, offset: number, signal?: AbortSignal) =>
     request<Page<{path: string; change: "added" | "modified" | "removed"; before_sha256: string | null; after_sha256: string | null}> & {counts: Record<string,number>; note: string}>(
       `${v1(p)}/repository/comparison${query({baseline,candidate,offset,limit:50})}`, {signal}),
@@ -112,7 +119,7 @@ export const repository = {
   report: (p: string, id: string, kind: string, signal?: AbortSignal) => request<T.Json>(`${v1(p)}/repository/analyses/${id}/reports/${kind}`, { signal }),
   findings: (p: string, id: string, signal?: AbortSignal) => request<Page<T.RepoFinding> & { note?: string }>(`${v1(p)}/repository/analyses/${id}/findings`, { signal }),
   docs: (p: string, id: string, signal?: AbortSignal) => request<T.Json>(`${v1(p)}/repository/analyses/${id}/docs`, { signal }),
-  graph: (p: string, id: string, limit = 500, signal?: AbortSignal) => request<T.Graph>(`${v1(p)}/repository/analyses/${id}/graph${query({ limit })}`, { signal }),
+  graph: (p: string, id: string, limit = 500, signal?: AbortSignal, scope:{q?:string;path_prefix?:string}={}) => request<T.Graph>(`${v1(p)}/repository/analyses/${id}/graph${query({ limit,...scope })}`, { signal }),
   graphStats: (p: string, id: string, signal?: AbortSignal) => request<T.Json>(`${v1(p)}/repository/analyses/${id}/graph/stats`, { signal }),
   graphNode: (p: string, id: string, nodeId: string, signal?: AbortSignal) =>
     request<{ node: T.GraphNode; neighbors: T.GraphNode[]; edges: T.GraphEdge[]; truncated: boolean }>(

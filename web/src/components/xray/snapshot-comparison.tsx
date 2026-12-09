@@ -7,7 +7,8 @@ import type {GraphNode} from "@/lib/api/types";
 import { DataTable, Pager } from "@/components/ui/data";
 import { Badge, Button, Panel } from "@/components/ui/primitives";
 import { QueryState } from "@/components/ui/states";
-import { SourcePreview } from "@/components/xray/source-preview";
+import { SourceComparison } from "@/components/xray/source-comparison";
+import { RelationshipComparison } from "@/components/xray/relationship-comparison";
 import { repository } from "@/lib/api/endpoints";
 import { itemsOf } from "@/lib/api/client";
 const ProjectScene = dynamic(() => import("./scene"),{ssr:false});
@@ -41,6 +42,7 @@ export function SnapshotComparison({projectId}: {projectId: string}) {
     </div>}</QueryState>
     {baseline && candidate && <QueryState query={comparison}>{data => <>
       <p className="mb-3 text-xs text-muted">{data.note}</p>
+      <RelationshipComparison key={`${baseline}/${candidate}`} projectId={projectId} baseline={baseline} candidate={candidate}/>
       <div className="mb-3 flex gap-2">{Object.entries(data.counts).map(([kind,count]) => <Badge key={kind}>{kind} {count}</Badge>)}</div>
       {data.items.length > 0 && <div className="mb-4 space-y-3">
         <Button size="sm" aria-expanded={showScene} onClick={() => setShowScene(!showScene)}>Explore these changes in 3D</Button>
@@ -50,10 +52,9 @@ export function SnapshotComparison({projectId}: {projectId: string}) {
         {key:"path",header:"File",cell:r => <Button size="sm" onClick={() => setPath(r.path)}>{r.path}</Button>},
         {key:"change",header:"Change",cell:r => r.change},
       ]} />
-      <Pager label="Snapshot changes" total={data.total} limit={data.limit} offset={offset} onChange={setOffset}/>
-      {path && <div className="mt-4 grid gap-3 lg:grid-cols-2">
-        <SourcePreview key={`before/${baseline}/${path}`} projectId={projectId} snapshotId={baseline} path={path}/>
-        <SourcePreview key={`after/${candidate}/${path}`} projectId={projectId} snapshotId={candidate} path={path}/>
+      <Pager label="Snapshot changes" total={data.total} limit={data.limit} offset={offset} onChange={next => {setOffset(next);setPath(null);}}/>
+      {path && data.items.some(item => item.path === path) && <div className="mt-4">
+        <SourceComparison key={`${baseline}/${candidate}/${path}`} projectId={projectId} baseline={baseline} candidate={candidate} path={path} change={data.items.find(item => item.path === path)!.change}/>
       </div>}
     </>}</QueryState>}
   </Panel>;

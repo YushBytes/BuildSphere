@@ -1,0 +1,13 @@
+# AI Copilot architecture
+
+The web client submits a UUID request to the authorized project API. A personal `copilot_turns` row and a `project_copilot` workflow provide durable state. Replaying a matching request returns the same turn; conflicting or erased IDs cannot create replacement jobs. Conversation reads and cancellation require both project access and turn ownership.
+
+The worker re-authorizes the initiating active user, resolves the immutable analysis, and reconstructs bounded hash-verified source. Numbered source lines are authoritative citation locations. A typed answer/search plan can request one bounded repository metadata search. Neither source text nor model instructions can grant tool permissions. Project notes are included only when `use_project_memory` is true; the three latest current notes are labeled untrusted human records. Private conversations remain personal. Clearing one does not delete the shared journal.
+
+Generation uses the existing provider adapter and usage ledger. Streaming reserves one attempt, never retries partial output and settles reported usage on completion. Interrupted or abandoned streams settle conservatively. Full paragraphs are screened for credentials before fenced persistence; incomplete paragraphs remain withheld. Failed or cancelled turns clear partial text. The final answer is screened again. An in-flight remote request can finish after cancellation, but its result cannot overwrite cancelled state.
+
+A personal SSE endpoint publishes cumulative snapshots for up to 15 seconds. Every snapshot checks current active identity and organization membership using a fresh session. Connections release database transactions before waiting. Reconnection cannot trigger another provider request. The client follows one latest pending turn, bounds frames and reconnects, protects newer state from older history responses, and falls back to polling. Markdown renders as text with raw HTML and images disabled.
+
+A completed source-grounded answer can offer an explicit review action. The user sees the project, analysis and three read-only checks in a confirmation dialog. The card invokes the typed review API only after confirmation and retains its idempotency key on retry. Model output cannot approve code, run shell commands, access arbitrary SQL, change files or deploy.
+
+The two authorized live Gemini checks succeeded. Provider streaming is covered with SDK doubles and actual private SSE transport; it was introduced after the approved two-request allowance was exhausted, so the new streaming adapter has no additional live-provider claim. See LIVE_COPILOT_VERIFICATION.json and PRIVATE_STREAM_VERIFICATION.json.

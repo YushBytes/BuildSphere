@@ -53,7 +53,9 @@ jobs:
   test:
     name: Tests (Python 3.12, PostgreSQL 16 + SQLite)
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    # Both complete suites run sequentially; PostgreSQL alone can take about 15 minutes.
+    # Preserve all tests and allow the SQLite run to finish on slower hosted runners.
+    timeout-minutes: 40
     services:
       postgres:
         image: postgres:16

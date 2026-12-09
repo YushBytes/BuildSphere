@@ -51,6 +51,18 @@ def test_personal_project_history_and_request_replay(client, project, user, othe
             return LLMResponse(text=self.generate(request.prompt), provider=self.provider_name, model=self.model_name)
 
     monkeypatch.setattr(service, "get_provider", RecordingClient)
+    note_id = str(uuid4())
+    recorded = client.post(
+        f"/v1/projects/{project.id}/decisions",
+        headers=auth(user.id),
+        json={
+            "request_id": note_id,
+            "title": "Prefer queued work",
+            "decision": "Use bounded workers",
+            "rationale": "Responsiveness",
+        },
+    )
+    assert recorded.status_code == 201, recorded.text
     path = f"/v1/projects/{project.id}/copilot/turns"
     body = {"request_id": str(uuid4()), "question": "What is the project status?"}
     assert client.get(path, headers=auth(other_user.id)).status_code == 403
@@ -65,6 +77,7 @@ def test_personal_project_history_and_request_replay(client, project, user, othe
     saved = history.json()[0]
     assert saved["status"] == "complete"
     assert len(prompts) == 1
+    assert json.loads(prompts[0])["project_decisions"] == []
     events = client.get(f"{path}/{saved['id']}/events", headers=auth(user.id))
     assert events.status_code == 200 and "private, no-store" in events.headers["cache-control"]
     assert "event: TURN" in events.text and "event: STREAM_END" in events.text
@@ -83,10 +96,20 @@ def test_personal_project_history_and_request_replay(client, project, user, othe
     assert client.post(path, headers=auth(user.id), json=no_memory).status_code == 202
     assert settle_request(project.id, no_memory["request_id"]) == "completed"
     assert json.loads(prompts[-1])["history"] == []
-    followup = {"request_id": str(uuid4()), "question": "Recall our earlier project question."}
+    followup = {
+        "request_id": str(uuid4()),
+        "question": "Recall our earlier project question.",
+        "use_project_memory": True,
+    }
     assert client.post(path, headers=auth(user.id), json=followup).status_code == 202
     assert settle_request(project.id, followup["request_id"]) == "completed"
     assert any(row[0] == body["question"] for row in json.loads(prompts[-1])["history"])
+    assert json.loads(prompts[-1])["project_decisions"][0]["id"] == note_id
+    memory_turn = next(
+        row for row in client.get(path, headers=auth(user.id)).json() if row["id"] == followup["request_id"]
+    )
+    assert memory_turn["context"]["project_decision_ids"] == [note_id]
+    assert client.post(path, headers=auth(user.id), json={**followup, "use_project_memory": False}).status_code == 409
     assert client.delete(path, headers=auth(other_user.id)).status_code == 204
     assert len(client.get(path, headers=auth(user.id)).json()) == 3
     assert client.delete(path, headers=auth(user.id)).status_code == 204

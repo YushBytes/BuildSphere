@@ -31,10 +31,11 @@ export function Copilot({ projectId, page, analysisId, nodeId, suggestions = [] 
   const [question, setQuestion] = useState("");
   const [requestId, setRequestId] = useState<string | null>(null);
   const [memory,setMemory]=usePreference(`bs.copilot-memory.${session?.userId}.${projectId}`);
+  const [projectMemory,setProjectMemory]=useState(false);
   const [clearing,setClearing]=useState(false);
   const key = ["copilot", session?.userId, projectId];
   const ask = useMutation({
-    mutationFn: (id: string) => copilot.ask(projectId, { request_id: id, question: question.trim(), page, analysis_id: analysisId, node_id: nodeId, use_history:memory !== "off" }),
+    mutationFn: (id: string) => copilot.ask(projectId, { request_id: id, question: question.trim(), page, analysis_id: analysisId, node_id: nodeId, use_history:memory !== "off", use_project_memory:projectMemory }),
     onSuccess: (turn) => { if (turn.status !== "failed") setQuestion(""); setRequestId(null); },
     onSettled: () => client.invalidateQueries({ queryKey: key }),
   });
@@ -48,6 +49,7 @@ export function Copilot({ projectId, page, analysisId, nodeId, suggestions = [] 
   return <section className="space-y-3" aria-label="BuildSphere Copilot">
     <div className="flex flex-wrap items-center justify-between gap-2">
       <Checkbox label="Include recent conversation" checked={memory !== "off"} disabled={ask.isPending} onChange={e => {setMemory(e.target.checked ? "recent" : "off");setRequestId(null);}}/>
+      <Checkbox label="Include shared project decisions" checked={projectMemory} disabled={ask.isPending} onChange={e => {setProjectMemory(e.target.checked);setRequestId(null);}}/>
       {Boolean(history.data?.length) && <Button size="sm" variant="ghost" disabled={ask.isPending || history.data?.some(t => t.status === "pending")} onClick={() => setClearing(true)}>Clear conversation</Button>}
     </div>
     {suggestions.length > 0 && <div className="flex flex-wrap gap-2">{suggestions.map(text =>
@@ -62,6 +64,7 @@ export function Copilot({ projectId, page, analysisId, nodeId, suggestions = [] 
         {turn.status === "pending" && <Button size="sm" disabled={cancel.isPending} onClick={() => cancel.mutate(turn.id)}>Cancel response</Button>}
         {turn.status === "failed" && <Button size="sm" onClick={() => {setQuestion(turn.question);setRequestId(null);}}>Retry question</Button>}
         <p className="mt-1 text-xs text-muted">AI response · {turn.provider} · {turn.context.project} · {turn.context.path || turn.context.page}</p>
+        {Boolean(turn.context.project_decision_ids?.length) && <p className="mt-1 text-xs text-muted">Used {turn.context.project_decision_ids!.length} human-recorded project notes. <Link className="text-accent underline" href={`/projects/${projectId}#engineering-decisions`}>Review decision history</Link></p>}
         {turn.context.run_id && <Link className="mr-3 text-xs text-accent underline" href={`/projects/${projectId}/workflows/${turn.context.run_id}`}>View background task</Link>}
         {turn.context.search_status && <p className="mt-1 text-xs text-muted">{turn.context.search_status}{turn.context.search_matches && ` ${turn.context.search_matches} graph matches.`}</p>}
         {turn.context.analysis_id && turn.context.citations?.map(citation =>

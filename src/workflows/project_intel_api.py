@@ -31,6 +31,7 @@ from src.platform.services.auth import get_current_user
 from src.platform.services.errors import NotFoundError
 from src.project_intel import graph
 from src.project_intel.archive import ArchiveError, detect_format
+from src.project_intel.evolution import relationship_changes
 from src.project_intel.github import GitHubError, parse_repository_url, validate_ref
 from src.project_intel.models import Finding, ProjectAnalysis, RepositorySnapshot, SnapshotFile
 from src.project_intel.source import SourceUnavailable, excerpt
@@ -375,6 +376,44 @@ def snapshot_analyses(
 # ── Analyses and reports ────────────────────────────────────────────────────
 
 
+@router.get("/relationship-comparison")
+def compare_relationships(
+    response: Response,
+    baseline: str = Query(min_length=36, max_length=36),
+    candidate: str = Query(min_length=36, max_length=36),
+    limit: int = Query(50, ge=1, le=100),
+    offset: int = Query(0, ge=0, le=10000),
+    project: Project = Depends(get_authorized_project),
+    db: Session = Depends(get_db),
+):
+    before, after = _snapshot(db, project, baseline), _snapshot(db, project, candidate)
+    analyses = []
+    for snapshot in (before, after):
+        analysis = db.scalar(
+            select(ProjectAnalysis)
+            .where(
+                ProjectAnalysis.project_id == project.id,
+                ProjectAnalysis.snapshot_id == snapshot.id,
+                ProjectAnalysis.status == "ready",
+            )
+            .order_by(ProjectAnalysis.created_at.desc(), ProjectAnalysis.id.desc())
+            .limit(1)
+        )
+        if analysis is None:
+            return _error(
+                409, "ANALYSIS_REQUIRED", "Both snapshots need a completed analysis to compare relationships."
+            )
+        analyses.append(analysis)
+    if analyses[0].analyzer_version != analyses[1].analyzer_version:
+        return _error(
+            409,
+            "ANALYZER_MISMATCH",
+            "Analyze both snapshots with the same analyzer version before comparing relationships.",
+        )
+    response.headers["Cache-Control"] = "private, no-store"
+    return relationship_changes(db, analyses[0], analyses[1], limit, offset)
+
+
 @router.get("/comparison")
 def compare_snapshots(
     baseline: str = Query(min_length=36, max_length=36),
@@ -595,10 +634,18 @@ def get_graph(
     edge_kinds: str | None = Query(None, max_length=300),
     limit: int = Query(1000, ge=1, le=5000),
     offset: int = Query(0, ge=0),
+    q: str | None = Query(None, min_length=1, max_length=200),
+    path_prefix: str | None = Query(None, min_length=1, max_length=500),
 ):
     a = _ready_analysis(db, project, analysis_id)
     nodes, total = graph.query_nodes(
-        db, a.id, kinds=_kinds(node_kinds, graph.NODE_KINDS), search=None, limit=limit, offset=offset
+        db,
+        a.id,
+        kinds=_kinds(node_kinds, graph.NODE_KINDS),
+        search=q,
+        limit=limit,
+        offset=offset,
+        path_prefix=path_prefix,
     )
     ids = {n["id"] for n in nodes}
     edges = graph.query_edges(

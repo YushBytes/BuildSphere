@@ -9,4 +9,4 @@
 | Monitor agents | Workflow run → ordered events → execution → action and results | Surface any pending decision with the operation digest. |
 | Compare versions | Choose two completed analyses → compare paths and relationships → inspect evidence | Explain whether a change reflects code, parser coverage or missing evidence. |
 
-The last two columns describe the intended journeys. The code workspace, learning flow and architecture comparison require implementation.
+These routes are implemented at the bounded scopes documented in USER_GUIDE.md. TEST_REPORT.md distinguishes browser contract checks, actual repository/provider checks and outstanding full-journey verification.

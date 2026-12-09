@@ -64,6 +64,7 @@ function base(): Record<string, Route> {
     [`GET ${v1}/intelligence`]: fx("intelligence_overview"),
     [`GET ${v1}/repository/analyses`]: fx("repo_analyses"),
     [`GET ${v1}/copilot/turns`]: [],
+    [`GET ${v1}/decisions`]: {items:[],total:0,limit:20,offset:0},
   };
 }
 
@@ -127,6 +128,33 @@ test("light theme and Professional navigation remain accessible", async ({page})
   await openNav(page);
   await expect(page.getByRole("combobox",{name:"Experience",exact:true})).toHaveValue("professional");
   await expectAccessible(page);
+});
+
+test("first-time development onboarding continues to a project goal",async ({page,context}) => {
+  await context.clearCookies();
+  const posted=await api(page,{...base(),"POST platform/users":{...fx("platform_me"),id:USER,name:"New Engineer",email:"new@example.com"}});
+  await page.goto("/onboarding");
+  await page.getByRole("textbox",{name:"Name",exact:true}).fill("New Engineer");
+  await page.getByRole("textbox",{name:"Email",exact:true}).fill("new@example.com");
+  await page.getByRole("button",{name:"Create and continue",exact:true}).click();
+  await expect(page.getByRole("heading",{name:"What would you like to build or understand today?",exact:true})).toBeVisible();
+  await page.getByRole("radio",{name:"Understand existing code",exact:true}).check();
+  await expect(page.getByRole("link",{name:"Explore your architecture",exact:true})).toBeVisible();
+  expect(posted[0]?.body).toEqual({email:"new@example.com",name:"New Engineer"});
+  await expectAccessible(page);
+});
+
+test("laptop and tablet layouts preserve readable workspace controls",async ({page,isMobile}) => {
+  test.skip(isMobile,"Desktop profile checks intermediate viewport sizes; mobile has its own full suite.");
+  await api(page,base());
+  for(const [width,height,label] of [[1024,768,"laptop"],[768,1024,"tablet"]] as const) {
+    await page.setViewportSize({width,height});
+    await page.goto("/");
+    await expect(page.getByRole("heading",{name:"What would you like to build or understand today?",exact:true})).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth<=window.innerWidth+1)).toBe(true);
+    await expectAccessible(page);
+    await capture(page,`home-${label}`);
+  }
 });
 
 test("personal Copilot memory can be excluded and cleared with confirmation",async ({page}) => {
@@ -219,6 +247,39 @@ test("home attaches a repository ZIP and follows pending import progress",async 
   expect(reads).toBeGreaterThanOrEqual(2);
   expect(posted[0]?.body).toEqual({bytes:zip.length,contentType:"application/zip"});
   await expect(explore).toHaveAttribute("href",new RegExp(analysis.id));
+  await expectAccessible(page);
+});
+
+test("engineering decisions persist shared history and preserve superseded revisions",async ({page}) => {
+  type Note={id:string;title:string;decision:string;rationale:string;created_by:string;created_at:string;supersedes_id:string|null;superseded_by:string|null;analysis_id:null};
+  const notes:Note[]=[];
+  const posted=await api(page,{
+    ...base(),
+    [`GET ${v1}/decisions`]:() => ({body:{items:[...notes].reverse(),total:notes.length,limit:20,offset:0}}),
+    [`POST ${v1}/decisions`]:(body:unknown) => {
+      const data=body as {request_id:string;title:string;decision:string;rationale:string;supersedes_id?:string};
+      const previous=notes.find(note => note.id === data.supersedes_id);
+      if(previous) previous.superseded_by=data.request_id;
+      const note:Note={...data,id:data.request_id,created_by:USER,created_at:"2026-12-09T00:00:00Z",supersedes_id:data.supersedes_id ?? null,superseded_by:null,analysis_id:null};
+      notes.push(note);return {status:201,body:note};
+    },
+  });
+  await page.goto(`/projects/${P}`);
+  const journal=page.getByRole("region",{name:"Engineering decision journal",exact:true});
+  await journal.getByRole("button",{name:"Record a decision",exact:true}).click();
+  await journal.getByRole("textbox",{name:"Decision title",exact:true}).fill("Queue long-running work");
+  await journal.getByRole("textbox",{name:"Decision",exact:true}).fill("Use bounded workers");
+  await journal.getByRole("textbox",{name:"Rationale",exact:true}).fill("Keep requests responsive");
+  await journal.getByRole("button",{name:"Save decision",exact:true}).click();
+  await expect(journal.getByRole("heading",{name:"Queue long-running work",exact:true})).toBeVisible();
+  await page.reload();
+  await journal.getByRole("button",{name:"Revise decision",exact:true}).click();
+  await journal.getByRole("textbox",{name:"Decision",exact:true}).fill("Use two bounded workers");
+  await journal.getByRole("button",{name:"Save decision",exact:true}).click();
+  await expect(journal.getByText("Superseded",{exact:true})).toBeVisible();
+  await expect(journal.getByText("Use bounded workers",{exact:true})).toBeVisible();
+  await expect(journal.getByText("Use two bounded workers",{exact:true})).toBeVisible();
+  expect(posted).toHaveLength(2);
   await expectAccessible(page);
 });
 
@@ -369,6 +430,7 @@ test("Project X-Ray renders the real graph and its accessible table", async ({ p
     await page.evaluate(() => document.exitFullscreen());
   }
   await page.getByRole("combobox",{name:"Visualization",exact:true}).selectOption("network");
+  await page.getByRole("combobox",{name:"3D detail limit",exact:true}).selectOption("150");
   await page.getByRole("button",{name:"Reset camera",exact:true}).click();
   await page.getByRole("combobox",{name:"Visualization",exact:true}).selectOption("impact");
   await expect(page.getByText(/Red indicates loaded static findings/)).toBeVisible();
@@ -393,6 +455,34 @@ test("Project X-Ray renders the real graph and its accessible table", async ({ p
   await expect(page.getByRole("table", { name: "Graph nodes" })).toBeVisible();
   await expectAccessible(page);
   await page.screenshot({ path: join(screenshotDir, `xray-nodes-${test.info().project.name}.png`), fullPage: true });
+});
+
+test("X-Ray scope queries the full analysis and keeps component selection history",async ({page}) => {
+  const analysis=fx("repo_analyses").items[0],graph=fx("graph");
+  const files=graph.nodes.filter((node:{kind:string;path:string}) => node.kind === "file").slice(0,2);
+  const routes:Record<string,Route>={...base(),[`GET ${v1}/repository/analyses/${analysis.id}/graph`]:graph};
+  for(const node of files) routes[`GET ${v1}/repository/analyses/${analysis.id}/graph/nodes/${node.id}`]={node,edges:[],neighbors:[],truncated:false};
+  await api(page,routes);
+  await page.goto(`/projects/${P}/xray`);
+  await page.getByRole("tab",{name:/^Nodes/}).click();
+  const table=page.getByRole("table",{name:"Graph nodes",exact:true});
+  await table.getByRole("button",{name:files[0].name,exact:true}).click();
+  await table.getByRole("button",{name:files[1].name,exact:true}).click();
+  await page.getByRole("button",{name:"Previous component",exact:true}).click();
+  await expect(page).toHaveURL(new RegExp(`node=${files[0].id}`));
+  await page.getByRole("button",{name:"Next component",exact:true}).click();
+  await expect(page).toHaveURL(new RegExp(`node=${files[1].id}`));
+  await page.getByRole("textbox",{name:"Search",exact:true}).fill("README");
+  const request=page.waitForRequest(req => new URL(req.url()).searchParams.get("q") === "README");
+  await page.getByRole("button",{name:"Search entire analysis",exact:true}).click();
+  await request;
+  await page.getByRole("button",{name:"Reset analysis scope",exact:true}).click();
+  await expect(page.getByRole("textbox",{name:"Search",exact:true})).toHaveValue("");
+  await page.getByText("Expand loaded directories",{exact:true}).click();
+  const directoryRequest=page.waitForRequest(req => new URL(req.url()).searchParams.get("path_prefix") === "app/");
+  await page.getByRole("button",{name:"app/",exact:true}).click();
+  await directoryRequest;
+  await expect(page.getByRole("navigation",{name:"Directory breadcrumbs",exact:true}).getByRole("button",{name:"/ app",exact:true})).toBeVisible();
 });
 
 test("learning progress survives reload for the selected repository version", async ({page}) => {
@@ -439,6 +529,9 @@ test("snapshot comparison uses the selected immutable revisions", async ({ page 
     [`GET ${v1}/repository/analyses/${analysis.id}/graph`]: fx("graph"),
     [`GET ${v1}/repository/snapshots`]: {items:[snapshot,newer],total:2,limit:50,offset:0},
     [`GET ${v1}/repository/comparison`]: {items:[{path:"README.md",change:"modified",before_sha256:"a".repeat(64),after_sha256:"b".repeat(64)}],counts:{modified:1},total:1,limit:50,offset:0,note:"Isolated two-snapshot comparison contract."},
+    [`GET ${v1}/repository/relationship-comparison`]: {items:[{edge_id:"changed-edge",kind:"IMPORTS",source_id:"source-node",target_id:"target-node",source_name:"README.md",source_path:"README.md",target_name:"app/main.py",target_path:"app/main.py",analysis_id:analysis.id,change:"added"}],counts:{added:1},total:1,limit:50,offset:0,analyzer_version:"pi-1.0",note:"Static extracted relationship comparison fixture."},
+    [`GET ${v1}/repository/snapshots/${snapshot.id}/source`]: {path:"README.md",sha256:"a".repeat(64),language:"markdown",start_line:1,total_lines:2,lines:["# Before","Shared text"]},
+    [`GET ${v1}/repository/snapshots/${newer.id}/source`]: {path:"README.md",sha256:"b".repeat(64),language:"markdown",start_line:1,total_lines:2,lines:["# After","Shared text"]},
   });
   await page.goto(`/projects/${P}/xray`);
   await page.getByText("Compare repository snapshots", {exact:true}).click();
@@ -447,6 +540,39 @@ test("snapshot comparison uses the selected immutable revisions", async ({ page 
   await expect(page.getByText("Isolated two-snapshot comparison contract.")).toBeVisible();
   await page.getByRole("button",{name:"Explore these changes in 3D",exact:true}).click();
   await expect(page.getByLabel("Interactive project architecture scene. Use the graph or node table for keyboard selection.")).toBeVisible();
+  await page.getByRole("button",{name:"README.md",exact:true}).click();
+  const diff=page.getByLabel("Diff of README.md",{exact:true});
+  await expect(diff).toContainText("-# Before");
+  await expect(diff).toContainText("+# After");
+  await expect(diff).toContainText(" Shared text");
+  await expect(page.getByRole("button",{name:"Next before lines",exact:true})).toBeDisabled();
+  await page.getByRole("button",{name:"Compare extracted relationships",exact:true}).click();
+  const relationships=page.getByRole("region",{name:"Architecture relationship changes",exact:true});
+  await expect(relationships.getByText("IMPORTS",{exact:true})).toBeVisible();
+  await expect(relationships.getByRole("link",{name:"app/main.py",exact:true})).toHaveAttribute("href",new RegExp(`analysis=${analysis.id}&node=target-node`));
+  await expectAccessible(page);
+});
+
+test("added source avoids an absent snapshot request and withheld source stays unavailable", async ({page}) => {
+  const snapshot=fx("repo_snapshot"),newer={...snapshot,id:"22222222-3333-4444-8555-666666666666"};
+  let absentRequests=0;
+  await api(page,{
+    ...base(),
+    [`GET ${v1}/repository/analyses/${fx("repo_analyses").items[0].id}/graph`]:fx("graph"),
+    [`GET ${v1}/repository/snapshots`]:{items:[snapshot,newer],total:2,limit:50,offset:0},
+    [`GET ${v1}/repository/comparison`]:{items:[{path:"new.py",change:"added",before_sha256:null,after_sha256:null}],counts:{added:1},total:1,limit:50,offset:0,note:"Source availability contract"},
+    [`GET ${v1}/repository/snapshots/${snapshot.id}/source`]:() => {absentRequests++;return {status:404,body:{detail:"Absent"}};},
+    [`GET ${v1}/repository/snapshots/${newer.id}/source`]:() => ({status:409,body:{detail:"Source withheld because it may contain credentials"}}),
+  });
+  await page.goto(`/projects/${P}/code`);
+  await page.getByRole("button",{name:"Compare repository snapshots",exact:true}).click();
+  await page.getByRole("combobox",{name:"Before",exact:true}).selectOption(snapshot.id);
+  await page.getByRole("combobox",{name:"After",exact:true}).selectOption(newer.id);
+  await page.getByRole("button",{name:"new.py",exact:true}).click();
+  await expect(page.getByText("Before · File absent in this snapshot",{exact:true})).toBeVisible();
+  await expect(page.getByText("Comparison unavailable.",{exact:false})).toBeVisible();
+  await expect(page.getByLabel("Diff of new.py",{exact:true})).toHaveCount(0);
+  expect(absentRequests).toBe(0);
 });
 
 test("code workspace opens immutable source and symbol locations", async ({ page }) => {
