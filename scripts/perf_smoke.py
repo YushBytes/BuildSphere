@@ -25,6 +25,7 @@ import threading
 import time
 import uuid
 import zipfile
+from collections.abc import Sequence
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -57,7 +58,7 @@ def summarize(name: str, latencies: list[float], errors: int, wall: float, extra
 
 
 def run_http(
-    app, headers: dict, paths: list[tuple[str, str, dict | None]], *, threads: int, per_thread: int
+    app, headers: dict, paths: Sequence[tuple[str, str, dict | None]], *, threads: int, per_thread: int
 ) -> tuple[list[float], int, float]:
     from fastapi.testclient import TestClient
 
@@ -68,23 +69,25 @@ def run_http(
 
     def worker(seed: int) -> None:
         nonlocal errors, conflicts
-        with TestClient(app) as client:
-            for i in range(per_thread):
-                method, path, body = paths[(seed + i) % len(paths)]
-                t0 = time.perf_counter()
-                r = client.request(method, path, headers=headers, json=body)
-                dt = time.perf_counter() - t0
-                with lock:
-                    if r.status_code == 409:
-                        conflicts += 1  # optimistic-concurrency conflicts are correct behaviour, reported apart
-                        latencies.append(dt)
-                    elif r.status_code >= 400:
-                        errors += 1
-                    else:
-                        latencies.append(dt)
+        for i in range(per_thread):
+            method, path, body = paths[(seed + i) % len(paths)]
+            t0 = time.perf_counter()
+            r = client.request(method, path, headers=headers, json=body)
+            dt = time.perf_counter() - t0
+            with lock:
+                if r.status_code == 409:
+                    conflicts += 1  # optimistic-concurrency conflicts are correct behaviour, reported apart
+                    latencies.append(dt)
+                elif r.status_code >= 400:
+                    errors += 1
+                else:
+                    latencies.append(dt)
 
     start = time.perf_counter()
-    with ThreadPoolExecutor(threads) as pool:
+    # One lifespan/event loop per app, as in a real ASGI worker. Per-thread TestClients each start a separate
+    # loop against the same app and race FastAPI's lazy included-router caches on cold requests (#15974).
+    # The shared portal still schedules concurrent requests; the caller threads and error criteria are unchanged.
+    with TestClient(app) as client, ThreadPoolExecutor(threads) as pool:
         list(pool.map(worker, range(threads)))
     run_http.conflicts = conflicts  # type: ignore[attr-defined]
     return latencies, errors, time.perf_counter() - start
@@ -179,9 +182,13 @@ def main() -> int:
     lat, err, wall = run_http(app, headers, writes, threads=4, per_thread=max(5, per // 2))
     results.append(
         summarize(
-            "write: idea upsert + overview (4 threads)", lat, err, wall, {"version_conflicts_409": run_http.conflicts}
+            "write: idea upsert + overview (4 threads)",
+            lat,
+            err,
+            wall,
+            {"version_conflicts_409": run_http.conflicts},  # type: ignore[attr-defined]
         )
-    )  # type: ignore[attr-defined]
+    )
 
     # Workflow: repository imports end to end through Boom with real worker threads.
     registry = build_registry()
