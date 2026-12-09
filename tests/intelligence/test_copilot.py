@@ -11,7 +11,7 @@ from src.boom.engine.models import WorkflowRun
 from src.intelligence import service
 from src.llm import LLMClient, LLMResponse
 from src.platform.database import get_session_factory
-from src.platform.models import MembershipRole
+from src.platform.models import MembershipRole, OrganizationMembership
 from src.platform.repositories import organizations
 from src.workflows.definitions import build_registry
 from tests.project_intel.test_workflow_api import auth
@@ -65,6 +65,9 @@ def test_personal_project_history_and_request_replay(client, project, user, othe
     saved = history.json()[0]
     assert saved["status"] == "complete"
     assert len(prompts) == 1
+    events = client.get(f"{path}/{saved['id']}/events", headers=auth(user.id))
+    assert events.status_code == 200 and "private, no-store" in events.headers["cache-control"]
+    assert "event: TURN" in events.text and "event: STREAM_END" in events.text
 
     assert client.get(path, headers=auth(user.id)).json() == [saved]
     organizations.add_member(
@@ -72,6 +75,7 @@ def test_personal_project_history_and_request_replay(client, project, user, othe
     )
     db.commit()
     assert client.get(path, headers=auth(other_user.id)).json() == []
+    assert client.get(f"{path}/{saved['id']}/events", headers=auth(other_user.id)).status_code == 404
     assert client.post(path, headers=auth(other_user.id), json=body).status_code == 409
     assert client.post(path, headers=auth(user.id), json={**body, "analysis_id": str(uuid4())}).status_code == 404
     assert len(prompts) == 1
@@ -182,3 +186,116 @@ def test_cancelling_queued_turn_does_not_call_provider(client, project, user, mo
     )
     assert client.post(f"{path}/{request_id}/cancel", headers=auth(user.id)).json()["status"] == "cancelled"
     assert settle_request(project.id, request_id) == "cancelled"
+
+
+def test_stream_publishes_screened_paragraphs_and_withholds_split_credentials(client, project, user, monkeypatch):
+    from src.workflows import copilot_api
+
+    monkeypatch.setattr(copilot_api, "SSE_MAX_SECONDS", 0.02)
+    monkeypatch.setattr(copilot_api, "SSE_POLL_SECONDS", 0.001)
+    path = f"/v1/projects/{project.id}/copilot/turns"
+    request_id = str(uuid4())
+    paragraph = "This explanation is based on the supplied project facts and remains a draft.\n\n"
+    observed = []
+
+    class StreamingClient(LLMClient):
+        provider_name = "recording"
+        model_name = "stream-contract"
+
+        def generate(self, prompt):
+            raise AssertionError("The streaming entry point is required.")
+
+        def stream(self, request):
+            yield LLMResponse(text=paragraph, provider=self.provider_name, model=self.model_name)
+            observed.append(client.get(path, headers=auth(user.id)).json()[0])
+            events = client.get(f"{path}/{request_id}/events", headers=auth(user.id))
+            assert paragraph.strip() in events.text
+            yield LLMResponse(text="Potential credential AKIAABCDE", provider=self.provider_name, model=self.model_name)
+            assert client.get(path, headers=auth(user.id)).json()[0]["answer"] == paragraph.strip()
+            yield LLMResponse(text="FGHIJKLMNOP\n\n", provider=self.provider_name, model=self.model_name)
+            assert "AKIAABCDEFGHIJKLMNOP" not in client.get(path, headers=auth(user.id)).text
+
+    monkeypatch.setattr(service, "get_provider", StreamingClient)
+    response = client.post(
+        path, headers=auth(user.id), json={"request_id": request_id, "question": "Explain this project."}
+    )
+    assert response.status_code == 202
+    assert settle_request(project.id, request_id) == "completed"
+    assert observed[0]["status"] == "pending" and observed[0]["answer"] == paragraph.strip()
+    saved = client.get(path, headers=auth(user.id)).json()[0]
+    assert saved["answer"] == "Sensitive output withheld."
+
+
+def test_stream_cancellation_erases_partial_output_and_closes_provider(client, project, user, monkeypatch):
+    path = f"/v1/projects/{project.id}/copilot/turns"
+    request_id = str(uuid4())
+    closed = []
+
+    class StreamingClient(LLMClient):
+        provider_name = "recording"
+        model_name = "stream-contract"
+
+        def generate(self, prompt):
+            raise AssertionError("The streaming entry point is required.")
+
+        def stream(self, request):
+            try:
+                yield LLMResponse(
+                    text="A first paragraph is generated from project status facts.\n\n",
+                    provider=self.provider_name,
+                    model=self.model_name,
+                )
+                assert client.get(path, headers=auth(user.id)).json()[0]["answer"]
+                cancelled = client.post(f"{path}/{request_id}/cancel", headers=auth(user.id))
+                assert cancelled.status_code == 200 and cancelled.json()["answer"] is None
+                yield LLMResponse(
+                    text="Late text must be discarded.", provider=self.provider_name, model=self.model_name
+                )
+            finally:
+                closed.append(True)
+
+    monkeypatch.setattr(service, "get_provider", StreamingClient)
+    assert (
+        client.post(
+            path, headers=auth(user.id), json={"request_id": request_id, "question": "Explain this project."}
+        ).status_code
+        == 202
+    )
+    assert settle_request(project.id, request_id) == "cancelled"
+    saved = client.get(path, headers=auth(user.id)).json()[0]
+    assert saved["status"] == "cancelled" and saved["answer"] is None and closed == [True]
+
+
+def test_private_stream_stops_when_membership_is_revoked(client, project, user, monkeypatch):
+    from src.workflows import copilot_api
+
+    path = f"/v1/projects/{project.id}/copilot/turns"
+    request_id = str(uuid4())
+    assert (
+        client.post(
+            path, headers=auth(user.id), json={"request_id": request_id, "question": "Explain the project."}
+        ).status_code
+        == 202
+    )
+    sessions = get_session_factory()
+    reads = []
+
+    def scoped_sessions():
+        reads.append(True)
+        if len(reads) == 2:
+            with sessions() as db:
+                membership = db.scalar(
+                    select(OrganizationMembership).where(
+                        OrganizationMembership.organization_id == project.organization_id,
+                        OrganizationMembership.user_id == user.id,
+                    )
+                )
+                db.delete(membership)
+                db.commit()
+        return sessions()
+
+    monkeypatch.setattr(copilot_api, "get_session_factory", lambda: scoped_sessions)
+    monkeypatch.setattr(copilot_api, "SSE_POLL_SECONDS", 0.001)
+    response = client.get(f"{path}/{request_id}/events", headers=auth(user.id))
+    assert response.status_code == 200 and response.text.count("event: TURN") == 1
+    assert '"status":"unavailable"' in response.text and len(reads) == 2

@@ -181,6 +181,7 @@ def test_copilot_uses_verified_source_for_selected_symbol(client, analyzed, proj
     assert prompts[0]["source_excerpt"]["path"] == target["path"]
     assert prompts[0]["source_excerpt"]["start_line"] == target["line_start"]
     assert prompts[0]["source_excerpt"]["lines"]
+    assert prompts[0]["source_excerpt"]["lines"][0].startswith(f"{target['line_start']}: ")
     assert "source_excerpt" not in response.json()["context"]
     assert response.json()["context"]["source_sha256"] == prompts[0]["source_excerpt"]["sha256"]
 

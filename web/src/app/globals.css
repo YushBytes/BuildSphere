@@ -134,6 +134,7 @@ a { text-decoration-thickness: 1px; text-underline-offset: 3px; }
 @keyframes bs-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.44; } }
 
 dialog::backdrop { background: rgba(3, 7, 12, 0.68); backdrop-filter: blur(3px); }
+.bs-project-scene:fullscreen { width: 100vw; height: 100dvh; border: 0; border-radius: 0; }
 
 @media (prefers-reduced-motion: no-preference) {
   a, button, [role="tab"], select { transition: color 130ms ease, background-color 130ms ease, border-color 130ms ease, box-shadow 130ms ease, transform 130ms ease; }

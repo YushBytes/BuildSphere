@@ -234,3 +234,11 @@ Generated from the development FastAPI application. All new project routes retai
 The worker re-authorizes the initiating person and binds the report to a completed project analysis. Only inventory, structure and static-risk checks are accepted. Selected checks, task states and report artifacts persist through the existing workflow engine.
 
 Copilot submission also accepts use_history (default true). DELETE /v1/projects/{project_id}/copilot/turns removes only the initiating person's settled turns and refuses pending responses. Reusing an erased turn ID is rejected against the retained workflow idempotency record. History exposes safe failure codes through one batched run lookup.
+
+## Private response streaming
+
+| Method | Path | Request body | Successful response |
+| --- | --- | --- | --- |
+| GET | `/v1/projects/{project_id}/copilot/turns/{turn_id}/events` | — | 200 private SSE snapshots |
+
+The stream requires personal turn ownership. A fresh query enforces active identity and current membership for each snapshot. Sessions end after 15 seconds and reconnect without generating provider work. The response is private and not cacheable. The browser follows one latest pending response per Copilot view and keeps bounded polling fallback.

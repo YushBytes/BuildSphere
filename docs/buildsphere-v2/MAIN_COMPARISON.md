@@ -37,14 +37,14 @@ The additive Copilot-history migration preserves existing models and data. Depen
 
 ## Verification evidence
 
-The user-authorized live Gemini check made one metered provider attempt, reporting 1,168 input and 350 output tokens. It returned a source citation whose hash and path are recorded in LIVE_COPILOT_VERIFICATION.json. Both organization and project budgets cap the isolated review at two requests and 16,000 tokens. Pricing is unconfigured, so monetary cost is unknown.
+The user-authorized live Gemini verification used both permitted provider attempts, reporting 2,619 input and 712 output tokens in aggregate. The second used authoritative numbered source lines to refine citation precision. It returned a source citation whose hash and path are recorded in LIVE_COPILOT_VERIFICATION.json. Both organization and project budgets cap the isolated review at two requests and 16,000 tokens. Pricing is unconfigured, so monetary cost is unknown.
 
 Real repository acceptance imported 476 tracked source files (3,472,648 bytes) and recorded 3,718 nodes and 7,467 relationships. All five graph-based WebGL views, code exploration and learning passed against the real API and worker with no browser errors. A composed review produced the expected selected checks and verified report. Synthetic import measurements cover 40, 500 and 2,500 generated Python files. These are bounded acceptance and workload measurements, not a production capacity certification.
 
-Local checks include 78 frontend tests, strict lint/type checks, production build, source/Copilot/workflow authorization regressions and desktop/mobile browser journeys with unchanged WCAG scans. Consult DEVELOPMENT_PROGRESS.md and CI_VERIFICATION_LOG.md for exact counts, SHA scope, skips and pending checks. The protected parser test was never run.
+Local checks include 82 frontend tests, strict lint/type checks, production build, source/Copilot/workflow authorization regressions and desktop/mobile browser journeys with unchanged WCAG scans. Consult DEVELOPMENT_PROGRESS.md and CI_VERIFICATION_LOG.md for exact counts, SHA scope, skips and pending checks. The protected parser test was never run.
 
 ## Remaining scope and review gate
 
-Streaming, approved Copilot mutation tools, broader decision/memory workflows, full graph evolution/runtime tracing and advanced 3D interaction acceptance remain open. The review composer supports a bounded set of checks. Main has no same-environment performance comparison, so no relative speed claim is made. Existing SRS benchmark failures remain visible.
+Copilot now supports metered provider streaming and private checked-paragraph updates. Code-mutating Copilot tools, broader decision/memory workflows and full graph evolution/runtime tracing remain open. Streaming adapter behavior is verified with SDK doubles and private transport checks; no additional live provider call was made after the approved allowance was exhausted. The review composer supports a bounded set of checks. Main has no same-environment performance comparison, so no relative speed claim is made. Existing SRS benchmark failures remain visible.
 
 Before final handoff, complete the feasible remaining scope, refresh this comparison against the final development SHA, verify all seven CI jobs on that exact SHA, run the latest local application and create a draft pull request into main. Do not merge, delete the branch or deploy. Personal review and explicit merge approval remain the user's responsibility.

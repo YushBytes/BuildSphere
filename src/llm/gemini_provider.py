@@ -6,7 +6,7 @@ support; see docs/decisions/ADR-003-llm-provider-abstraction.md.
 
 import logging
 import time
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
 from typing import Any
 
 from google import genai
@@ -143,3 +143,53 @@ class GeminiProvider(LLMClient):
             )
         model = getattr(response, "model_version", None) or self.model_name
         return LLMResponse(text=text.strip(), provider=PROVIDER, model=model, usage=usage, latency_ms=latency_ms)
+
+    def stream(self, request: LLMRequest) -> Iterator[LLMResponse]:
+        # Structured plans continue through the existing validated completion path.
+        if request.json_schema is not None:
+            yield self.complete(request)
+            return
+        started = time.monotonic()
+        chunks = None
+        saw_text = False
+        try:
+            chunks = self._client.models.generate_content_stream(
+                model=self.model_name, contents=request.prompt, config=self._config(request)
+            )
+            for chunk in chunks:
+                text = getattr(chunk, "text", None) or ""
+                saw_text = saw_text or bool(text.strip())
+                meta = getattr(chunk, "usage_metadata", None)
+                usage = (
+                    TokenUsage(
+                        prompt_tokens=getattr(meta, "prompt_token_count", None),
+                        completion_tokens=getattr(meta, "candidates_token_count", None),
+                        total_tokens=getattr(meta, "total_token_count", None),
+                    )
+                    if meta is not None
+                    else None
+                )
+                yield LLMResponse(
+                    text=text,
+                    provider=PROVIDER,
+                    model=getattr(chunk, "model_version", None) or self.model_name,
+                    usage=usage,
+                    latency_ms=int((time.monotonic() - started) * 1000),
+                )
+            if not saw_text:
+                raise LLMResponseError("Gemini returned an empty or blocked stream", provider=PROVIDER)
+        except genai_errors.APIError as exc:
+            raise _normalize_api_error(exc) from None
+        except LLMError:
+            raise
+        except Exception as exc:  # noqa: BLE001 — normalize SDK errors without exposing payloads
+            raise _normalize_transport_error(exc) from None
+        finally:
+            close = getattr(chunks, "close", None)
+            if callable(close):
+                try:
+                    close()
+                except genai_errors.APIError as exc:
+                    raise _normalize_api_error(exc) from None
+                except Exception as exc:  # noqa: BLE001 — cleanup must not expose transport payloads
+                    raise _normalize_transport_error(exc) from None

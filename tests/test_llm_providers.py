@@ -43,6 +43,14 @@ class FakeModels:
             raise outcome
         return outcome
 
+    def generate_content_stream(self, *, model, contents, config):
+        self.calls.append({"model": model, "contents": contents, "config": config})
+        while self.outcomes:
+            outcome = self.outcomes.pop(0)
+            if isinstance(outcome, BaseException):
+                raise outcome
+            yield outcome
+
 
 def _response(text='{"ok": true}', prompt=10, completion=5, total=15, model_version="gemini-x-001"):
     usage = SimpleNamespace(prompt_token_count=prompt, candidates_token_count=completion, total_token_count=total)
@@ -76,6 +84,24 @@ def test_complete_returns_text_usage_and_model_metadata():
     config = models.calls[0]["config"]
     assert config.system_instruction == "be terse"
     assert config.temperature == 0.1
+
+
+def test_stream_preserves_deltas_and_cumulative_usage():
+    provider, models = _provider([_response("First "), _response("second.")])
+    responses = list(provider.stream(LLMRequest(prompt="x", max_output_tokens=100)))
+    assert [r.text for r in responses] == ["First ", "second."]
+    assert responses[-1].usage.total_tokens == 15
+    assert len(models.calls) == 1 and models.calls[0]["config"].max_output_tokens == 100
+
+
+def test_stream_failure_is_normalized_and_never_retried():
+    error = _api_error(genai_errors.ServerError, 503, "UNAVAILABLE")
+    provider, models = _provider([_response("Partial"), error])
+    stream = provider.stream(LLMRequest(prompt="x"))
+    assert next(stream).text == "Partial"
+    with pytest.raises(LLMUnavailableError) as exc:
+        next(stream)
+    assert SECRET not in str(exc.value) and len(models.calls) == 1
 
 
 def test_json_schema_requests_json_mode_and_embeds_schema_by_default():

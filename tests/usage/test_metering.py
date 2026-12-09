@@ -48,6 +48,54 @@ def client(provider, meter, **kwargs):
     return MeteredLLMClient(provider, meter, sleep=lambda s: None, **kwargs)
 
 
+class StreamProvider(Provider):
+    def __init__(self, error=None):
+        super().__init__()
+        self.error = error
+        self.closed = False
+
+    def stream(self, request):
+        self.calls += 1
+        try:
+            yield LLMResponse(text="First ", provider="fake", model="fake-1")
+            if self.error:
+                raise self.error
+            yield LLMResponse(text="second.", provider="fake", model="fake-1", usage=TokenUsage(10, 5, 15))
+        finally:
+            self.closed = True
+
+
+def test_stream_is_one_reserved_attempt_with_final_usage():
+    provider, meter = StreamProvider(), Meter()
+    output = list(client(provider, meter).stream(LLMRequest(prompt="x", max_output_tokens=100)))
+    assert "".join(chunk.text for chunk in output) == "First second."
+    assert provider.calls == 1 and len(meter.reserved) == 1
+    assert meter.settled == [("r1", "succeeded", TokenUsage(10, 5, 15), None)]
+    assert provider.closed
+
+
+def test_failed_or_abandoned_stream_never_retries_and_always_settles():
+    provider, meter = StreamProvider(LLMUnavailableError("down")), Meter()
+    stream = client(provider, meter).stream(LLMRequest(prompt="x"))
+    assert next(stream).text == "First "
+    with pytest.raises(LLMUnavailableError):
+        next(stream)
+    assert provider.calls == 1 and len(meter.reserved) == 1 and meter.settled[0][1] == "failed"
+    assert provider.closed
+    provider, meter = StreamProvider(), Meter()
+    stream = client(provider, meter).stream(LLMRequest(prompt="x"))
+    next(stream)
+    stream.close()
+    assert provider.closed and meter.settled[0][1] == "failed"
+
+
+def test_stream_budget_denial_prevents_provider_access():
+    provider, meter = StreamProvider(), Meter(allow=0)
+    with pytest.raises(LLMBudgetExceededError):
+        list(client(provider, meter).stream(LLMRequest(prompt="x")))
+    assert provider.calls == 0
+
+
 def test_every_attempt_including_failures_is_reserved_and_settled():
     provider, meter = Provider(LLMUnavailableError("down"), LLMUnavailableError("down"), "ok"), Meter()
     assert client(provider, meter).complete(LLMRequest(prompt="hello")).text == "ok"

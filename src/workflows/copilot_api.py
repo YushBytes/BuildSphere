@@ -1,9 +1,13 @@
 """Read-only project assistance. Context is resolved inside the authorized project."""
 
+import asyncio
+import json
+import time
 from datetime import UTC, datetime
 from uuid import UUID
 
-from fastapi import APIRouter, Depends, HTTPException, Response
+from fastapi import APIRouter, Depends, HTTPException, Request, Response
+from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 from sqlalchemy import delete, select, update
 from sqlalchemy.exc import IntegrityError
@@ -17,7 +21,8 @@ from src.boom.engine.models import WorkflowRun
 from src.config import get_settings
 from src.intelligence.models import CopilotTurn
 from src.platform.api.deps import get_authorized_project, get_db
-from src.platform.models import Project, User
+from src.platform.database import get_session_factory
+from src.platform.models import OrganizationMembership, Project, User, UserStatus
 from src.platform.services.auth import get_current_user
 from src.project_intel.models import GraphNode, ProjectAnalysis
 from src.project_intel.source import SourceUnavailable, excerpt
@@ -27,6 +32,8 @@ from src.quality.secrets import redact
 from .copilot import WORKFLOW
 
 router = APIRouter(prefix="/v1/projects/{project_id}/copilot", dependencies=[Depends(require_api_key)])
+SSE_MAX_SECONDS = 15.0
+SSE_POLL_SECONDS = 0.5
 
 
 class Question(BaseModel):
@@ -107,6 +114,69 @@ def clear_history(
     return Response(status_code=204)
 
 
+@router.get("/turns/{turn_id}/events")
+def stream_turn(
+    turn_id: UUID,
+    request: Request,
+    project: Project = Depends(get_authorized_project),
+    user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    if db.scalar(_history(project, user).where(CopilotTurn.id == str(turn_id))) is None:
+        raise HTTPException(404, "Conversation request not found.")
+    project_id, user_id = project.id, user.id
+    sessions = get_session_factory()
+
+    db.rollback()
+
+    def read_snapshot():
+        with sessions() as session:
+            turn = session.scalar(
+                select(CopilotTurn)
+                .join(Project, Project.id == CopilotTurn.project_id)
+                .join(
+                    OrganizationMembership,
+                    (OrganizationMembership.organization_id == Project.organization_id)
+                    & (OrganizationMembership.user_id == user_id),
+                )
+                .join(User, User.id == OrganizationMembership.user_id)
+                .where(
+                    CopilotTurn.id == str(turn_id),
+                    CopilotTurn.user_id == user_id,
+                    CopilotTurn.project_id == project_id,
+                    User.status == UserStatus.ACTIVE,
+                )
+            )
+            return {"id": turn.id, "answer": turn.answer, "status": turn.status} if turn else None
+
+    async def events():
+        began = time.monotonic()
+        previous = None
+        sequence = 0
+        while time.monotonic() - began < SSE_MAX_SECONDS:
+            if await request.is_disconnected():
+                return
+            # A single fresh query enforces personal ownership, active identity and current org membership.
+            snapshot = await asyncio.to_thread(read_snapshot)
+            if snapshot is None:
+                yield 'event: STREAM_END\ndata: {"status":"unavailable"}\n\n'
+                return
+            if snapshot != previous:
+                sequence += 1
+                yield f"id: {sequence}\nevent: TURN\ndata: {json.dumps(snapshot)}\n\n"
+                previous = snapshot
+            if snapshot["status"] != "pending":
+                yield f"event: STREAM_END\ndata: {json.dumps({'status': snapshot['status']})}\n\n"
+                return
+            await asyncio.sleep(SSE_POLL_SECONDS)
+
+    return StreamingResponse(
+        events(),
+        media_type="text/event-stream",
+        headers={"Cache-Control": "private, no-store, no-transform", "X-Accel-Buffering": "no"},
+    )
+
+
 @router.post("/turns/{turn_id}/cancel", response_model=Turn)
 def cancel(
     turn_id: UUID,
@@ -119,7 +189,9 @@ def cancel(
     if turn is None:
         raise HTTPException(404, "Conversation request not found.")
     db.execute(
-        update(CopilotTurn).where(CopilotTurn.id == turn.id, CopilotTurn.status == "pending").values(status="cancelled")
+        update(CopilotTurn)
+        .where(CopilotTurn.id == turn.id, CopilotTurn.status == "pending")
+        .values(status="cancelled", answer=None)
     )
     db.commit()
     db.refresh(turn)

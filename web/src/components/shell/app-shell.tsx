@@ -3,6 +3,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { ChevronRight, ChevronsLeft, ChevronsRight, Command, Hexagon, Menu, Moon, Sun, TriangleAlert, X } from "lucide-react";
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import { useParams, usePathname, useRouter, useSearchParams } from "next/navigation";
 import { type ReactNode, useEffect, useState } from "react";
 
@@ -16,9 +17,9 @@ import { usePreference } from "@/lib/storage";
 import { cn } from "@/lib/utils";
 
 import { CommandMenu } from "./command-menu";
-import { Copilot } from "@/components/copilot";
 import { GLOBAL_NAV, type NavItem, PROJECT_NAV, SECTION_LABELS } from "./nav";
 import { useProjectContext } from "./project-context";
+const Copilot=dynamic(() => import("@/components/copilot").then(module => module.Copilot),{ssr:false,loading:() => <LoadingBlock label="Loading Copilot"/>});
 
 export function AppShell({ children }: { children: ReactNode }) {
   const { session, loading } = useSession();

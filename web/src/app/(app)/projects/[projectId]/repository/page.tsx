@@ -3,7 +3,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { GitBranch, Network, Upload } from "lucide-react";
 import { useParams } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import { CodeBlock } from "@/components/ui/code";
 import { SourcePreview } from "@/components/xray/source-preview";
@@ -19,12 +19,15 @@ import { formatBytes, formatDateTime, humanize, relativeTime } from "@/lib/forma
 
 export default function RepositoryPage() {
   const { projectId } = useParams<{ projectId: string }>();
+  const client=useQueryClient();
   const analyses = useQuery({ queryKey: ["analyses", projectId], queryFn: ({ signal }) => repository.analyses(projectId, signal) });
   const imports = useQuery({
     queryKey: ["imports", projectId],
     queryFn: ({ signal }) => repository.imports(projectId, signal),
-    refetchInterval: (q) => (itemsOf(q.state.data).some((r) => ["queued", "running"].includes(r.status)) ? 3000 : false),
+    refetchInterval: (q) => (itemsOf(q.state.data).some((r) => ["pending", "queued", "running"].includes(r.status)) ? 3000 : false),
   });
+  const completedImports=itemsOf(imports.data).filter(r => r.status === "completed").map(r => r.id).join(",");
+  useEffect(() => {if(completedImports) void client.invalidateQueries({queryKey:["analyses",projectId]});},[completedImports,client,projectId]);
   const [selected, setSelected] = useState<string | null>(null);
   const list = itemsOf(analyses.data);
   const current = list.find((a) => a.id === selected) ?? list[0] ?? null;

@@ -1,5 +1,6 @@
 import json
 from abc import ABC, abstractmethod
+from collections.abc import Iterator
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -77,3 +78,7 @@ class LLMClient(ABC):
             )
         text = self.generate("\n\n".join(parts))
         return LLMResponse(text=text, provider=self.provider_name, model=self.model_name)
+
+    def stream(self, request: LLMRequest) -> Iterator[LLMResponse]:
+        """Text deltas with cumulative usage when available. Adapters may return one complete response."""
+        yield self.complete(request)

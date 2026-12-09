@@ -18,13 +18,13 @@ ledger implementation lives in src/platform/usage.
 
 import math
 import time
-from collections.abc import Callable
+from collections.abc import Callable, Generator
 from dataclasses import dataclass, replace
 from datetime import UTC, datetime
 from typing import Protocol
 
 from .base import LLMClient, LLMRequest, LLMResponse, TokenUsage
-from .errors import LLMBudgetExceededError, LLMCancelledError, LLMError
+from .errors import LLMBudgetExceededError, LLMCancelledError, LLMError, LLMResponseError
 from .retry import RetryPolicy
 
 DEFAULT_MAX_OUTPUT_TOKENS = 8192
@@ -129,6 +129,51 @@ class MeteredLLMClient(LLMClient):
                 raise
             self.meter.settle(reservation, outcome="succeeded", usage=response.usage, failure_category=None)
             return response
+
+    def stream(self, request: LLMRequest) -> Generator[LLMResponse, None, None]:
+        """One reserved attempt. Never retry a partially consumed provider stream."""
+        if request.max_output_tokens is None:
+            request = replace(request, max_output_tokens=self.default_max_output_tokens)
+        self._check_can_start()
+        reservation = self.meter.reserve(
+            UsageEstimate(
+                provider=self.provider_name,
+                model=self.model_name,
+                input_tokens=estimate_tokens(request),
+                output_tokens=request.max_output_tokens or 0,
+            )
+        )
+        usage = None
+        completed = False
+        failure = "stream_abandoned"
+        responses = None
+        try:
+            responses = iter(self.provider.stream(request))
+            seen = False
+            for response in responses:
+                self._check_can_start()
+                seen = True
+                if response.usage is not None:
+                    usage = response.usage
+                yield response
+            if not seen:
+                raise LLMResponseError("The provider returned an empty stream.")
+            completed = True
+        except BaseException as exc:
+            failure = type(exc).__name__ if isinstance(exc, LLMError) else "stream_abandoned"
+            raise
+        finally:
+            try:
+                close = getattr(responses, "close", None)
+                if callable(close):
+                    close()
+            finally:
+                self.meter.settle(
+                    reservation,
+                    outcome="succeeded" if completed else "failed",
+                    usage=usage if completed else None,
+                    failure_category=None if completed else failure,
+                )
 
 
 __all__ = [

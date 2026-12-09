@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import type { GraphNode, GraphEdge } from "@/lib/api/types";
@@ -17,7 +17,16 @@ export default function ProjectScene({ nodes, edges, selected, onSelect, mode }:
   const selection = useRef(selected);
   const control = useRef<{reset: () => void; focus: () => void; highlight: (id: string|null) => void} | null>(null);
   const [failure, setFailure] = useState(false);
+  const [fullscreenWarning,setFullscreenWarning]=useState(false);
   const [hovered, setHovered] = useState("");
+  const sceneNodes=useMemo(() => {
+    const city=mode === "city" || mode === "changes";
+    const eligible=nodes.filter(n => city ? n.kind === "file" : mode === "architecture"
+      ? ["component","endpoint","table","dependency"].includes(n.kind) : true);
+    return {total:eligible.length,visible:[...eligible].sort((a,b) => (a.path ?? a.kind).localeCompare(b.path ?? b.kind) || a.id.localeCompare(b.id)).slice(0,capacity)};
+  },[nodes,mode]);
+  const visible=sceneNodes.visible;
+  const selectionVisible=Boolean(selected && visible.some(n => n.id === selected));
   useEffect(() => { pick.current = onSelect; }, [onSelect]);
   useEffect(() => {selection.current=selected;control.current?.highlight(selected);}, [selected]);
   useEffect(() => {
@@ -47,9 +56,6 @@ export default function ProjectScene({ nodes, edges, selected, onSelect, mode }:
       degree.set(edge.target,(degree.get(edge.target) ?? 0)+1);
     }
     const city = mode === "city" || mode === "changes";
-    const eligible = nodes.filter(n => city ? n.kind === "file" : mode === "architecture"
-      ? ["component","endpoint","table","dependency"].includes(n.kind) : true);
-    const visible = [...eligible].sort((a,b) => (a.path ?? a.kind).localeCompare(b.path ?? b.kind) || a.id.localeCompare(b.id)).slice(0,capacity);
     const groups = [...new Set(visible.map(n => city ? (n.path?.split("/").slice(0,-1).join("/") || "/") : n.kind))];
     const geometry = new THREE.BoxGeometry(1,1,1);
     const material = new THREE.MeshBasicMaterial();
@@ -101,11 +107,30 @@ export default function ProjectScene({ nodes, edges, selected, onSelect, mode }:
     controls.update();
     controls.saveState();
     function render() { renderer.render(scene,camera); }
+    let animationFrame=0;
+    const stopAnimation=() => {if(animationFrame) cancelAnimationFrame(animationFrame);animationFrame=0;};
+    const initialCamera=camera.position.clone(), initialTarget=controls.target.clone();
+    function moveCamera(position:THREE.Vector3,target:THREE.Vector3) {
+      stopAnimation();
+      if(window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        camera.position.copy(position);controls.target.copy(target);controls.update();render();return;
+      }
+      const fromPosition=camera.position.clone(), fromTarget=controls.target.clone(), started=performance.now();
+      const frame=(time:number) => {
+        const progress=Math.min(1,(time-started)/300), eased=1-Math.pow(1-progress,3);
+        camera.position.lerpVectors(fromPosition,position,eased);controls.target.lerpVectors(fromTarget,target,eased);
+        controls.update();render();
+        animationFrame=progress < 1 ? requestAnimationFrame(frame) : 0;
+      };
+      animationFrame=requestAnimationFrame(frame);
+    }
     controls.addEventListener("change",render);
+    controls.addEventListener("start",stopAnimation);
     const observer = new ResizeObserver(() => {
-      camera.aspect = Math.max(1,element!.clientWidth)/420;
+      const width=Math.max(1,element!.clientWidth),height=Math.max(1,element!.clientHeight);
+      camera.aspect = width/height;
       camera.updateProjectionMatrix();
-      renderer.setSize(Math.max(1,element!.clientWidth),420);
+      renderer.setSize(width,height);
       render();
     });
     observer.observe(element);
@@ -137,7 +162,7 @@ export default function ProjectScene({ nodes, edges, selected, onSelect, mode }:
     renderer.domElement.addEventListener("pointermove",pointerMove);
     renderer.domElement.addEventListener("webglcontextlost",contextLost);
     control.current = {
-      reset:() => {controls.reset();render();},
+      reset:() => moveCamera(initialCamera,initialTarget),
       highlight:(id) => {
         for (const [index,node] of visible.entries()) mesh.setColorAt(index,node.id === id ? new THREE.Color("#e9b95f") : colors[index]!);
         if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
@@ -145,12 +170,13 @@ export default function ProjectScene({ nodes, edges, selected, onSelect, mode }:
       },
       focus:() => {
         const target = selection.current ? positions.get(selection.current) : undefined;
-        if (target) {camera.position.copy(target).add(new THREE.Vector3(8,10,12));controls.target.copy(target);controls.update();render();}
+        if (target) moveCamera(target.clone().add(new THREE.Vector3(8,10,12)),target);
       },
     };
     render();
     return () => {
       control.current = null;
+      stopAnimation();
       observer.disconnect();
       controls.dispose();
       renderer.domElement.removeEventListener("pointerdown",pointerDown);
@@ -161,19 +187,23 @@ export default function ProjectScene({ nodes, edges, selected, onSelect, mode }:
       renderer.dispose();
       renderer.domElement.remove();
     };
-  }, [nodes,edges,mode]);
+  }, [visible,edges,mode]);
   return <div className="space-y-2">
     <div className="flex flex-wrap gap-2">
       <Button size="sm" onClick={() => control.current?.reset()}>Reset camera</Button>
-      <Button size="sm" disabled={!selected} onClick={() => control.current?.focus()}>Focus selection</Button>
+      <Button size="sm" disabled={!selectionVisible} onClick={() => control.current?.focus()}>Focus selection</Button>
       <Button size="sm" onClick={() => {
         const element = host.current;
-        if (element?.requestFullscreen) void element.requestFullscreen().catch(() => setFailure(true));
+        setFullscreenWarning(false);
+        if (element?.requestFullscreen) void element.requestFullscreen().catch(() => setFullscreenWarning(true));
+        else setFullscreenWarning(true);
       }}>Fullscreen</Button>
     </div>
     {failure && <Notice tone="warning">Graphics are unavailable. Use the graph or node table to continue exploring.</Notice>}
-    <div ref={host} className="h-[420px] overflow-hidden rounded-xl border border-border bg-code"/>
+    {fullscreenWarning && <Notice tone="info">Fullscreen could not open. You can continue exploring in this view.</Notice>}
+    <div ref={host} className="bs-project-scene h-[420px] overflow-hidden rounded-xl border border-border bg-code"/>
     <p role="status" className="min-h-5 text-xs text-muted">{hovered || "Drag to orbit. Scroll to zoom. Right-drag to pan."}</p>
+    <p className="text-xs text-muted">Displaying {visible.length} of {sceneNodes.total} eligible nodes. {selected && !selectionVisible && "The selected node is outside this 3D view. Inspect it in the node table or change the filters."}</p>
     <p className="text-xs text-muted">Up to {capacity} nodes and 4,000 input relationships. Gold indicates selection. {mode === "changes" ? "Green files were added, red removed, and blue modified. Heights carry no metric in this view." : mode === "city" ? "Height shows file bytes on a logarithmic scale. Files are grouped by directory." : mode === "impact" ? "Red indicates loaded static findings. Brighter blue indicates more connections. These are review indicators and concentration estimates." : "Colours group node kinds."} {mode === "flow" && "Connections show static extracted calls and data access."}</p>
   </div>;
 }

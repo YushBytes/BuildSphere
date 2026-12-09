@@ -3,6 +3,7 @@
 import { ArrowUpRight, Box, GitFork, ListChecks, Sparkles } from "lucide-react";
 import Link from "next/link";
 import { Copilot } from "@/components/copilot";
+import { ArchiveUpload } from "@/components/archive-upload";
 import { ProjectOnboarding } from "@/components/project-onboarding";
 import { useWorkspace } from "@/components/providers";
 import { ButtonLink } from "@/components/ui/primitives";
@@ -40,6 +41,10 @@ export default function HomePage() {
             </select>
           </label>
           <Copilot key={project.id} projectId={project.id} page="home" />
+          <details className="rounded-xl border border-border bg-surface p-3">
+            <summary className="cursor-pointer text-sm font-medium">Attach a repository archive</summary>
+            <div className="mt-4"><ArchiveUpload key={`upload/${project.id}`} projectId={project.id}/></div>
+          </details>
           <ProjectOnboarding key={`guide/${project.id}`} projectId={project.id}/>
           <nav aria-label="Project actions" className="grid grid-cols-2 gap-2 sm:grid-cols-4">
             {actions.map(({path,title,icon: Icon}) => <Link key={path} className="flex min-h-20 flex-col justify-between gap-3 rounded-xl border border-border bg-surface p-3 text-sm hover:border-accent" href={`/projects/${project.id}/${path}`}><Icon className="size-4 text-accent" aria-hidden />{title}</Link>)}

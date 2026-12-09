@@ -23,7 +23,7 @@ export default function WorkflowsPage() {
   const list = useQuery({
     queryKey: ["runs", projectId, status, offset],
     queryFn: ({ signal }) => runs.list(projectId, { status: status || undefined, limit: LIMIT, offset }, signal),
-    refetchInterval: (q) => (q.state.data?.items.some((r) => ["queued", "running"].includes(r.status)) ? 4000 : 30_000),
+    refetchInterval: (q) => (q.state.data?.items.some((r) => ["pending", "queued", "running"].includes(r.status)) ? 4000 : 30_000),
   });
   return (
     <div className="space-y-4">
