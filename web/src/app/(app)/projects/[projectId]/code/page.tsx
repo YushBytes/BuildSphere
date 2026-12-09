@@ -48,7 +48,7 @@ function Workspace({ projectId, analysisId, snapshotId, initialPath, initialLine
     queryKey: ["code-files", projectId, snapshotId, prefix, offset],
     queryFn: ({ signal }) => repository.files(projectId, snapshotId, { path_prefix: prefix || undefined, limit: 50, offset }, signal),
   });
-  const graph = useQuery({ queryKey: ["graph", projectId, analysisId], queryFn: ({ signal }) => repository.graph(projectId, analysisId, 2000, signal) });
+  const graph = useQuery({ queryKey: ["file-symbols", projectId, analysisId,path], queryFn: ({ signal }) => repository.graph(projectId, analysisId, 2000, signal,{path_prefix:path ?? undefined}),enabled:Boolean(path) });
   const symbols = graph.data?.nodes.filter(n => n.path === path) ?? [];
   const node = symbols.find(symbol => symbol.line_start === line && symbol.kind !== "file")?.id ?? symbols.find(symbol => symbol.kind === "file")?.id;
   function open(file: string, targetLine = 1) {
@@ -74,12 +74,13 @@ function Workspace({ projectId, analysisId, snapshotId, initialPath, initialLine
       <nav aria-label="Open files" className="flex gap-2 overflow-auto">{openTabs.map(file => <Button key={file} size="sm" aria-pressed={file === path} onClick={() => open(file)}>{file.split("/").at(-1)}</Button>)}</nav>
       {path ? <SourcePreview key={`${path}/${line}`} projectId={projectId} snapshotId={snapshotId} path={path} line={line} /> : <EmptyState title="Choose a file" />}
       {path && <Panel title="Symbols and relationships">
+        {graph.data && graph.data.total_nodes>graph.data.nodes.length && <p className="text-xs text-muted">Symbol results are bounded to {graph.data.nodes.length} of {graph.data.total_nodes} matching nodes.</p>}
         <QueryState query={graph}>{() => <ul className="max-h-64 overflow-auto">{symbols.map(symbol => <li key={symbol.id} className="flex flex-wrap items-center gap-2 py-2 text-xs">
           <button className="text-accent underline" onClick={() => open(symbol.path ?? path ?? "",symbol.line_start ?? 1)}>{symbol.name}</button><span>{symbol.kind} · line {symbol.line_start ?? "—"}</span>
           <Link className="ml-auto underline" href={`/projects/${projectId}/xray?${new URLSearchParams({analysis:analysisId,node:symbol.id})}`}>Explore dependencies</Link>
         </li>)}</ul>}</QueryState>
       </Panel>}
     </div>
-    <Panel title="Ask about this code"><Copilot key={node ?? path ?? "workspace"} projectId={projectId} page="code" analysisId={analysisId} nodeId={node ?? symbols.find(s => s.kind === "file")?.id} /></Panel>
+    <Panel title="Ask about this code">{path ? <QueryState query={graph}>{() => <Copilot key={node ?? path} projectId={projectId} page="code" analysisId={analysisId} nodeId={node}/>}</QueryState> : <Copilot projectId={projectId} page="code" analysisId={analysisId}/>}</Panel>
   </div>;
 }

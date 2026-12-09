@@ -22,3 +22,5 @@
 c8bb527: audited decision journal and opt-in memory, highlighted source windows, extracted relationship comparison, full-analysis graph scoping and preserved complete-suite CI allowance. All seven jobs passed at https://github.com/YushBytes/BuildSphere/actions/runs/48278612615.
 
 The final review milestone packages compact city districts, architecture-first large graphs, objective-specific guidance, product tour, chronological audit/workflow timeline, verified loopback startup/restart and complete review documentation. Its exact SHA and final CI are supplied by the review handoff and PR checks, rather than predicted here.
+
+a55b954: guided tour/timeline, compact city districts, large-graph architecture-first UX, local launcher and review reports. All seven push CI jobs passed. A subsequent real-source audit found omitted table/file symbols in bounded general pages; the follow-up scopes those queries before limits and adds a targeted regression/evidence record.

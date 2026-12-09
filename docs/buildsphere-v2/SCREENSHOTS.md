@@ -21,3 +21,5 @@ Additional real local API captures:
 Laptop/tablet and operational captures are in ../frontend-rebuild/screenshots. Real-source captures use the preserved local review data, not intercepted API fixtures. No live AI call was made to produce the new revision/journal captures.
 
 - [Actual compact 3D Code City](screenshots/real-source-city-3d.png)
+
+- [Actual architecture layer coverage](screenshots/real-architecture-layers-desktop.png)

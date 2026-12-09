@@ -14,3 +14,5 @@
 | Bench | Original evaluator reproduced both below-threshold SRS narratives and negative control | No rubric/data manipulation; not live model quality measurement |
 
 All local full discovery explicitly uses --ignore=tests/test_parser.py. CI checks out tracked files only, so that unrelated untracked file is absent. Preserved skips include platform/runtime/PostgreSQL availability; exact counts must be taken from completed runs, not inferred.
+
+The large-repository browser regression now removes table nodes from the general-page fixture and supplies them only through the architecture-kind query; it verifies that the 3D view still includes them. Code workspace checks also assert the file-scoped graph request. Actual API/browser evidence confirms all 79 table nodes and the selected source symbol. Eight focused desktop/mobile checks passed after the last filter wiring.

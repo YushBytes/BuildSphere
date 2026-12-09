@@ -119,7 +119,7 @@ export const repository = {
   report: (p: string, id: string, kind: string, signal?: AbortSignal) => request<T.Json>(`${v1(p)}/repository/analyses/${id}/reports/${kind}`, { signal }),
   findings: (p: string, id: string, signal?: AbortSignal) => request<Page<T.RepoFinding> & { note?: string }>(`${v1(p)}/repository/analyses/${id}/findings`, { signal }),
   docs: (p: string, id: string, signal?: AbortSignal) => request<T.Json>(`${v1(p)}/repository/analyses/${id}/docs`, { signal }),
-  graph: (p: string, id: string, limit = 500, signal?: AbortSignal, scope:{q?:string;path_prefix?:string}={}) => request<T.Graph>(`${v1(p)}/repository/analyses/${id}/graph${query({ limit,...scope })}`, { signal }),
+  graph: (p: string, id: string, limit = 500, signal?: AbortSignal, scope:{q?:string;path_prefix?:string;node_kinds?:string;edge_kinds?:string}={}) => request<T.Graph>(`${v1(p)}/repository/analyses/${id}/graph${query({ limit,...scope })}`, { signal }),
   graphStats: (p: string, id: string, signal?: AbortSignal) => request<T.Json>(`${v1(p)}/repository/analyses/${id}/graph/stats`, { signal }),
   graphNode: (p: string, id: string, nodeId: string, signal?: AbortSignal) =>
     request<{ node: T.GraphNode; neighbors: T.GraphNode[]; edges: T.GraphEdge[]; truncated: boolean }>(

@@ -1,0 +1,15 @@
+{
+  "source_sha": "a55b95425abad5ba28c35da5c1bafac6ef13efaf",
+  "scope": "Current working-tree graph-layer correction against actual final-source analysis, no intercepted API responses",
+  "analysis_id": "acf60789-aa75-4a0a-b224-4592f616d5aa",
+  "initial_loaded_nodes": 2000,
+  "initial_loaded_tables": 0,
+  "architecture_loaded_nodes": 343,
+  "architecture_matching_nodes": 343,
+  "total_analysis_tables": 79,
+  "architecture_loaded_tables": 79,
+  "file_scoped_nodes": 15,
+  "file_symbol_verified": "query_nodes",
+  "provider_attempts": 2,
+  "page_errors": []
+}

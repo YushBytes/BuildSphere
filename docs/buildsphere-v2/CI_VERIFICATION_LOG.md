@@ -23,3 +23,7 @@ Run 48241790766: six jobs passed, including frontend, cross-system security, ope
 Run https://github.com/YushBytes/BuildSphere/actions/runs/48278612615 passed all seven jobs on this exact pushed SHA, including complete PostgreSQL and SQLite suites, migration drift/round trips, frontend/browser checks, cross-system security, real gVisor runtime, Docker/live-browser integration and operations. The 40-minute allowance preserved both complete suites and resolved the previous timeout without reducing tests.
 
 A separate local run passed 1,042 tests with 25 documented environment/opt-in skips in 858.33 seconds; the protected parser and separately managed cross-system integration directory were excluded explicitly. Final frontend tour/timeline/layout refinements form a subsequent commit and require their own exact-head CI. The final handoff and PR description link the authoritative run for that commit; this log records only already observed SHAs.
+
+## a55b95425abad5ba28c35da5c1bafac6ef13efaf
+
+Push run https://github.com/YushBytes/BuildSphere/actions/runs/48283640062 passed all seven jobs. PR #3 was created draft and unmerged. Its initial PR run 48286178363 is a checkpoint for this SHA; a subsequent graph-coverage correction supersedes this application head. The current PR head and its own push/PR runs are the final acceptance gate.

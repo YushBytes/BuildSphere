@@ -252,3 +252,5 @@ The stream requires personal turn ownership. A fresh query enforces active ident
 | GET | `/v1/projects/{project_id}/repository/relationship-comparison` | Authorized snapshots, ready compatible analyses, paged extracted non-containment edge changes |
 
 Copilot accepts use_project_memory (default false). Only three current project notes enter opted-in worker context; saved turn metadata retains IDs. Graph reads accept q and a literal path_prefix before the result limit. Existing source credential/integrity checks and approval boundaries remain in force.
+
+Architecture UI uses the existing graph node_kinds contract for component,endpoint,table,dependency before bounds; selected-file symbols use literal path_prefix. General node/edge filter choices use existing node_kinds/edge_kinds parameters. No new route or authorization exception is introduced by this correction.

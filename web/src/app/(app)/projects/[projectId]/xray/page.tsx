@@ -28,10 +28,12 @@ export default function XRayPage() {
   const analysisId = search.get("analysis") ?? itemsOf(analyses.data).find((a) => a.status === "ready")?.id ?? null;
   const [serverSearch,setServerSearch]=useState("");
   const [directory,setDirectory]=useState("");
-  const graph = useQuery({ queryKey: ["graph", projectId, analysisId,serverSearch,directory], queryFn: ({ signal }) => repository.graph(projectId, analysisId as string, 2000, signal,{q:serverSearch || undefined,path_prefix:directory || undefined}), enabled: Boolean(analysisId) });
   // null = the defaults for this graph (structural containment hidden; everything stays one click away).
   const [kindChoice, setKinds] = useState<Set<string> | null>(null);
   const [edgeChoice, setEdgeKinds] = useState<Set<string> | null>(null);
+  const nodeScope=kindChoice ? [...kindChoice].sort().join(",") : "";
+  const edgeScope=edgeChoice ? [...edgeChoice].sort().join(",") : "";
+  const graph = useQuery({ queryKey: ["graph", projectId, analysisId,serverSearch,directory,nodeScope,edgeScope], queryFn: ({ signal }) => repository.graph(projectId, analysisId as string, 2000, signal,{q:serverSearch || undefined,path_prefix:directory || undefined,node_kinds:nodeScope || undefined,edge_kinds:edgeScope || undefined}), enabled: Boolean(analysisId) });
   const [text, setText] = useState("");
   const selected = search.get("node");
   const [selectionHistory,setSelectionHistory]=useState<{analysis:string|null;ids:string[];index:number}>({analysis:analysisId,ids:[],index:-1});
@@ -55,8 +57,13 @@ export default function XRayPage() {
   const [traverseDepth, setTraverseDepth] = useState("2");
   const [traverseDirection, setTraverseDirection] = useState<"out" | "in" | "both">("both");
   const [viewChoice, setView] = useState<string|null>(null);
-  const view=viewChoice ?? ((graph.data?.total_nodes ?? 0)>600 ? "webgl" : "graph");
+  const view=viewChoice ?? ((graph.data?.statistics.nodes ?? graph.data?.total_nodes ?? 0)>600 ? "webgl" : "graph");
   const [sceneMode,setSceneMode] = useState<"city" | "network" | "architecture" | "flow" | "impact">("architecture");
+  const architectureGraph=useQuery({
+    queryKey:["architecture-graph",projectId,analysisId,serverSearch,directory],
+    queryFn:({signal}) => repository.graph(projectId,analysisId as string,2000,signal,{node_kinds:"component,endpoint,table,dependency",q:serverSearch || undefined,path_prefix:directory || undefined}),
+    enabled:Boolean(analysisId && view === "webgl" && sceneMode === "architecture" && !traverseStart),
+  });
   const stats = useQuery({ queryKey: ["graph-stats", projectId, analysisId], queryFn: ({ signal }) => repository.graphStats(projectId, analysisId as string, signal), enabled: Boolean(analysisId) });
   const kinds = useMemo(
     () => kindChoice ?? new Set(Object.keys(graph.data?.statistics.nodes_by_kind ?? {}).filter((k) => !["directory", "repository"].includes(k))),
@@ -81,10 +88,12 @@ export default function XRayPage() {
       const paths = new Set(finding.evidence.map(e => e.path).filter((path):path is string => typeof path === "string"));
       for (const path of paths) counts.set(path,(counts.get(path) ?? 0)+1);
     }
-    return (traversal.data?.nodes ?? filtered.nodes).map(node => ({
+    const architecture=architectureGraph.data ? filterGraph(architectureGraph.data.nodes,architectureGraph.data.edges,{kinds,edgeKinds,search:text}) : null;
+    return (traversal.data?.nodes ?? (sceneMode === "architecture" ? architecture?.nodes ?? filtered.nodes : filtered.nodes)).map(node => ({
       ...node,attrs:{...node.attrs,findings_count:node.path ? counts.get(node.path) ?? 0 : 0},
     }));
-  },[findings.data,traversal.data,filtered.nodes]);
+  },[findings.data,traversal.data,filtered.nodes,architectureGraph.data,sceneMode,kinds,edgeKinds,text]);
+  const architectureEdges=useMemo(() => architectureGraph.data ? filterGraph(architectureGraph.data.nodes,architectureGraph.data.edges,{kinds,edgeKinds,search:text}).edges : [],[architectureGraph.data,kinds,edgeKinds,text]);
 
   if (!analysisId && analyses.isPending) return <LoadingBlock rows={6} />;
   if (!analysisId && analyses.isError) return <ErrorState error={analyses.error} onRetry={() => void analyses.refetch()} />;
@@ -181,7 +190,10 @@ export default function XRayPage() {
                   </label>
                   {sceneMode === "impact" && findings.isError && <Notice tone="warning">Static findings could not be loaded. Only dependency concentration is available.</Notice>}
                   {sceneMode === "impact" && findings.data && findings.data.total > findings.data.items.length && <Notice tone="warning">Indicators cover the loaded findings page. Open repository analysis for additional results.</Notice>}
-                  <ProjectScene nodes={sceneNodes} edges={shownEdges} selected={selected} onSelect={setSelected} mode={sceneMode}/>
+                  {sceneMode === "architecture" && !traverseStart ? <QueryState query={architectureGraph}>{data => <>
+                    <p className="text-xs text-muted">Architecture layers are queried before the graph limit: {data.nodes.length} of {data.total_nodes} matching components, endpoints, tables and dependencies. Unresolved relationships remain absent.</p>
+                    <ProjectScene nodes={sceneNodes} edges={architectureEdges} selected={selected} onSelect={setSelected} mode={sceneMode}/>
+                  </>}</QueryState> : <ProjectScene nodes={sceneNodes} edges={shownEdges} selected={selected} onSelect={setSelected} mode={sceneMode}/>}
                 </div>}
                 {view === "city" && <CodeCity nodes={shownNodes} selected={selected} onSelect={setSelected} />}
                 {view === "graph" && (shownNodes.length ? <GraphCanvas nodes={shownNodes} edges={shownEdges} selected={selected} onSelect={setSelected} /> : <EmptyState title="No nodes match the filters" />)}

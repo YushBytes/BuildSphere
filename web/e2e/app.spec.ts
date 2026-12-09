@@ -502,15 +502,19 @@ test("X-Ray scope queries the full analysis and keeps component selection histor
 
 test("large repositories start with architecture and imported-code guidance",async ({page}) => {
   const analysis=fx("repo_analyses").items[0],graph=fx("graph");
+  const tables=graph.nodes.filter((node:{kind:string}) => node.kind === "table");
+  expect(tables.length).toBeGreaterThan(0);
   await api(page,{...base(),
     [`GET ${v1}/intelligence`]:{...fx("intelligence_overview"),idea_revision:null},
-    [`GET ${v1}/repository/analyses/${analysis.id}/graph`]:{...graph,total_nodes:3805},
+    [`GET ${v1}/repository/analyses/${analysis.id}/graph?limit=2000&node_kinds=component%2Cendpoint%2Ctable%2Cdependency`]:{...graph,nodes:tables,edges:[],total_nodes:tables.length},
+    [`GET ${v1}/repository/analyses/${analysis.id}/graph`]:{...graph,nodes:graph.nodes.filter((node:{kind:string}) => node.kind !== "table"),total_nodes:3805,statistics:{...graph.statistics,nodes:3805}},
   });
   await page.goto(`/projects/${P}`);
   await expect(page.getByRole("link",{name:"Visualize · Explore components, dependencies and source evidence.",exact:true})).toBeVisible();
   await page.goto(`/projects/${P}/xray`);
   await expect(page.getByRole("tab",{name:"Interactive 3D",exact:true})).toHaveAttribute("aria-selected","true");
   await expect(page.getByRole("combobox",{name:"Visualization",exact:true})).toHaveValue("architecture");
+  await expect(page.getByText(`Displaying ${tables.length} of ${tables.length} eligible nodes.`,{exact:true})).toBeVisible();
   await expect(page.getByText(/Loaded \d+ of 3805 matching nodes/)).toBeVisible();
 });
 
@@ -623,7 +627,9 @@ test("code workspace opens immutable source and symbol locations", async ({ page
     [`GET ${v1}/copilot/turns`]: [],
   });
   await page.goto(`/projects/${P}/code`);
+  const scopedSymbols=page.waitForRequest(request => new URL(request.url()).searchParams.get("path_prefix") === "README.md");
   await page.getByRole("button", { name: "README.md", exact: true }).click();
+  await scopedSymbols;
   await expect(page.getByLabel("Source of README.md")).toContainText("Isolated source-view contract fixture");
   const source = page.getByLabel("Source of README.md");
   await expect(source).toHaveAttribute("aria-readonly","true");
