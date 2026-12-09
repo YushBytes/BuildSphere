@@ -92,7 +92,7 @@ function Onboarding() {
               secure, httpOnly cookie on this server.
             </p>
             {session.reason && session.reason !== "Not signed in." && <p className="mb-3 text-xs text-muted">{session.reason}</p>}
-            <a href="/api/auth/login?return_to=/" className="inline-flex items-center rounded-md border border-transparent bg-accent px-3 py-1.5 text-[13px] font-medium text-[#04101f] hover:bg-accent-strong">
+            <a href="/api/auth/login?return_to=/" className="inline-flex min-h-[44px] items-center rounded-lg border border-transparent bg-accent px-4 py-2 text-[13px] font-medium text-accent-contrast hover:bg-accent-strong">
               Sign in
             </a>
           </Panel>

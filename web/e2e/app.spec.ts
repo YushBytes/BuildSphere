@@ -144,6 +144,20 @@ test("first-time development onboarding continues to a project goal",async ({pag
   await expectAccessible(page);
 });
 
+test("configured sign-in remains accessible in both themes without development identity",async ({page})=>{
+  await page.route("**/api/session",route=>route.fulfill({json:{mode:"oidc",development:false,productionOverride:false,userId:null,apiConfigured:true,reason:"Not signed in."}}));
+  await page.goto("/onboarding");
+  for(const theme of ["dark","light"]){
+    await page.evaluate(value=>localStorage.setItem("bs.theme",value),theme);
+    await page.reload();
+    const signIn=page.getByRole("link",{name:"Sign in",exact:true});
+    await expect(signIn).toHaveAttribute("href","/api/auth/login?return_to=/");
+    await expect(page.locator("html")).toHaveAttribute("data-theme",theme);
+    await expect(page.getByRole("button",{name:"Create and continue",exact:true})).not.toBeVisible();
+    await expectAccessible(page);
+  }
+});
+
 test("laptop and tablet layouts preserve readable workspace controls",async ({page,isMobile}) => {
   test.skip(isMobile,"Desktop profile checks intermediate viewport sizes; mobile has its own full suite.");
   await api(page,base());
