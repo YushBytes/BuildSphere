@@ -18,3 +18,7 @@
 34e60f3: presentation, confirmed review composition, personal Copilot controls and real Gemini evidence. All seven exact-SHA CI jobs passed. Next milestone adds metered paragraph streaming, private reconnectable SSE, home archive attachment, confirmed Copilot review cards and responsive 3D camera controls.
 
 1e27835: private metered streaming, confirmed review actions, archive attachment and camera fixes. Six CI jobs and PostgreSQL passed; the complete job timed out during SQLite. The next milestone includes shared decisions, opted-in memory, source/relationship comparison, full-analysis graph scoping and a larger unchanged-suite CI allowance.
+
+c8bb527: audited decision journal and opt-in memory, highlighted source windows, extracted relationship comparison, full-analysis graph scoping and preserved complete-suite CI allowance. All seven jobs passed at https://github.com/YushBytes/BuildSphere/actions/runs/48278612615.
+
+The final review milestone packages compact city districts, architecture-first large graphs, objective-specific guidance, product tour, chronological audit/workflow timeline, verified loopback startup/restart and complete review documentation. Its exact SHA and final CI are supplied by the review handoff and PR checks, rather than predicted here.

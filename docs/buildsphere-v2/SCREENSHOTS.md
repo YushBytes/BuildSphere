@@ -11,4 +11,13 @@ These captures come from production-build browser tests with isolated API fixtur
 - [X-Ray node table desktop](screenshots/xray-nodes-desktop.png)
 - [X-Ray node table mobile](screenshots/xray-nodes-mobile.png)
 
-WebGL screenshots, live-data screenshots and the remaining major experience captures still require recording.
+Additional real local API captures:
+
+- [Actual source X-Ray](screenshots/real-source-xray-desktop.png)
+- [Actual source code](screenshots/real-source-code-desktop.png)
+- [Actual revision comparison](screenshots/real-revision-comparison-desktop.png)
+- [Actual decision journal](screenshots/real-decision-journal-desktop.png)
+
+Laptop/tablet and operational captures are in ../frontend-rebuild/screenshots. Real-source captures use the preserved local review data, not intercepted API fixtures. No live AI call was made to produce the new revision/journal captures.
+
+- [Actual compact 3D Code City](screenshots/real-source-city-3d.png)

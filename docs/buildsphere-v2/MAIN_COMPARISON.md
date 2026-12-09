@@ -41,7 +41,7 @@ The user-authorized live Gemini verification used both permitted provider attemp
 
 Real repository acceptance imported 476 tracked source files (3,472,648 bytes) and recorded 3,718 nodes and 7,467 relationships. All five graph-based WebGL views, code exploration and learning passed against the real API and worker with no browser errors. A composed review produced the expected selected checks and verified report. Synthetic import measurements cover 40, 500 and 2,500 generated Python files. These are bounded acceptance and workload measurements, not a production capacity certification.
 
-Local checks include 88 frontend tests, strict lint/type checks, production build, source/Copilot/workflow authorization regressions and desktop/mobile browser journeys with unchanged WCAG scans. Consult DEVELOPMENT_PROGRESS.md and CI_VERIFICATION_LOG.md for exact counts, SHA scope, skips and pending checks. The protected parser test was never run.
+Local checks include 94 frontend tests, strict lint/type checks, production build, source/Copilot/workflow authorization regressions and desktop/mobile browser journeys with unchanged WCAG scans. Consult DEVELOPMENT_PROGRESS.md and CI_VERIFICATION_LOG.md for exact counts, SHA scope, skips and pending checks. The protected parser test was never run.
 
 ## Remaining scope and review gate
 
@@ -52,3 +52,9 @@ Before final handoff, complete the feasible remaining scope, refresh this compar
 ## New persistence and scale controls
 
 The project_decisions migration is additive. Notes use exact UUID replay, credential validation, authorized optional analysis, audit identifiers and one successor per revision. Current AI memory is an explicit opt-in and capped at three non-superseded notes; personal conversation history remains separate. Graph search and literal directory filtering happen in SQL before bounding output, so users can reach nodes beyond the initial page. Browser selection history and directory breadcrumbs support revisiting context. Scene detail is adjustable between 150, 300 and 600 nodes.
+
+## Final UX acceptance refinements
+
+Large analyses begin with architecture-level inspection instead of a compressed thousands-node SVG. Real directory groups use a square footprint so buildings remain visible. Comparison results have bounded keyboard-focusable scroll regions. The project goal changes recommendations; imported-code exploration does not require inventing an idea. A seven-step product tour remembers completion, and the timeline orders actual audit/workflow timestamps with source links and partial-source disclosure. A tracked PowerShell launcher verifies ownership, preserves local data, uses a random in-memory API key, disables external AI and records its running branch/SHA.
+
+The final comparison commit can be identified with git rev-parse HEAD and reviewed at origin/main...feature/buildsphere-v2. Exact final CI and PR identifiers are supplied in the review handoff, avoiding a self-referential SHA claim inside the committed report.

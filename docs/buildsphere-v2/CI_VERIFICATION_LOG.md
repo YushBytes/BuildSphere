@@ -17,3 +17,9 @@
 ## 1e278359fd7ebed330392fb56ab54375aa2b167f
 
 Run 48241790766: six jobs passed, including frontend, cross-system security, operations, Docker and real gVisor runtime. The full Python job passed PostgreSQL and its migration round trip, then hit the 20-minute job timeout during SQLite. Job API 148090366668 records cancellation at 06:31:55 UTC on December 9, 2026. This commit is not an all-green result. The next milestone raises only this job allowance to 40 minutes so both unchanged complete suites can finish; all seven jobs and security checks are preserved.
+
+## c8bb52731ca597cabef07064ead9f4a9768dc41e
+
+Run https://github.com/YushBytes/BuildSphere/actions/runs/48278612615 passed all seven jobs on this exact pushed SHA, including complete PostgreSQL and SQLite suites, migration drift/round trips, frontend/browser checks, cross-system security, real gVisor runtime, Docker/live-browser integration and operations. The 40-minute allowance preserved both complete suites and resolved the previous timeout without reducing tests.
+
+A separate local run passed 1,042 tests with 25 documented environment/opt-in skips in 858.33 seconds; the protected parser and separately managed cross-system integration directory were excluded explicitly. Final frontend tour/timeline/layout refinements form a subsequent commit and require their own exact-head CI. The final handoff and PR description link the authoritative run for that commit; this log records only already observed SHAs.

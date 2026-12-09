@@ -157,6 +157,21 @@ test("laptop and tablet layouts preserve readable workspace controls",async ({pa
   }
 });
 
+test("product tour explains supported actions and remembers completion",async ({page}) => {
+  await api(page,base());
+  await page.goto("/");
+  await page.getByRole("button",{name:"Take a product tour",exact:true}).click();
+  const tour=page.getByRole("dialog",{name:"Start with your goal",exact:true});
+  await expect(tour.getByRole("button",{name:"Previous tour step",exact:true})).toBeDisabled();
+  await tour.getByRole("button",{name:"Next tour step",exact:true}).click();
+  await expect(page.getByRole("dialog",{name:"Import code for evidence",exact:true}).getByRole("link",{name:"Open repository imports",exact:true})).toHaveAttribute("href",`/projects/${P}/repository`);
+  for(let step=0;step<5;step++) await page.getByRole("dialog").getByRole("button",{name:"Next tour step",exact:true}).click();
+  await expectAccessible(page);
+  await page.getByRole("dialog").getByRole("button",{name:"Finish tour",exact:true}).click();
+  await page.reload();
+  await expect(page.getByRole("button",{name:"Revisit product tour",exact:true})).toBeVisible();
+});
+
 test("personal Copilot memory can be excluded and cleared with confirmation",async ({page}) => {
   let turns=[{id:"saved-turn",question:"A private project question.",answer:"A saved answer.",status:"complete",provider:"recording",context:{project:"Gym Booking",page:"home"},created_at:"2026-12-09T00:00:00Z"}];
   const posted=await api(page,{
@@ -483,6 +498,20 @@ test("X-Ray scope queries the full analysis and keeps component selection histor
   await page.getByRole("button",{name:"app/",exact:true}).click();
   await directoryRequest;
   await expect(page.getByRole("navigation",{name:"Directory breadcrumbs",exact:true}).getByRole("button",{name:"/ app",exact:true})).toBeVisible();
+});
+
+test("large repositories start with architecture and imported-code guidance",async ({page}) => {
+  const analysis=fx("repo_analyses").items[0],graph=fx("graph");
+  await api(page,{...base(),
+    [`GET ${v1}/intelligence`]:{...fx("intelligence_overview"),idea_revision:null},
+    [`GET ${v1}/repository/analyses/${analysis.id}/graph`]:{...graph,total_nodes:3805},
+  });
+  await page.goto(`/projects/${P}`);
+  await expect(page.getByRole("link",{name:"Visualize · Explore components, dependencies and source evidence.",exact:true})).toBeVisible();
+  await page.goto(`/projects/${P}/xray`);
+  await expect(page.getByRole("tab",{name:"Interactive 3D",exact:true})).toHaveAttribute("aria-selected","true");
+  await expect(page.getByRole("combobox",{name:"Visualization",exact:true})).toHaveValue("architecture");
+  await expect(page.getByText(/Loaded \d+ of 3805 matching nodes/)).toBeVisible();
 });
 
 test("learning progress survives reload for the selected repository version", async ({page}) => {

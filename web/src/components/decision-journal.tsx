@@ -27,7 +27,7 @@ export function DecisionJournal({projectId}:{projectId:string}) {
   const save=useMutation({mutationFn:(id:string) => decisions.record(projectId,{
     request_id:id,title:title.trim(),decision:decision.trim(),rationale:rationale.trim(),
     ...(previous ? {supersedes_id:previous.id,...(previous.analysis_id ? {analysis_id:previous.analysis_id} : {})} : {}),
-  }),onSuccess:async () => {setEditing(false);setRequestId(null);setOffset(0);await client.invalidateQueries({queryKey:["project-decisions",projectId]});}});
+  }),onSuccess:async () => {setEditing(false);setRequestId(null);setOffset(0);await Promise.all([client.invalidateQueries({queryKey:["project-decisions",projectId]}),client.invalidateQueries({queryKey:["project-audit",projectId]})]);}});
   function edit(row:ProjectDecision|null) {
     setPrevious(row);setTitle(row?.title ?? "");setDecision(row?.decision ?? "");setRationale(row?.rationale ?? "");
     setRequestId(null);save.reset();setEditing(true);

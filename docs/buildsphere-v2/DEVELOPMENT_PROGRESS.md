@@ -1,46 +1,45 @@
-# BuildSphere 2.0 development progress
+# BuildSphere 2.0 progress and handoff
 
 ## Branch and protections
 
-Develop only on feature/buildsphere-v2, tracking the verified YushBytes/BuildSphere origin. The main baseline is c66413a575650e04e872781b8c5165a35ada732a. Preserve tests/test_parser.py, web/AGENTS.md, .venv312, .taste-skill and unrelated files. Never run the protected parser test, force-push, merge, delete the branch or deploy.
+Develop only on feature/buildsphere-v2, tracking verified YushBytes/BuildSphere origin. Local main and freshly fetched origin/main remain c66413a575650e04e872781b8c5165a35ada732a. Preserve tests/test_parser.py, web/AGENTS.md, .venv312, .taste-skill and unrelated files. Never run the protected parser, force-push, merge, delete the branch, clean destructively or deploy.
 
-## Resume point
+## Verified milestone and final review commit
 
-The last pushed commit is 1e278359fd7ebed330392fb56ab54375aa2b167f. CI run 48241790766 passed six jobs and the PostgreSQL suite but timed out at the 20-minute job limit while running SQLite. It is not all-green. The next milestone increases only that job allowance to 40 minutes, retaining both complete suites and every other check.
+All seven jobs passed at c8bb52731ca597cabef07064ead9f4a9768dc41e: https://github.com/YushBytes/BuildSphere/actions/runs/48278612615. The preceding 1e27835 job timeout is retained in CI_VERIFICATION_LOG.md; the complete database job now has 40 minutes without removing any tests. The final review commit adds compact city districts, architecture-first large graphs, objective-specific guidance, a product tour, recorded timeline, a verified local launcher and completed review documentation. Its own SHA, push and exact CI must be verified before final handoff. The final PR description and chat handoff record that observed result; this file does not predict a future CI conclusion.
 
-Current uncommitted work adds a shared append-only decision journal with audited UUID replay, preserved revisions, tenant/evidence isolation and one-successor enforcement; opt-in bounded project memory; highlighted bounded source-window comparison; compatible-analysis extracted relationship changes; server-backed whole-analysis and literal directory graph search; adjustable 3D detail; directory breadcrumbs and component selection history. Current checks: 79 backend regressions, 88 frontend tests, mypy across 184 source files, strict lint and format checks, production build, and 44 browser checks with two documented mobile skips. SQLite migration upgrade/drift/downgrade/re-upgrade passed. Final UI review fixes are undergoing their targeted browser check. Push this milestone, verify all seven jobs on its exact SHA, then refresh actual local source acceptance and draft PR readiness.
+Latest local acceptance: 1,042 backend tests passed, 25 environment/opt-in skips, one dependency deprecation warning; the protected parser and separately managed cross-system directory were explicitly excluded. All cross-system and real-runtime checks also passed in c8bb527 CI. Frontend: 94 unit/component/integration tests, lint/types/build, and 48 desktop/mobile browser checks passed with two intentional mobile skips. Laptop/tablet, light/dark, Guided/Professional, tours, source/learning, diagrams, private streaming, approvals and error states are covered at the scopes in TEST_COVERAGE_MATRIX.md.
 
-Implemented foundations include goal-first home, Guided/Professional navigation, resumable onboarding, contextual private worker-backed Copilot, typed read-only evidence search, source citations, cancellation, readonly syntax editor and Find, source tabs and symbols, eight-stage project journey, graph-derived learning and quizzes, five graph-based WebGL views and paginated 3D snapshot changes, source comparisons, scoped agent launches and recorded dependency maps. Existing approval and security boundaries remain in place.
+Actual local review imported 495 tracked source files at c8bb527. Comparing the earlier immutable 0b3a901 dataset found 19 added/30 modified files and 160 added/74 removed extracted relationships. All six 3D modes, highlighted source windows, relationship links, scoped graph queries and durable decision revisions passed with zero page errors or failed requests. This dataset is a committed source snapshot, distinct from the current application's UI revision. See REAL_REVISION_VERIFICATION.json.
 
-Real repository acceptance used 476 tracked source files (3,472,648 bytes) at 0b3a901. Analysis recorded 3,718 nodes and 7,467 relationships. Five graph-based 3D modes, code workspace and learning passed using the actual API and worker, with no browser errors. A real composed review completed inventory, structure and report while skipping the unselected risk check.
+## Provider authorization
 
-The user explicitly authorized one live Gemini Copilot verification with a two-request, 16,000-token cap. Both organization and project enforce those limits. Both approved provider attempts succeeded on gemini-2.5-flash. The first exposed imprecise model line counts; authoritative source-line prefixes were added, and the second returned accurate source ranges with a bounded evidence-window citation. Aggregate reported tokens are recorded in LIVE_COPILOT_VERIFICATION.json. The two-request allowance is exhausted; make no further automatic provider calls. Pricing is unconfigured, so cost is unknown rather than zero. Credentials exist only in server/worker environments and are not committed. Initial automatic approval rejection was resolved by the user's explicit authorization. The first submission failed before a provider call because organization budget configuration was missing; the same approved cap was then applied at both scopes. Do not make further automatic provider calls for this verification.
+The user authorized two total Gemini attempts under a 16,000-token cap. Both succeeded, reporting 3,331 tokens combined. Authoritative source line numbers improved the second check. The allowance is exhausted: do not make another provider call automatically. Both organization/project budgets remain bounded. Monetary cost is unknown because pricing is unconfigured. The tracked review launcher disables dotenv and AI, never reads the existing key, and preserves genuine saved answers. The new provider streaming path has SDK-double and real private-SSE evidence, not another live model test.
 
-Local review is http://127.0.0.1:3022, API 8022, isolated review-20261209.db. Review-owned process IDs, identity and scripts are under ignored outputs/v2-local-review. Restart only those known processes after a new build. The launch script defaults to AI disabled; -LiveGemini enables the authorized existing integration under the saved caps. Older worker sessions use a different database and must not be repurposed. No deployment was performed.
+## Local review
 
-Verification: 88 frontend tests, strict lint/types and production build passed. The full browser suite passed 44 checks with two intentional skips, including desktop, mobile and intermediate viewport checks. The latest targeted backend set passed 79 regressions. Streaming checks previously passed 48 provider/metering/privacy tests and 27 additional regressions. All seven CI jobs passed at 34e60f3; 1e27835 has the documented full-job timeout and the next milestone requires its own exact-SHA CI verification. Synthetic import measurements and prior broad Python results are retained in the linked verification records.
+Website http://127.0.0.1:3022, API health http://127.0.0.1:8022/health, preserved SQLite review-20261209.db and local worker. PowerShell 7: `pwsh -NoProfile -File .\scripts\start_buildsphere_v2_review.ps1 -Restart`. The launcher verifies ownership before stopping recorded services, keeps data, binds loopback and records application SHA/dirty state. Runtime metadata/logs are ignored under outputs/v2-local-review. Keep older unrelated workers and user files intact. See LOCAL_STARTUP_GUIDE.md.
 
-## Remaining acceptance
+## Thirteen workstreams
 
-The shared decision journal, opt-in AI memory, bounded source diffs and extracted relationship evolution are implemented. Arbitrary code-mutating Copilot tools, full-file Git patch generation, semantic rename/evolution matching and runtime tracing are outside the current supported capability set. The current contextual action creates only a confirmed read-only evidence review. The composer deliberately accepts supported read-only review checks; arbitrary custom workflows are unsupported. Complete actual two-revision acceptance, refresh product-to-API documentation, then prepare the comprehensive main comparison and draft PR with explicit capability limits. Do not present all 13 phases as complete yet. Two existing SRS benchmark traceability failures were reproduced with original thresholds; see BENCHMARK_FINDINGS.md.
-
-## Subsequent phases
-
-| Phase | Outcome | Status |
+| Phase | Delivered implementation and evidence | Classification / gate |
 | --- | --- | --- |
-| 2 | Frontend shell and design system | IN PROGRESS |
-| 3 | AI-first home and onboarding | IN PROGRESS |
-| 4 | Context-aware Copilot | IN PROGRESS |
-| 5 | Guided lifecycle | IN PROGRESS |
-| 6 | Six 3D X-Ray modes | IN PROGRESS |
-| 7 | Interactive code workspace | IN PROGRESS |
-| 8 | Project learning | IN PROGRESS |
-| 9 | Agent execution views | IN PROGRESS |
-| 10 | Quality, recovery and health | IN PROGRESS |
-| 11 | End-to-end backend integration | IN PROGRESS |
-| 12 | Performance, security and journey tests | IN PROGRESS |
-| 13 | Local review, final CI and pull request | IN PROGRESS |
+| 1 | Product/UX audit, reference research, contracts and roadmap | COMPLETED AND VERIFIED |
+| 2 | Shared shell/design system, responsive objective navigation and themes | COMPLETED AND VERIFIED locally; final-head CI required |
+| 3 | Goal-first home, actual archive attachment, onboarding and tour | COMPLETED AND VERIFIED locally; final-head CI required |
+| 4 | Private grounded metered Copilot, checked streaming and confirmed review actions | IMPLEMENTED, EXTERNAL CONFIGURATION REQUIRED for further live use |
+| 5 | Branching journey, recorded timeline, shared decision revisions and memory | COMPLETED AND VERIFIED at bounded scopes |
+| 6 | Six static evidence-derived 3D modes, history, controls, scope and fallback | COMPLETED AND VERIFIED locally; no runtime-trace/GPU certification |
+| 7 | Compatible readonly source editor, navigation, Find and bounded diffs | COMPLETED AND VERIFIED at documented bounds |
+| 8 | Roadmap, quizzes, progress, presentation and interview prompts | IMPLEMENTED, EXTERNAL CONFIGURATION REQUIRED for live AI dialogue |
+| 9 | Scoped agents, recorded DAG/events and supported review builder | COMPLETED AND VERIFIED for supported read-only composition; arbitrary workflows unsupported |
+| 10 | Existing quality, recovery, delivery and honest health preserved | COMPLETED AND VERIFIED in integration/runtime CI; external services need configuration |
+| 11 | Additive models/migrations, source/evolution/journal APIs and authorization | COMPLETED AND VERIFIED at c8bb527 |
+| 12 | Full regression, browser, security and bounded scale acceptance | COMPLETED AND VERIFIED at recorded scopes; final-head CI required |
+| 13 | Documentation, safe startup, main comparison, final push/CI and draft PR | Final review gate: verify final SHA, create draft PR, retain services and await personal review |
 
-## Local files
+## Known limits and final gate
 
-Preserve the untracked parser test, web agent instructions and taste-skill files and the local Python environments. Exclude the protected parser path explicitly when running local pytest discovery.
+Do not say every requested capability is fully complete. FEATURE_MATRIX.md classifies all 20 modules and 15 enhancements. Read-only debugging depth and instrumented runtime call tracing remain partial. Full-file Git patch export, semantic rename tracking, unrestricted model mutation, arbitrary workflow authoring, cross-device learning sync and production GPU/load certification are unsupported. Existing benchmark narrative traceability failures remain visible without rubric changes.
+
+Before ending development: commit/push only intended files; verify upstream equals the final SHA and all seven jobs pass for that SHA; inspect the latest local application and main comparison; create the requested draft PR into main. Do not merge, deploy or delete the branch. Then wait for personal review and explicit merge authorization. A new implementation edit after final verification requires a new tested commit and exact-head CI.

@@ -5,6 +5,7 @@ import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import type { GraphNode, GraphEdge } from "@/lib/api/types";
 import { Button, Notice } from "@/components/ui/primitives";
+import { cityDistrictPositions } from "@/lib/city-districts";
 
 export type SceneMode = "city" | "network" | "architecture" | "flow" | "impact" | "changes";
 
@@ -56,6 +57,7 @@ export default function ProjectScene({ nodes, edges, selected, onSelect, mode }:
       degree.set(edge.target,(degree.get(edge.target) ?? 0)+1);
     }
     const city = mode === "city" || mode === "changes";
+    const districtPositions=city ? cityDistrictPositions(visible) : null;
     const groups = [...new Set(visible.map(n => city ? (n.path?.split("/").slice(0,-1).join("/") || "/") : n.kind))];
     const geometry = new THREE.BoxGeometry(1,1,1);
     const material = new THREE.MeshBasicMaterial();
@@ -75,7 +77,9 @@ export default function ProjectScene({ nodes, edges, selected, onSelect, mode }:
       const height = mode === "city" && typeof node.attrs.size === "number" ? 1+Math.log2(1+Math.max(0,node.attrs.size))/3 : 1;
       const position = mode === "network" || mode === "impact"
         ? new THREE.Vector3(Math.cos(angle)*radius,Math.sin(index*.9)*Math.sqrt(index),Math.sin(angle)*radius)
-        : new THREE.Vector3(groupIndex*(groupWidth+3)*2+(local%groupWidth)*1.6,height/2,Math.floor(local/groupWidth)*1.6);
+        : city
+          ? new THREE.Vector3(districtPositions!.get(node.id)!.x,height/2,districtPositions!.get(node.id)!.z)
+          : new THREE.Vector3(groupIndex*(groupWidth+3)*2+(local%groupWidth)*1.6,height/2,Math.floor(local/groupWidth)*1.6);
       positions.set(node.id,position);
       transform.position.copy(position);
       transform.scale.set(1,height,1);

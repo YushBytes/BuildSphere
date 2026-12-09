@@ -1,6 +1,6 @@
 # UI verification
 
-The latest complete production browser suite passed 44 checks with two intentional skips: the mobile profile omits the desktop keyboard shortcut test and the laptop/tablet loop already covered by the desktop profile. Desktop, laptop, tablet and Pixel 7 sizes were exercised. Light/Professional and dark/Guided states passed accessibility scans.
+The latest complete production browser suite passed 48 checks with two intentional skips: the mobile profile omits the desktop keyboard shortcut test and the laptop/tablet loop already covered by the desktop profile. Desktop, laptop, tablet and Pixel 7 sizes were exercised. Light/Professional and dark/Guided states passed accessibility scans.
 
 Coverage includes development onboarding, project creation, guide hide/resume, private streamed response reconnection, confirmed review actions, archive import polling, decision creation/revision/reload, scoped agent submission, review composition, dependency visualization, fullscreen canvas sizing, focus/reset camera controls, adjustable detail, server-backed whole-analysis and directory search, component selection history, readonly source/Find, bounded source diffs, withheld-source errors, extracted relationship links, learning progress and presentation export, quality/recovery review and delivery capability disclosure.
 

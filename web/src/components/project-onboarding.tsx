@@ -7,6 +7,7 @@ import { Button, Panel } from "@/components/ui/primitives";
 import { intelligence, repository } from "@/lib/api/endpoints";
 import { itemsOf } from "@/lib/api/client";
 import { usePreference } from "@/lib/storage";
+import { ProductTour } from "@/components/product-tour";
 
 export function ProjectOnboarding({ projectId }: {projectId: string}) {
   const {session} = useSession();
@@ -21,6 +22,7 @@ export function ProjectOnboarding({ projectId }: {projectId: string}) {
   if (dismissed === "hidden") return <Button size="sm" onClick={() => setDismissed(null)}>Resume project guide</Button>;
   return <Panel title="Start with your goal" actions={<Button size="sm" onClick={() => setDismissed("hidden")}>Hide guide</Button>}>
     <div className="space-y-4">
+      <ProductTour projectId={projectId}/>
       <fieldset className="flex flex-wrap gap-3">
         <legend className="mb-2 text-sm">What brings you to this project?</legend>
         {([["build","Build an idea"],["understand","Understand existing code"],["improve","Improve quality"]] as const).map(([value,label]) =>

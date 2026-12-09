@@ -2,7 +2,7 @@
 
 The feature branch has seven preserved CI jobs. Exact SHA results are recorded in CI_VERIFICATION_LOG.md. A green earlier SHA does not verify an uncommitted milestone.
 
-Current decision/source milestone: 88 frontend tests passed; strict lint/types and production build passed. The browser suite passed 44 checks with two intentional mobile skips including server-scoped X-Ray additions. The latest backend selection passed 79 regressions covering repository analysis/workflows, journal and Copilot. SQLite migration upgrade/drift-check/downgrade/re-upgrade passed. Final counts are maintained in DEVELOPMENT_PROGRESS.md after subsequent runs.
+Current review milestone: 94 frontend tests passed; strict lint/types and production build passed. The browser suite passed 48 checks with two intentional mobile skips including server-scoped X-Ray additions. The latest backend selection passed 79 regressions; the full local suite then passed 1,042 tests with 25 environment/opt-in skips. All seven exact-SHA CI jobs passed at c8bb527, and final visual changes require their own head check. SQLite migration upgrade/drift-check/downgrade/re-upgrade passed. Final counts are maintained in DEVELOPMENT_PROGRESS.md after subsequent runs.
 
 | Requested journey | Evidence and limits |
 | --- | --- |
@@ -12,7 +12,7 @@ Current decision/source milestone: 88 frontend tests passed; strict lint/types a
 | Learn project | Browser roadmap, progress reload, evidence-based questions, interview prompt and presentation/export. Persistent learning progress is browser-local. |
 | Improve project | Browser quality/recovery evidence; preserved integration and real-runtime CI exercise approval-bound repair and verification. No production repository was repaired. |
 | Monitor agents | Browser scoped agent launch, ordered activity and dependency map; backend workflow tests cover failure/cancel/retry and approval isolation. |
-| Compare versions | Database/API inventory and relationship differences, source window diffs, desktop/mobile comparison and withheld-source behavior. Final real two-revision acceptance still required. |
+| Compare versions | Database/API inventory and relationship differences, source window diffs, desktop/mobile comparison and withheld-source behavior. Real two-revision acceptance passed with 19 added/30 modified files and 160 added/74 removed extracted relationships. |
 | Prepare delivery | Browser case/readiness review; existing cross-system/runtime CI checks delivery builds. No deployment was requested or performed. |
 | Security | Project/analysis/source/turn/decision isolation, active membership streaming rechecks, credential withholding, idempotency and no-approval-bypass tests. |
 | Large repository | Saved synthetic 40/500/2500-file import measurements and real 476-file acceptance. Server scoping and bounded scene detail need final acceptance; no GPU/production load certification. |

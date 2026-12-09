@@ -1,0 +1,33 @@
+{
+  "source_sha": "c8bb52731ca597cabef07064ead9f4a9768dc41e",
+  "project_id": "1ff75b2d-d4ae-474e-a313-d69923e33ed9",
+  "baseline_snapshot": "0457aeb5-2caf-4644-8a0d-a4a1800db5c6",
+  "candidate_snapshot": "f339bd8f-1b26-42c6-8f7e-690cfc8f85cc",
+  "candidate_analysis": "b2426a22-0fcb-411a-bce9-621faa24bca6",
+  "files": 495,
+  "file_changes": {
+    "added": 19,
+    "modified": 30
+  },
+  "relationship_changes": {
+    "added": 160,
+    "removed": 74
+  },
+  "loaded_modes": [
+    "city",
+    "network",
+    "architecture",
+    "flow",
+    "impact",
+    "snapshot changes"
+  ],
+  "bounded_diff": true,
+  "decision_revision_reload": true,
+  "graph_scope_before_limit": true,
+  "provider_disabled": true,
+  "provider_attempts_before": 2,
+  "provider_attempts_after": 2,
+  "page_errors": [],
+  "failed_requests": [],
+  "scope": "Actual local API, persisted data and worker analysis. No intercepted API calls and no live provider requests."
+}

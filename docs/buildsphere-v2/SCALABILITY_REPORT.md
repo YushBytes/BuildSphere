@@ -7,12 +7,12 @@
 | Copilot history | Last 30 turns returned, four completed turns supplied as context |
 | File explorer | 50 entries per page, eight file tabs |
 | Snapshot comparison | Database joins, grouped counts, 50 rows per client page |
-| WebGL | Up to 600 instanced nodes and 4,000 candidate relationships |
+| WebGL | Selectable 150/300/600 instanced nodes and 4,000 candidate relationships |
 | Learning roadmap | First 24 supported graph nodes |
 
 The renderer draws on camera changes and resize events. Pixel ratio is capped at 1.5. Geometry, materials, controls, resize observers and the renderer are disposed on teardown. Node selection updates instance colours without rebuilding the camera.
 
-The current browser fixture contains 88 nodes. GPU measurements, representative real-repository rendering and clustering acceptance remain open.
+The isolated browser fixture is distinct from real-source acceptance. GPU timing certification remains open. Large analyses now begin with the architecture view; SQL search/directory scope occurs before output bounds. City districts are packed into a square footprint rather than a distant single row.
 
 ## Synthetic import measurements
 
@@ -31,3 +31,5 @@ The results are synthetic, in-process ASGI measurements. They exclude a network 
 ## Real tracked-source review
 
 A bounded archive of actual tracked source at 0b3a901 imported 476 files (3,472,648 bytes). The completed static analysis recorded 3,718 nodes and 7,467 relationships. An unintercepted desktop browser exercised city, network, architecture, flow and impact modes, source exploration and learning in 8.058 seconds total with no page errors. This is an acceptance smoke duration, not an FPS, latency percentile or GPU-capacity benchmark. See REAL_REPOSITORY_VERIFICATION.json and real-source screenshots.
+
+The second actual source snapshot at c8bb527 contains 495 files. Unintercepted acceptance compared 19 added/30 modified files and 160 added/74 removed extracted relationships, exercised all six visualization modes and found zero page errors or failed requests. Source preview and relationship/file result lists remain bounded. Provider attempt counts stayed at two. See REAL_REVISION_VERIFICATION.json.

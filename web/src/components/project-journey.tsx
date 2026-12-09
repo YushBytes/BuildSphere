@@ -5,8 +5,13 @@ import Link from "next/link";
 import { Panel } from "@/components/ui/primitives";
 import { intelligence, quality, repository, runs } from "@/lib/api/endpoints";
 import { itemsOf } from "@/lib/api/client";
+import { usePreference } from "@/lib/storage";
+import { useSession } from "@/components/providers";
+import { suggestedJourneyStage } from "@/lib/journey-guidance";
 
 export function ProjectJourney({projectId}: {projectId:string}) {
+  const {session}=useSession();
+  const [objective]=usePreference(`bs.objective.${session?.userId}.${projectId}`);
   const analysis = useQuery({queryKey:["analyses",projectId],queryFn:({signal}) => repository.analyses(projectId,signal)});
   const brief = useQuery({queryKey:["intelligence",projectId],queryFn:({signal}) => intelligence.overview(projectId,signal)});
   const checks = useQuery({queryKey:["quality-runs",projectId,"latest"],queryFn:({signal}) => quality.runs(projectId,{limit:1},signal)});
@@ -27,7 +32,8 @@ export function ProjectJourney({projectId}: {projectId:string}) {
     {title:"Improve",path:"recovery",description:"Review findings and proposed repairs, then verify the result.",evidence:gate?.gate_outcome === "PASS" ? "Latest gate passed; review findings for remaining work" : gate ? "Review the latest quality evidence" : "Begin with a quality check"},
     {title:"Prepare for delivery",path:"delivery",description:"Review the change set, readiness and required approvals.",evidence:"Delivery validates the exact revision and its quality gate"},
   ] as const;
-  const next = !analysed && !brief.data?.idea_revision ? steps[0] : gate && gate.gate_outcome !== "PASS" ? steps[6] : !requirements && brief.data ? steps[1] : analysed ? steps[3] : steps[4];
+  const suggested=suggestedJourneyStage({objective,analysis:Boolean(analysed),idea:Boolean(brief.data?.idea_revision),requirements:Boolean(requirements && !requirements.stale),architecture:Boolean(architecture && !architecture.stale),quality:Boolean(gate),gate:gate?.gate_outcome});
+  const next=steps.find(step => step.title === suggested)!;
   return <Panel title="Your project journey" description="Open any stage and revisit it as the project changes. Evidence reflects the latest loaded records.">
     <div className="mb-4 rounded-lg border border-accent/40 bg-accent-bg p-3">
       <p className="text-sm font-medium">Suggested next step</p>

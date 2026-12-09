@@ -54,8 +54,9 @@ export default function XRayPage() {
   const [traverseStart, setTraverseStart] = useState("");
   const [traverseDepth, setTraverseDepth] = useState("2");
   const [traverseDirection, setTraverseDirection] = useState<"out" | "in" | "both">("both");
-  const [view, setView] = useState("graph");
-  const [sceneMode,setSceneMode] = useState<"city" | "network" | "architecture" | "flow" | "impact">("city");
+  const [viewChoice, setView] = useState<string|null>(null);
+  const view=viewChoice ?? ((graph.data?.total_nodes ?? 0)>600 ? "webgl" : "graph");
+  const [sceneMode,setSceneMode] = useState<"city" | "network" | "architecture" | "flow" | "impact">("architecture");
   const stats = useQuery({ queryKey: ["graph-stats", projectId, analysisId], queryFn: ({ signal }) => repository.graphStats(projectId, analysisId as string, signal), enabled: Boolean(analysisId) });
   const kinds = useMemo(
     () => kindChoice ?? new Set(Object.keys(graph.data?.statistics.nodes_by_kind ?? {}).filter((k) => !["directory", "repository"].includes(k))),

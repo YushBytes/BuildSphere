@@ -18,6 +18,7 @@ import { formatDateTime, humanize, relativeTime } from "@/lib/format";
 import { useProject } from "@/lib/hooks";
 import { ProjectJourney } from "@/components/project-journey";
 import { DecisionJournal } from "@/components/decision-journal";
+import { ProjectTimeline } from "@/components/project-timeline";
 
 export default function ProjectOverviewPage() {
   const { projectId } = useParams<{ projectId: string }>();
@@ -95,36 +96,7 @@ export default function ProjectOverviewPage() {
               </ul>
             </Panel>
           </div>
-          <Panel title="Recent workflow runs" bodyClassName="p-0">
-            <QueryState query={latestRuns} isEmpty={(d) => d.items.length === 0} compact>
-              {(d) => (
-                <ul className="divide-y divide-border">
-                  {d.items.map((r) => (
-                    <li key={r.id} className="flex items-center gap-3 px-4 py-2 text-[13px]">
-                      <Link href={`/projects/${projectId}/workflows/${r.id}`} className="font-mono text-xs hover:text-accent">{r.workflow_type}@{r.workflow_version}</Link>
-                      <StatusBadge status={r.status} />
-                      <span className="ml-auto text-xs text-subtle">{relativeTime(r.created_at)}</span>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </QueryState>
-          </Panel>
-          <Panel title="Project activity" bodyClassName="p-0" actions={<Link href={`/projects/${projectId}/activity`} className="text-xs text-accent">All</Link>}>
-            <QueryState query={audit} isEmpty={(d) => d.length === 0} compact>
-              {(logs) => (
-                <ul className="divide-y divide-border">
-                  {logs.slice(0, 6).map((l) => (
-                    <li key={l.id} className="flex items-center gap-3 px-4 py-2 text-[13px]">
-                      <span className="font-mono text-xs text-accent">{l.action}</span>
-                      <span className="truncate text-muted">{humanize(l.resource_type)}</span>
-                      <span className="ml-auto text-xs text-subtle">{relativeTime(l.created_at)}</span>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </QueryState>
-          </Panel>
+          <ProjectTimeline projectId={projectId} audit={audit} runs={latestRuns}/>
           <ConfirmDialog
             open={archiving}
             onClose={() => setArchiving(false)}
