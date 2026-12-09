@@ -153,6 +153,13 @@ test("Project Intelligence and workflow status", async ({ page }) => {
   const analyses = fx("repo_analyses");
   const a = analyses.items[0];
   const runDetail = fx("run_detail");
+  // Explicit dependency fixture follows engineering_brief@1's registered definition.
+  runDetail.dependencies = [
+    ["requirements","clarifications"], ["clarifications","srs"], ["clarifications","feasibility"],
+    ["clarifications","technology"], ["technology","architecture"], ["srs","snapshot"],
+    ["feasibility","snapshot"], ["architecture","snapshot"], ["snapshot","approval"],
+  ].map(([source,target]) => ({source,target,condition:target === "approval" ? "succeeded" : "completed"}));
+  const selectedTask = runDetail.tasks.find((t: {key:string}) => t.key === "architecture");
   const events = fx("run_events_raw");
   await api(page, {
     ...base(),
@@ -161,6 +168,7 @@ test("Project Intelligence and workflow status", async ({ page }) => {
     [`GET ${v1}/repository/snapshots/${a.snapshot_id}`]: fx("repo_snapshot"),
     [`GET ${v1}/repository/analyses/${a.id}/reports/architecture`]: fx("repo_report_architecture"),
     [`GET ${v1}/runs/${runDetail.id}`]: runDetail,
+    [`GET ${v1}/runs/${runDetail.id}/tasks/${selectedTask.id}`]: {...selectedTask,attempts:[],result:{components:["api","worker"]}},
     [`GET ${v1}/runs/${runDetail.id}/events?after=0`]: () => ({ body: events.body, contentType: "text/event-stream" }),
   });
   await page.goto(`/projects/${P}/repository`);
@@ -171,6 +179,44 @@ test("Project Intelligence and workflow status", async ({ page }) => {
   await page.goto(`/projects/${P}/workflows/${runDetail.id}`);
   await expect(page.getByText("Event timeline")).toBeVisible();
   await expect(page.getByText("RUN_CREATED")).toBeVisible();
+  const map = page.getByRole("region",{name:"Execution dependency map"});
+  await expect(map).toBeVisible();
+  await map.getByRole("button",{name:/^architecture/}).click();
+  await expect(page.getByText("Requires: technology (completed).")).toBeVisible();
+  await expect(page.getByText("Task architecture",{exact:true})).toBeVisible();
+  await page.getByRole("button",{name:"Zoom out execution flow"}).click();
+  await expect(page.getByText("80%",{exact:true})).toBeVisible();
+  await expectAccessible(page);
+  await capture(page,"workflow-execution");
+});
+
+test("agent control center starts a scoped request and opens recorded evidence", async ({page}) => {
+  const execution=fx("agent_execution");
+  const posted=await api(page,{
+    ...base(),
+    "GET v1/agents":fx("agents_catalog"),
+    [`POST ${v1}/agent-executions`]:execution,
+    [`GET ${v1}/agent-executions/${execution.execution_id}`]:execution,
+    [`GET ${v1}/agent-executions/${execution.execution_id}/actions`]:fx("agent_actions"),
+    [`GET ${v1}/agent-executions/${execution.execution_id}/approvals`]:fx("agent_approvals"),
+  });
+  await page.goto(`/projects/${P}/agents`);
+  await page.getByLabel("Choose an agent").selectOption("release_analyst");
+  const evidence=page.getByRole("combobox",{name:"Delivery case",exact:true});
+  await expect(evidence.locator("option")).toHaveCount(fx("delivery_cases").items.length+1);
+  const caseId=fx("delivery_cases").items[0].id;
+  await evidence.selectOption(caseId);
+  await page.getByLabel("Focus",{exact:true}).fill("Review the recorded release risks.");
+  const request=page.waitForRequest(r => r.method() === "POST" && r.url().endsWith("/agent-executions"));
+  await page.getByRole("button",{name:"Start agent",exact:true}).click();
+  expect((await request).headers()["idempotency-key"]).toMatch(/^[\da-f-]{36}$/);
+  await expect(page).toHaveURL(new RegExp(`/agents/${execution.execution_id}$`));
+  expect(posted.find(p => p.path.endsWith("/agent-executions"))?.body).toEqual({agent_id:"release_analyst",version:1,input:{case_id:caseId,focus:"Review the recorded release risks."}});
+  await expect(page.getByText("Execution has ended.",{exact:false})).toBeVisible();
+  await page.getByText("Input and result",{exact:true}).first().click();
+  await expect(page.getByLabel("Tool result",{exact:true}).first()).toBeVisible();
+  await expectAccessible(page);
+  await capture(page,"agent-control-center");
 });
 
 test("Project X-Ray renders the real graph and its accessible table", async ({ page }) => {

@@ -6,6 +6,7 @@ import { useParams } from "next/navigation";
 import { useEffect, useState } from "react";
 
 import { useRole } from "@/components/providers";
+import { WorkflowFlow } from "@/components/workflow-flow";
 import { JsonView } from "@/components/ui/code";
 import { DataTable } from "@/components/ui/data";
 import { ConfirmDialog } from "@/components/ui/dialog";
@@ -20,8 +21,8 @@ import { TERMINAL_RUN } from "@/lib/status";
 
 type Live = "connecting" | "live" | "ended" | "unavailable";
 
-const OWNER_LABEL: Record<string, string> = { sandbox: "Assembly Sandbox", quality: "Quality Guardian", recovery: "Recovery Engine", delivery: "Delivery" };
-const OWNER_PAGE: Record<string, string> = { sandbox: "sandbox", quality: "quality", recovery: "recovery", delivery: "delivery" };
+const OWNER_LABEL: Record<string, string> = { copilot: "Project Copilot", bench: "Bench", sandbox: "Assembly Sandbox", quality: "Quality Guardian", recovery: "Recovery Engine", delivery: "Delivery" };
+const OWNER_PAGE: Record<string, string> = { copilot: "code", bench: "bench", sandbox: "sandbox", quality: "quality", recovery: "recovery", delivery: "delivery" };
 
 export default function RunDetailPage() {
   const { projectId, runId } = useParams<{ projectId: string; runId: string }>();
@@ -46,7 +47,7 @@ export default function RunDetailPage() {
       projectId,
       runId,
       (e) => {
-        update((s) => ({ events: [...s.events, e], live: "live" }));
+        update((s) => ({ events: [...s.events, e].slice(-300), live: "live" }));
         if (/^(TASK_|RUN_)/.test(e.type)) void client.invalidateQueries({ queryKey: ["run", projectId, runId] });
       },
       () => update((s) => ({ ...s, live: "ended" })),
@@ -54,7 +55,8 @@ export default function RunDetailPage() {
     );
   }, [projectId, runId, client]);
 
-  const taskDetail = useQuery({ queryKey: ["task", projectId, runId, task?.id], queryFn: ({ signal }) => runs.task(projectId, runId, task?.id as string, signal), enabled: Boolean(task) });
+  const taskDetail = useQuery({ queryKey: ["task", projectId, runId, task?.id, run.data?.tasks.find(t => t.id === task?.id)?.status], queryFn: ({ signal }) => runs.task(projectId, runId, task?.id as string, signal), enabled: Boolean(task),
+    refetchInterval: () => run.data && !TERMINAL_RUN.has(run.data.status) ? 3000 : false });
 
   return (
     <QueryState query={run}>
@@ -84,6 +86,9 @@ export default function RunDetailPage() {
             {r.cancel_requested_at && !terminal && <Notice tone="warning" title="Cancellation requested">Running tasks stop cooperatively at their next checkpoint.</Notice>}
             {waiting.length > 0 && <Notice tone="warning" title="Suspended for approval">{waiting.map((t) => t.key).join(", ")} {waiting.length === 1 ? "is" : "are"} waiting for a person; no worker is held while waiting.</Notice>}
             {r.error_code && <Notice tone="danger" title={r.error_code}>{r.error_message}</Notice>}
+            <Panel title="Execution flow" description="Task dependencies and current status from the workflow runtime">
+              <WorkflowFlow key={runId} run={r} onSelect={setTask} />
+            </Panel>
             <div className="grid gap-4 xl:grid-cols-3">
               <Panel title="Run" className="xl:col-span-1">
                 <KeyValue columns={1} items={[
@@ -128,12 +133,12 @@ export default function RunDetailPage() {
             )}
             <Panel
               title="Event timeline"
-              description="Ordered, resumable events streamed from Boom (Server-Sent Events)"
+              description="Latest 300 ordered events streamed from Boom. Reconnection resumes from the last event."
               actions={<Badge tone={live === "live" ? "success" : live === "ended" ? "neutral" : live === "unavailable" ? "danger" : "info"}><Radio className="size-3" aria-hidden /> {live === "live" ? "Live" : live === "ended" ? "Complete" : live === "unavailable" ? "Unavailable" : "Connecting"}</Badge>}
               bodyClassName="p-0"
             >
               {events.length === 0 ? <p className="px-4 py-6 text-center text-xs text-muted">{live === "unavailable" ? "The event stream could not be opened." : "Waiting for events…"}</p> : (
-                <ol className="max-h-[420px] divide-y divide-border overflow-y-auto" aria-live="polite">
+                <ol className="max-h-[420px] divide-y divide-border overflow-y-auto" aria-live="polite" tabIndex={0} aria-label="Workflow event history">
                   {events.map((e) => (
                     <li key={e.seq} className="flex items-baseline gap-3 px-4 py-1.5 text-xs">
                       <span className="tabular w-10 text-right text-subtle">{e.seq}</span>

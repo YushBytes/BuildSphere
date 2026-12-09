@@ -12,6 +12,13 @@ Project X-Ray already reads analysis-scoped nodes, edges, statistics, detail and
 
 ## Resume point
 
+Agent control center now starts all eight supported agents through the existing scoped execution API, with domain evidence selectors, declared tools/limits, approved-brief inputs and idempotency. Recorded actions and approvals refresh during execution. Generic run detail now exposes actual persisted dependencies in one query. Its keyboard-accessible map supports selection, zoom and prerequisite inspection. Event display is bounded to the latest 300 events. Seventeen ordered workflow/Copilot tests passed, as did 78 frontend tests, lint, build, Python strict checks and four desktop/mobile map/agent browser checks with WCAG scans. Visual workflow composition remains open.
+
+CI at 0b3a901 passed six jobs and failed four Copilot tests because an earlier API test left the global registry unconfigured. A function-scoped fixture now explicitly installs and restores the Copilot test registry. The unchanged assertions pass when run immediately after the registry-reset tests. The next exact-SHA CI run must verify the full suite.
+
+Local review uses a separate review-20261209.db and shared artifact workspace. Import of the private GitHub URL correctly failed without repository credentials. A bounded archive of actual tracked backend/frontend source at 0b3a901 was then imported and completed analysis. An earlier attempt exposed an environment mismatch with older local workers claiming jobs against a shared database but a different blob root. A fresh database isolated this review without changing old sessions or weakening integrity checks. Review processes are at http://127.0.0.1:3022 and must be refreshed after subsequent builds. No live AI key is configured.
+
+
 Current milestone verification: 78 frontend tests passed, lint and production build passed, and the complete browser suite passed 23 checks with one intentional mobile keyboard skip. Unchanged WCAG scans cover dark and light themes, Guided and Professional navigation, home, learning, source exploration and the X-Ray node table. The source workspace now lazily loads a read-only CodeMirror editor with language highlighting and Find. Copilot is worker-backed and supports bounded, typed read-only graph search. Streaming and mutation tools remain open.
 
 
@@ -60,7 +67,7 @@ Reconcile the [existing feature-to-API inventory](../frontend-rebuild/FEATURE_AP
 | 6 | Six 3D X-Ray modes | IN PROGRESS |
 | 7 | Interactive code workspace | IN PROGRESS |
 | 8 | Project learning | IN PROGRESS |
-| 9 | Agent execution views | NOT STARTED |
+| 9 | Agent execution views | IN PROGRESS |
 | 10 | Quality, recovery and health | IN PROGRESS |
 | 11 | End-to-end backend integration | IN PROGRESS |
 | 12 | Performance, security and journey tests | IN PROGRESS |

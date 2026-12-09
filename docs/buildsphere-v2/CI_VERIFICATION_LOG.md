@@ -7,3 +7,5 @@
 | 553fa32a463b9349179a9627d71f0817ecba2ae2 | [48101644487](https://github.com/YushBytes/BuildSphere/actions/runs/48101644487) | Failed two architectural guards. Corrected by moving the API to workflows and using the designated provider boundary. |
 | f189d1d78f2b949c1172bed33ab81b49716ae7c3 | [48105447671](https://github.com/YushBytes/BuildSphere/actions/runs/48105447671) | Six jobs passed. Remaining job cancelled by the next push. |
 | 2f1de693a0f1b6c3273a0d14ab0f569b86a01ba1 | [48108648847](https://github.com/YushBytes/BuildSphere/actions/runs/48108648847) | CI VERIFIED. All seven jobs passed on this exact SHA. |
+
+0b3a901a647bff3b968db6ffd8624b1d3a728df3: run 48118184941 completed with six jobs passing and the Python job failing four new Copilot tests on an unconfigured process-global registry. An explicit per-test registry fixture addresses the isolation issue. Ordered local regression passed 17 tests. Full CI verification remains required on the fix commit.

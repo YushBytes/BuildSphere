@@ -121,6 +121,8 @@ export const repository = {
 };
 
 export const agents = {
+  start: (p: string, body: {agent_id:string;version:number;input:T.Json;snapshot_version?:number}, requestId: string) =>
+    request<T.AgentExecution>(`${v1(p)}/agent-executions`, {method:"POST",body,headers:{"Idempotency-Key":requestId}}),
   catalog: (signal?: AbortSignal) => request<{ items: T.AgentDefinition[] }>("v1/agents", { signal }),
   executions: (p: string, signal?: AbortSignal) => request<Page<T.AgentExecution>>(`${v1(p)}/agent-executions`, { signal }),
   execution: (p: string, id: string, signal?: AbortSignal) => request<T.AgentExecution>(`${v1(p)}/agent-executions/${id}`, { signal }),

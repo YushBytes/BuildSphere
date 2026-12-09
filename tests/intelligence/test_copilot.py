@@ -2,6 +2,7 @@
 
 from uuid import uuid4
 
+import pytest
 from sqlalchemy import select
 
 import api
@@ -11,8 +12,15 @@ from src.llm import LLMClient
 from src.platform.database import get_session_factory
 from src.platform.models import MembershipRole
 from src.platform.repositories import organizations
+from src.workflows.definitions import build_registry
 from tests.project_intel.test_workflow_api import auth
 from tests.workflow_support import run_until_settled
+
+
+@pytest.fixture(autouse=True)
+def configured_registry(monkeypatch):
+    """Do not inherit process-global registry mutations from unrelated API tests."""
+    monkeypatch.setattr(api.app.state, "boom_registry", build_registry())
 
 
 def settle_request(project_id, request_id):

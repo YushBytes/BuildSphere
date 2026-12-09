@@ -177,6 +177,7 @@ export interface Run {
 }
 export interface RunDetail extends Run {
   tasks: TaskSummary[];
+  dependencies?: { source: string; target: string; condition: string }[] | null;
 }
 export interface TaskAttempt {
   attempt_number: number;
@@ -190,7 +191,7 @@ export interface TaskAttempt {
 export interface TaskDetail extends TaskSummary {
   attempts?: TaskAttempt[];
   result?: Json | null;
-  depends_on?: { key: string; condition?: string }[];
+  depends_on?: { task: string; condition?: string }[];
   [k: string]: unknown;
 }
 
@@ -353,6 +354,7 @@ export interface AgentDefinition {
   max_steps: number;
   max_total_tokens: number;
   timeout_seconds: number;
+  snapshot?: "required" | "optional" | "none";
 }
 export interface AgentAction {
   seq: number;
