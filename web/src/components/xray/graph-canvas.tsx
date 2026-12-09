@@ -98,7 +98,7 @@ export default function GraphCanvas({ nodes, edges, selected, onSelect }: { node
                 onClick={(e) => { e.stopPropagation(); onSelect(node.id); }}
                 onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onSelect(node.id); } }}
                 opacity={dim ? 0.35 : 1}
-                className="cursor-pointer focus:outline-none"
+                className="cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
               >
                 <circle cx={x} cy={y - 4} r={isSel ? 5 : 3.5} fill={KIND_COLOR[node.kind] ?? "var(--muted)"} stroke={isSel ? "var(--fg)" : "none"} />
                 <text x={x + 9} y={y} fill={isSel ? "var(--fg)" : "var(--muted)"} fontSize={11} fontFamily="var(--font-mono)">

@@ -438,16 +438,29 @@ def edge_view(e: GraphEdge) -> dict[str, Any]:
 
 
 def query_nodes(
-    db: Session, analysis_id: str, *, kinds: list[str] | None, search: str | None, limit: int, offset: int
+    db: Session,
+    analysis_id: str,
+    *,
+    kinds: list[str] | None,
+    search: str | None,
+    limit: int,
+    offset: int,
+    path_prefix: str | None = None,
 ) -> tuple[list[dict[str, Any]], int]:
     from sqlalchemy import func
 
     stmt = select(GraphNode).where(GraphNode.analysis_id == analysis_id)
     if kinds:
         stmt = stmt.where(GraphNode.kind.in_(kinds))
+    if path_prefix:
+        stmt = stmt.where(GraphNode.path.startswith(path_prefix, autoescape=True))
     if search:
-        pattern = f"%{search.lower()}%"
-        stmt = stmt.where(or_(func.lower(GraphNode.name).like(pattern), func.lower(GraphNode.path).like(pattern)))
+        stmt = stmt.where(
+            or_(
+                func.lower(GraphNode.name).contains(search.lower(), autoescape=True),
+                func.lower(GraphNode.path).contains(search.lower(), autoescape=True),
+            )
+        )
     total = db.execute(select(func.count()).select_from(stmt.subquery())).scalar_one()
     rows = db.execute(
         stmt.order_by(GraphNode.kind, GraphNode.path, GraphNode.name, GraphNode.node_id).limit(limit).offset(offset)

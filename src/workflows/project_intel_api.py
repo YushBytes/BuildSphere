@@ -14,7 +14,7 @@ from typing import Any, Literal
 from fastapi import APIRouter, Depends, Header, Query, Request, Response
 from fastapi.responses import JSONResponse, PlainTextResponse
 from pydantic import BaseModel, ConfigDict, Field
-from sqlalchemy import func, select
+from sqlalchemy import case, func, literal, select, union_all
 from sqlalchemy.orm import Session
 
 from src.auth import require_api_key
@@ -31,8 +31,10 @@ from src.platform.services.auth import get_current_user
 from src.platform.services.errors import NotFoundError
 from src.project_intel import graph
 from src.project_intel.archive import ArchiveError, detect_format
+from src.project_intel.evolution import relationship_changes
 from src.project_intel.github import GitHubError, parse_repository_url, validate_ref
 from src.project_intel.models import Finding, ProjectAnalysis, RepositorySnapshot, SnapshotFile
+from src.project_intel.source import SourceUnavailable, excerpt
 
 from .project_intel import WORKFLOW
 
@@ -332,6 +334,32 @@ def get_files(
     }
 
 
+class SourceExcerpt(BaseModel):
+    path: str
+    sha256: str
+    language: str
+    start_line: int
+    total_lines: int
+    lines: list[str]
+
+
+@router.get("/snapshots/{snapshot_id}/source", response_model=SourceExcerpt)
+def source_excerpt(
+    snapshot_id: str,
+    response: Response,
+    path: str = Query(min_length=1, max_length=500),
+    start_line: int = Query(1, ge=1),
+    project: Project = Depends(get_authorized_project),
+    db: Session = Depends(get_db),
+):
+    try:
+        result = excerpt(db, project, snapshot_id, path, start_line)
+    except SourceUnavailable as exc:
+        return _error(exc.status, exc.code, exc.detail)
+    response.headers["Cache-Control"] = "private, no-store"
+    return SourceExcerpt.model_validate(result)
+
+
 @router.get("/snapshots/{snapshot_id}/analyses")
 def snapshot_analyses(
     snapshot_id: str, project: Project = Depends(get_authorized_project), db: Session = Depends(get_db)
@@ -346,6 +374,99 @@ def snapshot_analyses(
 
 
 # ── Analyses and reports ────────────────────────────────────────────────────
+
+
+@router.get("/relationship-comparison")
+def compare_relationships(
+    response: Response,
+    baseline: str = Query(min_length=36, max_length=36),
+    candidate: str = Query(min_length=36, max_length=36),
+    limit: int = Query(50, ge=1, le=100),
+    offset: int = Query(0, ge=0, le=10000),
+    project: Project = Depends(get_authorized_project),
+    db: Session = Depends(get_db),
+):
+    before, after = _snapshot(db, project, baseline), _snapshot(db, project, candidate)
+    analyses = []
+    for snapshot in (before, after):
+        analysis = db.scalar(
+            select(ProjectAnalysis)
+            .where(
+                ProjectAnalysis.project_id == project.id,
+                ProjectAnalysis.snapshot_id == snapshot.id,
+                ProjectAnalysis.status == "ready",
+            )
+            .order_by(ProjectAnalysis.created_at.desc(), ProjectAnalysis.id.desc())
+            .limit(1)
+        )
+        if analysis is None:
+            return _error(
+                409, "ANALYSIS_REQUIRED", "Both snapshots need a completed analysis to compare relationships."
+            )
+        analyses.append(analysis)
+    if analyses[0].analyzer_version != analyses[1].analyzer_version:
+        return _error(
+            409,
+            "ANALYZER_MISMATCH",
+            "Analyze both snapshots with the same analyzer version before comparing relationships.",
+        )
+    response.headers["Cache-Control"] = "private, no-store"
+    return relationship_changes(db, analyses[0], analyses[1], limit, offset)
+
+
+@router.get("/comparison")
+def compare_snapshots(
+    baseline: str = Query(min_length=36, max_length=36),
+    candidate: str = Query(min_length=36, max_length=36),
+    limit: int = Query(50, ge=1, le=200),
+    offset: int = Query(0, ge=0),
+    project: Project = Depends(get_authorized_project),
+    db: Session = Depends(get_db),
+):
+    before = _snapshot(db, project, baseline)
+    after = _snapshot(db, project, candidate)
+    old = select(SnapshotFile).where(SnapshotFile.snapshot_id == before.id).subquery()
+    new = select(SnapshotFile).where(SnapshotFile.snapshot_id == after.id).subquery()
+    changed = (
+        old.c.sha256.is_distinct_from(new.c.sha256)
+        | (old.c.content_status.is_distinct_from(new.c.content_status))
+        | old.c.size_bytes.is_distinct_from(new.c.size_bytes)
+    )
+    updates = (
+        select(
+            new.c.path.label("path"),
+            case((old.c.id.is_(None), "added"), else_="modified").label("change"),
+            old.c.sha256.label("before_sha256"),
+            new.c.sha256.label("after_sha256"),
+        )
+        .select_from(new.outerjoin(old, new.c.path == old.c.path))
+        .where(old.c.id.is_(None) | changed)
+    )
+    removals = (
+        select(
+            old.c.path,
+            literal("removed").label("change"),
+            old.c.sha256.label("before_sha256"),
+            new.c.sha256.label("after_sha256"),
+        )
+        .select_from(old.outerjoin(new, old.c.path == new.c.path))
+        .where(new.c.id.is_(None))
+    )
+    changes = union_all(updates, removals).subquery()
+    counts = {
+        kind: count for kind, count in db.execute(select(changes.c.change, func.count()).group_by(changes.c.change))
+    }
+    rows = db.execute(select(changes).order_by(changes.c.path).limit(limit).offset(offset)).mappings().all()
+    return {
+        "baseline": before.id,
+        "candidate": after.id,
+        "items": [dict(row) for row in rows],
+        "counts": counts,
+        "total": sum(counts.values()),
+        "limit": limit,
+        "offset": offset,
+        "note": "Inventory comparison. Excluded content has no hash and cannot be compared byte for byte.",
+    }
 
 
 def _analysis(db: Session, project: Project, analysis_id: str) -> ProjectAnalysis:
@@ -513,10 +634,18 @@ def get_graph(
     edge_kinds: str | None = Query(None, max_length=300),
     limit: int = Query(1000, ge=1, le=5000),
     offset: int = Query(0, ge=0),
+    q: str | None = Query(None, min_length=1, max_length=200),
+    path_prefix: str | None = Query(None, min_length=1, max_length=500),
 ):
     a = _ready_analysis(db, project, analysis_id)
     nodes, total = graph.query_nodes(
-        db, a.id, kinds=_kinds(node_kinds, graph.NODE_KINDS), search=None, limit=limit, offset=offset
+        db,
+        a.id,
+        kinds=_kinds(node_kinds, graph.NODE_KINDS),
+        search=q,
+        limit=limit,
+        offset=offset,
+        path_prefix=path_prefix,
     )
     ids = {n["id"] for n in nodes}
     edges = graph.query_edges(

@@ -1,0 +1,175 @@
+{
+  "scope": "Corrected performance harness tested against disposable local databases; fake provider only",
+  "previous_ui_sha": "f004bd6876381eaac2ad117c4ef111529c34a785",
+  "initial_ci_failure": "One 404 from a valid cold route among 400 read requests; per-thread TestClients raced a shared FastAPI app",
+  "upstream_issue": "https://github.com/fastapi/fastapi/issues/15974",
+  "regression_rejects_previous_harness": true,
+  "single_lifespan_and_overlapping_requests": true,
+  "missing_routes_still_count_as_errors": true,
+  "postgresql": {
+    "environment": {
+      "python": "3.12.10",
+      "platform": "Windows-11-10.0.26300-SP0",
+      "cpus": 12,
+      "database": "postgresql",
+      "in_process_asgi": true,
+      "note": "In-process ASGI client (no network hop); results describe this machine only, not production capacity."
+    },
+    "results": [
+      {
+        "workload": "read (8 threads)",
+        "requests": 400,
+        "errors": 0,
+        "error_rate": 0.0,
+        "p50_ms": 77.37,
+        "p95_ms": 137.25,
+        "p99_ms": 307.18,
+        "mean_ms": 87.08,
+        "throughput_rps": 89.5,
+        "wall_seconds": 4.47
+      },
+      {
+        "workload": "read with database rate limiting (8 threads)",
+        "requests": 400,
+        "errors": 0,
+        "error_rate": 0.0,
+        "p50_ms": 132.53,
+        "p95_ms": 186.71,
+        "p99_ms": 202.55,
+        "mean_ms": 133.74,
+        "throughput_rps": 59.0,
+        "wall_seconds": 6.78
+      },
+      {
+        "workload": "write: idea upsert + overview (4 threads)",
+        "requests": 100,
+        "errors": 0,
+        "error_rate": 0.0,
+        "p50_ms": 65.66,
+        "p95_ms": 102.29,
+        "p99_ms": null,
+        "mean_ms": 60.79,
+        "throughput_rps": 64.5,
+        "wall_seconds": 1.55,
+        "version_conflicts_409": 1
+      },
+      {
+        "workload": "workflow: 12 repository imports, 4 workers",
+        "requests": 12,
+        "errors": 0,
+        "error_rate": 0.0,
+        "p50_ms": 9430.52,
+        "p95_ms": 9769.37,
+        "p99_ms": null,
+        "mean_ms": 9455.37,
+        "throughput_rps": 1.2,
+        "wall_seconds": 9.99,
+        "runs_completed": 12,
+        "runs_started": 12,
+        "synthetic_python_files": 40,
+        "archive_bytes": 6769,
+        "cache_behavior": "Repeated identical imports exercise snapshot and analysis reuse.",
+        "note": "latency = time from worker start until each run finished"
+      },
+      {
+        "workload": "budget: 80 concurrent reservations, limit 50",
+        "requests": 80,
+        "errors": 0,
+        "error_rate": 0.0,
+        "p50_ms": 65.93,
+        "p95_ms": 231.06,
+        "p99_ms": null,
+        "mean_ms": 80.0,
+        "throughput_rps": 94.7,
+        "wall_seconds": 0.85,
+        "granted": 50,
+        "denied": 30,
+        "ledger_rows": 50,
+        "limit_held": true
+      }
+    ]
+  },
+  "sqlite": {
+    "environment": {
+      "python": "3.12.10",
+      "platform": "Windows-11-10.0.26300-SP0",
+      "cpus": 12,
+      "database": "sqlite",
+      "in_process_asgi": true,
+      "note": "In-process ASGI client (no network hop); results describe this machine only, not production capacity."
+    },
+    "results": [
+      {
+        "workload": "read (8 threads)",
+        "requests": 400,
+        "errors": 0,
+        "error_rate": 0.0,
+        "p50_ms": 60.49,
+        "p95_ms": 105.32,
+        "p99_ms": 263.36,
+        "mean_ms": 67.66,
+        "throughput_rps": 112.4,
+        "wall_seconds": 3.56
+      },
+      {
+        "workload": "read with database rate limiting (8 threads)",
+        "requests": 400,
+        "errors": 0,
+        "error_rate": 0.0,
+        "p50_ms": 121.5,
+        "p95_ms": 1446.84,
+        "p99_ms": 2994.18,
+        "mean_ms": 294.59,
+        "throughput_rps": 23.5,
+        "wall_seconds": 17.0
+      },
+      {
+        "workload": "write: idea upsert + overview (4 threads)",
+        "requests": 100,
+        "errors": 0,
+        "error_rate": 0.0,
+        "p50_ms": 71.56,
+        "p95_ms": 106.63,
+        "p99_ms": null,
+        "mean_ms": 68.61,
+        "throughput_rps": 57.5,
+        "wall_seconds": 1.74,
+        "version_conflicts_409": 1
+      },
+      {
+        "workload": "workflow: 12 repository imports, 4 workers",
+        "requests": 12,
+        "errors": 0,
+        "error_rate": 0.0,
+        "p50_ms": 9657.58,
+        "p95_ms": 10008.59,
+        "p99_ms": null,
+        "mean_ms": 9683.15,
+        "throughput_rps": 1.1,
+        "wall_seconds": 10.54,
+        "runs_completed": 12,
+        "runs_started": 12,
+        "synthetic_python_files": 40,
+        "archive_bytes": 6769,
+        "cache_behavior": "Repeated identical imports exercise snapshot and analysis reuse.",
+        "note": "latency = time from worker start until each run finished"
+      },
+      {
+        "workload": "budget: 80 concurrent reservations, limit 50",
+        "requests": 80,
+        "errors": 0,
+        "error_rate": 0.0,
+        "p50_ms": 9.47,
+        "p95_ms": 581.73,
+        "p99_ms": null,
+        "mean_ms": 80.06,
+        "throughput_rps": 85.1,
+        "wall_seconds": 0.94,
+        "granted": 50,
+        "denied": 30,
+        "ledger_rows": 50,
+        "limit_held": true
+      }
+    ]
+  }
+}

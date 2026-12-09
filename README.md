@@ -2,7 +2,13 @@
 
 **BuildSphere is an AI-powered software engineering and delivery platform** (formerly *LaunchPad AI*). Its long-term goal is to understand, plan, build, validate, repair and deliver software through controlled, observable engineering workflows. It is not meant to be another prompt-to-code generator.
 
-> **Status: foundation, Intelligence, Boom orchestration, Agent Runtime, Project Intelligence, Assembly Sandbox, Quality Guardian, Recovery Engine, Delivery Platform, the web application, end-to-end integration, production hardening and BuildSphere Bench.** Phases 0–12 of the [roadmap](docs/roadmap/ROADMAP.md) are complete. BuildSphere is **not production-ready**: OIDC authentication, a secret-store adapter and live-provider adapters are implemented and tested, but no real identity provider, secret store or live provider has been configured or exercised (see [readiness](docs/phases/PHASE_12_PRODUCTION_READINESS_AUDIT.md) and [Security](docs/security/SECURITY_OVERVIEW.md)).
+> **Status: foundation, Intelligence, Boom orchestration, Agent Runtime, Project Intelligence, Assembly Sandbox, Quality Guardian, Recovery Engine, Delivery Platform, the web application, end-to-end integration, production hardening and BuildSphere Bench.** Phases 0–12 of the [roadmap](docs/roadmap/ROADMAP.md) are complete. BuildSphere is **not production-ready**: OIDC authentication, a secret-store adapter and live-provider adapters are implemented and tested, but production identity and secret-store integrations still need configuration. The v2 review separately exercised two explicitly authorized live Gemini requests (see [readiness](docs/phases/PHASE_12_PRODUCTION_READINESS_AUDIT.md) and [Security](docs/security/SECURITY_OVERVIEW.md)).
+
+## BuildSphere 2.0 review branch
+
+The `feature/buildsphere-v2` branch adds the goal-first experience, contextual Copilot, six repository-derived X-Ray views, code/learning workspaces, shared engineering decisions and supported review composition. See the [implementation and limitations report](docs/buildsphere-v2/FINAL_COMPLETION_REPORT.md), [comparison with main](docs/buildsphere-v2/MAIN_COMPARISON.md) and [current progress](docs/buildsphere-v2/DEVELOPMENT_PROGRESS.md). These are separate from the original backend roadmap phases above.
+
+For this Windows checkout, build `web` and run the [local review launcher](scripts/start_buildsphere_v2_review.ps1) from PowerShell 7 on the feature branch. The website is http://127.0.0.1:3022 and API health is http://127.0.0.1:8022/health. See the [startup guide](docs/buildsphere-v2/LOCAL_STARTUP_GUIDE.md) for safe restart commands. The review provider is disabled after two explicitly authorized Gemini checks; saved genuine answers remain available. No deployment or merge is performed.
 
 ## What it does today
 

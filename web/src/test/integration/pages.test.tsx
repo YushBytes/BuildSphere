@@ -73,6 +73,31 @@ describe("projects", () => {
   });
 });
 
+describe("Project X-Ray", () => {
+  it("shows the analysis access error when the repository inventory is unavailable", async () => {
+    mockApi({ ...baseRoutes(), [`GET ${v1}/repository/analyses`]: () => Response.json({ detail: "Access to this project was denied." }, { status: 403 }) });
+    const { default: XRayPage } = await import("@/app/(app)/projects/[projectId]/xray/page");
+    renderPage(<XRayPage />);
+    expect(await screen.findByRole("alert")).toHaveTextContent("Permission denied");
+    expect(screen.queryByText("No analysed repository yet")).toBeNull();
+  });
+});
+
+describe("Copilot answer rendering", () => {
+  it("renders code while suppressing provider HTML and remote images", async () => {
+    mockApi({...baseRoutes(), [`GET ${v1}/copilot/turns`]: [{
+      id:"answer",question:"Explain the project.",status:"complete",provider:"recording",
+      created_at:"2026-12-08T00:00:00Z",context:{project:"Test",page:"overview"},
+      answer:'<img src="https://example.com/tracking.png">\n\n![tracking](https://example.com/image.png)\n\n```sh\necho safe\n```',
+    }]});
+    const {Copilot} = await import("@/components/copilot");
+    const {container} = renderPage(<Copilot projectId={P} page="overview"/>);
+    expect(await screen.findByText("echo safe")).toBeInTheDocument();
+    expect(container.querySelector("img")).toBeNull();
+    expect(container.querySelector("script")).toBeNull();
+  });
+});
+
 describe("BuildSphere Intelligence", () => {
   function routes() {
     const spec = fixture<Record<string, unknown>>("intelligence_specification");
@@ -282,6 +307,16 @@ describe("Delivery", () => {
 });
 
 describe("Approval Center", () => {
+  it("discloses unavailable systems instead of presenting an empty approval queue as complete", async () => {
+    const projects = fixture<Record<string, unknown>[]>("platform_projects");
+    mockApi({...baseRoutes(), [`GET platform/organizations/${orgId()}/projects`]: projects});
+    const {default: ApprovalsPage} = await import("@/app/(app)/approvals/page");
+    renderPage(<ApprovalsPage/>);
+    expect(await screen.findByText(/could not be checked; their approvals may be missing/)).toBeInTheDocument();
+    expect(screen.getByText("No approvals returned from available systems")).toBeInTheDocument();
+    expect(screen.queryByText("Nothing is waiting for a decision")).toBeNull();
+  });
+
   it("collects pending decisions from each system with their exact hashes", async () => {
     const projects = fixture<{ id: string }[]>("platform_projects");
     const pid = projects[0]?.id ?? "";

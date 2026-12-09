@@ -41,6 +41,21 @@ export interface Project {
   created_at: string;
   updated_at: string;
 }
+
+export interface CopilotTurn {
+  id: string;
+  question: string;
+  answer: string | null;
+  status: "pending" | "failed" | "complete" | "cancelled";
+  provider: string;
+  failure_code?: string | null;
+  context: { project: string; page: string; path?: string; analysis_id?: string; node_id?: string; run_id?: string; search_status?: string; search_matches?: string; project_decision_ids?:string[]; citations?: {path:string;sha256:string;line:number;end_line?:number}[] };
+  created_at: string;
+}
+export interface ProjectDecision {
+  id:string; title:string; decision:string; rationale:string; created_by:string|null;
+  analysis_id:string|null; supersedes_id:string|null; superseded_by:string|null; created_at:string;
+}
 export interface AuditLog {
   id: string;
   organization_id: string | null;
@@ -167,6 +182,7 @@ export interface Run {
 }
 export interface RunDetail extends Run {
   tasks: TaskSummary[];
+  dependencies?: { source: string; target: string; condition: string }[] | null;
 }
 export interface TaskAttempt {
   attempt_number: number;
@@ -180,7 +196,7 @@ export interface TaskAttempt {
 export interface TaskDetail extends TaskSummary {
   attempts?: TaskAttempt[];
   result?: Json | null;
-  depends_on?: { key: string; condition?: string }[];
+  depends_on?: { task: string; condition?: string }[];
   [k: string]: unknown;
 }
 
@@ -343,6 +359,7 @@ export interface AgentDefinition {
   max_steps: number;
   max_total_tokens: number;
   timeout_seconds: number;
+  snapshot?: "required" | "optional" | "none";
 }
 export interface AgentAction {
   seq: number;

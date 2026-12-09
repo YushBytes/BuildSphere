@@ -1,0 +1,16 @@
+{
+  "project_id": "1ff75b2d-d4ae-474e-a313-d69923e33ed9",
+  "analysis_id": "fe02db2d-a7c6-426e-bd03-74e664ff0808",
+  "snapshot_id": "0457aeb5-2caf-4644-8a0d-a4a1800db5c6",
+  "source_sha": "0b3a901a647bff3b968db6ffd8624b1d3a728df3",
+  "loaded_modes": [
+    "city",
+    "network",
+    "architecture",
+    "flow",
+    "impact"
+  ],
+  "elapsed_seconds": 8.058,
+  "page_errors": [],
+  "scope": "Real API, worker analysis and tracked-source archive; no intercepted requests and no live AI provider."
+}

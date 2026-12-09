@@ -1,0 +1,278 @@
+{
+  "result": "GATE: OPEN 38 (rounds used up)",
+  "waivers": [],
+  "scope": "Independent marketing-layout checker on the application home; not a product accessibility certification",
+  "followup": "Mobile account hit area, visible composer label, normalized answer headings and graph focus indicators corrected after the recorded review. Remaining layout/marketing findings were not hidden or waived.",
+  "findings": [
+    {
+      "width": 1440,
+      "check": "hero-fill",
+      "sel": "main#main > div.bs-home > header.bs-home-heading",
+      "msg": "the next section shows on the first screen: it starts at 163px on a 900px screen (the hero ends at 151px)"
+    },
+    {
+      "width": 1440,
+      "check": "nav",
+      "sel": "div.bs-app.flex > div.flex.flex-1 > div.flex.min-w-0 > header.sticky.top-0",
+      "msg": "the nav has no bar, and its pieces sit past the content's edges (1160-1409px against 276-1164px)"
+    },
+    {
+      "width": 1440,
+      "check": "no-visual",
+      "sel": "main#main > div.bs-home > div.bs-home-grid",
+      "msg": "no picture, effect or mock in this section; a feature section needs a visual"
+    },
+    {
+      "width": 1440,
+      "check": "button-styles",
+      "sel": "(the page)",
+      "msg": "3 button styles on the page: soft, fill #181e1b, outline #303b34 x4 (\"Search pages Ctrl K\"); soft, fill #83dfb3 x1 (\"Ask Copilot\"); pill, outline #303b34 x2 (\"Hide guide\")"
+    },
+    {
+      "width": 1440,
+      "check": "cta",
+      "sel": "main#main > div.bs-home > div.bs-workspace-line",
+      "msg": "the hero has no button (the nav's does not count)"
+    },
+    {
+      "width": 1440,
+      "check": "cta",
+      "sel": "main#main > div.bs-home > div.bs-home-bottom > section.bs-recent",
+      "msg": "the last section before the footer ends with no button"
+    },
+    {
+      "width": 1440,
+      "check": "copy-headline",
+      "sel": "main#main > div.bs-home > header.bs-home-heading > h1",
+      "msg": "\"What would you like to build or understand today?\" does not name what is sold (engineering workspace, engineering, workspace, from flags)"
+    },
+    {
+      "width": 1440,
+      "check": "copy-headings",
+      "sel": "div.bs-home > nav.bs-action-grid > a.bs-action:nth-of-type(3) > h2",
+      "msg": "\"Explore architecture\" names no product, part, place or section (3 headings like it; at most one brand line per page) (and 2 more like it: \"Check quality\", \"Start with your goal\")"
+    },
+    {
+      "width": 1440,
+      "check": "heading-scale",
+      "sel": "div.bs-home > div.bs-home-grid > div.spotlight-card.bs-evidence > h2",
+      "msg": "h2 headings in 3 sizes, 12.3px (\"Start with your goal\") to 25px (x2.03)"
+    },
+    {
+      "width": 1440,
+      "check": "off-grid",
+      "sel": "section.bs-copilot > div.bs-copilot-preferences.flex > label.flex.items-center:nth-of-type(1) > span",
+      "msg": "left edge at 298.5px, 22.5px off the page margin at 276px (11 elements, like button.inline-flex.items-center:nth-of-type(1)); 1 more in this section off the grid too (summary at 288px)"
+    },
+    {
+      "width": 1440,
+      "check": "section-gaps",
+      "sel": "main#main > div.bs-home > div.bs-workspace-line / main#main > div.bs-home > header.bs-home-heading",
+      "msg": "41px between these sections, -73% against the median 150px"
+    },
+    {
+      "width": 1440,
+      "check": "section-gaps",
+      "sel": "main#main > div.bs-home > header.bs-home-heading / main#main > div.bs-home > div.bs-home-grid",
+      "msg": "38px between these sections, -75% against the median 150px"
+    },
+    {
+      "width": 1440,
+      "check": "section-gaps",
+      "sel": "main#main > div.bs-home > div.bs-home-grid / div.bs-home > div.bs-home-bottom > div.min-w-0 > section.rounded-xl.border",
+      "msg": "312px between these sections, +109% against the median 150px"
+    },
+    {
+      "width": 1440,
+      "check": "section-gaps",
+      "sel": "main#main > div.bs-home > div.bs-home-bottom > section.bs-recent / main#main > div.bs-home > footer.bs-home-footer",
+      "msg": "258px between these sections, +73% against the median 150px"
+    },
+    {
+      "width": 1440,
+      "check": "field-label",
+      "sel": "div.min-w-0.space-y-5:nth-of-type(1) > section.bs-copilot > form.bs-composer > textarea.w-full.rounded-md",
+      "msg": "a textarea[type=textarea] without a label you can see: only a placeholder (\"Ask a question about this proj\") names it"
+    },
+    {
+      "width": 1440,
+      "check": "heading-order",
+      "sel": "div.space-y-4.overflow-auto > article.rounded-xl.border:nth-of-type(2) > div.mt-2.space-y-3:nth-of-type(1) > h3:nth-of-type(1)",
+      "msg": "\"Missing Evidence\" is an h3 after an h1: a level is skipped"
+    },
+    {
+      "width": 1440,
+      "check": "focus-ring",
+      "sel": ".focus\\:outline-none:focus",
+      "msg": "\".focus\\:outline-none:focus\" in 00x15e1wqn74m.css removes the focus outline and sets nothing in its place"
+    },
+    {
+      "width": 1440,
+      "check": "hero-screen",
+      "sel": "main#main > div.bs-home",
+      "msg": "the hero ends at 1527px on a 900px screen, 627px below the fold: it ends at the fold, 1px either way (SR-1)"
+    },
+    {
+      "width": 1440,
+      "check": "section-height",
+      "sel": "main#main > div.bs-home",
+      "msg": "the section starts at 103px, 103px below the screen grid (0 x 900px): sections start on whole screens (SR-2)"
+    },
+    {
+      "width": 1440,
+      "check": "one-section",
+      "sel": "main#main > div.bs-home",
+      "msg": "a <div> sits directly in <main>: every part of <main> is a <section> (SR-4)"
+    },
+    {
+      "width": 1440,
+      "check": "one-heading",
+      "sel": "div.bs-home > div.bs-home-grid > div.spotlight-card.bs-evidence > h2",
+      "msg": "the hero holds an h2 (7): its heading is the h1, and an h2 opens the next section (SR-5)"
+    },
+    {
+      "width": 1440,
+      "check": "container-edges",
+      "sel": "div.bs-app.flex > div.flex.flex-1 > div.flex.min-w-0 > header.sticky.top-0",
+      "msg": "the nav's content runs 276px from the left and 32px from the right (read from its outermost blocks: no .wrap): 276 and 32px are not one margin; the margin is 64-120px at 1440px (one container, equal margins, 2px either way) (SR-6)"
+    },
+    {
+      "width": 1440,
+      "check": "container-edges",
+      "sel": "main#main > div.bs-home",
+      "msg": "the content of section 1 runs 276px from the left and 32px from the right (read from its outermost blocks: no .wrap): 276 and 32px are not one margin; the margin is 64-120px at 1440px (one container, equal margins, 2px either way) (SR-6)"
+    },
+    {
+      "width": 1440,
+      "check": "container-edges",
+      "sel": "a.sr-only",
+      "msg": "a <a> at the top of the page, outside header.nav, main, footer.closing and nav.actionbar (SR-6)"
+    },
+    {
+      "width": 1440,
+      "check": "container-edges",
+      "sel": "div.bs-app.flex",
+      "msg": "a <div> at the top of the page, outside header.nav, main, footer.closing and nav.actionbar (SR-6)"
+    },
+    {
+      "width": 1440,
+      "check": "container-edges",
+      "sel": "main#main > div.bs-home",
+      "msg": "the section needs exactly one in-flow child .wrap (it has 6 in-flow children, 0 .wrap) (SR-6)"
+    },
+    {
+      "width": 1440,
+      "check": "container-edges",
+      "sel": "div.bs-home > nav.bs-action-grid > a.bs-action:nth-of-type(4) > h2",
+      "msg": "the h2 starts 883px right of the container's left: every h1 and h2 starts on it, 2px either way (SR-6)"
+    },
+    {
+      "width": 1440,
+      "check": "container-edges",
+      "sel": "div.bs-home > div.bs-home-grid > div.spotlight-card.bs-evidence > h2",
+      "msg": "the h2 starts 858px right of the container's left: every h1 and h2 starts on it, 2px either way (SR-6)"
+    },
+    {
+      "width": 1440,
+      "check": "container-edges",
+      "sel": "div.bs-home-bottom > section.bs-recent > div.flex.items-center > h2",
+      "msg": "1 text block starts on a left line at x 940, 664px from the container's left: text starts on the container's left, or on one split line (x 758, 854, 950) (and 7 more like it: \"Recent projects\", \"Explore architecture\", \"Import a repository\") (SR-6)"
+    },
+    {
+      "width": 1440,
+      "check": "split-pair",
+      "sel": "main#main > div.bs-home > div.bs-home-grid",
+      "msg": "the split's left column starts with a picture or a box, not text: text left, the visual right, on every split (SR-8)"
+    },
+    {
+      "width": 1440,
+      "check": "split-pair",
+      "sel": "main#main > div.bs-home > div.bs-home-grid",
+      "msg": "the split's columns are off the page's one pair of lines: its right column starts at x 1109, on none of the split lines 758 (k=5), 854 (k=6), 950 (k=7) (SR-8)"
+    },
+    {
+      "width": 1440,
+      "check": "split-pair",
+      "sel": "main#main > div.bs-home > div.bs-home-bottom",
+      "msg": "the split's columns are off the page's one pair of lines: its right column starts at x 940, the first split's at 1109; its right column starts at x 940, on none of the split lines 758 (k=5), 854 (k=6), 950 (k=7) (SR-8)"
+    },
+    {
+      "width": 390,
+      "check": "hero-fill",
+      "sel": "main#main > div.bs-home > div.bs-home-grid",
+      "msg": "the next section shows on the first screen: it starts at 404px on a 844px screen (the hero ends at 404px)"
+    },
+    {
+      "width": 390,
+      "check": "flush",
+      "sel": "div.bs-home-grid > div.min-w-0.space-y-5 > label.bs-project-picker > select",
+      "msg": "its first line sits 0px under the top edge of div.bs-home-grid, where the ground changes"
+    },
+    {
+      "width": 390,
+      "check": "flush",
+      "sel": "main#main > div.bs-home > div.bs-home-grid > div.spotlight-card.bs-evidence",
+      "msg": "its last line sits 0px above the lower edge of div.bs-home-grid, where the ground changes to section.rounded-xl.border"
+    },
+    {
+      "width": 390,
+      "check": "tap-size",
+      "sel": "header.sticky.top-0 > div.ml-auto.flex > div.relative > button.flex.size-7",
+      "msg": "a 25x25px tap target: 7px from the next one (\"\"), so a thumb lands on the wrong one"
+    },
+    {
+      "width": 390,
+      "check": "no-visual",
+      "sel": "main#main > div.bs-home > div.bs-home-grid",
+      "msg": "no picture, effect or mock in this section; a feature section needs a visual"
+    },
+    {
+      "width": 390,
+      "check": "no-visual",
+      "sel": "div.bs-home > div.bs-home-bottom > div.min-w-0 > section.rounded-xl.border",
+      "msg": "no picture, effect or mock in this section; a feature section needs a visual"
+    },
+    {
+      "width": 390,
+      "check": "button-styles",
+      "sel": "(the page)",
+      "msg": "3 button styles on the page: soft, fill #83dfb3 x1 (\"Ask Copilot\"); soft, fill #181e1b, outline #303b34 x3 (\"Explain this project's architecture\"); soft, outline #303b34 x2 (\"Hide guide\")"
+    },
+    {
+      "width": 390,
+      "check": "cta",
+      "sel": "main#main > div.bs-home > header.bs-home-heading",
+      "msg": "the hero has no button (the nav's does not count)"
+    },
+    {
+      "width": 390,
+      "check": "cta",
+      "sel": "main#main > div.bs-home > div.bs-home-bottom > section.bs-recent",
+      "msg": "the last section before the footer ends with no button"
+    },
+    {
+      "width": 390,
+      "check": "heading-scale",
+      "sel": "div.bs-home > div.bs-home-grid > div.spotlight-card.bs-evidence > h2",
+      "msg": "h2 headings in 4 sizes, 12.3px (\"Start with your goal\") to 25px (x2.03)"
+    },
+    {
+      "width": 390,
+      "check": "off-grid",
+      "sel": "section.bs-copilot > div.bs-copilot-preferences.flex > label.flex.items-center:nth-of-type(1) > span",
+      "msg": "left edge at 37px, 23px off the page margin at 14px (20 elements, like button.inline-flex.items-center:nth-of-type(3)); 2 more in this section off the grid too (span at 37px, summary at 26.5px)"
+    },
+    {
+      "width": 390,
+      "check": "section-gaps",
+      "sel": "main#main > div.bs-home > header.bs-home-heading / main#main > div.bs-home > div.bs-home-grid",
+      "msg": "30px between these sections, -60% against the median 76px"
+    },
+    {
+      "width": 390,
+      "check": "section-gaps",
+      "sel": "main#main > div.bs-home > div.bs-home-grid / div.bs-home > div.bs-home-bottom > div.min-w-0 > section.rounded-xl.border",
+      "msg": "669px between these sections, +786% against the median 76px"
+    }
+  ]
+}

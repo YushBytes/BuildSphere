@@ -1,0 +1,12 @@
+# An allowlist keeps local keys, .env files, installed packages and review data out of the build context.
+**
+!package.json
+!package-lock.json
+!next.config.ts
+!postcss.config.mjs
+!tsconfig.json
+!next-env.d.ts
+!src/
+!src/**
+!public/
+!public/**

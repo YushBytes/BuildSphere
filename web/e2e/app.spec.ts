@@ -5,6 +5,7 @@
  * credentials are used.
  */
 import { expect, type Page, test } from "@playwright/test";
+import AxeBuilder from "@axe-core/playwright";
 import { mkdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
@@ -24,7 +25,9 @@ async function api(page: Page, routes: Record<string, Route>) {
     const url = new URL(req.url());
     const path = url.pathname.replace(/^\/api\/bs\//, "");
     const key = [`${req.method()} ${path}${url.search}`, `${req.method()} ${path}`].find((k) => k in routes);
-    const body = req.postData() ? JSON.parse(req.postData() as string) : undefined;
+    const body = req.postData() ? req.headers()["content-type"]?.includes("application/json")
+      ? JSON.parse(req.postData() as string)
+      : {bytes:req.postDataBuffer()?.length,contentType:req.headers()["content-type"]} : undefined;
     if (req.method() !== "GET") posted.push({ path, body });
     if (!key) return route.fulfill({ status: 404, json: { code: "not_mocked", detail: `${req.method()} ${path}` } });
     const handler = routes[key];
@@ -59,6 +62,9 @@ function base(): Record<string, Route> {
     [`GET ${v1}/sandbox/executions`]: fx("sandbox_executions"),
     [`GET ${v1}/agent-executions`]: fx("agent_executions"),
     [`GET ${v1}/intelligence`]: fx("intelligence_overview"),
+    [`GET ${v1}/repository/analyses`]: fx("repo_analyses"),
+    [`GET ${v1}/copilot/turns`]: [],
+    [`GET ${v1}/decisions`]: {items:[],total:0,limit:20,offset:0},
   };
 }
 
@@ -77,10 +83,24 @@ async function capture(page: Page, name: string) {
   await page.screenshot({ path: join(directory, `${name}-${test.info().project.name}.png`), fullPage: true });
 }
 
+async function expectAccessible(page: Page) {
+  const results = await new AxeBuilder({page}).withTags(["wcag2a","wcag2aa","wcag21aa","wcag22aa"]).analyze();
+  expect(results.violations).toEqual([]);
+}
+
 test("dashboard, projects and project creation", async ({ page }) => {
   const created = { ...project(), id: "22222222-2222-4333-8444-555555555555", name: "New Service" };
   const posted = await api(page, { ...base(), [`POST platform/organizations/${org()}/projects`]: created, [`GET platform/projects/${created.id}`]: created });
   await page.goto("/");
+  await expect(page.getByRole("heading", { name: "What would you like to build or understand today?" })).toBeVisible();
+  await page.getByRole("button", {name: "Hide guide",exact:true}).click();
+  await page.reload();
+  await expect(page.getByRole("button", {name: "Resume project guide",exact:true})).toBeVisible();
+  await expectAccessible(page);
+  const homeCaptureDir = join(__dirname, "..", "..", "docs", "buildsphere-v2", "screenshots");
+  mkdirSync(homeCaptureDir, {recursive:true});
+  await page.screenshot({path:join(homeCaptureDir,`home-${test.info().project.name}.png`),fullPage:true});
+  await page.getByRole("link", { name: "Open operational dashboard" }).click();
   await expect(page.getByRole("heading", { name: "Dashboard" })).toBeVisible();
   await expect(page.getByText(/Development mode: the identity is an unverified development stub|UNVERIFIED development identity/)).toBeVisible();
   await expect(page.getByRole("link", { name: /^Pending approvals/ })).toBeVisible();
@@ -94,6 +114,240 @@ test("dashboard, projects and project creation", async ({ page }) => {
   await page.getByRole("button", { name: "Create project" }).click();
   await expect(page).toHaveURL(new RegExp(`/projects/${created.id}$`));
   expect(posted.find((p) => p.path.endsWith("/projects"))?.body).toEqual({ name: "New Service", description: null });
+});
+
+test("light theme and Professional navigation remain accessible", async ({page}) => {
+  await page.addInitScript(() => {
+    localStorage.setItem("bs.theme","light");
+    localStorage.setItem("bs.experience","professional");
+  });
+  await api(page,base());
+  await page.goto("/");
+  await expect(page.getByRole("heading",{name:"What would you like to build or understand today?"})).toBeVisible();
+  await expect(page.locator("html")).toHaveAttribute("data-theme","light");
+  await openNav(page);
+  await expect(page.getByRole("combobox",{name:"Experience",exact:true})).toHaveValue("professional");
+  await expectAccessible(page);
+});
+
+test("first-time development onboarding continues to a project goal",async ({page,context}) => {
+  await context.clearCookies();
+  const posted=await api(page,{...base(),"POST platform/users":{...fx("platform_me"),id:USER,name:"New Engineer",email:"new@example.com"}});
+  await page.goto("/onboarding");
+  await page.getByRole("textbox",{name:"Name",exact:true}).fill("New Engineer");
+  await page.getByRole("textbox",{name:"Email",exact:true}).fill("new@example.com");
+  await page.getByRole("button",{name:"Create and continue",exact:true}).click();
+  await expect(page.getByRole("heading",{name:"What would you like to build or understand today?",exact:true})).toBeVisible();
+  await page.getByRole("radio",{name:"Understand existing code",exact:true}).check();
+  await expect(page.getByRole("link",{name:"Explore your architecture",exact:true})).toBeVisible();
+  expect(posted[0]?.body).toEqual({email:"new@example.com",name:"New Engineer"});
+  await expectAccessible(page);
+});
+
+test("configured sign-in remains accessible in both themes without development identity",async ({page})=>{
+  await page.route("**/api/session",route=>route.fulfill({json:{mode:"oidc",development:false,productionOverride:false,userId:null,apiConfigured:true,reason:"Not signed in."}}));
+  await page.goto("/onboarding");
+  for(const theme of ["dark","light"]){
+    await page.evaluate(value=>localStorage.setItem("bs.theme",value),theme);
+    await page.reload();
+    const signIn=page.getByRole("link",{name:"Sign in",exact:true});
+    await expect(signIn).toHaveAttribute("href","/api/auth/login?return_to=/");
+    await expect(page.locator("html")).toHaveAttribute("data-theme",theme);
+    await expect(page.getByRole("button",{name:"Create and continue",exact:true})).not.toBeVisible();
+    await expectAccessible(page);
+  }
+});
+
+test("laptop and tablet layouts preserve readable workspace controls",async ({page,isMobile}) => {
+  test.skip(isMobile,"Desktop profile checks intermediate viewport sizes; mobile has its own full suite.");
+  await api(page,base());
+  for(const [width,height,label] of [[1024,768,"laptop"],[768,1024,"tablet"]] as const) {
+    await page.setViewportSize({width,height});
+    await page.goto("/");
+    await expect(page.getByRole("heading",{name:"What would you like to build or understand today?",exact:true})).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth<=window.innerWidth+1)).toBe(true);
+    await expectAccessible(page);
+    await capture(page,`home-${label}`);
+  }
+});
+
+test("product tour explains supported actions and remembers completion",async ({page}) => {
+  await api(page,base());
+  await page.goto("/");
+  await page.getByRole("button",{name:"Take a product tour",exact:true}).click();
+  const tour=page.getByRole("dialog",{name:"Start with your goal",exact:true});
+  await expect(tour.getByRole("button",{name:"Previous tour step",exact:true})).toBeDisabled();
+  await tour.getByRole("button",{name:"Next tour step",exact:true}).click();
+  await expect(page.getByRole("dialog",{name:"Import code for evidence",exact:true}).getByRole("link",{name:"Open repository imports",exact:true})).toHaveAttribute("href",`/projects/${P}/repository`);
+  for(let step=0;step<5;step++) await page.getByRole("dialog").getByRole("button",{name:"Next tour step",exact:true}).click();
+  await expectAccessible(page);
+  await page.getByRole("dialog").getByRole("button",{name:"Finish tour",exact:true}).click();
+  await page.reload();
+  await expect(page.getByRole("button",{name:"Revisit product tour",exact:true})).toBeVisible();
+});
+
+test("home keeps saved conversation behind a disclosure and submits suggested questions once",async ({page,isMobile}) => {
+  let turns=[{id:"previous-turn",question:"An earlier private question.",answer:"An earlier answer.",status:"complete",provider:"recording",context:{project:"Gym Booking",page:"home"},created_at:"2026-12-09T00:00:00Z"}];
+  const posted=await api(page,{...base(),
+    [`GET ${v1}/copilot/turns`]:()=>({body:turns}),
+    [`POST ${v1}/copilot/turns`]:(body:unknown)=>{const input=body as {question:string};const turn={...turns[0]!,id:"new-turn",question:input.question,answer:"# Supported explanation\n\nA source-grounded response."};turns=[...turns,turn];return {body:turn};},
+  });
+  await page.goto("/");
+  if(isMobile){const target=await page.getByRole("button",{name:"Account menu",exact:true}).boundingBox();expect(target?.width).toBeGreaterThanOrEqual(44);expect(target?.height).toBeGreaterThanOrEqual(44);}
+  await expect(page.getByText("Ask about this project",{exact:true})).toBeVisible();
+  await expect(page.getByText("An earlier private question.",{exact:true})).not.toBeVisible();
+  await page.getByRole("button",{name:"Where should I start reading the code?",exact:true}).click();
+  const prompt=page.getByRole("textbox",{name:"Question for project Copilot",exact:true});
+  await expect(prompt).toBeFocused();
+  await expect(prompt).toHaveValue("Where should I start reading the code?");
+  await prompt.press("Control+Enter");
+  await expect(page.getByText("A source-grounded response.",{exact:true})).toBeVisible();
+  await expect(page.getByRole("heading",{name:"Supported explanation",level:3,exact:true})).toBeVisible();
+  expect(posted).toHaveLength(1);
+  expect(posted[0]?.body).toMatchObject({question:"Where should I start reading the code?",page:"home",use_project_memory:false});
+  await expectAccessible(page);
+});
+
+test("home evidence uses real analysis counts and handles an unanalysed project",async ({page})=>{
+  let ready=true;
+  await api(page,{...base(),[`GET ${v1}/repository/analyses`]:()=>({body:ready ? fx("repo_analyses") : {items:[]}})});
+  await page.goto("/");
+  const evidence=page.locator(".bs-evidence");
+  await expect(evidence.getByText("88",{exact:true})).toBeVisible();
+  await expect(evidence.getByRole("link",{name:"Open Project X-Ray",exact:true})).toHaveAttribute("href",new RegExp(fx("repo_analyses").items[0].id));
+  ready=false;
+  await page.reload();
+  await expect(evidence.getByRole("link",{name:"Import your source",exact:true})).toHaveAttribute("href",`/projects/${P}/repository`);
+  await expect(evidence.getByText("88",{exact:true})).not.toBeVisible();
+  await expectAccessible(page);
+});
+
+test("personal Copilot memory can be excluded and cleared with confirmation",async ({page}) => {
+  let turns=[{id:"saved-turn",question:"A private project question.",answer:"A saved answer.",status:"complete",provider:"recording",context:{project:"Gym Booking",page:"home"},created_at:"2026-12-09T00:00:00Z"}];
+  const posted=await api(page,{
+    ...base(),
+    [`GET ${v1}/copilot/turns`]:() => ({body:turns}),
+    [`DELETE ${v1}/copilot/turns`]:() => {turns=[];return {status:204,body:""};},
+  });
+  await page.goto("/");
+  await page.getByRole("checkbox",{name:"Include recent conversation",exact:true}).uncheck();
+  await page.reload();
+  await expect(page.getByRole("checkbox",{name:"Include recent conversation",exact:true})).not.toBeChecked();
+  await page.getByText(/^Conversation history/).click();
+  await expect(page.getByText("A private project question.",{exact:true})).toBeVisible();
+  await page.getByRole("button",{name:"Clear conversation",exact:true}).click();
+  const confirmation=page.getByRole("dialog",{name:"Clear your project conversation?",exact:true});
+  await expect(confirmation).toBeVisible();
+  expect(posted).toHaveLength(0);
+  await confirmation.getByRole("button",{name:"Clear conversation",exact:true}).click();
+  await expect(confirmation).not.toBeVisible();
+  await expect(page.getByText("A private project question.",{exact:true})).not.toBeVisible();
+  expect(posted).toHaveLength(1);
+  await expectAccessible(page);
+});
+
+test("private Copilot stream reconnects to the current checked response",async ({page}) => {
+  const id="33333333-2222-4333-8444-555555555555";
+  const first="A checked paragraph from the project evidence.";
+  const final="The final paragraph identifies the remaining evidence.";
+  let turn={id,question:"Explain the project evidence.",answer:null as string|null,status:"pending",provider:"recording",context:{project:"Gym Booking",page:"home"},created_at:"2026-12-09T00:00:00Z"};
+  let connections=0;
+  await api(page,{
+    ...base(),
+    [`GET ${v1}/copilot/turns`]:() => ({body:[turn]}),
+    [`GET ${v1}/copilot/turns/${id}/events`]:() => {
+      connections++;
+      turn={...turn,answer:connections === 1 ? first : `${first}\n\n${final}`,status:connections === 1 ? "pending" : "complete"};
+      const snapshot={id,status:turn.status,answer:turn.answer};
+      return {body:`id: 1\nevent: TURN\ndata: ${JSON.stringify(snapshot)}\n\n${connections > 1 ? 'event: STREAM_END\ndata: {"status":"complete"}\n\n' : ""}`,contentType:"text/event-stream"};
+    },
+  });
+  await page.goto("/");
+  await expect(page.getByText(first,{exact:true})).toBeVisible();
+  await expect(page.getByText(final,{exact:true})).toBeVisible({timeout:10000});
+  expect(connections).toBeGreaterThanOrEqual(2);
+  await expect(page.getByRole("button",{name:"Cancel response",exact:true})).not.toBeVisible();
+  await expectAccessible(page);
+});
+
+test("Copilot contextual review action waits for explicit scope confirmation",async ({page}) => {
+  const analysis=fx("repo_analyses").items[0];
+  const run=fx("project_review_run");
+  const posted=await api(page,{
+    ...base(),
+    [`GET ${v1}/copilot/turns`]:[{id:"answer",question:"Explain the architecture.",answer:"The selected analysis contains recorded architecture evidence.",status:"complete",provider:"recording",context:{project:"Gym Booking",page:"home",analysis_id:analysis.id},created_at:"2026-12-09T00:00:00Z"}],
+    [`POST ${v1}/review-runs`]:run,
+  });
+  await page.goto("/");
+  await page.getByText(/^Conversation history/).click();
+  await page.getByRole("button",{name:"Review this analysis",exact:true}).click();
+  const confirmation=page.getByRole("dialog",{name:"Start an evidence review?",exact:true});
+  await expect(confirmation.getByRole("link",{name:"Inspect the exact analysis"})).toHaveAttribute("href",new RegExp(analysis.id));
+  expect(posted).toHaveLength(0);
+  await confirmation.getByRole("button",{name:"Cancel",exact:true}).click();
+  expect(posted).toHaveLength(0);
+  await page.getByRole("button",{name:"Review this analysis",exact:true}).click();
+  await confirmation.getByRole("button",{name:"Start review workflow",exact:true}).click();
+  await expect(page.getByRole("link",{name:"Open review workflow",exact:true})).toHaveAttribute("href",new RegExp(run.id));
+  expect(posted[0]?.body).toEqual({analysis_id:analysis.id,checks:["inventory","structure","risks"]});
+  await expectAccessible(page);
+});
+
+test("home attaches a repository ZIP and follows pending import progress",async ({page}) => {
+  const imports=fx("repo_imports");
+  const initial=Array.isArray(imports) ? imports[0] : imports.items[0];
+  const analysis=fx("repo_analyses").items[0];
+  const run={...initial,status:"pending",analysis_id:null};
+  let reads=0;
+  const posted=await api(page,{
+    ...base(),
+    [`POST ${v1}/repository/imports/archive`]:run,
+    [`GET ${v1}/repository/imports/${run.id}`]:() => ({body:{...run,status:++reads === 1 ? "pending" : "completed",analysis_id:analysis.id}}),
+  });
+  const zip=Buffer.from("UEsDBBQAAAAAAAAAIVyLyHX9IAAAACAAAAAGAAAAYXBwLnB5ZGVmIGhlbGxvKCk6CiAgICByZXR1cm4gImhlbGxvIgpQSwECFAAUAAAAAAAAACFci8h1/SAAAAAgAAAABgAAAAAAAAAAAAAAgAEAAAAAYXBwLnB5UEsFBgAAAAABAAEANAAAAEQAAAAAAA==","base64");
+  await page.goto("/");
+  await page.getByText("Attach a repository archive",{exact:true}).click();
+  await page.getByLabel("Repository ZIP",{exact:true}).setInputFiles({name:"repository.zip",mimeType:"application/zip",buffer:zip});
+  await page.getByRole("button",{name:"Attach and analyse archive",exact:true}).click();
+  const explore=page.getByRole("link",{name:"Explore imported architecture",exact:true});
+  await expect(explore).toBeVisible({timeout:10000});
+  expect(reads).toBeGreaterThanOrEqual(2);
+  expect(posted[0]?.body).toEqual({bytes:zip.length,contentType:"application/zip"});
+  await expect(explore).toHaveAttribute("href",new RegExp(analysis.id));
+  await expectAccessible(page);
+});
+
+test("engineering decisions persist shared history and preserve superseded revisions",async ({page}) => {
+  type Note={id:string;title:string;decision:string;rationale:string;created_by:string;created_at:string;supersedes_id:string|null;superseded_by:string|null;analysis_id:null};
+  const notes:Note[]=[];
+  const posted=await api(page,{
+    ...base(),
+    [`GET ${v1}/decisions`]:() => ({body:{items:[...notes].reverse(),total:notes.length,limit:20,offset:0}}),
+    [`POST ${v1}/decisions`]:(body:unknown) => {
+      const data=body as {request_id:string;title:string;decision:string;rationale:string;supersedes_id?:string};
+      const previous=notes.find(note => note.id === data.supersedes_id);
+      if(previous) previous.superseded_by=data.request_id;
+      const note:Note={...data,id:data.request_id,created_by:USER,created_at:"2026-12-09T00:00:00Z",supersedes_id:data.supersedes_id ?? null,superseded_by:null,analysis_id:null};
+      notes.push(note);return {status:201,body:note};
+    },
+  });
+  await page.goto(`/projects/${P}`);
+  const journal=page.getByRole("region",{name:"Engineering decision journal",exact:true});
+  await journal.getByRole("button",{name:"Record a decision",exact:true}).click();
+  await journal.getByRole("textbox",{name:"Decision title",exact:true}).fill("Queue long-running work");
+  await journal.getByRole("textbox",{name:"Decision",exact:true}).fill("Use bounded workers");
+  await journal.getByRole("textbox",{name:"Rationale",exact:true}).fill("Keep requests responsive");
+  await journal.getByRole("button",{name:"Save decision",exact:true}).click();
+  await expect(journal.getByRole("heading",{name:"Queue long-running work",exact:true})).toBeVisible();
+  await page.reload();
+  await journal.getByRole("button",{name:"Revise decision",exact:true}).click();
+  await journal.getByRole("textbox",{name:"Decision",exact:true}).fill("Use two bounded workers");
+  await journal.getByRole("button",{name:"Save decision",exact:true}).click();
+  await expect(journal.getByText("Superseded",{exact:true})).toBeVisible();
+  await expect(journal.getByText("Use bounded workers",{exact:true})).toBeVisible();
+  await expect(journal.getByText("Use two bounded workers",{exact:true})).toBeVisible();
+  expect(posted).toHaveLength(2);
+  await expectAccessible(page);
 });
 
 test("Intelligence workflow: start a brief and review generated artifacts", async ({ page }) => {
@@ -122,6 +376,13 @@ test("Project Intelligence and workflow status", async ({ page }) => {
   const analyses = fx("repo_analyses");
   const a = analyses.items[0];
   const runDetail = fx("run_detail");
+  // Explicit dependency fixture follows engineering_brief@1's registered definition.
+  runDetail.dependencies = [
+    ["requirements","clarifications"], ["clarifications","srs"], ["clarifications","feasibility"],
+    ["clarifications","technology"], ["technology","architecture"], ["srs","snapshot"],
+    ["feasibility","snapshot"], ["architecture","snapshot"], ["snapshot","approval"],
+  ].map(([source,target]) => ({source,target,condition:target === "approval" ? "succeeded" : "completed"}));
+  const selectedTask = runDetail.tasks.find((t: {key:string}) => t.key === "architecture");
   const events = fx("run_events_raw");
   await api(page, {
     ...base(),
@@ -130,6 +391,7 @@ test("Project Intelligence and workflow status", async ({ page }) => {
     [`GET ${v1}/repository/snapshots/${a.snapshot_id}`]: fx("repo_snapshot"),
     [`GET ${v1}/repository/analyses/${a.id}/reports/architecture`]: fx("repo_report_architecture"),
     [`GET ${v1}/runs/${runDetail.id}`]: runDetail,
+    [`GET ${v1}/runs/${runDetail.id}/tasks/${selectedTask.id}`]: {...selectedTask,attempts:[],result:{components:["api","worker"]}},
     [`GET ${v1}/runs/${runDetail.id}/events?after=0`]: () => ({ body: events.body, contentType: "text/event-stream" }),
   });
   await page.goto(`/projects/${P}/repository`);
@@ -140,17 +402,299 @@ test("Project Intelligence and workflow status", async ({ page }) => {
   await page.goto(`/projects/${P}/workflows/${runDetail.id}`);
   await expect(page.getByText("Event timeline")).toBeVisible();
   await expect(page.getByText("RUN_CREATED")).toBeVisible();
+  const map = page.getByRole("region",{name:"Execution dependency map"});
+  await expect(map).toBeVisible();
+  await map.getByRole("button",{name:/^architecture/}).click();
+  await expect(page.getByText("Requires: technology (completed).")).toBeVisible();
+  await expect(page.getByText("Task architecture",{exact:true})).toBeVisible();
+  await page.getByRole("button",{name:"Zoom out execution flow"}).click();
+  await expect(page.getByText("80%",{exact:true})).toBeVisible();
+  await expectAccessible(page);
+  await capture(page,"workflow-execution");
+});
+
+test("agent control center starts a scoped request and opens recorded evidence", async ({page}) => {
+  const execution=fx("agent_execution");
+  const posted=await api(page,{
+    ...base(),
+    "GET v1/agents":fx("agents_catalog"),
+    [`POST ${v1}/agent-executions`]:execution,
+    [`GET ${v1}/agent-executions/${execution.execution_id}`]:execution,
+    [`GET ${v1}/agent-executions/${execution.execution_id}/actions`]:fx("agent_actions"),
+    [`GET ${v1}/agent-executions/${execution.execution_id}/approvals`]:fx("agent_approvals"),
+  });
+  await page.goto(`/projects/${P}/agents`);
+  await page.getByLabel("Choose an agent").selectOption("release_analyst");
+  const evidence=page.getByRole("combobox",{name:"Delivery case",exact:true});
+  await expect(evidence.locator("option")).toHaveCount(fx("delivery_cases").items.length+1);
+  const caseId=fx("delivery_cases").items[0].id;
+  await evidence.selectOption(caseId);
+  await page.getByLabel("Focus",{exact:true}).fill("Review the recorded release risks.");
+  const request=page.waitForRequest(r => r.method() === "POST" && r.url().endsWith("/agent-executions"));
+  await page.getByRole("button",{name:"Start agent",exact:true}).click();
+  expect((await request).headers()["idempotency-key"]).toMatch(/^[\da-f-]{36}$/);
+  await expect(page).toHaveURL(new RegExp(`/agents/${execution.execution_id}$`));
+  expect(posted.find(p => p.path.endsWith("/agent-executions"))?.body).toEqual({agent_id:"release_analyst",version:1,input:{case_id:caseId,focus:"Review the recorded release risks."}});
+  await expect(page.getByText("Execution has ended.",{exact:false})).toBeVisible();
+  await page.getByText("Input and result",{exact:true}).first().click();
+  await expect(page.getByLabel("Tool result",{exact:true}).first()).toBeVisible();
+  await expectAccessible(page);
+  await capture(page,"agent-control-center");
+});
+
+test("review workflow builder persists its selection and submits the exact scope",async ({page}) => {
+  const analysis=fx("repo_analyses").items[0];
+  const run=fx("project_review_run");
+  const task=fx("project_review_task");
+  const posted=await api(page,{
+    ...base(),
+    [`POST ${v1}/review-runs`]:run,
+    [`GET ${v1}/runs/${run.id}`]:run,
+    [`GET ${v1}/runs/${run.id}/tasks/${task.id}`]:task,
+    [`GET ${v1}/runs/${run.id}/events?after=0`]:() => ({body:fx("run_events_raw").body,contentType:"text/event-stream"}),
+  });
+  await page.goto(`/projects/${P}/workflows`);
+  await page.getByRole("checkbox",{name:"Static risk review",exact:true}).uncheck();
+  await page.reload();
+  await expect(page.getByRole("checkbox",{name:"Static risk review",exact:true})).not.toBeChecked();
+  await expect(page.getByText("2 independent checks",{exact:true})).toBeVisible();
+  await expectAccessible(page);
+  await capture(page,"review-workflow-builder");
+  await page.getByRole("button",{name:"Start review workflow",exact:true}).click();
+  await expect(page).toHaveURL(new RegExp(`/workflows/${run.id}$`));
+  expect(posted.find(p => p.path.endsWith("/review-runs"))?.body).toEqual({analysis_id:analysis.id,checks:["inventory","structure"]});
+  await expect(page.getByRole("heading",{name:"Review report",exact:true})).toBeVisible();
+  await expect(page.getByLabel("inventory review evidence",{exact:true})).toContainText('"files": 476');
+  await expect(page.getByRole("link",{name:"Download verified report"})).toHaveAttribute("href",new RegExp(task.result.artifact_id));
+  await expectAccessible(page);
+  await capture(page,"review-workflow-report");
 });
 
 test("Project X-Ray renders the real graph and its accessible table", async ({ page }) => {
   const analyses = fx("repo_analyses");
   const a = analyses.items[0];
-  await api(page, { ...base(), [`GET ${v1}/repository/analyses`]: analyses, [`GET ${v1}/repository/analyses/${a.id}/graph`]: fx("graph") });
+  const graph = fx("graph");
+  const readme = graph.nodes.find((n: {path:string;kind:string}) => n.path === "README.md" && n.kind === "file");
+  const related = graph.edges.filter((e:{source:string;target:string}) => e.source === readme.id || e.target === readme.id);
+  const neighborIds = new Set(related.flatMap((e:{source:string;target:string}) => [e.source,e.target]));
+  await api(page, { ...base(),
+    [`GET ${v1}/repository/analyses`]: analyses,
+    [`GET ${v1}/repository/analyses/${a.id}/graph`]: graph,
+    [`GET ${v1}/repository/analyses/${a.id}/findings`]: fx("repo_findings"),
+    [`GET ${v1}/repository/analyses/${a.id}/graph/nodes/${readme.id}`]: {node:readme,edges:related,neighbors:graph.nodes.filter((n:{id:string}) => neighborIds.has(n.id) && n.id !== readme.id),truncated:false},
+  });
   await page.goto(`/projects/${P}/xray`);
   await expect(page.getByRole("group", { name: /Project graph: \d+ nodes/ })).toBeVisible();
+  await page.getByRole("tab",{name:"Interactive 3D",exact:true}).click();
+  await expect(page.getByLabel("Interactive project architecture scene. Use the graph or node table for keyboard selection.")).toBeVisible();
+  if(await page.evaluate(() => document.fullscreenEnabled)) {
+    await page.getByRole("button",{name:"Fullscreen",exact:true}).click();
+    await expect.poll(() => page.evaluate(() => Boolean(document.fullscreenElement))).toBe(true);
+    await expect.poll(() => page.evaluate(() => {
+      const host=document.fullscreenElement;
+      return host ? Math.abs(host.getBoundingClientRect().height-(host.querySelector("canvas")?.getBoundingClientRect().height ?? 0)) : 999;
+    })).toBeLessThan(2);
+    await page.evaluate(() => document.exitFullscreen());
+  }
+  await page.getByRole("combobox",{name:"Visualization",exact:true}).selectOption("network");
+  await page.getByRole("combobox",{name:"3D detail limit",exact:true}).selectOption("150");
+  await page.getByRole("button",{name:"Reset camera",exact:true}).click();
+  await page.getByRole("combobox",{name:"Visualization",exact:true}).selectOption("impact");
+  await expect(page.getByText(/Red indicates loaded static findings/)).toBeVisible();
+  await page.getByRole("tab", { name: "3D Code City" }).click();
+  const city = page.getByRole("region", { name: "3D code city" });
+  await expect(city).toBeVisible();
+  const screenshotDir = join(__dirname, "..", "..", "docs", "buildsphere-v2", "screenshots");
+  mkdirSync(screenshotDir, { recursive: true });
+  await city.screenshot({ path: join(screenshotDir, `code-city-${test.info().project.name}.png`) });
+  const building = city.getByRole("button", { name: "README.md", exact: true });
+  await building.focus();
+  await building.press("Enter");
+  await expect(building).toHaveAttribute("aria-pressed", "true");
+  await city.getByRole("button", { name: "Rotate", exact: true }).click();
+  await city.getByRole("button", { name: "Reset view" }).click();
+  await page.getByRole("tab",{name:"Interactive 3D",exact:true}).click();
+  await page.getByRole("combobox",{name:"Visualization",exact:true}).selectOption("city");
+  await expect(page.getByRole("button",{name:"Focus selection",exact:true})).toBeEnabled();
+  await page.getByRole("button",{name:"Focus selection",exact:true}).click();
+  await page.getByRole("button",{name:"Reset camera",exact:true}).click();
   await page.getByRole("tab", { name: /Nodes/ }).click();
   await expect(page.getByRole("table", { name: "Graph nodes" })).toBeVisible();
-  await capture(page, "xray");
+  await expectAccessible(page);
+  await page.screenshot({ path: join(screenshotDir, `xray-nodes-${test.info().project.name}.png`), fullPage: true });
+});
+
+test("X-Ray scope queries the full analysis and keeps component selection history",async ({page}) => {
+  const analysis=fx("repo_analyses").items[0],graph=fx("graph");
+  const files=graph.nodes.filter((node:{kind:string;path:string}) => node.kind === "file").slice(0,2);
+  const routes:Record<string,Route>={...base(),[`GET ${v1}/repository/analyses/${analysis.id}/graph`]:graph};
+  for(const node of files) routes[`GET ${v1}/repository/analyses/${analysis.id}/graph/nodes/${node.id}`]={node,edges:[],neighbors:[],truncated:false};
+  await api(page,routes);
+  await page.goto(`/projects/${P}/xray`);
+  await page.getByRole("tab",{name:/^Nodes/}).click();
+  const table=page.getByRole("table",{name:"Graph nodes",exact:true});
+  await table.getByRole("button",{name:files[0].name,exact:true}).click();
+  await table.getByRole("button",{name:files[1].name,exact:true}).click();
+  await page.getByRole("button",{name:"Previous component",exact:true}).click();
+  await expect(page).toHaveURL(new RegExp(`node=${files[0].id}`));
+  await page.getByRole("button",{name:"Next component",exact:true}).click();
+  await expect(page).toHaveURL(new RegExp(`node=${files[1].id}`));
+  await page.getByRole("textbox",{name:"Search",exact:true}).fill("README");
+  const request=page.waitForRequest(req => new URL(req.url()).searchParams.get("q") === "README");
+  await page.getByRole("button",{name:"Search entire analysis",exact:true}).click();
+  await request;
+  await page.getByRole("button",{name:"Reset analysis scope",exact:true}).click();
+  await expect(page.getByRole("textbox",{name:"Search",exact:true})).toHaveValue("");
+  await page.getByText("Expand loaded directories",{exact:true}).click();
+  const directoryRequest=page.waitForRequest(req => new URL(req.url()).searchParams.get("path_prefix") === "app/");
+  await page.getByRole("button",{name:"app/",exact:true}).click();
+  await directoryRequest;
+  await expect(page.getByRole("navigation",{name:"Directory breadcrumbs",exact:true}).getByRole("button",{name:"/ app",exact:true})).toBeVisible();
+});
+
+test("large repositories start with architecture and imported-code guidance",async ({page}) => {
+  const analysis=fx("repo_analyses").items[0],graph=fx("graph");
+  const tables=graph.nodes.filter((node:{kind:string}) => node.kind === "table");
+  expect(tables.length).toBeGreaterThan(0);
+  await api(page,{...base(),
+    [`GET ${v1}/intelligence`]:{...fx("intelligence_overview"),idea_revision:null},
+    [`GET ${v1}/repository/analyses/${analysis.id}/graph?limit=2000&node_kinds=component%2Cendpoint%2Ctable%2Cdependency`]:{...graph,nodes:tables,edges:[],total_nodes:tables.length},
+    [`GET ${v1}/repository/analyses/${analysis.id}/graph`]:{...graph,nodes:graph.nodes.filter((node:{kind:string}) => node.kind !== "table"),total_nodes:3805,statistics:{...graph.statistics,nodes:3805}},
+  });
+  await page.goto(`/projects/${P}`);
+  await expect(page.getByRole("link",{name:"Visualize · Explore components, dependencies and source evidence.",exact:true})).toBeVisible();
+  await page.goto(`/projects/${P}/xray`);
+  await expect(page.getByRole("tab",{name:"Interactive 3D",exact:true})).toHaveAttribute("aria-selected","true");
+  await expect(page.getByRole("combobox",{name:"Visualization",exact:true})).toHaveValue("architecture");
+  await expect(page.getByText(`Displaying ${tables.length} of ${tables.length} eligible nodes.`,{exact:true})).toBeVisible();
+  await expect(page.getByText(/Loaded \d+ of 3805 matching nodes/)).toBeVisible();
+});
+
+test("learning progress survives reload for the selected repository version", async ({page}) => {
+  const analyses = fx("repo_analyses");
+  const analysis = analyses.items[0];
+  await api(page, {
+    ...base(),
+    [`GET ${v1}/repository/analyses`]: analyses,
+    [`GET ${v1}/repository/analyses/${analysis.id}/graph`]: fx("graph"),
+    [`GET ${v1}/copilot/turns`]: [],
+  });
+  await page.goto(`/projects/${P}/learn`);
+  await expect(page.getByRole("heading",{name:"Learn your project"})).toBeVisible();
+  await page.getByRole("button",{name:"Mark reviewed",exact:true}).click();
+  await page.reload();
+  await expect(page.getByRole("button",{name:"Mark unread",exact:true})).toBeVisible();
+  await expectAccessible(page);
+  const learningCaptureDir = join(__dirname, "..", "..", "docs", "buildsphere-v2", "screenshots");
+  mkdirSync(learningCaptureDir, {recursive:true});
+  await page.screenshot({path:join(learningCaptureDir,`learning-${test.info().project.name}.png`),fullPage:true});
+  await expect(page.getByRole("link",{name:"Explore dependencies",exact:true})).toHaveAttribute("href", /analysis=/);
+  await page.getByRole("button",{name:"Present project",exact:true}).click();
+  const presentation=page.getByRole("dialog",{name:"Project presentation",exact:true});
+  await expect(presentation.getByRole("heading",{name:"Project architecture",exact:true})).toBeVisible();
+  await presentation.getByRole("button",{name:"Next slide",exact:true}).click();
+  await expect(presentation.getByRole("status")).toContainText("Slide 2");
+  const download=page.waitForEvent("download");
+  await presentation.getByRole("button",{name:"Download speaker notes"}).click();
+  expect((await download).suggestedFilename()).toBe(`project-presentation-${analysis.id}.md`);
+  await expectAccessible(page);
+  await capture(page,"project-presentation");
+  await presentation.getByRole("button",{name:"Close presentation"}).click();
+  await expect(presentation).not.toBeVisible();
+});
+
+test("snapshot comparison uses the selected immutable revisions", async ({ page }) => {
+  const analyses = fx("repo_analyses");
+  const analysis = analyses.items[0];
+  const snapshot = fx("repo_snapshot");
+  const newer = {...snapshot,id:"22222222-3333-4444-8555-666666666666"};
+  await api(page, {
+    ...base(),
+    [`GET ${v1}/repository/analyses`]: analyses,
+    [`GET ${v1}/repository/analyses/${analysis.id}/graph`]: fx("graph"),
+    [`GET ${v1}/repository/snapshots`]: {items:[snapshot,newer],total:2,limit:50,offset:0},
+    [`GET ${v1}/repository/comparison`]: {items:[{path:"README.md",change:"modified",before_sha256:"a".repeat(64),after_sha256:"b".repeat(64)}],counts:{modified:1},total:1,limit:50,offset:0,note:"Isolated two-snapshot comparison contract."},
+    [`GET ${v1}/repository/relationship-comparison`]: {items:[{edge_id:"changed-edge",kind:"IMPORTS",source_id:"source-node",target_id:"target-node",source_name:"README.md",source_path:"README.md",target_name:"app/main.py",target_path:"app/main.py",analysis_id:analysis.id,change:"added"}],counts:{added:1},total:1,limit:50,offset:0,analyzer_version:"pi-1.0",note:"Static extracted relationship comparison fixture."},
+    [`GET ${v1}/repository/snapshots/${snapshot.id}/source`]: {path:"README.md",sha256:"a".repeat(64),language:"markdown",start_line:1,total_lines:2,lines:["# Before","Shared text"]},
+    [`GET ${v1}/repository/snapshots/${newer.id}/source`]: {path:"README.md",sha256:"b".repeat(64),language:"markdown",start_line:1,total_lines:2,lines:["# After","Shared text"]},
+  });
+  await page.goto(`/projects/${P}/xray`);
+  await page.getByText("Compare repository snapshots", {exact:true}).click();
+  await page.getByRole("combobox", {name: "Before", exact:true}).selectOption(snapshot.id);
+  await page.getByRole("combobox", {name: "After", exact:true}).selectOption(newer.id);
+  await expect(page.getByText("Isolated two-snapshot comparison contract.")).toBeVisible();
+  await page.getByRole("button",{name:"Explore these changes in 3D",exact:true}).click();
+  await expect(page.getByLabel("Interactive project architecture scene. Use the graph or node table for keyboard selection.")).toBeVisible();
+  await page.getByRole("button",{name:"README.md",exact:true}).click();
+  const diff=page.getByLabel("Diff of README.md",{exact:true});
+  await expect(diff).toContainText("-# Before");
+  await expect(diff).toContainText("+# After");
+  await expect(diff).toContainText(" Shared text");
+  await expect(page.getByRole("button",{name:"Next before lines",exact:true})).toBeDisabled();
+  await page.getByRole("button",{name:"Compare extracted relationships",exact:true}).click();
+  const relationships=page.getByRole("region",{name:"Architecture relationship changes",exact:true});
+  await expect(relationships.getByText("IMPORTS",{exact:true})).toBeVisible();
+  await expect(relationships.getByRole("link",{name:"app/main.py",exact:true})).toHaveAttribute("href",new RegExp(`analysis=${analysis.id}&node=target-node`));
+  await expectAccessible(page);
+});
+
+test("added source avoids an absent snapshot request and withheld source stays unavailable", async ({page}) => {
+  const snapshot=fx("repo_snapshot"),newer={...snapshot,id:"22222222-3333-4444-8555-666666666666"};
+  let absentRequests=0;
+  await api(page,{
+    ...base(),
+    [`GET ${v1}/repository/analyses/${fx("repo_analyses").items[0].id}/graph`]:fx("graph"),
+    [`GET ${v1}/repository/snapshots`]:{items:[snapshot,newer],total:2,limit:50,offset:0},
+    [`GET ${v1}/repository/comparison`]:{items:[{path:"new.py",change:"added",before_sha256:null,after_sha256:null}],counts:{added:1},total:1,limit:50,offset:0,note:"Source availability contract"},
+    [`GET ${v1}/repository/snapshots/${snapshot.id}/source`]:() => {absentRequests++;return {status:404,body:{detail:"Absent"}};},
+    [`GET ${v1}/repository/snapshots/${newer.id}/source`]:() => ({status:409,body:{detail:"Source withheld because it may contain credentials"}}),
+  });
+  await page.goto(`/projects/${P}/code`);
+  await page.getByRole("button",{name:"Compare repository snapshots",exact:true}).click();
+  await page.getByRole("combobox",{name:"Before",exact:true}).selectOption(snapshot.id);
+  await page.getByRole("combobox",{name:"After",exact:true}).selectOption(newer.id);
+  await page.getByRole("button",{name:"new.py",exact:true}).click();
+  await expect(page.getByText("Before · File absent in this snapshot",{exact:true})).toBeVisible();
+  await expect(page.getByText("Comparison unavailable.",{exact:false})).toBeVisible();
+  await expect(page.getByLabel("Diff of new.py",{exact:true})).toHaveCount(0);
+  expect(absentRequests).toBe(0);
+});
+
+test("code workspace opens immutable source and symbol locations", async ({ page }) => {
+  const analyses = fx("repo_analyses");
+  const analysis = analyses.items[0];
+  const graph = fx("graph");
+  const file = graph.nodes.find((node: {kind: string; path: string}) => node.kind === "file" && node.path === "README.md");
+  await api(page, {
+    ...base(),
+    [`GET ${v1}/repository/analyses`]: analyses,
+    [`GET ${v1}/repository/analyses/${analysis.id}/graph`]: graph,
+    [`GET ${v1}/repository/snapshots/${analysis.snapshot_id}/files`]: {
+      items: [{path: file.path, content_status: "stored"}], total: 1, limit: 50, offset: 0,
+    },
+    [`GET ${v1}/repository/snapshots/${analysis.snapshot_id}/source`]: {
+      path: file.path, sha256: "a".repeat(64), language: "markdown",
+      start_line: 1, total_lines: 1, lines: ["# Isolated source-view contract fixture"],
+    },
+    [`GET ${v1}/copilot/turns`]: [],
+  });
+  await page.goto(`/projects/${P}/code`);
+  const scopedSymbols=page.waitForRequest(request => new URL(request.url()).searchParams.get("path_prefix") === "README.md");
+  await page.getByRole("button", { name: "README.md", exact: true }).click();
+  await scopedSymbols;
+  await expect(page.getByLabel("Source of README.md")).toContainText("Isolated source-view contract fixture");
+  const source = page.getByLabel("Source of README.md");
+  await expect(source).toHaveAttribute("aria-readonly","true");
+  const sourceBeforeTyping = await source.textContent();
+  await source.focus();
+  await source.press("x");
+  expect(await source.textContent()).toBe(sourceBeforeTyping);
+  await source.press("Control+f");
+  await expect(page.getByRole("textbox",{name:"Find",exact:true})).toBeVisible();
+  await page.getByRole("textbox",{name:"Find",exact:true}).fill("source");
+  await page.keyboard.press("Escape");
+  await expectAccessible(page);
+  await expect(page.getByRole("link", {name: "Explore dependencies"}).first()).toHaveAttribute("href", /xray\?analysis=/);
 });
 
 test("write-only project secrets can be stored without displaying their value", async ({ page }) => {
@@ -239,7 +783,7 @@ test("Delivery case review, deployment capabilities and honest provider status",
 test("keyboard: skip link and focusable navigation", async ({ page, isMobile }) => {
   test.skip(isMobile, "keyboard navigation is a desktop check");
   await api(page, base());
-  await page.goto("/");
+  await page.goto("/overview");
   await expect(page.getByRole("heading", { name: "Dashboard" })).toBeVisible();
   await page.keyboard.press("Tab");
   await expect(page.getByRole("link", { name: "Skip to content" })).toBeFocused();

@@ -20,7 +20,7 @@ export function DiffView({ diff, path }: { diff: string; path: string }) {
       <figcaption className="border-b border-border bg-surface-2 px-3 py-1.5 font-mono text-xs text-fg">{path}</figcaption>
       <pre tabIndex={0} aria-label={`Diff of ${path}`} className="max-h-[480px] overflow-auto bg-code py-1 font-mono text-xs leading-5">
         {lines.map((line, i) => {
-          const kind = line.startsWith("+++") || line.startsWith("---") ? "meta" : line.startsWith("@@") ? "hunk" : line.startsWith("+") ? "add" : line.startsWith("-") ? "del" : "ctx";
+          const kind = i<2 && (line.startsWith("+++") || line.startsWith("---")) ? "meta" : line.startsWith("@@") ? "hunk" : line.startsWith("+") ? "add" : line.startsWith("-") ? "del" : "ctx";
           return (
             <div
               key={i}

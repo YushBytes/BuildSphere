@@ -6,13 +6,14 @@ import { useParams } from "next/navigation";
 import { useEffect, useState } from "react";
 
 import { useRole } from "@/components/providers";
+import { WorkflowFlow } from "@/components/workflow-flow";
 import { JsonView } from "@/components/ui/code";
 import { DataTable } from "@/components/ui/data";
 import { ConfirmDialog } from "@/components/ui/dialog";
 import { PageHeader } from "@/components/ui/page";
 import { Badge, Button, Hash, KeyValue, Notice, Panel, StatusBadge } from "@/components/ui/primitives";
 import { QueryState } from "@/components/ui/states";
-import { runs } from "@/lib/api/endpoints";
+import { artifacts, runs } from "@/lib/api/endpoints";
 import type { TaskSummary } from "@/lib/api/types";
 import { type RunEvent, subscribeRunEvents } from "@/lib/api/sse";
 import { formatDateTime, formatDuration, relativeTime } from "@/lib/format";
@@ -20,8 +21,8 @@ import { TERMINAL_RUN } from "@/lib/status";
 
 type Live = "connecting" | "live" | "ended" | "unavailable";
 
-const OWNER_LABEL: Record<string, string> = { sandbox: "Assembly Sandbox", quality: "Quality Guardian", recovery: "Recovery Engine", delivery: "Delivery" };
-const OWNER_PAGE: Record<string, string> = { sandbox: "sandbox", quality: "quality", recovery: "recovery", delivery: "delivery" };
+const OWNER_LABEL: Record<string, string> = { copilot: "Project Copilot", bench: "Bench", sandbox: "Assembly Sandbox", quality: "Quality Guardian", recovery: "Recovery Engine", delivery: "Delivery" };
+const OWNER_PAGE: Record<string, string> = { copilot: "code", bench: "bench", sandbox: "sandbox", quality: "quality", recovery: "recovery", delivery: "delivery" };
 
 export default function RunDetailPage() {
   const { projectId, runId } = useParams<{ projectId: string; runId: string }>();
@@ -46,7 +47,7 @@ export default function RunDetailPage() {
       projectId,
       runId,
       (e) => {
-        update((s) => ({ events: [...s.events, e], live: "live" }));
+        update((s) => ({ events: [...s.events, e].slice(-300), live: "live" }));
         if (/^(TASK_|RUN_)/.test(e.type)) void client.invalidateQueries({ queryKey: ["run", projectId, runId] });
       },
       () => update((s) => ({ ...s, live: "ended" })),
@@ -54,7 +55,10 @@ export default function RunDetailPage() {
     );
   }, [projectId, runId, client]);
 
-  const taskDetail = useQuery({ queryKey: ["task", projectId, runId, task?.id], queryFn: ({ signal }) => runs.task(projectId, runId, task?.id as string, signal), enabled: Boolean(task) });
+  const taskDetail = useQuery({ queryKey: ["task", projectId, runId, task?.id, run.data?.tasks.find(t => t.id === task?.id)?.status], queryFn: ({ signal }) => runs.task(projectId, runId, task?.id as string, signal), enabled: Boolean(task),
+    refetchInterval: () => run.data && !TERMINAL_RUN.has(run.data.status) ? 3000 : false });
+  const reportTask=run.data?.workflow_type === "project_review" ? run.data.tasks.find(t => t.key === "report" && t.status === "succeeded") : undefined;
+  const review=useQuery({queryKey:["review-report",projectId,runId,reportTask?.id],enabled:Boolean(reportTask),queryFn:({signal}) => runs.task(projectId,runId,reportTask!.id,signal)});
 
   return (
     <QueryState query={run}>
@@ -84,6 +88,23 @@ export default function RunDetailPage() {
             {r.cancel_requested_at && !terminal && <Notice tone="warning" title="Cancellation requested">Running tasks stop cooperatively at their next checkpoint.</Notice>}
             {waiting.length > 0 && <Notice tone="warning" title="Suspended for approval">{waiting.map((t) => t.key).join(", ")} {waiting.length === 1 ? "is" : "are"} waiting for a person; no worker is held while waiting.</Notice>}
             {r.error_code && <Notice tone="danger" title={r.error_code}>{r.error_message}</Notice>}
+            {reportTask && <Panel title="Review report" description="Deterministic evidence for the exact analysis and selected checks">
+              <QueryState query={review}>{data => {
+                const report=data.result?.report;
+                if(!report || typeof report !== "object" || Array.isArray(report)) return <Notice tone="warning">The report result is unavailable. Inspect the task evidence below.</Notice>;
+                const document=report as Record<string,unknown>;
+                const evidence=document.evidence && typeof document.evidence === "object" ? document.evidence as Record<string,unknown> : {};
+                return <div className="space-y-3">
+                  <p className="text-sm">Analysis <span className="font-mono">{String(document.analysis_id)}</span> · snapshot <span className="font-mono">{String(document.snapshot_id)}</span></p>
+                  <div className="grid gap-3 lg:grid-cols-3">{Object.entries(evidence).map(([name,result]) => <div key={name} className="min-w-0 space-y-2"><h3 className="text-sm font-semibold">{name}</h3><JsonView value={result} label={`${name} review evidence`}/></div>)}</div>
+                  {Array.isArray(document.limitations) && <ul className="space-y-1 text-xs text-muted">{document.limitations.map((line,i) => <li key={i}>{String(line)}</li>)}</ul>}
+                  {typeof data.result?.artifact_id === "string" && <a className="inline-block text-sm text-accent underline" href={artifacts.contentUrl(projectId,data.result.artifact_id)} download="project-review.json">Download verified report</a>}
+                </div>;
+              }}</QueryState>
+            </Panel>}
+            <Panel title="Execution flow" description="Task dependencies and current status from the workflow runtime">
+              <WorkflowFlow key={runId} run={r} onSelect={setTask} />
+            </Panel>
             <div className="grid gap-4 xl:grid-cols-3">
               <Panel title="Run" className="xl:col-span-1">
                 <KeyValue columns={1} items={[
@@ -128,12 +149,12 @@ export default function RunDetailPage() {
             )}
             <Panel
               title="Event timeline"
-              description="Ordered, resumable events streamed from Boom (Server-Sent Events)"
+              description="Latest 300 ordered events streamed from Boom. Reconnection resumes from the last event."
               actions={<Badge tone={live === "live" ? "success" : live === "ended" ? "neutral" : live === "unavailable" ? "danger" : "info"}><Radio className="size-3" aria-hidden /> {live === "live" ? "Live" : live === "ended" ? "Complete" : live === "unavailable" ? "Unavailable" : "Connecting"}</Badge>}
               bodyClassName="p-0"
             >
               {events.length === 0 ? <p className="px-4 py-6 text-center text-xs text-muted">{live === "unavailable" ? "The event stream could not be opened." : "Waiting for events…"}</p> : (
-                <ol className="max-h-[420px] divide-y divide-border overflow-y-auto" aria-live="polite">
+                <ol className="max-h-[420px] divide-y divide-border overflow-y-auto" aria-live="polite" tabIndex={0} aria-label="Workflow event history">
                   {events.map((e) => (
                     <li key={e.seq} className="flex items-baseline gap-3 px-4 py-1.5 text-xs">
                       <span className="tabular w-10 text-right text-subtle">{e.seq}</span>

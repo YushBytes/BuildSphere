@@ -8,6 +8,19 @@ import type * as T from "./types";
 
 const v1 = (projectId: string) => `v1/projects/${projectId}`;
 
+export const copilot = {
+  clear: (p:string) => request<void>(`${v1(p)}/copilot/turns`,{method:"DELETE"}),
+  cancel: (p: string, id: string) => request<T.CopilotTurn>(`${v1(p)}/copilot/turns/${id}/cancel`, {method:"POST"}),
+  history: (p: string, signal?: AbortSignal) => request<T.CopilotTurn[]>(`${v1(p)}/copilot/turns`, { signal }),
+  ask: (p: string, body: { request_id: string; question: string; page: string; analysis_id?: string; node_id?: string; use_history?:boolean; use_project_memory?:boolean }) =>
+    request<T.CopilotTurn>(`${v1(p)}/copilot/turns`, { method: "POST", body }),
+};
+
+export const decisions = {
+  list:(p:string,offset=0,signal?:AbortSignal) => request<Page<T.ProjectDecision>>(`${v1(p)}/decisions${query({offset,limit:20})}`,{signal}),
+  record:(p:string,body:{request_id:string;title:string;decision:string;rationale:string;supersedes_id?:string;analysis_id?:string}) => request<T.ProjectDecision>(`${v1(p)}/decisions`,{method:"POST",body}),
+};
+
 export const platform = {
   me: (signal?: AbortSignal) => request<T.User>("platform/users/me", { signal }),
   createUser: (body: { email: string; name: string }) => request<T.User>("platform/users", { method: "POST", body }),
@@ -40,6 +53,8 @@ export const platform = {
 };
 
 export const runs = {
+  startReview: (projectId: string, body: {analysis_id:string;checks:string[]}, requestId:string) =>
+    request<T.Run>(`${v1(projectId)}/review-runs`, {method:"POST",body,headers:{"Idempotency-Key":requestId}}),
   list: (projectId: string, params: { status?: string; limit?: number; offset?: number } = {}, signal?: AbortSignal) =>
     request<Page<T.Run>>(`${v1(projectId)}/runs${query(params)}`, { signal }),
   get: (projectId: string, runId: string, signal?: AbortSignal) => request<T.RunDetail>(`${v1(projectId)}/runs/${runId}`, { signal }),
@@ -81,6 +96,11 @@ export const intelligence = {
 };
 
 export const repository = {
+  relationshipChanges:(p:string,baseline:string,candidate:string,offset:number,signal?:AbortSignal) =>
+    request<Page<{edge_id:string;kind:string;source_id:string;target_id:string;change:"added"|"removed";analysis_id:string;source_name:string;source_path:string|null;target_name:string;target_path:string|null}> & {counts:Record<string,number>;note:string;analyzer_version:string}>(`${v1(p)}/repository/relationship-comparison${query({baseline,candidate,offset,limit:50})}`,{signal}),
+  compare: (p: string, baseline: string, candidate: string, offset: number, signal?: AbortSignal) =>
+    request<Page<{path: string; change: "added" | "modified" | "removed"; before_sha256: string | null; after_sha256: string | null}> & {counts: Record<string,number>; note: string}>(
+      `${v1(p)}/repository/comparison${query({baseline,candidate,offset,limit:50})}`, {signal}),
   imports: (p: string, signal?: AbortSignal) => request<Page<T.ImportRun> | T.ImportRun[]>(`${v1(p)}/repository/imports`, { signal }),
   importRun: (p: string, runId: string, signal?: AbortSignal) => request<T.ImportRun>(`${v1(p)}/repository/imports/${runId}`, { signal }),
   importGithub: (p: string, body: { repository_url: string; ref?: string | null }) =>
@@ -89,14 +109,17 @@ export const repository = {
     request<T.ImportRun>(`${v1(p)}/repository/imports/archive`, { method: "POST", rawBody: file, contentType: "application/zip", timeoutMs: 120_000 }),
   snapshots: (p: string, signal?: AbortSignal) => request<Page<T.Snapshot> | T.Snapshot[]>(`${v1(p)}/repository/snapshots`, { signal }),
   snapshot: (p: string, id: string, signal?: AbortSignal) => request<T.Snapshot>(`${v1(p)}/repository/snapshots/${id}`, { signal }),
-  files: (p: string, id: string, params: { language?: string; limit?: number; offset?: number } = {}, signal?: AbortSignal) =>
+  source: (p: string, id: string, path: string, startLine: number, signal?: AbortSignal) =>
+    request<{ path: string; sha256: string; language: string; start_line: number; total_lines: number; lines: string[] }>(
+      `${v1(p)}/repository/snapshots/${id}/source${query({ path, start_line: startLine })}`, { signal }),
+  files: (p: string, id: string, params: { language?: string; path_prefix?: string; limit?: number; offset?: number } = {}, signal?: AbortSignal) =>
     request<Page<T.SnapshotFile>>(`${v1(p)}/repository/snapshots/${id}/files${query(params)}`, { signal }),
   analyses: (p: string, signal?: AbortSignal) => request<Page<T.Analysis> | T.Analysis[]>(`${v1(p)}/repository/analyses`, { signal }),
   analysis: (p: string, id: string, signal?: AbortSignal) => request<T.Analysis>(`${v1(p)}/repository/analyses/${id}`, { signal }),
   report: (p: string, id: string, kind: string, signal?: AbortSignal) => request<T.Json>(`${v1(p)}/repository/analyses/${id}/reports/${kind}`, { signal }),
   findings: (p: string, id: string, signal?: AbortSignal) => request<Page<T.RepoFinding> & { note?: string }>(`${v1(p)}/repository/analyses/${id}/findings`, { signal }),
   docs: (p: string, id: string, signal?: AbortSignal) => request<T.Json>(`${v1(p)}/repository/analyses/${id}/docs`, { signal }),
-  graph: (p: string, id: string, limit = 500, signal?: AbortSignal) => request<T.Graph>(`${v1(p)}/repository/analyses/${id}/graph${query({ limit })}`, { signal }),
+  graph: (p: string, id: string, limit = 500, signal?: AbortSignal, scope:{q?:string;path_prefix?:string;node_kinds?:string;edge_kinds?:string}={}) => request<T.Graph>(`${v1(p)}/repository/analyses/${id}/graph${query({ limit,...scope })}`, { signal }),
   graphStats: (p: string, id: string, signal?: AbortSignal) => request<T.Json>(`${v1(p)}/repository/analyses/${id}/graph/stats`, { signal }),
   graphNode: (p: string, id: string, nodeId: string, signal?: AbortSignal) =>
     request<{ node: T.GraphNode; neighbors: T.GraphNode[]; edges: T.GraphEdge[]; truncated: boolean }>(
@@ -108,6 +131,8 @@ export const repository = {
 };
 
 export const agents = {
+  start: (p: string, body: {agent_id:string;version:number;input:T.Json;snapshot_version?:number}, requestId: string) =>
+    request<T.AgentExecution>(`${v1(p)}/agent-executions`, {method:"POST",body,headers:{"Idempotency-Key":requestId}}),
   catalog: (signal?: AbortSignal) => request<{ items: T.AgentDefinition[] }>("v1/agents", { signal }),
   executions: (p: string, signal?: AbortSignal) => request<Page<T.AgentExecution>>(`${v1(p)}/agent-executions`, { signal }),
   execution: (p: string, id: string, signal?: AbortSignal) => request<T.AgentExecution>(`${v1(p)}/agent-executions/${id}`, { signal }),

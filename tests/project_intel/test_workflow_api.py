@@ -5,6 +5,7 @@ fencing, tenant isolation and the repository_analyst agent (fake provider, meter
 
 import json
 import os
+from uuid import uuid4
 
 import pytest
 from sqlalchemy import select
@@ -94,6 +95,12 @@ def test_archive_import_runs_the_full_pipeline_through_boom(client, analyzed, pr
     assert snap["skipped"] == {"binary": 1, "excluded_directory": 2, "secret_excluded": 1}
     files = client.get(f"{base}/snapshots/{snap['id']}/files?language=python&limit=500", headers=auth(user.id))
     assert files.json()["total"] == 14 and all(f["language"] == "python" for f in files.json()["items"])
+    source_url = f"{base}/snapshots/{snap['id']}/source"
+    file = next(f for f in files.json()["items"] if f["path"] == "app/api/orders.py")
+    excerpt = client.get(source_url, params={"path": file["path"]}, headers=auth(user.id))
+    assert excerpt.status_code == 200
+    assert excerpt.json()["sha256"] == file["sha256"] and excerpt.json()["lines"]
+    assert client.get(source_url, params={"path": ".env"}, headers=auth(user.id)).status_code == 409
     analysis = client.get(f"{base}/analyses/{analyzed['analysis_id']}", headers=auth(user.id)).json()
     assert analysis["status"] == "ready" and set(analysis["steps"]) == {
         "inventory",
@@ -135,11 +142,101 @@ def test_archive_import_runs_the_full_pipeline_through_boom(client, analyzed, pr
     assert db.query(UsageLedgerEntry).count() == 0  # deterministic analysis makes no LLM calls
 
 
+def test_copilot_uses_verified_source_for_selected_symbol(client, analyzed, project, user, monkeypatch):
+    from src.intelligence import service
+    from src.llm import LLMClient, LLMResponse
+
+    prompts = []
+
+    class RecordingClient(LLMClient):
+        provider_name = "recording"
+        model_name = "contract-test"
+
+        def generate(self, prompt):
+            return "The selected function is explained using its cited source."
+
+        def complete(self, request):
+            prompts.append(json.loads(request.prompt))
+            return LLMResponse(text=self.generate(request.prompt), provider=self.provider_name, model=self.model_name)
+
+    monkeypatch.setattr(service, "get_provider", RecordingClient)
+    graph_url = f"{_base(project)}/analyses/{analyzed['analysis_id']}/graph"
+    nodes = client.get(graph_url, headers=auth(user.id)).json()["nodes"]
+    target = next(n for n in nodes if n["kind"] == "function" and n["name"] == "index")
+    request_id = str(uuid4())
+    response = client.post(
+        f"/v1/projects/{project.id}/copilot/turns",
+        headers=auth(user.id),
+        json={
+            "request_id": request_id,
+            "question": "Explain this function.",
+            "analysis_id": analyzed["analysis_id"],
+            "node_id": target["id"],
+        },
+    )
+    assert response.status_code == 202, response.text
+    from tests.intelligence.test_copilot import settle_request
+
+    assert settle_request(project.id, request_id) == "completed"
+    assert prompts[0]["source_excerpt"]["path"] == target["path"]
+    assert prompts[0]["source_excerpt"]["start_line"] == target["line_start"]
+    assert prompts[0]["source_excerpt"]["lines"]
+    assert prompts[0]["source_excerpt"]["lines"][0].startswith(f"{target['line_start']}: ")
+    assert "source_excerpt" not in response.json()["context"]
+    assert response.json()["context"]["source_sha256"] == prompts[0]["source_excerpt"]["sha256"]
+
+
+def test_copilot_searches_only_registered_repository_evidence(client, analyzed, project, user, monkeypatch):
+    from src.intelligence import service
+    from src.llm import LLMClient, LLMResponse
+    from tests.intelligence.test_copilot import settle_request
+
+    prompts = []
+
+    class SearchClient(LLMClient):
+        provider_name = "recording"
+        model_name = "contract-test"
+
+        def generate(self, prompt):
+            raise AssertionError("The structured provider entry point is required.")
+
+        def complete(self, request):
+            prompts.append(json.loads(request.prompt))
+            text = (
+                json.dumps({"action": "search", "query": "orders"})
+                if request.json_schema
+                else "Orders use the cited files."
+            )
+            return LLMResponse(text=text, provider=self.provider_name, model=self.model_name)
+
+    monkeypatch.setattr(service, "get_provider", SearchClient)
+    request_id = str(uuid4())
+    body = {"request_id": request_id, "question": "Where are orders handled?"}
+    path = f"/v1/projects/{project.id}/copilot/turns"
+    assert client.post(path, headers=auth(user.id), json=body).status_code == 202
+    assert settle_request(project.id, request_id) == "completed"
+    assert len(prompts) == 2
+    assert prompts[1]["search_results"]["total"] > 0
+    assert prompts[1]["search_results"]["sources"]
+    assert "AKIAABCDEFGHIJKLMNOP" not in json.dumps(prompts)
+    turn = client.get(path, headers=auth(user.id)).json()[0]
+    assert turn["context"]["analysis_id"] == analyzed["analysis_id"]
+    assert turn["context"]["citations"]
+    assert client.post(path, headers=auth(user.id), json=body).json()["status"] == "complete"
+    assert len(prompts) == 2
+
+
 def test_graph_api_filters_searches_and_traverses(client, analyzed, project, user):
     base = f"{_base(project)}/analyses/{analyzed['analysis_id']}/graph"
     full = client.get(base, headers=auth(user.id)).json()
     assert full["schema"] == "buildsphere.project-xray/1" and full["total_nodes"] == len(full["nodes"])
     ids = {n["id"] for n in full["nodes"]}
+    comparison = client.get(
+        f"{_base(project)}/comparison",
+        params={"baseline": analyzed["snapshot_id"], "candidate": analyzed["snapshot_id"]},
+        headers=auth(user.id),
+    )
+    assert comparison.status_code == 200 and comparison.json()["total"] == 0
     assert all(e["source"] in ids and e["target"] in ids for e in full["edges"])
     tables = client.get(f"{base}?node_kinds=table&edge_kinds=REFERENCES", headers=auth(user.id)).json()
     assert {n["name"] for n in tables["nodes"]} == {"customers", "orders", "invoices"}
@@ -178,6 +275,65 @@ def test_reimporting_identical_content_reuses_the_snapshot_and_cached_analysis(c
     assert third["snapshot_id"] != analyzed["snapshot_id"]
     old = client.get(f"{_base(project)}/snapshots/{analyzed['snapshot_id']}", headers=auth(user.id)).json()
     assert old["file_count"] == 24  # previous snapshot unchanged
+    comparison = client.get(
+        f"{_base(project)}/comparison",
+        params={"baseline": analyzed["snapshot_id"], "candidate": third["snapshot_id"]},
+        headers=auth(user.id),
+    ).json()
+    assert comparison["counts"] == {"added": 1}
+    assert comparison["items"][0]["path"] == "app/new.py"
+    reverse = client.get(
+        f"{_base(project)}/comparison",
+        params={"baseline": third["snapshot_id"], "candidate": analyzed["snapshot_id"]},
+        headers=auth(user.id),
+    ).json()
+    assert reverse["counts"] == {"removed": 1}
+
+
+def test_graph_scope_searches_before_the_result_limit(client, analyzed, project, user):
+    path = f"{_base(project)}/analyses/{analyzed['analysis_id']}/graph"
+    response = client.get(path, params={"q": "new_does_not_exist", "limit": 1}, headers=auth(user.id))
+    assert response.status_code == 200 and response.json()["total_nodes"] == 0
+    scoped = client.get(path, params={"path_prefix": "app/services/", "limit": 1}, headers=auth(user.id)).json()
+    assert scoped["total_nodes"] > len(scoped["nodes"]) and len(scoped["nodes"]) == 1
+    assert scoped["nodes"][0]["path"].startswith("app/services/")
+    for literal in ("%", "app/serv%"):
+        result = client.get(path, params={"path_prefix": literal}, headers=auth(user.id)).json()
+        assert result["total_nodes"] == 0
+    assert client.get(path, params={"q": "%"}, headers=auth(user.id)).json()["total_nodes"] == 0
+
+
+def test_relationship_evolution_is_paged_authorized_and_version_aware(client, analyzed, project, user, other_user, db):
+    params = {"baseline": analyzed["snapshot_id"], "candidate": analyzed["snapshot_id"]}
+    path = f"{_base(project)}/relationship-comparison"
+    empty = client.get(path, params=params, headers=auth(user.id))
+    assert empty.status_code == 200 and empty.json()["total"] == 0
+    assert empty.headers["cache-control"] == "private, no-store"
+    changed = make_zip({**SAMPLE_REPO, "app/new.py": "from app.main import run\n\ndef start():\n    run()\n"})
+    status, newer = _run(client, project, user, _upload(client, project, user, changed))
+    assert status == "completed"
+    params["candidate"] = newer["snapshot_id"]
+    result = client.get(path, params={**params, "limit": 1}, headers=auth(user.id)).json()
+    assert result["total"] >= 2 and len(result["items"]) == 1
+    assert result["counts"]["added"] >= 2 and not result["counts"].get("removed")
+    assert result["items"][0]["analysis_id"] == newer["analysis_id"]
+    second = client.get(path, params={**params, "limit": 1, "offset": 1}, headers=auth(user.id)).json()
+    assert second["items"][0]["edge_id"] != result["items"][0]["edge_id"]
+    reverse = client.get(
+        path, params={"baseline": params["candidate"], "candidate": params["baseline"]}, headers=auth(user.id)
+    ).json()
+    assert reverse["counts"] == {"removed": result["counts"]["added"]}
+    assert all(row["analysis_id"] == newer["analysis_id"] for row in reverse["items"])
+    assert client.get(path, params=params, headers=auth(other_user.id)).status_code == 403
+    assert client.get(path, params={**params, "candidate": str(uuid4())}, headers=auth(user.id)).status_code == 404
+    db.expire_all()
+    analysis = db.get(ProjectAnalysis, newer["analysis_id"])
+    analysis.analyzer_version = "pi-future"
+    db.commit()
+    assert client.get(path, params=params, headers=auth(user.id)).json()["code"] == "ANALYZER_MISMATCH"
+    analysis.status = "running"
+    db.commit()
+    assert client.get(path, params=params, headers=auth(user.id)).json()["code"] == "ANALYSIS_REQUIRED"
 
 
 def test_github_import_records_the_commit_sha(client, wired, project, user):
@@ -289,6 +445,8 @@ def test_everything_is_tenant_isolated(client, analyzed, project, user, other_us
         "/snapshots",
         f"/snapshots/{s}",
         f"/snapshots/{s}/files",
+        f"/snapshots/{s}/source?path=README.md",
+        f"/comparison?baseline={s}&candidate={s}",
         f"/snapshots/{s}/analyses",
         "/analyses",
         f"/analyses/{a}",
@@ -309,6 +467,7 @@ def test_everything_is_tenant_isolated(client, analyzed, project, user, other_us
     )
     other = _base(project_b)
     for path in (
+        f"/snapshots/{s}/source?path=README.md",
         f"/imports/{analyzed['id']}",
         f"/snapshots/{s}",
         f"/analyses/{a}",

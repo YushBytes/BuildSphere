@@ -48,6 +48,12 @@ def test_list_and_get_run_with_tasks(wired, project, user, run):
     assert page["total"] == 1 and page["items"][0]["id"] == run.id
     detail = wired.get(f"{_base(project)}/{run.id}", headers=auth(user.id)).json()
     assert detail["workflow_type"] == "test.diamond" and {t["key"] for t in detail["tasks"]} == {"a", "b", "c", "d"}
+    assert {(d["source"], d["target"], d["condition"]) for d in detail["dependencies"]} == {
+        ("a", "b", "succeeded"),
+        ("a", "c", "succeeded"),
+        ("b", "d", "succeeded"),
+        ("c", "d", "succeeded"),
+    }
 
 
 def test_task_detail_shows_dependencies_and_attempts(wired, project, user, run, make_worker, db):

@@ -23,8 +23,9 @@ export default function AgentExecutionPage() {
     queryFn: ({ signal }) => agents.execution(projectId, executionId, signal),
     refetchInterval: (q) => (q.state.data && ["queued", "running", "awaiting_approval"].includes(q.state.data.status) ? 3000 : false),
   });
-  const actions = useQuery({ queryKey: ["agent-actions", projectId, executionId], queryFn: ({ signal }) => agents.actions(projectId, executionId, signal) });
-  const approvals = useQuery({ queryKey: ["agent-approvals", projectId, executionId], queryFn: ({ signal }) => agents.approvals(projectId, executionId, signal) });
+  const active = !execution.data || ["queued", "running", "awaiting_approval"].includes(execution.data.status);
+  const actions = useQuery({ queryKey: ["agent-actions", projectId, executionId, execution.data?.status], queryFn: ({ signal }) => agents.actions(projectId, executionId, signal), refetchInterval: active ? 3000 : false });
+  const approvals = useQuery({ queryKey: ["agent-approvals", projectId, executionId, execution.data?.status], queryFn: ({ signal }) => agents.approvals(projectId, executionId, signal), refetchInterval: active ? 3000 : false });
   const [deciding, setDeciding] = useState<{ approval: AgentApproval; decision: "approved" | "rejected" } | null>(null);
   const [confirmed, setConfirmed] = useState(false);
 
@@ -33,6 +34,7 @@ export default function AgentExecutionPage() {
       {(e) => (
         <div className="space-y-4">
           <PageHeader title={<span className="font-mono">{e.agent_id}@{e.agent_version}</span>} status={<StatusBadge status={e.status} />} description={`Execution ${e.execution_id}`} />
+          <Notice tone="info">{active ? "Activity refreshes every three seconds." : "Execution has ended. The recorded activity below is retained."} Open the linked workflow to inspect prerequisites, attempts and cancellation controls.</Notice>
           {e.error_code && <Notice tone="danger" title={e.error_code}>{e.error_message}</Notice>}
           <div className="grid gap-4 lg:grid-cols-3">
             <Panel title="Execution">

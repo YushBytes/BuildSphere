@@ -1,0 +1,112 @@
+{
+  "id": "998b686a-1690-4113-ae6c-437ced89490c",
+  "project_id": "1ff75b2d-d4ae-474e-a313-d69923e33ed9",
+  "workflow_type": "project_review",
+  "workflow_version": 1,
+  "status": "completed",
+  "input": {
+    "analysis_id": "fe02db2d-a7c6-426e-bd03-74e664ff0808",
+    "checks": [
+      "inventory",
+      "structure"
+    ]
+  },
+  "spec_snapshot_version": null,
+  "spec_snapshot_sha256": null,
+  "idempotency_key": null,
+  "error_code": null,
+  "error_message": null,
+  "created_by": "0e3a5d4b-d974-4f0c-bab3-26ed50d13931",
+  "created_at": "2026-12-09T05:11:05.853245",
+  "started_at": "2026-12-09T05:11:06.125929",
+  "completed_at": "2026-12-09T05:11:06.33012",
+  "cancel_requested_at": null,
+  "managed_by": null,
+  "tasks": [
+    {
+      "id": "d6de2e40-bab8-4eab-b859-f0070d670d9a",
+      "key": "inventory",
+      "task_type": "review.inventory",
+      "task_version": 1,
+      "status": "succeeded",
+      "attempt_count": 1,
+      "max_attempts": 1,
+      "error_code": null,
+      "error_message": null,
+      "next_attempt_at": null,
+      "deadline_at": "2026-12-09T05:41:05.851243",
+      "lease_owner": null,
+      "lease_expires_at": null,
+      "started_at": "2026-12-09T05:11:06.149068",
+      "completed_at": "2026-12-09T05:11:06.173141"
+    },
+    {
+      "id": "fda05bb6-1f51-4809-8abf-32abd89a1e1b",
+      "key": "structure",
+      "task_type": "review.structure",
+      "task_version": 1,
+      "status": "succeeded",
+      "attempt_count": 1,
+      "max_attempts": 1,
+      "error_code": null,
+      "error_message": null,
+      "next_attempt_at": null,
+      "deadline_at": "2026-12-09T05:41:05.851243",
+      "lease_owner": null,
+      "lease_expires_at": null,
+      "started_at": "2026-12-09T05:11:06.192136",
+      "completed_at": "2026-12-09T05:11:06.233832"
+    },
+    {
+      "id": "17363845-8cf9-4ac7-a263-dcd3e31bacbc",
+      "key": "risks",
+      "task_type": "review.risks",
+      "task_version": 1,
+      "status": "skipped",
+      "attempt_count": 1,
+      "max_attempts": 1,
+      "error_code": "HANDLER_SKIPPED",
+      "error_message": "This check was not selected in the saved workflow.",
+      "next_attempt_at": null,
+      "deadline_at": "2026-12-09T05:41:05.851243",
+      "lease_owner": null,
+      "lease_expires_at": null,
+      "started_at": "2026-12-09T05:11:06.252826",
+      "completed_at": "2026-12-09T05:11:06.267066"
+    },
+    {
+      "id": "883aaee3-e2d0-460a-b1d6-b3901b501f7d",
+      "key": "report",
+      "task_type": "review.report",
+      "task_version": 1,
+      "status": "succeeded",
+      "attempt_count": 1,
+      "max_attempts": 1,
+      "error_code": null,
+      "error_message": null,
+      "next_attempt_at": null,
+      "deadline_at": "2026-12-09T05:41:06.267066",
+      "lease_owner": null,
+      "lease_expires_at": null,
+      "started_at": "2026-12-09T05:11:06.292548",
+      "completed_at": "2026-12-09T05:11:06.33012"
+    }
+  ],
+  "dependencies": [
+    {
+      "source": "inventory",
+      "target": "report",
+      "condition": "completed"
+    },
+    {
+      "source": "risks",
+      "target": "report",
+      "condition": "completed"
+    },
+    {
+      "source": "structure",
+      "target": "report",
+      "condition": "completed"
+    }
+  ]
+}

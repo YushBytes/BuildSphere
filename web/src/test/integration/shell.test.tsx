@@ -30,7 +30,7 @@ describe("application shell", () => {
     expect(await screen.findByText("content")).toBeInTheDocument();
     const quality = screen.getByText("Quality").closest("[aria-disabled]");
     expect(quality).toHaveAttribute("aria-disabled", "true");
-    expect(screen.getByRole("link", { name: /Dashboard/ })).toHaveAttribute("aria-current", "page");
+    expect(screen.getByRole("link", { name: "Home" })).toHaveAttribute("aria-current", "page");
     expect(screen.getByText(/unverified development stub/)).toBeInTheDocument();
   });
 

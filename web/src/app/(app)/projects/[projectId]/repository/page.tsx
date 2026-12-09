@@ -3,9 +3,10 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { GitBranch, Network, Upload } from "lucide-react";
 import { useParams } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import { CodeBlock } from "@/components/ui/code";
+import { SourcePreview } from "@/components/xray/source-preview";
 import { DataTable, Pager, TabPanel, Tabs } from "@/components/ui/data";
 import { Field, Input, Select } from "@/components/ui/form";
 import { PageHeader } from "@/components/ui/page";
@@ -18,12 +19,15 @@ import { formatBytes, formatDateTime, humanize, relativeTime } from "@/lib/forma
 
 export default function RepositoryPage() {
   const { projectId } = useParams<{ projectId: string }>();
+  const client=useQueryClient();
   const analyses = useQuery({ queryKey: ["analyses", projectId], queryFn: ({ signal }) => repository.analyses(projectId, signal) });
   const imports = useQuery({
     queryKey: ["imports", projectId],
     queryFn: ({ signal }) => repository.imports(projectId, signal),
-    refetchInterval: (q) => (itemsOf(q.state.data).some((r) => ["queued", "running"].includes(r.status)) ? 3000 : false),
+    refetchInterval: (q) => (itemsOf(q.state.data).some((r) => ["pending", "queued", "running"].includes(r.status)) ? 3000 : false),
   });
+  const completedImports=itemsOf(imports.data).filter(r => r.status === "completed").map(r => r.id).join(",");
+  useEffect(() => {if(completedImports) void client.invalidateQueries({queryKey:["analyses",projectId]});},[completedImports,client,projectId]);
   const [selected, setSelected] = useState<string | null>(null);
   const list = itemsOf(analyses.data);
   const current = list.find((a) => a.id === selected) ?? list[0] ?? null;
@@ -159,6 +163,7 @@ function AnalysisView({ projectId, analysis }: { projectId: string; analysis: An
 }
 
 function FilesTab({ projectId, snapshotId }: { projectId: string; snapshotId: string }) {
+  const [path, setPath] = useState<string | null>(null);
   const [offset, setOffset] = useState(0);
   const [language, setLanguage] = useState("");
   const files = useQuery({ queryKey: ["files", projectId, snapshotId, offset, language], queryFn: ({ signal }) => repository.files(projectId, snapshotId, { offset, limit: 50, language: language || undefined }, signal) });
@@ -170,13 +175,16 @@ function FilesTab({ projectId, snapshotId }: { projectId: string; snapshotId: st
           <>
             <DataTable caption="Snapshot files" rows={d.items} rowKey={(f) => f.path}
               columns={[
-                { key: "path", header: "Path", cell: (f) => <span className="font-mono text-xs">{f.path}</span> },
+                { key: "path", header: "Path", cell: (f) => f.content_status === "stored"
+                  ? <button className="font-mono text-xs text-accent underline" onClick={() => setPath(f.path)}>{f.path}</button>
+                  : <span className="font-mono text-xs">{f.path}</span> },
                 { key: "lang", header: "Language", cell: (f) => f.language },
                 { key: "cat", header: "Category", cell: (f) => humanize(f.category), hideBelow: "md" },
                 { key: "content", header: "Content", cell: (f) => <StatusBadge status={f.content_status === "stored" ? "succeeded" : "skipped"} label={humanize(f.content_status)} /> },
                 { key: "size", header: "Size", cell: (f) => <span className="tabular text-xs">{formatBytes(f.size_bytes)}</span>, hideBelow: "sm" },
               ]} />
             <Pager label="Files" total={d.total} limit={d.limit} offset={d.offset} onChange={setOffset} />
+            {path && <SourcePreview key={`${snapshotId}/${path}`} projectId={projectId} snapshotId={snapshotId} path={path} />}
           </>
         )}
       </QueryState>

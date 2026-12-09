@@ -1,0 +1,23 @@
+{
+  "status": "complete",
+  "provider": "gemini",
+  "model": "gemini-2.5-flash",
+  "provider_attempts": 2,
+  "input_tokens": 2619,
+  "output_tokens": 712,
+  "usage_estimated": false,
+  "cost_known": false,
+  "cost_micros": null,
+  "answer_characters": 1493,
+  "citations": [
+    {
+      "path": "src/project_intel/graph.py",
+      "sha256": "242deb47f2f01ec8e5c328f395deac7b7989a5c1965004dc1631421f908a5814",
+      "line": 1,
+      "end_line": 80
+    }
+  ],
+  "request_cap": 2,
+  "token_cap": 16000,
+  "scope": "Two explicitly authorized source-grounded verification attempts. The second used authoritative numbered evidence to refine line accuracy. No further live requests are authorized by this check. Keys and answer text are excluded."
+}

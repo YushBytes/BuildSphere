@@ -22,6 +22,9 @@ from src.boom.engine.api import router as boom_runs_router
 from src.config import get_settings
 from src.intelligence.api import register_intelligence_error_handlers
 from src.intelligence.api import router as intelligence_router
+from src.workflows.copilot_api import router as copilot_router
+from src.intelligence.decisions import router as decisions_router
+from src.workflows.project_review_api import router as project_review_router
 from src.platform.artifacts.api import router as artifacts_router
 from src.platform.api.error_handlers import register_exception_handlers
 from src.platform.api.limits import MaxBodySizeMiddleware
@@ -80,6 +83,9 @@ app.include_router(secrets_router)
 app.include_router(readiness_router)
 app.include_router(bench_router)
 app.include_router(intelligence_router)
+app.include_router(copilot_router)
+app.include_router(decisions_router)
+app.include_router(project_review_router)
 app.include_router(boom_runs_router)
 app.include_router(usage_router)
 app.include_router(artifacts_router)

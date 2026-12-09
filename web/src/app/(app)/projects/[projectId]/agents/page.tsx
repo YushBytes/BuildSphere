@@ -2,6 +2,7 @@
 
 import { useQuery } from "@tanstack/react-query";
 import { useParams } from "next/navigation";
+import { AgentLauncher } from "@/components/agent-launcher";
 
 import { DataTable } from "@/components/ui/data";
 import { PageHeader } from "@/components/ui/page";
@@ -16,12 +17,15 @@ export default function AgentsPage() {
   const executions = useQuery({
     queryKey: ["agent-executions", projectId],
     queryFn: ({ signal }) => agents.executions(projectId, signal),
-    refetchInterval: (q) => (q.state.data?.items.some((e) => ["queued", "running"].includes(e.status)) ? 3000 : 30_000),
+    refetchInterval: (q) => (q.state.data?.items.some((e) => ["queued", "running", "awaiting_approval"].includes(e.status)) ? 3000 : 30_000),
   });
   return (
     <div className="space-y-4">
       <PageHeader title="Agents" description="Bounded, metered agents that analyse and propose. They act only through declared tools; they never approve, deploy or change state on their own." />
       <Notice tone="info">Agent outputs are model-generated proposals. Deterministic validation and people decide what happens next; no agent has approval authority.</Notice>
+      <Panel title="Start an agent" description="Choose a purpose and the project's recorded evidence">
+        <QueryState query={catalog}>{c => <AgentLauncher projectId={projectId} catalog={c.items} />}</QueryState>
+      </Panel>
       <Panel title="Executions" bodyClassName="p-0">
         <QueryState query={executions} isEmpty={(d) => d.items.length === 0} empty={<EmptyState title="No agent executions in this project" description="Agents run as part of workflows (for example recovery diagnosis) or on request through the API." />}>
           {(d) => (

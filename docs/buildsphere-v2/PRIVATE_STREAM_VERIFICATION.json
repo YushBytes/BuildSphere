@@ -1,0 +1,9 @@
+{
+  "turn_snapshot": true,
+  "scope": "Real local API and proxy, completed private turn; no new provider call",
+  "provider_attempts_after": 2,
+  "stream_end": true,
+  "provider_attempts_before": 2,
+  "status": 200,
+  "cache_control": "no-store, no-transform, private"
+}

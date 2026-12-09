@@ -17,7 +17,7 @@ from fastapi import APIRouter, Depends, Header, HTTPException, Query, Request
 from fastapi.responses import JSONResponse, StreamingResponse
 from pydantic import BaseModel, ConfigDict
 from sqlalchemy import func, select
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session, aliased
 
 from src.auth import require_api_key
 from src.platform.api.deps import get_authorized_project, get_db
@@ -108,6 +108,7 @@ class RunRead(BaseModel):
 
 # Where an owned run is cancelled instead (the owner's action applies the owner's authorization and state).
 OWNER_ACTIONS = {
+    "copilot": "POST /v1/projects/{project_id}/copilot/turns/{turn_id}/cancel",
     "sandbox": "POST /v1/projects/{project_id}/sandbox/executions/{job_id}/cancel",
     "quality": "POST /v1/projects/{project_id}/quality/runs/{quality_run_id}/cancel",
     "recovery": "POST /v1/projects/{project_id}/recovery/cases/{case_id}/cancel",
@@ -133,8 +134,15 @@ def _refuse_owned(run: WorkflowRun, registry: Registry, action: str) -> JSONResp
     return JSONResponse(status_code=409, content={"code": "managed_by_domain", "detail": detail, "managed_by": owner})
 
 
+class DependencyRead(BaseModel):
+    source: str
+    target: str
+    condition: str
+
+
 class RunDetail(RunRead):
     tasks: list[TaskSummary]
+    dependencies: list[DependencyRead] | None = None
 
 
 class RunPage(BaseModel):
@@ -176,8 +184,21 @@ def get_run(
     registry: Registry = Depends(get_registry),
 ):
     run = _run(db, project, run_id)
+    prerequisite = aliased(Task)
+    dependencies = db.execute(
+        select(prerequisite.key, Task.key, TaskDependency.condition)
+        .select_from(TaskDependency)
+        .join(Task, Task.id == TaskDependency.task_id)
+        .join(prerequisite, prerequisite.id == TaskDependency.depends_on_id)
+        .where(Task.run_id == run.id, prerequisite.run_id == run.id)
+        .order_by(prerequisite.key, Task.key)
+    ).all()
     return RunDetail.model_validate(
-        {**_read(run, registry).model_dump(), "tasks": [TaskSummary.model_validate(t) for t in run.tasks]}
+        {
+            **_read(run, registry).model_dump(),
+            "tasks": [TaskSummary.model_validate(t) for t in run.tasks],
+            "dependencies": [{"source": s, "target": t, "condition": c} for s, t, c in dependencies],
+        }
     )
 
 

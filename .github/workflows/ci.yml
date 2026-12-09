@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, feature/buildsphere-v2]
   pull_request:
 
 permissions:
@@ -53,7 +53,9 @@ jobs:
   test:
     name: Tests (Python 3.12, PostgreSQL 16 + SQLite)
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    # Both complete suites run sequentially; PostgreSQL alone can take about 15 minutes.
+    # Preserve all tests and allow the SQLite run to finish on slower hosted runners.
+    timeout-minutes: 40
     services:
       postgres:
         image: postgres:16
@@ -293,6 +295,13 @@ jobs:
           persist-credentials: false
       - name: Build image
         run: docker build -t buildsphere:ci .
+      - name: Build the standalone production web image (no environment files in context)
+        run: docker build -t buildsphere-web:ci -f web/Dockerfile web
+      - name: Verify the non-root read-only web image, assets and identity boundary
+        run: |
+          docker run --rm -i --read-only --tmpfs /tmp:rw,noexec,nosuid,size=32m \
+            --cap-drop ALL --security-opt no-new-privileges \
+            buildsphere-web:ci node --input-type=module < web/scripts/smoke-container.mjs
       - name: Validate compose file
         env:
           API_KEY: ci-placeholder

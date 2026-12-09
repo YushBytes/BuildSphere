@@ -1,0 +1,49 @@
+{
+  "checks": [
+    {
+      "width": 1440,
+      "height": 1000,
+      "theme": "dark",
+      "overflow": false,
+      "accessibility_violations": 0
+    },
+    {
+      "width": 1440,
+      "height": 1000,
+      "theme": "light",
+      "overflow": false,
+      "accessibility_violations": 0
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "theme": "light",
+      "overflow": false,
+      "accessibility_violations": 0
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "theme": "dark",
+      "overflow": false,
+      "accessibility_violations": 0
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "theme": "light",
+      "overflow": false,
+      "accessibility_violations": 0
+    },
+    {
+      "width": 320,
+      "height": 740,
+      "theme": "dark",
+      "overflow": false,
+      "accessibility_violations": 0
+    }
+  ],
+  "identity_recovery": true,
+  "page_errors": [],
+  "scope": "Actual local API and preserved review database; no intercepted responses and no provider calls."
+}
