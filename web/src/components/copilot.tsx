@@ -1,7 +1,7 @@
 "use client";
 
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { ArrowUpRight, MessageSquare } from "lucide-react";
+import { ArrowUpRight, MessageSquare, ShieldCheck } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Markdown from "react-markdown";
@@ -33,6 +33,7 @@ export function Copilot({ projectId, page, analysisId, nodeId, suggestions = [] 
   const [memory,setMemory]=usePreference(`bs.copilot-memory.${session?.userId}.${projectId}`);
   const [projectMemory,setProjectMemory]=useState(false);
   const [clearing,setClearing]=useState(false);
+  const [historyOpen,setHistoryOpen]=useState(page !== "home");
   const key = ["copilot", session?.userId, projectId];
   const ask = useMutation({
     mutationFn: (id: string) => copilot.ask(projectId, { request_id: id, question: question.trim(), page, analysis_id: analysisId, node_id: nodeId, use_history:memory !== "off", use_project_memory:projectMemory }),
@@ -46,16 +47,37 @@ export function Copilot({ projectId, page, analysisId, nodeId, suggestions = [] 
   const history = useQuery({ queryKey: key, queryFn: async ({ signal }) => mergeCopilotHistory(await copilot.history(projectId, signal),client.getQueryData<CopilotTurn[]>(key)),
     refetchInterval: q => ask.isPending || q.state.data?.some(t => t.status === "pending") ? 3000 : false });
   const streamedTurnId=history.data?.filter(turn => turn.status === "pending").at(-1)?.id;
-  return <section className="space-y-3" aria-label="BuildSphere Copilot">
-    <div className="flex flex-wrap items-center justify-between gap-2">
+  return <section className="bs-copilot" aria-label="BuildSphere Copilot">
+    <form className="bs-composer" onSubmit={e => {
+      e.preventDefault();
+      if (!question.trim() || ask.isPending) return;
+      const id = requestId ?? crypto.randomUUID();
+      setRequestId(id);
+      setHistoryOpen(true);
+      ask.mutate(id);
+    }}>
+      <Textarea aria-label="Question for project Copilot" className="border-0 bg-transparent text-base" rows={3} value={question} maxLength={2400} disabled={ask.isPending}
+        onKeyDown={e => {if(e.key === "Enter" && (e.metaKey || e.ctrlKey) && !e.nativeEvent.isComposing) {e.preventDefault();e.currentTarget.form?.requestSubmit();}}}
+        placeholder={nodeId ? "What does this component do?" : "Ask a question about this project…"}
+        onChange={e => { setRequestId(null); setQuestion(e.target.value); }} />
+      <div className="flex items-center justify-between gap-2">
+        <span className="flex items-center gap-2 text-xs text-muted"><MessageSquare className="size-4" aria-hidden />Project Copilot <span className="hidden sm:inline">· {question.length}/2400</span></span>
+        <Button type="submit" variant="primary" disabled={!question.trim() || ask.isPending}>{ask.isPending ? "Asking…" : "Ask Copilot"}<ArrowUpRight className="size-4" aria-hidden /></Button>
+      </div>
+      <p className="mt-3 flex items-center gap-1.5 border-t border-border pt-3 text-xs text-muted"><ShieldCheck className="size-3.5" aria-hidden/>Grounded in project evidence. Actions require your confirmation.</p>
+    </form>
+    <div className="bs-copilot-preferences flex flex-wrap items-center justify-between gap-2">
       <Checkbox label="Include recent conversation" checked={memory !== "off"} disabled={ask.isPending} onChange={e => {setMemory(e.target.checked ? "recent" : "off");setRequestId(null);}}/>
       <Checkbox label="Include shared project decisions" checked={projectMemory} disabled={ask.isPending} onChange={e => {setProjectMemory(e.target.checked);setRequestId(null);}}/>
       {Boolean(history.data?.length) && <Button size="sm" variant="ghost" disabled={ask.isPending || history.data?.some(t => t.status === "pending")} onClick={() => setClearing(true)}>Clear conversation</Button>}
     </div>
-    {suggestions.length > 0 && <div className="flex flex-wrap gap-2">{suggestions.map(text =>
-      <Button key={text} size="sm" className="h-auto min-h-9 justify-start whitespace-normal py-2 text-left" disabled={ask.isPending} onClick={() => {setQuestion(text); setRequestId(null);}}>{text}</Button>)}</div>}
+    {suggestions.length > 0 && <div className="bs-copilot-suggestions flex flex-wrap gap-2">{suggestions.map(text =>
+      <Button key={text} size="sm" className="h-auto min-h-9 justify-start whitespace-normal py-2 text-left" disabled={ask.isPending} onClick={e => {setQuestion(text); setRequestId(null);e.currentTarget.closest("section")?.querySelector("textarea")?.focus();}}>{text}</Button>)}</div>}
+    <details className="bs-conversation" open={historyOpen || Boolean(history.data?.some(t=>t.status === "pending"))} onToggle={e => setHistoryOpen(e.currentTarget.open)}>
+      <summary>Conversation history <span className="text-muted">{history.data?.length ?? 0} saved turns</span></summary>
     <QueryState query={history}>{turns => <div className="max-h-[45vh] space-y-4 overflow-auto" aria-live="polite">
-      {turns.map(turn => <article key={turn.id} className="border-l-2 border-border pl-3">
+      {turns.length === 0 && <p className="py-4 text-sm text-muted">Your project conversations will appear here. Ask a question to begin.</p>}
+      {turns.map(turn => <article key={turn.id} className="rounded-xl border border-border bg-surface p-4">
         <p className="text-sm font-semibold">{turn.question}</p>
         {turn.status === "pending" && (turn.id === streamedTurnId ? <PendingResponse key={turn.id} projectId={projectId} turnId={turn.id} userId={session?.userId}/> : <p className="mt-1 text-xs text-muted">This response is still running. Progress refreshes in the background.</p>)}
         {turn.answer ? <div className="mt-2 space-y-3 break-words text-sm [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:pl-5 [&_pre]:overflow-auto [&_pre]:rounded-lg [&_pre]:bg-code [&_pre]:p-3 [&_code]:font-mono [&_h1]:text-lg [&_h2]:font-semibold [&_h3]:font-semibold">
@@ -73,21 +95,8 @@ export function Copilot({ projectId, page, analysisId, nodeId, suggestions = [] 
         {turn.status === "complete" && turn.context.analysis_id && <ReviewAction projectId={projectId} projectName={turn.context.project} analysisId={turn.context.analysis_id}/>}
       </article>)}
     </div>}</QueryState>
-    <form className="rounded-xl border border-border-strong bg-surface p-3 shadow-sm" onSubmit={e => {
-      e.preventDefault();
-      if (!question.trim() || ask.isPending) return;
-      const id = requestId ?? crypto.randomUUID();
-      setRequestId(id);
-      ask.mutate(id);
-    }}>
-      <Textarea aria-label="Question for project Copilot" className="border-0 bg-transparent text-base" rows={3} value={question} maxLength={2400} disabled={ask.isPending}
-        placeholder={nodeId ? "What does this component do?" : "Ask a question about this project…"}
-        onChange={e => { setRequestId(null); setQuestion(e.target.value); }} />
-      <div className="flex items-center justify-between gap-2">
-        <span className="flex items-center gap-2 text-xs text-muted"><MessageSquare className="size-4" aria-hidden />Project Copilot</span>
-        <Button type="submit" variant="primary" disabled={!question.trim() || ask.isPending}>{ask.isPending ? "Asking…" : "Ask Copilot"}<ArrowUpRight className="size-4" aria-hidden /></Button>
-      </div>
-    </form>
+    </details>
+
     {ask.error && <Notice tone="warning" title="Copilot could not answer">{ask.error.message}</Notice>}
     {cancel.error && <Notice tone="warning" title="Cancellation failed">{cancel.error.message}</Notice>}
     <ConfirmDialog open={clearing} onClose={() => setClearing(false)} title="Clear your project conversation?" confirmLabel="Clear conversation" tone="danger" onConfirm={async () => {await copilot.clear(projectId);setRequestId(null);await client.invalidateQueries({queryKey:key});}}>

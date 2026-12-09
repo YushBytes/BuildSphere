@@ -48,7 +48,7 @@ export function AppShell({ children }: { children: ReactNode }) {
     );
   }
   return (
-    <div className="flex min-h-screen flex-col bg-bg">
+    <div className="bs-app flex min-h-screen flex-col bg-bg">
       <DevIdentityBanner />
       <div className="flex flex-1">
         <Sidebar
@@ -106,8 +106,8 @@ function NavLink({ item, href, active, collapsed, disabled }: { item: NavItem; h
     </>
   );
   const cls = cn(
-    "group flex h-9 min-h-[44px] md:min-h-0 items-center gap-2.5 rounded-md px-2.5 text-[13px] transition-colors",
-    active ? "bg-accent-bg text-fg shadow-[inset_2px_0_0_var(--accent)]" : "text-muted hover:bg-surface-2 hover:text-fg",
+    "bs-nav-item group flex h-10 min-h-[44px] md:min-h-0 items-center gap-2.5 rounded-md px-2.5 text-[13px] transition-colors",
+    active ? "bs-nav-active bg-accent-bg text-fg" : "text-muted hover:bg-surface-2 hover:text-fg",
     collapsed && "md:justify-center md:px-0",
   );
   if (disabled || !href) {
@@ -137,18 +137,19 @@ function Sidebar({ collapsed, mobileOpen, onCloseMobile, onToggle }: { collapsed
       {mobileOpen && <div className="fixed inset-0 z-30 bg-black/60 md:hidden" onClick={onCloseMobile} aria-hidden />}
       <aside
         id="primary-navigation"
+        data-shell="sidebar"
         aria-label="Primary"
         className={cn(
-          "fixed inset-y-0 left-0 z-40 flex w-[268px] flex-col border-r border-border bg-surface transition-[width,transform] md:sticky md:top-0 md:h-screen md:translate-x-0",
+          "fixed inset-y-0 left-0 z-40 flex w-[244px] flex-col border-r border-border bg-surface-2 transition-[width,transform] md:sticky md:top-0 md:h-screen md:translate-x-0",
           mobileOpen ? "visible translate-x-0" : "invisible -translate-x-full md:visible",
-          collapsed ? "md:w-[68px]" : "md:w-[268px]",
+          collapsed ? "md:w-[68px]" : "md:w-[244px]",
         )}
       >
         <div className={cn("flex h-[60px] items-center gap-2.5 border-b border-border px-4", collapsed && "md:justify-center md:px-0")}>
           <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-accent text-accent-contrast shadow-sm"><Hexagon className="size-[18px]" aria-hidden strokeWidth={2.2} /></span>
           <span className={cn("min-w-0", collapsed && "md:sr-only")}>
-            <span className="block text-[13px] font-semibold tracking-tight text-fg">BuildSphere</span>
-            <span className="block text-[10px] font-medium uppercase tracking-[0.13em] text-subtle">Engineering platform</span>
+            <span className="block text-[16px] font-semibold tracking-[-0.04em] text-fg">BuildSphere</span>
+            <span className="block text-[11px] font-normal tracking-normal text-subtle">Engineering workspace</span>
           </span>
           <button type="button" className="ml-auto rounded p-1 text-muted hover:text-fg md:hidden" onClick={onCloseMobile} aria-label="Close navigation">
             <X className="size-4" aria-hidden />
@@ -163,7 +164,7 @@ function Sidebar({ collapsed, mobileOpen, onCloseMobile, onToggle }: { collapsed
           </label>
           {[...new Set(GLOBAL_NAV.map((item) => item.group))].map((group) => (
             <section key={group} aria-label={group}>
-              <p className={cn("mb-1.5 px-2.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-subtle", collapsed && "md:sr-only")}>{group}</p>
+              <p className={cn("mb-1.5 px-2.5 text-[11px] font-medium tracking-[0.04em] text-subtle", collapsed && "md:sr-only")}>{group}</p>
               <ul className="space-y-0.5">
                 {GLOBAL_NAV.filter((item) => item.group === group).map((item) => (
                   <li key={item.label}><NavLink item={item} href={item.href ?? null} collapsed={collapsed} active={isGlobalActive(item.href ?? "", pathname)} /></li>
@@ -172,11 +173,11 @@ function Sidebar({ collapsed, mobileOpen, onCloseMobile, onToggle }: { collapsed
             </section>
           ))}
           <section aria-label="Project tools" className="border-t border-border pt-4">
-            <p className={cn("mb-1 truncate px-2.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-subtle", collapsed && "md:sr-only")}>
+            <p className={cn("mb-1 truncate px-2.5 text-[11px] font-medium tracking-[0.04em] text-subtle", collapsed && "md:sr-only")}>
               {projectId ? (project.data?.name ?? `Project ${shortId(projectId)}`) : "Project tools"}
             </p>
             {[...new Set(tools.map((item) => item.group))].map((group) => <div key={group} className="mb-3 last:mb-0">
-              <p className={cn("mb-1 px-2.5 text-[10px] font-medium uppercase tracking-[0.12em] text-subtle", collapsed && "md:sr-only")}>{group}</p>
+              <p className={cn("mb-1 px-2.5 text-[11px] font-medium tracking-[0.04em] text-subtle", collapsed && "md:sr-only")}>{group}</p>
               <ul className="space-y-0.5">
               {tools.filter((item) => item.group === group).map((item) => {
                 const href = projectId ? `/projects/${projectId}/${item.projectPath}` : null;

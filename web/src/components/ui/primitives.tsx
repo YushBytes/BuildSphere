@@ -69,7 +69,7 @@ export function Button({ variant = "secondary", size = "md", className, children
       {...props}
       className={cn(
         "inline-flex min-h-[44px] sm:min-h-0 items-center justify-center gap-1.5 rounded-lg border transition-[background-color,border-color,color,box-shadow,transform] disabled:cursor-not-allowed disabled:opacity-50",
-        size === "sm" ? "h-8 px-2.5 text-xs" : "h-9 px-3.5 text-[13px]",
+        size === "sm" ? "h-8 px-2.5 text-xs" : "h-10 px-4 text-[13px]",
         VARIANT[variant],
         className,
       )}

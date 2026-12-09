@@ -31,7 +31,7 @@ function Onboarding() {
   const loginProblem = reason === "login_failed" ? "Sign-in did not complete. Try again." :
     reason === "not_permitted" ? "Your account is not permitted to use BuildSphere yet. Ask an administrator to link it." :
     reason === "login_unavailable" ? "Sign-in is temporarily unavailable." : null;
-  const { session, loading, selectUser } = useSession();
+  const { session, loading, selectUser, clearUser } = useSession();
   const router = useRouter();
   const [email, setEmail] = useState("");
   const [name, setName] = useState("");
@@ -55,10 +55,16 @@ function Onboarding() {
   return (
     <div className="min-h-screen">
       <DevIdentityBanner />
-      <main id="main" className="mx-auto max-w-xl px-4 py-12">
+      <div className="bs-entry">
+      <aside className="bs-entry-story">
+        <div className="flex items-center gap-3 text-lg font-semibold tracking-tight"><Hexagon className="size-7 text-accent" aria-hidden/>BuildSphere</div>
+        <div data-enter><h2>Know your code.<br/>Decide what comes next.</h2><p>Bring your repository, explore its architecture and move from an idea to reviewed engineering work.</p></div>
+        <p>Source, decisions and verification in one workspace.</p>
+      </aside>
+      <main id="main" className="bs-entry-main">
         <div className="mb-6 flex items-center gap-2">
           <Hexagon className="size-6 text-accent" aria-hidden />
-          <h1 className="text-xl font-semibold tracking-tight">BuildSphere</h1>
+          <h1 className="text-2xl font-medium tracking-tight">Open your workspace</h1>
         </div>
         <p className="mb-6 text-[13px] text-muted">
           An engineering platform that turns ideas and repositories into verified, approved and delivered software, with every
@@ -101,6 +107,7 @@ function Onboarding() {
               This choice only tells the API which user you are acting as. It is not authentication: it is unverified and intended for
               local development.
             </Notice>
+            {identityRejected && <div className="rounded-xl border border-border bg-surface p-4"><p className="mb-3 text-sm text-muted">An identity from an earlier local session may belong to a different database. Reset it to use this server&apos;s configured local identity, if available.</p><Button disabled={busy} onClick={()=>void run(async()=>{await clearUser();await platform.me();})}>Reset local identity and continue</Button></div>}
             <Panel title="Create a user">
               <form
                 className="space-y-3"
@@ -142,6 +149,7 @@ function Onboarding() {
           </div>
         )}
       </main>
+      </div>
     </div>
   );
 }

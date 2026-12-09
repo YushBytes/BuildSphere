@@ -172,6 +172,39 @@ test("product tour explains supported actions and remembers completion",async ({
   await expect(page.getByRole("button",{name:"Revisit product tour",exact:true})).toBeVisible();
 });
 
+test("home keeps saved conversation behind a disclosure and submits suggested questions once",async ({page}) => {
+  let turns=[{id:"previous-turn",question:"An earlier private question.",answer:"An earlier answer.",status:"complete",provider:"recording",context:{project:"Gym Booking",page:"home"},created_at:"2026-12-09T00:00:00Z"}];
+  const posted=await api(page,{...base(),
+    [`GET ${v1}/copilot/turns`]:()=>({body:turns}),
+    [`POST ${v1}/copilot/turns`]:(body:unknown)=>{const input=body as {question:string};const turn={...turns[0]!,id:"new-turn",question:input.question,answer:"A source-grounded response."};turns=[...turns,turn];return {body:turn};},
+  });
+  await page.goto("/");
+  await expect(page.getByText("An earlier private question.",{exact:true})).not.toBeVisible();
+  await page.getByRole("button",{name:"Where should I start reading the code?",exact:true}).click();
+  const prompt=page.getByRole("textbox",{name:"Question for project Copilot",exact:true});
+  await expect(prompt).toBeFocused();
+  await expect(prompt).toHaveValue("Where should I start reading the code?");
+  await prompt.press("Control+Enter");
+  await expect(page.getByText("A source-grounded response.",{exact:true})).toBeVisible();
+  expect(posted).toHaveLength(1);
+  expect(posted[0]?.body).toMatchObject({question:"Where should I start reading the code?",page:"home",use_project_memory:false});
+  await expectAccessible(page);
+});
+
+test("home evidence uses real analysis counts and handles an unanalysed project",async ({page})=>{
+  let ready=true;
+  await api(page,{...base(),[`GET ${v1}/repository/analyses`]:()=>({body:ready ? fx("repo_analyses") : {items:[]}})});
+  await page.goto("/");
+  const evidence=page.locator(".bs-evidence");
+  await expect(evidence.getByText("88",{exact:true})).toBeVisible();
+  await expect(evidence.getByRole("link",{name:"Open Project X-Ray",exact:true})).toHaveAttribute("href",new RegExp(fx("repo_analyses").items[0].id));
+  ready=false;
+  await page.reload();
+  await expect(evidence.getByRole("link",{name:"Import your source",exact:true})).toHaveAttribute("href",`/projects/${P}/repository`);
+  await expect(evidence.getByText("88",{exact:true})).not.toBeVisible();
+  await expectAccessible(page);
+});
+
 test("personal Copilot memory can be excluded and cleared with confirmation",async ({page}) => {
   let turns=[{id:"saved-turn",question:"A private project question.",answer:"A saved answer.",status:"complete",provider:"recording",context:{project:"Gym Booking",page:"home"},created_at:"2026-12-09T00:00:00Z"}];
   const posted=await api(page,{
@@ -183,6 +216,7 @@ test("personal Copilot memory can be excluded and cleared with confirmation",asy
   await page.getByRole("checkbox",{name:"Include recent conversation",exact:true}).uncheck();
   await page.reload();
   await expect(page.getByRole("checkbox",{name:"Include recent conversation",exact:true})).not.toBeChecked();
+  await page.getByText(/^Conversation history/).click();
   await expect(page.getByText("A private project question.",{exact:true})).toBeVisible();
   await page.getByRole("button",{name:"Clear conversation",exact:true}).click();
   const confirmation=page.getByRole("dialog",{name:"Clear your project conversation?",exact:true});
@@ -228,6 +262,7 @@ test("Copilot contextual review action waits for explicit scope confirmation",as
     [`POST ${v1}/review-runs`]:run,
   });
   await page.goto("/");
+  await page.getByText(/^Conversation history/).click();
   await page.getByRole("button",{name:"Review this analysis",exact:true}).click();
   const confirmation=page.getByRole("dialog",{name:"Start an evidence review?",exact:true});
   await expect(confirmation.getByRole("link",{name:"Inspect the exact analysis"})).toHaveAttribute("href",new RegExp(analysis.id));
