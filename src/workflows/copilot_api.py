@@ -5,7 +5,7 @@ from uuid import UUID
 
 from fastapi import APIRouter, Depends, HTTPException, Response
 from pydantic import BaseModel, ConfigDict, Field, field_validator
-from sqlalchemy import select, update
+from sqlalchemy import delete, select, update
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
@@ -36,6 +36,7 @@ class Question(BaseModel):
     page: str = Field(default="overview", pattern=r"^[a-z-]{1,40}$")
     analysis_id: UUID | None = None
     node_id: str | None = Field(default=None, max_length=40)
+    use_history: bool = True
 
 
 class Turn(BaseModel):
@@ -47,6 +48,7 @@ class Turn(BaseModel):
     provider: str
     context: dict
     created_at: datetime
+    failure_code: str | None = None
 
     @field_validator("created_at")
     @classmethod
@@ -70,7 +72,39 @@ def history(
     db: Session = Depends(get_db),
 ):
     response.headers["Cache-Control"] = "private, no-store"
-    return list(reversed(db.scalars(_history(project, user).limit(30)).all()))
+    turns = list(reversed(db.scalars(_history(project, user).limit(30)).all()))
+    keys = [f"copilot:{turn.id}" for turn in turns if turn.status == "failed"]
+    failures = (
+        {
+            run.idempotency_key: run.error_code
+            for run in db.scalars(
+                select(WorkflowRun).where(WorkflowRun.project_id == project.id, WorkflowRun.idempotency_key.in_(keys))
+            )
+        }
+        if keys
+        else {}
+    )
+    return [
+        Turn.model_validate(turn).model_copy(update={"failure_code": failures.get(f"copilot:{turn.id}")})
+        for turn in turns
+    ]
+
+
+@router.delete("/turns", status_code=204)
+def clear_history(
+    project: Project = Depends(get_authorized_project),
+    user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    if db.scalar(_history(project, user).where(CopilotTurn.status == "pending").limit(1)) is not None:
+        raise HTTPException(409, "Cancel or finish pending responses before clearing this conversation.")
+    db.execute(
+        delete(CopilotTurn).where(
+            CopilotTurn.project_id == project.id, CopilotTurn.user_id == user.id, CopilotTurn.status != "pending"
+        )
+    )
+    db.commit()
+    return Response(status_code=204)
 
 
 @router.post("/turns/{turn_id}/cancel", response_model=Turn)
@@ -108,8 +142,13 @@ def ask(
     db: Session = Depends(get_db),
     registry: Registry = Depends(get_registry),
 ):
-    context = {"project": redact(project.name), "status": project.status.value, "page": payload.page}
-    request_context_keys = ("page", "node_id") + (("analysis_id",) if payload.analysis_id else ())
+    context = {
+        "project": redact(project.name),
+        "status": project.status.value,
+        "page": payload.page,
+        "history_mode": "recent" if payload.use_history else "off",
+    }
+    request_context_keys = ("page", "node_id", "history_mode") + (("analysis_id",) if payload.analysis_id else ())
     source = None
     if payload.analysis_id:
         analysis = db.get(ProjectAnalysis, str(payload.analysis_id))
@@ -157,10 +196,22 @@ def ask(
             saved.project_id != project.id
             or saved.user_id != user.id
             or saved.question != question
-            or any(saved.context.get(key) != context.get(key) for key in request_context_keys)
+            or any(
+                saved.context.get(key, "recent" if key == "history_mode" else None) != context.get(key)
+                for key in request_context_keys
+            )
         ):
             raise HTTPException(409, "Request identifier is unavailable.")
         return saved
+    if (
+        db.scalar(
+            select(WorkflowRun.id).where(
+                WorkflowRun.project_id == project.id, WorkflowRun.idempotency_key == f"copilot:{payload.request_id}"
+            )
+        )
+        is not None
+    ):
+        raise HTTPException(409, "This request identifier was already used. Submit a new request.")
     settings = get_settings()
     if settings.llm_provider != "gemini" or not settings.gemini_api_key:
         raise HTTPException(503, "Configure a live AI provider to ask Copilot.")
@@ -191,7 +242,10 @@ def ask(
         if (
             saved is None
             or saved.question != question
-            or any(saved.context.get(key) != context.get(key) for key in request_context_keys)
+            or any(
+                saved.context.get(key, "recent" if key == "history_mode" else None) != context.get(key)
+                for key in request_context_keys
+            )
         ):
             raise HTTPException(409, "Request identifier is unavailable.") from None
         return saved

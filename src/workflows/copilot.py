@@ -81,17 +81,21 @@ class CopilotHandler:
                 source["lines"] = [line[:500] for line in source["lines"][:80]]
             except SourceUnavailable:
                 source = None
-        previous = ctx.db.scalars(
-            select(CopilotTurn)
-            .where(
-                CopilotTurn.project_id == project.id,
-                CopilotTurn.user_id == user.id,
-                CopilotTurn.status == "complete",
-                CopilotTurn.created_at <= turn.created_at,
-            )
-            .order_by(CopilotTurn.created_at.desc(), CopilotTurn.id.desc())
-            .limit(4)
-        ).all()
+        previous = (
+            ctx.db.scalars(
+                select(CopilotTurn)
+                .where(
+                    CopilotTurn.project_id == project.id,
+                    CopilotTurn.user_id == user.id,
+                    CopilotTurn.status == "complete",
+                    CopilotTurn.created_at <= turn.created_at,
+                )
+                .order_by(CopilotTurn.created_at.desc(), CopilotTurn.id.desc())
+                .limit(4)
+            ).all()
+            if context.get("history_mode", "recent") != "off"
+            else []
+        )
         evidence: dict[str, Any] = {
             "context": context,
             "source_excerpt": source,

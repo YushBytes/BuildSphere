@@ -9,9 +9,10 @@ import type * as T from "./types";
 const v1 = (projectId: string) => `v1/projects/${projectId}`;
 
 export const copilot = {
+  clear: (p:string) => request<void>(`${v1(p)}/copilot/turns`,{method:"DELETE"}),
   cancel: (p: string, id: string) => request<T.CopilotTurn>(`${v1(p)}/copilot/turns/${id}/cancel`, {method:"POST"}),
   history: (p: string, signal?: AbortSignal) => request<T.CopilotTurn[]>(`${v1(p)}/copilot/turns`, { signal }),
-  ask: (p: string, body: { request_id: string; question: string; page: string; analysis_id?: string; node_id?: string }) =>
+  ask: (p: string, body: { request_id: string; question: string; page: string; analysis_id?: string; node_id?: string; use_history?:boolean }) =>
     request<T.CopilotTurn>(`${v1(p)}/copilot/turns`, { method: "POST", body }),
 };
 
@@ -47,6 +48,8 @@ export const platform = {
 };
 
 export const runs = {
+  startReview: (projectId: string, body: {analysis_id:string;checks:string[]}, requestId:string) =>
+    request<T.Run>(`${v1(projectId)}/review-runs`, {method:"POST",body,headers:{"Idempotency-Key":requestId}}),
   list: (projectId: string, params: { status?: string; limit?: number; offset?: number } = {}, signal?: AbortSignal) =>
     request<Page<T.Run>>(`${v1(projectId)}/runs${query(params)}`, { signal }),
   get: (projectId: string, runId: string, signal?: AbortSignal) => request<T.RunDetail>(`${v1(projectId)}/runs/${runId}`, { signal }),

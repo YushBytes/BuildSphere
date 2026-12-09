@@ -9,3 +9,5 @@
 | 2f1de693a0f1b6c3273a0d14ab0f569b86a01ba1 | [48108648847](https://github.com/YushBytes/BuildSphere/actions/runs/48108648847) | CI VERIFIED. All seven jobs passed on this exact SHA. |
 
 0b3a901a647bff3b968db6ffd8624b1d3a728df3: run 48118184941 completed with six jobs passing and the Python job failing four new Copilot tests on an unconfigured process-global registry. An explicit per-test registry fixture addresses the isolation issue. Ordered local regression passed 17 tests. Full CI verification remains required on the fix commit.
+
+386de654bb2f51d17f947fdd9ec5ea2dd2ee32ce: run 48232389116 passed the complete Python suite, frontend, operations, Docker integration and cross-system security. The real-runtime job passed on its unchanged same-SHA retry. Lint failed only the formatter on tests/boom/test_engine_api.py; corrected locally. Overall status remains failure until that fix is pushed and all jobs pass on its exact SHA.

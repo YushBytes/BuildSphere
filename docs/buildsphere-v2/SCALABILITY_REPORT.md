@@ -27,3 +27,7 @@ The existing performance harness was extended with a repository-size argument. D
 Each archive also contains two support files. All three runs held the budget limit at 50 grants from 80 concurrent reservations. Read and write workloads had zero errors. P99 is omitted because each workload has fewer than 200 samples.
 
 The results are synthetic, in-process ASGI measurements. They exclude a network hop, browser rendering and live AI. Reports include the workload and cache behavior in [small](performance-small.json), [medium](performance-medium.json) and [large](performance-large.json).
+
+## Real tracked-source review
+
+A bounded archive of actual tracked source at 0b3a901 imported 476 files (3,472,648 bytes). The completed static analysis recorded 3,718 nodes and 7,467 relationships. An unintercepted desktop browser exercised city, network, architecture, flow and impact modes, source exploration and learning in 8.058 seconds total with no page errors. This is an acceptance smoke duration, not an FPS, latency percentile or GPU-capacity benchmark. See REAL_REPOSITORY_VERIFICATION.json and real-source screenshots.

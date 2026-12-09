@@ -1,0 +1,107 @@
+{
+  "id": "883aaee3-e2d0-460a-b1d6-b3901b501f7d",
+  "key": "report",
+  "task_type": "review.report",
+  "task_version": 1,
+  "status": "succeeded",
+  "attempt_count": 1,
+  "max_attempts": 1,
+  "error_code": null,
+  "error_message": null,
+  "next_attempt_at": null,
+  "deadline_at": "2026-12-09T05:41:06.267066",
+  "lease_owner": null,
+  "lease_expires_at": null,
+  "started_at": "2026-12-09T05:11:06.292548",
+  "completed_at": "2026-12-09T05:11:06.33012",
+  "input": {},
+  "result": {
+    "artifact_id": "98e95aa1-5c05-47de-a917-01c319dce91f",
+    "artifact_sha256": "d8d9f554167881ce38b8b2a3a3faebbec061e3f6449778d0558e244c9424da4f",
+    "report": {
+      "schema": "buildsphere.project-review/1",
+      "project_id": "1ff75b2d-d4ae-474e-a313-d69923e33ed9",
+      "analysis_id": "fe02db2d-a7c6-426e-bd03-74e664ff0808",
+      "snapshot_id": "0457aeb5-2caf-4644-8a0d-a4a1800db5c6",
+      "manifest_sha256": "590ed663a5ef8ba3989d7a6b360821b249f07ee4c4e9a325106fcd6aba6307c5",
+      "analyzer_version": "pi-1.0",
+      "selected_checks": [
+        "inventory",
+        "structure"
+      ],
+      "evidence": {
+        "inventory": {
+          "snapshot_id": "0457aeb5-2caf-4644-8a0d-a4a1800db5c6",
+          "manifest_sha256": "590ed663a5ef8ba3989d7a6b360821b249f07ee4c4e9a325106fcd6aba6307c5",
+          "files": 476,
+          "bytes": 3472648,
+          "languages": {
+            "css": 1,
+            "json": 128,
+            "markdown": 1,
+            "python": 252,
+            "toml": 1,
+            "typescript": 93
+          },
+          "skipped": {}
+        },
+        "structure": {
+          "nodes_by_kind": {
+            "class": 585,
+            "component": 15,
+            "dependency": 16,
+            "directory": 90,
+            "endpoint": 227,
+            "file": 476,
+            "function": 1979,
+            "module": 251,
+            "repository": 1,
+            "table": 78
+          },
+          "edges_by_kind": {
+            "CALLS": 2240,
+            "CONTAINS": 3396,
+            "DEPENDS_ON": 75,
+            "EXPOSES": 227,
+            "IMPLEMENTS": 556,
+            "IMPORTS": 849,
+            "REFERENCES": 118,
+            "RELATED_TO": 6
+          },
+          "basis": "static extraction"
+        }
+      },
+      "limitations": [
+        "Static analysis only. Repository code was not executed.",
+        "No AI judgement, quality gate approval or deployment readiness is implied.",
+        "Risk examples are capped at 25. Aggregate counts cover the selected analysis."
+      ]
+    }
+  },
+  "depends_on": [
+    {
+      "task": "risks",
+      "condition": "completed"
+    },
+    {
+      "task": "inventory",
+      "condition": "completed"
+    },
+    {
+      "task": "structure",
+      "condition": "completed"
+    }
+  ],
+  "attempts": [
+    {
+      "attempt_number": 1,
+      "fencing_token": 1,
+      "worker_id": "v2-local-review",
+      "status": "succeeded",
+      "error_code": null,
+      "error_message": null,
+      "started_at": "2026-12-09T05:11:06.281007",
+      "finished_at": "2026-12-09T05:11:06.33012"
+    }
+  ]
+}

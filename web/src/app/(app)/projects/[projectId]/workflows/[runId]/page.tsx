@@ -13,7 +13,7 @@ import { ConfirmDialog } from "@/components/ui/dialog";
 import { PageHeader } from "@/components/ui/page";
 import { Badge, Button, Hash, KeyValue, Notice, Panel, StatusBadge } from "@/components/ui/primitives";
 import { QueryState } from "@/components/ui/states";
-import { runs } from "@/lib/api/endpoints";
+import { artifacts, runs } from "@/lib/api/endpoints";
 import type { TaskSummary } from "@/lib/api/types";
 import { type RunEvent, subscribeRunEvents } from "@/lib/api/sse";
 import { formatDateTime, formatDuration, relativeTime } from "@/lib/format";
@@ -57,6 +57,8 @@ export default function RunDetailPage() {
 
   const taskDetail = useQuery({ queryKey: ["task", projectId, runId, task?.id, run.data?.tasks.find(t => t.id === task?.id)?.status], queryFn: ({ signal }) => runs.task(projectId, runId, task?.id as string, signal), enabled: Boolean(task),
     refetchInterval: () => run.data && !TERMINAL_RUN.has(run.data.status) ? 3000 : false });
+  const reportTask=run.data?.workflow_type === "project_review" ? run.data.tasks.find(t => t.key === "report" && t.status === "succeeded") : undefined;
+  const review=useQuery({queryKey:["review-report",projectId,runId,reportTask?.id],enabled:Boolean(reportTask),queryFn:({signal}) => runs.task(projectId,runId,reportTask!.id,signal)});
 
   return (
     <QueryState query={run}>
@@ -86,6 +88,20 @@ export default function RunDetailPage() {
             {r.cancel_requested_at && !terminal && <Notice tone="warning" title="Cancellation requested">Running tasks stop cooperatively at their next checkpoint.</Notice>}
             {waiting.length > 0 && <Notice tone="warning" title="Suspended for approval">{waiting.map((t) => t.key).join(", ")} {waiting.length === 1 ? "is" : "are"} waiting for a person; no worker is held while waiting.</Notice>}
             {r.error_code && <Notice tone="danger" title={r.error_code}>{r.error_message}</Notice>}
+            {reportTask && <Panel title="Review report" description="Deterministic evidence for the exact analysis and selected checks">
+              <QueryState query={review}>{data => {
+                const report=data.result?.report;
+                if(!report || typeof report !== "object" || Array.isArray(report)) return <Notice tone="warning">The report result is unavailable. Inspect the task evidence below.</Notice>;
+                const document=report as Record<string,unknown>;
+                const evidence=document.evidence && typeof document.evidence === "object" ? document.evidence as Record<string,unknown> : {};
+                return <div className="space-y-3">
+                  <p className="text-sm">Analysis <span className="font-mono">{String(document.analysis_id)}</span> · snapshot <span className="font-mono">{String(document.snapshot_id)}</span></p>
+                  <div className="grid gap-3 lg:grid-cols-3">{Object.entries(evidence).map(([name,result]) => <div key={name} className="min-w-0 space-y-2"><h3 className="text-sm font-semibold">{name}</h3><JsonView value={result} label={`${name} review evidence`}/></div>)}</div>
+                  {Array.isArray(document.limitations) && <ul className="space-y-1 text-xs text-muted">{document.limitations.map((line,i) => <li key={i}>{String(line)}</li>)}</ul>}
+                  {typeof data.result?.artifact_id === "string" && <a className="inline-block text-sm text-accent underline" href={artifacts.contentUrl(projectId,data.result.artifact_id)} download="project-review.json">Download verified report</a>}
+                </div>;
+              }}</QueryState>
+            </Panel>}
             <Panel title="Execution flow" description="Task dependencies and current status from the workflow runtime">
               <WorkflowFlow key={runId} run={r} onSelect={setTask} />
             </Panel>

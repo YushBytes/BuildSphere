@@ -50,3 +50,14 @@ Static inventory of baseline page entry points and their direct typed client cal
 | `/readiness` | See child components and shared hooks |
 | `/settings` | `delivery.capabilities`, `delivery.policies`, `delivery.repositories`, `platform.budgets`, `platform.createOrganization`, `platform.me`, `platform.members`, `platform.organizationUsage`, `platform.putBudget`, `quality.capabilities` |
 | `/onboarding` | `platform.createUser`, `platform.me` |
+
+## Review composition and presentation
+
+| User interaction | API / storage | Evidence |
+| --- | --- | --- |
+| Choose review checks | Browser preference scoped to user/project | Desktop/mobile persistence check |
+| Start review | POST review-runs with exact analysis, checks and idempotency key | Actual worker run and authorization tests |
+| Inspect/download report | Run/task APIs and verified artifact content | Real captured review fixtures and browser acceptance |
+| Present project | Loaded immutable graph, source/X-Ray links | Desktop/mobile modal, navigation and export checks |
+
+The review builder composes supported read-only checks. Arbitrary code, custom task types and deployment actions are not accepted.

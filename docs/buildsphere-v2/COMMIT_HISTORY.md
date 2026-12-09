@@ -12,3 +12,5 @@
 | 2f1de69 | WebGL, learning, onboarding and cancellation | Pushed and CI VERIFIED on the exact SHA. |
 
 0b3a901: durable metered Copilot, typed read-only evidence search, source editor, project journey, honest partial totals, accessibility and scalability measurements. Next milestone adds scoped agent submission and recorded dependency visualization, plus the Copilot CI fixture isolation fix.
+
+386de65: scoped agent requests and actual dependency maps. Next milestone adds repository presentation, bounded durable review composition, personal conversation controls and real provider/repository verification evidence.

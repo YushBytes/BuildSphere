@@ -224,3 +224,13 @@ Generated from the development FastAPI application. All new project routes retai
 | POST | `/v1/projects/{project_id}/secrets/{secret_id}/rotate` | SecretRotate | 200 unspecified |
 | GET | `/v1/projects/{project_id}/usage` | — | 200 ProjectUsage |
 | GET | `/v1/secrets/provider` | — | 200 object |
+
+## Bounded review composition
+
+| Method | Path | Request body | Successful response |
+| --- | --- | --- | --- |
+| POST | `/v1/projects/{project_id}/review-runs` | ReviewInput | 202 RunRead (200 on idempotent replay) |
+
+The worker re-authorizes the initiating person and binds the report to a completed project analysis. Only inventory, structure and static-risk checks are accepted. Selected checks, task states and report artifacts persist through the existing workflow engine.
+
+Copilot submission also accepts use_history (default true). DELETE /v1/projects/{project_id}/copilot/turns removes only the initiating person's settled turns and refuses pending responses. Reusing an erased turn ID is rejected against the retained workflow idempotency record. History exposes safe failure codes through one batched run lookup.

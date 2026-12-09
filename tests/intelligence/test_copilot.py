@@ -1,5 +1,6 @@
 """Exercise the HTTP, database and budget paths with an isolated recording provider."""
 
+import json
 from uuid import uuid4
 
 import pytest
@@ -8,7 +9,7 @@ from sqlalchemy import select
 import api
 from src.boom.engine.models import WorkflowRun
 from src.intelligence import service
-from src.llm import LLMClient
+from src.llm import LLMClient, LLMResponse
 from src.platform.database import get_session_factory
 from src.platform.models import MembershipRole
 from src.platform.repositories import organizations
@@ -43,8 +44,11 @@ def test_personal_project_history_and_request_replay(client, project, user, othe
         model_name = "contract-test"
 
         def generate(self, prompt):
-            prompts.append(prompt)
             return "An answer from the isolated recording transport."
+
+        def complete(self, request):
+            prompts.append(request.prompt)
+            return LLMResponse(text=self.generate(request.prompt), provider=self.provider_name, model=self.model_name)
 
     monkeypatch.setattr(service, "get_provider", RecordingClient)
     path = f"/v1/projects/{project.id}/copilot/turns"
@@ -71,6 +75,19 @@ def test_personal_project_history_and_request_replay(client, project, user, othe
     assert client.post(path, headers=auth(other_user.id), json=body).status_code == 409
     assert client.post(path, headers=auth(user.id), json={**body, "analysis_id": str(uuid4())}).status_code == 404
     assert len(prompts) == 1
+    no_memory = {"request_id": str(uuid4()), "question": "Answer without earlier conversation.", "use_history": False}
+    assert client.post(path, headers=auth(user.id), json=no_memory).status_code == 202
+    assert settle_request(project.id, no_memory["request_id"]) == "completed"
+    assert json.loads(prompts[-1])["history"] == []
+    followup = {"request_id": str(uuid4()), "question": "Recall our earlier project question."}
+    assert client.post(path, headers=auth(user.id), json=followup).status_code == 202
+    assert settle_request(project.id, followup["request_id"]) == "completed"
+    assert any(row[0] == body["question"] for row in json.loads(prompts[-1])["history"])
+    assert client.delete(path, headers=auth(other_user.id)).status_code == 204
+    assert len(client.get(path, headers=auth(user.id)).json()) == 3
+    assert client.delete(path, headers=auth(user.id)).status_code == 204
+    assert client.get(path, headers=auth(user.id)).json() == []
+    assert client.post(path, headers=auth(user.id), json=body).status_code == 409
 
 
 def test_cancellation_keeps_the_provider_result_out_of_history(client, project, user, other_user, monkeypatch):
@@ -128,6 +145,7 @@ def test_worker_failure_settles_the_pending_turn(client, project, user, monkeypa
     assert settle_request(project.id, request_id) == "failed"
     saved = client.get(path, headers=auth(user.id)).json()[0]
     assert saved["status"] == "failed" and saved["answer"] is None
+    assert saved["failure_code"] == "PROVIDER_UNAVAILABLE"
 
 
 def test_cancelling_queued_turn_does_not_call_provider(client, project, user, monkeypatch):
@@ -146,6 +164,7 @@ def test_cancelling_queued_turn_does_not_call_provider(client, project, user, mo
         },
     )
     assert response.status_code == 202
+    assert client.delete(path, headers=auth(user.id)).status_code == 409
     with get_session_factory()() as session:
         job = session.scalar(
             select(WorkflowRun).where(

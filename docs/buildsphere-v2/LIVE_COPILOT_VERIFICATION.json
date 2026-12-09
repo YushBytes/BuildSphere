@@ -1,0 +1,22 @@
+{
+  "status": "complete",
+  "provider": "gemini",
+  "model": "gemini-2.5-flash",
+  "provider_attempts": 1,
+  "input_tokens": 1168,
+  "output_tokens": 350,
+  "usage_estimated": false,
+  "cost_known": false,
+  "cost_micros": null,
+  "answer_characters": 1537,
+  "citations": [
+    {
+      "path": "src/project_intel/graph.py",
+      "sha256": "242deb47f2f01ec8e5c328f395deac7b7989a5c1965004dc1631421f908a5814",
+      "line": 1
+    }
+  ],
+  "request_cap": 2,
+  "token_cap": 16000,
+  "scope": "User-authorized single source-grounded live check. No key or answer text is stored in this report."
+}

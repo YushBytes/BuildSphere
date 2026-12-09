@@ -3,6 +3,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { useParams } from "next/navigation";
 import { useState } from "react";
+import { ReviewWorkflowBuilder } from "@/components/review-workflow-builder";
 
 import { DataTable, Pager } from "@/components/ui/data";
 import { Select } from "@/components/ui/form";
@@ -27,6 +28,9 @@ export default function WorkflowsPage() {
   return (
     <div className="space-y-4">
       <PageHeader title="Workflows" description="Boom runs for this project: every workflow (briefs, imports, sandbox jobs, quality, recovery, delivery, agents) is a durable run of tasks." />
+      <Panel title="Review workflow builder" description="Choose checks, preview their flow, and run a durable review against actual project evidence">
+        <ReviewWorkflowBuilder projectId={projectId}/>
+      </Panel>
       <Panel bodyClassName="p-0">
         <div className="flex items-center gap-2 border-b border-border px-3 py-2.5 text-xs text-muted">
           <label className="flex items-center gap-2">Status

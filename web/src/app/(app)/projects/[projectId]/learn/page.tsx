@@ -5,6 +5,7 @@ import { useParams } from "next/navigation";
 import { useState } from "react";
 import Link from "next/link";
 import { Copilot } from "@/components/copilot";
+import { ProjectPresentation } from "@/components/project-presentation";
 import { useSession } from "@/components/providers";
 import { Button, ButtonLink, Panel } from "@/components/ui/primitives";
 import { QueryState, EmptyState } from "@/components/ui/states";
@@ -50,6 +51,7 @@ function Lessons({projectId,analysis,graph}: {projectId:string;analysis:Analysis
   const options = correct ? [correct,...graph.nodes.filter(n => n.id !== correct.id && n.kind === correct.kind).slice(0,3)].sort((a,b) => a.name.localeCompare(b.name) || a.id.localeCompare(b.id)) : [];
   return <div className="grid gap-4 lg:grid-cols-[280px_minmax(0,1fr)]">
     <Panel title="Your learning roadmap" description={`${topics.filter(t => completed.has(t.id)).length} of ${topics.length} topics marked reviewed`}>
+      <div className="mb-3"><ProjectPresentation projectId={projectId} analysis={analysis} graph={graph}/></div>
       <p className="mb-3 text-xs text-muted">Topics come from the selected analysis. Review status is saved in this browser for your identity and version.</p>
       <ol className="max-h-48 space-y-1 overflow-auto lg:max-h-[65vh]">{topics.map(t => <li key={t.id}><Button className="w-full justify-start overflow-hidden" size="sm" aria-pressed={selected === t.id} onClick={() => {setSelected(t.id);setAnswer(null);}}>{completed.has(t.id) ? "✓ " : ""}{t.name}</Button></li>)}</ol>
     </Panel>

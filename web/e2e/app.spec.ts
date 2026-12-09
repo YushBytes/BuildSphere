@@ -127,6 +127,29 @@ test("light theme and Professional navigation remain accessible", async ({page})
   await expectAccessible(page);
 });
 
+test("personal Copilot memory can be excluded and cleared with confirmation",async ({page}) => {
+  let turns=[{id:"saved-turn",question:"A private project question.",answer:"A saved answer.",status:"complete",provider:"recording",context:{project:"Gym Booking",page:"home"},created_at:"2026-12-09T00:00:00Z"}];
+  const posted=await api(page,{
+    ...base(),
+    [`GET ${v1}/copilot/turns`]:() => ({body:turns}),
+    [`DELETE ${v1}/copilot/turns`]:() => {turns=[];return {status:204,body:""};},
+  });
+  await page.goto("/");
+  await page.getByRole("checkbox",{name:"Include recent conversation",exact:true}).uncheck();
+  await page.reload();
+  await expect(page.getByRole("checkbox",{name:"Include recent conversation",exact:true})).not.toBeChecked();
+  await expect(page.getByText("A private project question.",{exact:true})).toBeVisible();
+  await page.getByRole("button",{name:"Clear conversation",exact:true}).click();
+  const confirmation=page.getByRole("dialog",{name:"Clear your project conversation?",exact:true});
+  await expect(confirmation).toBeVisible();
+  expect(posted).toHaveLength(0);
+  await confirmation.getByRole("button",{name:"Clear conversation",exact:true}).click();
+  await expect(confirmation).not.toBeVisible();
+  await expect(page.getByText("A private project question.",{exact:true})).not.toBeVisible();
+  expect(posted).toHaveLength(1);
+  await expectAccessible(page);
+});
+
 test("Intelligence workflow: start a brief and review generated artifacts", async ({ page }) => {
   const run = fx("intelligence_brief_run_waiting");
   const posted = await api(page, {
@@ -219,6 +242,34 @@ test("agent control center starts a scoped request and opens recorded evidence",
   await capture(page,"agent-control-center");
 });
 
+test("review workflow builder persists its selection and submits the exact scope",async ({page}) => {
+  const analysis=fx("repo_analyses").items[0];
+  const run=fx("project_review_run");
+  const task=fx("project_review_task");
+  const posted=await api(page,{
+    ...base(),
+    [`POST ${v1}/review-runs`]:run,
+    [`GET ${v1}/runs/${run.id}`]:run,
+    [`GET ${v1}/runs/${run.id}/tasks/${task.id}`]:task,
+    [`GET ${v1}/runs/${run.id}/events?after=0`]:() => ({body:fx("run_events_raw").body,contentType:"text/event-stream"}),
+  });
+  await page.goto(`/projects/${P}/workflows`);
+  await page.getByRole("checkbox",{name:"Static risk review",exact:true}).uncheck();
+  await page.reload();
+  await expect(page.getByRole("checkbox",{name:"Static risk review",exact:true})).not.toBeChecked();
+  await expect(page.getByText("2 independent checks",{exact:true})).toBeVisible();
+  await expectAccessible(page);
+  await capture(page,"review-workflow-builder");
+  await page.getByRole("button",{name:"Start review workflow",exact:true}).click();
+  await expect(page).toHaveURL(new RegExp(`/workflows/${run.id}$`));
+  expect(posted.find(p => p.path.endsWith("/review-runs"))?.body).toEqual({analysis_id:analysis.id,checks:["inventory","structure"]});
+  await expect(page.getByRole("heading",{name:"Review report",exact:true})).toBeVisible();
+  await expect(page.getByLabel("inventory review evidence",{exact:true})).toContainText('"files": 476');
+  await expect(page.getByRole("link",{name:"Download verified report"})).toHaveAttribute("href",new RegExp(task.result.artifact_id));
+  await expectAccessible(page);
+  await capture(page,"review-workflow-report");
+});
+
 test("Project X-Ray renders the real graph and its accessible table", async ({ page }) => {
   const analyses = fx("repo_analyses");
   const a = analyses.items[0];
@@ -277,6 +328,18 @@ test("learning progress survives reload for the selected repository version", as
   mkdirSync(learningCaptureDir, {recursive:true});
   await page.screenshot({path:join(learningCaptureDir,`learning-${test.info().project.name}.png`),fullPage:true});
   await expect(page.getByRole("link",{name:"Explore dependencies",exact:true})).toHaveAttribute("href", /analysis=/);
+  await page.getByRole("button",{name:"Present project",exact:true}).click();
+  const presentation=page.getByRole("dialog",{name:"Project presentation",exact:true});
+  await expect(presentation.getByRole("heading",{name:"Project architecture",exact:true})).toBeVisible();
+  await presentation.getByRole("button",{name:"Next slide",exact:true}).click();
+  await expect(presentation.getByRole("status")).toContainText("Slide 2");
+  const download=page.waitForEvent("download");
+  await presentation.getByRole("button",{name:"Download speaker notes"}).click();
+  expect((await download).suggestedFilename()).toBe(`project-presentation-${analysis.id}.md`);
+  await expectAccessible(page);
+  await capture(page,"project-presentation");
+  await presentation.getByRole("button",{name:"Close presentation"}).click();
+  await expect(presentation).not.toBeVisible();
 });
 
 test("snapshot comparison uses the selected immutable revisions", async ({ page }) => {
