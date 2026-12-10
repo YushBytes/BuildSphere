@@ -6,7 +6,7 @@ Environmental limits: Docker engine unavailable, no isolated local PostgreSQL se
 
 Unverified: real OIDC and GitHub/Google/email account linking, private repository authorization, Vault service, live GitHub App write, real-model quality/latency, AMD acceleration, full V3 graphical performance, dedicated production gVisor isolation, independent security review, arbitrary-stack previews and deployment capacity. Future work is not an existing defect unless a claimed supported behavior fails.
 
-CI: V3 push does not match the existing workflow branch filter. Do not change CI merely to obtain a green Phase 0 result. Exact final pushed SHA status belongs in [CI log](CI_VERIFICATION_LOG.md); earlier V1/V2 green runs are baseline evidence only. Owner approval for Phase 1 and later visual/architecture decisions remains pending. [Risk register](phases/phase-00/RISK_REGISTER.md) provides priorities and gates.
+Historical CI trigger gap: subsequently corrected by the authorized one-line V3 push filter; all jobs and gates retained. Exact final pushed SHA status belongs in [CI log](CI_VERIFICATION_LOG.md); earlier V1/V2 green runs are baseline evidence only. Owner approval for Phase 1 and later visual/architecture decisions remains pending. [Risk register](phases/phase-00/RISK_REGISTER.md) provides priorities and gates.
 
 ## Final Phase 0 test disposition
 
@@ -17,3 +17,8 @@ The full safe Python baseline had 1,055 passes, 3 Windows link-permission failur
 On tested correction SHA 7979a18, run 48500168104 initially failed the mobile configured-sign-in axe contrast case: 4.31:1 measured versus 4.5:1 required on the entry story paragraph. The requested unchanged-job rerun succeeded, but the same case was classified flaky (53 passed, 1 flaky, 2 skipped). The first failure and repeat are retained in [finding evidence](phases/phase-00/evidence/frontend-contrast-finding.json) and the [CI log](CI_VERIFICATION_LOG.md).
 
 The cause is unverified. Animation timing is plausible from source and a bounded local observation, but local axe did not reproduce the failure. No assertion was removed or weakened and no frontend code was changed. A separately authorized focused fix/investigation is future work, not Phase 1 implementation already performed. Green workflow status does not resolve R-31 or grant final visual/accessibility approval.
+
+
+## R-31 repair status
+
+The subsequent final-SHA run reproduced desktop and mobile failures. The owner authorized a focused repair. [Deterministic red/green evidence](phases/phase-00/ACCESSIBILITY_REPAIR.md) identifies animated ancestor opacity as the cause and records 20 passing checks without retries after removing opacity interpolation. Translation and accessibility assertions remain. The earlier unresolved/diagnostic statements above are historical checkpoints. Hosted final-SHA verification and owner visual approval remain separate.

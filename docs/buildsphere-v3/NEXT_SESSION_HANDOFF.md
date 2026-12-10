@@ -33,3 +33,8 @@ Preserve original local test/Bench records (1055/3/9 and 29/31), protected paths
 Tested SHA 7979a18 / run 48500168104 succeeded on attempt 2 with all seven jobs successful, but mobile sign-in contrast remains R-31: initial job failure, then a requested unchanged-job rerun with 53 passed / 1 flaky / 2 skipped. Preserve the finding; do not call it fixed or assume animation timing as the proven cause. Read [known issues](KNOWN_ISSUES.md), [CI log](CI_VERIFICATION_LOG.md) and [evidence](phases/phase-00/evidence/frontend-contrast-finding.json). No source/tests/gates were changed to clear it.
 
 This finding-record commit is documentation-only and must be independently CI-verified after publication; its final SHA/run/results are in final chat and local attestation. Original local tests/Bench remain 1055/3/9 and 29/31. Await final owner approval and any separately authorized narrow accessibility fix; do not begin Phase 1.
+
+
+## Owner-authorized accessibility repair follow-up
+
+The owner authorized correcting the current sign-in contrast blocker after failed final-SHA CI. [Repair evidence and acceptance checklist](phases/phase-00/ACCESSIBILITY_REPAIR.md) supersede the earlier unresolved R-31 checkpoint: opacity interpolation was removed while translation and reduced-motion behavior remain. Local deterministic red/green checks passed after repair; exact final committed SHA requires independent hosted CI. This scoped exception does not start Phase 1 or grant final visual approval. Earlier baseline/failure records remain historical.

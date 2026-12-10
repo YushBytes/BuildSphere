@@ -554,3 +554,8 @@ These 20 appended requirements preserve all initial 506 IDs. Policy and audit do
 | BS3-G-016 | Final Phase 0 correction / global policy | Final corrections do not authorize Phase 1; final owner approval and a future phase-specific prompt remain required | approved requirement | 0, 1 | Frontend standard; actual skill/model inventories; existing CI | Policy/audit documented; future feature acceptance not established | Enforce corrected phase gate; no unauthorized implementation | Owner approvals, actual evidence and applicable installed tooling | Correction-only diff and explicit approval boundary; no production feature/schema/provider implementation | Privacy, licensing, scoped actions, evidence integrity; no paid API or deployment | FRONTEND_QUALITY_STANDARD.md; FRONTEND_SKILL_CATALOG.md; LOCAL_AI_MODEL_INVENTORY.md; CI_VERIFICATION_LOG.md |
 
 Current coverage: **526 stable requirements** = initial 482 + 24 initial frontend-policy requirements + 20 final-correction requirements. All 506 earlier IDs and all 16 original product parts are preserved.
+
+
+## Authorized contrast repair follow-up
+
+See [owner authorization, root cause, repeated browser checks and four reviewed screenshots](ACCESSIBILITY_REPAIR.md). This later scoped exception supersedes earlier no-frontend-change/unresolved-R-31 checkpoints; historical baseline results and requirement IDs remain unchanged. Final committed CI and owner visual approval are separate gates.

@@ -207,3 +207,8 @@ Correction SHA `7979a18870bf1bf72f1b6085be6c71f6e11f5dd9` is remote-matched and 
 The mobile sign-in contrast case measured 4.31:1 below the required 4.5:1 and remains unresolved [R-31](RISK_REGISTER.md). [Finding evidence](evidence/frontend-contrast-finding.json) records the source/observed distinction and bounded local diagnostic, which did not reproduce the failure. No UI/test/threshold change was made. Historical local full suite remains 1055 passed / 3 failed / 9 skipped; scripted Bench remains 29/31. Exact hosted results are separate.
 
 Acceptance: criterion 20 is verified PASS for tested 7979a18; the following documentation-only finding commit requires independent final-SHA verification in final chat/local attestation. Criteria 6/7 retain their scoped limitations. Final visual compliance and product-owner Phase 0 approval remain pending. The new documentation preserves a material observed risk rather than merely restating green CI; it does not authorize a frontend fix or Phase 1. Its final SHA cannot be embedded in its own file contents.
+
+
+## Authorized contrast repair follow-up
+
+See [owner authorization, root cause, repeated browser checks and four reviewed screenshots](ACCESSIBILITY_REPAIR.md). This later scoped exception supersedes earlier no-frontend-change/unresolved-R-31 checkpoints; historical baseline results and requirement IDs remain unchanged. Final committed CI and owner visual approval are separate gates.

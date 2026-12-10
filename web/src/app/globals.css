@@ -199,7 +199,8 @@ dialog::backdrop { background: rgba(3, 7, 12, 0.68); backdrop-filter: blur(3px);
 .bs-entry-story h2 { max-width:460px; font-size:clamp(32px,4vw,56px); line-height:1.1; font-weight:450; letter-spacing:-.055em; }
 .bs-entry-story p { max-width:380px; margin-top:24px; color:var(--muted); font-size:15px; line-height:1.8; }
 .bs-entry-main { width:100%; max-width:520px; padding:64px 32px; margin:auto; }
-@keyframes bs-enter { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+/* Keep text opaque throughout entry motion so intermediate frames preserve contrast. */
+@keyframes bs-enter { from { transform:translateY(8px); } to { transform:translateY(0); } }
 @media(prefers-reduced-motion:no-preference) {
   [data-enter] { animation:bs-enter .45s cubic-bezier(.23,1,.32,1) both; }
   .bs-action { transition:transform .18s,border-color .18s,box-shadow .18s; }

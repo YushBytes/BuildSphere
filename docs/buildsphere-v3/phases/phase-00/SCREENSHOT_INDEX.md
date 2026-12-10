@@ -12,3 +12,8 @@ Audit code `efc68739f46addb65833e4997012ea4c6cd9aabc`, V3 branch; production Nex
 - [xray-desktop.png](screenshots/xray-desktop.png) — actual local route capture.
 
 [Browser observations](evidence/browser-observations.json) record exact route URLs, HTTP outcomes, API response status list, visible text, errors and graphics probes when capture succeeds. Session configuration is development identity, not real OIDC. Archive analysis is real deterministic backend work, not AI-generated application understanding. Capture timestamps are bounded by runtime start/end in [runtime summary](evidence/runtime-summary.json). Unsupported/unavailable behavior remains explicit.
+
+
+## Authorized contrast repair follow-up
+
+See [owner authorization, root cause, repeated browser checks and four reviewed screenshots](ACCESSIBILITY_REPAIR.md). This later scoped exception supersedes earlier no-frontend-change/unresolved-R-31 checkpoints; historical baseline results and requirement IDs remain unchanged. Final committed CI and owner visual approval are separate gates.

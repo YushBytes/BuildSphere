@@ -1,0 +1,139 @@
+{
+  "scope": "owner-authorized current accessibility blocker repair; no Phase 1",
+  "checks": {
+    "a11y-regression-red": {
+      "name": "a11y-regression-red",
+      "command": [
+        "node",
+        "node_modules/@playwright/test/cli.js",
+        "test",
+        "-c",
+        "../outputs/phase00-audit/playwright.edge.config.ts",
+        "--project=mobile",
+        "--workers=1",
+        "--retries=0",
+        "--grep",
+        "entry motion preserves contrast",
+        "--output=../outputs/phase00-corrections/a11y-red"
+      ],
+      "cwd": "C:\\Users\\ayush\\OneDrive\\Desktop\\Projects\\launchpad-ml\\web",
+      "branch": "feature/buildsphere-v3",
+      "sha": "2d62b4f6db82b11f4eb7323231bbde9b8002528e",
+      "start": "2026-12-10T08:29:43.912050+00:00",
+      "end": "2026-12-10T08:29:52.125540+00:00",
+      "seconds": 8.22,
+      "exit_code": 1,
+      "environment": "disposable SQLite, dotenv disabled, no live AI, Python bytecode disabled; existing environment read only"
+    },
+    "a11y-fix-green": {
+      "name": "a11y-fix-green",
+      "command": [
+        "node",
+        "node_modules/@playwright/test/cli.js",
+        "test",
+        "-c",
+        "../outputs/phase00-audit/playwright.edge.config.ts",
+        "--workers=2",
+        "--retries=0",
+        "--repeat-each=5",
+        "--grep",
+        "configured sign-in|entry motion preserves contrast",
+        "--output=../outputs/phase00-corrections/a11y-green"
+      ],
+      "cwd": "C:\\Users\\ayush\\OneDrive\\Desktop\\Projects\\launchpad-ml\\web",
+      "branch": "feature/buildsphere-v3",
+      "sha": "2d62b4f6db82b11f4eb7323231bbde9b8002528e",
+      "start": "2026-12-10T08:31:40.999319+00:00",
+      "end": "2026-12-10T08:32:45.999009+00:00",
+      "seconds": 65.0,
+      "exit_code": 0,
+      "environment": "disposable SQLite, dotenv disabled, no live AI, Python bytecode disabled; existing environment read only"
+    },
+    "a11y-fix-build": {
+      "name": "a11y-fix-build",
+      "command": [
+        "npm.cmd",
+        "run",
+        "build"
+      ],
+      "cwd": "C:\\Users\\ayush\\OneDrive\\Desktop\\Projects\\launchpad-ml\\web",
+      "branch": "feature/buildsphere-v3",
+      "sha": "2d62b4f6db82b11f4eb7323231bbde9b8002528e",
+      "start": "2026-12-10T08:30:05.556728+00:00",
+      "end": "2026-12-10T08:30:28.662042+00:00",
+      "seconds": 23.09,
+      "exit_code": 0,
+      "environment": "disposable SQLite, dotenv disabled, no live AI, Python bytecode disabled; existing environment read only"
+    },
+    "a11y-fix-lint": {
+      "name": "a11y-fix-lint",
+      "command": [
+        "npm.cmd",
+        "run",
+        "lint"
+      ],
+      "cwd": "C:\\Users\\ayush\\OneDrive\\Desktop\\Projects\\launchpad-ml\\web",
+      "branch": "feature/buildsphere-v3",
+      "sha": "2d62b4f6db82b11f4eb7323231bbde9b8002528e",
+      "start": "2026-12-10T08:30:32.076372+00:00",
+      "end": "2026-12-10T08:30:58.469246+00:00",
+      "seconds": 26.39,
+      "exit_code": 0,
+      "environment": "disposable SQLite, dotenv disabled, no live AI, Python bytecode disabled; existing environment read only"
+    },
+    "a11y-fix-types": {
+      "name": "a11y-fix-types",
+      "command": [
+        "npm.cmd",
+        "run",
+        "typecheck"
+      ],
+      "cwd": "C:\\Users\\ayush\\OneDrive\\Desktop\\Projects\\launchpad-ml\\web",
+      "branch": "feature/buildsphere-v3",
+      "sha": "2d62b4f6db82b11f4eb7323231bbde9b8002528e",
+      "start": "2026-12-10T08:31:00.844888+00:00",
+      "end": "2026-12-10T08:31:11.333513+00:00",
+      "seconds": 10.48,
+      "exit_code": 0,
+      "environment": "disposable SQLite, dotenv disabled, no live AI, Python bytecode disabled; existing environment read only"
+    },
+    "a11y-fix-unit": {
+      "name": "a11y-fix-unit",
+      "command": [
+        "npm.cmd",
+        "test"
+      ],
+      "cwd": "C:\\Users\\ayush\\OneDrive\\Desktop\\Projects\\launchpad-ml\\web",
+      "branch": "feature/buildsphere-v3",
+      "sha": "2d62b4f6db82b11f4eb7323231bbde9b8002528e",
+      "start": "2026-12-10T08:31:52.671093+00:00",
+      "end": "2026-12-10T08:32:23.620022+00:00",
+      "seconds": 30.95,
+      "exit_code": 0,
+      "environment": "disposable SQLite, dotenv disabled, no live AI, Python bytecode disabled; existing environment read only"
+    },
+    "a11y-fix-bundle": {
+      "name": "a11y-fix-bundle",
+      "command": [
+        "npm.cmd",
+        "run",
+        "scan:bundle"
+      ],
+      "cwd": "C:\\Users\\ayush\\OneDrive\\Desktop\\Projects\\launchpad-ml\\web",
+      "branch": "feature/buildsphere-v3",
+      "sha": "2d62b4f6db82b11f4eb7323231bbde9b8002528e",
+      "start": "2026-12-10T08:32:23.874848+00:00",
+      "end": "2026-12-10T08:32:27.328561+00:00",
+      "seconds": 3.45,
+      "exit_code": 0,
+      "environment": "disposable SQLite, dotenv disabled, no live AI, Python bytecode disabled; existing environment read only"
+    }
+  },
+  "red_expected": true,
+  "green_repeated_tests": 20,
+  "retries": 0,
+  "unit_tests": 94,
+  "minimum_contrast_unchanged": 4.5,
+  "session": "existing mocked OIDC fixture; no real identity provider",
+  "hosted_final_sha": "independently verified after publication"
+}

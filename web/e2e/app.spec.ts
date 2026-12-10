@@ -158,6 +158,40 @@ test("configured sign-in remains accessible in both themes without development i
   }
 });
 
+test("entry motion preserves contrast throughout both themes",async ({page},testInfo)=>{
+  await page.route("**/api/session",route=>route.fulfill({json:{mode:"oidc",development:false,productionOverride:false,userId:null,apiConfigured:true,reason:"Not signed in."}}));
+  await page.goto("/onboarding");
+  for(const reducedMotion of ["no-preference","reduce"] as const){
+    await page.emulateMedia({reducedMotion});
+    for(const theme of ["dark","light"]){
+      await page.evaluate(value=>localStorage.setItem("bs.theme",value),theme);
+      await page.reload();
+      await expect(page.getByRole("link",{name:"Sign in",exact:true})).toBeVisible();
+      await expect(page.locator("html")).toHaveAttribute("data-theme",theme);
+      const story=page.locator(".bs-entry-story [data-enter]");
+      const transforms:string[]=[];
+      for(const progress of reducedMotion==="reduce" ? [1] : [.15,.5,.85]){
+        const state=await story.evaluate((element,position)=>{
+          const animations=element.getAnimations();
+          for(const animation of animations){
+            animation.pause();
+            const duration=animation.effect?.getTiming().duration;
+            if(typeof duration==="number") animation.currentTime=duration*position;
+          }
+          return {animations:animations.length,transform:getComputedStyle(element).transform};
+        },progress);
+        if(reducedMotion==="no-preference") expect(state.animations).toBeGreaterThan(0);
+        transforms.push(state.transform);
+        await expectAccessible(page);
+      }
+      if(reducedMotion==="no-preference"){
+        expect(new Set(transforms).size).toBeGreaterThan(1);
+        await page.screenshot({path:testInfo.outputPath(`entry-${theme}.png`),fullPage:true});
+      }
+    }
+  }
+});
+
 test("laptop and tablet layouts preserve readable workspace controls",async ({page,isMobile}) => {
   test.skip(isMobile,"Desktop profile checks intermediate viewport sizes; mobile has its own full suite.");
   await api(page,base());

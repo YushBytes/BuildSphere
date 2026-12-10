@@ -60,3 +60,8 @@ No feature-specific research ledger, new original concepts, cinematic lighting a
 Every future user-facing phase must copy and complete the [acceptance template](../FRONTEND_QUALITY_ACCEPTANCE_TEMPLATE.md), link the standard and retain its own research, skill, browser, screenshot, performance, defect and owner-review evidence. This documentation gate is not an automated runtime enforcement implementation. Overall Phase 0 verification limits and the stop-before-Phase-1 instruction remain unchanged.
 
 Documentation verification: [policy validation evidence](evidence/frontend-policy-validation.json) records link/requirement/credential-pattern checks, preserved original IDs, unchanged protected-file hashes and an empty non-documentation diff. Prior baseline tests and graphical measurements were not rerun or relabelled for this documentation-only change.
+
+
+## Authorized contrast repair follow-up
+
+See [owner authorization, root cause, repeated browser checks and four reviewed screenshots](ACCESSIBILITY_REPAIR.md). This later scoped exception supersedes earlier no-frontend-change/unresolved-R-31 checkpoints; historical baseline results and requirement IDs remain unchanged. Final committed CI and owner visual approval are separate gates.

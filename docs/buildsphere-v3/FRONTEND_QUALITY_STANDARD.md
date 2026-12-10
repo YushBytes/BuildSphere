@@ -113,3 +113,8 @@ This policy is mandatory across Phases 0–17. Every future user-facing phase mu
 The master specification, design system, roadmap, next-session handoff and applicable phase prerequisites must link this standard. Future phase plans, implementation reports and completion reviews must carry it forward. Track requirements with the appended `BS3-FQ-*` identifiers in the [permanent traceability matrix](phases/phase-00/REQUIREMENTS_TRACEABILITY_MATRIX.md); retain all earlier IDs.
 
 **Phase 0 boundary:** audit available skills and existing graphical infrastructure, document this policy, its references, acceptance template and limitations. Do not begin frontend implementation, generate graphical components, adopt libraries or claim new visual/performance completion during Phase 0. Phase 2's original visual concepts and all later owner approvals remain pending.
+
+
+## Owner-authorized accessibility repair follow-up
+
+The owner authorized correcting the current sign-in contrast blocker after failed final-SHA CI. [Repair evidence and acceptance checklist](phases/phase-00/ACCESSIBILITY_REPAIR.md) supersede the earlier unresolved R-31 checkpoint: opacity interpolation was removed while translation and reduced-motion behavior remain. Local deterministic red/green checks passed after repair; exact final committed SHA requires independent hosted CI. This scoped exception does not start Phase 1 or grant final visual approval. Earlier baseline/failure records remain historical.

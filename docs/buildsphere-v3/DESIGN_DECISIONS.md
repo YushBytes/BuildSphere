@@ -22,3 +22,8 @@ Approved by the product owner on 2026-12-10 for all 18 phases: [Frontend Quality
 ## D-012 — authorized Phase 0 final corrections
 
 The product owner accepted V2/selective migration in principle and explicitly authorized the minimum CI configuration change needed for feature/buildsphere-v3, superseding the original Phase 0 no-CI-change instruction for that line only. Commit `ee6b5200d2946e0ba2d7746493966fe89da92ebe` appends V3 to the existing workflow push branches; all seven jobs/security gates remain. Final correction work also expands the permanent frontend standard, records actual skill locations and existing model/disk/backend metadata, and preserves historical baselines. Final Phase 0 approval and Phase 1 authorization are still pending. No new model, dependency or product capability was adopted.
+
+
+## D-013 — Owner-authorized accessibility exception
+
+The owner authorized correcting the current sign-in contrast blocker after failed final-SHA CI. [Repair evidence and acceptance checklist](phases/phase-00/ACCESSIBILITY_REPAIR.md) supersede the earlier unresolved R-31 checkpoint: opacity interpolation was removed while translation and reduced-motion behavior remain. Local deterministic red/green checks passed after repair; exact final committed SHA requires independent hosted CI. This scoped exception does not start Phase 1 or grant final visual approval. Earlier baseline/failure records remain historical.

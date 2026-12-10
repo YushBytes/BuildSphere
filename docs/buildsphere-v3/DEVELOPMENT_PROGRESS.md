@@ -51,3 +51,8 @@ The initial Phase 0 baseline remains historical evidence; this addendum does not
 - [x] Preserve local 1055/3/9 and scripted 29/31 historical baselines.
 - [ ] Independently verify the following documentation-only finding commit's exact remote SHA and CI in final attestation; never inherit the tested parent result.
 - [ ] Obtain final product-owner approval. Phase 1 remains not started; no frontend fix is authorized by these corrections.
+
+
+## Owner-authorized accessibility repair follow-up
+
+The owner authorized correcting the current sign-in contrast blocker after failed final-SHA CI. [Repair evidence and acceptance checklist](phases/phase-00/ACCESSIBILITY_REPAIR.md) supersede the earlier unresolved R-31 checkpoint: opacity interpolation was removed while translation and reduced-motion behavior remain. Local deterministic red/green checks passed after repair; exact final committed SHA requires independent hosted CI. This scoped exception does not start Phase 1 or grant final visual approval. Earlier baseline/failure records remain historical.
