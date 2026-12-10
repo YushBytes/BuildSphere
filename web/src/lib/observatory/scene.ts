@@ -21,10 +21,10 @@ export type Shape = "structure" | "source" | "endpoint" | "data" | "symbol" | "d
 
 export const vocabulary: Record<Shape, { label: string; color: string; height: number }> = {
   structure: { label: "Structure", color: "#8797cc", height: .44 },
-  source: { label: "Source", color: "#b5b9ef", height: 1.4 },
+  source: { label: "Source", color: "#dde3cf", height: 2.2 },
   endpoint: { label: "Endpoint", color: "#69d8fa", height: 1.4 },
   data: { label: "Data model", color: "#a8e1bc", height: .8 },
-  symbol: { label: "Symbol", color: "#9ea9fa", height: .73 },
+  symbol: { label: "Symbol", color: "#7fbeb0", height: 1.25 },
   dependency: { label: "Dependency", color: "#bd9cee", height: 1.05 },
 };
 
@@ -129,4 +129,28 @@ export function layoutScene(scene: SemanticScene, selected: string, view: View, 
   const edges = scene.edges.filter(edge => visible.has(edge.from) && visible.has(edge.to))
     .sort((a,b) => touches(b) - touches(a) || byId(a,b)).slice(0, profile.edges);
   return { nodes, edges, districts, total: scene.nodes.length, width: cols * cell, depth: rows * cell };
+}
+
+
+// Patterns supplement color. Unknown future backend kinds remain inspectable.
+export function relationshipStyle(kind: string) {
+  const styles: Record<string, { color: string; pattern: "solid" | "dashed" | "dotted"; label: string }> = {
+    CONTAINS: { color: "#718d88", pattern: "dotted", label: "Contains" },
+    IMPORTS: { color: "#b8a5df", pattern: "dashed", label: "Imports" },
+    CALLS: { color: "#7ce0ce", pattern: "solid", label: "Calls" },
+    DEPENDS_ON: { color: "#d6b384", pattern: "dashed", label: "Depends on" },
+    EXPOSES: { color: "#8dcfff", pattern: "solid", label: "Exposes" },
+    IMPLEMENTS: { color: "#c5d6bd", pattern: "dotted", label: "Implements" },
+    READS_FROM: { color: "#a6d9b2", pattern: "dashed", label: "Reads from" },
+    WRITES_TO: { color: "#e8ac9d", pattern: "solid", label: "Writes to" },
+    REFERENCES: { color: "#b4bfd0", pattern: "dotted", label: "References" },
+    RELATED_TO: { color: "#a3adae", pattern: "dotted", label: "Related to" },
+  };
+  return styles[kind] ?? { color: "#b4bfd0", pattern: "dotted" as const, label: kind };
+}
+
+export function frameDistance(radius: number, aspect: number, verticalFov: number) {
+  const vertical = verticalFov * Math.PI / 360;
+  const horizontal = Math.atan(Math.tan(vertical) * Math.max(aspect, .1));
+  return radius / Math.sin(Math.min(vertical, horizontal)) * 1.14;
 }

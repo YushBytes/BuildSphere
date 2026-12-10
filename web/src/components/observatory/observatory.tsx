@@ -4,13 +4,13 @@ import { Box, ListTree } from "lucide-react";
 import dynamic from "next/dynamic";
 import { useMemo, useRef, useState } from "react";
 
-import { layoutScene, type Quality, type SemanticScene, type View, vocabulary } from "@/lib/observatory/scene";
+import { layoutScene, relationshipStyle, type Quality, type SemanticScene, type View, vocabulary } from "@/lib/observatory/scene";
 
 import type { SceneMetrics } from "./renderer";
 import styles from "./observatory.module.css";
 
 const Canvas = dynamic(() => import("./canvas"), {
-  ssr: false, loading: () => <div className={styles.stage} role="status">Preparing the 3D view…</div>,
+  ssr: false, loading: () => <div className={styles.stage} role="status">Preparing the 3D viewâ€¦</div>,
 });
 const profiles: Quality[] = ["cinematic", "balanced", "compatibility"];
 
@@ -33,15 +33,19 @@ export function Observatory({ scene, selected, onSelect }: {
   const [recommendation, setRecommendation] = useState<Quality>();
   const [group, setGroup] = useState("");
   const [hovered, setHovered] = useState("");
+  const [relationship, setRelationship] = useState("");
   const slow = useRef(0);
   const active = scene.nodes.find(node => node.id === selected);
   const district = active?.group === group ? group : "";
   const districtOptions = [...new Set(scene.nodes.map(node => node.group))].sort();
-  const layout = useMemo(() => layoutScene(scene, selected, view, quality, district), [scene, selected, view, quality, district]);
+  const layout = useMemo(() => {
+    const result = layoutScene(scene, selected, view, quality, district);
+    return {...result, edges:result.edges.filter(edge => !relationship || edge.kind === relationship)};
+  }, [scene, selected, view, quality, district, relationship]);
   const hoveredNode = layout.nodes.find(node => node.id === hovered);
   const shapes = [...new Set(layout.nodes.map(node => node.shape))];
-  const groups = new Map<string, typeof layout.nodes>();
-  for (const node of layout.nodes) groups.set(node.group, [...(groups.get(node.group) ?? []), node]);
+  const groups = new Map<string, typeof scene.nodes>();
+  for (const node of scene.nodes) groups.set(node.group, [...(groups.get(node.group) ?? []), node]);
 
   function measure(metrics: SceneMetrics) {
     slow.current = metrics.frameMs > 18 ? slow.current + 1 : 0;
@@ -79,6 +83,13 @@ export function Observatory({ scene, selected, onSelect }: {
             {districtOptions.map(item => <option key={item}>{item}</option>)}
           </select>
         </label>}
+        <label className={styles.profile}>Relationships
+          <select aria-label="Relationship type" value={relationship} onChange={event => setRelationship(event.target.value)}>
+            <option value="">All types</option>
+            {[...new Set(scene.edges.map(edge => edge.kind))].sort().map(kind =>
+              <option key={kind} value={kind}>{relationshipStyle(kind).label}</option>)}
+          </select>
+        </label>
         <label className={styles.profile}>Quality
           <select aria-label="Quality" value={quality} onChange={event => chooseQuality(event.target.value as Quality)}>
             <option value="balanced">Balanced</option><option value="cinematic">Cinematic</option>
@@ -114,16 +125,20 @@ export function Observatory({ scene, selected, onSelect }: {
         hover={setHovered} fault={() => setFailed(true)} measure={measure} />}
       <div className={styles.marker}>
         {active && <div className={styles.selected}><span aria-hidden /> <strong>{active.label}</strong><small>{active.kind}</small></div>}
-        <small>{layout.nodes.length} of {layout.total} entities{scene.truncated ? " · Analysis excerpt" : ""}</small>
+        <small>{layout.nodes.length} of {layout.total} entities{scene.truncated ? " Â· Analysis excerpt" : ""}</small>
       </div>
       {hoveredNode && hoveredNode.id !== selected && !list && !failed &&
-        <div className={styles.hover}>Under pointer · {hoveredNode.label} · {hoveredNode.kind}</div>}
+        <div className={styles.hover}>Under pointer Â· {hoveredNode.label} Â· {hoveredNode.kind}</div>}
       <ul aria-label="Scene legend" className={styles.legend}>
         {shapes.map(kind => <li key={kind}>
           <span className={styles[kind]} style={{ "--swatch": vocabulary[kind].color } as React.CSSProperties} aria-hidden />
           {vocabulary[kind].label}
         </li>)}
-        {layout.edges.length > 0 && <li>Links are static relationships</li>}
+        {[...new Set(layout.edges.map(edge => edge.kind))].map(kind => {
+          const style = relationshipStyle(kind);
+          return <li key={kind}><span aria-hidden style={{background:"none",width:22,height:0,borderTop:`2px ${style.pattern} ${style.color}`}} />{style.label} ({style.pattern})</li>;
+        })}
+        {layout.edges.length > 0 && <li>Static source relationships</li>}
       </ul>
     </div>
   );

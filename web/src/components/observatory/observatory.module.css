@@ -70,3 +70,10 @@
 .flat button:hover { background:#1b2b45; }
 .flat button[aria-pressed=true] { background:#242a3d; color:#ffdda6; }
 .labels span[data-selected=true] { box-shadow:0 4px 18px #0008; }
+
+.observatory { --panel:#172723; --scene:#101c20; --line:#3a514c; --muted-ink:#bbccc5; }
+.toolbar { background:#172723; }
+.stage { background:#101c20; }
+.labels span { background:#14251fee; color:#deeee5; border-color:#55766a; }
+.segment button[aria-pressed=true] { background:#abd8c7; border-color:#abd8c7; }
+.camera { background:#14251fee; border-color:#49675e; }

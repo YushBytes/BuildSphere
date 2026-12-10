@@ -85,3 +85,11 @@
 @media (min-width:1001px) {
   .workspace[data-layout=standard] .inspector { position:sticky; top:20px; }
 }
+
+.studio { --obs-accent:#9bd9c9; --obs-border:#3a514c; --obs-panel:#172723; --obs-paper:#101d19; --obs-muted:#b2c7bf; padding-block:10px; }
+.heading { padding-bottom:12px; }
+.heading h1 { font-size:clamp(25px,2.25vw,38px); letter-spacing:-.035em; }
+.workspace { grid-template-columns:minmax(0,2.3fr) minmax(285px,1fr); gap:16px; }
+.studio :global([class*="stage"]) { height:clamp(400px,64vh,800px); }
+@media(max-width:1000px) { .workspace { grid-template-columns:minmax(0,1fr); } }
+@media(max-width:630px) { .studio :global([class*="stage"]) { height:440px; } }

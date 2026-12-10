@@ -3,7 +3,7 @@ import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 
-import { type Layout, type PositionedNode, profiles, type Quality, type Shape, vocabulary } from "@/lib/observatory/scene";
+import { frameDistance, relationshipStyle, type Layout, type PositionedNode, profiles, type Quality, type Shape, vocabulary } from "@/lib/observatory/scene";
 
 export interface SceneMetrics { frameMs: number; calls: number; triangles: number; pixelRatio: number }
 export interface ObservatoryRenderer {
@@ -15,14 +15,15 @@ export interface ObservatoryRenderer {
 }
 
 const amber = new THREE.Color("#ffce89");
-const ice = new THREE.Color("#839af3");
+
 const position = (node: PositionedNode) => new THREE.Vector3(node.x, vocabulary[node.shape].height * .5, node.z);
 
 function geometry(shape: Shape, quality: Quality) {
   if (shape === "endpoint") return new THREE.OctahedronGeometry(.78);
   if (shape === "data") return new THREE.CylinderGeometry(.7, .7, .8, quality === "cinematic" ? 16 : 12);
-  if (shape === "dependency") return new THREE.DodecahedronGeometry(.7);
-  const dimensions = shape === "source" ? [.42, 1.45, 1.13] as const
+  if (shape === "dependency") return new THREE.TorusGeometry(.55, .16, 6, 12);
+  if (shape === "symbol") return new THREE.CylinderGeometry(.48, .62, 1.25, 6);
+  const dimensions = shape === "source" ? [.28, 2.2, 1.25] as const
     : shape === "structure" ? [1.45, .44, 1.3] as const : [.66, .73, .66] as const;
   return quality === "cinematic" ? new RoundedBoxGeometry(...dimensions, 1, .065) : new THREE.BoxGeometry(...dimensions);
 }
@@ -40,8 +41,8 @@ void main() {
   float phase = abs(fract(dist / 5.5 - 0.5) - 0.5);
   float ring = 1.0 - smoothstep(0.009, 0.009 + fwidth(dist) / 5.5, phase);
   float horizon = exp(-dist * 0.022);
-  vec3 ink = vec3(0.034, 0.059, 0.113) + vec3(0.031, 0.047, 0.085) * horizon;
-  gl_FragColor = vec4(ink + vec3(0.07, 0.11, 0.20) * ring * horizon, 1.0);
+  vec3 ink = vec3(0.035, 0.062, 0.063) + vec3(0.03, 0.04, 0.039) * horizon;
+  gl_FragColor = vec4(ink + vec3(0.07, 0.11, 0.20) * ring * horizon * 0.2, 1.0);
 }`;
 
 export function mountObservatory(
@@ -50,7 +51,7 @@ export function mountObservatory(
 ): ObservatoryRenderer {
   const renderer = new THREE.WebGLRenderer({ antialias: quality === "cinematic", powerPreference: "low-power" });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, profiles[quality].dpr));
-  renderer.setClearColor("#080f1f");
+  renderer.setClearColor("#101c20");
   renderer.setSize(1, 1);
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.34;
@@ -65,12 +66,12 @@ export function mountObservatory(
   controls.maxDistance = 280;
   controls.maxPolarAngle = Math.PI * .48;
   const world = new THREE.Scene();
-  world.fog = new THREE.FogExp2("#080f1f", .009);
-  world.add(new THREE.HemisphereLight("#d7e5ff", "#433a7f", 2.4));
-  const key = new THREE.DirectionalLight("#c7dcff", 2.45);
+  world.fog = new THREE.FogExp2("#101c20", .005);
+  world.add(new THREE.HemisphereLight("#d7e5ff", "#151d19", 1.1));
+  const key = new THREE.DirectionalLight("#fff0d7", 3.2);
   key.position.set(-6, 12, 3);
   world.add(key);
-  const rim = new THREE.DirectionalLight("#a4a3ff", quality === "cinematic" ? 2.1 : 1.3);
+  const rim = new THREE.DirectionalLight("#8bdfcf", quality === "cinematic" ? 2.7 : 1.0);
   rim.position.set(5, 3, -7);
   world.add(rim);
   const floor = new THREE.Mesh(
@@ -179,9 +180,29 @@ export function mountObservatory(
   function frame(id?: string, immediate = false) {
     const node = id ? positions.get(id) : undefined;
     const target = node ? position(node) : new THREE.Vector3();
-    const span = Math.max(size?.width ?? 9, size?.depth ?? 9);
-    const radius = node ? 7 : span * Math.max(1.22, 1.08 / Math.max(camera.aspect, .55));
-    const to = target.clone().add(new THREE.Vector3(.58, .7, .78).normalize().multiplyScalar(radius));
+    const bounds = new THREE.Box3();
+    for (const district of size?.districts ?? []) {
+      bounds.expandByPoint(new THREE.Vector3(district.x-district.width/2, 0, district.z-district.depth/2));
+      bounds.expandByPoint(new THREE.Vector3(district.x+district.width/2, 2, district.z+district.depth/2));
+    }
+    const sphere = bounds.isEmpty() ? new THREE.Sphere(new THREE.Vector3(), 5) : bounds.getBoundingSphere(new THREE.Sphere());
+    if (!node) target.copy(sphere.center);
+    let radius = frameDistance(1.7, camera.aspect, camera.fov);
+    if (!node) {
+      const direction = new THREE.Vector3(.42,.7,.8).normalize();
+      const right = new THREE.Vector3().crossVectors(new THREE.Vector3(0,1,0),direction).normalize();
+      const up = new THREE.Vector3().crossVectors(direction,right);
+      const tanV = Math.tan(camera.fov*Math.PI/360);
+      radius = 0;
+      for (const x of [bounds.min.x,bounds.max.x]) for (const y of [bounds.min.y,bounds.max.y])
+        for (const z of [bounds.min.z,bounds.max.z]) {
+          const relative = new THREE.Vector3(x,y,z).sub(target);
+          radius = Math.max(radius,relative.dot(direction)+Math.max(
+            Math.abs(relative.dot(right))/(tanV*camera.aspect),Math.abs(relative.dot(up))/tanV));
+        }
+      radius = Math.max(6,radius*1.12);
+    }
+    const to = target.clone().add(new THREE.Vector3(.42, .7, .8).normalize().multiplyScalar(radius));
     if (immediate) {
       camera.position.copy(to);
       controls.target.copy(target);
@@ -190,9 +211,10 @@ export function mountObservatory(
     } else move(to, target);
   }
 
-  function edgePoints(only?: string) {
+  function edgePoints(only?: string, kind?: string) {
     const points: THREE.Vector3[] = [];
     for (const edge of size?.edges ?? []) {
+      if (kind && edge.kind !== kind) continue;
       if (only && edge.from !== only && edge.to !== only) continue;
       const a = positions.get(edge.from), b = positions.get(edge.to);
       if (!a || !b || a === b) continue;
@@ -277,8 +299,8 @@ export function mountObservatory(
     size = layout;
     for (const node of layout.nodes) positions.set(node.id, node);
     const transform = new THREE.Object3D();
-    const slabs = new THREE.BoxGeometry(1, .16, 1);
-    const slabMaterial = new THREE.MeshStandardMaterial({ color: "#34416b", roughness: .66, metalness: .38 });
+    const slabs = new RoundedBoxGeometry(1, .28, 1, 1, .12);
+    const slabMaterial = new THREE.MeshStandardMaterial({ color: "#48645e", roughness: .48, metalness: .32 });
     const platforms = new THREE.InstancedMesh(slabs, slabMaterial, layout.districts.length);
     layout.districts.forEach((group, index) => {
       transform.position.set(group.x, -.15, group.z);
@@ -290,6 +312,20 @@ export function mountObservatory(
     geometries.add(slabs);
     materials.add(slabMaterial);
     layer.add(platforms);
+    if (quality !== "compatibility") {
+      const baseMaterial = new THREE.MeshStandardMaterial({color:"#253a36",roughness:.7,metalness:.2});
+      const bases = new THREE.InstancedMesh(slabs,baseMaterial,layout.districts.length);
+      layout.districts.forEach((group,index) => {
+        transform.position.set(group.x,-.42,group.z);
+        transform.scale.set(group.width+.45,1.1,group.depth+.45);
+        transform.updateMatrix();
+        bases.setMatrixAt(index,transform.matrix);
+      });
+      materials.add(baseMaterial);
+      instances.push({mesh:bases,nodes:[]});
+      layer.add(bases);
+    }
+
     if (layout.districts.length <= 10) {
       for (const district of layout.districts) {
         const element = document.createElement("span");
@@ -319,11 +355,18 @@ export function mountObservatory(
       instances.push({ mesh, nodes });
       layer.add(mesh);
     }
-    const links = new THREE.BufferGeometry().setFromPoints(edgePoints());
-    const linkStyle = new THREE.LineBasicMaterial({ color: ice, transparent: true, opacity: .38, toneMapped: false });
-    geometries.add(links);
-    materials.add(linkStyle);
-    layer.add(new THREE.LineSegments(links, linkStyle));
+    for (const kind of new Set(layout.edges.map(edge => edge.kind))) {
+      const style = relationshipStyle(kind);
+      const links = new THREE.BufferGeometry().setFromPoints(edgePoints(undefined, kind));
+      const options = { color:style.color, transparent:true, opacity:kind === "CONTAINS" ? .25 : .7, toneMapped:false };
+      const material = style.pattern === "solid" ? new THREE.LineBasicMaterial(options)
+        : new THREE.LineDashedMaterial({...options,dashSize:style.pattern === "dotted" ? .06 : .35,gapSize:.18});
+      const path = new THREE.LineSegments(links,material);
+      path.computeLineDistances();
+      geometries.add(links);
+      materials.add(material);
+      layer.add(path);
+    }
     const selectedStyle = new THREE.LineBasicMaterial({ color: amber, transparent: true, opacity: .96, toneMapped: false });
     materials.add(selectedStyle);
     highlight = new THREE.LineSegments(new THREE.BufferGeometry(), selectedStyle);
@@ -390,6 +433,7 @@ export function mountObservatory(
     camera.aspect = width / height;
     camera.updateProjectionMatrix();
     renderer.setSize(width, height);
+    if (size) frame(drawn || undefined, true);
     redraw();
   }
   const observer = new ResizeObserver(resize);

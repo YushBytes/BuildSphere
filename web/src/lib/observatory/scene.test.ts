@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { layoutScene, sceneFromGraph } from "./scene";
+import { frameDistance, relationshipStyle, layoutScene, sceneFromGraph } from "./scene";
 
 const scope = { project: "project-1", version: "archive-1", analysis: "analysis-1" };
 const entities = Array.from({ length: 185 }, (_, i) => ({
@@ -42,5 +42,20 @@ describe("semantic observatory", () => {
     const detail = layoutScene(scene, "node-184", "connections", "cinematic");
     expect(detail.nodes.map(node => node.id).sort()).toEqual(["node-178", "node-179", "node-184"]);
     expect(layoutScene({ ...scene, nodes: [...scene.nodes].reverse() }, "node-184", "connections", "cinematic")).toEqual(detail);
+  });
+});
+
+
+describe("observatory visual grammar and framing", () => {
+  it("uses patterns as well as colors for actual relationship types", () => {
+    expect(relationshipStyle("CALLS").pattern).toBe("solid");
+    expect(relationshipStyle("IMPORTS").pattern).toBe("dashed");
+    expect(relationshipStyle("CONTAINS").pattern).toBe("dotted");
+    expect(relationshipStyle("FUTURE_KIND").label).toBe("FUTURE_KIND");
+  });
+  it("fits the same bounds farther away on narrow screens and scales with scene radius", () => {
+    expect(frameDistance(10,.5,43)).toBeGreaterThan(frameDistance(10,2,43));
+    expect(frameDistance(20,1,43)).toBeCloseTo(frameDistance(10,1,43)*2);
+    expect(Number.isFinite(frameDistance(10,0,43))).toBe(true);
   });
 });
