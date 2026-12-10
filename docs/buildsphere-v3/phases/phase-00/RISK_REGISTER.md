@@ -34,6 +34,8 @@ Severity and likelihood are qualitative audit judgments. “Possible/unknown” 
 | R-28 | Cross-feature integration complexity | high | likely | Graphs, guide, tests, previews, findings and versions | 1–17 | Shared context/evidence; vertical slices | Source→preview→test→finding→revalidate lifecycle | planning risk | no |
 | R-29 | Disk and evidence retention | high | likely | Original ~18.18 GB free; correction inventory ~17.64 GB free and ~17.09 GB existing logical model storage | 1, 10–17 | Quota and expiry design without deleting user data | Low-disk/backpressure and safe cleanup tests | observed capacity | blocks jobs below safe budget |
 | R-30 | Voice permissions and privacy | medium | certain | microphone=() header; no voice pipeline | 9 | Intentional permission policy and explicit capture | Consent/interrupt/privacy/retention tests | confirmed prerequisite | blocks voice feature |
+| R-31 | Intermittent mobile sign-in contrast | medium | observed | Final correction SHA 7979a18, run 48500168104: measured 4.31:1 versus 4.5:1; repeat classified one case flaky | 0, 3, 16, 17 | Investigate animated and settled contrast in a separately authorized fix; preserve assertions and thresholds | Reproduce mobile light/dark states and entry animation; repeated actual browser contrast checks | unresolved; workflow success after retry is not a fix | blocks unqualified sign-in accessibility/visual-completion claims |
+
 
 ## Final-correction risk follow-up
 

@@ -42,3 +42,12 @@ The initial Phase 0 baseline remains historical evidence; this addendum does not
 - [x] Preserve historical local 1055/3/9 and scripted 29/31 results; append 20 stable correction requirements (526 total).
 - [ ] Publish the documentation follow-up and independently verify its exact final SHA, remote policy blob and all CI job conclusions in final attestation.
 - [ ] Obtain final product-owner approval; Phase 1 remains not started/not authorized.
+
+## Tested correction result and final finding-record verification
+
+- [x] Verify tested correction SHA 7979a18 / run 48500168104: all seven job conclusions success on attempt 2.
+- [x] Retain first frontend attempt failure and subsequent 53 passed / 1 flaky / 2 skipped; no assertions, thresholds or source changed.
+- [x] Record unresolved mobile sign-in contrast risk R-31, known issue and bounded diagnostic limitations permanently.
+- [x] Preserve local 1055/3/9 and scripted 29/31 historical baselines.
+- [ ] Independently verify the following documentation-only finding commit's exact remote SHA and CI in final attestation; never inherit the tested parent result.
+- [ ] Obtain final product-owner approval. Phase 1 remains not started; no frontend fix is authorized by these corrections.

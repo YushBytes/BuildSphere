@@ -27,3 +27,9 @@ Actual correction start `37750e8f854596f41db53a7f50f8204c45baf6f1`; CI-enabling 
 The [frontend standard](FRONTEND_QUALITY_STANDARD.md) existed at 37750e8 but not 713f7d6; it now includes all feature-specific requirements and candidates. Read [skill locations](phases/phase-00/FRONTEND_SKILL_CATALOG.md), [four-model metadata and evaluation methodology](phases/phase-00/LOCAL_AI_MODEL_INVENTORY.md), the updated risk register and 526-row traceability matrix. Model identities are full digests, not mutable latest tags. GPU inference remains unverified despite packaged ROCm/Vulkan files; Docker engine unavailable; no models loaded/downloaded or benchmarked.
 
 Preserve original local test/Bench records (1055/3/9 and 29/31), protected paths, unrelated files and main/V2. New production code, model/provider integration, data migration, frontend implementation and Phase 1 work remain unauthorized. Owner accepted selective migration/V2 only in principle; await final Phase 0 approval and a future phase-specific prompt.
+
+## Observed frontend contrast risk and tested correction result
+
+Tested SHA 7979a18 / run 48500168104 succeeded on attempt 2 with all seven jobs successful, but mobile sign-in contrast remains R-31: initial job failure, then a requested unchanged-job rerun with 53 passed / 1 flaky / 2 skipped. Preserve the finding; do not call it fixed or assume animation timing as the proven cause. Read [known issues](KNOWN_ISSUES.md), [CI log](CI_VERIFICATION_LOG.md) and [evidence](phases/phase-00/evidence/frontend-contrast-finding.json). No source/tests/gates were changed to clear it.
+
+This finding-record commit is documentation-only and must be independently CI-verified after publication; its final SHA/run/results are in final chat and local attestation. Original local tests/Bench remain 1055/3/9 and 29/31. Await final owner approval and any separately authorized narrow accessibility fix; do not begin Phase 1.

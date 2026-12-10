@@ -11,3 +11,9 @@ CI: V3 push does not match the existing workflow branch filter. Do not change CI
 ## Final Phase 0 test disposition
 
 The full safe Python baseline had 1,055 passes, 3 Windows link-permission failures and 9 skips. Outside the restricted shell, two junction cases passed and one symlink case skipped because the host disallows the operation. Thus the local security-link behavior is still not fully verified. Do not remove tests, change host security or weaken assertions. Current exact V2 CI is complementary Linux evidence, not proof for a later V3 SHA.
+
+## Observed correction CI accessibility finding — R-31
+
+On tested correction SHA 7979a18, run 48500168104 initially failed the mobile configured-sign-in axe contrast case: 4.31:1 measured versus 4.5:1 required on the entry story paragraph. The requested unchanged-job rerun succeeded, but the same case was classified flaky (53 passed, 1 flaky, 2 skipped). The first failure and repeat are retained in [finding evidence](phases/phase-00/evidence/frontend-contrast-finding.json) and the [CI log](CI_VERIFICATION_LOG.md).
+
+The cause is unverified. Animation timing is plausible from source and a bounded local observation, but local axe did not reproduce the failure. No assertion was removed or weakened and no frontend code was changed. A separately authorized focused fix/investigation is future work, not Phase 1 implementation already performed. Green workflow status does not resolve R-31 or grant final visual/accessibility approval.

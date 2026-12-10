@@ -1,0 +1,41 @@
+{
+  "run_id": 48500168104,
+  "sha": "7979a18870bf1bf72f1b6085be6c71f6e11f5dd9",
+  "job_id": 148992360700,
+  "suite": "configured sign-in remains accessible in both themes without development identity [mobile]",
+  "assertion_unchanged": true,
+  "result": "1 failed, 53 passed, 2 skipped; built-in retry also failed",
+  "measured_contrast": 4.31,
+  "required_contrast": 4.5,
+  "foreground": "#66766a",
+  "background": "#f2f3ed",
+  "target": "div[data-enter=\"true\"] > p",
+  "hypothesis": "Entry-animation opacity may influence sampled contrast; not established as root cause",
+  "source_review": [
+    "web/e2e/app.spec.ts:147",
+    "web/src/app/globals.css:200",
+    "web/src/app/globals.css:203"
+  ],
+  "test_or_frontend_changes": false,
+  "diagnostic_job_rerun": "Requested one frontend-only rerun after parent completion; latest workflow attempt 2 successful, case remains classified flaky",
+  "rerun_summary": "53 passed, 1 flaky, 2 skipped",
+  "resolution_status": "Unresolved; retry success does not establish a fixed cause or stable visual/accessibility compliance",
+  "bounded_local_observation": {
+    "sha": "7979a18870bf1bf72f1b6085be6c71f6e11f5dd9",
+    "configuration": "Unchanged production Next app; existing E2E OIDC session fixture; no real backend/provider; external requests blocked",
+    "initial_computed_style": {
+      "color": "rgb(82, 100, 88)",
+      "opacity": "0.156957",
+      "animations": [
+        {
+          "playState": "running",
+          "currentTime": 16.654999999923177
+        }
+      ]
+    },
+    "initial_axe_violations": [],
+    "settled_axe_violations": [],
+    "owned_services_stopped": true,
+    "limitations": "No local contrast failure reproduced; running entry animation observed; timing cause remains a hypothesis"
+  }
+}

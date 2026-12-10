@@ -1,0 +1,154 @@
+{
+  "checked_at_utc": "2026-12-10T08:19:25.878350+00:00",
+  "tested_sha": "7979a18870bf1bf72f1b6085be6c71f6e11f5dd9",
+  "run_id": 48500168104,
+  "run_attempt": 2,
+  "conclusion": "success",
+  "html_url": "https://github.com/YushBytes/BuildSphere/actions/runs/48500168104",
+  "all_job_attempts": [
+    {
+      "id": 148992359225,
+      "name": "Assembly Sandbox + Quality Guardian + Recovery Engine + Delivery builds on a real runtime (gVisor...",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "started_at": "2026-12-10T07:57:55Z",
+      "completed_at": "2026-12-10T08:00:28Z",
+      "html_url": "https://github.com/YushBytes/BuildSphere/actions/runs/48500168104/job/148992359225"
+    },
+    {
+      "id": 148992359426,
+      "name": "Docker image build + compose integration (agents, project intelligence, sandbox, quality, recover...",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "started_at": "2026-12-10T07:57:55Z",
+      "completed_at": "2026-12-10T08:02:04Z",
+      "html_url": "https://github.com/YushBytes/BuildSphere/actions/runs/48500168104/job/148992359426"
+    },
+    {
+      "id": 148992359657,
+      "name": "Tests (Python 3.12, PostgreSQL 16 + SQLite)",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "started_at": "2026-12-10T07:57:55Z",
+      "completed_at": "2026-12-10T08:11:45Z",
+      "html_url": "https://github.com/YushBytes/BuildSphere/actions/runs/48500168104/job/148992359657"
+    },
+    {
+      "id": 148992360677,
+      "name": "BuildSphere Bench, backup/restore, performance and production-config checks (PostgreSQL 16 + SQLite)",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "started_at": "2026-12-10T07:57:55Z",
+      "completed_at": "2026-12-10T07:59:18Z",
+      "html_url": "https://github.com/YushBytes/BuildSphere/actions/runs/48500168104/job/148992360677"
+    },
+    {
+      "id": 148992360700,
+      "name": "Frontend (lint, types, unit/component/integration tests, production build, audit, end-to-end)",
+      "status": "completed",
+      "conclusion": "failure",
+      "run_attempt": 1,
+      "started_at": "2026-12-10T07:57:55Z",
+      "completed_at": "2026-12-10T08:02:27Z",
+      "html_url": "https://github.com/YushBytes/BuildSphere/actions/runs/48500168104/job/148992360700"
+    },
+    {
+      "id": 148992360716,
+      "name": "Lint, types, dependency audit",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "started_at": "2026-12-10T07:57:55Z",
+      "completed_at": "2026-12-10T07:58:34Z",
+      "html_url": "https://github.com/YushBytes/BuildSphere/actions/runs/48500168104/job/148992360716"
+    },
+    {
+      "id": 148992360896,
+      "name": "Cross-system integration and security (lifecycle, tenant isolation, failures; PostgreSQL 16 + SQL...",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "started_at": "2026-12-10T07:57:55Z",
+      "completed_at": "2026-12-10T08:01:07Z",
+      "html_url": "https://github.com/YushBytes/BuildSphere/actions/runs/48500168104/job/148992360896"
+    },
+    {
+      "id": 148999763514,
+      "name": "Frontend (lint, types, unit/component/integration tests, production build, audit, end-to-end)",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 2,
+      "started_at": "2026-12-10T08:12:28Z",
+      "completed_at": "2026-12-10T08:16:41Z",
+      "html_url": "https://github.com/YushBytes/BuildSphere/actions/runs/48500168104/job/148999763514"
+    },
+    {
+      "id": 148999765378,
+      "name": "Docker image build + compose integration (agents, project intelligence, sandbox, quality, recover...",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 2,
+      "started_at": "2026-12-10T07:57:55Z",
+      "completed_at": "2026-12-10T08:02:04Z",
+      "html_url": "https://github.com/YushBytes/BuildSphere/actions/runs/48500168104/job/148999765378"
+    },
+    {
+      "id": 148999766510,
+      "name": "Tests (Python 3.12, PostgreSQL 16 + SQLite)",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 2,
+      "started_at": "2026-12-10T07:57:55Z",
+      "completed_at": "2026-12-10T08:11:45Z",
+      "html_url": "https://github.com/YushBytes/BuildSphere/actions/runs/48500168104/job/148999766510"
+    },
+    {
+      "id": 148999766749,
+      "name": "Assembly Sandbox + Quality Guardian + Recovery Engine + Delivery builds on a real runtime (gVisor...",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 2,
+      "started_at": "2026-12-10T07:57:55Z",
+      "completed_at": "2026-12-10T08:00:28Z",
+      "html_url": "https://github.com/YushBytes/BuildSphere/actions/runs/48500168104/job/148999766749"
+    },
+    {
+      "id": 148999836542,
+      "name": "Lint, types, dependency audit",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 2,
+      "started_at": "2026-12-10T07:57:55Z",
+      "completed_at": "2026-12-10T07:58:34Z",
+      "html_url": "https://github.com/YushBytes/BuildSphere/actions/runs/48500168104/job/148999836542"
+    },
+    {
+      "id": 148999845852,
+      "name": "BuildSphere Bench, backup/restore, performance and production-config checks (PostgreSQL 16 + SQLite)",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 2,
+      "started_at": "2026-12-10T07:57:55Z",
+      "completed_at": "2026-12-10T07:59:18Z",
+      "html_url": "https://github.com/YushBytes/BuildSphere/actions/runs/48500168104/job/148999845852"
+    },
+    {
+      "id": 148999846141,
+      "name": "Cross-system integration and security (lifecycle, tenant isolation, failures; PostgreSQL 16 + SQL...",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 2,
+      "started_at": "2026-12-10T07:57:55Z",
+      "completed_at": "2026-12-10T08:01:07Z",
+      "html_url": "https://github.com/YushBytes/BuildSphere/actions/runs/48500168104/job/148999846141"
+    }
+  ],
+  "first_attempt": "Six required jobs passed; frontend failed with 1 failed, 53 passed, 2 skipped",
+  "frontend_rerun": "53 passed, 1 flaky, 2 skipped; configured internal retry passed the contrast case",
+  "no_source_test_threshold_or_gate_changes": true,
+  "scope": "Tested SHA checkpoint; the following documentation-only finding commit must have independent final-SHA CI verification"
+}
