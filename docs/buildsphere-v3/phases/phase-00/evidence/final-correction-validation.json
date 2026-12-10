@@ -1,0 +1,23 @@
+{
+  "markdown_files": 36,
+  "screenshots": 8,
+  "json_evidence": 22,
+  "local_links_checked": 185,
+  "requirements": 526,
+  "all_16_parts": true,
+  "credential_pattern_scan": "passed",
+  "errors": [],
+  "correction_checks": {
+    "missing_policy_terms": [],
+    "missing_mandatory_links": [],
+    "parser_tracked": false,
+    "only_workflow_change_v3_branch": true,
+    "original_506_requirement_ids_preserved": true
+  },
+  "protected_integrity": {
+    "unchanged": true,
+    "files": 10985
+  },
+  "historical_local_suite_unchanged": "1055 passed, 3 failed, 9 skipped",
+  "historical_scripted_bench_unchanged": "29/31"
+}

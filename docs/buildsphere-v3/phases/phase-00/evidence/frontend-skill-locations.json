@@ -1,0 +1,111 @@
+{
+  "checked_at_utc": "2026-12-10T07:48:58.437121+00:00",
+  "scope": "Current session catalog and actual installed instruction paths; instruction availability is distinct from connected tool access",
+  "skills": [
+    {
+      "name": "find-skills",
+      "location": "C:/Users/ayush/.agents/skills/find-skills/SKILL.md",
+      "instruction_present": true,
+      "sha256": "c00eeea0e13e74fe4a9d84ba0a8542205a1b736d65f13134fe1a6647eb14976f",
+      "purpose": "Installed-skill discovery",
+      "phase0_and_future_use": "Read in Phase 0; discover current skills before each feature and record gaps; no install invoked"
+    },
+    {
+      "name": "design-taste-frontend",
+      "location": "C:/Users/ayush/.agents/skills/design-taste-frontend/SKILL.md",
+      "instruction_present": true,
+      "sha256": "dfd1190acb78995c35294bc8bdd36aa14ce54aee9b0707ce9d6d12524209721f",
+      "purpose": "Creative frontend/design/motion/performance guidance",
+      "phase0_and_future_use": "Relevant instructions reviewed; future authorized design workflow must respect approved concepts, live APIs and evidence labels; build/finish gates not executed here"
+    },
+    {
+      "name": "web-design-guidelines",
+      "location": "C:/Users/ayush/.agents/skills/web-design-guidelines/SKILL.md",
+      "instruction_present": true,
+      "sha256": "f4647ca866a3accf763777f83e7682954f0187cd6bea7eea0399796652414e8f",
+      "purpose": "UI/UX/accessibility review",
+      "phase0_and_future_use": "Instructions reviewed; fetch current upstream guidelines when doing an actual UI compliance review; no new compliance pass claimed"
+    },
+    {
+      "name": "playwright-cli",
+      "location": "C:/Users/ayush/.agents/skills/playwright-cli/SKILL.md",
+      "instruction_present": true,
+      "sha256": "1c4c34000f6102ee71fe91bf25351a221f7da37f48f2d556e1756f66e17d356f",
+      "purpose": "Browser automation and visual/interaction verification",
+      "phase0_and_future_use": "Read/applied in initial audit; separate fixture tests from real services; capture actual routes/states and measured checks in authorized future phases"
+    },
+    {
+      "name": "imagegen",
+      "location": "C:/Users/ayush/.codex/skills/.system/imagegen/SKILL.md",
+      "instruction_present": true,
+      "sha256": "706d4d96e1d5c9e6023fe3ccabba1bb34b364024d344fd25b8515ec7d28fe3c4",
+      "purpose": "Authorized raster image generation/editing",
+      "phase0_and_future_use": "Scope reviewed; not executed; suitable concepts/assets must not be represented as functional source/runtime evidence or silently invoke paid API fallback"
+    },
+    {
+      "name": "image-to-code",
+      "location": "C:/Users/ayush/.agents/skills/image-to-code/SKILL.md",
+      "instruction_present": true,
+      "sha256": "2944189b448e2a77cbbf55014030b1890a9ec5891acc9fa97fb8c215e0008407",
+      "purpose": "Image-first website concepts and implementation",
+      "phase0_and_future_use": "Scope reviewed; no workflow executed; apply only to authorized relevant visual work after approved scope/concepts"
+    },
+    {
+      "name": "built-in-browser",
+      "location": "C:/Users/ayush/.agents/skills/synced/54dcb49e-5142-4ab0-84b6-4d531aef7fde_7fe72753-9abc-4fb7-a473-27a368e0fcfe/built-in-browser/SKILL.md",
+      "instruction_present": true,
+      "sha256": "c543ba620d3268d029baacca69c28e915d691e75a248bfb35c2e66806ac81926",
+      "purpose": "Codex built-in browser workflow",
+      "phase0_and_future_use": "Instruction available; recheck tool access and read full skill before invoking that browser; not used for these corrections"
+    },
+    {
+      "name": "chrome-browser",
+      "location": "C:/Users/ayush/.agents/skills/synced/54dcb49e-5142-4ab0-84b6-4d531aef7fde_7fe72753-9abc-4fb7-a473-27a368e0fcfe/chrome-browser/SKILL.md",
+      "instruction_present": true,
+      "sha256": "c6872963873f50c63c195d99eeef35ce19202908677ad89a41e147fca61e9a9a",
+      "purpose": "Codex Chrome extension workflow",
+      "phase0_and_future_use": "Instruction available; recheck extension/site permission and read full skill before invoking; not used for these corrections"
+    },
+    {
+      "name": "figma:figma-3d-transforms",
+      "location": "C:/Users/ayush/.codex/plugins/cache/claude-plugins-official/figma/2.2.211/skills/figma-3d-transforms/SKILL.md",
+      "instruction_present": true,
+      "sha256": "f72fffd717a2a588f49a80bbe3d8cd36600757dc4e919712ee424f3c4e5564f8",
+      "purpose": "Perspective/depth transforms in Figma",
+      "phase0_and_future_use": "Cached instructions present; connector access unverified; read when an authorized Figma task needs this workflow; not used"
+    },
+    {
+      "name": "figma:figma-shaders",
+      "location": "C:/Users/ayush/.codex/plugins/cache/claude-plugins-official/figma/2.2.211/skills/figma-shaders/SKILL.md",
+      "instruction_present": true,
+      "sha256": "1e322475244aa4d1d8afddbdf91fa761a88901d268037dce8a81bb438fbafda5",
+      "purpose": "Figma shader authoring prerequisite",
+      "phase0_and_future_use": "Cached instructions present; not proof of runtime WebGL shader support; mandatory read before relevant Figma shader tool, not used"
+    },
+    {
+      "name": "figma:figma-use-motion",
+      "location": "C:/Users/ayush/.codex/plugins/cache/claude-plugins-official/figma/2.2.211/skills/figma-use-motion/SKILL.md",
+      "instruction_present": true,
+      "sha256": "be8490d6397584f5cd75f0df5286952c44835c6f08c66d068efd3c6ce5016919",
+      "purpose": "Figma animation inspection/editing",
+      "phase0_and_future_use": "Cached instructions present; load with figma-use for authorized file-context motion work; connector unverified, not used"
+    },
+    {
+      "name": "figma:figma-implement-motion",
+      "location": "C:/Users/ayush/.codex/plugins/cache/claude-plugins-official/figma/2.2.211/skills/figma-implement-motion/SKILL.md",
+      "instruction_present": true,
+      "sha256": "12a2430384ee9b4a1597597ae2201e9163599d68369b7477303aaf8d58eb3c5a",
+      "purpose": "Translate Figma motion into app code",
+      "phase0_and_future_use": "Cached instructions present; read for an authorized Figma-to-code motion task; no implementation authorized here"
+    },
+    {
+      "name": "figma:figma-generate-design",
+      "location": "C:/Users/ayush/.codex/plugins/cache/claude-plugins-official/figma/2.2.211/skills/figma-generate-design/SKILL.md",
+      "instruction_present": true,
+      "sha256": "3b33e5d2de0efa673189d1230368cb4c146b72c107d7ec2fe7acc7045d4d5098",
+      "purpose": "Compose application screens in Figma",
+      "phase0_and_future_use": "Cached instructions present; use with mandatory figma-use prerequisites only for authorized Figma task; not used"
+    }
+  ],
+  "new_skill_installations": 0
+}

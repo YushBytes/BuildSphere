@@ -8,6 +8,8 @@ Authoritative controls: [free-first policy](FREE_FIRST_POLICY.md), [security](SE
 
 Mandatory cross-phase supplement: [Frontend Quality Standard](FRONTEND_QUALITY_STANDARD.md), approved 2026-12-10, applies to Phases 0–17. Every future user-facing phase must record feature-relevant design research, truthful skill usage, actual backend/AI integration, browser/screenshots/interaction evidence, accessibility, measured graphics performance and product-owner visual approval using its [phase acceptance checklist](phases/FRONTEND_QUALITY_ACCEPTANCE_TEMPLATE.md). Phase 0 remains policy/audit/documentation only. This supplement preserves the 16 original parts below and adds stable `BS3-FQ-*` requirements rather than renumbering them.
 
+The final correction supplement expands that standard with custom materials, feature-specific visual outcomes, the complete technology candidate list and explicit skill-source/permissions/license review. [Actual skill locations](phases/phase-00/FRONTEND_SKILL_CATALOG.md) and [installed local AI inventory](phases/phase-00/LOCAL_AI_MODEL_INVENTORY.md) are audit evidence, not dependency adoption or feature completion.
+
 Create a permanent master specification containing the following requirements.
 
 Treat these as approved product requirements, not optional brainstorming suggestions.

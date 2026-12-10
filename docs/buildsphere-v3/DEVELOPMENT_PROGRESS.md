@@ -29,3 +29,16 @@ Audited base `efc68739f46addb65833e4997012ea4c6cd9aabc`; original main `c66413a5
 - [x] Keep this addendum documentation-only; no libraries, graphics, frontend features or new performance claims.
 
 The initial Phase 0 baseline remains historical evidence; this addendum does not rerun or relabel its results. Phase 0 remains PARTIAL / awaiting owner review. Phase 1 is not started.
+
+## Final correction checklist — 2026-12-10
+
+- [x] Verify actual local/remote starting HEAD `37750e8f854596f41db53a7f50f8204c45baf6f1` and preserved main/V2/user files.
+- [x] Inspect the sole workflow, permissions, secret/provider/deployment use and parser exclusion; authorize only the one-line V3 push-filter addition.
+- [x] Commit/push `ee6b5200d2946e0ba2d7746493966fe89da92ebe` and observe actual V3 run [48498465249](https://github.com/YushBytes/BuildSphere/actions/runs/48498465249); status **in_progress / pending** at 2026-12-10T07:56:33.020975+00:00.
+- [ ] Verify all seven jobs for the exact CI-enabling SHA; no pending/failed job counted as passed.
+- [x] Verify existing remote frontend policy/history; expand feature-specific requirements, candidate technologies and skill-installation review.
+- [x] Record 13 actual installed skill instruction locations/purposes/usage limits and four installed model digests/configurations.
+- [x] Record disk/model storage, packaged-versus-verified GPU backends and unavailable local Docker; no downloads or benchmarks.
+- [x] Preserve historical local 1055/3/9 and scripted 29/31 results; append 20 stable correction requirements (526 total).
+- [ ] Publish the documentation follow-up and independently verify its exact final SHA, remote policy blob and all CI job conclusions in final attestation.
+- [ ] Obtain final product-owner approval; Phase 1 remains not started/not authorized.

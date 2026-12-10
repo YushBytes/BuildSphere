@@ -1,5 +1,7 @@
 # Hardware and local AI feasibility
 
+Current correction follow-up: [installed local model inventory](LOCAL_AI_MODEL_INVENTORY.md) records all four exact installed digests, sizes, quantization, advertised context/capabilities and stored generation parameters, current free disk, measured logical model storage, packaged backend files, unverified RX 5500M acceleration, unavailable Docker engine and the planning-only Phase 1 evaluation method. Values below remain the original audit observations; do not silently replace them with newer point-in-time measurements.
+
 Read-only observations on 2026-12-10; no device identifiers collected. Restricted-shell CIM initially denied access; authorized read-only inspection outside that shell succeeded.
 
 | Resource | Observed value | Interpretation / limit |

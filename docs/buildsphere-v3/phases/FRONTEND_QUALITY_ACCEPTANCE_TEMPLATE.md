@@ -9,8 +9,10 @@ For each item replace **NOT RECORDED** with PASS, PARTIAL, BLOCKED, FAIL or NOT 
 | Acceptance item | Status | Evidence / limitations / corrective action |
 |---|---|---|
 | Approved concepts reviewed; premium immersive graphical intent is explicit | NOT RECORDED | Concept identifiers and owner decision |
+| Applicable feature-specific visual outcomes from the standard are covered | NOT RECORDED | Map feature and phase, actual structures/stories/audio/session/pathway/preview/evolution evidence; custom materials where appropriate |
 | Feature-relevant research completed before implementation | NOT RECORDED | Reference ledger covering the mandatory reference set and any justified non-applicability |
 | Relevant skills discovered, instructions read and actual use accurately recorded | NOT RECORDED | Skill ledger; distinguish cached instructions from tool availability/execution |
+| Any proposed third-party skill installation has source, permissions and licensing review | NOT RECORDED | Actual instruction locations and reviewed source/version; no untrusted install |
 | Library/asset adoption justified without unnecessary overlap | NOT RECORDED | Exact versions, licenses, compatibility, maintenance, cost and performance tradeoffs |
 | Original visual implementation follows the approved direction | NOT RECORDED | Screens and comparison to approved concepts; no copied proprietary assets |
 | Graphical structures and pathways use validated actual project/version data | NOT RECORDED | Backend/AI/source evidence; label inference and unavailable capabilities |
@@ -24,6 +26,7 @@ For each item replace **NOT RECORDED** with PASS, PARTIAL, BLOCKED, FAIL or NOT 
 | Reduced motion and alternative scene navigation verified | NOT RECORDED | Browser settings and observed behavior |
 | Actual graphical performance measured against approved feature targets | NOT RECORDED | Hardware/browser/viewport/profile/workload/duration, frame times, responsiveness and resource usage |
 | Instancing/LOD/adaptive rendering/assets/shaders/lazy loading/resource disposal assessed where relevant | NOT RECORDED | Measurements and reasons for adopted or unnecessary techniques |
+| Culling and workload scheduling preserve premium graphics under actual hardware constraints | NOT RECORDED | Measured quality/resource tradeoffs; no generic-dashboard substitution |
 | Visual defects corrected and affected checks repeated | NOT RECORDED | Defect list, corrective commits and remaining limitations |
 | No prohibited shortcuts, fake functionality or mandatory paid graphics dependencies | NOT RECORDED | Explicit review against standard section 6 |
 | Final product-owner visual review completed | NOT RECORDED | Owner decision, date and approved concept/screenshot references |

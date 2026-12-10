@@ -2,6 +2,8 @@
 
 Policy addendum, 2026-12-10. Source checkpoint: `713f7d6282b58e7ede5083f3395b8d737c552d64`. Authority: [mandatory frontend quality standard](../../FRONTEND_QUALITY_STANDARD.md). Scope is installed-skill discovery, source inspection and documentation only. No frontend code, library, asset, animation, scene or performance configuration was changed. No new rendering benchmark or external reference-site research is claimed for this addendum.
 
+Final correction supplement: the [installed skill catalog](FRONTEND_SKILL_CATALOG.md) now records 13 verified actual instruction paths, their purposes, future-use guidance and availability limits. The dedicated policy was absent at the older `713f7d6` checkpoint and added in `37750e8`, not missing from current V3; current remote presence was verified through the GitHub Contents API. That historical difference does not authorize claiming a new UI implementation or rerunning visual approval.
+
 ## Available skills and actual usage
 
 Discovery used the current session skill catalog and read-only searches of the local agent skills, system skills and bundled/plugin cache roots. Instruction presence was directly verified for the six skills below. [Inventory evidence](evidence/frontend-skill-inventory.json) records their SHA-256 instruction hashes; these identify the inspected instructions without committing machine-specific skill paths. Recheck availability in each future phase.

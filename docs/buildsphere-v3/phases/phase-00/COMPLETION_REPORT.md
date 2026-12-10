@@ -117,7 +117,7 @@ Publication operations are recorded below only after execution. Before publicati
 
 Main `{MAIN}`: run [47772205280](https://github.com/YushBytes/BuildSphere/actions/runs/47772205280), success. V2 `{BASE}`: push [48352183295](https://github.com/YushBytes/BuildSphere/actions/runs/48352183295), seven successful jobs; PR [48352196892](https://github.com/YushBytes/BuildSphere/actions/runs/48352196892), success. Job IDs/results/URLs are in evidence and [CI log](../../CI_VERIFICATION_LOG.md). These are baseline results, not final V3 CI.
 
-Workflow push filter excludes V3; no CI file was modified. Exact publication SHA is queried after push. Absent CI is NOT APPLICABLE to configured V3 push coverage, never “passed.” Independent production security and external provider tests are not established by historical CI.
+At the original publication checkpoint, the workflow push filter excluded V3 and no CI file was modified. The explicitly authorized final corrections now enable V3; the current section below records exact-commit verification. Original publication SHA was queried after push. Absent CI is NOT APPLICABLE to configured V3 push coverage, never “passed.” Independent production security and external provider tests are not established by historical CI.
 
 ## N. Acceptance criteria
 
@@ -138,11 +138,11 @@ Workflow push filter excludes V3; no CI file was modified. Exact publication SHA
 | 13 | Recommended V3 branch/migration | **PASS** | V2 exact base, safely created feature/buildsphere-v3; no merge |
 | 14 | Protected files/existing work preserved | **PASS** | evidence/protection-verification.json; 10985 file hashes unchanged; no product diff |
 | 15 | Phase 1 prerequisites | **PASS** | PHASE_01_PREREQUISITES.md is planning only; no Phase 1 code |
-| 16 | Complete requirements traceability | **PASS** | 482 IDs; all 16 parts, eight core/seven enhancements/five intelligence and global policies mapped |
+| 16 | Complete requirements traceability | **PASS** | Original 482 plus 24 policy and 20 final-correction rows: 526 IDs; no prior ID renumbered or removed |
 | 17 | Actual startup/browser where feasible | **PASS** | Real API/migrated SQLite/worker/import/analysis, 43 proxy responses, 8 screenshots; development identity labelled |
 | 18 | Meaningful documentation commits | **PASS** | Selected Phase 0 docs/evidence/screenshots committed; exact publication checkpoint below |
 | 19 | Verified remote push where safely available | **PASS** | V3 push succeeded; exact local/remote checkpoint SHA and 0/0 tracking verified below |
-| 20 | Exact-commit CI where configured/available | **NOT APPLICABLE** | No V3 push trigger configured; checkpoint exact-SHA query returned 0 runs; final tip rechecked in final attestation; absence is not success |
+| 20 | Exact-commit CI where configured/available | **PARTIAL** | V3 trigger enabled; run 48498465249 at ee6b520; final documentation SHA must not inherit this result |
 
 Final owner approval is not represented by these engineering statuses. Phase remains PARTIAL because verification criteria are partial, even when publication succeeds.
 
@@ -181,3 +181,21 @@ See [publication JSON](evidence/publication-checkpoint.json) and [validation](ev
 After the initial report/publication checkpoint, the owner approved a mandatory graphical quality policy across Phases 0–17. Added [FRONTEND_QUALITY_STANDARD.md](../../FRONTEND_QUALITY_STANDARD.md) (all eight policy areas), [FRONTEND_QUALITY_AUDIT.md](FRONTEND_QUALITY_AUDIT.md) (installed-skill availability/actual usage and source-confirmed graphics infrastructure), [the reusable phase acceptance template](../FRONTEND_QUALITY_ACCEPTANCE_TEMPLATE.md), and [hashed skill inventory](evidence/frontend-skill-inventory.json). Master, design system, roadmap, decisions, progress, handoff, frontend audit and Phase 1 prerequisites link/enforce the standard.
 
 The initial 482 traceability rows are unchanged; 24 appended `BS3-FQ-*` requirements bring current coverage to **506**. These are documented policy requirements, not implemented graphics. The addendum is documentation-only: no frontend feature, library, asset, design gate, browser rerun, new graphical benchmark or final visual approval is claimed. Earlier A–Q metrics and publication SHAs describe their original checkpoint; the policy addendum has its own subsequent documentation commit and final publication attestation. Overall Phase 0 status and unresolved verification limits remain PARTIAL / awaiting review. Phase 1 has not begun.
+
+## Final correction review — 2026-12-10
+
+Correction status: **documentation/hardware/safety corrections prepared; CI in progress**. Overall Phase 0 remains **awaiting final product-owner approval**; original local verification limitations remain explicit. V2/selective migration is accepted **in principle**, not final approval or Phase 1 permission.
+
+Actual correction starting local/remote HEAD was `37750e8f854596f41db53a7f50f8204c45baf6f1`, not the older reviewed `713f7d6`. `git ls-tree` confirms the dedicated frontend policy was absent at 713f7d6 and introduced at 37750e8. GitHub Contents API verified it on V3 before these corrections; it is now extended rather than fabricated as newly recovered. Master/design/roadmap/progress/handoff and traceability reference it. Added feature-specific visual outcomes, full technology candidates, custom materials/culling/scheduling and source/permission/license checks for third-party skills.
+
+Permanent supporting deliverables: [installed model inventory](LOCAL_AI_MODEL_INVENTORY.md), [actual skill locations](FRONTEND_SKILL_CATALOG.md), [hardware follow-up](HARDWARE_ASSESSMENT.md), [model metadata](evidence/local-ai-followup.json), [skill location hashes](evidence/frontend-skill-locations.json), [workflow/protection review](evidence/correction-safety-review.json), current risk/traceability/progress/handoff updates and [CI log](../../CI_VERIFICATION_LOG.md). No frontend, local provider, migration or model evaluation was implemented.
+
+Four installed model tags, exact digests, bytes, quantization/context/capabilities/parameters were recorded without loading/downloading models. Logical existing model storage is 17,091,597,065 bytes; free C: inventory is 17,638,330,368 bytes. Packaged CPU/CUDA/ROCm/Vulkan backends do not verify AMD acceleration. Local Docker engine is unavailable. Phase 1 methodology is planned only; full historical local suite remains **1055 passed / 3 failed / 9 skipped**, scripted Bench **29/31**, regardless of separate hosted CI outcomes.
+
+Authorized CI change: one push-filter line; no jobs/assertions/security gates/secrets/deployments changed. Exact `ee6b5200d2946e0ba2d7746493966fe89da92ebe` run [48498465249](https://github.com/YushBytes/BuildSphere/actions/runs/48498465249) currently **in_progress / pending** at 2026-12-10T07:56:33.020975+00:00. Its job results are in the CI log/evidence. The subsequent documentation-only commit must be independently remote-matched and CI-verified in final chat; these results are not inherited by a new SHA. Original zero-run statements apply to their historical commits only.
+
+Acceptance update: documentation/policy/skill/model/safety corrections are addressed; criterion 20 is pending actual job conclusions. Criteria 6/7 retain their partial local/independent-security limitations; no local test result was relabelled. Final owner approval is separate. Main/V2 refs remain original; initial full protected-file comparison matched all 10,985 hashes; no parser execution, paid API, public deployment, arbitrary imported execution, model download or unrelated user-file change occurred. Only the authorized CI trigger and documentation are in scope.
+
+STOP before Phase 1. Await final product-owner approval. Final publication SHAs, remote matching and exact final run outcomes are supplied in the final report/local attestation without creating an endless chain of self-referential report commits.
+
+[Final correction documentation validation](evidence/final-correction-validation.json) records checked policy coverage/links, 526 unique requirements, preserved prior IDs, unchanged historical baseline values, protected hashes and the single authorized workflow change. The acceptance/checklist state in this committed report is the recorded pre-publication checkpoint; the final chat and actual final-SHA GitHub run independently establish the subsequent publication/CI outcome.

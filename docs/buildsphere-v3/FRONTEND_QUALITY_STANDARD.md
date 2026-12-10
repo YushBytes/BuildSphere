@@ -6,6 +6,8 @@
 
 BuildSphere 3.0 must deliver a premium, immersive, high-fidelity graphical experience. The product owner explicitly prioritizes graphical quality, meaningful interactions, cinematic animation and immersive software visualization.
 
+Core design philosophy: **CodeCharta software visualization + Lusion visual quality + Spline interactivity + BuildSphere AI intelligence.** Transform actual software structures into visual environments, with meaningful 3D, cinematic lighting, custom materials, purposeful animation, spatial depth, interactive pathways, contextual camera movement and evidence-driven visual feedback.
+
 Do not produce a generic AI-generated SaaS dashboard, conventional administrative interface, basic card-based layout or text-heavy frontend. Graphics must communicate actual software structure, functionality, evidence and user objectives. Clear source viewing, readable text and functional controls remain necessary; graphics must help users understand and validate their work.
 
 ## 2. Mandatory design research
@@ -18,7 +20,7 @@ Before implementing any user-facing feature, study feature-relevant design patte
 | [Spline](https://spline.design) | Spatial interaction, object feedback, camera behavior and accessible alternatives |
 | [CodeCharta](https://codecharta.com) | Meaningful software mapping, metrics, navigation and repository-driven visualization |
 | [Linear](https://linear.app) | Interaction clarity, hierarchy, responsiveness and coherent product detail |
-| [Awwwards](https://awwwards.com) | Relevant creative web techniques; assess usability and performance rather than copying award-site effects |
+| [Awwwards](https://www.awwwards.com/) | Relevant creative web techniques; assess usability and performance rather than copying award-site effects |
 | [React Bits](https://reactbits.dev) | Appropriate interactive/motion techniques and the exact component license |
 | [Aceternity UI](https://ui.aceternity.com) | Relevant motion and interaction patterns; avoid default final styling |
 | [Magic UI](https://magicui.design) | Relevant animated controls and compositional techniques |
@@ -38,34 +40,55 @@ Before each applicable phase, discover currently available Codex skills for fron
 
 Keep a phase skill ledger with skill name, installed instruction source/version or hash, availability, instructions read, actual use, contribution, verification artifact and limitations. Separate **available**, **read for audit/planning**, **used for implementation**, **used for verification**, **not applicable**, **unavailable** and **blocked**. Never claim use of an unavailable skill or completion of a workflow that did not run. Discover first; do not install a new skill or dependency merely to make the ledger longer.
 
+Do not install untrusted third-party skills without reviewing their source, requested permissions and licensing. The [installed frontend skill catalog](phases/phase-00/FRONTEND_SKILL_CATALOG.md) records verified instruction locations, purposes, future-use guidance and tool-availability limits. A skill file or package cache alone does not establish an available connector.
+
 The product-owner policy and approved project requirements take precedence over skill defaults. A skill must not force a generic template, static-only architecture that breaks real authentication/API integration, decorative fake data, removal of uncertainty/evidence labels, unapproved palette changes or an unauthorized phase. Resolve conflicts explicitly in the phase decision log. Image-based concepts are design references, never runtime evidence or functioning architecture. Image-generation and image-to-code workflows are not triggered by this documentation-only Phase 0 task.
 
 The current inventory and actual usage record are in [the Phase 0 frontend quality audit](phases/phase-00/FRONTEND_QUALITY_AUDIT.md).
 
 ## 4. Visual implementation requirements
 
-Evaluate appropriate free-first technologies, including Three.js, React Three Fiber, Drei, GLSL shaders, GSAP, Motion, React Bits, Aceternity UI, Magic UI, React Postprocessing and suitable alternatives. This is an evaluation requirement, not an instruction to install them all.
+Evaluate appropriate free-first technologies, including Three.js, React Three Fiber, Drei, GLSL shaders, React Postprocessing, GSAP, Motion, React Bits, Aceternity UI, Magic UI, shadcn/ui, Blender, ELK.js, Graphology, Web Workers, Web Audio API and suitable alternatives. This is an evaluation requirement, not an instruction to install them all.
 
 Before adoption, record exact versions/revisions, licenses for code and assets, framework/runtime compatibility, maintenance evidence, measured or testable performance implications, purpose, alternatives and overlap with existing tools. Do not unnecessarily install overlapping rendering, animation or component libraries. Retain required license notices; free access or an open repository does not establish unrestricted reuse rights.
 
 Use actual project data to drive graphical experiences. Implement meaningful interactions, cinematic transitions, spatial depth, animated pathways, lighting, camera navigation and contextual visual feedback wherever appropriate. Tie objects, relationships, states and movements to validated project/version evidence and real backend/AI capabilities. Clearly distinguish source-confirmed, observed, tested and inferred pathways. Decorative graphics cannot substitute for functional intelligence; model output cannot invent architecture or become arbitrary executable visualization code.
 
+### Mandatory feature-specific visual outcomes
+
+| Feature | Approved graphical requirement | Primary phase |
+|---|---|---|
+| Landing page | Cinematic interactive introduction and premium graphical environment | 3 |
+| Homepage | Immersive intelligent project entry rather than an administrative dashboard | 4 |
+| Project Understanding | Interactive software ecosystem and evidence-grounded AI-generated visual stories | 6 |
+| Smart Project X-Ray | Actual software structures represented as meaningful interactive 3D environments | 7 |
+| Smart Code Explorer | Functionality-centric source exploration, animated relationships and synchronized highlighting | 8 |
+| AI Voice Guide | Real audio-reactive 3D orb with synchronized navigation and contextual explanations | 9 |
+| AI User Testing | Actual browser sessions, simulated user representations, journey visualization and evidence-backed friction analysis | 11 |
+| Backend Testing | Animated request pathways, service relationships and failure visualization | 12 |
+| Launch Preview | Actual running applications in interactive device preview environments | 10 |
+| AI Project Insights | Interactive evidence maps, affected components and diagnostic pathways | 13 |
+| Project Evolution | Meaningful animated architecture and functionality changes across versions | 14 |
+
+These are future implementation requirements, not claims of existing completion. Preserve version/evidence distinctions, label simulated personas, and never replace a running application, real test session or audio signal with a convincing placeholder.
+
 ## 5. Design approval and verification workflow
 
 Every applicable phase must:
 
-1. Review the product owner's approved visual concepts and identify the feature's intended graphical behavior.
-2. Research appropriate references and relevant installed skills before implementation; record decisions and gaps.
-3. Obtain the phase approvals required by the roadmap, then implement the approved graphical direction.
-4. Connect the interface to actual backend and AI functionality; show honest unavailable, partial and failure states.
-5. Run the application locally using safe isolated development data and inspect it in an actual browser.
-6. Capture sanitized screenshots of important screens, with route, viewport, configuration, project/version and commit context.
-7. Test animations and interactions, including selection, camera/navigation synchronization, transitions, interruption and relevant loading/error states.
-8. Review desktop and responsive layouts, keyboard/focus behavior, reduced motion and accessible alternatives.
-9. Measure graphical performance on documented hardware, browser, viewport, quality profile and representative actual-data workloads.
-10. Identify and correct visual defects, then repeat the affected checks and retain evidence of unresolved limitations.
-11. Provide actual screenshots and verification evidence for review, including failed, blocked or unexecuted checks.
-12. Obtain final product-owner visual approval before declaring the phase visually approved and proceeding under the roadmap.
+1. Review approved product requirements and the feature-specific visual outcomes.
+2. Research relevant premium frontend references and applicable installed skills; record decisions and gaps before implementation.
+3. Review original visual concepts approved by the product owner and obtain the roadmap's phase authorization.
+4. Implement the approved graphical direction.
+5. Integrate actual backend and AI functionality, with honest unavailable, partial and failure states.
+6. Run the application locally using safe isolated development data.
+7. Inspect actual browser behavior.
+8. Capture sanitized screenshots with route, viewport, configuration, project/version and commit context.
+9. Verify animations and interactions, including selection, synchronized camera/navigation, interruption, loading and failure states.
+10. Measure graphical performance on documented hardware, browser, viewport, quality profile and representative actual-data workloads.
+11. Review accessibility, keyboard/focus behavior, responsive layouts, reduced motion and alternatives.
+12. Correct visual defects, repeat affected checks and provide actual screenshots/verification evidence, including unresolved limitations.
+13. Obtain final product-owner visual approval before declaring the phase visually approved and proceeding under the roadmap.
 
 Compilation or successful automated tests alone cannot establish frontend completion. A screenshot alone cannot establish interaction quality, working AI/backend integration, accessibility or measured performance. Simulated API tests and generated concepts must remain labelled and separate from actual service evidence. Final visual approval belongs to the product owner.
 
@@ -77,7 +100,7 @@ Maintain accessibility, readable source code and clear functional controls. Do n
 
 ## 7. Performance and accessibility
 
-Use appropriate GPU optimization, instancing, level of detail, adaptive rendering, asset optimization, lazy loading, shader optimization and resource management. Limit unnecessary rendering work and context count, handle context loss, dispose GPU resources/listeners, and measure behavior across navigation and repeated scene mounting. Account for GPU/VRAM contention with local inference and preview/browser workloads.
+Use appropriate GPU optimization, instancing, level of detail, culling, adaptive rendering, asset optimization, lazy loading, shader optimization, workload scheduling and resource management. Limit unnecessary rendering work and context count, handle context loss, dispose GPU resources/listeners, and measure behavior across navigation and repeated scene mounting. Account for GPU/VRAM contention with local inference and preview/browser workloads. Current hardware constraints must inform optimization; they do not justify replacing the product with a generic dashboard.
 
 Provide reduced-motion support and accessible alternatives, including meaningful keyboard/screen-reader navigation and appropriate 2D representations. Do not unnecessarily downgrade the graphical experience. Adaptive quality and fallbacks must preserve product meaning and approved visual intent; document their triggers and tradeoffs rather than silently making a low-quality default.
 

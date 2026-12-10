@@ -1,0 +1,378 @@
+{
+  "observed_at_utc": "2026-12-10T07:48:58.437121+00:00",
+  "ollama_version": "0.40.21",
+  "source": "Loopback Ollama /api/tags and /api/show; no inference/download/model loading",
+  "models": [
+    {
+      "size_bytes": 3324173934,
+      "parameters": "presence_penalty               1.5\ntemperature                    1\ntop_k                          20\ntop_p                          0.95",
+      "details": {
+        "parent_model": "model.gguf",
+        "format": "gguf",
+        "family": "qwen35",
+        "families": [
+          "qwen35"
+        ],
+        "parameter_size": "4.2B",
+        "quantization_level": "Q4_K_M",
+        "context_length": 262144,
+        "embedding_length": 2560,
+        "runner": "llamacpp"
+      },
+      "modified_at": "2026-11-19T03:06:28.0907414+05:30",
+      "capabilities": [
+        "completion",
+        "vision",
+        "tools",
+        "thinking"
+      ],
+      "digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+      "name": "qwen3.5:4b",
+      "model_info": {
+        "general.architecture": "qwen35",
+        "general.base_model.0.name": "Qwen3.5 4B Base",
+        "general.base_model.0.organization": "Qwen",
+        "general.base_model.0.repo_url": "https://huggingface.co/Qwen/Qwen3.5-4B-Base",
+        "general.base_model.count": 1,
+        "general.file_type": 15,
+        "general.license": "apache-2.0",
+        "general.license.link": "https://huggingface.co/Qwen/Qwen3.5-4B/blob/main/LICENSE",
+        "general.parameter_count": 4205751296,
+        "general.quantization_version": 2,
+        "general.size_label": "4.2B",
+        "general.tags": [
+          "image-text-to-text"
+        ],
+        "general.type": "model",
+        "qwen35.attention.head_count": 16,
+        "qwen35.attention.head_count_kv": 4,
+        "qwen35.attention.key_length": 256,
+        "qwen35.attention.layer_norm_rms_epsilon": 1e-06,
+        "qwen35.attention.recurrent_layers": [
+          true,
+          true,
+          true,
+          false,
+          true,
+          true,
+          true,
+          false,
+          true,
+          true,
+          true,
+          false,
+          true,
+          true,
+          true,
+          false,
+          true,
+          true,
+          true,
+          false,
+          true,
+          true,
+          true,
+          false,
+          true,
+          true,
+          true,
+          false,
+          true,
+          true,
+          true,
+          false
+        ],
+        "qwen35.attention.value_length": 256,
+        "qwen35.block_count": 32,
+        "qwen35.context_length": 262144,
+        "qwen35.embedding_length": 2560,
+        "qwen35.feed_forward_length": 9216,
+        "qwen35.full_attention_interval": 4,
+        "qwen35.rope.dimension_count": 64,
+        "qwen35.rope.dimension_sections": [
+          11,
+          11,
+          10,
+          0
+        ],
+        "qwen35.rope.freq_base": 10000000,
+        "qwen35.ssm.conv_kernel": 4,
+        "qwen35.ssm.group_count": 16,
+        "qwen35.ssm.inner_size": 4096,
+        "qwen35.ssm.state_size": 128,
+        "qwen35.ssm.time_step_rank": 32,
+        "tokenizer.ggml.add_bos_token": false,
+        "tokenizer.ggml.eos_token_id": 248046,
+        "tokenizer.ggml.merges": [],
+        "tokenizer.ggml.model": "gpt2",
+        "tokenizer.ggml.padding_token_id": 248044,
+        "tokenizer.ggml.pre": "qwen35",
+        "tokenizer.ggml.token_type": [],
+        "tokenizer.ggml.tokens": []
+      }
+    },
+    {
+      "size_bytes": 4372824384,
+      "parameters": "stop                           \"[INST]\"\nstop                           \"[/INST]\"",
+      "details": {
+        "parent_model": "",
+        "format": "gguf",
+        "family": "llama",
+        "families": [
+          "llama"
+        ],
+        "parameter_size": "7.2B",
+        "quantization_level": "Q4_K_M",
+        "context_length": 32768,
+        "embedding_length": 4096,
+        "runner": "ggml"
+      },
+      "modified_at": "2026-04-16T14:53:14.2345452+05:30",
+      "capabilities": [
+        "completion",
+        "tools"
+      ],
+      "digest": "6577803aa9a036369e481d648a2baebb381ebc6e897f2bb9a766a2aa7bfbc1cf",
+      "name": "mistral:latest",
+      "model_info": {
+        "general.architecture": "llama",
+        "general.file_type": 15,
+        "general.parameter_count": 7248023552,
+        "general.quantization_version": 2,
+        "llama.attention.head_count": 32,
+        "llama.attention.head_count_kv": 8,
+        "llama.attention.layer_norm_rms_epsilon": 1e-05,
+        "llama.block_count": 32,
+        "llama.context_length": 32768,
+        "llama.embedding_length": 4096,
+        "llama.feed_forward_length": 14336,
+        "llama.rope.dimension_count": 128,
+        "llama.rope.freq_base": 1000000,
+        "llama.vocab_size": 32768,
+        "tokenizer.ggml.add_bos_token": true,
+        "tokenizer.ggml.add_eos_token": false,
+        "tokenizer.ggml.bos_token_id": 1,
+        "tokenizer.ggml.eos_token_id": 2,
+        "tokenizer.ggml.model": "llama",
+        "tokenizer.ggml.pre": "default",
+        "tokenizer.ggml.scores": [],
+        "tokenizer.ggml.token_type": [],
+        "tokenizer.ggml.tokens": [],
+        "tokenizer.ggml.unknown_token_id": 0
+      }
+    },
+    {
+      "size_bytes": 4733363377,
+      "parameters": "stop                           \"[INST]\"\nstop                           \"[/INST]\"",
+      "details": {
+        "parent_model": "",
+        "format": "gguf",
+        "family": "llama",
+        "families": [
+          "llama",
+          "clip"
+        ],
+        "parameter_size": "7B",
+        "quantization_level": "Q4_0",
+        "context_length": 32768,
+        "embedding_length": 4096,
+        "runner": "ggml"
+      },
+      "modified_at": "2026-03-16T18:15:27.4138704+05:30",
+      "capabilities": [
+        "completion",
+        "vision"
+      ],
+      "digest": "8dd30f6b0cb19f555f2c7a7ebda861449ea2cc76bf1f44e262931f45fc81d081",
+      "name": "llava:latest",
+      "model_info": {
+        "general.architecture": "llama",
+        "general.file_type": 2,
+        "general.parameter_count": 7241732096,
+        "general.quantization_version": 2,
+        "llama.attention.head_count": 32,
+        "llama.attention.head_count_kv": 8,
+        "llama.attention.layer_norm_rms_epsilon": 1e-05,
+        "llama.block_count": 32,
+        "llama.context_length": 32768,
+        "llama.embedding_length": 4096,
+        "llama.feed_forward_length": 14336,
+        "llama.rope.dimension_count": 128,
+        "llama.rope.freq_base": 1000000,
+        "tokenizer.ggml.add_bos_token": true,
+        "tokenizer.ggml.add_eos_token": false,
+        "tokenizer.ggml.bos_token_id": 1,
+        "tokenizer.ggml.eos_token_id": 2,
+        "tokenizer.ggml.model": "llama",
+        "tokenizer.ggml.padding_token_id": 0,
+        "tokenizer.ggml.scores": [],
+        "tokenizer.ggml.token_type": [],
+        "tokenizer.ggml.tokens": [],
+        "tokenizer.ggml.unknown_token_id": 0
+      }
+    },
+    {
+      "size_bytes": 4661224676,
+      "parameters": "num_keep                       24\nstop                           \"<|start_header_id|>\"\nstop                           \"<|end_header_id|>\"\nstop                           \"<|eot_id|>\"",
+      "details": {
+        "parent_model": "",
+        "format": "gguf",
+        "family": "llama",
+        "families": [
+          "llama"
+        ],
+        "parameter_size": "8.0B",
+        "quantization_level": "Q4_0",
+        "context_length": 8192,
+        "embedding_length": 4096,
+        "runner": "ggml"
+      },
+      "modified_at": "2026-03-12T01:07:53.2922166+05:30",
+      "capabilities": [
+        "completion"
+      ],
+      "digest": "365c0bd3c000a25d28ddbf732fe1c6add414de7275464c4e4d1c3b5fcb5d8ad1",
+      "name": "llama3:latest",
+      "model_info": {
+        "general.architecture": "llama",
+        "general.file_type": 2,
+        "general.parameter_count": 8030261248,
+        "general.quantization_version": 2,
+        "llama.attention.head_count": 32,
+        "llama.attention.head_count_kv": 8,
+        "llama.attention.layer_norm_rms_epsilon": 1e-05,
+        "llama.block_count": 32,
+        "llama.context_length": 8192,
+        "llama.embedding_length": 4096,
+        "llama.feed_forward_length": 14336,
+        "llama.rope.dimension_count": 128,
+        "llama.rope.freq_base": 500000,
+        "llama.vocab_size": 128256,
+        "tokenizer.ggml.bos_token_id": 128000,
+        "tokenizer.ggml.eos_token_id": 128009,
+        "tokenizer.ggml.merges": [],
+        "tokenizer.ggml.model": "gpt2",
+        "tokenizer.ggml.pre": "llama-bpe",
+        "tokenizer.ggml.token_type": [],
+        "tokenizer.ggml.tokens": []
+      }
+    }
+  ],
+  "storage": {
+    "location": "%USERPROFILE%/.ollama/models",
+    "files": 33,
+    "bytes": 17091597065.0,
+    "blob_bytes": 17091576543.0,
+    "free_disk_bytes": 17638330368,
+    "measurement": "File logical lengths, no content reads; shared blobs counted once"
+  },
+  "loaded_models": [],
+  "packaged_backend_files": [
+    {
+      "Name": "ggml-base.dll",
+      "DirectoryName": "lib/ollama"
+    },
+    {
+      "Name": "ggml-cpu-alderlake.dll",
+      "DirectoryName": "lib/ollama"
+    },
+    {
+      "Name": "ggml-cpu-cannonlake.dll",
+      "DirectoryName": "lib/ollama"
+    },
+    {
+      "Name": "ggml-cpu-cascadelake.dll",
+      "DirectoryName": "lib/ollama"
+    },
+    {
+      "Name": "ggml-cpu-cooperlake.dll",
+      "DirectoryName": "lib/ollama"
+    },
+    {
+      "Name": "ggml-cpu-haswell.dll",
+      "DirectoryName": "lib/ollama"
+    },
+    {
+      "Name": "ggml-cpu-icelake.dll",
+      "DirectoryName": "lib/ollama"
+    },
+    {
+      "Name": "ggml-cpu-ivybridge.dll",
+      "DirectoryName": "lib/ollama"
+    },
+    {
+      "Name": "ggml-cpu-piledriver.dll",
+      "DirectoryName": "lib/ollama"
+    },
+    {
+      "Name": "ggml-cpu-sandybridge.dll",
+      "DirectoryName": "lib/ollama"
+    },
+    {
+      "Name": "ggml-cpu-sapphirerapids.dll",
+      "DirectoryName": "lib/ollama"
+    },
+    {
+      "Name": "ggml-cpu-skylakex.dll",
+      "DirectoryName": "lib/ollama"
+    },
+    {
+      "Name": "ggml-cpu-sse42.dll",
+      "DirectoryName": "lib/ollama"
+    },
+    {
+      "Name": "ggml-cpu-x64.dll",
+      "DirectoryName": "lib/ollama"
+    },
+    {
+      "Name": "ggml-cpu-zen4.dll",
+      "DirectoryName": "lib/ollama"
+    },
+    {
+      "Name": "ggml.dll",
+      "DirectoryName": "lib/ollama"
+    },
+    {
+      "Name": "cudart64_12.dll",
+      "DirectoryName": "lib/ollama/cuda_v12"
+    },
+    {
+      "Name": "ggml-cuda.dll",
+      "DirectoryName": "lib/ollama/cuda_v12"
+    },
+    {
+      "Name": "cudart64_13.dll",
+      "DirectoryName": "lib/ollama/cuda_v13"
+    },
+    {
+      "Name": "ggml-cuda.dll",
+      "DirectoryName": "lib/ollama/cuda_v13"
+    },
+    {
+      "Name": "amdhip64_7.dll",
+      "DirectoryName": "lib/ollama/rocm_v7_1"
+    },
+    {
+      "Name": "ggml-hip.dll",
+      "DirectoryName": "lib/ollama/rocm_v7_1"
+    },
+    {
+      "Name": "libhipblas.dll",
+      "DirectoryName": "lib/ollama/rocm_v7_1"
+    },
+    {
+      "Name": "libhipblaslt.dll",
+      "DirectoryName": "lib/ollama/rocm_v7_1"
+    },
+    {
+      "Name": "rocblas.dll",
+      "DirectoryName": "lib/ollama/rocm_v7_1"
+    },
+    {
+      "Name": "ggml-vulkan.dll",
+      "DirectoryName": "lib/ollama/vulkan"
+    }
+  ],
+  "acceleration_status": "Packaged CPU/CUDA/ROCm/Vulkan files observed; no GPU backend verified on RX 5500M",
+  "docker_status": "CLI present; Docker Desktop Linux engine pipe unavailable"
+}

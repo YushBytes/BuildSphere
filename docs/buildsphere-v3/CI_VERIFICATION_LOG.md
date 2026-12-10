@@ -1,6 +1,6 @@
 # CI verification log
 
-Checked 2026-12-10; exact run metadata and jobs were read through GitHub CLI APIs after a successful fetch. No CI configuration was modified.
+Historical original-audit checkpoint, 2026-12-10: exact run metadata and jobs were read through GitHub CLI APIs after fetch, and CI was unchanged at that time. The final-correction section below supersedes that trigger status with the explicitly authorized one-line V3 addition.
 
 | Scope | SHA | Branch | Trigger | Run | Result |
 |---|---|---|---|---|---|
@@ -28,3 +28,22 @@ See [publication JSON](phases/phase-00/evidence/publication-checkpoint.json) and
 ## Frontend quality policy documentation addendum — 2026-12-10
 
 The mandatory [Frontend Quality Standard](FRONTEND_QUALITY_STANDARD.md), [skill/graphics audit](phases/phase-00/FRONTEND_QUALITY_AUDIT.md), future phase acceptance template and 24 appended traceability requirements were prepared as documentation-only work after checkpoint `713f7d6282b58e7ede5083f3395b8d737c552d64`. [Policy validation](phases/phase-00/evidence/frontend-policy-validation.json) checks structure/links, original ID preservation, protected-file hashes, credential patterns and no product diff. Existing runtime/build/browser results remain the preceding audit's evidence; none was rerun or newly claimed. CI configuration remains unchanged. The addendum commit's exact pushed SHA and CI query are attested in the final chat/local publication record; the absent V3 trigger must not be reported as passed CI.
+
+## Authorized Phase 0 final corrections — 2026-12-10
+
+Explicit final-correction authorization supersedes the original no-CI-change restriction. All workflow files were inspected: only `.github/workflows/ci.yml` exists. The sole edit appends `feature/buildsphere-v3` to push branches; main/V2/pull_request triggers, all seven jobs, assertions, timeouts and security checks remain unchanged. `contents: read`; no secrets expressions or deployment/paid-model job found. Tests retain pyproject's explicit parser exclusion; the protected parser file is untracked and absent from the remote checkout. Existing gVisor jobs execute trusted checked-in probes in disposable hosted workers, not arbitrary imported applications; fake deployment/repository providers do not deploy or write to real external repositories. [Safety review](phases/phase-00/evidence/correction-safety-review.json).
+
+Correction commit `ee6b5200d2946e0ba2d7746493966fe89da92ebe` — `ci: enable existing verification on buildsphere v3` — was pushed successfully and triggered [run 48498465249](https://github.com/YushBytes/BuildSphere/actions/runs/48498465249) on push / feature/buildsphere-v3. Exact returned head_sha matches. Verified at **2026-12-10T07:56:33.020975+00:00**: **in_progress / pending**. No pending job is reported passed.
+
+| Job | ID | Status | Conclusion | URL |
+|---|---|---|---|---|
+| BuildSphere Bench, backup/restore, performance and production-config checks (PostgreSQL 16 + SQLite) | 148986541906 | completed | success | [job](https://github.com/YushBytes/BuildSphere/actions/runs/48498465249/job/148986541906) |
+| Cross-system integration and security (lifecycle, tenant isolation, failures; PostgreSQL 16 + SQL... | 148986541942 | completed | success | [job](https://github.com/YushBytes/BuildSphere/actions/runs/48498465249/job/148986541942) |
+| Lint, types, dependency audit | 148986541969 | completed | success | [job](https://github.com/YushBytes/BuildSphere/actions/runs/48498465249/job/148986541969) |
+| Frontend (lint, types, unit/component/integration tests, production build, audit, end-to-end) | 148986542024 | completed | success | [job](https://github.com/YushBytes/BuildSphere/actions/runs/48498465249/job/148986542024) |
+| Assembly Sandbox + Quality Guardian + Recovery Engine + Delivery builds on a real runtime (gVisor... | 148986542045 | completed | success | [job](https://github.com/YushBytes/BuildSphere/actions/runs/48498465249/job/148986542045) |
+| Tests (Python 3.12, PostgreSQL 16 + SQLite) | 148986542113 | in_progress | pending | [job](https://github.com/YushBytes/BuildSphere/actions/runs/48498465249/job/148986542113) |
+| Docker image build + compose integration (agents, project intelligence, sandbox, quality, recover... | 148986542205 | completed | success | [job](https://github.com/YushBytes/BuildSphere/actions/runs/48498465249/job/148986542205) |
+
+
+Raw sanitized [exact-commit CI checkpoint](phases/phase-00/evidence/v3-correction-ci-checkpoint.json). This checkpoint tests the one-line CI-enabling commit. The following policy/hardware/report documentation commit is a separate SHA and will trigger its own run. If it is pushed before this earlier run finishes, the preserved cancel-in-progress policy may cancel the earlier run; its last recorded partial results are historical observations, never proof of a successful full run. Its own SHA cannot be embedded in its containing commit; final chat and ignored local publication record must independently attest its exact remote SHA, run ID and all job conclusions. Do not substitute this earlier run for that final follow-up. Current branch runs are publicly inspectable in [V3 CI history](https://github.com/YushBytes/BuildSphere/actions/workflows/ci.yml?query=branch%3Afeature%2Fbuildsphere-v3). Historical zero-run records above remain correct for their older SHAs, not current trigger configuration. No third report-only commit is required merely to restate an already externally verified final run.
