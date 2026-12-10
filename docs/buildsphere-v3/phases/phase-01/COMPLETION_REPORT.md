@@ -74,3 +74,12 @@ Backend commit `1f48575766b1b63a9b978019f609d4346c3a9ac1` adds the shared contra
 ## Phase 2 prerequisites
 
 The next phase needs owner visual review, semantic correctness gates that reject unsupported model claims, a renderer API with explicit relationship direction and bounded model input, and independent performance measurements on representative projects. Preserve current identity and tenant guards while designing the later account experience. Separate graphics scope and approval from this source inspector.
+
+
+## Phase 1 quality correction
+
+Criterion 20 now passes on the unchanged frozen corpus. All 18 supported answers were fully correct and all 12 unsupported questions abstained. Exact source facts and model interpretations remain separately labelled. The earlier failures and the intermediate runtime-alert overreach remain in the evaluation record.
+
+The single API and single worker operating profile remains the supported configuration. Multi-process admission, evidence producers beyond source and inference, comprehensive graphics performance, unseen-project generalization and final owner visual review remain open. The revised slice is ready for product-owner review within this scope. Further-phase work still needs explicit approval.
+
+Criterion 31 now has real server cancellation evidence. The persisted cancellation-to-terminal interval was 5.290 s and the task published no result. Controlled browser failure-state coverage and tested responsive rendering close the previously missing screenshots for this limited view. See the [browser receipt](correction-browser-verification.json).

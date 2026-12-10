@@ -27,3 +27,7 @@ Apply the [reusable acceptance template](../FRONTEND_QUALITY_ACCEPTANCE_TEMPLATE
 | Visual defects corrected and affected checks repeated | PASS | Relationship direction corrected and real browser checks repeated |
 | No prohibited shortcuts, fake functionality or mandatory paid graphics dependencies | PASS | Repository-grounded graphics and local provider |
 | Final product-owner visual review completed | BLOCKED | Final visual review belongs to the owner |
+
+## Quality correction
+
+The existing view now labels a source-confirmed answer separately from AI interpretation. Production browser verification passed on desktop and mobile, including keyboard citation navigation and version switching. The real runtime refusal, controlled invalid-citation and provider-unavailable states were photographed. The browser retained authorized source inspection when local AI was unavailable. Axe checks found no violations in the tested desktop/mobile explanation state. Frame-callback timings are a short local sample. Final visual approval remains with the owner. [Verified screenshots](SCREENSHOT_INDEX.md).

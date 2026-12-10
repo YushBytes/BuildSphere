@@ -11,3 +11,14 @@ Edge 158.0.4370.61 used the production build at /projects/{projectId}/understand
 - [responsive-source](screenshots/responsive-source.png) (390×844).
 
 [Browser verification](browser-verification.json) includes scoped axe results and proxy responses.
+
+## Quality correction
+
+The controlled Basket calculator project ran on a production Next build against disposable SQLite and the real API/worker. Desktop screenshots use 1440 × 900 and mobile screenshots use 390 × 844. The two controlled error responses are labelled below.
+
+- [Source-confirmed HTTP route](screenshots/correction-source-confirmed-answer.png) — real extracted decorator and citation.
+- [Local AI explanation and source](screenshots/correction-grounded-explanation.png) — pinned model and keyboard citation.
+- [Mobile view](screenshots/correction-responsive-source.png) — actual narrow layout.
+- [Unsupported runtime question](screenshots/correction-unsupported-question.png) — real server refusal.
+- [Invalid citation error](screenshots/correction-invalid-citation.png) — controlled browser response, paired with independent server rejection test.
+- [Local model unavailable](screenshots/correction-model-unavailable.png) — controlled browser response with actual source still loaded.

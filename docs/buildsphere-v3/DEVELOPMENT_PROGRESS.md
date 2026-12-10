@@ -61,3 +61,8 @@ The owner authorized correcting the current sign-in contrast blocker after faile
 ## Phase 1 shared intelligence
 
 The owner approved progression from Phase 0. The Phase 1 shared-intelligence slice and validation limits are tracked in the [completion report](phases/phase-01/COMPLETION_REPORT.md).
+
+
+## Phase 1 quality correction
+
+Replaced model restatement of narrow literal facts with server-confirmed source answers and bounded citation aliases. The frozen supported-task gate passed at 18/18 and unsupported abstention held at 12/12. See the [correction and acceptance evidence](phases/phase-01/COMPLETION_REPORT.md).

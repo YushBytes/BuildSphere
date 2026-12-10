@@ -1,0 +1,150 @@
+{
+  "browser": "158.0.4370.61",
+  "errors": [],
+  "shots": [
+    {
+      "name": "source-structure",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      }
+    },
+    {
+      "name": "selected-source",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      }
+    },
+    {
+      "name": "local-inference",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      }
+    },
+    {
+      "name": "grounded-explanation",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      }
+    },
+    {
+      "name": "source-confirmed-answer",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      }
+    },
+    {
+      "name": "responsive-source",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "name": "unsupported-question",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "name": "invalid-citation",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "name": "model-unavailable",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    }
+  ],
+  "desktopViolations": [],
+  "mobileViolations": [],
+  "mobileOverflow": false,
+  "controlledBrowserResponses": [
+    "invalid citation status",
+    "model unavailable"
+  ],
+  "liveCancellation": {
+    "status": "cancelled",
+    "milliseconds": 6025,
+    "resultPublished": false
+  },
+  "versionSwitchClearedPriorResult": true,
+  "framesDuringJob": [
+    16.59999999999991,
+    16.699999999999818,
+    16.600000000000364,
+    16.699999999999818,
+    16.59999999999991,
+    16.800000000000182,
+    16.59999999999991,
+    16.699999999999818,
+    16.700000000000273,
+    16.59999999999991,
+    16.59999999999991,
+    16.700000000000273,
+    16.59999999999991,
+    16.699999999999818,
+    16.800000000000182
+  ],
+  "citationFocusMs": 14,
+  "navigationTiming": {
+    "domContentLoadedMs": 60.5,
+    "loadMs": 109.90000000223517
+  },
+  "cancel_server": {
+    "requested_at_utc": "2026-12-10 10:11:41.465141",
+    "terminal_at_utc": "2026-12-10 10:11:46.755225",
+    "elapsed_seconds": 5.290084,
+    "task_status": "cancelled",
+    "result_published": false
+  },
+  "runtime": {
+    "browser_exit": 0,
+    "owned_services_stopped": true,
+    "end_utc": "2026-12-10T10:11:48.773727+00:00",
+    "auth": "labelled disposable development identity",
+    "transport": "loopback real API and Ollama except two explicit frontend error fixtures"
+  },
+  "hardware": {
+    "gpu": [
+      {
+        "Name": "AMD Radeon(TM) Graphics",
+        "AdapterRAM": 536870912
+      },
+      {
+        "Name": "Radeon RX 5500M",
+        "AdapterRAM": 4278190080
+      }
+    ],
+    "cpu": [
+      {
+        "Name": "AMD Ryzen 5 5600H with Radeon Graphics         ",
+        "NumberOfCores": 6,
+        "NumberOfLogicalProcessors": 12
+      }
+    ],
+    "ramBytes": 16477282304,
+    "ollamaProcesses": [
+      {
+        "ProcessName": "ollama",
+        "WorkingSet64": 33251328,
+        "PrivateMemorySize64": 66871296
+      },
+      {
+        "ProcessName": "ollama app",
+        "WorkingSet64": 15024128,
+        "PrivateMemorySize64": 56471552
+      }
+    ]
+  }
+}

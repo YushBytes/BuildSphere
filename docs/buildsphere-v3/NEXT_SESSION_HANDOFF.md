@@ -43,3 +43,8 @@ The owner authorized correcting the current sign-in contrast blocker after faile
 ## Phase 1 shared intelligence
 
 Use the [Phase 1 completion report](phases/phase-01/COMPLETION_REPORT.md) for implementation, verification and remaining gates. Phase 2 requires owner review. The current graphical view is a bounded foundation slice.
+
+
+## Phase 1 quality correction
+
+Use the [updated model evaluation](phases/phase-01/MODEL_EVALUATION_REPORT.md) and [completion report](phases/phase-01/COMPLETION_REPORT.md). The frozen threshold passed; retain the exact evidence and local operating profile. Await product-owner review of the scoped foundation and visual evidence before Phase 2.

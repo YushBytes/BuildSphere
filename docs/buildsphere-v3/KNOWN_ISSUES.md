@@ -27,3 +27,8 @@ The subsequent final-SHA run reproduced desktop and mobile failures. The owner a
 ## Phase 1 shared intelligence
 
 The Phase 1 explanation model may give semantically unsupported answers with valid references. Operational assertions are screened against a narrow static-source rule; scope and model-quality limitations are in the [evaluation report](phases/phase-01/MODEL_EVALUATION_REPORT.md).
+
+
+## Phase 1 quality correction
+
+The 85% supported-task gate now passes on the frozen corpus (18/18, with 12/12 unsupported abstentions). Semantic truth remains limited on novel unstructured questions. The literal fact resolver covers narrow, unambiguous question forms. Global admission and configurable fleet-wide model concurrency remain open; use the documented single API process and single worker profile.
