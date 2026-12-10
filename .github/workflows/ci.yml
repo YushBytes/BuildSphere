@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main, feature/buildsphere-v2]
+    branches: [main, feature/buildsphere-v2, feature/buildsphere-v3]
   pull_request:
 
 permissions:
