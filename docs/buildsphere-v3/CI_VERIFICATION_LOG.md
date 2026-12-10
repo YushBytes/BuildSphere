@@ -13,3 +13,14 @@ Seven V2 push jobs: quality (lint/types/dependency audit), test (Python 3.12 Pos
 Workflow review: `.github/workflows/ci.yml` has only push branches main and feature/buildsphere-v2 plus pull_request. It uses fake model keys and disposable test databases; it builds local images/Compose and runs isolated runtime probes. No deployment job, paid model request or secrets expression was found in reviewed workflow. A V3 branch push alone does **not** match. Do not open a PR merely to trigger these tests; no PR was requested for Phase 0.
 
 Final V3 commit/push/CI verification will be appended after documentation commits. Do not use these base successes as proof for later documentation SHAs, local production isolation or configured external providers. No “CI passed” claim is valid for an absent, pending, skipped, failed or unavailable V3 run.
+
+## Verified publication checkpoint — 2026-12-10T07:31:33.358250+00:00
+
+- Commit: `de6a7bcae42efe01819e57a9341f970dcc00a6b6` — `docs(v3): establish Phase 0 audit specification and migration strategy`.
+- `git push --set-upstream origin feature/buildsphere-v3` succeeded. `git ls-remote` confirmed remote V3 SHA exactly equals local HEAD; upstream `origin/feature/buildsphere-v3`, ahead/behind 0/0.
+- Remote and local main remain `c66413a575650e04e872781b8c5165a35ada732a`; V2 remains `efc68739f46addb65833e4997012ea4c6cd9aabc`. No PR, merge, force push or protected-branch push occurred.
+- Exact-SHA GitHub Actions query returned **0 runs**. No V3 push workflow is configured; this is **NOT APPLICABLE / absent**, not CI success. Run IDs, jobs and URLs for this SHA are therefore not applicable.
+- Tracked working tree clean; original three untracked user paths unchanged. Product diff outside docs/buildsphere-v3 is empty. Protected hashes and service cleanup passed. Documentation validation checked 109 local links, all 482 unique requirements/all 16 parts, allowed artifacts and credential patterns with zero errors.
+- This checkpoint and the reviewable verification-log changes are recorded in a second documentation commit. Its own hash/remote equality and exact-SHA CI query are supplied by the final chat and ignored local publication record; no file can embed the hash of its own containing commit.
+
+See [publication JSON](phases/phase-00/evidence/publication-checkpoint.json) and [validation](phases/phase-00/evidence/documentation-validation.json).

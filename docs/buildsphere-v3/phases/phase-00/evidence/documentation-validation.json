@@ -1,0 +1,11 @@
+{
+  "markdown_files": 31,
+  "screenshots": 8,
+  "json_evidence": 14,
+  "local_links_checked": 109,
+  "requirements": 482,
+  "all_16_parts": true,
+  "credential_pattern_scan": "passed",
+  "errors": [],
+  "changed_paths_are_documentation_only": true
+}

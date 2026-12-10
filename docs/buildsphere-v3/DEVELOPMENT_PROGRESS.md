@@ -13,9 +13,9 @@
 - [x] Preserve all approved product parts, roadmap and granular stable-ID traceability.
 - [x] Document proposed architecture, design, AI, security, risks, migration and Phase 1 prerequisites.
 - [x] Finish outstanding test/browser commands and refresh actual results.
-- [ ] Validate final links/traceability, staged diff and sanitized evidence; protected hashes already match.
-- [ ] Create selected documentation commit(s), push only V3 and verify exact remote SHA/tracking.
-- [ ] Query CI at exact pushed commit and record absent/pending/failed/success honestly.
+- [x] Validate links/traceability, staged diff and sanitized evidence; protected hashes match.
+- [x] Create selected documentation commit, push only V3 and verify exact remote SHA/tracking; verification-record commit follows.
+- [x] Query CI at the exact pushed documentation SHA: 0 runs; V3 push filter absent. Final tip rechecked in final attestation.
 - [ ] Obtain final product-owner Phase 0 approval (cannot be self-approved).
 
 Audited base `efc68739f46addb65833e4997012ea4c6cd9aabc`; original main `c66413a575650e04e872781b8c5165a35ada732a`. See [completion](phases/phase-00/COMPLETION_REPORT.md) for final criterion statuses and Git outcomes. Permanent future-phase workflow is in [roadmap](IMPLEMENTATION_ROADMAP.md).

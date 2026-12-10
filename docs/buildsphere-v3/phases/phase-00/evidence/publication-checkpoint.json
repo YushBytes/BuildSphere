@@ -1,0 +1,22 @@
+{
+  "verified_at_utc": "2026-12-10T07:31:33.358250+00:00",
+  "branch": "feature/buildsphere-v3",
+  "local_sha": "de6a7bcae42efe01819e57a9341f970dcc00a6b6",
+  "remote_tracking_sha": "de6a7bcae42efe01819e57a9341f970dcc00a6b6",
+  "remote_head_sha_verified_by_ls_remote": "de6a7bcae42efe01819e57a9341f970dcc00a6b6",
+  "upstream": "origin/feature/buildsphere-v3",
+  "ahead_behind": "0\t0",
+  "main_sha": "c66413a575650e04e872781b8c5165a35ada732a",
+  "v2_sha": "efc68739f46addb65833e4997012ea4c6cd9aabc",
+  "commits": [
+    {
+      "sha": "de6a7bcae42efe01819e57a9341f970dcc00a6b6",
+      "message": "docs(v3): establish Phase 0 audit specification and migration strategy"
+    }
+  ],
+  "ci_total_count": 0,
+  "ci_runs": [],
+  "status": "?? .taste-skill/\n?? tests/test_parser.py\n?? web/AGENTS.md",
+  "product_diff": "",
+  "scope": "Verified first documentation checkpoint; the subsequent verification-record commit is attested in the final chat/local publication record to avoid a self-referential hash."
+}

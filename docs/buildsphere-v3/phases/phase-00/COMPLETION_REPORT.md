@@ -2,7 +2,7 @@
 
 ## A. Executive summary
 
-**PARTIAL / awaiting product-owner review.** All feasible audit, specification, migration and documentation work is prepared. Full local verification remains bounded by Windows symlink permissions, absent Docker/PostgreSQL and unconfigured external services. No Phase 1 implementation began. Publication status is recorded after actual commit/push; no pending operation is pre-labelled successful.
+**PARTIAL / awaiting product-owner review.** All feasible audit, specification, migration and documentation work is recorded and published at the checkpoint below. Full local verification remains bounded by Windows symlink permissions, absent Docker/PostgreSQL and unconfigured external services. No Phase 1 implementation began. Publication status is recorded after actual commit/push; no pending operation is pre-labelled successful.
 
 Recommend **V2 `efc68739f46addb65833e4997012ea4c6cd9aabc`** as the V3 base: it contains all main history plus 19 useful commits and current successful exact-commit CI. Reuse static repository intelligence, immutable blobs/evidence, durable jobs, authorization and selected frontend infrastructure. Replace the administrative product experience; add genuine local-first intelligence, voice and validation labs through approved vertical slices.
 
@@ -140,9 +140,9 @@ Workflow push filter excludes V3; no CI file was modified. Exact publication SHA
 | 15 | Phase 1 prerequisites | **PASS** | PHASE_01_PREREQUISITES.md is planning only; no Phase 1 code |
 | 16 | Complete requirements traceability | **PASS** | 482 IDs; all 16 parts, eight core/seven enhancements/five intelligence and global policies mapped |
 | 17 | Actual startup/browser where feasible | **PASS** | Real API/migrated SQLite/worker/import/analysis, 43 proxy responses, 8 screenshots; development identity labelled |
-| 18 | Meaningful documentation commits | **PENDING** | Selected documentation only; publication record appended after actual commit |
-| 19 | Verified remote push where safely available | **PENDING** | Only V3 authorized; verification appended after push |
-| 20 | Exact-commit CI where configured/available | **NOT APPLICABLE** | No V3 push trigger configured; exact final SHA query still required; absence is not success |
+| 18 | Meaningful documentation commits | **PASS** | Selected Phase 0 docs/evidence/screenshots committed; exact publication checkpoint below |
+| 19 | Verified remote push where safely available | **PASS** | V3 push succeeded; exact local/remote checkpoint SHA and 0/0 tracking verified below |
+| 20 | Exact-commit CI where configured/available | **NOT APPLICABLE** | No V3 push trigger configured; checkpoint exact-SHA query returned 0 runs; final tip rechecked in final attestation; absence is not success |
 
 Final owner approval is not represented by these engineering statuses. Phase remains PARTIAL because verification criteria are partial, even when publication succeeds.
 
@@ -164,3 +164,14 @@ Approve shared project/version context, evidence envelopes and owner compatibili
 Verified before publication: main and V2 refs remain at their original SHAs; tracked product files have no diff; protected/unrelated hashed files unchanged; parser explicitly excluded and never executed; no paid/external model calls, model downloads, dependency changes, public deployment or untrusted application execution. Real runtime input was selected owned tracked source analyzed statically; execution adapter disabled. Audit-owned services stopped. No phase beyond 0 was implemented. Final remote-ref checks, selected committed paths and clean-tracked-tree status are attested after push below.
 
 STOP. Wait for product-owner and ChatGPT review before any Phase 1 work.
+
+## Verified publication checkpoint — 2026-12-10T07:31:33.358250+00:00
+
+- Commit: `de6a7bcae42efe01819e57a9341f970dcc00a6b6` — `docs(v3): establish Phase 0 audit specification and migration strategy`.
+- `git push --set-upstream origin feature/buildsphere-v3` succeeded. `git ls-remote` confirmed remote V3 SHA exactly equals local HEAD; upstream `origin/feature/buildsphere-v3`, ahead/behind 0/0.
+- Remote and local main remain `c66413a575650e04e872781b8c5165a35ada732a`; V2 remains `efc68739f46addb65833e4997012ea4c6cd9aabc`. No PR, merge, force push or protected-branch push occurred.
+- Exact-SHA GitHub Actions query returned **0 runs**. No V3 push workflow is configured; this is **NOT APPLICABLE / absent**, not CI success. Run IDs, jobs and URLs for this SHA are therefore not applicable.
+- Tracked working tree clean; original three untracked user paths unchanged. Product diff outside docs/buildsphere-v3 is empty. Protected hashes and service cleanup passed. Documentation validation checked 109 local links, all 482 unique requirements/all 16 parts, allowed artifacts and credential patterns with zero errors.
+- This checkpoint and the reviewable verification-log changes are recorded in a second documentation commit. Its own hash/remote equality and exact-SHA CI query are supplied by the final chat and ignored local publication record; no file can embed the hash of its own containing commit.
+
+See [publication JSON](evidence/publication-checkpoint.json) and [validation](evidence/documentation-validation.json).
