@@ -4,7 +4,7 @@ Generated concepts are design inputs. The runtime evidence below records the act
 
 ## Original concept studies
 
-[Software Universe](concepts/software-universe.png) · [Software City](concepts/software-city.png) · [Intelligence Observatory](concepts/intelligence-observatory.png)
+[Software Universe](concepts/software-universe.png) Â· [Software City](concepts/software-city.png) Â· [Intelligence Observatory](concepts/intelligence-observatory.png)
 
 ## Browser captures
 
@@ -12,14 +12,19 @@ Captured 10 December 2026 around 21:16 IST in headless Edge. The route was `/pro
 
 | Capture | Viewport | Scenario |
 |---|---|---|
-| [Observatory overview](screenshots/observatory-overview.png) | 1440×900 | 40 entities and 62 relationships from analyzed files |
-| [Focused neighborhood](screenshots/focused-neighborhood.png) | 1440×900 | District selection and local relationship view |
-| [Cinematic](screenshots/cinematic-profile.png) | 1440×900 | Higher-detail materials and geometry |
-| [Compatibility](screenshots/compatibility-profile.png) | 1440×900 | Compact geometry profile |
-| [Source-confirmed answer](screenshots/source-confirmed.png) | 1440×900 | Real source evidence for the retained route |
-| [Local AI with source](screenshots/local-ai-with-source.png) | 1440×900 | Live Qwen/Ollama answer and focused citation |
-| [Mobile Observatory](screenshots/mobile-observatory.png) | 390×844 | Stacked layout with reduced motion |
-| [Mobile entity list](screenshots/list-fallback.png) | 390×844 | Alternative entity navigation |
-| [Context loss and recovery](screenshots/context-loss-recovery.png) | 390×844 | Controlled context loss with retry |
-| [WebGL unavailable](screenshots/webgl-unavailable.png) | 1440×900 | Controlled initialization failure with readable evidence |
-| [Large renderer benchmark](screenshots/synthetic-large-benchmark.png) | 1440×900 | Synthetic 185-entity input in Compatibility, with source evidence deliberately unavailable |
+| [Observatory overview](screenshots/observatory-overview.png) | 1440Ã—900 | 40 entities and 62 relationships from analyzed files |
+| [Focused neighborhood](screenshots/focused-neighborhood.png) | 1440Ã—900 | District selection and local relationship view |
+| [Cinematic](screenshots/cinematic-profile.png) | 1440Ã—900 | Higher-detail materials and geometry |
+| [Compatibility](screenshots/compatibility-profile.png) | 1440Ã—900 | Compact geometry profile |
+| [Source-confirmed answer](screenshots/source-confirmed.png) | 1440Ã—900 | Real source evidence for the retained route |
+| [Local AI with source](screenshots/local-ai-with-source.png) | 1440Ã—900 | Live Qwen/Ollama answer and focused citation |
+| [Mobile Observatory](screenshots/mobile-observatory.png) | 390Ã—844 | Stacked layout with reduced motion |
+| [Mobile entity list](screenshots/list-fallback.png) | 390Ã—844 | Alternative entity navigation |
+| [Context loss and recovery](screenshots/context-loss-recovery.png) | 390Ã—844 | Controlled context loss with retry |
+| [WebGL unavailable](screenshots/webgl-unavailable.png) | 1440Ã—900 | Controlled initialization failure with readable evidence |
+| [Large renderer benchmark](screenshots/synthetic-large-benchmark.png) | 1440Ã—900 | Synthetic 185-entity input in Compatibility, with source evidence deliberately unavailable |
+
+
+## Refinement review
+
+The [refinement record](refinement/REVIEW.md) contains current screenshots, matched-workload measurements, browser results and outstanding acceptance work.

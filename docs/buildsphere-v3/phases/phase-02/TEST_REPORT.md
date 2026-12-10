@@ -13,6 +13,11 @@ Tests cover scene scope rejection, malformed and dangling data, direction, prove
 | Production Next.js with disposable API/worker and existing local inference | Browser exit 0. Real archive, snapshot switching, scene controls, three profiles, static and local AI evidence, cancellation, keyboard citation, mobile, and forced WebGL failure and recovery passed. |
 | Controlled larger scene | 185 entities and 184 edges. Profile caps and timing verified. |
 
-The local production build used the tested working changes that became the Observatory implementation commit. The hosted result is an external exact-commit receipt because adding that result to the same tree would change the commit SHA. [Branch workflow runs](https://github.com/YushBytes/BuildSphere/actions?query=branch%3Afeature%2Fbuildsphere-v3) · [Browser results](browser-verification.json)
+The local production build used the tested working changes that became the Observatory implementation commit. The hosted result is an external exact-commit receipt because adding that result to the same tree would change the commit SHA. [Branch workflow runs](https://github.com/YushBytes/BuildSphere/actions?query=branch%3Afeature%2Fbuildsphere-v3) Â· [Browser results](browser-verification.json)
 
 The protected local environment check matched all 10,985 `.venv312` files. The parser test, protected worktree files, frozen corpus and CI workflow were left intact. Main and V2 branch verification is included in the external publication receipt.
+
+
+## Refinement review
+
+The [refinement record](refinement/REVIEW.md) contains current screenshots, matched-workload measurements, browser results and outstanding acceptance work.

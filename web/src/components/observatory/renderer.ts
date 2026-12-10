@@ -20,11 +20,11 @@ const position = (node: PositionedNode) => new THREE.Vector3(node.x, vocabulary[
 
 function geometry(shape: Shape, quality: Quality) {
   if (shape === "endpoint") return new THREE.OctahedronGeometry(.78);
-  if (shape === "data") return new THREE.CylinderGeometry(.7, .7, .8, quality === "cinematic" ? 28 : 12);
+  if (shape === "data") return new THREE.CylinderGeometry(.7, .7, .8, quality === "cinematic" ? 16 : 12);
   if (shape === "dependency") return new THREE.DodecahedronGeometry(.7);
   const dimensions = shape === "source" ? [.42, 1.45, 1.13] as const
     : shape === "structure" ? [1.45, .44, 1.3] as const : [.66, .73, .66] as const;
-  return quality === "cinematic" ? new RoundedBoxGeometry(...dimensions, 2, .08) : new THREE.BoxGeometry(...dimensions);
+  return quality === "cinematic" ? new RoundedBoxGeometry(...dimensions, 1, .065) : new THREE.BoxGeometry(...dimensions);
 }
 
 const floorVertex = `
@@ -51,6 +51,7 @@ export function mountObservatory(
   const renderer = new THREE.WebGLRenderer({ antialias: quality === "cinematic", powerPreference: "low-power" });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, profiles[quality].dpr));
   renderer.setClearColor("#080f1f");
+  renderer.setSize(1, 1);
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.34;
   const canvas = renderer.domElement;
@@ -109,8 +110,10 @@ export function mountObservatory(
     const y = (1 - projection.y) * .5;
     element.hidden = projection.z < -1 || projection.z > 1 || x < .08 || x > .92 || y < .08 || y > .91;
     if (!element.hidden) {
-      element.style.left = `${x * 100}%`;
-      element.style.top = `${y * 100}%`;
+      const left = `${(x * 100).toFixed(2)}%`;
+      const top = `${(y * 100).toFixed(2)}%`;
+      if (element.style.left !== left) element.style.left = left;
+      if (element.style.top !== top) element.style.top = top;
     }
   }
 
@@ -136,6 +139,8 @@ export function mountObservatory(
     host.dataset.drawCalls = String(metrics.calls);
     host.dataset.triangles = String(metrics.triangles);
     host.dataset.pixelRatio = String(metrics.pixelRatio);
+    host.dataset.geometries = String(renderer.info.memory.geometries);
+    host.dataset.textures = String(renderer.info.memory.textures);
     events.measure(metrics);
   }
 
@@ -209,11 +214,16 @@ export function mountObservatory(
 
   function select(id: string) {
     if (drawn === id) return;
+    const previous = drawn;
     drawn = id;
     selectionLabel.textContent = positions.get(id)?.label ?? "";
     selectionLabel.dataset.selected = "true";
     for (const { mesh, nodes } of instances) {
-      nodes.forEach((node, i) => mesh.setColorAt(i, node.id === id ? amber : new THREE.Color(vocabulary[node.shape].color)));
+      nodes.forEach((node, i) => {
+        if (node.id === id || node.id === previous || !mesh.instanceColor) {
+          mesh.setColorAt(i, node.id === id ? amber : new THREE.Color(vocabulary[node.shape].color));
+        }
+      });
       if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
     }
     if (highlight) {
@@ -260,6 +270,7 @@ export function mountObservatory(
   }
 
   function replace(layout: Layout, selected: string) {
+    stopMotion();
     const isFirst = !size;
     const resized = size && (size.width !== layout.width || size.depth !== layout.depth);
     releaseLayer();
@@ -293,7 +304,7 @@ export function mountObservatory(
       if (!nodes.length) continue;
       const form = geometry(category, quality);
       const material = new THREE.MeshStandardMaterial({
-        roughness: quality === "cinematic" ? .28 : .48, metalness: quality === "compatibility" ? .05 : .38,
+        roughness: quality === "cinematic" ? .36 : .48, metalness: quality === "compatibility" ? .05 : .38,
       });
       const mesh = new THREE.InstancedMesh(form, material, nodes.length);
       transform.scale.setScalar(1);
@@ -301,6 +312,7 @@ export function mountObservatory(
         transform.position.copy(position(node));
         transform.updateMatrix();
         mesh.setMatrixAt(i, transform.matrix);
+        mesh.setColorAt(i, new THREE.Color(vocabulary[node.shape].color));
       });
       geometries.add(form);
       materials.add(material);

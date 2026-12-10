@@ -9,10 +9,10 @@
   background: var(--scene);
   border: 1px solid var(--line);
   min-width: 0;
-  border-radius: 12px;
+  border-radius: 10px;
   overflow: hidden;
 }
-.toolbar { display:flex; align-items:center; flex-wrap:wrap; gap:8px; padding:10px; min-height:60px; background:var(--panel); border-bottom:1px solid var(--line); font-size:.813rem; }
+.toolbar { display:flex; align-items:center; flex-wrap:wrap; gap:8px; padding:12px; min-height:64px; background:linear-gradient(110deg,#17233b,#111c32); border-bottom:1px solid var(--line); font-size:.813rem; }
 .toolbar button,.toolbar select,.camera button,.notice button { color:var(--ink); background:var(--panel); border:1px solid var(--line); border-radius:6px; min-height:38px; padding:6px 10px; }
 .toolbar :is(button,select):focus-visible,.camera button:focus-visible,.flat button:focus-visible,.notice button:focus-visible { outline:2px solid var(--selected); outline-offset:3px; }
 .toolbar button:hover,.camera button:hover { background:#253653; }
@@ -25,7 +25,7 @@
 .canvas { position:absolute; inset:0; overflow:hidden; }
 .canvas canvas { display:block; }
 .labels { position:absolute; inset:0; pointer-events:none; overflow:hidden; }
-.labels span { position:absolute; transform:translate(-50%, -10%); color:#c9d5f2; font:600 .75rem/1.2 var(--font-mono),monospace; max-width:150px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; background:#0c1729df; padding:4px 6px; border:1px solid #37476d; border-radius:4px; }
+.labels span { position:absolute; transform:translate(-50%, -10%); color:#c9d5f2; font:600 .75rem/1.2 var(--font-mono),monospace; max-width:190px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; background:#0c1729df; padding:5px 8px; border:1px solid #37476d; border-radius:4px; }
 .labels span[data-selected=true] { transform:translate(-50%, -100%); color:#ffdda6; border-color:#be904f; background:#292135; }
 .camera { position:absolute; top:10px; right:10px; display:flex; gap:5px; }
 .camera button { display:grid; place-items:center; padding:8px; width:38px; backdrop-filter:blur(8px); }
@@ -60,3 +60,13 @@
   .camera button { width:44px; }
   .marker { align-items:flex-start; }
 }
+
+
+@media (prefers-reduced-motion:no-preference) {
+  .toolbar button,.camera button,.flat button { transition:background-color 140ms ease,border-color 140ms ease; }
+}
+.camera { padding:5px; border:1px solid #35486b; border-radius:9px; background:#0c1729ed; }
+.camera button { border-color:transparent; background:transparent; }
+.flat button:hover { background:#1b2b45; }
+.flat button[aria-pressed=true] { background:#242a3d; color:#ffdda6; }
+.labels span[data-selected=true] { box-shadow:0 4px 18px #0008; }

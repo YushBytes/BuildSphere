@@ -1,0 +1,212 @@
+{
+  "browser": "158.0.4370.61",
+  "mode": "Edge headless, SwiftShader software WebGL",
+  "shots": [
+    {
+      "name": "observatory-overview",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      }
+    },
+    {
+      "name": "focused-neighborhood",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      }
+    },
+    {
+      "name": "cinematic-profile",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      }
+    },
+    {
+      "name": "compatibility-profile",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      }
+    },
+    {
+      "name": "source-confirmed",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      }
+    },
+    {
+      "name": "local-ai-with-source",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      }
+    },
+    {
+      "name": "mobile-observatory",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "name": "list-fallback",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "name": "context-loss-recovery",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "name": "webgl-unavailable",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      }
+    },
+    {
+      "name": "synthetic-large-benchmark",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      }
+    }
+  ],
+  "errors": [],
+  "firstSceneMs": 2174,
+  "initialEncodedJsBytes": 444279,
+  "balanced": {
+    "p50Ms": 16.699999999999818,
+    "p95Ms": 66.70000000000027,
+    "sample": 23,
+    "calls": 8,
+    "triangles": 938,
+    "dpr": 1,
+    "geometries": 10,
+    "textures": 1
+  },
+  "resourceCycles": [
+    {
+      "geometries": 10,
+      "textures": 1,
+      "canvases": 1
+    },
+    {
+      "geometries": 10,
+      "textures": 1,
+      "canvases": 1
+    },
+    {
+      "geometries": 10,
+      "textures": 1,
+      "canvases": 1
+    },
+    {
+      "geometries": 10,
+      "textures": 1,
+      "canvases": 1
+    },
+    {
+      "geometries": 10,
+      "textures": 1,
+      "canvases": 1
+    },
+    {
+      "geometries": 10,
+      "textures": 1,
+      "canvases": 1
+    },
+    {
+      "geometries": 10,
+      "textures": 1,
+      "canvases": 1
+    },
+    {
+      "geometries": 10,
+      "textures": 1,
+      "canvases": 1
+    }
+  ],
+  "cinematic": {
+    "p50Ms": 16.700000000000728,
+    "p95Ms": 66.5,
+    "sample": 23,
+    "calls": 10,
+    "triangles": 4630,
+    "dpr": 1,
+    "geometries": 10,
+    "textures": 1
+  },
+  "compatibility": {
+    "p50Ms": 16.69999999999891,
+    "p95Ms": 16.700000000000728,
+    "sample": 23,
+    "calls": 9,
+    "triangles": 598,
+    "dpr": 1,
+    "geometries": 9,
+    "textures": 1
+  },
+  "localAvailable": true,
+  "concurrentAI": {
+    "p50Ms": 16.80000000000291,
+    "p95Ms": 83.29999999999927,
+    "sample": 23,
+    "calls": 8,
+    "triangles": 938,
+    "dpr": 1,
+    "geometries": 10,
+    "textures": 1
+  },
+  "citationFocusMs": 11,
+  "cancellation": "cancelled without visible result",
+  "initialSubmitDisabled": true,
+  "desktopAxe": [],
+  "mobileOverflow": false,
+  "controlledContextLoss": true,
+  "versionSwitch": true,
+  "canvasCountAfterSwitches": 1,
+  "mobileAxe": [],
+  "initFailure": true,
+  "syntheticLargeScene": {
+    "entities": 185,
+    "edges": 184,
+    "profiles": [
+      {
+        "profile": "cinematic",
+        "count": 185,
+        "calls": 7,
+        "triangles": 15530,
+        "p50Ms": 16.700000000000273,
+        "p95Ms": 66.69999999999982,
+        "sample": 31
+      },
+      {
+        "profile": "balanced",
+        "count": 140,
+        "calls": 7,
+        "triangles": 1786,
+        "p50Ms": 16.700000000000273,
+        "p95Ms": 50,
+        "sample": 31
+      },
+      {
+        "profile": "compatibility",
+        "count": 80,
+        "calls": 6,
+        "triangles": 998,
+        "p50Ms": 16.699999999999818,
+        "p95Ms": 16.700000000000728,
+        "sample": 31
+      }
+    ]
+  }
+}

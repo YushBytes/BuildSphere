@@ -80,4 +80,9 @@ Phase 2 implements the Observatory slice on the real Understand Source route. It
 
 The next phase needs review of the Observatory direction and evidence. Preserve immutable version state and accessible navigation. Generalized streaming, physical-GPU performance and final visual approval remain open.
 
-The engineering evidence includes 97 web unit tests, 143 project-intelligence tests, two targeted browser regressions, and a successful production browser run against the API, worker and installed local model. A controlled synthetic workload verifies larger scenes separately from the live archive. [Test report](TEST_REPORT.md) · [Screenshots](SCREENSHOT_INDEX.md) · [Performance](GRAPHICS_PERFORMANCE_REPORT.md)
+The engineering evidence includes 97 web unit tests, 143 project-intelligence tests, two targeted browser regressions, and a successful production browser run against the API, worker and installed local model. A controlled synthetic workload verifies larger scenes separately from the live archive. [Test report](TEST_REPORT.md) Â· [Screenshots](SCREENSHOT_INDEX.md) Â· [Performance](GRAPHICS_PERFORMANCE_REPORT.md)
+
+
+## Refinement review
+
+The [refinement record](refinement/REVIEW.md) contains current screenshots, matched-workload measurements, browser results and outstanding acceptance work.

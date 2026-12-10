@@ -32,7 +32,7 @@
 .arrangement { display:flex; gap:8px; flex-wrap:wrap; margin:13px 0 14px; }
 .arrangement button { min-height:36px; color:var(--obs-muted); font-size:.813rem; padding:4px 10px; border:1px solid transparent; border-radius:6px; }
 .arrangement button[aria-pressed=true] { color:var(--obs-ink); border-color:var(--obs-border); background:var(--obs-panel); }
-.workspace { display:grid; grid-template-columns:minmax(0, 1.74fr) minmax(290px, 1fr); gap:18px; align-items:start; }
+.workspace { display:grid; grid-template-columns:minmax(0, 1.74fr) minmax(290px, 1fr); gap:24px; align-items:start; }
 .workspace[data-layout=immersive],.workspace[data-layout=focused] { grid-template-columns:minmax(0,1fr); }
 .workspace[data-layout=focused] .inspector { grid-row:1; }
 .map { min-width:0; }
@@ -50,7 +50,7 @@
 .branches button svg { flex-shrink:0; }
 .inspector {
   background:var(--obs-panel); color:var(--obs-ink); padding:clamp(14px, 1.65vw, 24px); min-width:0;
-  border:1px solid var(--obs-border); border-radius:12px; display:flex; flex-direction:column; gap:13px;
+  border:1px solid var(--obs-border); border-radius:10px; display:flex; flex-direction:column; gap:13px;
 }
 .inspector header,.job { display:flex; align-items:center; gap:10px; }
 .inspector header svg { color:var(--obs-accent); }
@@ -76,4 +76,12 @@
 }
 @media (prefers-reduced-motion:no-preference) {
   .arrangement button,.inspector form > button { transition:background-color 150ms ease,border-color 150ms ease; }
+}
+
+
+.inspector header { padding-bottom:12px; border-bottom:1px solid var(--obs-border); }
+.inspector textarea { resize:vertical; line-height:1.6; }
+.workspace[data-layout=immersive] .map { width:100%; }
+@media (min-width:1001px) {
+  .workspace[data-layout=standard] .inspector { position:sticky; top:20px; }
 }

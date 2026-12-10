@@ -4,7 +4,7 @@ The renderer caps scene and edge counts, instances geometry by kind, and renders
 
 ## Production browser measurements
 
-Windows, headless Microsoft Edge 158.0.4370.61, SwiftShader software WebGL, 1440×900 at device pixel ratio 1. The pipeline imported a controlled archive and analyzed its source with the local API and worker. Frame times are browser `requestAnimationFrame` intervals during camera motion, with 23 samples per real workload and 31 per synthetic workload. Draw calls and triangles are renderer counters from the corresponding run.
+Windows, headless Microsoft Edge 158.0.4370.61, SwiftShader software WebGL, 1440Ã—900 at device pixel ratio 1. The pipeline imported a controlled archive and analyzed its source with the local API and worker. Frame times are browser `requestAnimationFrame` intervals during camera motion, with 23 samples per real workload and 31 per synthetic workload. Draw calls and triangles are renderer counters from the corresponding run.
 
 | Workload | Profile | Visible entities | p50 / p95 (ms) | Draw calls | Triangles |
 |---|---|---:|---:|---:|---:|
@@ -16,3 +16,8 @@ Windows, headless Microsoft Edge 158.0.4370.61, SwiftShader software WebGL, 1440
 | Synthetic 185-node, 184-edge graph | Compatibility | 80 | 16.7 / 16.8 | 6 | 998 |
 
 Browser flow through version selection and first scene took 2,014 ms. Encoded JavaScript resources observed through that scene load totaled 444,193 bytes. Production bundle scanning covered 78 assets. A matched pre-change byte delta, actual GPU/VRAM, high-DPR behavior and hardware validation of the approximately 60 FPS target remain unmeasured. Balanced and Cinematic show substantial tail latency in software rendering. [Raw browser results](browser-verification.json)
+
+
+## Refinement review
+
+The [refinement record](refinement/REVIEW.md) contains current screenshots, matched-workload measurements, browser results and outstanding acceptance work.
