@@ -36,7 +36,10 @@ export default function RepositoryPage() {
       <PageHeader
         title="Project Intelligence"
         description="Repository understanding from static analysis of an immutable snapshot. No repository code is executed; heuristic results are labelled as indicators."
-        actions={current ? <ButtonLink href={`/projects/${projectId}/xray?analysis=${current.id}`}><Network className="size-4" aria-hidden /> Open Project X-Ray</ButtonLink> : undefined}
+        actions={current ? <>
+          <ButtonLink href={`/projects/${projectId}/understand`}>Understand source</ButtonLink>
+          <ButtonLink href={`/projects/${projectId}/xray?analysis=${current.id}`}><Network className="size-4" aria-hidden /> Open Project X-Ray</ButtonLink>
+        </> : undefined}
       />
       <ImportPanel projectId={projectId} />
       <Panel title="Import history" bodyClassName="p-0">

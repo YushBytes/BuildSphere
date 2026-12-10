@@ -1,0 +1,74 @@
+import { request } from "./client";
+
+export interface Context {
+  project_name: string;
+  objective: string | null;
+  version: {
+    version_id: string;
+    manifest_sha256: string;
+    commit_sha: string | null;
+    analysis_id: string | null;
+    analysis_status: string;
+    analyzer_version: string | null;
+  };
+  capabilities: { source: boolean; semantic_graph: boolean };
+}
+
+export interface Entity {
+  id: string;
+  name: string;
+  kind: string;
+  path: string | null;
+}
+
+export interface Semantics {
+  entities: Entity[];
+  relationships: { id: string; source_id: string; target_id: string; kind: string; method: string | null }[];
+  truncated: boolean;
+}
+
+export interface Evidence {
+  id: string;
+  symbol_id: string;
+  path: string;
+  sha256: string;
+  start_line: number;
+  end_line: number;
+  lines: string[];
+}
+
+export interface Job {
+  id: string;
+  version_id: string;
+  analysis_id: string;
+  status: string;
+  error_message: string | null;
+  result: {
+    claims: { id: string; text: string; evidence_ids: string[] }[];
+    evidence: Evidence[];
+    uncertainty: string;
+    model: string;
+  } | null;
+}
+
+const root = (project: string) => `/v1/projects/${encodeURIComponent(project)}/repository`;
+const analysis = (p: string, v: string, a: string) => `${root(p)}/snapshots/${v}/analyses/${a}`;
+
+export const sharedIntelligence = {
+  context: (p: string, v: string, signal: AbortSignal) =>
+    request<Context>(`${root(p)}/snapshots/${v}/context`, { signal }),
+  semantics: (p: string, v: string, a: string, signal: AbortSignal) =>
+    request<Semantics>(`${analysis(p, v, a)}/semantic`, { signal }),
+  evidence: (p: string, v: string, a: string, s: string, signal: AbortSignal) =>
+    request<Evidence>(`${analysis(p, v, a)}/evidence/${s}`, { signal }),
+  availability: (p: string, signal: AbortSignal) =>
+    request<{ available: boolean; model: string }>(`${root(p)}/local-ai`, { signal }),
+  submit: (p: string, v: string, a: string, s: string, question: string) =>
+    request<Job>(`${root(p)}/explanations`, {
+      method: "POST", body: { version_id: v, analysis_id: a, symbol_id: s, question },
+    }),
+  job: (p: string, id: string, signal: AbortSignal) =>
+    request<Job>(`${root(p)}/explanations/${id}`, { signal }),
+  cancel: (p: string, id: string) =>
+    request<Job>(`${root(p)}/explanations/${id}/cancel`, { method: "POST" }),
+};
