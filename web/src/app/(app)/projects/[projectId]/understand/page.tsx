@@ -183,7 +183,7 @@ function SourceInspector({ project, version, analysis, entity, available, checki
         {submit.error?.message || cancel.error?.message || job.error?.message || job.data?.error_message || "Explanation failed."}
       </p>}
       {result && <div className={styles.answer}>
-        <h3>AI interpretation</h3>
+        <h3>{result.model === null ? (result.claims.length ? "Source-confirmed answer" : "Source answer unavailable") : "AI interpretation"}</h3>
         {result.claims.map(claim => <div key={claim.id}>
           <p>{claim.text}</p>
           {claim.evidence_ids.map(id => {

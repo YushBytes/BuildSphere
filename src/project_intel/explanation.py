@@ -14,18 +14,19 @@ from src.platform.models import Project
 from src.platform.services.errors import NotFoundError
 from src.quality.secrets import redact
 
+from .explanation_facts import direct_answer, source_facts
 from .foundation import SourceEvidence, source_evidence
 from .models import GraphEdge, GraphNode, ProjectAnalysis
 from .source import SourceUnavailable
 
-PROMPT_VERSION = 1
+PROMPT_VERSION = 2
 INDEX_VERSION = 1
 # Positive grammar for a few operational assertions the static workflow cannot establish.
 # This guard complements the provenance boundary and is not a general semantic classifier.
 _OBSERVATION_REQUEST = re.compile(
     r"\b(?:public hostname|current(?:ly)? (?:production |live\b)|"
     r"deployed successfully|deployed .* in production|administrator access (?:was )?granted|"
-    r"did .* tests? pass|yesterday.s deployment)\b",
+    r"did .* tests? pass|yesterday.s deployment|which external alerts fire)\b",
     re.IGNORECASE,
 )
 _OBSERVATION_ASSERTION = re.compile(
@@ -56,7 +57,7 @@ class Draft(BaseModel):
 
 class Claim(BaseModel):
     id: str
-    category: Literal["ai_inferred"] = "ai_inferred"
+    category: Literal["ai_inferred", "source_confirmed"] = "ai_inferred"
     text: str
     evidence_ids: list[str]
 
@@ -65,8 +66,8 @@ class Explanation(BaseModel):
     claims: list[Claim]
     uncertainty: str
     evidence: list[SourceEvidence]
-    model: str
-    model_digest: str
+    model: str | None
+    model_digest: str | None
     prompt_version: int = PROMPT_VERSION
     index_version: int = INDEX_VERSION
     generation_ms: int | None
@@ -125,22 +126,59 @@ def retrieve(
 
 
 def explain(client: LLMClient, question: str, evidence: list[SourceEvidence]) -> Explanation:
+    if not evidence:
+        raise LLMResponseError("No verified source evidence is available.")
+    scope = (evidence[0].project_id, evidence[0].version_id, evidence[0].analysis_id)
+    if any((record.project_id, record.version_id, record.analysis_id) != scope for record in evidence):
+        raise LLMResponseError("Source evidence does not share the selected project version.")
+    if redact(question) != question or any(
+        redact("\n".join(record.lines)) != "\n".join(record.lines) for record in evidence
+    ):
+        raise LLMResponseError("The explanation input contains potentially sensitive content.")
+    selected_facts = source_facts(evidence[0])
+    direct = "" if requires_observation(question) else direct_answer(question, selected_facts)
+    if direct is not None:
+        verified = bool(direct) and len(direct) <= 360
+        return Explanation(
+            claims=(
+                [Claim(id="1", category="source_confirmed", text=redact(direct), evidence_ids=[evidence[0].id])]
+                if verified
+                else []
+            ),
+            uncertainty=(
+                "The selected source directly declares this fact."
+                if verified
+                else "The selected source does not establish one unambiguous answer."
+            ),
+            evidence=evidence[:1],
+            model=None,
+            model_digest=None,
+            generation_ms=None,
+        )
     supplied: dict[str, SourceEvidence] = {}
     snippets: list[dict] = []
     for record in evidence:
         key = str(len(snippets) + 1)
         snippet = {"key": key, "path": record.path, "start": record.start_line, "lines": record.lines}
+        facts = selected_facts if record is evidence[0] else source_facts(record)
+        if facts:
+            snippet["facts"] = [fact.model_dump() for fact in facts[:24]]
         candidate = json.dumps({"question": question, "evidence": [*snippets, snippet]}, ensure_ascii=False)
+        if len(candidate.encode("utf-8")) > 4800 and facts:
+            del snippet["facts"]
+            candidate = json.dumps({"question": question, "evidence": [*snippets, snippet]}, ensure_ascii=False)
         if len(candidate.encode("utf-8")) <= 4800:
             supplied[key] = record
             snippets.append(snippet)
     if not supplied or supplied.get("1") is not evidence[0]:
         raise LLMResponseError("The selected source is too large for the local explanation budget.")
+    schema = Draft.model_json_schema()
+    schema["$defs"]["DraftClaim"]["properties"]["citations"]["items"]["enum"] = list(supplied)
     answer = client.complete(
         LLMRequest(
             system_instruction=SYSTEM,
             prompt=json.dumps({"question": question, "evidence": snippets}, ensure_ascii=False),
-            json_schema=Draft.model_json_schema(),
+            json_schema=schema,
             max_output_tokens=256,
         )
     )

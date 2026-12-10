@@ -44,10 +44,10 @@ export interface Job {
   status: string;
   error_message: string | null;
   result: {
-    claims: { id: string; text: string; evidence_ids: string[] }[];
+    claims: { id: string; text: string; evidence_ids: string[]; category: "ai_inferred" | "source_confirmed" }[];
     evidence: Evidence[];
     uncertainty: string;
-    model: string;
+    model: string | null;
   } | null;
 }
 

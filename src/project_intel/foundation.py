@@ -57,6 +57,7 @@ class SourceEvidence(BaseModel):
     analysis_id: str
     producer_version: str
     symbol_id: str
+    declared_route: str | None = None
     file_id: str
     path: str
     sha256: str
@@ -203,9 +204,23 @@ def source_evidence(db: Session, project: Project, analysis: ProjectAnalysis, sy
     )
     if file is None:
         raise NotFoundError("Source file not found in this version.")
-    start = symbol.line_start or 1
+    declaration = symbol.line_start or 1
+    if declaration < 1:
+        raise SourceUnavailable(409, "invalid_source_range", "The source has no verifiable lines for this symbol.")
+    start = (
+        max(1, declaration - 4)
+        if file.language == "python" and symbol.kind in {"endpoint", "function"}
+        else declaration
+    )
     source = excerpt(db, project, analysis.snapshot_id, file.path, start)
-    end = min(symbol.line_end or start + 11, start + 11, source["total_lines"])
+    if declaration > source["total_lines"]:
+        raise SourceUnavailable(409, "invalid_source_range", "The source has no verifiable lines for this symbol.")
+    first_line = declaration
+    while first_line > start and source["lines"][first_line - start - 1].lstrip().startswith("@"):
+        first_line -= 1
+    end = min(symbol.line_end or declaration + 11, first_line + 11, source["total_lines"])
+    lines = source["lines"][first_line - start : end - start + 1]
+    start = first_line
     if start < 1 or end < start:
         raise SourceUnavailable(409, "invalid_source_range", "The source has no verifiable lines for this symbol.")
     identity = [
@@ -227,10 +242,17 @@ def source_evidence(db: Session, project: Project, analysis: ProjectAnalysis, sy
         analysis_id=analysis.id,
         producer_version=analysis.analyzer_version,
         symbol_id=symbol_id,
+        declared_route=(
+            symbol.name
+            if symbol.kind == "endpoint"
+            and symbol.attrs.get("framework") in {"fastapi", "flask"}
+            and symbol.attrs.get("support") == "full"
+            else None
+        ),
         file_id=file.id,
         path=file.path,
         sha256=source["sha256"],
         start_line=start,
         end_line=end,
-        lines=source["lines"][: end - start + 1],
+        lines=lines,
     )
