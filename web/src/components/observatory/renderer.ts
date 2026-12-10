@@ -1,0 +1,424 @@
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
+import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
+
+import { type Layout, type PositionedNode, profiles, type Quality, type Shape, vocabulary } from "@/lib/observatory/scene";
+
+export interface SceneMetrics { frameMs: number; calls: number; triangles: number; pixelRatio: number }
+export interface ObservatoryRenderer {
+  replace(layout: Layout, selected: string): void;
+  select(id: string): void;
+  frame(id?: string): void;
+  zoom(factor: number): void;
+  dispose(): void;
+}
+
+const amber = new THREE.Color("#ffce89");
+const ice = new THREE.Color("#839af3");
+const position = (node: PositionedNode) => new THREE.Vector3(node.x, vocabulary[node.shape].height * .5, node.z);
+
+function geometry(shape: Shape, quality: Quality) {
+  if (shape === "endpoint") return new THREE.OctahedronGeometry(.78);
+  if (shape === "data") return new THREE.CylinderGeometry(.7, .7, .8, quality === "cinematic" ? 28 : 12);
+  if (shape === "dependency") return new THREE.DodecahedronGeometry(.7);
+  const dimensions = shape === "source" ? [.42, 1.45, 1.13] as const
+    : shape === "structure" ? [1.45, .44, 1.3] as const : [.66, .73, .66] as const;
+  return quality === "cinematic" ? new RoundedBoxGeometry(...dimensions, 2, .08) : new THREE.BoxGeometry(...dimensions);
+}
+
+const floorVertex = `
+varying vec2 ground;
+void main() {
+  ground = position.xy;
+  gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+}`;
+const floorFragment = `
+varying vec2 ground;
+void main() {
+  float dist = length(ground);
+  float phase = abs(fract(dist / 5.5 - 0.5) - 0.5);
+  float ring = 1.0 - smoothstep(0.009, 0.009 + fwidth(dist) / 5.5, phase);
+  float horizon = exp(-dist * 0.022);
+  vec3 ink = vec3(0.034, 0.059, 0.113) + vec3(0.031, 0.047, 0.085) * horizon;
+  gl_FragColor = vec4(ink + vec3(0.07, 0.11, 0.20) * ring * horizon, 1.0);
+}`;
+
+export function mountObservatory(
+  host: HTMLElement, labels: HTMLElement, quality: Quality,
+  events: { pick(id: string): void; hover(id: string): void; fault(): void; measure(metrics: SceneMetrics): void },
+): ObservatoryRenderer {
+  const renderer = new THREE.WebGLRenderer({ antialias: quality === "cinematic", powerPreference: "low-power" });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, profiles[quality].dpr));
+  renderer.setClearColor("#080f1f");
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.34;
+  const canvas = renderer.domElement;
+  canvas.setAttribute("aria-hidden", "true");
+  host.append(canvas);
+  const camera = new THREE.PerspectiveCamera(43, 1, .1, 1000);
+  camera.position.set(12, 14, 18);
+  const controls = new OrbitControls(camera, canvas);
+  controls.enableDamping = false;
+  controls.minDistance = 3;
+  controls.maxDistance = 280;
+  controls.maxPolarAngle = Math.PI * .48;
+  const world = new THREE.Scene();
+  world.fog = new THREE.FogExp2("#080f1f", .009);
+  world.add(new THREE.HemisphereLight("#d7e5ff", "#433a7f", 2.4));
+  const key = new THREE.DirectionalLight("#c7dcff", 2.45);
+  key.position.set(-6, 12, 3);
+  world.add(key);
+  const rim = new THREE.DirectionalLight("#a4a3ff", quality === "cinematic" ? 2.1 : 1.3);
+  rim.position.set(5, 3, -7);
+  world.add(rim);
+  const floor = new THREE.Mesh(
+    new THREE.PlaneGeometry(1500, 1500),
+    new THREE.ShaderMaterial({ vertexShader: floorVertex, fragmentShader: floorFragment }),
+  );
+  floor.rotation.x = -Math.PI / 2;
+  floor.position.y = -.34;
+  world.add(floor);
+
+  const layer = new THREE.Group();
+  world.add(layer);
+  const materials = new Set<THREE.Material>();
+  const geometries = new Set<THREE.BufferGeometry>();
+  const instances: { mesh: THREE.InstancedMesh; nodes: PositionedNode[] }[] = [];
+  const positions = new Map<string, PositionedNode>();
+  const ray = new THREE.Raycaster();
+  const pointer = new THREE.Vector2();
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let down: { x: number; y: number; id: number } | undefined;
+  let size: Layout | undefined;
+  let drawn = "";
+  let disposed = false;
+  let lost = false;
+  let requested = 0;
+  let transition = 0;
+  let highlight: THREE.LineSegments | undefined;
+  let selectedPaths: THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial> | undefined;
+  const captions: { element: HTMLElement; anchor: THREE.Vector3 }[] = [];
+  const selectionLabel = document.createElement("span");
+  const projection = new THREE.Vector3();
+  labels.append(selectionLabel);
+
+  function placeCaption(element: HTMLElement, anchor: THREE.Vector3) {
+    projection.copy(anchor).project(camera);
+    const x = (projection.x + 1) * .5;
+    const y = (1 - projection.y) * .5;
+    element.hidden = projection.z < -1 || projection.z > 1 || x < .08 || x > .92 || y < .08 || y > .91;
+    if (!element.hidden) {
+      element.style.left = `${x * 100}%`;
+      element.style.top = `${y * 100}%`;
+    }
+  }
+
+  function render() {
+    requested = 0;
+    if (lost || disposed || document.hidden) return;
+    const start = performance.now();
+    try {
+      renderer.render(world, camera);
+    } catch {
+      lost = true;
+      events.fault();
+      return;
+    }
+    for (const { element, anchor } of captions) placeCaption(element, anchor);
+    const selected = positions.get(drawn);
+    selectionLabel.hidden = !selected;
+    if (selected) placeCaption(selectionLabel, position(selected).add(new THREE.Vector3(0, 1.1, 0)));
+    const metrics = {
+      frameMs: performance.now() - start, calls: renderer.info.render.calls,
+      triangles: renderer.info.render.triangles, pixelRatio: renderer.getPixelRatio(),
+    };
+    host.dataset.drawCalls = String(metrics.calls);
+    host.dataset.triangles = String(metrics.triangles);
+    host.dataset.pixelRatio = String(metrics.pixelRatio);
+    events.measure(metrics);
+  }
+
+  function redraw() {
+    if (!lost && !disposed && !document.hidden && !requested) requested = requestAnimationFrame(render);
+  }
+
+  function stopMotion() {
+    cancelAnimationFrame(transition);
+    transition = 0;
+  }
+
+  function move(to: THREE.Vector3, target: THREE.Vector3) {
+    stopMotion();
+    if (reduce.matches || quality === "compatibility" || document.hidden) {
+      camera.position.copy(to);
+      controls.target.copy(target);
+      controls.update();
+      redraw();
+      return;
+    }
+    const start = performance.now();
+    const from = camera.position.clone();
+    const aim = controls.target.clone();
+    function tick(now: number) {
+      const t = 1 - Math.pow(1 - Math.min((now - start) / 320, 1), 3);
+      camera.position.lerpVectors(from, to, t);
+      controls.target.lerpVectors(aim, target, t);
+      controls.update();
+      redraw();
+      transition = t < 1 ? requestAnimationFrame(tick) : 0;
+    }
+    transition = requestAnimationFrame(tick);
+  }
+
+  function frame(id?: string, immediate = false) {
+    const node = id ? positions.get(id) : undefined;
+    const target = node ? position(node) : new THREE.Vector3();
+    const span = Math.max(size?.width ?? 9, size?.depth ?? 9);
+    const radius = node ? 7 : span * Math.max(1.22, 1.08 / Math.max(camera.aspect, .55));
+    const to = target.clone().add(new THREE.Vector3(.58, .7, .78).normalize().multiplyScalar(radius));
+    if (immediate) {
+      camera.position.copy(to);
+      controls.target.copy(target);
+      controls.update();
+      redraw();
+    } else move(to, target);
+  }
+
+  function edgePoints(only?: string) {
+    const points: THREE.Vector3[] = [];
+    for (const edge of size?.edges ?? []) {
+      if (only && edge.from !== only && edge.to !== only) continue;
+      const a = positions.get(edge.from), b = positions.get(edge.to);
+      if (!a || !b || a === b) continue;
+      const from = position(a), to = position(b);
+      const mid = from.clone().lerp(to, .5);
+      mid.y = Math.max(from.y, to.y) + Math.min(1.45, from.distanceTo(to) * .09);
+      if (edge.provenance === "heuristic") {
+        points.push(from, from.clone().lerp(mid, .65), mid, mid.clone().lerp(to, .65));
+      } else points.push(from, mid, mid, to);
+      if (only) {
+        const mark = mid.clone().lerp(to, .74);
+        const back = mid.clone().sub(to).normalize().multiplyScalar(.29);
+        const side = new THREE.Vector3(-back.z, 0, back.x).normalize().multiplyScalar(.14);
+        points.push(mark, mark.clone().add(back).add(side), mark, mark.clone().add(back).sub(side));
+      }
+    }
+    return points;
+  }
+
+  function select(id: string) {
+    if (drawn === id) return;
+    drawn = id;
+    selectionLabel.textContent = positions.get(id)?.label ?? "";
+    selectionLabel.dataset.selected = "true";
+    for (const { mesh, nodes } of instances) {
+      nodes.forEach((node, i) => mesh.setColorAt(i, node.id === id ? amber : new THREE.Color(vocabulary[node.shape].color)));
+      if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
+    }
+    if (highlight) {
+      highlight.geometry.dispose();
+      highlight.geometry = new THREE.BufferGeometry().setFromPoints(edgePoints(id));
+      highlight.visible = !!id;
+    }
+    if (selectedPaths) {
+      selectedPaths.geometry.dispose();
+      const tubes: THREE.BufferGeometry[] = [];
+      for (const edge of size?.edges ?? []) {
+        if (tubes.length === 12) break;
+        if ((edge.from !== id && edge.to !== id) || edge.provenance === "heuristic") continue;
+        const source = positions.get(edge.from), target = positions.get(edge.to);
+        if (!source || !target || source === target) continue;
+        const a = position(source), b = position(target);
+        const mid = a.clone().lerp(b, .5);
+        mid.y = Math.max(a.y, b.y) + Math.min(1.45, a.distanceTo(b) * .09);
+        const curve = new THREE.CatmullRomCurve3([a, mid, b]);
+        tubes.push(new THREE.TubeGeometry(curve, 16, .037, 4, false));
+      }
+      selectedPaths.geometry = tubes.length ? mergeGeometries(tubes) : new THREE.BufferGeometry();
+      for (const tube of tubes) tube.dispose();
+      selectedPaths.visible = tubes.length > 0;
+    }
+    redraw();
+  }
+
+  function releaseLayer() {
+    for (const { mesh } of instances) mesh.dispose();
+    for (const item of materials) item.dispose();
+    for (const item of geometries) item.dispose();
+    highlight?.geometry.dispose();
+    selectedPaths?.geometry.dispose();
+    highlight = undefined;
+    selectedPaths = undefined;
+    materials.clear();
+    geometries.clear();
+    instances.length = 0;
+    positions.clear();
+    layer.clear();
+    for (const { element } of captions) element.remove();
+    captions.length = 0;
+  }
+
+  function replace(layout: Layout, selected: string) {
+    const isFirst = !size;
+    const resized = size && (size.width !== layout.width || size.depth !== layout.depth);
+    releaseLayer();
+    size = layout;
+    for (const node of layout.nodes) positions.set(node.id, node);
+    const transform = new THREE.Object3D();
+    const slabs = new THREE.BoxGeometry(1, .16, 1);
+    const slabMaterial = new THREE.MeshStandardMaterial({ color: "#34416b", roughness: .66, metalness: .38 });
+    const platforms = new THREE.InstancedMesh(slabs, slabMaterial, layout.districts.length);
+    layout.districts.forEach((group, index) => {
+      transform.position.set(group.x, -.15, group.z);
+      transform.scale.set(group.width, 1, group.depth);
+      transform.updateMatrix();
+      platforms.setMatrixAt(index, transform.matrix);
+    });
+    instances.push({ mesh: platforms, nodes: [] });
+    geometries.add(slabs);
+    materials.add(slabMaterial);
+    layer.add(platforms);
+    if (layout.districts.length <= 10) {
+      for (const district of layout.districts) {
+        const element = document.createElement("span");
+        element.textContent = district.group;
+        labels.prepend(element);
+        captions.push({ element, anchor: new THREE.Vector3(district.x, -.1, district.z + district.depth * .5) });
+      }
+    }
+
+    for (const category of Object.keys(vocabulary) as Shape[]) {
+      const nodes = layout.nodes.filter(node => node.shape === category);
+      if (!nodes.length) continue;
+      const form = geometry(category, quality);
+      const material = new THREE.MeshStandardMaterial({
+        roughness: quality === "cinematic" ? .28 : .48, metalness: quality === "compatibility" ? .05 : .38,
+      });
+      const mesh = new THREE.InstancedMesh(form, material, nodes.length);
+      transform.scale.setScalar(1);
+      nodes.forEach((node, i) => {
+        transform.position.copy(position(node));
+        transform.updateMatrix();
+        mesh.setMatrixAt(i, transform.matrix);
+      });
+      geometries.add(form);
+      materials.add(material);
+      instances.push({ mesh, nodes });
+      layer.add(mesh);
+    }
+    const links = new THREE.BufferGeometry().setFromPoints(edgePoints());
+    const linkStyle = new THREE.LineBasicMaterial({ color: ice, transparent: true, opacity: .38, toneMapped: false });
+    geometries.add(links);
+    materials.add(linkStyle);
+    layer.add(new THREE.LineSegments(links, linkStyle));
+    const selectedStyle = new THREE.LineBasicMaterial({ color: amber, transparent: true, opacity: .96, toneMapped: false });
+    materials.add(selectedStyle);
+    highlight = new THREE.LineSegments(new THREE.BufferGeometry(), selectedStyle);
+    layer.add(highlight);
+    if (quality !== "compatibility") {
+      const pathMaterial = new THREE.MeshBasicMaterial({ color: amber, toneMapped: false });
+      materials.add(pathMaterial);
+      selectedPaths = new THREE.Mesh(new THREE.BufferGeometry(), pathMaterial);
+      layer.add(selectedPaths);
+    }
+    drawn = "";
+    select(selected);
+    if (isFirst || resized) frame(undefined, isFirst);
+    redraw();
+  }
+
+  function pointerDown(event: PointerEvent) {
+    if (event.button === 0) down = { x: event.clientX, y: event.clientY, id: event.pointerId };
+  }
+  function hitNode(event: PointerEvent) {
+    const rect = canvas.getBoundingClientRect();
+    if (!rect.width || !rect.height) return undefined;
+    pointer.set((event.clientX - rect.left) / rect.width * 2 - 1, -(event.clientY - rect.top) / rect.height * 2 + 1);
+    ray.setFromCamera(pointer, camera);
+    const targets = instances.filter(entry => entry.nodes.length);
+    const hit = ray.intersectObjects(targets.map(entry => entry.mesh), false)[0];
+    return hit?.instanceId === undefined ? undefined
+      : targets.find(entry => entry.mesh === hit.object)?.nodes[hit.instanceId];
+  }
+  function pointerUp(event: PointerEvent) {
+    const start = down;
+    down = undefined;
+    if (!start || start.id !== event.pointerId || Math.hypot(event.clientX - start.x, event.clientY - start.y) > 5) return;
+    const node = hitNode(event);
+    if (node) {
+      events.pick(node.id);
+      frame(node.id);
+    }
+  }
+  let lastHover = 0;
+  function pointerMove(event: PointerEvent) {
+    if (event.buttons || event.pointerType === "touch" || performance.now() - lastHover < 30) return;
+    lastHover = performance.now();
+    const node = hitNode(event);
+    canvas.style.cursor = node ? "pointer" : "grab";
+    events.hover(node?.id ?? "");
+  }
+  function pointerLeave() {
+    down = undefined;
+    events.hover("");
+  }
+  function contextLost(event: Event) {
+    event.preventDefault();
+    lost = true;
+    stopMotion();
+    events.fault();
+  }
+  function visibility() {
+    if (document.hidden) stopMotion();
+    else redraw();
+  }
+  function resize() {
+    const width = Math.max(1, host.clientWidth), height = Math.max(1, host.clientHeight);
+    camera.aspect = width / height;
+    camera.updateProjectionMatrix();
+    renderer.setSize(width, height);
+    redraw();
+  }
+  const observer = new ResizeObserver(resize);
+  observer.observe(host);
+  resize();
+  canvas.addEventListener("pointerdown", pointerDown);
+  canvas.addEventListener("pointerup", pointerUp);
+  canvas.addEventListener("pointermove", pointerMove);
+  canvas.addEventListener("pointerleave", pointerLeave);
+  canvas.addEventListener("pointercancel", pointerLeave);
+  canvas.addEventListener("webglcontextlost", contextLost);
+  controls.addEventListener("change", redraw);
+  controls.addEventListener("start", stopMotion);
+  document.addEventListener("visibilitychange", visibility);
+  return {
+    replace, select, frame,
+    zoom: factor => {
+      const direction = camera.position.clone().sub(controls.target);
+      const distance = THREE.MathUtils.clamp(direction.length() * factor, controls.minDistance, controls.maxDistance);
+      move(controls.target.clone().add(direction.setLength(distance)), controls.target.clone());
+    },
+    dispose() {
+      disposed = true;
+      stopMotion();
+      cancelAnimationFrame(requested);
+      observer.disconnect();
+      controls.dispose();
+      canvas.removeEventListener("pointerdown", pointerDown);
+      canvas.removeEventListener("pointerup", pointerUp);
+      canvas.removeEventListener("pointermove", pointerMove);
+      canvas.removeEventListener("pointerleave", pointerLeave);
+      canvas.removeEventListener("pointercancel", pointerLeave);
+      canvas.removeEventListener("webglcontextlost", contextLost);
+      document.removeEventListener("visibilitychange", visibility);
+      releaseLayer();
+      floor.geometry.dispose();
+      floor.material.dispose();
+      selectionLabel.remove();
+      renderer.dispose();
+      if (!lost) renderer.forceContextLoss();
+      canvas.remove();
+    },
+  };
+}

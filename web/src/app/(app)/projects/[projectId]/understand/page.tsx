@@ -1,14 +1,16 @@
 "use client";
 
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { ArrowDownRight, Braces, GitBranch, ScanLine } from "lucide-react";
+import { ArrowDownRight, GitBranch, ScanLine } from "lucide-react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
-import { useRef, useState } from "react";
+import { useMemo, useRef, useState } from "react";
+import { Observatory } from "@/components/observatory/observatory";
 import { Button } from "@/components/ui/primitives";
 import { itemsOf } from "@/lib/api/client";
 import { repository } from "@/lib/api/endpoints";
 import { type Context, type Entity, type Evidence, type Job, sharedIntelligence as api } from "@/lib/api/shared-intelligence";
+import { sceneFromGraph } from "@/lib/observatory/scene";
 import styles from "./understand.module.css";
 
 const active = (job: Job | undefined) => job && ["pending", "running", "cancelling"].includes(job.status);
@@ -32,9 +34,11 @@ export default function UnderstandPage() {
   return (
     <div className={styles.studio}>
       <header className={styles.heading}>
-        <Link className={styles.back} href={`/projects/${projectId}/repository`}>Repository</Link>
-        <h1>Understand {detail?.project_name ?? "your project"}</h1>
-        {detail?.objective && <p>{detail.objective}</p>}
+        <div>
+          <Link className={styles.back} href={`/projects/${projectId}/repository`}>Repository</Link>
+          <h1>Understand {detail?.project_name ?? "your project"}</h1>
+          {detail?.objective && <p>{detail.objective}</p>}
+        </div>
         {version && <label className={styles.version}>
           <GitBranch size={17} aria-hidden /> Source version
           <select value={version.id} onChange={event => setVersion(event.target.value)}>
@@ -69,22 +73,32 @@ function Inspector({ project, context, analysis }: { project: string; context: C
     queryFn: ({ signal }) => api.availability(project, signal),
     refetchInterval: 15_000,
   });
-  const entities = graph.data?.entities ?? [];
+  const scene = useMemo(() => sceneFromGraph(graph.data, {project, version, analysis}),
+    [graph.data, project, version, analysis]);
+  const [arrangement, setArrangement] = useState<"standard" | "immersive" | "focused">("standard");
+  const entities = scene?.nodes.map(node => ({id: node.id, name: node.label, kind: node.kind, path: node.source?.path ?? null})) ?? [];
   const sources = entities.filter(entity => entity.path);
   const focal = entities.find(entity => entity.id === selected) ?? sources[0];
-  const adjacent = graph.data?.relationships.flatMap(edge => {
-    if (edge.source_id !== focal?.id && edge.target_id !== focal?.id) return [];
-    const other = entities.find(node => node.id === (edge.source_id === focal.id ? edge.target_id : edge.source_id));
+  const adjacent = scene?.edges.flatMap(edge => {
+    if (edge.from !== focal?.id && edge.to !== focal?.id) return [];
+    const other = entities.find(node => node.id === (edge.from === focal.id ? edge.to : edge.from));
     return other ? [{ edge, other }] : [];
   }).slice(0, 6) ?? [];
   if (graph.isPending) return <p role="status">Loading extracted software structure…</p>;
   if (graph.isError) return <p role="alert">Could not load the software structure.</p>;
+  if (!scene) return <p role="alert">The software structure could not be verified for this source version.</p>;
   if (!focal) return <p>No source entities are available in this analysis.</p>;
   return (
-    <div className={styles.workspace}>
-      <section aria-labelledby="map-title" className={styles.map}>
+    <>
+      <div className={styles.arrangement} role="group" aria-label="Workspace layout">
+        <button type="button" aria-pressed={arrangement === "standard"} onClick={() => setArrangement("standard")}>Split view</button>
+        <button type="button" aria-pressed={arrangement === "immersive"} onClick={() => setArrangement("immersive")}>Scene first</button>
+        <button type="button" aria-pressed={arrangement === "focused"} onClick={() => setArrangement("focused")}>Evidence first</button>
+      </div>
+      <div className={styles.workspace} data-layout={arrangement}>
+        <section aria-labelledby="map-title" className={styles.map}>
         <div className={styles.mapHeader}>
-          <h2 id="map-title">Software structure</h2>
+          <h2 id="map-title">Software observatory</h2>
           <label>Find a source entity
             <select value={focal.path ? focal.id : ""} onChange={event => setSelected(event.target.value)}>
               {!focal.path && <option value="">Select source…</option>}
@@ -92,30 +106,28 @@ function Inspector({ project, context, analysis }: { project: string; context: C
             </select>
           </label>
         </div>
-        <div className={styles.topology}>
-          <div className={styles.focusNode} key={focal.id}>
-            <Braces size={22} aria-hidden />
-            <div><h3>{focal.name}</h3><span>{focal.kind}</span></div>
-          </div>
+        <Observatory scene={scene} selected={focal.id} onSelect={setSelected} />
+        <details className={styles.relationships}>
+          <summary>Relationships for {focal.name}</summary>
           <h3 className="sr-only" tabIndex={-1} ref={focus}>Selected entity: {focal.name}</h3>
           {adjacent.length > 0 && <ul className={styles.branches}>
             {adjacent.map(({ edge, other }) =>
               <li key={edge.id}>
-                <span className={styles.relation}>{edge.source_id === focal.id ? "Outgoing" : "Incoming"}
+                <span className={styles.relation}>{edge.from === focal.id ? "Outgoing" : "Incoming"}
                   {" · "}{edge.kind.toLowerCase().replaceAll("_", " ")}
-                  {edge.method === "heuristic_regex" ? " · heuristic" : ""}</span>
+                  {" · "}{edge.provenance}</span>
                 <button onClick={() => { setSelected(other.id); focus.current?.focus(); }}>
                   <span>{other.name}</span><ArrowDownRight size={17} aria-hidden />
                 </button>
               </li>)}
           </ul>}
-          {!adjacent.length && <p>No relationships in this view.</p>}
-        </div>
-        {graph.data.truncated && <p className={styles.limit}>Showing a bounded view of this analysis.</p>}
-      </section>
+          {!adjacent.length && <p>No relationships in this analysis excerpt.</p>}
+        </details>
+        </section>
       <SourceInspector key={focal.id} project={project} version={version} analysis={analysis} entity={focal}
         available={local.data?.available === true} checking={local.isPending} refresh={() => { void local.refetch(); }} />
-    </div>
+      </div>
+    </>
   );
 }
 

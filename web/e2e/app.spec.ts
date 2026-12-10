@@ -192,6 +192,47 @@ test("entry motion preserves contrast throughout both themes",async ({page},test
   }
 });
 
+test("observatory preserves scoped source access when WebGL is unavailable", async ({page}) => {
+  const version = "11111111-1111-4111-8111-111111111111";
+  const analysis = "22222222-2222-4222-8222-222222222222";
+  const node = "333333333333333333333333";
+  const scope = `${v1}/repository/snapshots/${version}`;
+  const path = `${scope}/analyses/${analysis}`;
+  await page.addInitScript(() => {
+    const original = HTMLCanvasElement.prototype.getContext;
+    Object.defineProperty(HTMLCanvasElement.prototype, "getContext", {
+      configurable: true,
+      value(this: HTMLCanvasElement, name: string, options: unknown) {
+        return name.startsWith("webgl") ? null : Reflect.apply(original, this, [name, options]);
+      },
+    });
+  });
+  await api(page, {
+    ...base(),
+    [`GET ${v1}/repository/snapshots`]: {items:[{id:version,ref:null,commit_sha:null,manifest_sha256:"a".repeat(64)}]},
+    [`GET ${scope}/context`]: {
+      project_name:"Gym Booking",objective:"Read declarations.",
+      version:{version_id:version,analysis_id:analysis,analysis_status:"ready",analyzer_version:"fixture"},
+      capabilities:{semantic_graph:true,source:true},
+    },
+    [`GET ${path}/semantic`]: {
+      version_id:version,analysis_id:analysis,truncated:false,
+      entities:[{id:node,name:"booking",kind:"function",path:"booking.py"}],relationships:[],
+    },
+    [`GET ${path}/evidence/${node}`]: {
+      id:"fixture",symbol_id:node,path:"booking.py",sha256:"b".repeat(64),start_line:7,end_line:8,
+      lines:["def booking():","    return True"],
+    },
+    [`GET ${v1}/repository/local-ai`]: {available:false,model:"qwen3.5:4b"},
+  });
+  await page.goto(`/projects/${P}/understand`);
+  await expect(page.getByText("3D is unavailable. Explore the same source entities below.")).toBeVisible();
+  await expect(page.getByRole("button",{name:"booking function"})).toHaveAttribute("aria-pressed","true");
+  await expect(page.getByRole("region",{name:"Source excerpt"})).toContainText("return True");
+  await expect(page.getByRole("button",{name:"Explain with local AI"})).toBeDisabled();
+  await expectAccessible(page);
+});
+
 test("laptop and tablet layouts preserve readable workspace controls",async ({page,isMobile}) => {
   test.skip(isMobile,"Desktop profile checks intermediate viewport sizes; mobile has its own full suite.");
   await api(page,base());
