@@ -1,0 +1,709 @@
+# BuildSphere 3.0 — approved master product specification
+
+Approved product-owner input, consolidated on 2026-12-10 (Asia/Kolkata). Product identity: **AI Project Understanding & Validation Platform**. “You built it. Now truly understand it.” “Understand what you built. Validate what you ship.”
+
+This document preserves all 16 supplied parts verbatim below. Requirements are approved; lists explicitly called candidate/proposed technologies, colors, typography and architectures remain proposals requiring suitability, licensing, resource and phase approval. Approval of the product does not establish implementation. Only Phase 0 is authorized. Legacy implementation and verified behavior are recorded separately in [the audit](phases/phase-00/REPOSITORY_AUDIT.md).
+
+Authoritative controls: [free-first policy](FREE_FIRST_POLICY.md), [security](SECURITY_REQUIREMENTS.md), [roadmap and phase approval](IMPLEMENTATION_ROADMAP.md). The [traceability matrix](phases/phase-00/REQUIREMENTS_TRACEABILITY_MATRIX.md) assigns stable IDs to each bullet, numbered item and substantive paragraph. Never remove a requirement because it is difficult. Change requirements only through an explicit product-owner decision recorded in [design decisions](DESIGN_DECISIONS.md).
+
+Create a permanent master specification containing the following requirements.
+
+Treat these as approved product requirements, not optional brainstorming suggestions.
+
+Distinguish approved requirements from proposed technical implementations that still require verification.
+
+## Part 1 — Landing page, login and registration
+
+Create a premium, cinematic, interactive public landing page.
+
+Requirements:
+
+- Clearly communicate the product's purpose within seconds.
+- Allow GitHub repository URL entry before authentication.
+- Preserve the entered URL through authentication.
+- Support website URL entry.
+- GitHub-first authentication.
+- Google authentication.
+- Passwordless email authentication.
+- Unified login and registration experience.
+- Automatic session restoration.
+- Optional curated guest demonstration.
+- Clearly label demonstration data.
+- Separate account authentication from private repository authorization.
+- Secure, appropriately scoped repository permissions.
+- Friendly errors.
+- Account linking, session management and credential protection.
+- No compulsory workspace creation.
+- No organization creation or management.
+- No manual workspace identifiers.
+- No exposed development identity configuration.
+- No infrastructure administration warnings in normal user-facing flows.
+- No fake testimonials, usage statistics or product capabilities.
+
+Real authentication providers and email delivery require appropriate configuration. Do not pretend that mocked authentication is production authentication.
+
+## Part 2 — Homepage and first-time onboarding
+
+Create an intelligent, high-fidelity homepage rather than an administrative dashboard.
+
+Four primary objectives:
+
+- Understand a project.
+- Test a website.
+- Test a backend.
+- Preview an application.
+
+Requirements:
+
+- Universal intelligent input.
+- GitHub repository URLs.
+- Website URLs.
+- API URLs and supported API specifications.
+- Natural-language intent where appropriate.
+- Deterministic input classification before AI ambiguity resolution.
+- Optional objective selection.
+- No compulsory onboarding wizard.
+- Recent projects.
+- Evidence-backed recommended next actions.
+- My Projects library.
+- Search, filtering, opening, renaming and deletion of BuildSphere project data.
+- Version management.
+- Duplicate project detection.
+- Persistent analysis progress and resumable jobs.
+- Account-level project ownership.
+- Contextual global AI assistance.
+- No automatic microphone activation.
+- No fake activity or administrative metrics.
+
+## Part 3 — GitHub import and intelligent project analysis
+
+Support:
+
+- Public GitHub repositories.
+- Authorized private GitHub repositories.
+- Authorized repository selection.
+- Local ZIP import.
+- Default branch detection.
+- Optional branch, tag or commit selection.
+- Exact commit-based snapshots.
+
+Perform secure repository acquisition and analysis.
+
+Analyze:
+
+- Repository structure.
+- Technology stack.
+- Product purpose.
+- Actual functionality.
+- Software architecture.
+- Dependencies.
+- Behavioral pathways.
+- Runtime requirements.
+- Relevant quality and security evidence.
+
+Intelligently identify important files based on:
+
+- Entry points.
+- Business logic.
+- Product functionality.
+- API routes.
+- Authentication.
+- Database models.
+- AI integrations.
+- Dependency relationships.
+- User objectives.
+- Available test evidence.
+
+Do not expose thousands of irrelevant files by default.
+
+Do not rely solely on README files.
+
+Distinguish source-confirmed facts, AI inferences and unverified assumptions.
+
+Use deterministic parsing, semantic analysis, structured retrieval, validated AI outputs and shared project intelligence.
+
+Provide meaningful visual analysis progress driven by actual job states.
+
+Do not fabricate progress percentages, file counts or analysis results.
+
+Support monorepos, incomplete repositories, unsupported languages, outdated documentation, interrupted imports and partial analysis.
+
+Static analysis must not execute imported source code.
+
+## Part 4 — Project overview and navigation
+
+Seven primary project destinations:
+
+1. Overview.
+2. X-Ray.
+3. Explore Code.
+4. User Testing.
+5. Backend Testing.
+6. Insights.
+7. Launch Preview.
+
+Provide one unified global AI Project Guide across the entire product.
+
+Requirements:
+
+- Immersive project overview.
+- Interactive project ecosystem.
+- Product identity and actual functionality.
+- Evidence-based next actions.
+- Validation status.
+- Project evolution.
+- Shared project selection and version context.
+- Standard, immersive and focused layouts.
+- Collapsible contextual panels.
+- Camera and selection synchronization.
+- Exact project version awareness.
+- Persistent navigation context.
+- Website-only and API-only experiences with honest capability limitations.
+- No separate administrative workspace interface.
+
+## Part 5 — AI Project Understanding
+
+Help users understand:
+
+- Product purpose.
+- Intended users.
+- Actual functionality.
+- Technology stack.
+- Architecture.
+- Execution pathways.
+- Implementation.
+- Important source files and functions.
+
+Provide:
+
+- AI-generated interactive project stories.
+- Meaningful 3D environments.
+- Synchronized narration, code and architecture.
+- Progressive explanation depth.
+- Beginner-friendly explanations.
+- Technical explanations.
+- Deep implementation explanations.
+- Interview preparation.
+- Project presentation assistance.
+- Repository-specific knowledge checks.
+- Potential change-impact analysis.
+
+Use consistent underlying evidence across all explanation depths.
+
+Do not claim to know historical technology-selection motivations without evidence.
+
+Do not invent files, functions, APIs, architectural components or runtime behavior.
+
+## Part 6 — AI Voice Project Guide
+
+Create one unified, contextual AI assistant.
+
+Capabilities:
+
+- Project tutor.
+- Visual navigator.
+- Contextual assistant.
+- Diagnostic guide.
+- Project coach.
+
+Requirements:
+
+- Real voice interaction.
+- Text fallback.
+- Interruptible speech.
+- Pause, resume and replay.
+- Synchronized camera movement.
+- Code highlighting.
+- Contextual navigation.
+- Guided project walkthroughs.
+- Awareness of selected project, version, page, source file, component and finding.
+- Validated structured application actions.
+- Real audio-reactive 3D orb.
+- Explicit microphone activation.
+- Visible listening state.
+- No continuous background listening.
+- Raw audio retention disabled by default.
+- Privacy and transcript controls.
+
+Free-first candidate architecture:
+
+- Faster Whisper.
+- Kokoro or another validated local TTS model.
+- Silero VAD.
+- Ollama and suitable local language models.
+- Pipecat where appropriate.
+- WebRTC or WebSocket.
+- Web Audio API.
+- Three.js and React Three Fiber.
+
+Evaluate language quality before promising multilingual support.
+
+English is the primary initial language. Hindi, Hinglish, Marathi and Gujarati may be supported following appropriate model-quality verification.
+
+The assistant may navigate, explain and highlight automatically within authorized project context.
+
+Active tests, execution, external side effects and destructive actions require appropriate permissions.
+
+No automatic source-code repair.
+
+## Part 7 — Smart Project X-Ray
+
+This is a flagship product capability.
+
+Transform actual software structures into immersive interactive visual environments.
+
+Primary design philosophy:
+
+**CodeCharta software visualization + Lusion visual quality + Spline interactivity + BuildSphere AI intelligence.**
+
+Exactly three primary visualization modes:
+
+- Product View.
+- Journey View.
+- Architecture View.
+
+Requirements:
+
+- Actual repository-driven visual environments.
+- Meaningful frontend, backend, database, API, AI and integration structures where present.
+- Interactive functionality objects.
+- Semantic zoom.
+- Relevant dependency pathways.
+- Animated data flow.
+- Camera navigation.
+- Object selection.
+- Contextual details.
+- Voice synchronization.
+- Source-code navigation.
+- Failure visualization.
+- Potential change-impact visualization.
+- Version comparison.
+- Evidence overlays.
+- Progressive complexity.
+- Large repository clustering.
+- Accessible 2D fallback.
+- Adaptive graphical quality.
+
+Clearly distinguish inferred execution pathways from observed runtime behavior.
+
+Use AI for semantic understanding and deterministic validated systems for graph generation, spatial layout, rendering and interaction.
+
+Do not generate arbitrary executable visualization code directly from untrusted LLM output.
+
+Do not invent backend services, databases or relationships.
+
+Do not display hundreds of nodes by default.
+
+## Part 8 — Smart Code Explorer
+
+Create functionality-first code exploration rather than another IDE.
+
+Requirements:
+
+- Group code around actual application functionality.
+- Intelligent relevant-file ranking.
+- Read-only source viewing.
+- Exact source paths and line references.
+- Function-level and class-level explanations.
+- Animated multi-file implementation stories.
+- Incoming and outgoing dependency relationships.
+- Natural-language code search.
+- Symbol and keyword search.
+- Optional source annotations.
+- Synchronized voice guidance.
+- Source highlighting.
+- Potential change-impact analysis.
+- Personalized exploration sequences.
+- Evidence-backed findings.
+- External coding-agent improvement prompts.
+- Optional full repository tree for advanced users.
+- Incremental indexing and caching.
+- Secure private source access.
+- Version consistency.
+
+Use appropriate open-source parsing, indexing and code-rendering technologies.
+
+No IDE cloning, automatic code modification, fabricated source references or unauthorized execution.
+
+## Part 9 — AI User Testing Lab
+
+Create a genuine browser-based application testing capability.
+
+AI users are simulated personas, not real human research participants.
+
+Requirements:
+
+- Authorized live website testing.
+- Authorized private preview testing.
+- Optional source repository linkage.
+- Intelligent persona generation.
+- Application-specific task generation.
+- Actual browser interactions.
+- Task completion assertions.
+- Screenshots.
+- Session replay where supported.
+- Browser console evidence.
+- Network evidence.
+- Accessibility checks.
+- Mobile viewport emulation.
+- Failure timelines.
+- Usability observations.
+- Measurable task outcomes.
+- Evidence-backed recommendations.
+- Visual journey and friction analysis.
+- Integration with X-Ray, Code Explorer and Insights.
+
+Candidate personas include first-time users, nontechnical users, returning users, mobile users and accessibility-focused testing scenarios.
+
+Use Playwright, local browser automation, local AI, deterministic assertions and appropriate open-source accessibility tools.
+
+Do not fabricate browser actions, screenshots, user emotions, heatmaps or test results.
+
+Clearly distinguish AI observations from deterministic measurements.
+
+Automated accessibility checks do not establish complete accessibility compliance.
+
+Mobile emulation is not physical-device testing.
+
+Require target authorization, action boundaries, disposable test data and explicit approval for external side effects.
+
+Do not make real purchases, send real messages, bypass CAPTCHAs or perform unauthorized production mutations.
+
+## Part 10 — Backend Testing Lab
+
+Create an intelligent backend validation experience rather than a Postman clone.
+
+Requirements:
+
+- API discovery from actual source or authorized specifications.
+- API URL input.
+- Supported OpenAPI ingestion.
+- Intelligent test generation.
+- Request and response validation.
+- Schema validation.
+- Authentication tests.
+- Authorization and ownership tests.
+- Invalid input tests.
+- Edge cases.
+- Error-handling tests.
+- Multi-step workflows.
+- Database integration where safely observable.
+- Contract testing.
+- Regression testing.
+- Latency measurements.
+- Controlled and authorized load testing.
+- Non-destructive security validation.
+- Visual request and response pathways.
+- Backend component visualization.
+- Evidence-backed diagnostic inference.
+
+Candidate tools:
+
+- HTTPX.
+- pytest.
+- Schemathesis.
+- Hypothesis.
+- Locust.
+- OpenTelemetry.
+
+Do not treat HTTP status codes alone as proof of correctness.
+
+Do not fabricate internal execution traces.
+
+Distinguish observed behavior from inferred internal behavior.
+
+Restrict tests to authorized targets, workloads, credentials and actions.
+
+## Part 11 — Private Deployment Preview
+
+Create a private application execution and preview experience.
+
+Requirements:
+
+- Detect supported application stacks.
+- Identify build and runtime requirements.
+- Identify required environment variables without exposing secrets.
+- Build supported applications.
+- Start supported frontend and backend services.
+- Provide isolated disposable test databases where appropriate.
+- Provide authenticated private preview access.
+- Render actual running applications.
+- Desktop, tablet and mobile viewport experiences.
+- Runtime logs and health status.
+- Actual service startup progress.
+- Integration with AI User Testing and Backend Testing.
+- Evidence-backed runtime diagnostics.
+- Resource limits.
+- Execution timeouts.
+- Network restrictions.
+- Cleanup and lifecycle management.
+- Version-specific preview environments.
+
+Reuse suitable existing sandbox and delivery infrastructure only after verification.
+
+Treat imported source code as untrusted.
+
+Ordinary Docker isolation alone must not be assumed sufficient for arbitrary hostile multi-tenant workloads.
+
+Evaluate stronger isolation technologies such as gVisor or suitable microVM systems.
+
+If adequate isolation is unavailable, disable unsupported untrusted execution rather than weaken security.
+
+Private preview does not mean production deployment.
+
+No public hosting or automatic public deployment.
+
+## Part 12 — AI Project Insights
+
+Consolidate suitable Quality Guardian and Recovery Engine capabilities into one evidence-backed insights experience.
+
+Each finding should contain:
+
+- Observed problem.
+- Expected behavior.
+- User or engineering impact.
+- Supporting evidence.
+- Possible cause.
+- Confidence and uncertainty.
+- Affected functionality.
+- Affected source or architecture components.
+- Priority.
+- Recommended next action.
+- External coding-agent improvement prompt.
+- Relevant revalidation scenarios.
+
+Provide:
+
+- Prioritized findings.
+- Interactive evidence maps.
+- Cross-feature navigation.
+- Persistent finding identity.
+- Deduplication.
+- Clear distinctions between facts and hypotheses.
+
+Do not automatically modify source code.
+
+Do not present suspected root causes as verified facts.
+
+Do not overwhelm users with duplicated low-value warnings.
+
+## Part 13 — Cross-feature inference and intelligent enhancements
+
+Create one shared project intelligence foundation.
+
+Five shared intelligence capabilities:
+
+1. Contextual intelligence.
+2. Structural intelligence.
+3. Behavioral intelligence.
+4. Diagnostic intelligence.
+5. Recommendation intelligence.
+
+Correlate:
+
+- Source code.
+- Architecture.
+- Browser tests.
+- API tests.
+- Runtime logs.
+- Preview evidence.
+- Historical findings.
+- Project versions.
+
+Maintain seven integrated enhancements:
+
+1. Objective-based personalization.
+2. AI project stories.
+3. Cross-feature inference.
+4. Evidence-based release readiness.
+5. Project evolution.
+6. External coding-agent improvement prompts.
+7. Intelligent test scenario generation.
+
+These enhancements must be integrated into the existing product features rather than become unnecessary standalone modules.
+
+Use shared project context, shared evidence, validated relationships and version-aware inference.
+
+Evidence categories must distinguish:
+
+- Source-confirmed.
+- Runtime-observed.
+- Deterministically tested.
+- AI-inferred.
+- Contradictory.
+- Unverified.
+
+Never silently promote an inference into a verified fact.
+
+## Part 14 — Project evolution, revalidation and release readiness
+
+Requirements:
+
+- Immutable project snapshots.
+- Exact Git commit SHA.
+- Branch and tag context.
+- New-version detection.
+- Incremental analysis.
+- Affected dependency analysis.
+- Architecture comparison.
+- Functionality comparison.
+- Animated project evolution.
+- Test history.
+- Comparable before-and-after results.
+- Targeted regression recommendations.
+- Revalidation of previously failed tests.
+- Persistent finding lifecycle.
+- Evidence-based release assessments.
+- Redacted exportable validation summaries.
+
+Finding lifecycle:
+
+- Newly detected.
+- Existing.
+- Potentially resolved.
+- Verified resolved.
+- Reintroduced.
+- Accepted limitation.
+- Unverified.
+
+Do not mark findings resolved solely because associated source code changed.
+
+Compare performance and test results only under sufficiently comparable conditions.
+
+Disclose environmental differences.
+
+No arbitrary AI-generated project quality scores.
+
+Release readiness must be based on defined requirements, available coverage, known problems and unverified capabilities.
+
+BuildSphere does not certify production readiness.
+
+## Part 15 — Complete UI/UX design system and technical architecture
+
+The product owner explicitly requires high-fidelity graphics and premium immersive experiences.
+
+Do not substitute a lightweight, generic administrative dashboard.
+
+Design references:
+
+- CodeCharta.
+- Lusion.
+- Spline.
+- Linear.
+- Relevant premium interactive web experiences.
+
+Core visual philosophy:
+
+Transforming software structures into visual environments.
+
+Requirements:
+
+- Cinematic lighting.
+- Meaningful 3D structures.
+- Spatial depth.
+- Interactive environments.
+- Purposeful animations.
+- Animated data pathways.
+- Smooth camera transitions.
+- Real audio-reactive assistant visuals.
+- Interactive architecture and evidence visualization.
+- Consistent visual language.
+- Accessible interfaces.
+- Responsive layouts.
+- Reduced-motion support.
+- Adaptive graphical quality.
+
+Proposed visual identity:
+
+- Premium dark cinematic theme.
+- Deep-space surfaces.
+- Electric violet AI accent.
+- Cyan and blue data pathways.
+- Semantic success, warning and failure colors.
+- Geist or Inter typography.
+- JetBrains Mono for source code.
+- Lucide and appropriate custom icons.
+
+The final visual identity will be reviewed and approved in Phase 2.
+
+Do not copy proprietary assets or purchase subscriptions.
+
+Candidate graphics technologies:
+
+- Three.js.
+- React Three Fiber.
+- Drei.
+- GLSL shaders.
+- Postprocessing.
+- Motion.
+- GSAP where justified.
+- ELK.js.
+- Graphology.
+- Web Workers.
+- Blender.
+- WebGL2.
+- Optional WebGPU enhancements.
+
+Use instancing, level of detail, culling, adaptive resolution, asset optimization, lazy loading and resource management.
+
+Target smooth interactions on suitable hardware, but measure actual performance before claiming numerical results.
+
+Proposed application architecture:
+
+- Next.js.
+- React.
+- TypeScript.
+- Tailwind CSS.
+- Accessible UI primitives.
+- FastAPI.
+- Python.
+- Pydantic.
+- SQLAlchemy.
+- PostgreSQL.
+- SQLite where appropriate.
+- Local retrieval and embeddings.
+- Valkey or appropriate compatible infrastructure.
+- Background job workers.
+- GitHub integration.
+- Isolated execution workers.
+- Shared project intelligence.
+- Shared evidence model.
+- Unified project context.
+- GitHub Actions.
+
+These are candidate technologies, not mandatory dependencies to install blindly.
+
+Audit the existing implementation before selecting or replacing technologies.
+
+Prefer a modular architecture with isolated workers where required.
+
+Do not introduce unnecessary microservices.
+
+## Part 16 — Final product specification
+
+BuildSphere 3.0 has exactly eight core product capabilities:
+
+1. AI Project Understanding.
+2. AI Voice Project Guide.
+3. Smart Project X-Ray.
+4. Smart Code Explorer.
+5. AI User Testing Lab.
+6. Backend Testing Lab.
+7. AI Project Insights.
+8. Private Deployment Preview.
+
+It has seven integrated enhancements, five shared intelligence capabilities and one unified AI assistant.
+
+Continuous product lifecycle:
+
+Import → Understand → Preview → Test → Infer → Improve externally → Revalidate → Release assessment.
+
+BuildSphere must not become:
+
+- Another autonomous coding agent.
+- A generic administrative dashboard.
+- An unrestricted security testing platform.
+- An automatic code-repair service.
+- A public cloud hosting provider.
+- A production certification service.
+- A collection of disconnected AI chatbots.

@@ -1,0 +1,304 @@
+[
+  {
+    "name": "backend",
+    "command": [
+      ".venv/Scripts/python.exe",
+      "-m",
+      "pytest",
+      "-p",
+      "audit_no_network",
+      "-q",
+      "-rs",
+      "--ignore=tests/test_parser.py",
+      "--ignore=tests/sandbox/test_docker_real.py",
+      "--ignore=tests/quality/test_docker_real.py",
+      "--ignore=tests/recovery/test_docker_real.py",
+      "--ignore=tests/delivery/test_docker_real.py",
+      "--junitxml=outputs/phase00-audit/backend.xml"
+    ],
+    "cwd": "C:\\Users\\ayush\\OneDrive\\Desktop\\Projects\\launchpad-ml",
+    "branch": "feature/buildsphere-v2",
+    "sha": "efc68739f46addb65833e4997012ea4c6cd9aabc",
+    "start": "2026-12-10T07:01:24.625479+00:00",
+    "end": "2026-12-10T07:01:37.754064+00:00",
+    "seconds": 13.12,
+    "exit_code": 2,
+    "environment": "disposable SQLite, dotenv disabled, no live AI, protected venv unused"
+  },
+  {
+    "name": "frontend-test",
+    "command": [
+      "npm.cmd",
+      "test"
+    ],
+    "cwd": "C:\\Users\\ayush\\OneDrive\\Desktop\\Projects\\launchpad-ml\\web",
+    "branch": "feature/buildsphere-v2",
+    "sha": "efc68739f46addb65833e4997012ea4c6cd9aabc",
+    "start": "2026-12-10T07:01:35.139868+00:00",
+    "end": "2026-12-10T07:02:03.758635+00:00",
+    "seconds": 28.62,
+    "exit_code": 0,
+    "environment": "disposable SQLite, dotenv disabled, no live AI, protected venv unused"
+  },
+  {
+    "name": "frontend-typecheck",
+    "command": [
+      "npm.cmd",
+      "run",
+      "typecheck"
+    ],
+    "cwd": "C:\\Users\\ayush\\OneDrive\\Desktop\\Projects\\launchpad-ml\\web",
+    "branch": "feature/buildsphere-v2",
+    "sha": "efc68739f46addb65833e4997012ea4c6cd9aabc",
+    "start": "2026-12-10T07:02:07.404147+00:00",
+    "end": "2026-12-10T07:02:16.082452+00:00",
+    "seconds": 8.67,
+    "exit_code": 0,
+    "environment": "disposable SQLite, dotenv disabled, no live AI, protected venv unused"
+  },
+  {
+    "name": "frontend-lint",
+    "command": [
+      "npm.cmd",
+      "run",
+      "lint"
+    ],
+    "cwd": "C:\\Users\\ayush\\OneDrive\\Desktop\\Projects\\launchpad-ml\\web",
+    "branch": "feature/buildsphere-v2",
+    "sha": "efc68739f46addb65833e4997012ea4c6cd9aabc",
+    "start": "2026-12-10T07:02:18.555764+00:00",
+    "end": "2026-12-10T07:02:59.094174+00:00",
+    "seconds": 40.53,
+    "exit_code": 0,
+    "environment": "disposable SQLite, dotenv disabled, no live AI, protected venv unused"
+  },
+  {
+    "name": "frontend-build",
+    "command": [
+      "npm.cmd",
+      "run",
+      "build"
+    ],
+    "cwd": "C:\\Users\\ayush\\OneDrive\\Desktop\\Projects\\launchpad-ml\\web",
+    "branch": "feature/buildsphere-v2",
+    "sha": "efc68739f46addb65833e4997012ea4c6cd9aabc",
+    "start": "2026-12-10T07:02:31.652871+00:00",
+    "end": "2026-12-10T07:03:07.273029+00:00",
+    "seconds": 35.62,
+    "exit_code": 0,
+    "environment": "disposable SQLite, dotenv disabled, no live AI, protected venv unused"
+  },
+  {
+    "name": "backend-lint",
+    "command": [
+      ".venv312/Scripts/python.exe",
+      "-B",
+      "-m",
+      "ruff",
+      "check",
+      "."
+    ],
+    "cwd": "C:\\Users\\ayush\\OneDrive\\Desktop\\Projects\\launchpad-ml",
+    "branch": "feature/buildsphere-v2",
+    "sha": "efc68739f46addb65833e4997012ea4c6cd9aabc",
+    "start": "2026-12-10T07:03:36.038466+00:00",
+    "end": "2026-12-10T07:03:38.173593+00:00",
+    "seconds": 2.12,
+    "exit_code": 0,
+    "environment": "disposable SQLite, dotenv disabled, no live AI, Python bytecode disabled; existing environment read only"
+  },
+  {
+    "name": "backend-types",
+    "command": [
+      ".venv312/Scripts/python.exe",
+      "-B",
+      "-m",
+      "mypy"
+    ],
+    "cwd": "C:\\Users\\ayush\\OneDrive\\Desktop\\Projects\\launchpad-ml",
+    "branch": "feature/buildsphere-v2",
+    "sha": "efc68739f46addb65833e4997012ea4c6cd9aabc",
+    "start": "2026-12-10T07:03:41.617690+00:00",
+    "end": "2026-12-10T07:03:47.866764+00:00",
+    "seconds": 6.25,
+    "exit_code": 0,
+    "environment": "disposable SQLite, dotenv disabled, no live AI, Python bytecode disabled; existing environment read only"
+  },
+  {
+    "name": "bundle-scan",
+    "command": [
+      "npm.cmd",
+      "run",
+      "scan:bundle"
+    ],
+    "cwd": "C:\\Users\\ayush\\OneDrive\\Desktop\\Projects\\launchpad-ml\\web",
+    "branch": "feature/buildsphere-v3",
+    "sha": "efc68739f46addb65833e4997012ea4c6cd9aabc",
+    "start": "2026-12-10T07:04:23.624530+00:00",
+    "end": "2026-12-10T07:04:27.131680+00:00",
+    "seconds": 3.5,
+    "exit_code": 0,
+    "environment": "disposable SQLite, dotenv disabled, no live AI, Python bytecode disabled; existing environment read only"
+  },
+  {
+    "name": "npm-audit",
+    "command": [
+      "npm.cmd",
+      "audit",
+      "--json",
+      "--audit-level=high"
+    ],
+    "cwd": "C:\\Users\\ayush\\OneDrive\\Desktop\\Projects\\launchpad-ml\\web",
+    "branch": "feature/buildsphere-v3",
+    "sha": "efc68739f46addb65833e4997012ea4c6cd9aabc",
+    "start": "2026-12-10T07:04:30.531174+00:00",
+    "end": "2026-12-10T07:04:34.428634+00:00",
+    "seconds": 3.89,
+    "exit_code": 1,
+    "environment": "disposable SQLite, dotenv disabled, no live AI, Python bytecode disabled; existing environment read only"
+  },
+  {
+    "name": "backend-first-failure",
+    "command": [
+      ".venv312/Scripts/python.exe",
+      "-B",
+      "-m",
+      "pytest",
+      "-p",
+      "audit_no_network",
+      "-q",
+      "-x",
+      "--tb=short",
+      "--ignore=tests/test_parser.py",
+      "--ignore=tests/sandbox/test_docker_real.py",
+      "--ignore=tests/quality/test_docker_real.py",
+      "--ignore=tests/recovery/test_docker_real.py",
+      "--ignore=tests/delivery/test_docker_real.py"
+    ],
+    "cwd": "C:\\Users\\ayush\\OneDrive\\Desktop\\Projects\\launchpad-ml",
+    "branch": "feature/buildsphere-v3",
+    "sha": "efc68739f46addb65833e4997012ea4c6cd9aabc",
+    "start": "2026-12-10T07:05:49.916601+00:00",
+    "end": "2026-12-10T07:06:05.611336+00:00",
+    "seconds": 15.69,
+    "exit_code": 1,
+    "environment": "disposable SQLite, dotenv disabled, no live AI, Python bytecode disabled; existing environment read only"
+  },
+  {
+    "name": "backend-corrected",
+    "command": [
+      ".venv312/Scripts/python.exe",
+      "-B",
+      "-m",
+      "pytest",
+      "-p",
+      "audit_no_network",
+      "-q",
+      "-rs",
+      "--tb=short",
+      "--ignore=tests/test_parser.py",
+      "--ignore=tests/sandbox/test_docker_real.py",
+      "--ignore=tests/quality/test_docker_real.py",
+      "--ignore=tests/recovery/test_docker_real.py",
+      "--ignore=tests/delivery/test_docker_real.py",
+      "--junitxml=outputs/phase00-audit/backend-corrected.xml"
+    ],
+    "cwd": "C:\\Users\\ayush\\OneDrive\\Desktop\\Projects\\launchpad-ml",
+    "branch": "feature/buildsphere-v3",
+    "sha": "efc68739f46addb65833e4997012ea4c6cd9aabc",
+    "start": "2026-12-10T07:07:14.069412+00:00",
+    "end": "2026-12-10T07:24:50.770012+00:00",
+    "seconds": 1056.7,
+    "exit_code": 1,
+    "environment": "disposable SQLite, dotenv disabled, no live AI, Python bytecode disabled; existing environment read only"
+  },
+  {
+    "name": "benchmark",
+    "command": [
+      ".venv312/Scripts/python.exe",
+      "-B",
+      "scripts/bench_smoke.py",
+      "--out",
+      "outputs/phase00-audit/bench"
+    ],
+    "cwd": "C:\\Users\\ayush\\OneDrive\\Desktop\\Projects\\launchpad-ml",
+    "branch": "feature/buildsphere-v3",
+    "sha": "efc68739f46addb65833e4997012ea4c6cd9aabc",
+    "start": "2026-12-10T07:07:22.271241+00:00",
+    "end": "2026-12-10T07:07:27.909200+00:00",
+    "seconds": 5.64,
+    "exit_code": 0,
+    "environment": "disposable SQLite, dotenv disabled, no live AI, Python bytecode disabled; existing environment read only"
+  },
+  {
+    "name": "frontend-e2e-edge",
+    "command": [
+      "node",
+      "node_modules/@playwright/test/cli.js",
+      "test",
+      "-c",
+      "../outputs/phase00-audit/playwright.edge.config.ts",
+      "--workers=2",
+      "--grep",
+      "light theme|first-time development|configured sign-in|product tour|snapshot comparison|code workspace|keyboard:",
+      "--output=../outputs/phase00-audit/e2e-edge-results"
+    ],
+    "cwd": "C:\\Users\\ayush\\OneDrive\\Desktop\\Projects\\launchpad-ml\\web",
+    "branch": "feature/buildsphere-v3",
+    "sha": "efc68739f46addb65833e4997012ea4c6cd9aabc",
+    "start": "2026-12-10T07:10:30.753526+00:00",
+    "end": "2026-12-10T07:10:34.078731+00:00",
+    "seconds": 3.33,
+    "exit_code": 1,
+    "environment": "disposable SQLite, dotenv disabled, no live AI, Python bytecode disabled; existing environment read only"
+  },
+  {
+    "name": "frontend-e2e-edge-verified",
+    "command": [
+      "node",
+      "node_modules/@playwright/test/cli.js",
+      "test",
+      "-c",
+      "../outputs/phase00-audit/playwright.edge.config.ts",
+      "--workers=2",
+      "--grep",
+      "light theme|first-time development|configured sign-in|product tour|snapshot comparison|code workspace|keyboard:",
+      "--output=../outputs/phase00-audit/e2e-edge-verified-results"
+    ],
+    "cwd": "C:\\Users\\ayush\\OneDrive\\Desktop\\Projects\\launchpad-ml\\web",
+    "branch": "feature/buildsphere-v3",
+    "sha": "efc68739f46addb65833e4997012ea4c6cd9aabc",
+    "start": "2026-12-10T07:20:39.455303+00:00",
+    "end": "2026-12-10T07:21:10.044819+00:00",
+    "seconds": 30.59,
+    "exit_code": 0,
+    "environment": "disposable SQLite, dotenv disabled, no live AI, Python bytecode disabled; existing environment read only"
+  },
+  {
+    "name": "backend-permission-recheck",
+    "command": [
+      ".venv312/Scripts/python.exe",
+      "-B",
+      "-m",
+      "pytest",
+      "-p",
+      "audit_no_network",
+      "-q",
+      "-rs",
+      "--tb=short",
+      "--ignore=tests/test_parser.py",
+      "tests/recovery/test_units.py::test_harness_refuses_symlink_and_hardlink_escapes",
+      "tests/test_path_containment.py::test_contained_path_rejects_symlinked_directory_escape",
+      "tests/test_path_containment.py::test_atomic_write_and_read_refuse_symlinked_directories",
+      "--junitxml=outputs/phase00-audit/permission-recheck.xml"
+    ],
+    "cwd": "C:\\Users\\ayush\\OneDrive\\Desktop\\Projects\\launchpad-ml",
+    "branch": "feature/buildsphere-v3",
+    "sha": "efc68739f46addb65833e4997012ea4c6cd9aabc",
+    "start": "2026-12-10T07:25:28.702118+00:00",
+    "end": "2026-12-10T07:25:34.086343+00:00",
+    "seconds": 5.39,
+    "exit_code": 0,
+    "environment": "disposable SQLite, dotenv disabled, no live AI, Python bytecode disabled; existing environment read only"
+  }
+]

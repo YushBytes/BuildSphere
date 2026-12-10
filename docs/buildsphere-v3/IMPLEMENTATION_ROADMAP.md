@@ -1,0 +1,74 @@
+# Approved implementation roadmap and permanent phase gate
+
+Document the following roadmap permanently.
+
+## Milestone 1 — Foundation
+
+Phase 0: Repository Audit and Migration Strategy.
+
+Phase 1: Shared Architecture and AI Foundation.
+
+Phase 2: Visual Design System and 3D Graphics Engine.
+
+## Milestone 2 — Product Entry Experience
+
+Phase 3: Landing Page, Login and Registration.
+
+Phase 4: Homepage and Project Management.
+
+Phase 5: Project Import and Intelligent Analysis.
+
+## Milestone 3 — Project Understanding
+
+Phase 6: Project Overview and AI Project Understanding.
+
+Phase 7: Smart Project X-Ray.
+
+Phase 8: Smart Code Explorer.
+
+Phase 9: AI Voice Project Guide.
+
+## Milestone 4 — Execution and Validation
+
+Phase 10: Private Deployment Preview.
+
+Phase 11: AI User Testing Lab.
+
+Phase 12: Backend Testing Lab.
+
+Phase 13: AI Project Insights and Cross-Feature Inference.
+
+## Milestone 5 — Evolution and Completion
+
+Phase 14: Project Evolution and Revalidation.
+
+Phase 15: Release Readiness and Improvement Lifecycle.
+
+Phase 16: Complete Product Refinement and Optimization.
+
+Phase 17: Final Engineering Validation and Documentation.
+
+The roadmap may be adjusted only through documented technical justification and product-owner approval.
+
+Do not silently remove approved capabilities.
+
+Only Phase 0 is currently authorized.
+
+## Mandatory review workflow
+
+1. Discuss functionality.
+2. Review original visual concepts where applicable.
+3. Discuss frontend, backend, database and AI architecture.
+4. Incorporate product-owner feedback.
+5. Obtain specification approval.
+6. Receive a phase-specific implementation prompt.
+7. Implement only the authorized phase.
+8. Run and demonstrate the actual product.
+9. Review screenshots, functionality and engineering evidence.
+10. Correct identified problems.
+11. Verify tests, security, performance, documentation and Git.
+12. Obtain final product-owner approval before beginning the next phase.
+
+Each applicable phase is a complete vertical slice: frontend, backend, AI, database, APIs, feature integration, graphics, animation, security, performance, accessibility, tests, browser evidence, documentation and Git/CI. No whole-backend-first implementation and no fake UI integrations. Each phase updates stable requirement IDs, evidence, progress, risks, decisions and handoff. Unverified behavior remains explicitly unverified.
+
+Phase 0 ends with audit review. [Phase 1 prerequisites](phases/phase-00/PHASE_01_PREREQUISITES.md) are planning only. Phase 2 must review original concepts before final visual identity approval. Later changes to phase ordering require documented justification and product-owner approval.

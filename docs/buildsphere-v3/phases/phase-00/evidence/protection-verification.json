@@ -1,0 +1,12 @@
+{
+  "checked_at": "2026-12-10T07:28:39.010711+00:00",
+  "unchanged": true,
+  "files": 10985,
+  "scope": [
+    ".venv312/",
+    ".taste-skill/",
+    "tests/test_parser.py",
+    "web/AGENTS.md"
+  ],
+  "method": "SHA-256 per file compared against pre-audit inventory; no protected data contents published"
+}

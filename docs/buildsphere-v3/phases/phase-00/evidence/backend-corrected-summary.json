@@ -1,0 +1,72 @@
+{
+  "suite": "backend-corrected.xml",
+  "counts": {
+    "tests": 1067,
+    "failures": 3,
+    "errors": 0,
+    "skipped": 9,
+    "passed": 1055
+  },
+  "cases_requiring_attention": [
+    {
+      "test": "tests.frontend_contract.test_capture_bench::test_capture_bench_and_readiness",
+      "status": "skipped",
+      "message": "frontend fixture capture is opt-in (BUILDSPHERE_CAPTURE_FRONTEND_FIXTURES=1)"
+    },
+    {
+      "test": "tests.frontend_contract.test_capture_engineering::test_capture_delivery_quality_sandbox_agents",
+      "status": "skipped",
+      "message": "frontend fixture capture is opt-in (BUILDSPHERE_CAPTURE_FRONTEND_FIXTURES=1)"
+    },
+    {
+      "test": "tests.frontend_contract.test_capture_engineering::test_capture_recovery",
+      "status": "skipped",
+      "message": "frontend fixture capture is opt-in (BUILDSPHERE_CAPTURE_FRONTEND_FIXTURES=1)"
+    },
+    {
+      "test": "tests.frontend_contract.test_capture_intelligence::test_capture_platform_intelligence_and_runs",
+      "status": "skipped",
+      "message": "frontend fixture capture is opt-in (BUILDSPHERE_CAPTURE_FRONTEND_FIXTURES=1)"
+    },
+    {
+      "test": "tests.frontend_contract.test_capture_repository::test_capture_repository",
+      "status": "skipped",
+      "message": "frontend fixture capture is opt-in (BUILDSPHERE_CAPTURE_FRONTEND_FIXTURES=1)"
+    },
+    {
+      "test": "tests.operations.test_backup_restore::test_postgresql_backup_restore_roundtrip",
+      "status": "skipped",
+      "message": "needs a disposable PostgreSQL server (BUILDSPHERE_TEST_DATABASE_URL) and pg_dump"
+    },
+    {
+      "test": "tests.platform.test_postgres_integration::test_schema_creates_cleanly_on_postgres",
+      "status": "skipped",
+      "message": "TEST_DATABASE_URL not set \u2014 real-Postgres integration tests are blocked in this environment. See this file's module docstring for exact setup commands."
+    },
+    {
+      "test": "tests.platform.test_postgres_integration::test_native_enum_round_trips_on_postgres",
+      "status": "skipped",
+      "message": "TEST_DATABASE_URL not set \u2014 real-Postgres integration tests are blocked in this environment. See this file's module docstring for exact setup commands."
+    },
+    {
+      "test": "tests.recovery.test_units::test_harness_refuses_symlink_and_hardlink_escapes",
+      "status": "failure",
+      "message": "PermissionError: WinError 5 while creating hardlink/junction; no product assertion reached"
+    },
+    {
+      "test": "tests.test_path_containment::test_contained_path_rejects_symlinked_directory_escape",
+      "status": "failure",
+      "message": "PermissionError: WinError 5 while creating hardlink/junction; no product assertion reached"
+    },
+    {
+      "test": "tests.test_path_containment::test_atomic_write_refuses_hardlinked_target",
+      "status": "skipped",
+      "message": "hardlinks unavailable"
+    },
+    {
+      "test": "tests.test_path_containment::test_atomic_write_and_read_refuse_symlinked_directories",
+      "status": "failure",
+      "message": "PermissionError: WinError 5 while creating hardlink/junction; no product assertion reached"
+    }
+  ]
+}

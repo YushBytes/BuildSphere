@@ -1,0 +1,13 @@
+# Approved graphical direction and proposed design system
+
+Approved direction: transform actual software structures into visual environments, with CodeCharta software meaning, Lusion visual quality, Spline interaction and Linear-level clarity. High-fidelity lighting, depth, spatial structures, purposeful motion, animated data paths, camera transitions and evidence-linked interactions are required. Do not substitute generic administrative dashboards or arbitrary decorative architecture.
+
+Proposed identity (awaiting Phase 2 concept approval): dark cinematic/deep-space surfaces, electric violet AI accent, cyan/blue data paths, semantic success/warning/failure colors, Geist or Inter body typography, JetBrains Mono source typography, Lucide plus suitable original icons. No final color values, type scale or purchased assets are approved here. Preserve licenses and avoid copying proprietary assets.
+
+One rendering foundation should manage scene lifecycle, layout, semantic zoom, selection, camera synchronization, animation timing, picking, evidence overlays and shared version context. Product, Journey and Architecture are exactly three primary X-Ray modes. Structure and layout are deterministic validated data; AI supplies semantics, never executable scene code. Reuse selected Three scene utilities and typed graph contracts only after inspection.
+
+Layouts: standard, immersive and focused; progressive disclosure, collapsible contextual panels, meaningful defaults and bounded initial nodes. Large repositories need clustering, level of detail, instancing, culling, lazy assets, workers, adaptive pixel ratio, postprocessing profiles and disposal of GPU resources. Measure representative graph sizes and foreground/background contention before claiming FPS or latency. WebGPU is optional; WebGL2 and accessible 2D fallbacks remain necessary.
+
+Accessibility: keyboard navigation and visible focus; semantic controls; adequate contrast and readable type; screen-reader summaries/tables; touch targets; mobile layouts; reduced motion and stable camera alternatives; no color-only findings. Narration, source selection and camera state remain synchronized and interruptible. The voice orb reacts to actual input/output audio and never implies active microphone capture without consent.
+
+Phase 2 acceptance: original desktop/mobile/low-motion/2D visual concepts, owner review, representative actual source data, measured rendering budgets and accessibility evidence. Every later visual slice follows the permanent approval workflow. No components, styles or graphical features were implemented in Phase 0. Existing frontend evidence is in [frontend audit](phases/phase-00/FRONTEND_AUDIT.md).

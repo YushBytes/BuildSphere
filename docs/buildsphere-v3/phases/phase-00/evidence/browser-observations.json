@@ -1,0 +1,256 @@
+{
+  "observations": [
+    {
+      "label": "home",
+      "url": "http://127.0.0.1:3043/",
+      "status": 200,
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "text": "Skip to content\nProduction build using the UNVERIFIED development identity (explicit override). This is not authentication.\nBuildSphere\nEngineering workspace\nExperience\nGuided\nProfessional\n\nWorkspace\n\nHome\nDashboard\nProjects\nApprovals\nActivity\n\nPlatform\n\nReadiness\nSettings\n\nPhase 0 Source Sample\n\nUnderstand\n\nLearn my project\nExplore code\nIntelligence\nProject Intelligence\nProject X-Ray\n\nBuild\n\nWorkflows\n\nVerify\n\nQuality\nRecovery\nCollapse\nHome\nWorkspace\nPhase 0 Disposable Audit\nProject\nSelect project\nPhase 0 Source Sample\nSearch pages\nCtrl K\nP0\nPhase 0 Disposable Audit\nNew project\n\nYour engineering workspace\n\nWhat would you like to build or understand today?\n\nAsk a question, explore your code, or take the next step in your project.\n\nWorking in\nPhase 0 Source Sample\nAsk about this project\nProject Copilot\n· 0/2400\nAsk Copilot\n\nGrounded in project evidence. Actions require your confirmation.\n\nInclude recent conversation\nInclude shared project decisions\nExplain this project's architecture\nWhere should I start reading the code?\nWhat should I review next?\nConversation history 0 saved turns\nAttach a repository archive\nProject evidence\nRepository analysed\nSee how your\nproject fits together.\nFiles\n6\nNodes\n92\nConnections\n155\nOpen Project X-Ray\n\nLatest ready analysis · static source evidence\n\nPlan an idea\n\nTurn requirements into an engineering brief.\n\nImport a repository\n\nBring your source into the workspace.\n\nExplore architecture\n\nFollow the structure and connections in 3D.\n\nCheck quality\n\nReview findings and decide what to improve.\n\nStart with your goal\nHide guide\nTake a product tour\nWhat brings you to this project?\nBuild an idea\nUnderstand existing code\nImprove quality\n✓ Workspace and project selected\n✓ Import and analyse your repositoryReview\nExplore your architecture\n\nYour chosen goal and guide visibility are remembered on this browser.\n\nRecent projects\nView all\n↗\nP\nPhase 0 Source Sample\nBuildSphere · Ideas, source and engineering evidence.\nOpen operational dashboard ↗"
+    },
+    {
+      "label": "projects",
+      "url": "http://127.0.0.1:3043/projects",
+      "status": 200,
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "text": "Skip to content\nProduction build using the UNVERIFIED development identity (explicit override). This is not authentication.\nBuildSphere\nEngineering workspace\nExperience\nGuided\nProfessional\n\nWorkspace\n\nHome\nDashboard\nProjects\nApprovals\nActivity\n\nPlatform\n\nReadiness\nSettings\n\nPhase 0 Source Sample\n\nUnderstand\n\nLearn my project\nExplore code\nIntelligence\nProject Intelligence\nProject X-Ray\n\nBuild\n\nWorkflows\n\nVerify\n\nQuality\nRecovery\nCollapse\nHome\nProjects\nWorkspace\nPhase 0 Disposable Audit\nProject\nSelect project\nPhase 0 Source Sample\nSearch pages\nCtrl K\nP0\nProjects\n\nProjects in Phase 0 Disposable Audit.\n\nNew project\nSearch projects\nStatus\nAll\ndraft\nInclude archived\nProjects\nNAME\tDESCRIPTION\tSTATUS\tUPDATED\nPhase 0 Source Sample\t\nSelected actual tracked source; static analysis only; no generated AI claims.\n\t\nDraft\tjust now"
+    },
+    {
+      "label": "repository",
+      "url": "http://127.0.0.1:3043/projects/3eecd5ff-02bc-467b-8fb7-c89130831bdd/repository",
+      "status": 200,
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "text": "Skip to content\nProduction build using the UNVERIFIED development identity (explicit override). This is not authentication.\nBuildSphere\nEngineering workspace\nExperience\nGuided\nProfessional\n\nWorkspace\n\nHome\nDashboard\nProjects\nApprovals\nActivity\n\nPlatform\n\nReadiness\nSettings\n\nPhase 0 Source Sample\n\nUnderstand\n\nLearn my project\nExplore code\nIntelligence\nProject Intelligence\nProject X-Ray\n\nBuild\n\nWorkflows\n\nVerify\n\nQuality\nRecovery\nCollapse\nHome\nProjects\nPhase 0 Source Sample\nProject Intelligence\nCopilot\nWorkspace\nPhase 0 Disposable Audit\nProject\nSelect project\nPhase 0 Source Sample\nSearch pages\nCtrl K\nP0\nProject Intelligence\n\nRepository understanding from static analysis of an immutable snapshot. No repository code is executed; heuristic results are labelled as indicators.\n\nOpen Project X-Ray\nImport a repository\n\nPublic GitHub repositories (exact commit) or a zip archive. Private repositories need a credentials vault, which is not configured.\n\nPublic GitHub repository URL\nBranch, tag or commit (optional)\nImport from GitHub\nZip archive\n\nUploaded through the server; size and safety limits are enforced by the API.\n\nUpload archive\nImport history\nImports\nSOURCE\tSTATUS\tDETAIL\tSTARTED\narchive\t\nCompleted\t\tjust now\nAnalysis\n\nAnalyzer pi-1.0 · 2026-12-10 07:23 UTC\n\nReady\nOverview\nFiles\nDependencies\nAPI & database\nArchitecture\nRisk indicators2\nDocumentation\nSOURCE\nArchive\nCOMMIT\n— (archive upload)\nREF\n—\nFILES ANALYSED\n6\nSIZE\n64 KiB\nMANIFEST\n19286fc740c5\nGRAPH\n92 nodes · 155 edges\nSKIPPED\nnone\nLANGUAGES (FILES)\npython\n5\ntoml\n1"
+    },
+    {
+      "label": "code",
+      "url": "http://127.0.0.1:3043/projects/3eecd5ff-02bc-467b-8fb7-c89130831bdd/code",
+      "status": 200,
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "text": "Skip to content\nProduction build using the UNVERIFIED development identity (explicit override). This is not authentication.\nBuildSphere\nEngineering workspace\nExperience\nGuided\nProfessional\n\nWorkspace\n\nHome\nDashboard\nProjects\nApprovals\nActivity\n\nPlatform\n\nReadiness\nSettings\n\nPhase 0 Source Sample\n\nUnderstand\n\nLearn my project\nExplore code\nIntelligence\nProject Intelligence\nProject X-Ray\n\nBuild\n\nWorkflows\n\nVerify\n\nQuality\nRecovery\nCollapse\nHome\nProjects\nPhase 0 Source Sample\nExplore code\nCopilot\nWorkspace\nPhase 0 Disposable Audit\nProject\nSelect project\nPhase 0 Source Sample\nSearch pages\nCtrl K\nP0\nExplore code\n\nRead an immutable repository snapshot and inspect its extracted symbols.\n\nFiles\napi.py\npyproject.toml\nsrc/project_intel/analyzers.py\nsrc/project_intel/graph.py\nsrc/project_intel/models.py\nsrc/project_intel/source.py\nPrevious\nNext\n\n6 matching files\n\nChoose a file\n\nAsk about this code\nAsk about this project\nProject Copilot\n· 0/2400\nAsk Copilot\n\nGrounded in project evidence. Actions require your confirmation.\n\nInclude recent conversation\nInclude shared project decisions\nConversation history 0 saved turns\n\nYour project conversations will appear here. Ask a question to begin.\n\nCompare repository snapshots"
+    },
+    {
+      "label": "xray",
+      "url": "http://127.0.0.1:3043/projects/3eecd5ff-02bc-467b-8fb7-c89130831bdd/xray",
+      "status": 200,
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "text": "Skip to content\nProduction build using the UNVERIFIED development identity (explicit override). This is not authentication.\nBuildSphere\nEngineering workspace\nExperience\nGuided\nProfessional\n\nWorkspace\n\nHome\nDashboard\nProjects\nApprovals\nActivity\n\nPlatform\n\nReadiness\nSettings\n\nPhase 0 Source Sample\n\nUnderstand\n\nLearn my project\nExplore code\nIntelligence\nProject Intelligence\nProject X-Ray\n\nBuild\n\nWorkflows\n\nVerify\n\nQuality\nRecovery\nCollapse\nHome\nProjects\nPhase 0 Source Sample\nProject X-Ray\nCopilot\nWorkspace\nPhase 0 Disposable Audit\nProject\nSelect project\nPhase 0 Source Sample\nSearch pages\nCtrl K\nP0\nProject X-Ray\n\nEvery node and relationship comes from the analysis with its evidence (file, line, method). Nothing is added by the interface.\n\nPrevious component\nNext component\nCompare repository snapshots\nFilters\nSearch\nSearch entire analysis\n\nDirectory scope\n\nRepository\nExpand loaded directories\n\nDirectory choices come from this bounded graph page. Selecting a directory queries the full analysis.\n\nNode kinds\nclass (8)\ncomponent (2)\ndependency (16)\ndirectory (2)\nendpoint (5)\nfile (6)\nfunction (41)\nmodule (5)\nrepository (1)\ntable (6)\nRelationships\nCALLS (47)\nCONTAINS (64)\nDEPENDS_ON (16)\nEXPOSES (5)\nIMPLEMENTS (16)\nIMPORTS (2)\nREFERENCES (5)\nAPI graph statistics\n92 nodes\n155 relationships\nGraph\nInteractive 3D\n3D Code City\nNodes89\nRelationships91\ncomponent (2)\nfile (6)\nmodule (5)\nclass (8)\nfunction (41)\nendpoint (5)\ntable (6)\ndependency (16)\n(root)\nsrc/project_intel\napi.py\npyproject.toml\nanalyzers.py\ngraph.py\nmodels.py\nsource.py\napi\nsrc.project_intel.ana…\nsrc.project_intel.gra…\nsrc.project_intel.mod…\nsrc.project_intel.sou…\nGraph\nFinding\nGraphEdge\nGraphNode\nProjectAnalysis\nRepositorySnapshot\nSnapshotFile\nSourceUnavailable\n_database_check\n_metrics_allowed\n_migrations_check\nhealth\nhealth_live\nhealth_ready\nmetrics\nroot\n_alembic\n_body_hash\n_class\n_const_str\n_django_urls\n_dotted\n_end\n_function\n_javascript\n_kw\n_line_of\n_params_with_defaults\n_python\n_python_signals\n_resolve_relative\n_signature\n_sql\nanalyze_file\nmodule_name\nbuild\nedge_id\nedge_view\nGraph.edge\nGraph.node\nnode_id\nnode_view\nquery_edges\nquery_nodes\nstatistics\nstore\ntraverse\nexcerpt\nSourceUnavailable.__i…\nGET /\nGET /health\nGET /health/live\nGET /health/ready\nGET /metrics\npi_analyses\npi_edges\npi_files\npi_findings\npi_nodes\npi_snapshots\nalembic\ncryptography\nemail-validator\nfastapi\ngoogle-genai\nhttpx\nmypy\npsycopg2-binary\npydantic\nPyJWT\npytest\npytest-mock\npython-dotenv\nruff\nsqlalchemy\nuvicorn\nDetails\n\nSelect a node in the graph or the table.\n\nNodes show their kind, location and every relationship with its evidence."
+    },
+    {
+      "label": "Interactive 3D",
+      "url": "http://127.0.0.1:3043/projects/3eecd5ff-02bc-467b-8fb7-c89130831bdd/xray",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "visualVisible": true,
+      "technology": "Three.js/WebGL"
+    },
+    {
+      "label": "3D Code City",
+      "url": "http://127.0.0.1:3043/projects/3eecd5ff-02bc-467b-8fb7-c89130831bdd/xray",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "visualVisible": true,
+      "technology": "SVG projected code city"
+    }
+  ],
+  "errors": [],
+  "responses": [
+    {
+      "path": "/api/bs/platform/users/me",
+      "status": 200
+    },
+    {
+      "path": "/api/bs/platform/organizations",
+      "status": 200
+    },
+    {
+      "path": "/api/bs/platform/organizations/d7a647e7-2b4f-439f-a969-6e2e39a649ae/projects",
+      "status": 200
+    },
+    {
+      "path": "/api/bs/platform/projects/3eecd5ff-02bc-467b-8fb7-c89130831bdd",
+      "status": 200
+    },
+    {
+      "path": "/api/bs/v1/projects/3eecd5ff-02bc-467b-8fb7-c89130831bdd/repository/analyses",
+      "status": 200
+    },
+    {
+      "path": "/api/bs/v1/projects/3eecd5ff-02bc-467b-8fb7-c89130831bdd/intelligence",
+      "status": 200
+    },
+    {
+      "path": "/api/bs/v1/projects/3eecd5ff-02bc-467b-8fb7-c89130831bdd/copilot/turns",
+      "status": 200
+    },
+    {
+      "path": "/api/bs/platform/users/me",
+      "status": 200
+    },
+    {
+      "path": "/api/bs/platform/organizations",
+      "status": 200
+    },
+    {
+      "path": "/api/bs/platform/organizations/d7a647e7-2b4f-439f-a969-6e2e39a649ae/projects",
+      "status": 200
+    },
+    {
+      "path": "/api/bs/platform/projects/3eecd5ff-02bc-467b-8fb7-c89130831bdd",
+      "status": 200
+    },
+    {
+      "path": "/api/bs/platform/users/me",
+      "status": 200
+    },
+    {
+      "path": "/api/bs/platform/projects/3eecd5ff-02bc-467b-8fb7-c89130831bdd",
+      "status": 200
+    },
+    {
+      "path": "/api/bs/platform/organizations",
+      "status": 200
+    },
+    {
+      "path": "/api/bs/v1/projects/3eecd5ff-02bc-467b-8fb7-c89130831bdd/repository/imports",
+      "status": 200
+    },
+    {
+      "path": "/api/bs/v1/projects/3eecd5ff-02bc-467b-8fb7-c89130831bdd/repository/analyses",
+      "status": 200
+    },
+    {
+      "path": "/api/bs/platform/organizations/d7a647e7-2b4f-439f-a969-6e2e39a649ae/projects",
+      "status": 200
+    },
+    {
+      "path": "/api/bs/v1/projects/3eecd5ff-02bc-467b-8fb7-c89130831bdd/repository/analyses",
+      "status": 200
+    },
+    {
+      "path": "/api/bs/v1/projects/3eecd5ff-02bc-467b-8fb7-c89130831bdd/repository/snapshots/fe12995d-32da-4680-a20e-1297ddeed284",
+      "status": 200
+    },
+    {
+      "path": "/api/bs/platform/users/me",
+      "status": 200
+    },
+    {
+      "path": "/api/bs/platform/organizations",
+      "status": 200
+    },
+    {
+      "path": "/api/bs/v1/projects/3eecd5ff-02bc-467b-8fb7-c89130831bdd/repository/analyses",
+      "status": 200
+    },
+    {
+      "path": "/api/bs/platform/organizations/d7a647e7-2b4f-439f-a969-6e2e39a649ae/projects",
+      "status": 200
+    },
+    {
+      "path": "/api/bs/platform/projects/3eecd5ff-02bc-467b-8fb7-c89130831bdd",
+      "status": 200
+    },
+    {
+      "path": "/api/bs/v1/projects/3eecd5ff-02bc-467b-8fb7-c89130831bdd/copilot/turns",
+      "status": 200
+    },
+    {
+      "path": "/api/bs/v1/projects/3eecd5ff-02bc-467b-8fb7-c89130831bdd/repository/snapshots/fe12995d-32da-4680-a20e-1297ddeed284/files",
+      "status": 200
+    },
+    {
+      "path": "/api/bs/platform/users/me",
+      "status": 200
+    },
+    {
+      "path": "/api/bs/platform/projects/3eecd5ff-02bc-467b-8fb7-c89130831bdd",
+      "status": 200
+    },
+    {
+      "path": "/api/bs/platform/organizations",
+      "status": 200
+    },
+    {
+      "path": "/api/bs/v1/projects/3eecd5ff-02bc-467b-8fb7-c89130831bdd/repository/analyses",
+      "status": 200
+    },
+    {
+      "path": "/api/bs/platform/organizations/d7a647e7-2b4f-439f-a969-6e2e39a649ae/projects",
+      "status": 200
+    },
+    {
+      "path": "/api/bs/v1/projects/3eecd5ff-02bc-467b-8fb7-c89130831bdd/repository/analyses/de41167e-f8a4-4943-ad5c-5c4221d8a277/findings",
+      "status": 200
+    },
+    {
+      "path": "/api/bs/v1/projects/3eecd5ff-02bc-467b-8fb7-c89130831bdd/repository/analyses/de41167e-f8a4-4943-ad5c-5c4221d8a277/graph",
+      "status": 200
+    },
+    {
+      "path": "/api/bs/v1/projects/3eecd5ff-02bc-467b-8fb7-c89130831bdd/repository/analyses/de41167e-f8a4-4943-ad5c-5c4221d8a277/graph/stats",
+      "status": 200
+    },
+    {
+      "path": "/api/bs/v1/projects/3eecd5ff-02bc-467b-8fb7-c89130831bdd/repository/snapshots",
+      "status": 200
+    },
+    {
+      "path": "/api/bs/v1/projects/3eecd5ff-02bc-467b-8fb7-c89130831bdd/repository/analyses/de41167e-f8a4-4943-ad5c-5c4221d8a277/graph",
+      "status": 200
+    },
+    {
+      "path": "/api/bs/platform/users/me",
+      "status": 200
+    },
+    {
+      "path": "/api/bs/platform/organizations",
+      "status": 200
+    },
+    {
+      "path": "/api/bs/platform/organizations/d7a647e7-2b4f-439f-a969-6e2e39a649ae/projects",
+      "status": 200
+    },
+    {
+      "path": "/api/bs/v1/projects/3eecd5ff-02bc-467b-8fb7-c89130831bdd/copilot/turns",
+      "status": 200
+    },
+    {
+      "path": "/api/bs/v1/projects/3eecd5ff-02bc-467b-8fb7-c89130831bdd/repository/analyses",
+      "status": 200
+    },
+    {
+      "path": "/api/bs/platform/projects/3eecd5ff-02bc-467b-8fb7-c89130831bdd",
+      "status": 200
+    },
+    {
+      "path": "/api/bs/v1/projects/3eecd5ff-02bc-467b-8fb7-c89130831bdd/intelligence",
+      "status": 200
+    }
+  ],
+  "graphics": {
+    "webgl2": true,
+    "webgpuAPI": true,
+    "webgpuAdapter": true,
+    "renderer": "WebKit WebGL"
+  },
+  "interception": "only external requests aborted; no API responses mocked"
+}

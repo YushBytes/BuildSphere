@@ -1,0 +1,13 @@
+# Backend audit
+
+FastAPI `efc68739f46addb65833e4997012ea4c6cd9aabc` is composed in `api.py`: CORS, request-body limits with a separate archive ceiling, request context/observability, exception handlers, agent/Boom registries and domain routers. Source layers are routes → services/workflows → repositories. `src/platform/database/session.py` lazily constructs SQLAlchemy engines and enables SQLite foreign keys. Health endpoints separately inspect process, DB query and Alembic head.
+
+The registered schema contains 226 operations; [API inventory](API_INVENTORY.md) enumerates method, route, purpose, request/response shape, service/source, test scope, authorization summary, V3 relevance and verification. Registration comes from actual `app.openapi()`, not legacy docs. Public health/root and hidden metrics have different policies. A table of registration is not 226 successful live request tests.
+
+`src/workflows/worker.py` uses `TaskWorker` and the DB-backed registry; each worker executes one task at a time. Atomic claims, lease heartbeats, fencing, retry deadlines, approval states and cancellation exist in `src/boom/engine`. Cancellation of in-flight provider calls is cooperative/result-discarding, not guaranteed immediate transport interruption. Runtime import/analysis exercised a separate API and worker with disposable SQLite.
+
+Storage: tenant/project-contained artifacts and content-addressed repository blobs, integrity verification on reads, immutable manifests and analyzer-version caching. Observability: structured request context, metrics authentication, readiness and heartbeats; backup/performance tooling exists. See actual DB table declarations in [database/auth audit](DATABASE_AND_AUTH_AUDIT.md).
+
+Reuse: static parsers, source excerpts, graph query/traversal, schema contracts, artifact integrity, usage ledger, async job records and authorization services. Coupling to address: organization IDs across model/services, separate evidence formats in quality/recovery/project intelligence, duplicated workflow-specific report/context construction and agent/procedure breadth that exceeds V3. These are design concerns, not measured performance defects.
+
+Important gaps: private import is explicitly unavailable (501); GitHub import is anonymous and bounded; live deployment adapter missing; real AI factory only Gemini; no shared V3 evidence envelope, account ownership migration or local resource scheduler. Existing Quality accessibility/performance checks include static/limited observations, not a general browser/API test lab. Production throughput, external provider integration, PostgreSQL locally and host isolation are not newly demonstrated. No backend refactor was made.

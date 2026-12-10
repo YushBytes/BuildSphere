@@ -1,0 +1,55 @@
+{
+  "sha": "efc68739f46addb65833e4997012ea4c6cd9aabc",
+  "branch": "feature/buildsphere-v3",
+  "start": "2026-12-10T07:23:42.996843+00:00",
+  "end": "2026-12-10T07:24:12.035053+00:00",
+  "configuration": "isolated SQLite, dev_header identity, no model key, sandbox disabled, real API and worker",
+  "health": {
+    "status": "ready",
+    "checks": {
+      "database": "ok",
+      "migrations": "ok"
+    }
+  },
+  "worker_started": true,
+  "browser_exit": 0,
+  "owned_services_stopped": true,
+  "error": null,
+  "archive_import_http": 202,
+  "analysis_status": [
+    "ready"
+  ],
+  "graph_stats": [
+    {
+      "nodes": 92,
+      "edges": 155,
+      "nodes_by_kind": {
+        "class": 8,
+        "component": 2,
+        "dependency": 16,
+        "directory": 2,
+        "endpoint": 5,
+        "file": 6,
+        "function": 41,
+        "module": 5,
+        "repository": 1,
+        "table": 6
+      },
+      "edges_by_kind": {
+        "CALLS": 47,
+        "CONTAINS": 64,
+        "DEPENDS_ON": 16,
+        "EXPOSES": 5,
+        "IMPLEMENTS": 16,
+        "IMPORTS": 2,
+        "REFERENCES": 5
+      },
+      "truncated": {
+        "nodes": false,
+        "edges": false,
+        "total_nodes": 92,
+        "total_edges": 155
+      }
+    }
+  ]
+}

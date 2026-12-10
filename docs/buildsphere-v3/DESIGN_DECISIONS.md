@@ -1,0 +1,16 @@
+# Design decisions and approval ledger
+
+| ID | Decision | Status / evidence | Consequence |
+|---|---|---|---|
+| D-001 | BuildSphere is an AI Project Understanding & Validation Platform | Product-owner approved 16 parts | Exactly eight capabilities, seven enhancements, five intelligence capabilities, one guide |
+| D-002 | Use 18 owner-reviewed vertical-slice phases | Approved roadmap | Only Phase 0 authorized; no automatic next-phase work |
+| D-003 | Local/free-first development, no silent paid fallback | Approved policy | Preserve optional provider abstractions; do not use live keys now |
+| D-004 | High-fidelity meaningful 3D plus accessible adaptive alternatives | Approved graphical direction; final style pending Phase 2 | No generic administrative replacement; no arbitrary invented architecture |
+| D-005 | V3 audit branch from V2 `efc68739f46addb65833e4997012ea4c6cd9aabc` | Audit recommendation acted within explicit branch authorization | Keeps all main/V2 history; neither branch merged/changed |
+| D-006 | Preserve internal isolation while simplifying account UI | Approved requirement; implementation proposal pending | Additive ownership migration and ambiguity review |
+| D-007 | Reuse DB-backed Boom before adding a new queue service | Proposed Phase 1 choice | Must validate workload and owner approval before implementation |
+| D-008 | Version-aware shared evidence and context | Approved requirement; proposed schema pending | Facts/inferences/unknowns never silently conflated |
+| D-009 | Local quantized ~4B evaluation first, no quality promise | Proposed hardware-aware evaluation | No model download or benchmark in Phase 0 |
+| D-010 | Keep CI unchanged in Phase 0 | Explicit task constraint; workflow push filter inspected | No green CI claim for unmatched V3 push; propose trigger change later |
+
+No Phase 1 or Phase 2 technical/visual proposal in this ledger has final implementation approval. Record rationale, evidence, alternatives, owner/date and supersession for future changes. Legacy ADR-002/main-only workflow remains preserved; this task's explicit V3 branch instruction takes precedence.

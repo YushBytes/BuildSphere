@@ -1,0 +1,38 @@
+{
+  "runs": [
+    {
+      "id": "70bac76f-7aee-4ea3-97b3-852b43795557",
+      "status": "completed",
+      "tasks_selected": 31,
+      "results": 31,
+      "passed": 29,
+      "failed": 2,
+      "errors": 0,
+      "integrity_failed": 0,
+      "skipped": 0,
+      "task_success_rate": 0.9355,
+      "failure_rate": 0.0645,
+      "completion_rate": 1.0,
+      "digest": "b91e7e659d4f01a5bbe465cec1addb001566963dc5037481ab232ea206b8c692"
+    },
+    {
+      "id": "c609ffe1-86fa-4962-a10f-39c9aefaa38d",
+      "status": "completed",
+      "tasks_selected": 31,
+      "results": 31,
+      "passed": 29,
+      "failed": 2,
+      "errors": 0,
+      "integrity_failed": 0,
+      "skipped": 0,
+      "task_success_rate": 0.9355,
+      "failure_rate": 0.0645,
+      "completion_rate": 1.0,
+      "digest": "b91e7e659d4f01a5bbe465cec1addb001566963dc5037481ab232ea206b8c692"
+    }
+  ],
+  "compatible": true,
+  "reproducible": true,
+  "regressions": 0,
+  "note": "Scripted mode: AI-generated artifacts are replayed reference responses; not a measure of model quality."
+}

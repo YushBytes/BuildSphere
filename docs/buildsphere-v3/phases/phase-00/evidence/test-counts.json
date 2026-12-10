@@ -1,0 +1,18 @@
+[
+  {
+    "suite": "backend.xml",
+    "tests": 20,
+    "failures": 0,
+    "errors": 20,
+    "skipped": 0,
+    "passed": 0
+  },
+  {
+    "suite": "backend-corrected.xml",
+    "tests": 1067,
+    "failures": 3,
+    "errors": 0,
+    "skipped": 9,
+    "passed": 1055
+  }
+]

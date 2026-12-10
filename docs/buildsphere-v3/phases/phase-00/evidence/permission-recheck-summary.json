@@ -1,0 +1,17 @@
+{
+  "suite": "permission-recheck.xml",
+  "counts": {
+    "tests": 3,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 1,
+    "passed": 2
+  },
+  "cases_requiring_attention": [
+    {
+      "test": "tests.recovery.test_units::test_harness_refuses_symlink_and_hardlink_escapes",
+      "status": "skipped",
+      "message": "creating symlinks is not permitted on this host"
+    }
+  ]
+}

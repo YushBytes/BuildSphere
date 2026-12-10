@@ -1,0 +1,13 @@
+# Known issues, missing evidence and limitations
+
+Confirmed existing gaps: private import 501; no live deployment provider; Gemini-only real factory selection; JS/TS/SQL heuristic analysis; organization/workspace UX inconsistent with V3; missing voice and microphone blocked by current permissions header; general browser/API labs and authenticated private preview not implemented. Existing soft archive does not establish full deletion/retention semantics. Scripted Bench has two task-quality failures despite reproducible harness success.
+
+Environmental limits: Docker engine unavailable, no isolated local PostgreSQL setup, limited free disk/RAM/VRAM, bundled Playwright browser absent, restricted-shell process/network permissions, missing dependencies in `.venv` and absent pip-audit. Pinned `.venv312` is available read-only. See current baseline for exact local failures and alternate browser outcomes; do not convert environmental failures into passes.
+
+Unverified: real OIDC and GitHub/Google/email account linking, private repository authorization, Vault service, live GitHub App write, real-model quality/latency, AMD acceleration, full V3 graphical performance, dedicated production gVisor isolation, independent security review, arbitrary-stack previews and deployment capacity. Future work is not an existing defect unless a claimed supported behavior fails.
+
+CI: V3 push does not match the existing workflow branch filter. Do not change CI merely to obtain a green Phase 0 result. Exact final pushed SHA status belongs in [CI log](CI_VERIFICATION_LOG.md); earlier V1/V2 green runs are baseline evidence only. Owner approval for Phase 1 and later visual/architecture decisions remains pending. [Risk register](phases/phase-00/RISK_REGISTER.md) provides priorities and gates.
+
+## Final Phase 0 test disposition
+
+The full safe Python baseline had 1,055 passes, 3 Windows link-permission failures and 9 skips. Outside the restricted shell, two junction cases passed and one symlink case skipped because the host disallows the operation. Thus the local security-link behavior is still not fully verified. Do not remove tests, change host security or weaken assertions. Current exact V2 CI is complementary Linux evidence, not proof for a later V3 SHA.
