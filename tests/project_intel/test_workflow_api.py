@@ -7,6 +7,7 @@ import json
 import os
 from uuid import uuid4
 
+import httpx
 import pytest
 from sqlalchemy import select
 
@@ -15,6 +16,7 @@ from src.agents.models import AgentAction
 from src.boom.engine import TaskCancelled
 from src.boom.engine import service as engine
 from src.boom.engine.models import Task, WorkflowEvent
+from src.llm.ollama_provider import DEFAULT_DIGEST, OllamaClient
 from src.platform.artifacts.models import Artifact
 from src.platform.database import get_session_factory
 from src.platform.models import MembershipRole
@@ -79,6 +81,109 @@ def analyzed(client, wired, project, user):
     status, run = _run(client, project, user, _upload(client, project, user))
     assert status == "completed", run
     return run
+
+
+def test_shared_intelligence_routes_bind_evidence_and_durable_results(
+    client, analyzed, project, user, other_user, monkeypatch
+):
+    from src.workflows import local_explanation
+
+    base = _base(project)
+    version = analyzed["snapshot_id"]
+    analysis = analyzed["analysis_id"]
+    headers = auth(user.id)
+    context = client.get(f"{base}/snapshots/{version}/context", headers=headers)
+    assert context.status_code == 200
+    assert context.json()["account_id"] == user.id
+    assert context.json()["version"]["commit_sha"] is None
+    assert context.json()["capabilities"]["runtime_observations"] is False
+    assert client.get(f"{base}/snapshots/{version}/context", headers=auth(other_user.id)).status_code == 403
+    scoped = f"{base}/snapshots/{version}/analyses/{analysis}"
+    semantics = client.get(f"{scoped}/semantic", headers=headers)
+    assert semantics.status_code == 200
+    entity = next(n for n in semantics.json()["entities"] if n["kind"] == "function")
+    evidence = client.get(f"{scoped}/evidence/{entity['id']}", headers=headers)
+    assert evidence.status_code == 200
+    assert evidence.json()["version_id"] == version
+    assert len(evidence.json()["sha256"]) == 64
+    assert client.get(f"{scoped}/evidence/{'0' * 24}", headers=headers).status_code == 404
+
+    seen = []
+    citation = "1"
+
+    def transport(request):
+        assert request.url.host == "127.0.0.1"
+        if request.url.path == "/api/tags":
+            return httpx.Response(
+                200,
+                json={
+                    "models": [
+                        {"name": "qwen3.5:4b", "digest": DEFAULT_DIGEST, "size": 100},
+                    ]
+                },
+            )
+        seen.append(json.loads(request.content))
+        return httpx.Response(
+            200,
+            json={
+                "done": True,
+                "done_reason": "stop",
+                "model": "qwen3.5:4b",
+                "response": json.dumps(
+                    {
+                        "claims": [{"text": "An interpretation.", "citations": [citation]}],
+                        "uncertainty": "Static source only",
+                    }
+                ),
+            },
+        )
+
+    monkeypatch.setattr(
+        local_explanation,
+        "OllamaClient",
+        lambda **kw: OllamaClient(
+            transport=httpx.MockTransport(transport),
+            **kw,
+        ),
+    )
+    payload = {
+        "version_id": version,
+        "analysis_id": analysis,
+        "symbol_id": entity["id"],
+        "question": "What does this function do?",
+    }
+    assert (
+        client.post(f"{base}/explanations", json={**payload, "version_id": str(uuid4())}, headers=headers).status_code
+        == 404
+    )
+    start = client.post(f"{base}/explanations", json=payload, headers=headers)
+    assert start.status_code == 202, start.text
+    run_id = start.json()["id"]
+    assert client.post(f"{base}/explanations", json=payload, headers=headers).json()["id"] == run_id
+    assert run_until_settled(_registry(), run_id) == "completed"
+    result = client.get(f"{base}/explanations/{run_id}", headers=headers).json()["result"]
+    assert result["claims"][0]["category"] == "ai_inferred"
+    assert result["claims"][0]["evidence_ids"] == [evidence.json()["id"]]
+    assert seen[0]["format"]["type"] == "object"
+    assert "untrusted data" in seen[0]["system"]
+    assert client.get(f"{base}/explanations/{run_id}", headers=auth(other_user.id)).status_code == 403
+
+    citation = "forged"
+    next_run = client.post(f"{base}/explanations", json=payload, headers=headers).json()["id"]
+    assert run_until_settled(_registry(), next_run) == "failed"
+    invalid = client.get(f"{base}/explanations/{next_run}", headers=headers).json()
+    assert invalid["result"] is None
+    assert invalid["error_code"] == "LOCAL_AI_ERROR"
+    live = client.post(
+        f"{base}/explanations",
+        json={**payload, "question": "Is this service currently live?"},
+        headers=headers,
+    )
+    assert live.status_code == 422
+    assert live.json()["code"] == "observation_unavailable"
+    queued = client.post(f"{base}/explanations", json=payload, headers=headers).json()["id"]
+    assert client.post(f"{base}/explanations/{queued}/cancel", headers=headers).json()["status"] == "cancelled"
+    assert len(seen) == 2
 
 
 # ── Full pipeline ───────────────────────────────────────────────────────────

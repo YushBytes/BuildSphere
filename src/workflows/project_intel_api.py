@@ -9,6 +9,7 @@ input, store the upload and read results.
 """
 
 import json
+from threading import Lock
 from typing import Any, Literal
 
 from fastapi import APIRouter, Depends, Header, Query, Request, Response
@@ -23,6 +24,8 @@ from src.boom.engine import service as engine
 from src.boom.engine.api import RunRead, TaskSummary, get_registry
 from src.boom.engine.models import Task, WorkflowRun
 from src.config import get_settings
+from src.llm.errors import LLMError
+from src.llm.ollama_provider import DEFAULT_MODEL, OllamaClient
 from src.platform.api.deps import get_authorized_project, get_db
 from src.platform.artifacts import service as artifacts
 from src.platform.models import Project, User
@@ -32,11 +35,26 @@ from src.platform.services.errors import NotFoundError
 from src.project_intel import graph
 from src.project_intel.archive import ArchiveError, detect_format
 from src.project_intel.evolution import relationship_changes
+from src.project_intel.explanation import Explanation, requires_observation
+from src.project_intel.foundation import (
+    ProjectContext,
+    SemanticView,
+    SourceEvidence,
+    resolve_context,
+    scoped_analysis,
+    semantic_view,
+    source_evidence,
+)
 from src.project_intel.github import GitHubError, parse_repository_url, validate_ref
 from src.project_intel.models import Finding, ProjectAnalysis, RepositorySnapshot, SnapshotFile
 from src.project_intel.source import SourceUnavailable, excerpt
+from src.quality.secrets import redact
 
+from .local_explanation import WORKFLOW as EXPLANATION_WORKFLOW
+from .local_explanation import ExplanationInput
 from .project_intel import WORKFLOW
+
+_EXPLANATION_ADMISSION = Lock()
 
 router = APIRouter(
     prefix="/v1/projects/{project_id}/repository",
@@ -358,6 +376,177 @@ def source_excerpt(
         return _error(exc.status, exc.code, exc.detail)
     response.headers["Cache-Control"] = "private, no-store"
     return SourceExcerpt.model_validate(result)
+
+
+@router.get("/snapshots/{snapshot_id}/context", response_model=ProjectContext)
+def shared_context(
+    snapshot_id: str,
+    response: Response,
+    project: Project = Depends(get_authorized_project),
+    user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    response.headers["Cache-Control"] = "private, no-store"
+    return resolve_context(db, project, user, snapshot_id)
+
+
+@router.get("/snapshots/{snapshot_id}/analyses/{analysis_id}/semantic", response_model=SemanticView)
+def shared_semantics(
+    snapshot_id: str,
+    analysis_id: str,
+    project: Project = Depends(get_authorized_project),
+    db: Session = Depends(get_db),
+    limit: int = Query(120, ge=1, le=200),
+):
+    return semantic_view(db, scoped_analysis(db, project, snapshot_id, analysis_id), limit)
+
+
+@router.get("/snapshots/{snapshot_id}/analyses/{analysis_id}/evidence/{symbol_id}", response_model=SourceEvidence)
+def shared_evidence(
+    snapshot_id: str,
+    analysis_id: str,
+    symbol_id: str,
+    response: Response,
+    project: Project = Depends(get_authorized_project),
+    db: Session = Depends(get_db),
+):
+    analysis = scoped_analysis(db, project, snapshot_id, analysis_id)
+    try:
+        result = source_evidence(db, project, analysis, symbol_id)
+    except SourceUnavailable as error:
+        return _error(error.status, error.code, error.detail)
+    response.headers["Cache-Control"] = "private, no-store"
+    return result
+
+
+class LocalAvailability(BaseModel):
+    available: bool
+    model: str = DEFAULT_MODEL
+    digest: str | None = None
+
+
+@router.get("/local-ai", response_model=LocalAvailability)
+def local_availability(_project: Project = Depends(get_authorized_project)):
+    try:
+        return LocalAvailability(available=True, digest=OllamaClient().installed_digest())
+    except LLMError:
+        return LocalAvailability(available=False)
+
+
+class ExplanationJob(BaseModel):
+    id: str
+    version_id: str
+    analysis_id: str
+    status: str
+    error_code: str | None
+    error_message: str | None
+    result: Explanation | None
+
+
+def _explanation_view(run: WorkflowRun) -> ExplanationJob:
+    result = None
+    if run.status == "completed":
+        result = (run.tasks[0].result or {}).get("explanation")
+    task = run.tasks[0]
+    return ExplanationJob(
+        id=run.id,
+        version_id=run.input["version_id"],
+        analysis_id=run.input["analysis_id"],
+        status=run.status,
+        error_code=task.error_code or run.error_code,
+        error_message=task.error_message or run.error_message,
+        result=Explanation.model_validate(result) if result is not None else None,
+    )
+
+
+@router.post("/explanations", status_code=202, response_model=ExplanationJob)
+def submit_explanation(
+    payload: ExplanationInput,
+    project: Project = Depends(get_authorized_project),
+    user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+    registry: Registry = Depends(get_registry),
+):
+    analysis = scoped_analysis(db, project, payload.version_id, payload.analysis_id)
+    try:
+        source_evidence(db, project, analysis, payload.symbol_id)
+    except SourceUnavailable as error:
+        return _error(error.status, error.code, error.detail)
+    data = payload.model_dump()
+    if redact(payload.question) != payload.question:
+        return _error(422, "sensitive_question", "Remove detected credentials from the question.")
+    if requires_observation(payload.question):
+        return _error(
+            422,
+            "observation_unavailable",
+            "This version has static source only. Ask what the source declares or does.",
+        )
+    with _EXPLANATION_ADMISSION:
+        pending = list(
+            db.scalars(
+                select(WorkflowRun)
+                .where(
+                    WorkflowRun.workflow_type == EXPLANATION_WORKFLOW,
+                    WorkflowRun.status.in_(("pending", "running", "cancelling")),
+                )
+                .limit(8)
+            )
+        )
+        for run in pending:
+            if run.project_id == project.id and run.created_by == user.id and run.input == data:
+                return _explanation_view(run)
+        if len(pending) >= 8:
+            return _error(429, "local_queue_full", "The local model queue is full. Try again later.")
+        run, _ = engine.create_run(
+            db,
+            registry,
+            project_id=project.id,
+            organization_id=project.organization_id,
+            workflow_type=EXPLANATION_WORKFLOW,
+            run_input=data,
+            actor_id=user.id,
+        )
+        return _explanation_view(run)
+
+
+def _find_explanation(db: Session, project: Project, run_id: str) -> WorkflowRun:
+    run = db.get(WorkflowRun, run_id)
+    if run is None or (run.project_id, run.organization_id, run.workflow_type) != (
+        project.id,
+        project.organization_id,
+        EXPLANATION_WORKFLOW,
+    ):
+        raise NotFoundError("Explanation not found in this project.")
+    return run
+
+
+@router.get("/explanations/{run_id}", response_model=ExplanationJob)
+def get_explanation(
+    run_id: str,
+    response: Response,
+    project: Project = Depends(get_authorized_project),
+    db: Session = Depends(get_db),
+):
+    response.headers["Cache-Control"] = "private, no-store"
+    return _explanation_view(_find_explanation(db, project, run_id))
+
+
+@router.post("/explanations/{run_id}/cancel", response_model=ExplanationJob)
+def cancel_explanation(
+    run_id: str,
+    project: Project = Depends(get_authorized_project),
+    user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+    registry: Registry = Depends(get_registry),
+):
+    run = _find_explanation(db, project, run_id)
+    authorization.require_initiator_or_admin(db, project=project, user=user, created_by=run.created_by, action="cancel")
+    try:
+        engine.cancel_run(db, registry, run.id, actor=f"user:{user.id}")
+    except engine.InvalidRunState as error:
+        return _error(409, "invalid_run_state", str(error))
+    db.expire_all()
+    return _explanation_view(_find_explanation(db, project, run_id))
 
 
 @router.get("/snapshots/{snapshot_id}/analyses")
