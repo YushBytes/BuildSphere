@@ -14,3 +14,7 @@
 | D-010 | Keep CI unchanged in Phase 0 | Explicit task constraint; workflow push filter inspected | No green CI claim for unmatched V3 push; propose trigger change later |
 
 No Phase 1 or Phase 2 technical/visual proposal in this ledger has final implementation approval. Record rationale, evidence, alternatives, owner/date and supersession for future changes. Legacy ADR-002/main-only workflow remains preserved; this task's explicit V3 branch instruction takes precedence.
+
+## D-011 — mandatory frontend graphical quality policy
+
+Approved by the product owner on 2026-12-10 for all 18 phases: [Frontend Quality Standard](FRONTEND_QUALITY_STANDARD.md). Preserve premium immersive graphics, meaningful real-data interaction and cinematic motion; require feature-relevant research, installed-skill discovery/usage evidence, justified free-first dependencies, actual browser verification, measured graphics performance and owner visual approval. Each future user-facing phase must include the acceptance checklist. Phase 0 may document/audit only; no frontend implementation or adoption follows from this decision. Existing skill defaults cannot override owner-approved concepts, evidence truthfulness or actual API/AI integration. Initial product requirement IDs remain stable, with `BS3-FQ-*` rows appended for the new policy.

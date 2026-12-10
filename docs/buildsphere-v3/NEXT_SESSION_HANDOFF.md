@@ -15,3 +15,7 @@ Full safe Python suite 1055 passed / 3 Windows permission failures / 9 skipped; 
 ## Published checkpoint
 
 `de6a7bcae42efe01819e57a9341f970dcc00a6b6` is pushed and remote-matched on feature/buildsphere-v3; tracking 0/0; exact-SHA CI query returned 0 runs because no V3 push trigger matches. The following verification-record commit is final-attested in chat. Source/main/V2 and original user files remain unchanged. Read [publication evidence](phases/phase-00/evidence/publication-checkpoint.json) and the final A–Q report; owner approval remains pending.
+
+## Mandatory frontend quality supplement
+
+Read the [Frontend Quality Standard](FRONTEND_QUALITY_STANDARD.md) and [Phase 0 skill/graphics audit](phases/phase-00/FRONTEND_QUALITY_AUDIT.md). The standard applies to all 18 phases. Every future user-facing phase must link it and complete its own [acceptance checklist](phases/FRONTEND_QUALITY_ACCEPTANCE_TEMPLATE.md), with relevant research and truthful skill usage before implementation, real backend/AI data, browser/screenshots/interaction/responsive/accessibility evidence, measured graphical performance and owner visual approval. Initial traceability IDs remain unchanged; 24 `BS3-FQ-*` rows bring the matrix to 506. This supplement introduced documentation only, and does not authorize Phase 1 or frontend implementation.

@@ -30,3 +30,7 @@ Account mapping for existing shared organizations; evidence/finding schema and r
 - Tests, security, accessibility, performance, docs and exact-commit CI status are recorded honestly.
 
 Potential blockers: final Phase 0 review, unresolved local test limitations, real-auth configuration, disk/RAM budgets, AMD acceleration uncertainty and ownership ambiguity. None authorizes silently enabling execution or beginning Phase 1 now. Dedicated preview isolation is a Phase 10 gate, not a reason to execute untrusted code during foundation planning.
+
+## Mandatory frontend quality prerequisite
+
+Before any authorized Phase 1 user-facing slice, apply the [Frontend Quality Standard](../../FRONTEND_QUALITY_STANDARD.md), review available approved concepts, research feature-relevant references and relevant installed skills, and include the [frontend quality acceptance checklist](../FRONTEND_QUALITY_ACCEPTANCE_TEMPLATE.md) in Phase 1 documentation. Actual context/evidence/backend/local-AI behavior must drive the interface; do not use a generic dashboard or hardcoded outputs. Browser, screenshot, interaction, responsive, accessibility, measured graphical performance and owner visual-review evidence are required for applicable completion. Phase 2's full original visual-concept approval remains separate. This is a planning prerequisite, not Phase 1 implementation permission.

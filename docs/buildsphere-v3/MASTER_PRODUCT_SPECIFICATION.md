@@ -6,6 +6,8 @@ This document preserves all 16 supplied parts verbatim below. Requirements are a
 
 Authoritative controls: [free-first policy](FREE_FIRST_POLICY.md), [security](SECURITY_REQUIREMENTS.md), [roadmap and phase approval](IMPLEMENTATION_ROADMAP.md). The [traceability matrix](phases/phase-00/REQUIREMENTS_TRACEABILITY_MATRIX.md) assigns stable IDs to each bullet, numbered item and substantive paragraph. Never remove a requirement because it is difficult. Change requirements only through an explicit product-owner decision recorded in [design decisions](DESIGN_DECISIONS.md).
 
+Mandatory cross-phase supplement: [Frontend Quality Standard](FRONTEND_QUALITY_STANDARD.md), approved 2026-12-10, applies to Phases 0–17. Every future user-facing phase must record feature-relevant design research, truthful skill usage, actual backend/AI integration, browser/screenshots/interaction evidence, accessibility, measured graphics performance and product-owner visual approval using its [phase acceptance checklist](phases/FRONTEND_QUALITY_ACCEPTANCE_TEMPLATE.md). Phase 0 remains policy/audit/documentation only. This supplement preserves the 16 original parts below and adds stable `BS3-FQ-*` requirements rather than renumbering them.
+
 Create a permanent master specification containing the following requirements.
 
 Treat these as approved product requirements, not optional brainstorming suggestions.

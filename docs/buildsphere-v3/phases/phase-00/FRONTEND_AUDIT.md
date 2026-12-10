@@ -17,3 +17,7 @@ Performance concerns are provisional: wide administrative scope, large graphs, C
 Actual owned local routes `/`, `/projects`, repository, code and X-Ray loaded with HTTP 200; 43 backend proxy responses were observed with no page exceptions. Eight sanitized screenshots show desktop/mobile home, projects, repository, code, X-Ray graph, Three.js interactive view and SVG projected code city. The latter sizes actual files logarithmically by bytes (`code-city.tsx`), not inferred business importance. Visual inspection confirmed the conspicuous unverified-development-identity banner and dense legacy navigation. These screenshots support reuse assessment, not V3 visual approval or production authentication.
 
 Selected fixture E2E passed 13 cases and skipped one mobile keyboard case. Real backend runtime and fixture results remain separate. The production-start warning about standalone entrypoints remains an operational follow-up. No landing-page rebuild, graphic component or UX change was made.
+
+## Frontend policy addendum
+
+The owner subsequently approved the mandatory [Frontend Quality Standard](../../FRONTEND_QUALITY_STANDARD.md) for Phases 0–17. The [dedicated skill and graphics audit](FRONTEND_QUALITY_AUDIT.md) records available versus actually used skills, current instancing/rendering/motion/cleanup mechanisms, exact vendored React Bits license wording and missing visual/performance evidence. No new frontend implementation or browser/performance pass is claimed by that documentation-only addendum.

@@ -24,3 +24,7 @@ Final V3 commit/push/CI verification will be appended after documentation commit
 - This checkpoint and the reviewable verification-log changes are recorded in a second documentation commit. Its own hash/remote equality and exact-SHA CI query are supplied by the final chat and ignored local publication record; no file can embed the hash of its own containing commit.
 
 See [publication JSON](phases/phase-00/evidence/publication-checkpoint.json) and [validation](phases/phase-00/evidence/documentation-validation.json).
+
+## Frontend quality policy documentation addendum — 2026-12-10
+
+The mandatory [Frontend Quality Standard](FRONTEND_QUALITY_STANDARD.md), [skill/graphics audit](phases/phase-00/FRONTEND_QUALITY_AUDIT.md), future phase acceptance template and 24 appended traceability requirements were prepared as documentation-only work after checkpoint `713f7d6282b58e7ede5083f3395b8d737c552d64`. [Policy validation](phases/phase-00/evidence/frontend-policy-validation.json) checks structure/links, original ID preservation, protected-file hashes, credential patterns and no product diff. Existing runtime/build/browser results remain the preceding audit's evidence; none was rerun or newly claimed. CI configuration remains unchanged. The addendum commit's exact pushed SHA and CI query are attested in the final chat/local publication record; the absent V3 trigger must not be reported as passed CI.

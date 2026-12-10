@@ -175,3 +175,9 @@ STOP. Wait for product-owner and ChatGPT review before any Phase 1 work.
 - This checkpoint and the reviewable verification-log changes are recorded in a second documentation commit. Its own hash/remote equality and exact-SHA CI query are supplied by the final chat and ignored local publication record; no file can embed the hash of its own containing commit.
 
 See [publication JSON](evidence/publication-checkpoint.json) and [validation](evidence/documentation-validation.json).
+
+## Frontend quality policy addendum — 2026-12-10
+
+After the initial report/publication checkpoint, the owner approved a mandatory graphical quality policy across Phases 0–17. Added [FRONTEND_QUALITY_STANDARD.md](../../FRONTEND_QUALITY_STANDARD.md) (all eight policy areas), [FRONTEND_QUALITY_AUDIT.md](FRONTEND_QUALITY_AUDIT.md) (installed-skill availability/actual usage and source-confirmed graphics infrastructure), [the reusable phase acceptance template](../FRONTEND_QUALITY_ACCEPTANCE_TEMPLATE.md), and [hashed skill inventory](evidence/frontend-skill-inventory.json). Master, design system, roadmap, decisions, progress, handoff, frontend audit and Phase 1 prerequisites link/enforce the standard.
+
+The initial 482 traceability rows are unchanged; 24 appended `BS3-FQ-*` requirements bring current coverage to **506**. These are documented policy requirements, not implemented graphics. The addendum is documentation-only: no frontend feature, library, asset, design gate, browser rerun, new graphical benchmark or final visual approval is claimed. Earlier A–Q metrics and publication SHAs describe their original checkpoint; the policy addendum has its own subsequent documentation commit and final publication attestation. Overall Phase 0 status and unresolved verification limits remain PARTIAL / awaiting review. Phase 1 has not begun.

@@ -1,0 +1,18 @@
+{
+  "markdown_files": 34,
+  "screenshots": 8,
+  "json_evidence": 17,
+  "local_links_checked": 150,
+  "requirements": 506,
+  "all_16_parts": true,
+  "credential_pattern_scan": "passed",
+  "errors": [],
+  "source_checkpoint": "713f7d6282b58e7ede5083f3395b8d737c552d64",
+  "scope": "Frontend policy documentation addendum only; no browser/build/performance rerun",
+  "protected_file_hash_matches": {
+    "tests/test_parser.py": true,
+    "web/AGENTS.md": true
+  },
+  "non_documentation_diff_paths": [],
+  "original_482_ids_preserved": true
+}

@@ -19,3 +19,13 @@
 - [ ] Obtain final product-owner Phase 0 approval (cannot be self-approved).
 
 Audited base `efc68739f46addb65833e4997012ea4c6cd9aabc`; original main `c66413a575650e04e872781b8c5165a35ada732a`. See [completion](phases/phase-00/COMPLETION_REPORT.md) for final criterion statuses and Git outcomes. Permanent future-phase workflow is in [roadmap](IMPLEMENTATION_ROADMAP.md).
+
+## Frontend quality policy addendum — 2026-12-10
+
+- [x] Permanently document the mandatory [Frontend Quality Standard](FRONTEND_QUALITY_STANDARD.md) across Phases 0–17.
+- [x] Audit available frontend/design/animation/browser/accessibility/performance/image skills and existing graphical infrastructure; distinguish actual use from availability.
+- [x] Link master specification, design system, roadmap, handoff and Phase 1 prerequisites to the policy.
+- [x] Establish a [per-phase acceptance template](phases/FRONTEND_QUALITY_ACCEPTANCE_TEMPLATE.md) and append 24 `BS3-FQ-*` requirements without renumbering the initial 482.
+- [x] Keep this addendum documentation-only; no libraries, graphics, frontend features or new performance claims.
+
+The initial Phase 0 baseline remains historical evidence; this addendum does not rerun or relabel its results. Phase 0 remains PARTIAL / awaiting owner review. Phase 1 is not started.
