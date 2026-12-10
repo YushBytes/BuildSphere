@@ -1,0 +1,143 @@
+{
+  "browser": "158.0.4370.61",
+  "errors": [],
+  "responses": [
+    {
+      "path": "/api/bs/v1/projects/6e0db13b-b409-4ac8-80e1-757d7574bd79/repository/snapshots",
+      "status": 200
+    },
+    {
+      "path": "/api/bs/v1/projects/6e0db13b-b409-4ac8-80e1-757d7574bd79/repository/snapshots/d93ddcb5-496a-4631-9011-fcac6a4efcbe/context",
+      "status": 200
+    },
+    {
+      "path": "/api/bs/v1/projects/6e0db13b-b409-4ac8-80e1-757d7574bd79/repository/snapshots/d93ddcb5-496a-4631-9011-fcac6a4efcbe/analyses/24b9a473-ef98-4d03-86b4-ee19bcea8ce5/semantic",
+      "status": 200
+    },
+    {
+      "path": "/api/bs/v1/projects/6e0db13b-b409-4ac8-80e1-757d7574bd79/repository/snapshots/d93ddcb5-496a-4631-9011-fcac6a4efcbe/analyses/24b9a473-ef98-4d03-86b4-ee19bcea8ce5/evidence/831d7b4022832da9189681f8",
+      "status": 200
+    },
+    {
+      "path": "/api/bs/v1/projects/6e0db13b-b409-4ac8-80e1-757d7574bd79/repository/snapshots/613edef9-03b7-4834-ae81-8bf218a68120/context",
+      "status": 200
+    },
+    {
+      "path": "/api/bs/v1/projects/6e0db13b-b409-4ac8-80e1-757d7574bd79/repository/snapshots/613edef9-03b7-4834-ae81-8bf218a68120/analyses/7f46d3c3-25e9-4c20-a960-6827d5009f18/semantic",
+      "status": 200
+    },
+    {
+      "path": "/api/bs/v1/projects/6e0db13b-b409-4ac8-80e1-757d7574bd79/repository/snapshots/613edef9-03b7-4834-ae81-8bf218a68120/analyses/7f46d3c3-25e9-4c20-a960-6827d5009f18/evidence/831d7b4022832da9189681f8",
+      "status": 200
+    },
+    {
+      "path": "/api/bs/v1/projects/6e0db13b-b409-4ac8-80e1-757d7574bd79/repository/snapshots/613edef9-03b7-4834-ae81-8bf218a68120/analyses/7f46d3c3-25e9-4c20-a960-6827d5009f18/evidence/1d888edf0c3f5ba30a4c8cda",
+      "status": 200
+    },
+    {
+      "path": "/api/bs/v1/projects/6e0db13b-b409-4ac8-80e1-757d7574bd79/repository/local-ai",
+      "status": 200
+    },
+    {
+      "path": "/api/bs/v1/projects/6e0db13b-b409-4ac8-80e1-757d7574bd79/repository/explanations",
+      "status": 202
+    },
+    {
+      "path": "/api/bs/v1/projects/6e0db13b-b409-4ac8-80e1-757d7574bd79/repository/explanations/3d9f97aa-43a1-453b-bff5-621016808e2c",
+      "status": 200
+    },
+    {
+      "path": "/api/bs/v1/projects/6e0db13b-b409-4ac8-80e1-757d7574bd79/repository/explanations/3d9f97aa-43a1-453b-bff5-621016808e2c",
+      "status": 200
+    },
+    {
+      "path": "/api/bs/v1/projects/6e0db13b-b409-4ac8-80e1-757d7574bd79/repository/explanations/3d9f97aa-43a1-453b-bff5-621016808e2c",
+      "status": 200
+    },
+    {
+      "path": "/api/bs/v1/projects/6e0db13b-b409-4ac8-80e1-757d7574bd79/repository/explanations/3d9f97aa-43a1-453b-bff5-621016808e2c",
+      "status": 200
+    },
+    {
+      "path": "/api/bs/v1/projects/6e0db13b-b409-4ac8-80e1-757d7574bd79/repository/explanations/3d9f97aa-43a1-453b-bff5-621016808e2c",
+      "status": 200
+    },
+    {
+      "path": "/api/bs/v1/projects/6e0db13b-b409-4ac8-80e1-757d7574bd79/repository/explanations/3d9f97aa-43a1-453b-bff5-621016808e2c",
+      "status": 200
+    },
+    {
+      "path": "/api/bs/v1/projects/6e0db13b-b409-4ac8-80e1-757d7574bd79/repository/explanations/3d9f97aa-43a1-453b-bff5-621016808e2c",
+      "status": 200
+    },
+    {
+      "path": "/api/bs/v1/projects/6e0db13b-b409-4ac8-80e1-757d7574bd79/repository/explanations/3d9f97aa-43a1-453b-bff5-621016808e2c",
+      "status": 200
+    },
+    {
+      "path": "/api/bs/v1/projects/6e0db13b-b409-4ac8-80e1-757d7574bd79/repository/explanations/3d9f97aa-43a1-453b-bff5-621016808e2c",
+      "status": 200
+    },
+    {
+      "path": "/api/bs/v1/projects/6e0db13b-b409-4ac8-80e1-757d7574bd79/repository/explanations/3d9f97aa-43a1-453b-bff5-621016808e2c",
+      "status": 200
+    },
+    {
+      "path": "/api/bs/v1/projects/6e0db13b-b409-4ac8-80e1-757d7574bd79/repository/local-ai",
+      "status": 200
+    },
+    {
+      "path": "/api/bs/v1/projects/6e0db13b-b409-4ac8-80e1-757d7574bd79/repository/explanations/3d9f97aa-43a1-453b-bff5-621016808e2c",
+      "status": 200
+    },
+    {
+      "path": "/api/bs/v1/projects/6e0db13b-b409-4ac8-80e1-757d7574bd79/repository/explanations/3d9f97aa-43a1-453b-bff5-621016808e2c",
+      "status": 200
+    }
+  ],
+  "shots": [
+    {
+      "name": "source-structure",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      }
+    },
+    {
+      "name": "selected-source",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      }
+    },
+    {
+      "name": "local-inference",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      }
+    },
+    {
+      "name": "grounded-explanation",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      }
+    },
+    {
+      "name": "responsive-source",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    }
+  ],
+  "desktopViolations": [],
+  "mobileViolations": [],
+  "mobileOverflow": false,
+  "versionSwitchClearedPriorResult": true,
+  "authentication": "explicit development identity, disposable fixture",
+  "model": "Ollama qwen3.5:4b, real provider",
+  "command": "python -B outputs/phase01/runtime.py",
+  "analysis_toolchain": "existing archive import and Boom deterministic repository workflow"
+}

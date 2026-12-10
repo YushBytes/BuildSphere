@@ -19,3 +19,8 @@ Requirements apply across all future phases; existing control presence does not 
 Static analysis never imports, builds, installs or executes analyzed source. Unknown isolation or unsupported stacks disable preview. Docker unit mocks are not runtime security evidence. A private preview is neither public hosting nor production certification. Diagnose observed failures without asserting unobserved internal traces or resolved findings solely from changed code.
 
 Future security gates also require credential rotation/revocation, CSRF/origin policy for authenticated actions, rate limits, request sizes, SQL/serialization validation, safe artifact paths, private preview origin separation, audit logs, deletion of dependent source/evidence and backup retention. Do not remove tenant checks to hide workspace UI. Browser and API workers are separate outbound threat surfaces from GitHub ingestion.
+
+
+## Phase 1 shared intelligence
+
+Phase 1 reauthorizes explanation jobs in the worker, checks exact scope before source retrieval, validates supplied citation keys and restricts local model traffic to the approved loopback origin. [Security verification](phases/phase-01/SECURITY_VERIFICATION.md)

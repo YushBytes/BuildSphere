@@ -22,3 +22,8 @@ The cause is unverified. Animation timing is plausible from source and a bounded
 ## R-31 repair status
 
 The subsequent final-SHA run reproduced desktop and mobile failures. The owner authorized a focused repair. [Deterministic red/green evidence](phases/phase-00/ACCESSIBILITY_REPAIR.md) identifies animated ancestor opacity as the cause and records 20 passing checks without retries after removing opacity interpolation. Translation and accessibility assertions remain. The earlier unresolved/diagnostic statements above are historical checkpoints. Hosted final-SHA verification and owner visual approval remain separate.
+
+
+## Phase 1 shared intelligence
+
+The Phase 1 explanation model may give semantically unsupported answers with valid references. Operational assertions are screened against a narrow static-source rule; scope and model-quality limitations are in the [evaluation report](phases/phase-01/MODEL_EVALUATION_REPORT.md).

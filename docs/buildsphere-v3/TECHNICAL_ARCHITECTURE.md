@@ -60,3 +60,8 @@ Reuse `BlobStore`, `RepositorySnapshot`, graph querying, artifact integrity, Boo
 Keep static ingestion unable to execute imported code. Preview/browser/API jobs require explicit target and action authorization, private gateway, bounded egress, credentials scoped to disposable data, CPU/RAM/process/disk/time limits and verified cleanup. Unavailable isolation disables execution. Observability records request/job/evidence correlation, redacted logs, resource use, cancellation and per-provider timings without raw private source by default.
 
 Storage deletion, retention, cancellation recovery, database rollback, version consistency, cross-account isolation and unsupported-stack behavior require acceptance tests. Architecture decisions remain proposals until phase-specific approval; diagrams do not authorize Phase 1.
+
+
+## Phase 1 shared intelligence
+
+Phase 1 adds an account-scoped view over immutable repository snapshots and the existing semantic graph. The local explanation workflow binds its work to one snapshot and completed analysis. [Shared context architecture](phases/phase-01/SHARED_CONTEXT_ARCHITECTURE.md)

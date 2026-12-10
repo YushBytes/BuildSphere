@@ -27,3 +27,8 @@ The product owner accepted V2/selective migration in principle and explicitly au
 ## D-013 — Owner-authorized accessibility exception
 
 The owner authorized correcting the current sign-in contrast blocker after failed final-SHA CI. [Repair evidence and acceptance checklist](phases/phase-00/ACCESSIBILITY_REPAIR.md) supersede the earlier unresolved R-31 checkpoint: opacity interpolation was removed while translation and reduced-motion behavior remain. Local deterministic red/green checks passed after repair; exact final committed SHA requires independent hosted CI. This scoped exception does not start Phase 1 or grant final visual approval. Earlier baseline/failure records remain historical.
+
+
+## Phase 1 shared intelligence
+
+The Phase 1 map uses the actual adjacency graph, native controls and an integrated source inspector. The product owner retains approval of the final graphical direction. [Architecture decisions](phases/phase-01/ARCHITECTURE_DECISIONS.md)

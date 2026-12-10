@@ -559,3 +559,17 @@ Current coverage: **526 stable requirements** = initial 482 + 24 initial fronten
 ## Authorized contrast repair follow-up
 
 See [owner authorization, root cause, repeated browser checks and four reviewed screenshots](ACCESSIBILITY_REPAIR.md). This later scoped exception supersedes earlier no-frontend-change/unresolved-R-31 checkpoints; historical baseline results and requirement IDs remain unchanged. Final committed CI and owner visual approval are separate gates.
+
+
+## Phase 1 foundation additions
+
+| ID | Area | Requirement | Source | Phase | Code | Status | Next | Depends on | Test | Safety | Evidence |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| BS3-PH1-001 | Phase 1 foundation | Account, project and immutable snapshot resolution | Phase 1 approved brief | 1 | `src/project_intel/foundation.py` | implemented; verified with archive fixture | See completion criteria | Existing V2 contracts | Phase 1 test report | Snapshot and account boundaries | [Phase 1 evidence](../phase-01/SHARED_CONTEXT_ARCHITECTURE.md) |
+| BS3-PH1-002 | Phase 1 foundation | Resolve source evidence by hash, scope and lines | Phase 1 approved brief | 1 | `src/project_intel/foundation.py` | implemented; source-only producer | See completion criteria | Existing V2 contracts | Phase 1 test report | Snapshot and account boundaries | [Phase 1 evidence](../phase-01/EVIDENCE_MODEL.md) |
+| BS3-PH1-003 | Phase 1 foundation | Renderer-independent graph and bounded retrieval | Phase 1 approved brief | 1 | `src/project_intel/explanation.py` | implemented; bounded structural and lexical search | See completion criteria | Existing V2 contracts | Phase 1 test report | Snapshot and account boundaries | [Phase 1 evidence](../phase-01/RETRIEVAL_ARCHITECTURE.md) |
+| BS3-PH1-004 | Phase 1 foundation | Pinned local inference with validated references | Phase 1 approved brief | 1 | `src/llm/ollama_provider.py` | implemented; model quality partial | See completion criteria | Existing V2 contracts | Phase 1 test report | Snapshot and account boundaries | [Phase 1 evidence](../phase-01/LOCAL_AI_PROVIDER.md) |
+| BS3-PH1-005 | Phase 1 foundation | Durable scoped inference, cancellation and bounded admission | Phase 1 approved brief | 1 | `src/workflows/local_explanation.py` | implemented for single-process local profile | See completion criteria | Existing V2 contracts | Phase 1 test report | Snapshot and account boundaries | [Phase 1 evidence](../phase-01/RESOURCE_MANAGEMENT.md) |
+| BS3-PH1-006 | Phase 1 foundation | Frozen local model corpus and quality gates | Phase 1 approved brief | 1 | `scripts/evaluate_local_source.py` | executed; see quality outcomes | See completion criteria | Existing V2 contracts | Phase 1 test report | Snapshot and account boundaries | [Phase 1 evidence](../phase-01/MODEL_EVALUATION_REPORT.md) |
+| BS3-PH1-007 | Phase 1 foundation | Real map, evidence inspection and explanation experience | Phase 1 approved brief | 1 | `web/src/lib/api/shared-intelligence.ts` | implemented; visual owner approval pending | See completion criteria | Existing V2 contracts | Phase 1 test report | Snapshot and account boundaries | [Phase 1 evidence](../phase-01/FRONTEND_IMPLEMENTATION.md) |
+| BS3-PH1-008 | Phase 1 foundation | Exact-commit engineering verification | Phase 1 approved brief | 1 | `tests/project_intel/test_workflow_api.py` | verification evidence in Phase 1 | See completion criteria | Existing V2 contracts | Phase 1 test report | Snapshot and account boundaries | [Phase 1 evidence](../phase-01/TEST_REPORT.md) |

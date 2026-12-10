@@ -1,0 +1,21 @@
+# Test report
+
+Historical Phase 0 counts remain 1055 passed, 3 failed and 9 skipped on Windows. Scripted Bench remains 29/31. Both are historical results.
+
+Phase 1 project-intelligence regression testing uses `python -B -m pytest -q tests/project_intel --ignore=tests/test_parser.py -o cache_dir=outputs/phase01/pytest-cache` against disposable SQLite. The deterministic integration test covers full archive ingestion, scoped semantic and source routes, repeat job submission, fabricated citation rejection, shared membership checks and cancellation. The separate browser runtime uses a real API and worker and controlled source archive with subprocesses bound to loopback. It intercepts external browser network requests only.
+
+## Final local outcomes
+
+| Command | Result | Scope |
+| --- | --- | --- |
+| `python -B -m pytest -q tests/project_intel --ignore=tests/test_parser.py -o cache_dir=outputs/phase01/pytest-cache` | 129 passed, 0 failed, 0 skipped, exit 0 | Disposable SQLite. Never collects the protected parser test. |
+| `npm.cmd run lint` and `npm.cmd run build` from web | Exit 0 | Production Next build with TypeScript check. |
+| `npm.cmd test` from web | 94 passed, 0 failed, 0 skipped, exit 0 | Vitest frontend regression. |
+| `python -B -m mypy --cache-dir outputs/phase01/mypy` | 188 source files, exit 0 | Repository type suites. |
+| Ruff strict lint and format verification | Exit 0 | Changed Python files. |
+| `python -B outputs/phase01/runtime.py` | Browser exit 0 | Real app, fresh schema, API, worker, two snapshot versions and pinned local inference. |
+| `python -B -m scripts.evaluate_local_source` | Exit 0 | 30 cases dispatched, quality gate FAIL. |
+
+The real browser completed an explanation, activated a citation using Enter, verified focus landed on the source, and confirmed an alternate version cleared the old result. Desktop and 390 px narrow runs had zero scoped axe violations and no detected page errors. The 390 px viewport had no horizontal overflow. The local harness used a controlled source archive and labelled development identity. It stopped all three owned services. See [browser evidence](browser-verification.json).
+
+The two historical Bench failures concern SRS traceability. The existing scripted benchmark measures engineering brief fidelity and reproducibility. Source explanation uses the new source corpus with immutable citations. The two distinct benchmark scopes retain their own measures.

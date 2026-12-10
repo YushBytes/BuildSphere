@@ -13,3 +13,8 @@ Speech in Phase 9: explicit microphone activation, visible listening state, loca
 Candidate license evidence, checked 2026-12-10: [Qwen3.5-4B](https://huggingface.co/Qwen/Qwen3.5-4B/tree/main) and [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M/tree/main) list Apache-2.0; [faster-whisper setup metadata](https://github.com/SYSTRAN/faster-whisper/blob/master/setup.py) states MIT. These are candidates, not approved installs. Pin the actual code, weights, voice assets and transitive/native components and inspect their full license files before adoption. Existing model tags are not permanent license or provenance pins. Silero/Pipecat remain candidates awaiting full dependency/license verification.
 
 Resource policy: initially evaluate the installed Q4 4B model with short retrieved contexts and one inference at a time. CPU fallback remains provisional; AMD GPU acceleration is not verified. Do not use the model's advertised 262K context as a memory budget. Unload idle models, pause competing preview jobs and lower visual quality only through measured profiles. [Hardware assessment](phases/phase-00/HARDWARE_ASSESSMENT.md) records limits. No local inference benchmark or external model call was made in this audit.
+
+
+## Phase 1 shared intelligence
+
+The Phase 1 source explanation workflow uses a pinned loopback Ollama adapter and bounded graph-assisted lexical retrieval. Existing model providers serve their legacy workflows. [Provider](phases/phase-01/LOCAL_AI_PROVIDER.md) and [evaluation](phases/phase-01/MODEL_EVALUATION_REPORT.md).
