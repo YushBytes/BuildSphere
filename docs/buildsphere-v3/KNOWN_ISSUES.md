@@ -32,3 +32,8 @@ The Phase 1 explanation model may give semantically unsupported answers with val
 ## Phase 1 quality correction
 
 The 85% supported-task gate now passes on the frozen corpus (18/18, with 12/12 unsupported abstentions). Semantic truth remains limited on novel unstructured questions. The literal fact resolver covers narrow, unambiguous question forms. Global admission and configurable fleet-wide model concurrency remain open; use the documented single API process and single worker profile.
+
+
+## Phase 2 Observatory
+
+The Observatory is bounded by the existing graph endpoint. Browser fallback and quality profiles are available. Large-scale scene streaming, comprehensive long-session and physical GPU measurements, and final owner review remain open. [Phase 2 verification](phases/phase-02/COMPLETION_REPORT.md)

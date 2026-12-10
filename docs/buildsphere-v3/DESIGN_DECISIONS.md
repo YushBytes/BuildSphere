@@ -32,3 +32,8 @@ The owner authorized correcting the current sign-in contrast blocker after faile
 ## Phase 1 shared intelligence
 
 The Phase 1 map uses the actual adjacency graph, native controls and an integrated source inspector. The product owner retains approval of the final graphical direction. [Architecture decisions](phases/phase-01/ARCHITECTURE_DECISIONS.md)
+
+
+## Phase 2 Observatory
+
+Phase 2 delegated concept selection. Intelligence Observatory was selected for its clear source rail, distinct shapes and selective contrast, with district grouping adapted from the City concept. [Creative direction](phases/phase-02/CREATIVE_DIRECTION.md)

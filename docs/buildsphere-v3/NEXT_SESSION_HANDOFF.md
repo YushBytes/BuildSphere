@@ -48,3 +48,8 @@ Use the [Phase 1 completion report](phases/phase-01/COMPLETION_REPORT.md) for im
 ## Phase 1 quality correction
 
 Use the [updated model evaluation](phases/phase-01/MODEL_EVALUATION_REPORT.md) and [completion report](phases/phase-01/COMPLETION_REPORT.md). The frozen threshold passed; retain the exact evidence and local operating profile. Await product-owner review of the scoped foundation and visual evidence before Phase 2.
+
+
+## Phase 2 Observatory
+
+Review the [Phase 2 completion report](phases/phase-02/COMPLETION_REPORT.md) and [browser evidence](phases/phase-02/SCREENSHOT_INDEX.md). Preserve Phase 1 context and local AI guarantees. Await engineering and owner approval before Phase 3.

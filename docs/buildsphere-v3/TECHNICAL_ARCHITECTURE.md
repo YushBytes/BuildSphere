@@ -65,3 +65,8 @@ Storage deletion, retention, cancellation recovery, database rollback, version c
 ## Phase 1 shared intelligence
 
 Phase 1 adds an account-scoped view over immutable repository snapshots and the existing semantic graph. The local explanation workflow binds its work to one snapshot and completed analysis. [Shared context architecture](phases/phase-01/SHARED_CONTEXT_ARCHITECTURE.md)
+
+
+## Phase 2 Observatory
+
+A renderer-independent scene maps Phase 1 semantic entities and edges into version-validated, bounded districts. Three.js operates on this view model and emits selection events. [Graphics architecture](phases/phase-02/GRAPHICS_ENGINE_ARCHITECTURE.md)

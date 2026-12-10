@@ -65,3 +65,8 @@ The owner authorized correcting the current sign-in contrast blocker after faile
 ## Phase 1 shared intelligence
 
 Phase 1 uses the existing seven jobs and V3 push trigger. Record exact final commit conclusions separately from this pre-push checkpoint. [Verification report](phases/phase-01/TEST_REPORT.md)
+
+
+## Phase 2 Observatory
+
+Phase 2 retains the existing trigger and jobs. The final exact local and remote SHA and hosted conclusions are verified in the publication receipt after push. [Phase 2 test record](phases/phase-02/TEST_REPORT.md)

@@ -66,3 +66,8 @@ The owner approved progression from Phase 0. The Phase 1 shared-intelligence sli
 ## Phase 1 quality correction
 
 Replaced model restatement of narrow literal facts with server-confirmed source answers and bounded citation aliases. The frozen supported-task gate passed at 18/18 and unsupported abstention held at 12/12. See the [correction and acceptance evidence](phases/phase-01/COMPLETION_REPORT.md).
+
+
+## Phase 2 Observatory
+
+Phase 2 implements the Observatory on Understand Source with real source graph integration. Review status and remaining evidence gates are in the [Phase 2 completion report](phases/phase-02/COMPLETION_REPORT.md).

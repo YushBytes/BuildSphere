@@ -19,3 +19,8 @@ Apply the [Frontend Quality Standard](FRONTEND_QUALITY_STANDARD.md) throughout P
 Each user-facing phase must complete its own [frontend acceptance checklist](phases/FRONTEND_QUALITY_ACCEPTANCE_TEMPLATE.md), actual-browser desktop/responsive and animation review, sanitized captures, measured performance, accessibility/reduced-motion checks, defect corrections and owner visual approval. Existing low-power renderer settings and legacy screenshots do not establish the approved final quality profile. See the [Phase 0 skill/infrastructure audit](phases/phase-00/FRONTEND_QUALITY_AUDIT.md). No frontend implementation or library adoption is authorized by this documentation update.
 
 Final correction: the standard's feature table governs the landing/home/understanding/X-Ray/code/voice/testing/preview/insights/evolution outcomes, including custom materials, real audio reactivity, actual running previews and evidence-backed animated pathways. Use [verified skill locations and future-use guidance](phases/phase-00/FRONTEND_SKILL_CATALOG.md). Hardware limits guide measured culling, scheduling, adaptive profiles and accessible alternatives; they do not justify replacing the product with a generic dashboard.
+
+
+## Phase 2 Observatory
+
+Phase 2 introduces the Observatory's blue-black instrument canvas, amber selection, immutable source evidence rail and reversible layout modes. The tokens and accessibility affordances are scoped to the implemented experience. Final visual acceptance remains with the product owner. [Visual identity](phases/phase-02/VISUAL_IDENTITY.md)
