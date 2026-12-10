@@ -30,3 +30,8 @@ Phase 2 · Understand Source Observatory · 10 December 2026 · Production brows
 | Final product-owner visual review completed | BLOCKED | Awaiting the product owner's visual review. [Screens](SCREENSHOT_INDEX.md) |
 
 Engineering review is ready with documented limits. Product owner approval remains pending. Phase 3 remains gated.
+
+
+## Final visual transformation
+
+See the [closure implementation report](closure/IMPLEMENTATION_REPORT.md), [15 runtime criteria](closure/VISUAL_ACCEPTANCE.md), [measurements and 15-minute exercise](closure/PERFORMANCE_REPORT.md), and [final screenshots and walkthrough](closure/SCREENSHOT_INDEX.md). Owner visual approval remains pending.

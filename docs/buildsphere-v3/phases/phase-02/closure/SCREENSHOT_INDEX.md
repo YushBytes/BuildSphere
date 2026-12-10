@@ -1,0 +1,33 @@
+# Final runtime screenshots
+
+Captured from the final production implementation using the controlled Relay commerce archive. Development identity warnings remain visible. The synthetic large benchmark is an isolated rendering fixture. The generated design study is explicitly conceptual.
+
+- [cinematic-profile](cinematic-profile.png)
+- [compatibility-profile](compatibility-profile.png)
+- [context-loss-recovery](context-loss-recovery.png)
+- [design-study](design-study.png)
+- [focused-neighborhood](focused-neighborhood.png)
+- [immersive-scene](immersive-scene.png)
+- [list-fallback](list-fallback.png)
+- [local-ai-with-source](local-ai-with-source.png)
+- [mobile-observatory](mobile-observatory.png)
+- [observatory-overview](observatory-overview.png)
+- [overview-1024](overview-1024.png)
+- [overview-1366](overview-1366.png)
+- [overview-1440](overview-1440.png)
+- [overview-1920](overview-1920.png)
+- [overview-390](overview-390.png)
+- [overview-768](overview-768.png)
+- [relationship-calls](relationship-calls.png)
+- [relationship-inspection](relationship-inspection.png)
+- [selected-1024](selected-1024.png)
+- [selected-1366](selected-1366.png)
+- [selected-1440](selected-1440.png)
+- [selected-1920](selected-1920.png)
+- [selected-390](selected-390.png)
+- [selected-768](selected-768.png)
+- [source-confirmed](source-confirmed.png)
+- [synthetic-large-benchmark](synthetic-large-benchmark.png)
+- [webgl-unavailable](webgl-unavailable.png)
+
+[67-second real browser walkthrough](observatory-navigation.webm) · [Before and after](comparison.html)

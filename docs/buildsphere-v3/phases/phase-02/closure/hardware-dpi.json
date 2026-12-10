@@ -1,0 +1,26 @@
+[
+  {
+    "requestedDpr": 1,
+    "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001638) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "p50": 16.699999999999818,
+    "p95": 16.800000000000182,
+    "p99": 17.300000000000182,
+    "drawCalls": "14",
+    "triangles": "5334",
+    "pixelRatio": "1",
+    "geometries": "15",
+    "heap": 15732973
+  },
+  {
+    "requestedDpr": 2,
+    "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001638) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "p50": 16.699999999999818,
+    "p95": 16.800000000000182,
+    "p99": 17.299999999999955,
+    "drawCalls": "15",
+    "triangles": "5342",
+    "pixelRatio": "2",
+    "geometries": "15",
+    "heap": 20582152
+  }
+]

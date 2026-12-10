@@ -21,3 +21,8 @@ The protected local environment check matched all 10,985 `.venv312` files. The p
 ## Refinement review
 
 The [refinement record](refinement/REVIEW.md) contains current screenshots, matched-workload measurements, browser results and outstanding acceptance work.
+
+
+## Final visual transformation
+
+See the [closure implementation report](closure/IMPLEMENTATION_REPORT.md), [15 runtime criteria](closure/VISUAL_ACCEPTANCE.md), [measurements and 15-minute exercise](closure/PERFORMANCE_REPORT.md), and [final screenshots and walkthrough](closure/SCREENSHOT_INDEX.md). Owner visual approval remains pending.

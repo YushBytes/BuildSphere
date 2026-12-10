@@ -1,0 +1,1549 @@
+{
+  "browser": "158.0.4370.61",
+  "mode": "Edge headless, SwiftShader software WebGL",
+  "shots": [
+    {
+      "name": "observatory-overview",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      }
+    },
+    {
+      "name": "focused-neighborhood",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      }
+    },
+    {
+      "name": "cinematic-profile",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      }
+    },
+    {
+      "name": "compatibility-profile",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      }
+    },
+    {
+      "name": "source-confirmed",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      }
+    },
+    {
+      "name": "local-ai-with-source",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      }
+    },
+    {
+      "name": "mobile-observatory",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "name": "list-fallback",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "name": "context-loss-recovery",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "name": "webgl-unavailable",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      }
+    },
+    {
+      "name": "relationship-calls",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      }
+    },
+    {
+      "name": "overview-1920",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      }
+    },
+    {
+      "name": "selected-1920",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      }
+    },
+    {
+      "name": "overview-1440",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      }
+    },
+    {
+      "name": "selected-1440",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      }
+    },
+    {
+      "name": "overview-1366",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      }
+    },
+    {
+      "name": "selected-1366",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      }
+    },
+    {
+      "name": "overview-1024",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      }
+    },
+    {
+      "name": "selected-1024",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      }
+    },
+    {
+      "name": "overview-768",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      }
+    },
+    {
+      "name": "selected-768",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      }
+    },
+    {
+      "name": "overview-390",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "name": "selected-390",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "name": "immersive-scene",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      }
+    },
+    {
+      "name": "synthetic-large-benchmark",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      }
+    }
+  ],
+  "errors": [],
+  "firstSceneMs": 2140,
+  "initialEncodedJsBytes": 445427,
+  "balanced": {
+    "p50Ms": 16.700000000000273,
+    "p95Ms": 66.69999999999982,
+    "sample": 23,
+    "p99Ms": 199.9000000000001,
+    "calls": 12,
+    "triangles": 2678,
+    "dpr": 1,
+    "geometries": 13,
+    "textures": 1
+  },
+  "resourceCycles": [
+    {
+      "geometries": 15,
+      "textures": 1,
+      "canvases": 1
+    },
+    {
+      "geometries": 15,
+      "textures": 1,
+      "canvases": 1
+    },
+    {
+      "geometries": 15,
+      "textures": 1,
+      "canvases": 1
+    },
+    {
+      "geometries": 15,
+      "textures": 1,
+      "canvases": 1
+    },
+    {
+      "geometries": 15,
+      "textures": 1,
+      "canvases": 1
+    },
+    {
+      "geometries": 15,
+      "textures": 1,
+      "canvases": 1
+    },
+    {
+      "geometries": 15,
+      "textures": 1,
+      "canvases": 1
+    },
+    {
+      "geometries": 15,
+      "textures": 1,
+      "canvases": 1
+    }
+  ],
+  "cinematic": {
+    "p50Ms": 16.700000000000728,
+    "p95Ms": 66.60000000000036,
+    "sample": 23,
+    "p99Ms": 66.70000000000073,
+    "calls": 16,
+    "triangles": 5614,
+    "dpr": 1,
+    "geometries": 15,
+    "textures": 1
+  },
+  "compatibility": {
+    "p50Ms": 16.69999999999891,
+    "p95Ms": 16.799999999999272,
+    "sample": 23,
+    "p99Ms": 50,
+    "calls": 10,
+    "triangles": 1430,
+    "dpr": 1,
+    "geometries": 14,
+    "textures": 1
+  },
+  "localAvailable": true,
+  "concurrentAI": {
+    "p50Ms": 16.700000000000728,
+    "p95Ms": 100,
+    "sample": 23,
+    "p99Ms": 100,
+    "calls": 12,
+    "triangles": 2678,
+    "dpr": 1,
+    "geometries": 11,
+    "textures": 1
+  },
+  "citationFocusMs": 12,
+  "cancellation": "cancelled without visible result",
+  "initialSubmitDisabled": true,
+  "desktopAxe": [],
+  "mobileOverflow": false,
+  "controlledContextLoss": true,
+  "versionSwitch": true,
+  "canvasCountAfterSwitches": 1,
+  "mobileAxe": [],
+  "initFailure": true,
+  "viewports": [
+    {
+      "width": 1920,
+      "height": 1080,
+      "overflow": false
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "overflow": false
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "overflow": false
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "overflow": false
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "overflow": false
+    }
+  ],
+  "syntheticLargeScene": {
+    "entities": 185,
+    "edges": 184,
+    "profiles": [
+      {
+        "profile": "cinematic",
+        "count": 185,
+        "calls": 8,
+        "triangles": 5978,
+        "p50Ms": 16.699999999999818,
+        "p95Ms": 66.70000000000005,
+        "sample": 31
+      },
+      {
+        "profile": "balanced",
+        "count": 140,
+        "calls": 8,
+        "triangles": 5074,
+        "p50Ms": 16.700000000000273,
+        "p95Ms": 66.59999999999991,
+        "sample": 31
+      },
+      {
+        "profile": "compatibility",
+        "count": 80,
+        "calls": 6,
+        "triangles": 2666,
+        "p50Ms": 16.699999999999818,
+        "p95Ms": 16.700000000000728,
+        "sample": 31
+      }
+    ]
+  },
+  "sustained": [
+    {
+      "elapsedMs": 1061,
+      "profile": "balanced",
+      "geometries": 15,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 21926960
+    },
+    {
+      "elapsedMs": 7277,
+      "profile": "cinematic",
+      "geometries": 15,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 26801738
+    },
+    {
+      "elapsedMs": 13233,
+      "profile": "compatibility",
+      "geometries": 14,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 20422246
+    },
+    {
+      "elapsedMs": 19199,
+      "profile": "balanced",
+      "geometries": 15,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 21322384
+    },
+    {
+      "elapsedMs": 25206,
+      "profile": "cinematic",
+      "geometries": 15,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 25010244
+    },
+    {
+      "elapsedMs": 31183,
+      "profile": "compatibility",
+      "geometries": 14,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 20462622
+    },
+    {
+      "elapsedMs": 37242,
+      "profile": "balanced",
+      "geometries": 9,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 20288022
+    },
+    {
+      "elapsedMs": 43323,
+      "profile": "cinematic",
+      "geometries": 9,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 23389071
+    },
+    {
+      "elapsedMs": 49273,
+      "profile": "compatibility",
+      "geometries": 8,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 21970099
+    },
+    {
+      "elapsedMs": 55260,
+      "profile": "balanced",
+      "geometries": 9,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 21657184
+    },
+    {
+      "elapsedMs": 61450,
+      "profile": "cinematic",
+      "geometries": 9,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 29853488
+    },
+    {
+      "elapsedMs": 67394,
+      "profile": "compatibility",
+      "geometries": 8,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 24851902
+    },
+    {
+      "elapsedMs": 73546,
+      "profile": "balanced",
+      "geometries": 15,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 24672007
+    },
+    {
+      "elapsedMs": 79640,
+      "profile": "cinematic",
+      "geometries": 15,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 23228193
+    },
+    {
+      "elapsedMs": 85608,
+      "profile": "compatibility",
+      "geometries": 14,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 25866556
+    },
+    {
+      "elapsedMs": 91574,
+      "profile": "balanced",
+      "geometries": 15,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 21675898
+    },
+    {
+      "elapsedMs": 97553,
+      "profile": "cinematic",
+      "geometries": 15,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 30403082
+    },
+    {
+      "elapsedMs": 103505,
+      "profile": "compatibility",
+      "geometries": 14,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 25436719
+    },
+    {
+      "elapsedMs": 110125,
+      "profile": "balanced",
+      "geometries": 9,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 24220302
+    },
+    {
+      "elapsedMs": 116262,
+      "profile": "cinematic",
+      "geometries": 9,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 21573121
+    },
+    {
+      "elapsedMs": 122152,
+      "profile": "compatibility",
+      "geometries": 8,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 21987452
+    },
+    {
+      "elapsedMs": 128088,
+      "profile": "balanced",
+      "geometries": 9,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 25363394
+    },
+    {
+      "elapsedMs": 134102,
+      "profile": "cinematic",
+      "geometries": 9,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 25520888
+    },
+    {
+      "elapsedMs": 140020,
+      "profile": "compatibility",
+      "geometries": 8,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 24768658
+    },
+    {
+      "elapsedMs": 146123,
+      "profile": "balanced",
+      "geometries": 15,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 20049123
+    },
+    {
+      "elapsedMs": 152250,
+      "profile": "cinematic",
+      "geometries": 15,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 26508671
+    },
+    {
+      "elapsedMs": 158415,
+      "profile": "compatibility",
+      "geometries": 14,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 21285303
+    },
+    {
+      "elapsedMs": 164490,
+      "profile": "balanced",
+      "geometries": 15,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 26071435
+    },
+    {
+      "elapsedMs": 170631,
+      "profile": "cinematic",
+      "geometries": 15,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 30222934
+    },
+    {
+      "elapsedMs": 176535,
+      "profile": "compatibility",
+      "geometries": 14,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 20246654
+    },
+    {
+      "elapsedMs": 182728,
+      "profile": "balanced",
+      "geometries": 9,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 19709766
+    },
+    {
+      "elapsedMs": 188819,
+      "profile": "cinematic",
+      "geometries": 9,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 22132232
+    },
+    {
+      "elapsedMs": 194720,
+      "profile": "compatibility",
+      "geometries": 8,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 22396088
+    },
+    {
+      "elapsedMs": 200701,
+      "profile": "balanced",
+      "geometries": 9,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 20422723
+    },
+    {
+      "elapsedMs": 206648,
+      "profile": "cinematic",
+      "geometries": 9,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 24023007
+    },
+    {
+      "elapsedMs": 212615,
+      "profile": "compatibility",
+      "geometries": 8,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 22655415
+    },
+    {
+      "elapsedMs": 219075,
+      "profile": "balanced",
+      "geometries": 15,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 19070694
+    },
+    {
+      "elapsedMs": 225267,
+      "profile": "cinematic",
+      "geometries": 15,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 28791684
+    },
+    {
+      "elapsedMs": 231249,
+      "profile": "compatibility",
+      "geometries": 14,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 23270934
+    },
+    {
+      "elapsedMs": 237267,
+      "profile": "balanced",
+      "geometries": 15,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 24443534
+    },
+    {
+      "elapsedMs": 243348,
+      "profile": "cinematic",
+      "geometries": 15,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 28386621
+    },
+    {
+      "elapsedMs": 249279,
+      "profile": "compatibility",
+      "geometries": 14,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 18581036
+    },
+    {
+      "elapsedMs": 255386,
+      "profile": "balanced",
+      "geometries": 9,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 19419908
+    },
+    {
+      "elapsedMs": 261495,
+      "profile": "cinematic",
+      "geometries": 9,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 22511800
+    },
+    {
+      "elapsedMs": 267381,
+      "profile": "compatibility",
+      "geometries": 8,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 18391080
+    },
+    {
+      "elapsedMs": 273189,
+      "profile": "balanced",
+      "geometries": 9,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 18920721
+    },
+    {
+      "elapsedMs": 279171,
+      "profile": "cinematic",
+      "geometries": 9,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 22445479
+    },
+    {
+      "elapsedMs": 285090,
+      "profile": "compatibility",
+      "geometries": 8,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 18356774
+    },
+    {
+      "elapsedMs": 291245,
+      "profile": "balanced",
+      "geometries": 15,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 18471496
+    },
+    {
+      "elapsedMs": 297317,
+      "profile": "cinematic",
+      "geometries": 15,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 22322626
+    },
+    {
+      "elapsedMs": 303247,
+      "profile": "compatibility",
+      "geometries": 14,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 21788204
+    },
+    {
+      "elapsedMs": 309199,
+      "profile": "balanced",
+      "geometries": 15,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 20828975
+    },
+    {
+      "elapsedMs": 315202,
+      "profile": "cinematic",
+      "geometries": 15,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 28506114
+    },
+    {
+      "elapsedMs": 321151,
+      "profile": "compatibility",
+      "geometries": 14,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 18676551
+    },
+    {
+      "elapsedMs": 327272,
+      "profile": "balanced",
+      "geometries": 9,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 18403683
+    },
+    {
+      "elapsedMs": 333398,
+      "profile": "cinematic",
+      "geometries": 9,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 18991073
+    },
+    {
+      "elapsedMs": 339290,
+      "profile": "compatibility",
+      "geometries": 8,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 19246314
+    },
+    {
+      "elapsedMs": 345217,
+      "profile": "balanced",
+      "geometries": 9,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 18923980
+    },
+    {
+      "elapsedMs": 351200,
+      "profile": "cinematic",
+      "geometries": 9,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 27629360
+    },
+    {
+      "elapsedMs": 357102,
+      "profile": "compatibility",
+      "geometries": 8,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 27347256
+    },
+    {
+      "elapsedMs": 363149,
+      "profile": "balanced",
+      "geometries": 15,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 18777211
+    },
+    {
+      "elapsedMs": 369203,
+      "profile": "cinematic",
+      "geometries": 15,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 28714758
+    },
+    {
+      "elapsedMs": 375131,
+      "profile": "compatibility",
+      "geometries": 14,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 23520920
+    },
+    {
+      "elapsedMs": 381065,
+      "profile": "balanced",
+      "geometries": 15,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 24614665
+    },
+    {
+      "elapsedMs": 387061,
+      "profile": "cinematic",
+      "geometries": 15,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 28839178
+    },
+    {
+      "elapsedMs": 392966,
+      "profile": "compatibility",
+      "geometries": 14,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 18809503
+    },
+    {
+      "elapsedMs": 399164,
+      "profile": "balanced",
+      "geometries": 9,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 19694685
+    },
+    {
+      "elapsedMs": 405113,
+      "profile": "cinematic",
+      "geometries": 9,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 23686409
+    },
+    {
+      "elapsedMs": 411016,
+      "profile": "compatibility",
+      "geometries": 8,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 19939809
+    },
+    {
+      "elapsedMs": 416912,
+      "profile": "balanced",
+      "geometries": 9,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 18936787
+    },
+    {
+      "elapsedMs": 422809,
+      "profile": "cinematic",
+      "geometries": 9,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 27859698
+    },
+    {
+      "elapsedMs": 428727,
+      "profile": "compatibility",
+      "geometries": 8,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 27577202
+    },
+    {
+      "elapsedMs": 434892,
+      "profile": "balanced",
+      "geometries": 15,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 23019861
+    },
+    {
+      "elapsedMs": 440928,
+      "profile": "cinematic",
+      "geometries": 15,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 21938817
+    },
+    {
+      "elapsedMs": 446858,
+      "profile": "compatibility",
+      "geometries": 14,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 21562711
+    },
+    {
+      "elapsedMs": 452857,
+      "profile": "balanced",
+      "geometries": 15,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 20544363
+    },
+    {
+      "elapsedMs": 458939,
+      "profile": "cinematic",
+      "geometries": 15,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 25460936
+    },
+    {
+      "elapsedMs": 464889,
+      "profile": "compatibility",
+      "geometries": 14,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 18799515
+    },
+    {
+      "elapsedMs": 471125,
+      "profile": "balanced",
+      "geometries": 9,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 18833916
+    },
+    {
+      "elapsedMs": 477182,
+      "profile": "cinematic",
+      "geometries": 9,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 20738421
+    },
+    {
+      "elapsedMs": 483050,
+      "profile": "compatibility",
+      "geometries": 8,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 22741706
+    },
+    {
+      "elapsedMs": 488999,
+      "profile": "balanced",
+      "geometries": 9,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 19062674
+    },
+    {
+      "elapsedMs": 494968,
+      "profile": "cinematic",
+      "geometries": 9,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 24346336
+    },
+    {
+      "elapsedMs": 500889,
+      "profile": "compatibility",
+      "geometries": 8,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 22914288
+    },
+    {
+      "elapsedMs": 507035,
+      "profile": "balanced",
+      "geometries": 15,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 19503056
+    },
+    {
+      "elapsedMs": 513053,
+      "profile": "cinematic",
+      "geometries": 15,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 21490651
+    },
+    {
+      "elapsedMs": 518937,
+      "profile": "compatibility",
+      "geometries": 14,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 23868669
+    },
+    {
+      "elapsedMs": 524866,
+      "profile": "balanced",
+      "geometries": 15,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 20428571
+    },
+    {
+      "elapsedMs": 530913,
+      "profile": "cinematic",
+      "geometries": 15,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 25082960
+    },
+    {
+      "elapsedMs": 536827,
+      "profile": "compatibility",
+      "geometries": 14,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 23759961
+    },
+    {
+      "elapsedMs": 542931,
+      "profile": "balanced",
+      "geometries": 9,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 19617894
+    },
+    {
+      "elapsedMs": 548948,
+      "profile": "cinematic",
+      "geometries": 9,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 27849628
+    },
+    {
+      "elapsedMs": 554842,
+      "profile": "compatibility",
+      "geometries": 8,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 29340733
+    },
+    {
+      "elapsedMs": 560768,
+      "profile": "balanced",
+      "geometries": 9,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 23687627
+    },
+    {
+      "elapsedMs": 566697,
+      "profile": "cinematic",
+      "geometries": 9,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 28195506
+    },
+    {
+      "elapsedMs": 572588,
+      "profile": "compatibility",
+      "geometries": 8,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 29514830
+    },
+    {
+      "elapsedMs": 578621,
+      "profile": "balanced",
+      "geometries": 15,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 23500101
+    },
+    {
+      "elapsedMs": 584644,
+      "profile": "cinematic",
+      "geometries": 15,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 25457111
+    },
+    {
+      "elapsedMs": 590610,
+      "profile": "compatibility",
+      "geometries": 14,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 18985492
+    },
+    {
+      "elapsedMs": 596560,
+      "profile": "balanced",
+      "geometries": 15,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 19769325
+    },
+    {
+      "elapsedMs": 602615,
+      "profile": "cinematic",
+      "geometries": 15,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 23537447
+    },
+    {
+      "elapsedMs": 608525,
+      "profile": "compatibility",
+      "geometries": 14,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 18984118
+    },
+    {
+      "elapsedMs": 614658,
+      "profile": "balanced",
+      "geometries": 9,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 18866436
+    },
+    {
+      "elapsedMs": 620687,
+      "profile": "cinematic",
+      "geometries": 9,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 20433654
+    },
+    {
+      "elapsedMs": 626563,
+      "profile": "compatibility",
+      "geometries": 8,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 19700409
+    },
+    {
+      "elapsedMs": 632443,
+      "profile": "balanced",
+      "geometries": 9,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 24127512
+    },
+    {
+      "elapsedMs": 638381,
+      "profile": "cinematic",
+      "geometries": 9,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 24493238
+    },
+    {
+      "elapsedMs": 644290,
+      "profile": "compatibility",
+      "geometries": 8,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 23265734
+    },
+    {
+      "elapsedMs": 650421,
+      "profile": "balanced",
+      "geometries": 15,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 18891500
+    },
+    {
+      "elapsedMs": 656475,
+      "profile": "cinematic",
+      "geometries": 15,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 21423745
+    },
+    {
+      "elapsedMs": 662392,
+      "profile": "compatibility",
+      "geometries": 14,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 23734883
+    },
+    {
+      "elapsedMs": 668353,
+      "profile": "balanced",
+      "geometries": 15,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 20037547
+    },
+    {
+      "elapsedMs": 674358,
+      "profile": "cinematic",
+      "geometries": 15,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 25103334
+    },
+    {
+      "elapsedMs": 680269,
+      "profile": "compatibility",
+      "geometries": 14,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 24685377
+    },
+    {
+      "elapsedMs": 686430,
+      "profile": "balanced",
+      "geometries": 9,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 19681815
+    },
+    {
+      "elapsedMs": 692492,
+      "profile": "cinematic",
+      "geometries": 9,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 28105045
+    },
+    {
+      "elapsedMs": 698396,
+      "profile": "compatibility",
+      "geometries": 8,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 23369544
+    },
+    {
+      "elapsedMs": 704317,
+      "profile": "balanced",
+      "geometries": 9,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 20609606
+    },
+    {
+      "elapsedMs": 710301,
+      "profile": "cinematic",
+      "geometries": 9,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 22841487
+    },
+    {
+      "elapsedMs": 716218,
+      "profile": "compatibility",
+      "geometries": 8,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 18818149
+    },
+    {
+      "elapsedMs": 722343,
+      "profile": "balanced",
+      "geometries": 15,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 18833825
+    },
+    {
+      "elapsedMs": 728414,
+      "profile": "cinematic",
+      "geometries": 15,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 21784891
+    },
+    {
+      "elapsedMs": 734384,
+      "profile": "compatibility",
+      "geometries": 14,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 20341923
+    },
+    {
+      "elapsedMs": 740330,
+      "profile": "balanced",
+      "geometries": 15,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 19783349
+    },
+    {
+      "elapsedMs": 746260,
+      "profile": "cinematic",
+      "geometries": 15,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 28888126
+    },
+    {
+      "elapsedMs": 752153,
+      "profile": "compatibility",
+      "geometries": 14,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 23884991
+    },
+    {
+      "elapsedMs": 758347,
+      "profile": "balanced",
+      "geometries": 9,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 22529246
+    },
+    {
+      "elapsedMs": 764283,
+      "profile": "cinematic",
+      "geometries": 9,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 20462492
+    },
+    {
+      "elapsedMs": 770193,
+      "profile": "compatibility",
+      "geometries": 8,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 22138921
+    },
+    {
+      "elapsedMs": 776150,
+      "profile": "balanced",
+      "geometries": 9,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 19357678
+    },
+    {
+      "elapsedMs": 782113,
+      "profile": "cinematic",
+      "geometries": 9,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 24263788
+    },
+    {
+      "elapsedMs": 788010,
+      "profile": "compatibility",
+      "geometries": 8,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 25800728
+    },
+    {
+      "elapsedMs": 794106,
+      "profile": "balanced",
+      "geometries": 15,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 19021448
+    },
+    {
+      "elapsedMs": 800159,
+      "profile": "cinematic",
+      "geometries": 15,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 25533972
+    },
+    {
+      "elapsedMs": 806113,
+      "profile": "compatibility",
+      "geometries": 14,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 24680064
+    },
+    {
+      "elapsedMs": 812074,
+      "profile": "balanced",
+      "geometries": 15,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 21179175
+    },
+    {
+      "elapsedMs": 818111,
+      "profile": "cinematic",
+      "geometries": 15,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 28897518
+    },
+    {
+      "elapsedMs": 824023,
+      "profile": "compatibility",
+      "geometries": 14,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 19106335
+    },
+    {
+      "elapsedMs": 830120,
+      "profile": "balanced",
+      "geometries": 9,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 18880208
+    },
+    {
+      "elapsedMs": 836205,
+      "profile": "cinematic",
+      "geometries": 9,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 20905408
+    },
+    {
+      "elapsedMs": 842075,
+      "profile": "compatibility",
+      "geometries": 8,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 24595657
+    },
+    {
+      "elapsedMs": 847990,
+      "profile": "balanced",
+      "geometries": 9,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 23933000
+    },
+    {
+      "elapsedMs": 853922,
+      "profile": "cinematic",
+      "geometries": 9,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 23366407
+    },
+    {
+      "elapsedMs": 859822,
+      "profile": "compatibility",
+      "geometries": 8,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 20144451
+    },
+    {
+      "elapsedMs": 865952,
+      "profile": "balanced",
+      "geometries": 15,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 21892521
+    },
+    {
+      "elapsedMs": 871968,
+      "profile": "cinematic",
+      "geometries": 15,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 22439605
+    },
+    {
+      "elapsedMs": 877887,
+      "profile": "compatibility",
+      "geometries": 14,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 19132179
+    },
+    {
+      "elapsedMs": 883835,
+      "profile": "balanced",
+      "geometries": 15,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 22586343
+    },
+    {
+      "elapsedMs": 889853,
+      "profile": "cinematic",
+      "geometries": 15,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 28983910
+    },
+    {
+      "elapsedMs": 895801,
+      "profile": "compatibility",
+      "geometries": 14,
+      "textures": 1,
+      "canvases": 1,
+      "heap": 24066579
+    }
+  ],
+  "sustainedDurationMs": 900825
+}
