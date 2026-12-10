@@ -165,7 +165,14 @@ def main() -> None:
     check(bool(v["verification_quality_run_id"]), "independent Quality Guardian verification ran")
     check(done["outcome"] != "VERIFIED", f"no execution evidence, so not VERIFIED ({done['outcome']})")
     check(v["targets"][0]["result"] == "resolved", "the targeted static finding is resolved")
-    status, md = c.call("GET", f"{rb}/cases/{case['id']}/report?format=markdown&kind=repair")
+    # The case outcome is committed before the separate report task writes its artifact.
+    report_path = f"{rb}/cases/{case['id']}/report?format=markdown&kind=repair"
+
+    def report_when_ready():
+        status, body = c.call("GET", report_path)
+        return None if status == 404 else (status, body)
+
+    status, md = wait_for(report_when_ready, "repair report publication", 30)
     check(status == 200 and b"AI-generated hypotheses" in md, "recovery report stored")
     rb_ = c.json("POST", f"{rb}/cases/{case['id']}/rollback", {"reason": "smoke test rollback of an unverified repair"})
     check(rb_["state"] == "ROLLED_BACK" and rb_["rollback"]["verified"], "rollback restored the base revision")
