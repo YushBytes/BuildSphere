@@ -115,3 +115,8 @@
 .demo :global(.entry-demo-source) p { color:#d9e4d6;font-size:14px; }
 .demo :global(.entry-demo-source) span { color:#b2c7b8;font-size:12px;display:block;margin-top:5px; }
 .demo :global(.entry-demo-source) pre { overflow:auto;max-width:100%;padding-top:15px;font:13px/1.8 var(--font-mono),monospace; }
+
+@media(prefers-reduced-motion:no-preference) {
+ .authStory { animation:authArrive 700ms ease-out both; }
+ @keyframes authArrive { from { transform:translateY(12px); } to { transform:translateY(0); } }
+}

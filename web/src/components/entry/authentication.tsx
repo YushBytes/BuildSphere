@@ -23,7 +23,7 @@ export function Authentication({registration=false,errorMessage}:{registration?:
   },[]);
   const labels:Record<string,string>={github:"Continue with GitHub",google:"Continue with Google",email:"Continue with email"};
   return <div className={styles.public}><DevIdentityBanner/><div className={styles.authLayout}>
-    <aside className={styles.authStory}>
+    <aside className={styles.authStory} data-entry-motion>
       <Link className={styles.brand} href="/welcome"><Hexagon aria-hidden/>BuildSphere</Link>
       <h2>Every connection.<br/>Back to the code.</h2>
       <p>Explore the structure of your project, inspect its source and decide with evidence.</p>

@@ -146,12 +146,13 @@ test("first-time development onboarding continues to a project goal",async ({pag
 
 test("configured sign-in remains accessible in both themes without development identity",async ({page})=>{
   await page.route("**/api/session",route=>route.fulfill({json:{mode:"oidc",development:false,productionOverride:false,userId:null,apiConfigured:true,reason:"Not signed in."}}));
+  await page.route("**/api/auth/options",route=>route.fulfill({json:{configured:true,registration:true,methods:["github","google","email"]}}));
   await page.goto("/onboarding");
   for(const theme of ["dark","light"]){
     await page.evaluate(value=>localStorage.setItem("bs.theme",value),theme);
     await page.reload();
-    const signIn=page.getByRole("link",{name:"Sign in",exact:true});
-    await expect(signIn).toHaveAttribute("href","/api/auth/login?return_to=/");
+    const signIn=page.getByRole("link",{name:"Continue with GitHub",exact:true});
+    await expect(signIn).toHaveAttribute("href","/api/auth/login?return_to=%2Fonboarding&provider=github");
     await expect(page.locator("html")).toHaveAttribute("data-theme",theme);
     await expect(page.getByRole("button",{name:"Create and continue",exact:true})).not.toBeVisible();
     await expectAccessible(page);
@@ -160,15 +161,16 @@ test("configured sign-in remains accessible in both themes without development i
 
 test("entry motion preserves contrast throughout both themes",async ({page},testInfo)=>{
   await page.route("**/api/session",route=>route.fulfill({json:{mode:"oidc",development:false,productionOverride:false,userId:null,apiConfigured:true,reason:"Not signed in."}}));
+  await page.route("**/api/auth/options",route=>route.fulfill({json:{configured:true,registration:true,methods:["github","google","email"]}}));
   await page.goto("/onboarding");
   for(const reducedMotion of ["no-preference","reduce"] as const){
     await page.emulateMedia({reducedMotion});
     for(const theme of ["dark","light"]){
       await page.evaluate(value=>localStorage.setItem("bs.theme",value),theme);
       await page.reload();
-      await expect(page.getByRole("link",{name:"Sign in",exact:true})).toBeVisible();
+      await expect(page.getByRole("link",{name:"Continue with GitHub",exact:true})).toBeVisible();
       await expect(page.locator("html")).toHaveAttribute("data-theme",theme);
-      const story=page.locator(".bs-entry-story [data-enter]");
+      const story=page.locator("[data-entry-motion]");
       const transforms:string[]=[];
       for(const progress of reducedMotion==="reduce" ? [1] : [.15,.5,.85]){
         const state=await story.evaluate((element,position)=>{
