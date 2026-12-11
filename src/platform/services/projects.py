@@ -59,8 +59,8 @@ def create_project(
     return project
 
 
-def list_projects(db: Session, organization_id: str, *, include_archived: bool = False) -> List[Project]:
-    return projects_repo.list_for_organization(db, organization_id, include_archived=include_archived)
+def list_projects(db: Session, organization_id: str, *, include_archived: bool = False, limit: int | None = None) -> List[Project]:
+    return projects_repo.list_for_organization(db, organization_id, include_archived=include_archived, limit=limit)
 
 
 def _apply_status_transition(project: Project, new_status: ProjectStatus) -> None:
@@ -108,6 +108,19 @@ def archive_project(db: Session, *, project: Project, actor: User) -> Project:
         project.archived_at = datetime.now(timezone.utc)
         audit.record(
             db, action="project.archived", resource_type="project", resource_id=project.id,
+            organization_id=project.organization_id, project_id=project.id, user_id=actor.id,
+        )
+        db.commit()
+        db.refresh(project)
+    return project
+
+
+def restore_project(db: Session, *, project: Project, actor: User) -> Project:
+    """Restore the existing retained project; never duplicate or delete its resources."""
+    if project.is_archived:
+        project.archived_at = None
+        audit.record(
+            db, action="project.restored", resource_type="project", resource_id=project.id,
             organization_id=project.organization_id, project_id=project.id, user_id=actor.id,
         )
         db.commit()

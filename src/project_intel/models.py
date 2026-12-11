@@ -132,3 +132,20 @@ class Finding(Base):
     description: Mapped[str] = mapped_column(Text, nullable=False)
     recommendation: Mapped[str] = mapped_column(Text, nullable=False)
     evidence: Mapped[list] = mapped_column(JSON, nullable=False, default=list)
+
+
+class ProjectVisit(UUIDPKMixin, Base):
+    """Private navigation metadata; never source content, credentials or AI prompts."""
+
+    __tablename__ = "pi_project_visits"
+    __table_args__ = (
+        UniqueConstraint("user_id", "project_id", name="uq_pi_visit_user_project"),
+        Index("ix_pi_visit_user_opened", "user_id", "last_opened_at"),
+    )
+
+    user_id: Mapped[str] = mapped_column(ForeignKey("platform_users.id", ondelete="CASCADE"), nullable=False)
+    project_id: Mapped[str] = mapped_column(ForeignKey("platform_projects.id", ondelete="CASCADE"), nullable=False)
+    tool: Mapped[str] = mapped_column(String(30), nullable=False)
+    version_id: Mapped[str | None] = mapped_column(ForeignKey("pi_snapshots.id", ondelete="SET NULL"))
+    observed_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    last_opened_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)

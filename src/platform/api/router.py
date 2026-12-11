@@ -1,6 +1,7 @@
 from fastapi import APIRouter, Depends
 
 from src.auth import require_api_key
+from src.workflows.workspace_api import router as workspace_router
 from .audit_logs import router as audit_logs_router
 from .jobs import router as jobs_router
 from .organizations import router as organizations_router
@@ -17,6 +18,6 @@ platform_router = APIRouter(dependencies=[Depends(require_api_key)])
 
 for _router in (
     users_router, organizations_router, projects_router,
-    plugins_router, jobs_router, runs_router, audit_logs_router,
+    plugins_router, jobs_router, runs_router, audit_logs_router, workspace_router,
 ):
     platform_router.include_router(_router)

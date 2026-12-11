@@ -27,8 +27,9 @@ def create_project(
 def list_projects(
     organization_id: str, include_archived: bool = Query(False), db: Session = Depends(get_db),
     _membership=Depends(get_org_membership),
+    limit: int | None = Query(None, ge=1, le=100),
 ):
-    return projects_service.list_projects(db, organization_id, include_archived=include_archived)
+    return projects_service.list_projects(db, organization_id, include_archived=include_archived, limit=limit)
 
 
 @router.get("/platform/projects/{project_id}", response_model=ProjectRead)
@@ -53,3 +54,11 @@ def archive_project(
     current_user: User = Depends(get_current_user),
 ):
     return projects_service.archive_project(db, project=project, actor=current_user)
+
+
+@router.post("/platform/projects/{project_id}/restore", response_model=ProjectRead)
+def restore_project(
+    db: Session = Depends(get_db), project: Project = Depends(get_admin_project),
+    current_user: User = Depends(get_current_user),
+):
+    return projects_service.restore_project(db, project=project, actor=current_user)

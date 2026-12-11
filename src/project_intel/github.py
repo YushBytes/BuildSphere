@@ -32,6 +32,12 @@ MAX_DOWNLOAD_BYTES = 64 * 1024 * 1024  # transport ceiling; archives are further
 ARCHIVE_HOST = "codeload.github.com"  # the only redirect target ever followed (tarball downloads)
 USER_AGENT = "BuildSphere-ProjectIntelligence"
 
+
+def inspect_source_url(value: str) -> urllib.parse.SplitResult:
+    """Parse input without fetching it; transport remains confined to this module."""
+    return urllib.parse.urlsplit(value)
+
+
 _URL = re.compile(
     r"^https://github\.com/(?P<owner>[A-Za-z0-9](?:[A-Za-z0-9-]{0,38}))/(?P<repo>[A-Za-z0-9._-]{1,100}?)(?:\.git)?/?$"
 )
