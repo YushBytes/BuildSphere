@@ -1,0 +1,374 @@
+{
+  "analysis": {
+    "analyzer_version": "pi-2.1",
+    "completed_at": "2026-12-11T16:30:34.150481",
+    "created_at": "2026-12-11T16:30:32.711314",
+    "id": "b523e16a-cf10-4a30-b2f9-4dcbf977a614",
+    "run_id": "12300001-7bf4-4f2e-9df8-6ad35f77b315",
+    "snapshot_id": "864431d5-bb01-45d4-ae86-4c19ad59c459",
+    "stats": {
+      "docs": {
+        "api": "af5d9f87-3fbb-49f3-83b9-3cdc049e9339",
+        "architecture": "9e37386a-46b2-4941-b978-98dd3df6e688",
+        "database": "20994149-66c1-4a3b-8ef1-5bc81e0dfac8",
+        "dependencies": "da928022-c7d1-48fa-b59f-8cd218168e06",
+        "modules": "5ee2d2e1-a438-4b79-8076-709c16581dd5",
+        "onboarding": "b7f334a5-6868-4387-b0c6-fe02eeefa37f",
+        "overview": "276094b7-7c08-408c-8ff1-84488f46955e",
+        "risks": "b274c95b-28cf-46d3-9c92-f11778af5162",
+        "structure": "0b7527aa-bfa5-427f-864f-9005e89b4e40",
+        "technology-stack": "bb01eb3d-aa08-414a-a968-5e5ce25a6225"
+      },
+      "findings_by_severity": {
+        "high": 3,
+        "low": 2,
+        "medium": 4
+      },
+      "graph": {
+        "edges": 125,
+        "edges_by_kind": {
+          "CALLS": 3,
+          "CONTAINS": 76,
+          "DEPENDS_ON": 12,
+          "EXPOSES": 4,
+          "IMPLEMENTS": 18,
+          "IMPORTS": 7,
+          "REFERENCES": 2,
+          "RELATED_TO": 1,
+          "WRITES_TO": 2
+        },
+        "nodes": 90,
+        "nodes_by_kind": {
+          "class": 2,
+          "component": 11,
+          "constant": 2,
+          "dependency": 7,
+          "directory": 11,
+          "endpoint": 4,
+          "file": 24,
+          "function": 12,
+          "module": 13,
+          "repository": 1,
+          "table": 3
+        },
+        "truncated": {
+          "edges": false,
+          "nodes": false,
+          "total_edges": 125,
+          "total_nodes": 90
+        }
+      }
+    },
+    "status": "ready",
+    "steps": {
+      "api_db": "d014597c-7b88-42c4-a917-23010c5c26d7",
+      "architecture": "b7bdf99c-a075-4961-a81c-37663117a4e2",
+      "dependencies": "e57fa20d-2cea-475f-8250-ca7b63ac5c6c",
+      "graph": "3b959699-f0a0-47f2-aa69-85599b4dbf7e",
+      "inventory": "24eb0ddc-3446-4694-afdb-b7746f17fd29",
+      "report": "e2710742-9960-42ae-9135-862f54e45af0",
+      "risks": "1ea1cb4f-da08-43a5-8cb6-2e5fbc8fbcfc",
+      "static": "3bfd92dd-a70b-4c70-bbe1-213ccd3e7e49"
+    }
+  },
+  "coverage": {
+    "api_specifications": [],
+    "by_language": {
+      "java": 1,
+      "javascript": 2,
+      "python": 13,
+      "sql": 1
+    },
+    "by_parser": {
+      "heuristic_regex": 1,
+      "inventory_only": 1,
+      "python_ast": 13,
+      "tree_sitter": 2
+    },
+    "by_support": {
+      "failed": 1,
+      "full": 12,
+      "heuristic": 1,
+      "inventory_only": 1,
+      "structured": 2
+    },
+    "calls_observed": 17,
+    "diagnostics": [
+      {
+        "error": "syntax_error: line 1",
+        "path": "broken.py",
+        "support": "failed"
+      }
+    ],
+    "javascript_import_resolution": {
+      "external_or_unmapped": 1,
+      "resolved": 1
+    },
+    "note": "Syntax extraction is not runtime execution, endpoint testing or complete semantic resolution.",
+    "public_observations": [],
+    "symbols_extracted": 16,
+    "unresolved_javascript_imports": [
+      {
+        "classification": "external_or_unmapped",
+        "line": 1,
+        "module": "express",
+        "path": "web/server.js"
+      }
+    ],
+    "unresolved_javascript_imports_truncated": false
+  },
+  "graph": {
+    "edges": 125,
+    "edges_by_kind": {
+      "CALLS": 3,
+      "CONTAINS": 76,
+      "DEPENDS_ON": 12,
+      "EXPOSES": 4,
+      "IMPLEMENTS": 18,
+      "IMPORTS": 7,
+      "REFERENCES": 2,
+      "RELATED_TO": 1,
+      "WRITES_TO": 2
+    },
+    "nodes": 90,
+    "nodes_by_kind": {
+      "class": 2,
+      "component": 11,
+      "constant": 2,
+      "dependency": 7,
+      "directory": 11,
+      "endpoint": 4,
+      "file": 24,
+      "function": 12,
+      "module": 13,
+      "repository": 1,
+      "table": 3
+    },
+    "truncated": {
+      "edges": false,
+      "nodes": false,
+      "total_edges": 125,
+      "total_nodes": 90
+    }
+  },
+  "note": "Deterministic static analysis; no source executed. Completion requires the full workflow, not just a snapshot or partial report.",
+  "overview": {
+    "analyzed_files": 15,
+    "by_category": {
+      "configuration": 1,
+      "database": 2,
+      "dependencies": 3,
+      "documentation": 1,
+      "generated": 1,
+      "source": 14,
+      "static_asset": 1,
+      "test": 1
+    },
+    "files": 24,
+    "languages": [
+      {
+        "files": 14,
+        "language": "python"
+      },
+      {
+        "files": 2,
+        "language": "javascript"
+      },
+      {
+        "files": 1,
+        "language": "java"
+      },
+      {
+        "files": 1,
+        "language": "json"
+      },
+      {
+        "files": 1,
+        "language": "markdown"
+      },
+      {
+        "files": 1,
+        "language": "requirements"
+      },
+      {
+        "files": 1,
+        "language": "sql"
+      },
+      {
+        "files": 1,
+        "language": "toml"
+      }
+    ],
+    "source_files": 14,
+    "test_files": 1
+  },
+  "snapshot": {
+    "archive_sha256": "c7c1867b75b408ba9a88518b6ac8d1575476c5d36ebf0577b8796e69ad0f6415",
+    "commit_sha": null,
+    "created_at": "2026-12-11T16:30:32.654033",
+    "default_branch": null,
+    "file_count": 24,
+    "id": "864431d5-bb01-45d4-ae86-4c19ad59c459",
+    "import_run_id": "12300001-7bf4-4f2e-9df8-6ad35f77b315",
+    "languages": {
+      "java": 1,
+      "javascript": 2,
+      "json": 1,
+      "markdown": 1,
+      "python": 14,
+      "requirements": 1,
+      "sql": 1,
+      "toml": 1
+    },
+    "manifest_artifact_id": "bfd1c1af-1ff9-4fd7-8c0e-d42fc56d3d7f",
+    "manifest_sha256": "e32ea24b934d2b2e556b19429e09f14b5afe64d6cb1e110b7e6e8a5eebb3c577",
+    "ref": null,
+    "repository_url": null,
+    "skipped": {
+      "binary": 1,
+      "excluded_directory": 2,
+      "secret_excluded": 1
+    },
+    "source_type": "archive",
+    "status": "ready",
+    "total_bytes": 2730
+  },
+  "source_scope": "repository source",
+  "technology_stack": [
+    {
+      "basis": "declared",
+      "evidence": [
+        {
+          "line": 1,
+          "path": "migrations/versions/0001_init.py",
+          "via": "import"
+        }
+      ],
+      "name": "Alembic",
+      "role": "migrations"
+    },
+    {
+      "basis": "declared",
+      "evidence": [
+        {
+          "line": 1,
+          "path": "package.json",
+          "via": "manifest"
+        },
+        {
+          "line": 1,
+          "path": "web/server.js",
+          "via": "import"
+        }
+      ],
+      "name": "Express",
+      "role": "web framework"
+    },
+    {
+      "basis": "declared",
+      "evidence": [
+        {
+          "line": 3,
+          "path": "pyproject.toml",
+          "via": "manifest"
+        },
+        {
+          "line": 1,
+          "path": "requirements.txt",
+          "via": "manifest"
+        },
+        {
+          "line": 1,
+          "path": "app/api/orders.py",
+          "via": "import"
+        },
+        {
+          "line": 1,
+          "path": "app/main.py",
+          "via": "import"
+        }
+      ],
+      "name": "FastAPI",
+      "role": "web framework"
+    },
+    {
+      "basis": "declared",
+      "evidence": [
+        {
+          "line": 1,
+          "path": "package.json",
+          "via": "manifest"
+        }
+      ],
+      "name": "Jest",
+      "role": "testing"
+    },
+    {
+      "basis": "declared",
+      "evidence": [
+        {
+          "line": 3,
+          "path": "pyproject.toml",
+          "via": "manifest"
+        },
+        {
+          "line": 1,
+          "path": "app/db/models.py",
+          "via": "import"
+        },
+        {
+          "line": 2,
+          "path": "app/db/models.py",
+          "via": "import"
+        },
+        {
+          "line": 2,
+          "path": "migrations/versions/0001_init.py",
+          "via": "import"
+        }
+      ],
+      "name": "SQLAlchemy",
+      "role": "ORM"
+    },
+    {
+      "basis": "declared",
+      "evidence": [
+        {
+          "line": 6,
+          "path": "pyproject.toml",
+          "via": "manifest"
+        }
+      ],
+      "name": "pytest",
+      "role": "testing"
+    },
+    {
+      "basis": "declared",
+      "evidence": [
+        {
+          "line": 2,
+          "path": "requirements.txt",
+          "via": "manifest"
+        }
+      ],
+      "name": "requests",
+      "role": "HTTP client"
+    }
+  ],
+  "unknowns": {
+    "heuristic_languages": [
+      "sql"
+    ],
+    "inventory_only_languages": {
+      "java": 1
+    },
+    "not_analyzed": "Runtime behaviour, dynamic imports, reflection, generated code and configuration loaded at runtime are not analyzed. Nothing was executed.",
+    "parse_failures": [
+      {
+        "error": "syntax_error: line 1",
+        "path": "broken.py"
+      }
+    ],
+    "partial_languages": []
+  }
+}

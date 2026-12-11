@@ -17,6 +17,7 @@ import { analysisLabels, type EntryClassification, type PortfolioFilters, type W
 import { relativeTime } from "@/lib/format";
 import { usePreference } from "@/lib/storage";
 import { SourcePreview } from "./source-preview";
+import {setAcquisitionDraft,type SourceMode} from "@/lib/api/acquisition";
 import styles from "./workspace.module.css";
 
 const Copilot=dynamic(()=>import("@/components/copilot").then(module=>module.Copilot),{loading:()=> <LoadingBlock label="Loading project guide"/>});
@@ -117,17 +118,20 @@ function WorkspaceSkeleton({libraryOnly}:{libraryOnly:boolean}) {
 }
 
 function UniversalEntry({organization,project,onIntent}:{organization:string;project?:string;onIntent:(text:string)=>void}) {
+  const {session}=useSession();
+  const router=useRouter();
   const [result,setResult]=useState<EntryClassification|null>(null),[error,setError]=useState(""),[busy,setBusy]=useState(false);
+  const [input,setInput]=useState("");
   async function submit(event:FormEvent<HTMLFormElement>) {
     event.preventDefault();setError("");setResult(null);setBusy(true);
-    const text=String(new FormData(event.currentTarget).get("entry")??"");
+    const text=String(new FormData(event.currentTarget).get("entry")??"");setInput(text);
     try {const classified=await workspaceApi.classify(organization,text);setResult(classified);if(classified.kind==="intent"&&project)onIntent(text);}
     catch(e){setError(e instanceof Error?e.message:"Could not classify the input. Try again.");}finally{setBusy(false);}
   }
   return <section className={styles.universal} aria-label="Universal project input"><form onSubmit={submit}><label htmlFor="project-entry">What would you like to work on?</label><div><textarea id="project-entry" name="entry" required maxLength={12000} rows={1} placeholder="Paste a repository, website or API URL, an OpenAPI JSON document, or describe your next step"/><button disabled={busy}>{busy?"Checking input…":"Continue"}<ArrowUpRight size={16} aria-hidden/></button></div></form>
     {error&&<p role="alert">{error}</p>}{result&&<div className={styles.entryResult} role="status"><strong>{({github:"GitHub repository",website:"Website URL",api_url:"API URL",api_specification:"API specification",intent:"Project intention"} as Record<string,string>)[result.kind]}</strong>
-      {result.duplicates.length>0?<><p>This repository already appears in this workspace.</p>{result.duplicates.map(p=><Link key={p.id} href={`/projects/${p.id}`}>Open {p.name}{p.archived?" (archived)":""}<ArrowUpRight size={14} aria-hidden/></Link>)}</>:<p>{result.kind==="github"?"Open the existing repository tools in a project to import this source.":result.kind==="intent"?project?"Your question is ready in the project guide. Review it, then choose Ask Copilot.":"Create a project to give the guide its context.":"Recognized without fetching. The expanded website/API entry workflow belongs to later phases; existing project tools remain available."}</p>}
-      {project&&result.kind==="github"&&<Link href={`/projects/${project}/repository`}>Open repository tools<ArrowUpRight size={14} aria-hidden/></Link>}<Link href="/projects/new">Create a project shell<ArrowUpRight size={14} aria-hidden/></Link>
+      {result.duplicates.length>0?<><p>This repository already appears in this workspace.</p>{result.duplicates.map(p=><Link key={p.id} href={`/projects/${p.id}`}>Open {p.name}{p.archived?" (archived)":""}<ArrowUpRight size={14} aria-hidden/></Link>)}</>:<p>{result.kind==="github"?"Open the existing repository tools in a project to import this source.":result.kind==="intent"?project?"Your question is ready in the project guide. Review it, then choose Ask Copilot.":"Create a project to give the guide its context.":"Recognized without fetching. Review supported public metadata or an API specification in the acquisition workspace. Private server implementation remains unavailable."}</p>}
+      {project&&result.kind!=="intent"&&<Button onClick={()=>{if(!session?.userId)return;const mode:SourceMode=result.kind==="github"?"github":result.kind==="api_specification"?"api":"website";setAcquisitionDraft(session!.userId!,project,mode,input);router.push(`/projects/${project}/repository?source=${mode}`);}}>Acquire this source<ArrowUpRight size={14} aria-hidden/></Button>}<Link href="/projects/new">Create a project shell<ArrowUpRight size={14} aria-hidden/></Link>
     </div>}
   </section>;
 }

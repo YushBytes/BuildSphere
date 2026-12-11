@@ -1,16 +1,17 @@
 "use client";
 
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { GitBranch, Network, Upload } from "lucide-react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { Network } from "lucide-react";
 import { useParams } from "next/navigation";
 import { useEffect, useState } from "react";
 
+import { AcquisitionWorkbench } from "@/components/acquisition/workbench";
 import { CodeBlock } from "@/components/ui/code";
 import { SourcePreview } from "@/components/xray/source-preview";
 import { DataTable, Pager, TabPanel, Tabs } from "@/components/ui/data";
-import { Field, Input, Select } from "@/components/ui/form";
+import { Input, Select } from "@/components/ui/form";
 import { PageHeader } from "@/components/ui/page";
-import { Badge, Button, ButtonLink, Hash, KeyValue, Notice, Panel, StatusBadge } from "@/components/ui/primitives";
+import { Badge, ButtonLink, Hash, KeyValue, Notice, Panel, StatusBadge } from "@/components/ui/primitives";
 import { EmptyState, LoadingBlock, QueryState } from "@/components/ui/states";
 import { ApiError, itemsOf } from "@/lib/api/client";
 import { repository } from "@/lib/api/endpoints";
@@ -41,7 +42,7 @@ export default function RepositoryPage() {
           <ButtonLink href={`/projects/${projectId}/xray?analysis=${current.id}`}><Network className="size-4" aria-hidden /> Open Project X-Ray</ButtonLink>
         </> : undefined}
       />
-      <ImportPanel projectId={projectId} />
+      <AcquisitionWorkbench key={projectId} projectId={projectId} />
       <Panel title="Import history" bodyClassName="p-0">
         <QueryState query={imports} isEmpty={(d) => itemsOf(d).length === 0} empty={<EmptyState title="No imports yet" description="Import a public GitHub repository or upload a zip archive." />} compact>
           {(d) => (
@@ -74,36 +75,6 @@ export default function RepositoryPage() {
   );
 }
 
-function ImportPanel({ projectId }: { projectId: string }) {
-  const client = useQueryClient();
-  const [url, setUrl] = useState("");
-  const [ref, setRef] = useState("");
-  const [file, setFile] = useState<File | null>(null);
-  const done = () => void client.invalidateQueries({ queryKey: ["imports", projectId] });
-  const github = useMutation({ mutationFn: () => repository.importGithub(projectId, { repository_url: url.trim(), ref: ref.trim() || null }), onSuccess: done });
-  const archive = useMutation({ mutationFn: () => repository.importArchive(projectId, file as File), onSuccess: done });
-  const error = (github.error ?? archive.error) as ApiError | null;
-  return (
-    <Panel title="Import a repository" description="Public GitHub repositories (exact commit) or a zip archive. Private repositories need a credentials vault, which is not configured.">
-      <div className="grid gap-4 md:grid-cols-2">
-        <form className="space-y-2" onSubmit={(e) => { e.preventDefault(); github.mutate(); }}>
-          <Field label="Public GitHub repository URL">{(p) => <Input {...p} type="url" placeholder="https://github.com/owner/repo" value={url} onChange={(e) => setUrl(e.target.value)} />}</Field>
-          <Field label="Branch, tag or commit (optional)">{(p) => <Input {...p} value={ref} onChange={(e) => setRef(e.target.value)} />}</Field>
-          <Button type="submit" variant="primary" disabled={!url.trim() || github.isPending}><GitBranch className="size-3.5" aria-hidden /> Import from GitHub</Button>
-        </form>
-        <form className="space-y-2" onSubmit={(e) => { e.preventDefault(); if (file) archive.mutate(); }}>
-          <Field label="Zip archive" hint="Uploaded through the server; size and safety limits are enforced by the API.">
-            {(p) => <input {...p} type="file" accept=".zip,application/zip" onChange={(e) => setFile(e.target.files?.[0] ?? null)} className="block w-full text-xs text-muted file:mr-3 file:rounded-md file:border file:border-border file:bg-surface-2 file:px-3 file:py-1.5 file:text-fg" />}
-          </Field>
-          <Button type="submit" disabled={!file || archive.isPending}><Upload className="size-3.5" aria-hidden /> Upload archive</Button>
-        </form>
-      </div>
-      {(github.isSuccess || archive.isSuccess) && <p role="status" className="mt-3 text-xs text-success">Import started. Progress appears in the history below.</p>}
-      {error && <Notice tone="danger" className="mt-3" title="The import was not started">{error.detail}</Notice>}
-    </Panel>
-  );
-}
-
 function AnalysisView({ projectId, analysis }: { projectId: string; analysis: Analysis }) {
   const [tab, setTab] = useState("overview");
   const snapshot = useQuery({ queryKey: ["snapshot", projectId, analysis.snapshot_id], queryFn: ({ signal }) => repository.snapshot(projectId, analysis.snapshot_id, signal) });
@@ -130,9 +101,9 @@ function AnalysisView({ projectId, analysis }: { projectId: string; analysis: An
               <div className="space-y-4">
                 <KeyValue columns={3} items={[
                   ["Source", s.repository_url ?? humanize(s.source_type)],
-                  ["Commit", s.commit_sha ? <Hash key="c" value={s.commit_sha} label="commit" /> : "— (archive upload)"],
+                  ["Commit", s.commit_sha ? <Hash key="c" value={s.commit_sha} label="commit" /> : "Not applicable to this source"],
                   ["Ref", s.ref ?? "—"],
-                  ["Files analysed", s.file_count],
+                  ["Files inventoried", s.file_count],
                   ["Size", formatBytes(s.total_bytes)],
                   ["Manifest", <Hash key="m" value={s.manifest_sha256} label="manifest hash" />],
                   ["Graph", stats.graph ? `${stats.graph.nodes} nodes · ${stats.graph.edges} edges` : "—"],

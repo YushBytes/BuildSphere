@@ -66,6 +66,7 @@ function base(): Record<string, Route> {
     [`GET ${v1}/agent-executions`]: fx("agent_executions"),
     [`GET ${v1}/intelligence`]: fx("intelligence_overview"),
     [`GET ${v1}/repository/analyses`]: fx("repo_analyses"),
+    [`GET ${v1}/repository/acquisition/capabilities`]: fx("acquisition_capabilities"),
     [`GET ${v1}/copilot/turns`]: [],
     [`GET ${v1}/decisions`]: {items:[],total:0,limit:20,offset:0},
   };

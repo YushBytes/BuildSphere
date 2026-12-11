@@ -3,7 +3,7 @@ import type { WorkspaceEntry } from "@/lib/api/workspace";
 import styles from "./workspace.module.css";
 
 /** Source containment from a bounded real file inventory, not inferred dependencies. */
-export function SourcePreview({entry,compact=false}:{entry:WorkspaceEntry;compact?:boolean}) {
+export function SourcePreview({entry,compact=false}:{entry:Pick<WorkspaceEntry,"preview"|"source">&{project:Pick<WorkspaceEntry["project"],"id"|"name">};compact?:boolean}) {
   const groups=new Map<string,number>();
   for(const file of entry.preview) {
     const name=file.path.includes("/")?file.path.split("/")[0]??"root":"root";

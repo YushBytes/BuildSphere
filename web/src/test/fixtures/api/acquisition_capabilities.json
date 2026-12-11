@@ -1,0 +1,31 @@
+{
+  "analyzer_version": "pi-2.1",
+  "execution": false,
+  "languages": {
+    "html": "static markup observations",
+    "javascript": "Tree-sitter JS/JSX; conservative resolution",
+    "python": "standard-library AST; supported constructs",
+    "sql": "heuristic DDL",
+    "typescript": "Tree-sitter TS/TSX; conservative resolution"
+  },
+  "limits": {
+    "api_document_bytes": 524288,
+    "archive_bytes": 10485760,
+    "file_bytes": 524288,
+    "files": 5000,
+    "public_metadata_bytes": 524288,
+    "snapshot_bytes": 52428800,
+    "uncompressed_bytes": 104857600
+  },
+  "model_required": false,
+  "other_languages": "Detected and inventoried; no unsupported deep-analysis claim",
+  "private_repository_access": "project-scoped managed repository secret; external credential verification outstanding",
+  "public_metadata_policy": "HTTPS443, public DNS pinned to connection, no redirects, query strings, cookies, scripts or external references",
+  "source_types": [
+    "github",
+    "archive",
+    "selected_folder",
+    "website",
+    "api_specification"
+  ]
+}
