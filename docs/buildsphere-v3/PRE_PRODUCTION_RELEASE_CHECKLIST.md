@@ -1,0 +1,30 @@
+# V3 pre-production authentication and release gate
+
+Product-owner decision recorded 11 December 2026: Phase 3 is conditionally accepted for local development progression. External provider configuration is deferred until pre-production deployment and release readiness. These requirements remain mandatory and unverified. Do not configure providers during the current local-development stage.
+
+Use this checklist during the pre-production deployment/release-readiness stage, carry it into Phase 15 release readiness and Phase 17 final validation, and close it before any pre-production, production or externally accessible shared deployment. A later phase number or a green CI run does not waive the gate. Local isolated development/testing may continue under [Phase 3's conditional acceptance](phases/phase-03/DEVELOPMENT_ACCEPTANCE.md). Phase 4 still requires its separate implementation prompt.
+
+The service owner/release reviewer must record the deployed commit, environment, verification date, sanitized evidence and reviewer for every item before checking it. No completion is recorded here.
+
+| ID | Deferred mandatory requirement | Acceptance evidence required | Status |
+|---|---|---|---|
+| V3-REL-AUTH-01 | Real Auth0 tenant/application and production OIDC configuration | Correct region/privacy/retention review, actual discovery issuer/client, minimal scopes, exact callbacks/logout destinations, HTTPS, secrets held server-side; successful real-provider account/session lifecycle | DEFERRED — MANDATORY / UNVERIFIED |
+| V3-REL-AUTH-02 | GitHub OAuth connection | Own production OAuth app, correct upstream callback, minimal identity/email scopes, genuine new/returning user and denied-consent verification; repository access remains separately authorized | DEFERRED — MANDATORY / UNVERIFIED |
+| V3-REL-AUTH-03 | Google OAuth connection | Production consent/client configuration, exact upstream callback, minimal scopes, genuine new/returning user and error-path verification | DEFERRED — MANDATORY / UNVERIFIED |
+| V3-REL-AUTH-04 | Passwordless email | Real verified sender/domain and production delivery configuration; receive OTP, test invalid/expired/reused codes and account enumeration controls without logging secrets | DEFERRED — MANDATORY / UNVERIFIED |
+| V3-REL-AUTH-05 | Recovery | Real configured issuer recovery/re-entry process and delivery; applicable single-use/expiry/replay protections, generic errors, lost-access procedure and audited safe identity linking | DEFERRED — MANDATORY / UNVERIFIED |
+| V3-REL-AUTH-06 | External authentication abuse protection | Configure and exercise issuer protections for brute force, credential stuffing where applicable, registration/OTP/recovery abuse and delivery throttling; preserve and verify backend database rate limits/fail-closed behavior | DEFERRED — MANDATORY / UNVERIFIED |
+
+## Required release verification
+
+- [ ] Complete all six requirements above with actual external-provider evidence using the preserved [Auth0 setup guide](phases/phase-03/AUTH0_SETUP.md).
+- [ ] Backend production uses AUTH_MODE=oidc, ALLOW_DEV_IDENTITY_HEADER=false and existing safe production settings; web uses BUILDSPHERE_AUTH_MODE=oidc, BUILDSPHERE_ALLOW_DEV_IDENTITY=false, HTTPS and the exact BUILDSPHERE_PUBLIC_ORIGIN.
+- [ ] Prove production startup rejects unsafe development identity combinations and cannot silently fall back. No test issuer or authorization helper is exposed.
+- [ ] Verify registration, returning-user sign-in, verified email requirements, profile onboarding, private workspace ownership and session restoration with real configured methods.
+- [ ] Verify state, nonce, PKCE, issuer/signature/audience, callback replay, unsafe redirect rejection, expiry, revocation and logout behavior against the actual configuration.
+- [ ] Verify Secure/httpOnly/SameSite cookies, CSRF, cross-user/workspace isolation, denied role escalation and independently protected source/AI APIs.
+- [ ] Re-run relevant automated, real-browser, accessibility and exact-release-commit CI checks; store sanitized results. Signed-fixture tests alone do not close external requirements.
+- [ ] Update Phase 3 external acceptance criteria 8, 9, 17, 23 and 24 only after their own evidence passes. Keep failures/blockers explicit.
+- [ ] Obtain explicit product-owner/service-owner approval for deployment/release. Local-development conditional approval does not satisfy this item.
+
+This authentication supplement does not replace the broader [pre-deployment checklist](../final-completion/PRE_DEPLOYMENT_CHECKLIST.md), [security requirements](SECURITY_REQUIREMENTS.md), [frontend quality standard](FRONTEND_QUALITY_STANDARD.md) or future release-readiness gates. Keep secrets and real personal credentials out of published evidence.

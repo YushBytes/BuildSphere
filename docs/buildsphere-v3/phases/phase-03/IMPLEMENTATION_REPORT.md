@@ -1,6 +1,6 @@
 # Phase 3 implementation report
 
-11 December 2026. Phase 2 approval is recorded at 607576b8a4ef6168bc8cbdbd3d378fa02243a8cd. Phase 3 is implemented for review with external identity configuration blocked. Phase 4 has not started. Product-owner approval has not been granted for Phase 3.
+11 December 2026. Phase 2 approval is recorded at 607576b8a4ef6168bc8cbdbd3d378fa02243a8cd. Phase 3 is conditionally accepted by the product owner for local development progression only. External identity verification is deferred and mandatory before pre-production/release. Phase 4 has not started and awaits its separate prompt; production approval has not been granted.
 
 ## A. Executive summary
 
@@ -52,4 +52,4 @@ No external provider is registered. Owner must configure Auth0, upstream OAuth a
 
 ## M. Readiness decision
 
-BLOCKED BY VERIFIED TECHNICAL OR CONFIGURATION ISSUE: real external identity and mail configuration is missing. Feasible product code and local verification are available for owner review. Neither full external-auth completion nor owner approval is claimed.
+CONDITIONALLY ACCEPTED FOR LOCAL DEVELOPMENT PROGRESSION ONLY, by explicit product-owner decision on 11 December 2026. External identity, mail, recovery and abuse-protection verification remain outstanding mandatory release requirements. This supersedes the earlier development-blocked disposition without converting unverified criteria to PASS. Follow [conditional acceptance](DEVELOPMENT_ACCEPTANCE.md) and the [release checklist](../../PRE_PRODUCTION_RELEASE_CHECKLIST.md). Do not configure providers now. Await the separate Phase 4 implementation prompt.

@@ -2,7 +2,7 @@
 
 Approved product-owner input, consolidated on 2026-12-10 (Asia/Kolkata). Product identity: **AI Project Understanding & Validation Platform**. “You built it. Now truly understand it.” “Understand what you built. Validate what you ship.”
 
-This document preserves all 16 supplied parts verbatim below. Requirements are approved; lists explicitly called candidate/proposed technologies, colors, typography and architectures remain proposals requiring suitability, licensing, resource and phase approval. Approval of the product does not establish implementation. Only Phase 0 is authorized. Legacy implementation and verified behavior are recorded separately in [the audit](phases/phase-00/REPOSITORY_AUDIT.md).
+This document preserves all 16 supplied parts verbatim below. Requirements are approved; lists explicitly called candidate/proposed technologies, colors, typography and architectures remain proposals requiring suitability, licensing, resource and phase approval. Approval of the product does not establish implementation. The original Phase 0-only authorization is historical; current authorization is recorded in the owner-decision supplement below. Legacy implementation and verified behavior are recorded separately in [the audit](phases/phase-00/REPOSITORY_AUDIT.md).
 
 Authoritative controls: [free-first policy](FREE_FIRST_POLICY.md), [security](SECURITY_REQUIREMENTS.md), [roadmap and phase approval](IMPLEMENTATION_ROADMAP.md). The [traceability matrix](phases/phase-00/REQUIREMENTS_TRACEABILITY_MATRIX.md) assigns stable IDs to each bullet, numbered item and substantive paragraph. Never remove a requirement because it is difficult. Change requirements only through an explicit product-owner decision recorded in [design decisions](DESIGN_DECISIONS.md).
 
@@ -15,6 +15,12 @@ Create a permanent master specification containing the following requirements.
 Treat these as approved product requirements, not optional brainstorming suggestions.
 
 Distinguish approved requirements from proposed technical implementations that still require verification.
+
+## Current phase authorization — 11 December 2026
+
+**Phase 3: CONDITIONALLY ACCEPTED FOR LOCAL DEVELOPMENT PROGRESSION ONLY. External authentication verification remains outstanding. Phase 4 awaits a separate implementation prompt.**
+
+See [owner decision](phases/phase-03/DEVELOPMENT_ACCEPTANCE.md) and the [mandatory pre-production release checklist](PRE_PRODUCTION_RELEASE_CHECKLIST.md). Auth0, GitHub OAuth, Google OAuth, passwordless email, recovery and external abuse protection are deferred to that gate and remain unverified. Preserve production OIDC/security requirements and the [Auth0 guide](phases/phase-03/AUTH0_SETUP.md). Do not configure external providers now. Earlier phase-status records below are historical.
 
 ## Part 1 — Landing page, login and registration
 

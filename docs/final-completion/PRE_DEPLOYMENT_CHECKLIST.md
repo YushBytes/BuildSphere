@@ -1,5 +1,7 @@
 # Pre-deployment checklist
 
+BuildSphere V3 additionally requires the [mandatory external authentication release checklist](../buildsphere-v3/PRE_PRODUCTION_RELEASE_CHECKLIST.md). Phase 3 conditional local-development acceptance does not authorize pre-production or production deployment.
+
 **Do not deploy until every applicable critical item is checked by the service owner.** This checklist prepares a future deployment; it records no deployment as completed.
 
 ## Accounts and secrets

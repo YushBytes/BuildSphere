@@ -1,5 +1,11 @@
 # Known issues, missing evidence and limitations
 
+## Current phase authorization — 11 December 2026
+
+**Phase 3: CONDITIONALLY ACCEPTED FOR LOCAL DEVELOPMENT PROGRESSION ONLY. External authentication verification remains outstanding. Phase 4 awaits a separate implementation prompt.**
+
+See [owner decision](phases/phase-03/DEVELOPMENT_ACCEPTANCE.md) and the [mandatory pre-production release checklist](PRE_PRODUCTION_RELEASE_CHECKLIST.md). Auth0, GitHub OAuth, Google OAuth, passwordless email, recovery and external abuse protection are deferred to that gate and remain unverified. Preserve production OIDC/security requirements and the [Auth0 guide](phases/phase-03/AUTH0_SETUP.md). Do not configure external providers now. Earlier phase-status records below are historical.
+
 Confirmed existing gaps: private import 501; no live deployment provider; Gemini-only real factory selection; JS/TS/SQL heuristic analysis; organization/workspace UX inconsistent with V3; missing voice and microphone blocked by current permissions header; general browser/API labs and authenticated private preview not implemented. Existing soft archive does not establish full deletion/retention semantics. Scripted Bench has two task-quality failures despite reproducible harness success.
 
 Environmental limits: Docker engine unavailable, no isolated local PostgreSQL setup, limited free disk/RAM/VRAM, bundled Playwright browser absent, restricted-shell process/network permissions, missing dependencies in `.venv` and absent pip-audit. Pinned `.venv312` is available read-only. See current baseline for exact local failures and alternate browser outcomes; do not convert environmental failures into passes.

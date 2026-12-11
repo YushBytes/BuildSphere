@@ -1,5 +1,11 @@
 # Approved implementation roadmap and permanent phase gate
 
+## Current phase authorization — 11 December 2026
+
+**Phase 3: CONDITIONALLY ACCEPTED FOR LOCAL DEVELOPMENT PROGRESSION ONLY. External authentication verification remains outstanding. Phase 4 awaits a separate implementation prompt.**
+
+See [owner decision](phases/phase-03/DEVELOPMENT_ACCEPTANCE.md) and the [mandatory pre-production release checklist](PRE_PRODUCTION_RELEASE_CHECKLIST.md). Auth0, GitHub OAuth, Google OAuth, passwordless email, recovery and external abuse protection are deferred to that gate and remain unverified. Preserve production OIDC/security requirements and the [Auth0 guide](phases/phase-03/AUTH0_SETUP.md). Do not configure external providers now. Earlier phase-status records below are historical.
+
 Document the following roadmap permanently.
 
 ## Milestone 1 — Foundation
@@ -12,9 +18,9 @@ Phase 2: Visual Design System and 3D Graphics Engine.
 
 ## Milestone 2 — Product Entry Experience
 
-Phase 3: Landing Page, Login and Registration.
+Phase 3: Landing Page, Login and Registration. **Conditionally accepted for local development progression only**; external authentication verification is deferred to the mandatory release gate.
 
-Phase 4: Homepage and Project Management.
+Phase 4: Homepage and Project Management. **Not started; await the separate Phase 4 implementation prompt.**
 
 Phase 5: Project Import and Intelligent Analysis.
 
@@ -42,17 +48,17 @@ Phase 13: AI Project Insights and Cross-Feature Inference.
 
 Phase 14: Project Evolution and Revalidation.
 
-Phase 15: Release Readiness and Improvement Lifecycle.
+Phase 15: Release Readiness and Improvement Lifecycle. Close the deferred mandatory [external authentication release gate](PRE_PRODUCTION_RELEASE_CHECKLIST.md) at pre-production readiness before deployment.
 
 Phase 16: Complete Product Refinement and Optimization.
 
-Phase 17: Final Engineering Validation and Documentation.
+Phase 17: Final Engineering Validation and Documentation. Reverify the external authentication release evidence against the release configuration and exact commit; conditional local-development approval is insufficient for release.
 
 The roadmap may be adjusted only through documented technical justification and product-owner approval.
 
 Do not silently remove approved capabilities.
 
-Only Phase 0 is currently authorized.
+At the original roadmap baseline, only Phase 0 was authorized. See the current phase authorization above for subsequent owner decisions.
 
 ## Mandatory review workflow
 
@@ -89,4 +95,4 @@ On 11 December 2026 the product owner approved Phase 2 at commit 607576b8a4ef616
 
 ## Phase 3 implementation and configuration gate
 
-See [Phase 3 implementation report](phases/phase-03/IMPLEMENTATION_REPORT.md), [acceptance](phases/phase-03/ACCEPTANCE.md), [Auth0 setup](phases/phase-03/AUTH0_SETUP.md) and [runtime evidence](phases/phase-03/SCREENSHOT_INDEX.md). Auth0 is selected, existing OIDC/session/tenant architecture retained. Local signed-provider and real application journeys pass; external GitHub/Google/passwordless email configuration and owner approval remain blocked. Exact published SHA/CI is reported separately after delivery verification. Phase 4 has not started. Apply the permanent [frontend standard](FRONTEND_QUALITY_STANDARD.md) and an acceptance checklist to every future user-facing phase.
+See [Phase 3 implementation report](phases/phase-03/IMPLEMENTATION_REPORT.md), [acceptance](phases/phase-03/ACCEPTANCE.md), [Auth0 setup](phases/phase-03/AUTH0_SETUP.md) and [runtime evidence](phases/phase-03/SCREENSHOT_INDEX.md). Auth0 is selected, existing OIDC/session/tenant architecture retained. Local signed-provider and real application journeys pass. The owner has conditionally accepted local development progression; external GitHub/Google/passwordless email verification is deferred and mandatory before release. Full production authentication approval remains outstanding. Exact published SHA/CI is reported separately after delivery verification. Phase 4 has not started. Apply the permanent [frontend standard](FRONTEND_QUALITY_STANDARD.md) and an acceptance checklist to every future user-facing phase.

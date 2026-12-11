@@ -16,3 +16,8 @@ External GitHub/Google credentials, a configured OIDC broker and passwordless ma
 
 
 The owner subsequently authorized provider selection. [Auth0 Universal Login is selected](PROVIDER_SELECTION.md), with [owner setup instructions](AUTH0_SETUP.md). Self-hosted alternatives remain documented migration options.
+
+
+## Owner-approved timing
+
+External provider setup/verification is deferred until pre-production deployment and release readiness under [conditional development acceptance](DEVELOPMENT_ACCEPTANCE.md). The architecture, production requirements and [Auth0 guide](AUTH0_SETUP.md) are preserved. Existing explicitly enabled local development identity and isolated signed OIDC tests remain available without credentials. External criteria remain unverified; do not configure providers now.

@@ -1,5 +1,11 @@
 # Next-session handoff
 
+## Current phase authorization — 11 December 2026
+
+**Phase 3: CONDITIONALLY ACCEPTED FOR LOCAL DEVELOPMENT PROGRESSION ONLY. External authentication verification remains outstanding. Phase 4 awaits a separate implementation prompt.**
+
+See [owner decision](phases/phase-03/DEVELOPMENT_ACCEPTANCE.md) and the [mandatory pre-production release checklist](PRE_PRODUCTION_RELEASE_CHECKLIST.md). Auth0, GitHub OAuth, Google OAuth, passwordless email, recovery and external abuse protection are deferred to that gate and remain unverified. Preserve production OIDC/security requirements and the [Auth0 guide](phases/phase-03/AUTH0_SETUP.md). Do not configure external providers now. Earlier phase-status records below are historical.
+
 Read [master specification](MASTER_PRODUCT_SPECIFICATION.md), [roadmap/phase gates](IMPLEMENTATION_ROADMAP.md), [completion report](phases/phase-00/COMPLETION_REPORT.md), [baseline](phases/phase-00/BASELINE_TEST_REPORT.md), [traceability](phases/phase-00/REQUIREMENTS_TRACEABILITY_MATRIX.md), [decisions](DESIGN_DECISIONS.md) and [Phase 1 prerequisites](phases/phase-00/PHASE_01_PREREQUISITES.md).
 
 Original branch V2 `efc68739f46addb65833e4997012ea4c6cd9aabc`; main `c66413a575650e04e872781b8c5165a35ada732a`; authorized V3 branch `feature/buildsphere-v3`. Check actual refs/status before new work. Original untracked `.taste-skill/`, `tests/test_parser.py`, `web/AGENTS.md` must remain preserved. Never collect/execute parser; preserve `.venv312` and web/AGENTS; no automatic stash, reset, cleanup, main/V2 push or merge. Current audit helpers/raw logs/databases are ignored under outputs/phase00-audit; only sanitized evidence belongs in docs.
@@ -62,4 +68,4 @@ On 11 December 2026 the product owner approved Phase 2 at commit 607576b8a4ef616
 
 ## Phase 3 implementation and configuration gate
 
-See [Phase 3 implementation report](phases/phase-03/IMPLEMENTATION_REPORT.md), [acceptance](phases/phase-03/ACCEPTANCE.md), [Auth0 setup](phases/phase-03/AUTH0_SETUP.md) and [runtime evidence](phases/phase-03/SCREENSHOT_INDEX.md). Auth0 is selected, existing OIDC/session/tenant architecture retained. Local signed-provider and real application journeys pass; external GitHub/Google/passwordless email configuration and owner approval remain blocked. Exact published SHA/CI is reported separately after delivery verification. Phase 4 has not started. Apply the permanent [frontend standard](FRONTEND_QUALITY_STANDARD.md) and an acceptance checklist to every future user-facing phase.
+See [Phase 3 implementation report](phases/phase-03/IMPLEMENTATION_REPORT.md), [acceptance](phases/phase-03/ACCEPTANCE.md), [Auth0 setup](phases/phase-03/AUTH0_SETUP.md) and [runtime evidence](phases/phase-03/SCREENSHOT_INDEX.md). Auth0 is selected, existing OIDC/session/tenant architecture retained. Local signed-provider and real application journeys pass. The owner has conditionally accepted local development progression; external GitHub/Google/passwordless email verification is deferred and mandatory before release. Full production authentication approval remains outstanding. Exact published SHA/CI is reported separately after delivery verification. Phase 4 has not started. Apply the permanent [frontend standard](FRONTEND_QUALITY_STANDARD.md) and an acceptance checklist to every future user-facing phase.
