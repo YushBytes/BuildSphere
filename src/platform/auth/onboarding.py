@@ -20,7 +20,10 @@ def complete_onboarding(db: Session, *, user: User, name: str) -> dict:
         return {"ready": True, "organization_id": memberships[0].organization_id}
     slug = f"personal-{user.id}"
     try:
-        org = organizations.create(db, name=f"{name}'s projects", slug=slug)
+        # The profile accepts 200 characters; its generated namespace must also
+        # fit Organization.name on PostgreSQL without truncating the profile.
+        namespace_name = f"{name}'s projects"[:200]
+        org = organizations.create(db, name=namespace_name, slug=slug)
         organizations.add_member(db, organization_id=org.id, user_id=user.id, role=MembershipRole.OWNER)
         audit.record(
             db,

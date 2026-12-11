@@ -21,7 +21,7 @@ Authenticated writes enforce Origin against the canonical browser origin. A reve
 
 ## Database migration
 
-No schema migration is introduced. Existing User, AuthIdentity, AuthLoginState, AuthSession, Organization and membership records satisfy this phase. Onboarding creates its namespace and OWNER membership in one transaction. PostgreSQL serializes the user row; SQLite uniqueness and rollback protect competing creation. A conflict never joins an arbitrary namespace: both the reserved slug and this verified user's membership must exist. Repeated onboarding reuses current memberships.
+No schema migration is introduced. Existing User, AuthIdentity, AuthLoginState, AuthSession, Organization and membership records satisfy this phase. Onboarding creates its namespace and OWNER membership in one transaction. PostgreSQL serializes the user row; SQLite uniqueness and rollback protect competing creation. A conflict never joins an arbitrary namespace: both the reserved slug and this verified user's membership must exist. Repeated onboarding reuses current memberships. Generated namespace labels are bounded to the existing 200-character database column while retaining the full validated profile name.
 
 ## Environment and operations
 

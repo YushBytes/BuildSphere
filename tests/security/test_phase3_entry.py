@@ -10,11 +10,14 @@ from src.platform.models import MembershipRole, Organization, OrganizationMember
 from tests.security.conftest import API_KEY, bearer, login
 
 
-def test_verified_registration_onboards_once_without_manual_namespace(client, db, idp):
+@pytest.mark.parametrize("name", ["Ada", "A" * 200])
+def test_verified_registration_onboards_once_without_manual_namespace(client, db, idp, name):
     token = login(client, idp).json()["session_token"]
     headers = bearer(token)
-    first = client.post("/auth/onboarding", headers=headers, json={"name": "Ada"})
+    first = client.post("/auth/onboarding", headers=headers, json={"name": name})
     assert first.status_code == 200
+    assert client.get("/platform/users/me", headers=headers).json()["name"] == name
+    assert len(db.execute(select(Organization)).scalar_one().name) <= 200
     second = client.post("/auth/onboarding", headers=headers, json={"name": "Ada Updated"})
     assert second.status_code == 200 and second.json() == first.json()
     assert db.scalar(select(func.count()).select_from(Organization)) == 1
