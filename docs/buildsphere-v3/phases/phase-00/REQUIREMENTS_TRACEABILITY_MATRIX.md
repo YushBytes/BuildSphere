@@ -587,3 +587,19 @@ See [owner authorization, root cause, repeated browser checks and four reviewed 
 | BS3-PH2-006 | Phase 2 Observatory | Provide quality controls and a WebGL alternative | Approved Phase 2 brief | 2 | Three profiles, text list and retry | Scope and verification in report | Engineering and owner review | Phase 1 shared context | Phase 2 test report | Actual version-bound evidence | [Phase 2 evidence](../phase-02/QUALITY_PROFILES.md) |
 | BS3-PH2-007 | Phase 2 Observatory | Measure real browser performance | Approved Phase 2 brief | 2 | Sampled software/WebGL tests with observed limits | Scope and verification in report | Engineering and owner review | Phase 1 shared context | Phase 2 test report | Actual version-bound evidence | [Phase 2 evidence](../phase-02/GRAPHICS_PERFORMANCE_REPORT.md) |
 | BS3-PH2-008 | Phase 2 Observatory | Verify mobile, keyboard, reduced motion and reliability | Approved Phase 2 brief | 2 | Browser evidence and owner acceptance gate | Scope and verification in report | Engineering and owner review | Phase 1 shared context | Phase 2 test report | Actual version-bound evidence | [Phase 2 evidence](../phase-02/ACCESSIBILITY_REPORT.md) |
+
+
+## Phase 3 public entry and authentication
+
+| ID | Requirement | Implementation / evidence | Status |
+|---|---|---|---|
+| BS3-PH3-001 | Truthful public landing | [Phase 3 report](../phase-03/IMPLEMENTATION_REPORT.md) and [acceptance](../phase-03/ACCEPTANCE.md) | Scoped engineering evidence; external identity / delivery gates explicit |
+| BS3-PH3-002 | Source-driven public demonstration | [Phase 3 report](../phase-03/IMPLEMENTATION_REPORT.md) and [acceptance](../phase-03/ACCEPTANCE.md) | Scoped engineering evidence; external identity / delivery gates explicit |
+| BS3-PH3-003 | Unified provider entry | [Phase 3 report](../phase-03/IMPLEMENTATION_REPORT.md) and [acceptance](../phase-03/ACCEPTANCE.md) | Scoped engineering evidence; external identity / delivery gates explicit |
+| BS3-PH3-004 | Secure onboarding namespace | [Phase 3 report](../phase-03/IMPLEMENTATION_REPORT.md) and [acceptance](../phase-03/ACCEPTANCE.md) | Scoped engineering evidence; external identity / delivery gates explicit |
+| BS3-PH3-005 | Session and origin boundaries | [Phase 3 report](../phase-03/IMPLEMENTATION_REPORT.md) and [acceptance](../phase-03/ACCEPTANCE.md) | Scoped engineering evidence; external identity / delivery gates explicit |
+| BS3-PH3-006 | Tenant isolation | [Phase 3 report](../phase-03/IMPLEMENTATION_REPORT.md) and [acceptance](../phase-03/ACCEPTANCE.md) | Scoped engineering evidence; external identity / delivery gates explicit |
+| BS3-PH3-007 | Responsive and accessible entry | [Phase 3 report](../phase-03/IMPLEMENTATION_REPORT.md) and [acceptance](../phase-03/ACCEPTANCE.md) | Scoped engineering evidence; external identity / delivery gates explicit |
+| BS3-PH3-008 | Runtime visual verification | [Phase 3 report](../phase-03/IMPLEMENTATION_REPORT.md) and [acceptance](../phase-03/ACCEPTANCE.md) | Scoped engineering evidence; external identity / delivery gates explicit |
+| BS3-PH3-009 | External identity configuration | [Phase 3 report](../phase-03/IMPLEMENTATION_REPORT.md) and [acceptance](../phase-03/ACCEPTANCE.md) | Scoped engineering evidence; external identity / delivery gates explicit |
+| BS3-PH3-010 | Exact-commit delivery | [Phase 3 report](../phase-03/IMPLEMENTATION_REPORT.md) and [acceptance](../phase-03/ACCEPTANCE.md) | Scoped engineering evidence; external identity / delivery gates explicit |

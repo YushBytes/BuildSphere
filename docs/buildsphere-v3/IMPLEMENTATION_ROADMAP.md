@@ -80,3 +80,13 @@ The [Frontend Quality Standard](FRONTEND_QUALITY_STANDARD.md) applies to Phases 
 Before implementation: review approved concepts, study feature-relevant mandatory references, discover/read applicable installed skills, and justify dependencies/licenses/compatibility/performance. Before frontend completion: demonstrate actual backend/AI integration, local browser operation, important-screen screenshots, meaningful animations/interactions, desktop/responsive layouts, accessibility/reduced-motion alternatives, measured graphical performance and corrected defects. Final visual approval belongs to the owner. A build or automated test pass alone cannot close this gate. No library, graphic or frontend feature is implemented in Phase 0.
 
 The final correction review accepts selective migration/V2 as the foundation **in principle**, with final Phase 0 approval still pending. Its narrow authorization permits enabling the existing V3 CI trigger and completing policy/skill/hardware documentation only. Follow the standard's 13-step design workflow and feature-specific outcomes in future approved phases; no Phase 1 architecture, model adapter, rendering component or data migration is authorized by these corrections.
+
+
+## Phase 2 approval and Phase 3 authorization
+
+On 11 December 2026 the product owner approved Phase 2 at commit 607576b8a4ef6168bc8cbdbd3d378fa02243a8cd and explicitly authorized Phase 3. Earlier Phase 0-only authorization statements above are historical. Phase 3 follows the master specification's unified GitHub-first, Google and passwordless email entry requirements. Phase 4 remains gated. Phase 3 implementation and external provider configuration are tracked separately.
+
+
+## Phase 3 implementation and configuration gate
+
+See [Phase 3 implementation report](phases/phase-03/IMPLEMENTATION_REPORT.md), [acceptance](phases/phase-03/ACCEPTANCE.md), [Auth0 setup](phases/phase-03/AUTH0_SETUP.md) and [runtime evidence](phases/phase-03/SCREENSHOT_INDEX.md). Auth0 is selected, existing OIDC/session/tenant architecture retained. Local signed-provider and real application journeys pass; external GitHub/Google/passwordless email configuration and owner approval remain blocked. Exact published SHA/CI is reported separately after delivery verification. Phase 4 has not started. Apply the permanent [frontend standard](FRONTEND_QUALITY_STANDARD.md) and an acceptance checklist to every future user-facing phase.

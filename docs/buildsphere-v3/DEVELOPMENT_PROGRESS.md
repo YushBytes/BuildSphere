@@ -71,3 +71,13 @@ Replaced model restatement of narrow literal facts with server-confirmed source 
 ## Phase 2 Observatory
 
 Phase 2 implements the Observatory on Understand Source with real source graph integration. Review status and remaining evidence gates are in the [Phase 2 completion report](phases/phase-02/COMPLETION_REPORT.md).
+
+
+## Phase 2 approval and Phase 3 authorization
+
+On 11 December 2026 the product owner approved Phase 2 at commit 607576b8a4ef6168bc8cbdbd3d378fa02243a8cd and explicitly authorized Phase 3. Earlier Phase 0-only authorization statements above are historical. Phase 3 follows the master specification's unified GitHub-first, Google and passwordless email entry requirements. Phase 4 remains gated. Phase 3 implementation and external provider configuration are tracked separately.
+
+
+## Phase 3 implementation and configuration gate
+
+See [Phase 3 implementation report](phases/phase-03/IMPLEMENTATION_REPORT.md), [acceptance](phases/phase-03/ACCEPTANCE.md), [Auth0 setup](phases/phase-03/AUTH0_SETUP.md) and [runtime evidence](phases/phase-03/SCREENSHOT_INDEX.md). Auth0 is selected, existing OIDC/session/tenant architecture retained. Local signed-provider and real application journeys pass; external GitHub/Google/passwordless email configuration and owner approval remain blocked. Exact published SHA/CI is reported separately after delivery verification. Phase 4 has not started. Apply the permanent [frontend standard](FRONTEND_QUALITY_STANDARD.md) and an acceptance checklist to every future user-facing phase.

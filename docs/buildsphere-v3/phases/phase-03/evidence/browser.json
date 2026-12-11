@@ -1,0 +1,150 @@
+{
+  "browser": "158.0.4370.61",
+  "errors": [],
+  "shots": [
+    "landing-full",
+    "landing-hero",
+    "capabilities",
+    "how-it-works",
+    "security",
+    "final-call-to-action",
+    "footer",
+    "public-demonstration",
+    "protected-route",
+    "url-validation",
+    "registration",
+    "authentication-error",
+    "onboarding",
+    "onboarding-1920",
+    "onboarding-1440",
+    "onboarding-1366",
+    "onboarding-1024",
+    "onboarding-768",
+    "onboarding-390",
+    "authenticated-entry",
+    "sign-in",
+    "verified-observatory",
+    "verified-local-qwen",
+    "landing-1920",
+    "registration-1920",
+    "sign-in-1920",
+    "landing-1440",
+    "registration-1440",
+    "sign-in-1440",
+    "landing-1366",
+    "registration-1366",
+    "sign-in-1366",
+    "landing-1024",
+    "registration-1024",
+    "sign-in-1024",
+    "landing-768",
+    "registration-768",
+    "sign-in-768",
+    "landing-390",
+    "registration-390",
+    "sign-in-390",
+    "mobile-navigation",
+    "reduced-motion",
+    "graphics-fallback"
+  ],
+  "viewports": [
+    {
+      "width": 1920,
+      "height": 1080,
+      "overflow": false
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "overflow": false
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "overflow": false
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "overflow": false
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "overflow": false
+    }
+  ],
+  "provider": "isolated RS256 signed OIDC test provider; external social and mail providers unverified",
+  "landingMs": 554,
+  "heroReadyMs": 1248,
+  "loading": {
+    "cls": 0.00010398582175925927,
+    "lcp": 1728,
+    "longTasks": 3,
+    "jsEncodedBytes": 442125
+  },
+  "landingAxe": [],
+  "protectedRoute": {
+    "status": 307,
+    "location": "/sign-in"
+  },
+  "anonymousPrivate": 401,
+  "verifiedSession": {
+    "mode": "oidc",
+    "development": false,
+    "productionOverride": false,
+    "userId": "abda0f40-124f-4a61-9406-6561228b434d",
+    "apiConfigured": true,
+    "reason": null
+  },
+  "cookieAttributes": {
+    "httpOnly": true,
+    "secure": true,
+    "sameSite": "Lax"
+  },
+  "onboardingViewports": [
+    {
+      "width": 1920,
+      "height": 1080,
+      "overflow": false
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "overflow": false
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "overflow": false
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "overflow": false
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "overflow": false
+    }
+  ],
+  "sessionRestored": true,
+  "crossAccount": 403,
+  "forgedOnboarding": 422,
+  "csrf": 403,
+  "afterLogout": 401,
+  "localQwen": true,
+  "mobileAxe": [],
+  "reducedMotion": true
+}
