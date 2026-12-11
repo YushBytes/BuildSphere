@@ -164,6 +164,18 @@ def test_signatures_do_not_publish_detected_credentials_or_constant_values():
     assert "[redacted]" in python["symbols"][0]["signature"]
 
 
+def test_public_document_metadata_redacts_detected_credentials_without_changing_source_identity():
+    token = "ghp_" + "a" * 36
+    specification = analyzers.analyze_file("api/openapi.yaml", "yaml", SPEC.replace("Sample", token))
+    markup = analyzers.analyze_file(
+        "public.html", "html", f'<title>{token}</title><meta name="generator" content="{token}">'
+    )
+    assert token not in json.dumps(specification) and token not in json.dumps(markup)
+    assert specification["api_specification"]["title"] == "[redacted]"
+    assert markup["public_observations"]["title"] == "[redacted]"
+    assert specification["path"] == "api/openapi.yaml" and markup["path"] == "public.html"
+
+
 def test_openapi_schema_summaries_do_not_copy_examples_defaults_or_expand_references():
     document = {
         "openapi": "3.1.0",

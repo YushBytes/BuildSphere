@@ -16,6 +16,8 @@ from yaml.tokens import (
     FlowSequenceStartToken,
 )
 
+from .display import safe_display
+
 MAX_DOCUMENT_BYTES = 512 * 1024
 METHODS = {"get", "post", "put", "patch", "delete", "options", "head", "trace"}
 
@@ -223,4 +225,6 @@ def analyze(path: str, text: str, out: dict[str, Any]) -> dict[str, Any]:
             "Server implementation unavailable",
         ],
     }
+    out["routes"] = safe_display(out["routes"])
+    out["api_specification"] = safe_display(out["api_specification"])
     return out

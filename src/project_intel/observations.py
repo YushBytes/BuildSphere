@@ -3,6 +3,8 @@
 from html.parser import HTMLParser
 from typing import Any
 
+from .display import safe_display
+
 
 class _Markup(HTMLParser):
     def __init__(self):
@@ -53,4 +55,5 @@ def analyze(text: str, out: dict[str, Any]) -> dict[str, Any]:
             ],
         },
     )
+    out["public_observations"] = safe_display(out["public_observations"])
     return out
