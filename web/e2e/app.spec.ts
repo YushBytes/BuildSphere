@@ -49,6 +49,9 @@ function base(): Record<string, Route> {
   return {
     "GET platform/organizations": fx("platform_organizations"),
     "GET platform/users/me": fx("platform_me"),
+    [`GET platform/organizations/${org()}/workspace`]: {...fx("workspace_portfolio"),items:fx("workspace_portfolio").items.map((entry:Record<string,unknown>)=>({...entry,project:project()}))},
+    [`GET platform/projects/${P}/workspace`]: {...fx("workspace_project"),project:project()},
+    [`POST platform/projects/${P}/visit`]: {recorded:true},
     [`GET platform/organizations/${org()}/projects`]: [project()],
     [`GET platform/projects/${P}`]: project(),
     [`GET platform/organizations/${org()}/audit-logs`]: fx("organization_audit_logs"),
@@ -78,7 +81,7 @@ async function openNav(page: Page) {
 }
 
 async function capture(page: Page, name: string) {
-  const directory = join(__dirname, "..", "..", "docs", "frontend-rebuild", "screenshots");
+  const directory = process.env.BUILDSPHERE_SCREENSHOT_ROOT ?? join(__dirname, "..", "..", "docs", "frontend-rebuild", "screenshots");
   mkdirSync(directory, { recursive: true });
   await page.screenshot({ path: join(directory, `${name}-${test.info().project.name}.png`), fullPage: true });
 }
@@ -92,12 +95,12 @@ test("dashboard, projects and project creation", async ({ page }) => {
   const created = { ...project(), id: "22222222-2222-4333-8444-555555555555", name: "New Service" };
   const posted = await api(page, { ...base(), [`POST platform/organizations/${org()}/projects`]: created, [`GET platform/projects/${created.id}`]: created });
   await page.goto("/");
-  await expect(page.getByRole("heading", { name: "What would you like to build or understand today?" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Your projects, in focus." })).toBeVisible();
   await page.getByRole("button", {name: "Hide guide",exact:true}).click();
   await page.reload();
   await expect(page.getByRole("button", {name: "Resume project guide",exact:true})).toBeVisible();
   await expectAccessible(page);
-  const homeCaptureDir = join(__dirname, "..", "..", "docs", "buildsphere-v2", "screenshots");
+  const homeCaptureDir = process.env.BUILDSPHERE_SCREENSHOT_ROOT ?? join(__dirname, "..", "..", "docs", "buildsphere-v2", "screenshots");
   mkdirSync(homeCaptureDir, {recursive:true});
   await page.screenshot({path:join(homeCaptureDir,`home-${test.info().project.name}.png`),fullPage:true});
   await page.getByRole("link", { name: "Open operational dashboard" }).click();
@@ -107,8 +110,8 @@ test("dashboard, projects and project creation", async ({ page }) => {
   await capture(page, "dashboard");
   await openNav(page);
   await page.getByRole("link", { name: "Projects", exact: true }).first().click();
-  await expect(page.getByRole("heading", { name: "Projects" })).toBeVisible();
-  await expect(page.getByRole("link", { name: "Gym Booking" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Projects", level: 1 })).toBeVisible();
+  await expect(page.getByRole("article").getByRole("link", {name:/Gym Booking/}).filter({has:page.getByRole("heading",{name:"Gym Booking",exact:true})})).toBeVisible();
   await page.getByRole("link", { name: "New project" }).first().click();
   await page.getByLabel(/^Name/).fill("New Service");
   await page.getByRole("button", { name: "Create project" }).click();
@@ -123,7 +126,7 @@ test("light theme and Professional navigation remain accessible", async ({page})
   });
   await api(page,base());
   await page.goto("/");
-  await expect(page.getByRole("heading",{name:"What would you like to build or understand today?"})).toBeVisible();
+  await expect(page.getByRole("heading",{name:"Your projects, in focus."})).toBeVisible();
   await expect(page.locator("html")).toHaveAttribute("data-theme","light");
   await openNav(page);
   await expect(page.getByRole("combobox",{name:"Experience",exact:true})).toHaveValue("professional");
@@ -137,7 +140,7 @@ test("first-time development onboarding continues to a project goal",async ({pag
   await page.getByRole("textbox",{name:"Name",exact:true}).fill("New Engineer");
   await page.getByRole("textbox",{name:"Email",exact:true}).fill("new@example.com");
   await page.getByRole("button",{name:"Create and continue",exact:true}).click();
-  await expect(page.getByRole("heading",{name:"What would you like to build or understand today?",exact:true})).toBeVisible();
+  await expect(page.getByRole("heading",{name:"Your projects, in focus.",exact:true})).toBeVisible();
   await page.getByRole("radio",{name:"Understand existing code",exact:true}).check();
   await expect(page.getByRole("link",{name:"Explore your architecture",exact:true})).toBeVisible();
   expect(posted[0]?.body).toEqual({email:"new@example.com",name:"New Engineer"});
@@ -241,7 +244,7 @@ test("laptop and tablet layouts preserve readable workspace controls",async ({pa
   for(const [width,height,label] of [[1024,768,"laptop"],[768,1024,"tablet"]] as const) {
     await page.setViewportSize({width,height});
     await page.goto("/");
-    await expect(page.getByRole("heading",{name:"What would you like to build or understand today?",exact:true})).toBeVisible();
+    await expect(page.getByRole("heading",{name:"Your projects, in focus.",exact:true})).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth<=window.innerWidth+1)).toBe(true);
     await expectAccessible(page);
     await capture(page,`home-${label}`);
@@ -271,6 +274,7 @@ test("home keeps saved conversation behind a disclosure and submits suggested qu
   });
   await page.goto("/");
   if(isMobile){const target=await page.getByRole("button",{name:"Account menu",exact:true}).boundingBox();expect(target?.width).toBeGreaterThanOrEqual(44);expect(target?.height).toBeGreaterThanOrEqual(44);}
+  await page.getByRole("button",{name:"Project guide",exact:true}).click();
   await expect(page.getByText("Ask about this project",{exact:true})).toBeVisible();
   await expect(page.getByText("An earlier private question.",{exact:true})).not.toBeVisible();
   await page.getByRole("button",{name:"Where should I start reading the code?",exact:true}).click();
@@ -289,11 +293,13 @@ test("home evidence uses real analysis counts and handles an unanalysed project"
   let ready=true;
   await api(page,{...base(),[`GET ${v1}/repository/analyses`]:()=>({body:ready ? fx("repo_analyses") : {items:[]}})});
   await page.goto("/");
+  await page.getByText("Inspect project evidence",{exact:true}).click();
   const evidence=page.locator(".bs-evidence");
   await expect(evidence.getByText("88",{exact:true})).toBeVisible();
   await expect(evidence.getByRole("link",{name:"Open Project X-Ray",exact:true})).toHaveAttribute("href",new RegExp(fx("repo_analyses").items[0].id));
   ready=false;
   await page.reload();
+  await page.getByText("Inspect project evidence",{exact:true}).click();
   await expect(evidence.getByRole("link",{name:"Import your source",exact:true})).toHaveAttribute("href",`/projects/${P}/repository`);
   await expect(evidence.getByText("88",{exact:true})).not.toBeVisible();
   await expectAccessible(page);
@@ -307,8 +313,10 @@ test("personal Copilot memory can be excluded and cleared with confirmation",asy
     [`DELETE ${v1}/copilot/turns`]:() => {turns=[];return {status:204,body:""};},
   });
   await page.goto("/");
+  await page.getByRole("button",{name:"Project guide",exact:true}).click();
   await page.getByRole("checkbox",{name:"Include recent conversation",exact:true}).uncheck();
   await page.reload();
+  await page.getByRole("button",{name:"Project guide",exact:true}).click();
   await expect(page.getByRole("checkbox",{name:"Include recent conversation",exact:true})).not.toBeChecked();
   await page.getByText(/^Conversation history/).click();
   await expect(page.getByText("A private project question.",{exact:true})).toBeVisible();
@@ -340,6 +348,7 @@ test("private Copilot stream reconnects to the current checked response",async (
     },
   });
   await page.goto("/");
+  await page.getByRole("button",{name:"Project guide",exact:true}).click();
   await expect(page.getByText(first,{exact:true})).toBeVisible();
   await expect(page.getByText(final,{exact:true})).toBeVisible({timeout:10000});
   expect(connections).toBeGreaterThanOrEqual(2);
@@ -356,6 +365,7 @@ test("Copilot contextual review action waits for explicit scope confirmation",as
     [`POST ${v1}/review-runs`]:run,
   });
   await page.goto("/");
+  await page.getByRole("button",{name:"Project guide",exact:true}).click();
   await page.getByText(/^Conversation history/).click();
   await page.getByRole("button",{name:"Review this analysis",exact:true}).click();
   const confirmation=page.getByRole("dialog",{name:"Start an evidence review?",exact:true});
@@ -423,7 +433,7 @@ test("engineering decisions persist shared history and preserve superseded revis
   await expect(journal.getByText("Superseded",{exact:true})).toBeVisible();
   await expect(journal.getByText("Use bounded workers",{exact:true})).toBeVisible();
   await expect(journal.getByText("Use two bounded workers",{exact:true})).toBeVisible();
-  expect(posted).toHaveLength(2);
+  expect(posted.filter(request=>request.path===`${v1}/decisions`)).toHaveLength(2);
   await expectAccessible(page);
 });
 
@@ -581,7 +591,7 @@ test("Project X-Ray renders the real graph and its accessible table", async ({ p
   await page.getByRole("tab", { name: "3D Code City" }).click();
   const city = page.getByRole("region", { name: "3D code city" });
   await expect(city).toBeVisible();
-  const screenshotDir = join(__dirname, "..", "..", "docs", "buildsphere-v2", "screenshots");
+  const screenshotDir = process.env.BUILDSPHERE_SCREENSHOT_ROOT ?? join(__dirname, "..", "..", "docs", "buildsphere-v2", "screenshots");
   mkdirSync(screenshotDir, { recursive: true });
   await city.screenshot({ path: join(screenshotDir, `code-city-${test.info().project.name}.png`) });
   const building = city.getByRole("button", { name: "README.md", exact: true });
@@ -662,7 +672,7 @@ test("learning progress survives reload for the selected repository version", as
   await page.reload();
   await expect(page.getByRole("button",{name:"Mark unread",exact:true})).toBeVisible();
   await expectAccessible(page);
-  const learningCaptureDir = join(__dirname, "..", "..", "docs", "buildsphere-v2", "screenshots");
+  const learningCaptureDir = process.env.BUILDSPHERE_SCREENSHOT_ROOT ?? join(__dirname, "..", "..", "docs", "buildsphere-v2", "screenshots");
   mkdirSync(learningCaptureDir, {recursive:true});
   await page.screenshot({path:join(learningCaptureDir,`learning-${test.info().project.name}.png`),fullPage:true});
   await expect(page.getByRole("link",{name:"Explore dependencies",exact:true})).toHaveAttribute("href", /analysis=/);

@@ -3,8 +3,8 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { ArrowDownRight, GitBranch, ScanLine } from "lucide-react";
 import Link from "next/link";
-import { useParams } from "next/navigation";
-import { useMemo, useRef, useState } from "react";
+import { useParams, useRouter, useSearchParams } from "next/navigation";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Observatory } from "@/components/observatory/observatory";
 import { Button } from "@/components/ui/primitives";
 import { itemsOf } from "@/lib/api/client";
@@ -12,12 +12,16 @@ import { repository } from "@/lib/api/endpoints";
 import { type Context, type Entity, type Evidence, type Job, sharedIntelligence as api } from "@/lib/api/shared-intelligence";
 import { sceneFromGraph } from "@/lib/observatory/scene";
 import styles from "./understand.module.css";
+import { workspaceApi } from "@/lib/api/workspace";
 
 const active = (job: Job | undefined) => job && ["pending", "running", "cancelling"].includes(job.status);
 
 export default function UnderstandPage() {
   const { projectId } = useParams<{ projectId: string }>();
-  const [versionChoice, setVersion] = useState("");
+  const search = useSearchParams();
+  const router = useRouter();
+  const versionChoice = search.get("version") ?? "";
+  const [visitWarning,setVisitWarning] = useState("");
   const snapshots = useQuery({
     queryKey: ["shared-versions", projectId],
     queryFn: ({ signal }) => repository.snapshots(projectId, signal),
@@ -25,6 +29,12 @@ export default function UnderstandPage() {
   const versions = itemsOf(snapshots.data);
   const version = versions.find(v => v.id === versionChoice) ?? versions[0];
   const versionId = version?.id ?? "";
+  useEffect(() => {
+    if (versionId && !versionChoice) router.replace(`/projects/${projectId}/understand?version=${versionId}`, {scroll:false});
+  }, [versionId, versionChoice, projectId, router]);
+  useEffect(() => {
+    if(versionId) void workspaceApi.visit(projectId,"understand",versionId,new Date().toISOString()).catch(()=>{});
+  },[versionId,projectId]);
   const context = useQuery({
     queryKey: ["shared-context", projectId, versionId],
     queryFn: ({ signal }) => api.context(projectId, versionId, signal),
@@ -41,16 +51,24 @@ export default function UnderstandPage() {
         </div>
         {version && <label className={styles.version}>
           <GitBranch size={17} aria-hidden /> Source version
-          <select value={version.id} onChange={event => setVersion(event.target.value)}>
+          <select value={version.id} onChange={async event => {
+            const next=event.target.value;
+            setVisitWarning("");
+            try {await workspaceApi.visit(projectId,"understand",next,new Date().toISOString());}
+            catch {setVisitWarning("This source version could not be remembered. Its direct link remains available.");}
+            router.replace(`/projects/${projectId}/understand?version=${next}`, {scroll:false});
+          }}>
             {versions.map(v => <option value={v.id} key={v.id}>
               {v.ref ? `${v.ref} · ` : "Archive · "}{(v.commit_sha ?? v.manifest_sha256).slice(0, 12)}
             </option>)}
           </select>
         </label>}
       </header>
+      {visitWarning&&<p role="status">{visitWarning}</p>}
       {(snapshots.isPending || context.isFetching && !detail) && <p role="status">Loading project source…</p>}
       {(snapshots.isError || context.isError) && <p role="alert">Could not load the authorized project context.</p>}
       {snapshots.isSuccess && !version && <p>Import source from the repository screen to start exploring.</p>}
+      {versionChoice && versions.length > 0 && !versions.some(v => v.id === versionChoice) && <p role="status">The requested version is unavailable in this project. Showing the latest available source.</p>}
       {detail && (!detail.capabilities.semantic_graph || !detail.version.analysis_id) &&
         <p role="status">Source analysis is {detail.version.analysis_status}. A completed analysis is required.</p>}
       {detail?.capabilities.semantic_graph && detail.version.analysis_id &&

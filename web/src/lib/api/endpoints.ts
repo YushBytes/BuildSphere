@@ -28,7 +28,7 @@ export const platform = {
   createOrganization: (body: { name: string }) => request<T.Organization>("platform/organizations", { method: "POST", body }),
   members: (orgId: string, signal?: AbortSignal) => request<T.Member[]>(`platform/organizations/${orgId}/members`, { signal }),
   projects: (orgId: string, includeArchived = false, signal?: AbortSignal) =>
-    request<T.Project[]>(`platform/organizations/${orgId}/projects${query({ include_archived: includeArchived })}`, { signal }),
+    request<T.Project[]>(`platform/organizations/${orgId}/projects${query({ include_archived: includeArchived, limit: 100 })}`, { signal }),
   createProject: (orgId: string, body: { name: string; description?: string | null }) =>
     request<T.Project>(`platform/organizations/${orgId}/projects`, { method: "POST", body }),
   project: (projectId: string, signal?: AbortSignal) => request<T.Project>(`platform/projects/${projectId}`, { signal }),

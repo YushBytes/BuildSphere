@@ -5,7 +5,7 @@ import { ChevronRight, ChevronsLeft, ChevronsRight, Command, Hexagon, Menu, Moon
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import { useParams, usePathname, useRouter, useSearchParams } from "next/navigation";
-import { type ReactNode, useEffect, useState } from "react";
+import { type ReactNode, useEffect, useRef, useState } from "react";
 
 import { IDENTITY_INVALID_EVENT, useRole, useSession, useTheme, useWorkspace } from "@/components/providers";
 import { Button } from "@/components/ui/primitives";
@@ -19,6 +19,7 @@ import { cn } from "@/lib/utils";
 import { CommandMenu } from "./command-menu";
 import { GLOBAL_NAV, type NavItem, PROJECT_NAV, SECTION_LABELS } from "./nav";
 import { useProjectContext } from "./project-context";
+import { VisitTracker } from "@/components/workspace/visit-tracker";
 const Copilot=dynamic(() => import("@/components/copilot").then(module => module.Copilot),{ssr:false,loading:() => <LoadingBlock label="Loading Copilot"/>});
 
 export function AppShell({ children }: { children: ReactNode }) {
@@ -43,14 +44,15 @@ export function AppShell({ children }: { children: ReactNode }) {
   if (!loading && pathname === "/" && !session?.userId) return <>{children}</>;
   if (loading || !session?.userId) {
     return (
-      <div className="mx-auto max-w-md p-10">
-        <LoadingBlock rows={3} label="Checking identity" />
+      <div className="min-h-screen w-full bg-bg">
+        <div className="mx-auto max-w-md p-10"><LoadingBlock rows={3} label="Checking identity" /></div>
       </div>
     );
   }
   return (
     <div className="bs-app flex min-h-screen flex-col bg-bg">
       <DevIdentityBanner />
+      <VisitTracker />
       <div className="flex flex-1">
         <Sidebar
           collapsed={collapsed}
@@ -127,9 +129,32 @@ function NavLink({ item, href, active, collapsed, disabled }: { item: NavItem; h
 
 function Sidebar({ collapsed, mobileOpen, onCloseMobile, onToggle }: { collapsed: boolean; mobileOpen: boolean; onCloseMobile: () => void; onToggle: () => void }) {
   const pathname = usePathname();
+  const router = useRouter();
+  const navigationRef=useRef<HTMLElement>(null);
+  const {current,memberships,setCurrent}=useWorkspace();
+  useEffect(()=>{
+    if(!mobileOpen)return;
+    const media=window.matchMedia("(min-width:768px)");
+    if(media.matches)return;
+    const previous=document.activeElement as HTMLElement|null;
+    const overflow=document.body.style.overflow;
+    document.body.style.overflow="hidden";
+    const focusable=()=>Array.from(navigationRef.current?.querySelectorAll<HTMLElement>('a[href],button:not([disabled]),select,input,[tabindex="0"]')??[]).filter(node=>node.getClientRects().length>0);
+    focusable()[0]?.focus();
+    const onKey=(event:KeyboardEvent)=>{
+      if(event.key==="Escape"){event.preventDefault();onCloseMobile();return;}
+      if(event.key!=="Tab")return;
+      const targets=focusable(),first=targets[0],last=targets.at(-1);
+      if(event.shiftKey&&document.activeElement===first){event.preventDefault();last?.focus();}
+      else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first?.focus();}
+    };
+    const onResize=()=>{if(media.matches)onCloseMobile();};
+    document.addEventListener("keydown",onKey);media.addEventListener("change",onResize);
+    return()=>{document.body.style.overflow=overflow;document.removeEventListener("keydown",onKey);media.removeEventListener("change",onResize);previous?.focus();};
+  },[mobileOpen,onCloseMobile]);
   const [mode, setMode] = usePreference("bs.experience");
   const professional = mode === "professional";
-  const primaryTools = ["intelligence", "repository", "xray", "code", "learn", "quality", "recovery", "workflows"];
+  const primaryTools = ["understand", "intelligence", "repository", "xray", "code", "learn", "quality", "recovery", "workflows"];
   const tools = professional ? PROJECT_NAV : PROJECT_NAV.filter(item => primaryTools.includes(item.projectPath ?? "") || pathname.split("/")[3] === item.projectPath);
   const projectId = useProjectContext();
   const project = useQuery({ queryKey: ["project", projectId], queryFn: ({ signal }) => platform.project(projectId as string, signal), enabled: Boolean(projectId) });
@@ -137,6 +162,9 @@ function Sidebar({ collapsed, mobileOpen, onCloseMobile, onToggle }: { collapsed
     <>
       {mobileOpen && <div className="fixed inset-0 z-30 bg-black/60 md:hidden" onClick={onCloseMobile} aria-hidden />}
       <aside
+        ref={navigationRef}
+        role={mobileOpen?"dialog":undefined}
+        aria-modal={mobileOpen||undefined}
         id="primary-navigation"
         data-shell="sidebar"
         aria-label="Primary"
@@ -152,11 +180,12 @@ function Sidebar({ collapsed, mobileOpen, onCloseMobile, onToggle }: { collapsed
             <span className="block text-[16px] font-semibold tracking-[-0.04em] text-fg">BuildSphere</span>
             <span className="block text-[11px] font-normal tracking-normal text-subtle">Engineering workspace</span>
           </span>
-          <button type="button" className="ml-auto rounded p-1 text-muted hover:text-fg md:hidden" onClick={onCloseMobile} aria-label="Close navigation">
+          <button type="button" className="ml-auto inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded p-1 text-muted hover:text-fg md:hidden" onClick={onCloseMobile} aria-label="Close navigation">
             <X className="size-4" aria-hidden />
           </button>
         </div>
         <nav className="flex-1 space-y-5 overflow-y-auto px-3 py-5" aria-label="Main navigation">
+          {memberships.length>0&&<label className="block text-xs text-muted md:hidden">Workspace<select aria-label="Mobile workspace" className="mt-2 min-h-[44px] w-full rounded border border-border bg-surface-2 p-2 text-fg" value={current?.organization.id??""} onChange={event=>{setCurrent(event.target.value);onCloseMobile();router.push("/");}}>{memberships.map(m=><option key={m.organization.id} value={m.organization.id}>{m.organization.name}</option>)}</select></label>}
           <label className="block text-xs text-muted">
             <span className={collapsed ? "sr-only" : "mb-1 block"}>Experience</span>
             <select className="w-full rounded-lg border border-border bg-surface-2 p-2 text-fg" value={professional ? "professional" : "guided"} onChange={e => setMode(e.target.value)}>
@@ -235,7 +264,8 @@ function Breadcrumbs() {
 
 function Topbar({ onOpenMenu, navigationOpen }: { onOpenMenu: () => void; navigationOpen:boolean }) {
   const { projectId } = useParams<{projectId?: string}>();
-  const page = usePathname().split("/")[3] || "overview";
+  const pathname = usePathname();
+  const page = pathname.split("/")[3] || "overview";
   const params = useSearchParams();
   const analysisId = page === "xray" ? params.get("analysis") ?? undefined : undefined;
   const nodeId = analysisId ? params.get("node") ?? undefined : undefined;
@@ -246,7 +276,7 @@ function Topbar({ onOpenMenu, navigationOpen }: { onOpenMenu: () => void; naviga
   const selectedProject = useProjectContext();
   const router = useRouter();
   return (
-    <header className="sticky top-0 z-20 flex h-[60px] items-center gap-3 border-b border-border bg-bg/95 px-3 backdrop-blur-xl md:px-7 lg:px-9">
+    <header className={cn("z-20 flex h-[60px] items-center gap-3 border-b border-border bg-bg/95 px-3 backdrop-blur-xl md:px-7 lg:px-9",pathname === "/" || pathname === "/projects" ? "relative" : "sticky top-0")}>
       <button type="button" className="flex size-10 min-h-[44px] min-w-[44px] items-center justify-center rounded-lg text-muted hover:bg-surface-2 hover:text-fg md:hidden" onClick={onOpenMenu} aria-label="Open navigation" aria-expanded={navigationOpen} aria-controls="primary-navigation">
         <Menu className="size-5" aria-hidden />
       </button>
@@ -265,7 +295,7 @@ function Topbar({ onOpenMenu, navigationOpen }: { onOpenMenu: () => void; naviga
               aria-label="Select workspace"
               className="h-9 max-w-[180px] rounded-lg border border-border bg-surface px-2.5 text-xs text-fg hover:border-border-strong"
               value={current?.organization.id ?? ""}
-              onChange={(e) => setCurrent(e.target.value)}
+              onChange={(e) => {setCurrent(e.target.value);router.push("/");}}
             >
               {memberships.map((m) => (
                 <option key={m.organization.id} value={m.organization.id}>{m.organization.name}</option>

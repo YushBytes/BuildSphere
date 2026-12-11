@@ -40,11 +40,22 @@ describe("projects", () => {
   it("lists projects and filters them by search", async () => {
     const projects = fixture<Record<string, unknown>[]>("platform_projects");
     projects.push({ ...projects[0], id: "other", name: "Payments Service", slug: "payments", description: "Billing" });
-    mockApi({ ...baseRoutes(), [`GET platform/organizations/${orgId()}/projects`]: projects });
+    const original=fixture<{items:Record<string,unknown>[]}>("workspace_portfolio");
+    mockApi({ ...baseRoutes(), [`GET platform/organizations/${orgId()}/workspace`]:()=>({
+      ...original,
+      items:projects.filter(p=>!navigation.search.get("q")||String(p.name).toLowerCase().includes(navigation.search.get("q")!)).map(p=>({...original.items[0],project:p})),
+      total:navigation.search.get("q")?1:2,
+    }) });
     const { default: ProjectsPage } = await import("@/app/(app)/projects/page");
-    renderPage(<ProjectsPage />);
+    const view=renderPage(<ProjectsPage />);
     expect(await screen.findByText("Payments Service")).toBeInTheDocument();
     await userEvent.type(screen.getByLabelText("Search projects"), "payments");
+    await userEvent.click(screen.getByRole("button",{name:/^Search$/}));
+    expect(navigation.replace).toHaveBeenCalledWith(expect.stringContaining("q=payments"),{scroll:false});
+    navigation.search=new URLSearchParams("q=payments");
+    const {Providers}=await import("@/components/providers");
+    view.rerender(<Providers><ProjectsPage/></Providers>);
+    expect(await screen.findByText("Payments Service")).toBeInTheDocument();
     await waitFor(() => expect(screen.queryByText(String(projects[0]?.name))).not.toBeInTheDocument());
     expect(screen.getByText("Payments Service")).toBeInTheDocument();
   });

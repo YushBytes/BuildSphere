@@ -99,6 +99,8 @@ export interface RequestOptions<T> {
   accept?: "json" | "text";
   headers?: Record<string, string>;
   retries?: number;
+  /** Small navigation metadata writes may finish after a document is left. */
+  keepalive?: boolean;
 }
 
 const RETRYABLE = new Set([502, 503, 504]);
@@ -133,7 +135,7 @@ async function once<T>(path: string, method: string, options: RequestOptions<T>)
   }
   let response: Response;
   try {
-    response = await fetch(`${API_BASE}/${path.replace(/^\//, "")}`, { method, headers, body, signal: controller.signal, credentials: "same-origin", cache: "no-store" });
+    response = await fetch(`${API_BASE}/${path.replace(/^\//, "")}`, { method, headers, body, signal: controller.signal, credentials: "same-origin", cache: "no-store", keepalive: options.keepalive });
   } catch {
     if (options.signal?.aborted) throw new ApiError(0, "cancelled", "The request was cancelled.");
     if (controller.signal.aborted) throw new ApiError(0, "timeout", "The request timed out.");

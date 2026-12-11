@@ -1,5 +1,7 @@
 "use client";
 
+import { ProjectEntry } from "@/components/workspace/project-entry";
+
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Archive, Pencil } from "lucide-react";
 import Link from "next/link";
@@ -74,6 +76,7 @@ export default function ProjectOverviewPage() {
               </form>
             </Panel>
           )}
+          <ProjectEntry projectId={projectId}/>
           <ProjectJourney projectId={projectId}/>
           <DecisionJournal key={projectId} projectId={projectId}/>
           <div className="grid gap-4 lg:grid-cols-3">

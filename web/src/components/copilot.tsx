@@ -23,12 +23,12 @@ function failureGuidance(code?:string|null) {
   return "This request failed. Inspect the background task for recorded details.";
 }
 
-export function Copilot({ projectId, page, analysisId, nodeId, suggestions = [] }: {
-  projectId: string; page: string; analysisId?: string; nodeId?: string; suggestions?: string[];
+export function Copilot({ projectId, page, analysisId, nodeId, suggestions = [], initialQuestion = "" }: {
+  projectId: string; page: string; analysisId?: string; nodeId?: string; suggestions?: string[]; initialQuestion?: string;
 }) {
   const { session } = useSession();
   const client = useQueryClient();
-  const [question, setQuestion] = useState("");
+  const [question, setQuestion] = useState(initialQuestion);
   const [requestId, setRequestId] = useState<string | null>(null);
   const [memory,setMemory]=usePreference(`bs.copilot-memory.${session?.userId}.${projectId}`);
   const [projectMemory,setProjectMemory]=useState(false);

@@ -1,0 +1,19 @@
+{
+  "analysis_id": null,
+  "analysis_state": "needs_source",
+  "preview": [],
+  "project": {
+    "created_at": "2026-12-11T06:19:43.251315",
+    "description": "A project used only for isolated frontend contract verification.",
+    "id": "c24913a1-a39f-445f-a91f-197b868b9a9a",
+    "is_archived": false,
+    "name": "Gym Booking",
+    "organization_id": "cd873dc0-34fe-46ac-a12f-b907ef88b000",
+    "slug": "test-project",
+    "status": "draft",
+    "updated_at": "2026-12-11T06:19:43.267096"
+  },
+  "recent": null,
+  "run": null,
+  "source": null
+}

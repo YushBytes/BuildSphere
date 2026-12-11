@@ -68,6 +68,7 @@ export function baseRoutes(): Record<string, Handler> {
   return {
     "GET platform/organizations": fixture("platform_organizations"),
     "GET platform/users/me": fixture("platform_me"),
+    [`GET platform/organizations/${fixture<{organization:{id:string}}[]>("platform_organizations")[0]?.organization.id}/workspace`]: fixture("workspace_portfolio"),
   };
 }
 
