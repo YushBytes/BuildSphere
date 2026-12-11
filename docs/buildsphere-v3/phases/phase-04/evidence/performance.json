@@ -1,0 +1,68 @@
+{
+  "scope": "Synthetic disposable performance fixtures; no real product projects or analysis claims",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "database": "sqlite",
+  "sqlite_version": "3.49.1",
+  "measurements": [
+    {
+      "projects": 0,
+      "page_limit": 12,
+      "service_query_counts": [
+        6,
+        6,
+        6
+      ],
+      "service_ms": [
+        68.57,
+        28.961,
+        31.251
+      ],
+      "response_bytes": 123
+    },
+    {
+      "projects": 12,
+      "page_limit": 12,
+      "service_query_counts": [
+        7,
+        7,
+        7
+      ],
+      "service_ms": [
+        44.273,
+        33.309,
+        24.799
+      ],
+      "response_bytes": 6864
+    },
+    {
+      "projects": 120,
+      "page_limit": 12,
+      "service_query_counts": [
+        7,
+        7,
+        7
+      ],
+      "service_ms": [
+        106.847,
+        24.533,
+        26.316
+      ],
+      "response_bytes": 6890
+    },
+    {
+      "projects": 1000,
+      "page_limit": 12,
+      "service_query_counts": [
+        7,
+        7,
+        7
+      ],
+      "service_ms": [
+        65.302,
+        49.376,
+        55.249
+      ],
+      "response_bytes": 7243
+    }
+  ]
+}

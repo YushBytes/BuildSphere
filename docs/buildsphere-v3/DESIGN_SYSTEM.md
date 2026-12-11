@@ -1,5 +1,9 @@
 # Approved graphical direction and proposed design system
 
+## Phase 4 implementation record — 11 December 2026
+
+The implemented workspace retains the approved Phase 2 teal/graphite foundation and source Observatory. Its source-derived SVG inventory, resume hierarchy, responsive library and native controls follow the [permanent frontend quality standard](FRONTEND_QUALITY_STANDARD.md). See [Phase 4 design research](phases/phase-04/DESIGN_AND_RESEARCH.md) and [quality checklist](phases/phase-04/FRONTEND_QUALITY_ACCEPTANCE.md). Product-owner Phase 4 visual approval remains outstanding. The original proposed palette below is historical; it is not an instruction to replace the approved implementation.
+
 Approved direction: transform actual software structures into visual environments, with CodeCharta software meaning, Lusion visual quality, Spline interaction and Linear-level clarity. High-fidelity lighting, depth, spatial structures, purposeful motion, animated data paths, camera transitions and evidence-linked interactions are required. Do not substitute generic administrative dashboards or arbitrary decorative architecture.
 
 Proposed identity (awaiting Phase 2 concept approval): dark cinematic/deep-space surfaces, electric violet AI accent, cyan/blue data paths, semantic success/warning/failure colors, Geist or Inter body typography, JetBrains Mono source typography, Lucide plus suitable original icons. No final color values, type scale or purchased assets are approved here. Preserve licenses and avoid copying proprietary assets.

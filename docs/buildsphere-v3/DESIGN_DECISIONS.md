@@ -1,6 +1,14 @@
 # Design decisions and approval ledger
 
-## Current phase authorization — 11 December 2026
+## Phase 4 authorization and implementation — 11 December 2026
+
+Phase 4 implementation and local verification evidence are prepared for product-owner review; final publication and exact-commit CI must be verified in the delivery handoff. Phase 4 is not owner-approved. Phase 3 remains conditionally accepted for local development only. Preserve the explicitly enabled development identity, isolated signed OIDC tests and all production authentication/security requirements. Do not configure deferred external identity providers, purchase services or enable billing. Phase 5 is not authorized.
+
+Review [implementation report](phases/phase-04/IMPLEMENTATION_REPORT.md), [acceptance](phases/phase-04/ACCEPTANCE.md) and [runtime screenshots/walkthrough](phases/phase-04/SCREENSHOT_INDEX.md).
+
+Implementation scope and the reconciliation of the master specification's additional homepage requirements are recorded in [Phase 4 architecture](phases/phase-04/ARCHITECTURE_AND_SCOPE.md). External identity remains mandatory and unverified under the [pre-production release gate](PRE_PRODUCTION_RELEASE_CHECKLIST.md). Earlier statements awaiting the Phase 4 prompt are historical.
+
+## Historical Phase 3 authorization — 11 December 2026
 
 **Phase 3: CONDITIONALLY ACCEPTED FOR LOCAL DEVELOPMENT PROGRESSION ONLY. External authentication verification remains outstanding. Phase 4 awaits a separate implementation prompt.**
 

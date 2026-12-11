@@ -2,7 +2,7 @@
 
 Product-owner decision recorded 11 December 2026: Phase 3 is conditionally accepted for local development progression. External provider configuration is deferred until pre-production deployment and release readiness. These requirements remain mandatory and unverified. Do not configure providers during the current local-development stage.
 
-Use this checklist during the pre-production deployment/release-readiness stage, carry it into Phase 15 release readiness and Phase 17 final validation, and close it before any pre-production, production or externally accessible shared deployment. A later phase number or a green CI run does not waive the gate. Local isolated development/testing may continue under [Phase 3's conditional acceptance](phases/phase-03/DEVELOPMENT_ACCEPTANCE.md). Phase 4 still requires its separate implementation prompt.
+Use this checklist during the pre-production deployment/release-readiness stage, carry it into Phase 15 release readiness and Phase 17 final validation, and close it before any pre-production, production or externally accessible shared deployment. A later phase number or a green CI run does not waive the gate. Local isolated development/testing may continue under [Phase 3's conditional acceptance](phases/phase-03/DEVELOPMENT_ACCEPTANCE.md). Phase 4 was separately authorized for local implementation; that authorization does not waive this release gate.
 
 The service owner/release reviewer must record the deployed commit, environment, verification date, sanitized evidence and reviewer for every item before checking it. No completion is recorded here.
 

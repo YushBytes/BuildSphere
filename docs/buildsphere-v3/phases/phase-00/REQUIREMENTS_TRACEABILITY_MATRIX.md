@@ -603,3 +603,24 @@ See [owner authorization, root cause, repeated browser checks and four reviewed 
 | BS3-PH3-008 | Runtime visual verification | [Phase 3 report](../phase-03/IMPLEMENTATION_REPORT.md) and [acceptance](../phase-03/ACCEPTANCE.md) | Scoped engineering evidence; external identity / delivery gates explicit |
 | BS3-PH3-009 | External identity configuration | [Owner decision](../phase-03/DEVELOPMENT_ACCEPTANCE.md) and [mandatory release gate](../../PRE_PRODUCTION_RELEASE_CHECKLIST.md) | DEFERRED / MANDATORY / UNVERIFIED; not a development-progression blocker, not waived |
 | BS3-PH3-010 | Exact-commit delivery | [Phase 3 report](../phase-03/IMPLEMENTATION_REPORT.md) and [acceptance](../phase-03/ACCEPTANCE.md) | Scoped engineering evidence; external identity / delivery gates explicit |
+
+## Phase 4 intelligent workspace and project management
+
+| ID | Requirement | Implementation / evidence | Status |
+|---|---|---|---|
+| BS3-PH4-001 | Premium source-aware homepage | [Design/runtime](../phase-04/SCREENSHOT_INDEX.md) | Engineering verified; owner approval outstanding |
+| BS3-PH4-002 | Authorized bounded project collection | [API and query bounds](../phase-04/API_AND_LIFECYCLE.md) | Locally verified |
+| BS3-PH4-003 | Metadata, search, sort and filters | [Acceptance5–9](../phase-04/ACCEPTANCE.md) | Locally verified |
+| BS3-PH4-004 | Persistent personal resume/version | [Visit/version contract](../phase-04/API_AND_LIFECYCLE.md) | Locally verified |
+| BS3-PH4-005 | Real lifecycle and resumable work | [Runtime lifecycle](../phase-04/SCREENSHOT_INDEX.md) | Locally verified; existing engine reused |
+| BS3-PH4-006 | Safe project management | [Archive/restore and retention](../phase-04/SECURITY_AND_OWNERSHIP.md) | Locally verified; permanent erasure not claimed |
+| BS3-PH4-007 | Consistent navigation and workspace entry | [Screenshots/tests](../phase-04/TEST_REPORT.md) | Locally verified |
+| BS3-PH4-008 | Real AI and model absence | [Actual Qwen evidence](../phase-04/SCREENSHOT_INDEX.md) | Locally verified |
+| BS3-PH4-009 | Tenant isolation and no role escalation | [Security report](../phase-04/SECURITY_AND_OWNERSHIP.md) | Signed OIDC and live403 verified |
+| BS3-PH4-010 | Responsive/accessibility/performance | [Measurements](../phase-04/PERFORMANCE_AND_ACCESSIBILITY.md) | Scoped local verification; owner approval outstanding |
+| BS3-PH4-011 | Universal deterministic input | [Master extrasX01–X02](../phase-04/ACCEPTANCE.md) | Classification verified; acquisition remains future scope |
+| BS3-PH4-012 | Optional objectives and context | [Master extrasX03–X05](../phase-04/ACCEPTANCE.md) | Existing guidance/version foundation reused |
+| BS3-PH4-013 | Authorized duplicate detection | [Master extraX06](../phase-04/ACCEPTANCE.md) | GitHub snapshot scope verified |
+| BS3-PH4-014 | Permanent data deletion | [Explicit limitation](../phase-04/REMAINING_LIMITATIONS.md) | BLOCKED; archive/recovery delivered per current prompt |
+| BS3-PH4-015 | Exact published-commit delivery | [Delivery gate](../phase-04/IMPLEMENTATION_REPORT.md) | Pending at documentation freeze; final receipt required |
+| BS3-PH4-016 | External authentication and owner approval | [Mandatory release gate](../../PRE_PRODUCTION_RELEASE_CHECKLIST.md) | Deferred mandatory/unverified; owner approval external |

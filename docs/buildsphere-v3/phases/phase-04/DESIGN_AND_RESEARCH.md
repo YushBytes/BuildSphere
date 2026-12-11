@@ -1,0 +1,20 @@
+# Design research and capabilities used
+
+The permanent [frontend quality standard](../../FRONTEND_QUALITY_STANDARD.md) applies. The approved Phase 2 teal/graphite palette, typography, source Observatory and Phase 3 identity boundary remain the starting point. The Phase 4 composition adds one prominent resume surface, a restrained source inventory and a searchable project library. Functional data drives every preview; unknown source remains visibly unknown. No proprietary design or asset was copied.
+
+| References studied for this feature | Contribution and decision |
+|---|---|
+| [Lusion](https://lusion.co), [Spline](https://spline.design), [Awwwards](https://www.awwwards.com) | Spatial hierarchy, visual restraint and transitions. Existing full Observatory remains the immersive destination; the collection does not create a WebGL renderer for every project. |
+| [CodeCharta](https://codecharta.com), its documentation and open-source project | Source-driven software maps and explicit metric meaning. SVG blocks represent actual sampled files grouped by directory, with sampling disclosed. No invented graph edges. |
+| [Linear](https://linear.app) project and filter patterns | Clear project identity, bounded collection navigation and explicit filters; no repetitive statistics panels. |
+| [React Bits](https://reactbits.dev), [Aceternity sidebar](https://ui.aceternity.com/components/sidebar), [Magic UI file tree](https://magicui.design/docs/components/file-tree) | Evaluated entrance, navigation and source-containment patterns. Existing React, CSS and SVG suffice; no component package installed. |
+| [Motion reduced motion](https://motion.dev), [GSAP matchMedia](https://gsap.com/docs/v3/GSAP/gsap.matchMedia/), [R3F scaling performance](https://r3f.docs.pmnd.rs/advanced/scaling-performance) | Reduced motion, conditional rendering and limited GPU work. Retain existing demand-driven Three.js in the full Observatory. |
+| [Three.js](https://threejs.org) and existing approved renderer | Existing dependency and cleanup architecture reviewed. The cleanup manual and raw GitHub mirror could not be fetched during this phase; their contents are not claimed as fresh research. No Three.js API or dependency change is introduced. |
+| 21st.dev catalog | Compared fernly-project-dashboard, create-workspace-modal and workspace-bento-grid thumbnails. None fit the established direction; no component code fetched or installed. |
+| Installed Next.js 16 documentation | cookies/proxy, client component and search parameter conventions for the existing architecture. |
+
+Installed instructions read and applied: frontend-design (intentional hierarchy), design-taste-frontend (composition and actual-browser finish review), frontend (state/data/component implementation guidance), playwright-cli (browser verification), imagegen (original concept exploration). Related installed capabilities available but not claimed as used include frontend-ui-engineering, ui-ux-pro-max, image-to-code, web-design-guidelines, built-in-browser, chrome-browser and computer-use. No dedicated Three.js/WebGL, animation, accessibility or performance skill is invented. Existing repository tests, browser tools and official references supplied those checks.
+
+The image-generation output in concepts/workspace-study.png is an original exploratory study, not a screenshot, approved design or verified product data. Its light/serif direction and misleading authenticated label were not adopted. Runtime evidence retains the conspicuous unverified development identity warning. No generated bitmap is needed in the product.
+
+No runtime dependency, paid service or external graphics asset was added. Existing pinned React/Next/Three.js compatibility and licensing remain unchanged. Native scoped CSS/SVG avoids overlapping animation/3D libraries and adds no new licensing or maintenance dependency. The landing-oriented recipes in design guidance were adapted to this authenticated software workspace; protected .taste-skill files were neither run nor changed. No unexecuted skill checker is claimed as passed.

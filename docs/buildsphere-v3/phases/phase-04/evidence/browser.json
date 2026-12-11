@@ -1,0 +1,185 @@
+{
+  "errors": [],
+  "shots": [
+    "empty-workspace",
+    "new-local-project",
+    "desktop-homepage",
+    "recently-opened",
+    "resume-source-version",
+    "project-overview",
+    "navigation-collapsed",
+    "navigation-expanded",
+    "universal-repository-input",
+    "contextual-guide-prefill",
+    "project-search",
+    "metadata-editing",
+    "archive-confirmation",
+    "archived-library",
+    "restore-confirmation",
+    "analysis-filter",
+    "sorted-results",
+    "no-results",
+    "paginated-library",
+    "failed-analysis",
+    "retry-confirmation",
+    "queued-analysis",
+    "running-analysis",
+    "observatory-from-home",
+    "real-local-qwen",
+    "model-unavailable-source",
+    "model-unavailable-workspace",
+    "backend-error",
+    "loading-workspace",
+    "access-denied",
+    "homepage-1920",
+    "homepage-1440",
+    "homepage-1366",
+    "homepage-1024",
+    "homepage-768",
+    "homepage-390",
+    "mobile-navigation",
+    "mobile-search",
+    "reduced-motion",
+    "graphics-fallback"
+  ],
+  "viewports": [
+    {
+      "width": 1920,
+      "height": 1080,
+      "overflow": false
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "overflow": false
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "overflow": false
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "overflow": false
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "overflow": false
+    }
+  ],
+  "profile": "Explicit unverified local development identity; real API, SQLite and worker; no external authentication configured",
+  "browser": "158.0.4370.61",
+  "newLocalUser": true,
+  "savedVersion": "5105e4f1-db6a-4dd2-bbc0-119d04e7969a",
+  "loading": {
+    "cls": 0.0028916484482167347,
+    "lcp": 220,
+    "longTasks": 0,
+    "shifts": [
+      {
+        "value": 0.0014982518325617282,
+        "sources": [
+          {
+            "tag": "DIV",
+            "classes": "ml-auto flex items-center gap-2",
+            "previous": {
+              "x": 1160.484375,
+              "y": 34,
+              "width": 248.015625,
+              "height": 35,
+              "top": 34,
+              "right": 1408.5,
+              "bottom": 69,
+              "left": 1160.484375
+            },
+            "current": {
+              "x": 975.984375,
+              "y": 34,
+              "width": 432.515625,
+              "height": 35,
+              "top": 34,
+              "right": 1408.5,
+              "bottom": 69,
+              "left": 975.984375
+            }
+          }
+        ]
+      },
+      {
+        "value": 0.0013933966156550067,
+        "sources": [
+          {
+            "tag": "DIV",
+            "classes": "ml-auto flex items-center gap-2",
+            "previous": {
+              "x": 975.984375,
+              "y": 34,
+              "width": 432.515625,
+              "height": 35,
+              "top": 34,
+              "right": 1408.5,
+              "bottom": 69,
+              "left": 975.984375
+            },
+            "current": {
+              "x": 844.484375,
+              "y": 34,
+              "width": 564.015625,
+              "height": 35,
+              "top": 34,
+              "right": 1408.5,
+              "bottom": 69,
+              "left": 844.484375
+            }
+          }
+        ]
+      }
+    ],
+    "jsEncodedBytes": 219479
+  },
+  "portfolioResponses": [
+    {
+      "ms": 93,
+      "bytes": 12602
+    },
+    {
+      "ms": 88,
+      "bytes": 12602
+    },
+    {
+      "ms": 76,
+      "bytes": 12602
+    },
+    {
+      "ms": 78,
+      "bytes": 12602
+    },
+    {
+      "ms": 64,
+      "bytes": 12602
+    }
+  ],
+  "homepageCanvases": 0,
+  "desktopAxe": [],
+  "universalInput": true,
+  "managementPersistence": true,
+  "retryExercised": true,
+  "lifecycle": "real pending -> running (test-only handler barrier) -> completed, and actual invalid archive failure/resume",
+  "realLocalQwen": true,
+  "modelDisabled": true,
+  "outageRecovered": true,
+  "crossProject": 403,
+  "crossWorkspace": 403,
+  "mobileEscapeFocus": true,
+  "mobileAxe": [],
+  "reducedMotion": true,
+  "graphicsFallback": true,
+  "ownedWorkerStopped": true
+}
