@@ -8,8 +8,8 @@ import type { Layout, Quality } from "@/lib/observatory/scene";
 import { mountObservatory, type ObservatoryRenderer, type SceneMetrics } from "./renderer";
 import styles from "./observatory.module.css";
 
-export default function ObservatoryCanvas({ layout, selected, quality, pick, hover, fault, measure }: {
-  layout: Layout; selected: string; quality: Quality;
+export default function ObservatoryCanvas({ layout, selected, quality, pick, hover, fault, measure, overviewOnResize = false }: {
+  layout: Layout; selected: string; quality: Quality; overviewOnResize?: boolean;
   pick(id: string): void; hover(id: string): void; fault(): void; measure(metrics: SceneMetrics): void;
 }) {
   const host = useRef<HTMLDivElement>(null);
@@ -37,6 +37,7 @@ export default function ObservatoryCanvas({ layout, selected, quality, pick, hov
     let current: ObservatoryRenderer;
     try {
       current = mountObservatory(container, captionLayer, quality, {
+        frameOverviewOnResize: overviewOnResize,
         pick: id => callbacks.current.pick(id), fault: () => callbacks.current.fault(),
         hover: id => callbacks.current.hover(id),
         measure: metrics => callbacks.current.measure(metrics),
@@ -50,7 +51,7 @@ export default function ObservatoryCanvas({ layout, selected, quality, pick, hov
       renderer.current = null;
       current.dispose();
     };
-  }, [quality]);
+  }, [quality, overviewOnResize]);
 
   useEffect(() => {
     const current = renderer.current;
@@ -59,10 +60,10 @@ export default function ObservatoryCanvas({ layout, selected, quality, pick, hov
       current.replace(layout, selection.current);
       geometry.current = { key: geometryKey, renderer: current };
     }
-  }, [layout, geometryKey, quality]);
+  }, [layout, geometryKey, quality, overviewOnResize]);
   useEffect(() => {
     renderer.current?.select(selected);
-  }, [selected, quality]);
+  }, [selected, quality, overviewOnResize]);
 
   return (
     <div className={styles.stage}>

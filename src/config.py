@@ -268,6 +268,10 @@ class Settings:
     oidc_clock_skew_seconds: int = 60
     # New verified identities become users only when enabled; never linked to an existing user by e-mail.
     oidc_auto_provision: bool = False
+    oidc_broker_parameter: str = ""
+    oidc_github_hint: str = ""
+    oidc_google_hint: str = ""
+    oidc_email_hint: str = ""
     auth_session_ttl_seconds: int = 8 * 3600
     auth_session_idle_seconds: int = 3600
     auth_login_state_ttl_seconds: int = 600
@@ -381,6 +385,10 @@ def get_settings() -> Settings:
         oidc_algorithms=_algorithms(os.getenv("OIDC_ALGORITHMS", "RS256,ES256,PS256")),
         oidc_clock_skew_seconds=min(300, _positive("OIDC_CLOCK_SKEW_SECONDS", 60)),
         oidc_auto_provision=_flag(os.getenv("OIDC_AUTO_PROVISION", "false")),
+        oidc_broker_parameter=os.getenv("OIDC_BROKER_PARAMETER", "").strip(),
+        oidc_github_hint=os.getenv("OIDC_GITHUB_HINT", "").strip(),
+        oidc_google_hint=os.getenv("OIDC_GOOGLE_HINT", "").strip(),
+        oidc_email_hint=os.getenv("OIDC_EMAIL_HINT", "").strip(),
         auth_session_ttl_seconds=min(7 * 86400, _positive("AUTH_SESSION_TTL_SECONDS", 8 * 3600)),
         auth_session_idle_seconds=min(86400, _positive("AUTH_SESSION_IDLE_SECONDS", 3600)),
         auth_login_state_ttl_seconds=min(1800, _positive("AUTH_LOGIN_STATE_TTL_SECONDS", 600)),

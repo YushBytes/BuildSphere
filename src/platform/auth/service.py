@@ -20,10 +20,12 @@ sessions, or by an administrator. Resolution updates the idle expiry at most onc
 
 import hashlib
 import logging
+import re
 import secrets
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 from functools import lru_cache
+from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 from sqlalchemy import select, update
 from sqlalchemy.orm import Session
@@ -93,12 +95,34 @@ def oidc_client(settings: Settings | None = None) -> OIDCClient:
 
 def _safe_return_to(value: str | None) -> str:
     # Only same-site absolute paths: prevents open redirects after login.
-    if not value or not value.startswith("/") or value.startswith("//") or "\\" in value or len(value) > _RETURN_TO_MAX:
+    if (
+        not value
+        or not value.startswith("/")
+        or value.startswith("//")
+        or "\\" in value
+        or len(value) > _RETURN_TO_MAX
+        or any(ord(char) < 32 for char in value)
+    ):
         return "/"
     return value
 
 
-def start_login(db: Session, *, binding: str, return_to: str | None = None) -> str:
+def provider_hints(settings: Settings) -> dict[str, str]:
+    parameter = settings.oidc_broker_parameter
+    if parameter not in {"kc_idp_hint", "connection"}:
+        return {}
+    return {
+        method: hint
+        for method, hint in (
+            ("github", settings.oidc_github_hint),
+            ("google", settings.oidc_google_hint),
+            ("email", settings.oidc_email_hint),
+        )
+        if hint and re.fullmatch(r"[A-Za-z0-9_.-]{1,100}", hint)
+    }
+
+
+def start_login(db: Session, *, binding: str, return_to: str | None = None, provider: str | None = None) -> str:
     settings = get_settings()
     if settings.auth_mode != "oidc":
         raise AuthError("oidc_not_enabled", 404)
@@ -109,6 +133,15 @@ def start_login(db: Session, *, binding: str, return_to: str | None = None) -> s
     except OIDCError as exc:
         logger.warning("OIDC login could not start: %s", exc.code)
         raise AuthError("identity_provider_unavailable", 503) from None
+    authorization_url = login.authorization_url
+    if provider:
+        hint = provider_hints(settings).get(provider)
+        if hint is None:
+            raise AuthError("identity_provider_unavailable", 503)
+        parts = urlsplit(authorization_url)
+        query = parse_qsl(parts.query, keep_blank_values=True)
+        query.append((settings.oidc_broker_parameter, hint))
+        authorization_url = urlunsplit(parts._replace(query=urlencode(query)))
     now = _now()
     db.add(
         AuthLoginState(
@@ -121,7 +154,7 @@ def start_login(db: Session, *, binding: str, return_to: str | None = None) -> s
         )
     )
     db.commit()
-    return login.authorization_url
+    return authorization_url
 
 
 @dataclass(frozen=True)

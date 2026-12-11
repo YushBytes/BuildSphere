@@ -1,6 +1,7 @@
 import { cookies } from "next/headers";
 import { type NextRequest, NextResponse } from "next/server";
 
+import { sameOrigin } from "@/lib/server/origin";
 import { authMode, resolveIdentity, upstreamIdentity } from "@/lib/server/identity";
 
 /**
@@ -54,6 +55,9 @@ async function forward(request: NextRequest, context: { params: Promise<{ path: 
     return problem(401, "identity_required", reason ?? "No identity is available.");
   }
 
+  if (mode === "oidc" && identityHeaders && !["GET", "HEAD"].includes(request.method) && !sameOrigin(request)) {
+    return problem(403, "origin_rejected", "Request origin rejected.");
+  }
   const headers = new Headers({ "X-API-Key": key });
   for (const [name, value] of Object.entries(identityHeaders ?? {})) headers.set(name, value);
   for (const name of FORWARD_REQUEST_HEADERS) {

@@ -1,6 +1,7 @@
 import { cookies } from "next/headers";
 import { type NextRequest, NextResponse } from "next/server";
 
+import { sameOrigin } from "@/lib/server/origin";
 import { apiCall, authCookie, authMode, DEV_USER_COOKIE, resolveIdentity, SESSION_COOKIE, validSessionToken, validUserId } from "@/lib/server/identity";
 
 /**
@@ -44,7 +45,8 @@ export async function POST(request: NextRequest) {
   return NextResponse.json(resolveIdentity(userId));
 }
 
-export async function DELETE() {
+export async function DELETE(request:Request) {
+  if(authMode().mode==="oidc"&&!sameOrigin(request)) return NextResponse.json({detail:"Request origin rejected."},{status:403});
   const jar = await cookies();
   jar.delete(DEV_USER_COOKIE);
   if (authMode().mode === "oidc") jar.delete(SESSION_COOKIE);

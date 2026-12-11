@@ -47,7 +47,7 @@ void main() {
 
 export function mountObservatory(
   host: HTMLElement, labels: HTMLElement, quality: Quality,
-  events: { pick(id: string): void; hover(id: string): void; fault(): void; measure(metrics: SceneMetrics): void },
+  events: { pick(id: string): void; hover(id: string): void; fault(): void; measure(metrics: SceneMetrics): void; frameOverviewOnResize?: boolean },
 ): ObservatoryRenderer {
   const renderer = new THREE.WebGLRenderer({ antialias: quality === "cinematic", powerPreference: "low-power" });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, profiles[quality].dpr));
@@ -433,7 +433,7 @@ export function mountObservatory(
     camera.aspect = width / height;
     camera.updateProjectionMatrix();
     renderer.setSize(width, height);
-    if (size) frame(drawn || undefined, true);
+    if (size) frame(events.frameOverviewOnResize ? undefined : drawn || undefined, true);
     redraw();
   }
   const observer = new ResizeObserver(resize);

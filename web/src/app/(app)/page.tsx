@@ -6,6 +6,8 @@ import { Copilot } from "@/components/copilot";
 import { ArchiveUpload } from "@/components/archive-upload";
 import { ProjectOnboarding } from "@/components/project-onboarding";
 import { ProjectEvidence } from "@/components/project-evidence";
+import { Landing } from "@/components/entry/landing";
+import { useSession } from "@/components/providers";
 import { useWorkspace } from "@/components/providers";
 import { ButtonLink } from "@/components/ui/primitives";
 import { ErrorState, LoadingBlock, QueryState } from "@/components/ui/states";
@@ -20,9 +22,11 @@ const actions = [
 ];
 
 export default function HomePage() {
+  const {session}=useSession();
   const { current, loading, error, refetch } = useWorkspace();
   const projects = useProjects();
   const [lastProject, rememberProject] = usePreference("bs.project");
+  if (!session?.userId) return <Landing/>;
   if (loading) return <LoadingBlock label="Loading workspace" />;
   if (error) return <ErrorState error={error} onRetry={refetch} />;
   return <div className="bs-home">

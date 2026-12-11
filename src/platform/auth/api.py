@@ -14,6 +14,7 @@ Failures answer a generic code; provider responses, tokens and claims are never 
 """
 
 from datetime import datetime
+from typing import Literal
 
 from fastapi import APIRouter, Depends, Request
 from fastapi.responses import JSONResponse
@@ -46,6 +47,7 @@ def _error(exc: AuthError) -> JSONResponse:
 class LoginStart(BaseModel):
     binding: str = Field(min_length=32, max_length=256)
     return_to: str | None = Field(default=None, max_length=200)
+    provider: Literal["github", "google", "email"] | None = None
 
 
 class LoginComplete(BaseModel):
@@ -59,6 +61,7 @@ def config() -> dict:
     s = get_settings()
     return {
         "mode": s.auth_mode,
+        "methods": list(service.provider_hints(s)),
         "oidc_configured": bool(s.oidc_issuer and s.oidc_client_id and s.oidc_redirect_uri),
         "auto_provision": s.oidc_auto_provision,
         "session_ttl_seconds": s.auth_session_ttl_seconds,
@@ -69,7 +72,11 @@ def config() -> dict:
 @router.post("/oidc/login")
 def oidc_login(body: LoginStart, db: Session = Depends(get_db)):
     try:
-        return {"authorization_url": service.start_login(db, binding=body.binding, return_to=body.return_to)}
+        return {
+            "authorization_url": service.start_login(
+                db, binding=body.binding, return_to=body.return_to, provider=body.provider
+            )
+        }
     except AuthError as exc:
         db.rollback()
         return _error(exc)
@@ -142,3 +149,20 @@ def revoke(session_id: str, user: User = Depends(get_current_user), db: Session 
 @router.post("/sessions/revoke-all")
 def revoke_all(user: User = Depends(get_current_user), db: Session = Depends(get_db)):
     return {"revoked": service.revoke_all(db, user_id=user.id, reason="revoked_all_by_user", actor_user_id=user.id)}
+
+
+class OnboardingProfile(BaseModel):
+    model_config = {"extra": "forbid"}
+    name: str = Field(min_length=1, max_length=200)
+
+
+@router.post("/onboarding")
+def onboarding(body: OnboardingProfile, user: User = Depends(get_current_user), db: Session = Depends(get_db)):
+    from .onboarding import complete_onboarding
+
+    if get_settings().auth_mode != "oidc":
+        return JSONResponse(status_code=403, content={"code": "verified_identity_required"})
+    name = body.name.strip()
+    if not name:
+        return JSONResponse(status_code=422, content={"code": "name_required"})
+    return complete_onboarding(db, user=user, name=name)

@@ -14,6 +14,14 @@ beforeEach(() => {
 });
 
 describe("application shell", () => {
+  it("allows the anonymous public root without exposing a protected shell", async () => {
+    mockApi(baseRoutes(), { ...SESSION, userId: null });
+    const { AppShell } = await import("@/components/shell/app-shell");
+    renderPage(<AppShell><p>Public landing</p></AppShell>);
+    expect(await screen.findByText("Public landing")).toBeInTheDocument();
+    expect(screen.queryByRole("link", { name:"Home" })).not.toBeInTheDocument();
+    expect(navigation.replace).not.toHaveBeenCalled();
+  });
   it("marks global navigation active only on its own pages", async () => {
     const { isGlobalActive } = await import("@/components/shell/app-shell");
     expect(isGlobalActive("/", "/")).toBe(true);
@@ -45,7 +53,8 @@ describe("application shell", () => {
     expect(link).toHaveAttribute("aria-current", "page");
   });
 
-  it("sends people without an identity to onboarding", async () => {
+  it("sends people without an identity away from protected projects to onboarding", async () => {
+    navigation.pathname = "/projects";
     mockApi(baseRoutes(), { ...SESSION, userId: null });
     const { AppShell } = await import("@/components/shell/app-shell");
     renderPage(<AppShell><p>content</p></AppShell>);

@@ -31,8 +31,8 @@ export function AppShell({ children }: { children: ReactNode }) {
   const [mobileOpenOn, setMobileOpenOn] = useState<string | null>(null);
   const mobileOpen = mobileOpenOn === pathname;
   useEffect(() => {
-    if (!loading && session && (!session.userId || !session.apiConfigured)) router.replace("/onboarding");
-  }, [loading, session, router]);
+    if (!loading && session && (!session.userId || !session.apiConfigured) && pathname !== "/") router.replace("/onboarding");
+  }, [loading, session, router, pathname]);
   // An identity the API no longer accepts (deleted user, other backend, expired cookie) is never retried silently.
   useEffect(() => {
     const onInvalid = () => router.replace("/onboarding?reason=identity");
@@ -40,6 +40,7 @@ export function AppShell({ children }: { children: ReactNode }) {
     return () => window.removeEventListener(IDENTITY_INVALID_EVENT, onInvalid);
   }, [router]);
 
+  if (!loading && pathname === "/" && !session?.userId) return <>{children}</>;
   if (loading || !session?.userId) {
     return (
       <div className="mx-auto max-w-md p-10">
@@ -292,6 +293,7 @@ function Topbar({ onOpenMenu, navigationOpen }: { onOpenMenu: () => void; naviga
 }
 
 function UserMenu() {
+  const [signOutError,setSignOutError]=useState("");
   const [open, setOpen] = useState(false);
   const { session, clearUser } = useSession();
   const { role } = useRole();
@@ -326,6 +328,7 @@ function UserMenu() {
             </p>
             {session?.development && <p className="mt-1 text-[11px] text-warning">Unverified development identity</p>}
           </div>
+          {signOutError&&<p role="alert" className="p-2 text-sm text-danger">{signOutError}</p>}
           <div className="my-1 border-t border-border" />
           <Link role="menuitem" href="/settings" onClick={() => setOpen(false)} className="block rounded px-2 py-1.5 text-[13px] text-muted hover:bg-surface-2 hover:text-fg">
             Settings
@@ -339,6 +342,8 @@ function UserMenu() {
                 setOpen(false);
                 const r = await fetch("/api/auth/logout", { method: "POST" });
                 const out = (await r.json().catch(() => ({}))) as { endSessionUrl?: string | null };
+                if (!r.ok) { setSignOutError("Sign-out could not be confirmed. Try again."); setOpen(true); return; }
+                setSignOutError("");
                 await clearUser();
                 if (out.endSessionUrl) window.location.assign(out.endSessionUrl);
                 else router.replace("/onboarding");

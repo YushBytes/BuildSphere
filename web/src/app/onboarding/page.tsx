@@ -4,6 +4,7 @@ import { Hexagon } from "lucide-react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { type FormEvent, Suspense, useState } from "react";
 
+import { Authentication, VerifiedWelcome } from "@/components/entry/authentication";
 import { useSession } from "@/components/providers";
 import { DevIdentityBanner } from "@/components/shell/app-shell";
 import { Field, Input } from "@/components/ui/form";
@@ -52,6 +53,8 @@ function Onboarding() {
     }
   }
 
+  if (session?.mode === "oidc") return session.userId ? <VerifiedWelcome/> : <Authentication errorMessage={loginProblem ?? (identityRejected ? "Your session could not be verified. Sign in again." : undefined)}/>;
+
   return (
     <div className="min-h-screen">
       <DevIdentityBanner />
@@ -85,17 +88,6 @@ function Onboarding() {
           <Notice tone="danger" title="The web server is not connected to a BuildSphere API">
             Set BUILDSPHERE_API_URL and BUILDSPHERE_API_KEY on the web server (see web/.env.example). The key stays on the server.
           </Notice>
-        ) : session.mode === "oidc" ? (
-          <Panel title="Sign in">
-            <p className="mb-3 text-[13px] text-muted">
-              Sign in with your organization&apos;s identity provider. BuildSphere never sees your password; your session is kept in a
-              secure, httpOnly cookie on this server.
-            </p>
-            {session.reason && session.reason !== "Not signed in." && <p className="mb-3 text-xs text-muted">{session.reason}</p>}
-            <a href="/api/auth/login?return_to=/" className="inline-flex min-h-[44px] items-center rounded-lg border border-transparent bg-accent px-4 py-2 text-[13px] font-medium text-accent-contrast hover:bg-accent-strong">
-              Sign in
-            </a>
-          </Panel>
         ) : session.mode === "none" ? (
           <Notice tone="warning" title="Sign-in is not available">
             {session.reason} BuildSphere has no production authentication provider yet; a production build cannot be used until one is

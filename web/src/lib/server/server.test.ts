@@ -60,7 +60,7 @@ describe("identity adapter", () => {
 function req(path: string, init: RequestInit & { headers?: Record<string, string> } = {}) {
   // Minimal NextRequest stand-in: the handler uses method, headers, nextUrl.search, arrayBuffer and signal.
   const url = new URL(`http://web.test/api/bs/${path}`);
-  return Object.assign(new Request(url, init), { nextUrl: url }) as unknown as import("next/server").NextRequest;
+  return Object.assign(new Request(url, { ...init, headers: { origin:"http://web.test", ...init.headers } }), { nextUrl: url }) as unknown as import("next/server").NextRequest;
 }
 
 async function call(path: string, init: RequestInit & { headers?: Record<string, string> } = {}) {
@@ -223,7 +223,7 @@ describe("OIDC mode (Phase 12)", () => {
     const upstream = vi.fn(async () => Response.json({ revoked: true, end_session_url: "https://idp.example.com/logout" }));
     vi.stubGlobal("fetch", upstream);
     const logout = await import("@/app/api/auth/logout/route");
-    const r = await logout.POST();
+    const r = await logout.POST(new Request("http://web.test/api/auth/logout",{method:"POST",headers:{origin:"http://web.test"}}));
     expect(await r.json()).toEqual({ signedOut: true, endSessionUrl: "https://idp.example.com/logout" });
     expect(jar.has("bs_session")).toBe(false);
     expect(new Headers((upstream.mock.calls[0] as unknown as [string, RequestInit])[1].headers).get("authorization")).toBe(`Bearer ${SESSION}`);
@@ -239,5 +239,77 @@ describe("OIDC mode (Phase 12)", () => {
     expect((await (await session.GET()).json()).userId).toBe(USER);
     const choose = await session.POST(new Request("http://web.test/api/session", { method: "POST", body: JSON.stringify({ userId: USER }) }) as never);
     expect(choose.status).toBe(403); // no identity can be chosen in oidc mode
+  });
+});
+
+
+describe("verified browser write origins",()=>{
+  it("rejects a cross-origin write before contacting the API",async()=>{
+    vi.stubEnv("BUILDSPHERE_AUTH_MODE","oidc");
+    jar.set("bs_session",SESSION);
+    const upstream=vi.fn();
+    vi.stubGlobal("fetch",upstream);
+    const response=await call("platform/organizations",{method:"POST",headers:{origin:"https://untrusted.example"},body:"{}"});
+    expect(response.status).toBe(403);
+    expect(upstream).not.toHaveBeenCalled();
+  });
+  it("keeps the session available to retry when backend revocation fails",async()=>{
+    vi.stubEnv("BUILDSPHERE_AUTH_MODE","oidc");
+    jar.set("bs_session",SESSION);
+    vi.stubGlobal("fetch",vi.fn(async()=>Response.json({detail:"offline"},{status:503})));
+    const logout=await import("@/app/api/auth/logout/route");
+    const response=await logout.POST(new Request("http://web.test/api/auth/logout",{method:"POST",headers:{origin:"http://web.test"}}));
+    expect(response.status).toBe(503);
+    expect(jar.get("bs_session")).toBe(SESSION);
+  });
+});
+
+
+describe("server protected route boundary",()=>{
+  function routeRequest() {
+    const url=new URL("http://web.test/projects/private");
+    return Object.assign(new Request(url),{nextUrl:url,cookies:{get:(name:string)=>jar.has(name)?{value:jar.get(name)}:undefined}}) as never;
+  }
+  it("redirects anonymous and revoked sessions before rendering",async()=>{
+    vi.stubEnv("BUILDSPHERE_AUTH_MODE","oidc");
+    const {proxy}=await import("@/proxy");
+    expect((await proxy(routeRequest())).headers.get("location")).toBe("http://web.test/sign-in");
+    jar.set("bs_session",SESSION);
+    vi.stubGlobal("fetch",vi.fn(async()=>Response.json({detail:"revoked"},{status:401})));
+    expect((await proxy(routeRequest())).headers.get("location")).toBe("http://web.test/sign-in");
+  });
+  it("requires a successful backend check for a cookie session",async()=>{
+    vi.stubEnv("BUILDSPHERE_AUTH_MODE","oidc");
+    jar.set("bs_session",SESSION);
+    const upstream=vi.fn(async()=>Response.json({id:USER}));
+    vi.stubGlobal("fetch",upstream);
+    const {proxy}=await import("@/proxy");
+    expect((await proxy(routeRequest())).headers.get("x-middleware-next")).toBe("1");
+    expect(new Headers((upstream.mock.calls[0] as unknown as [string,RequestInit])[1].headers).get("authorization")).toBe(`Bearer ${SESSION}`);
+  });
+});
+
+
+describe("canonical public origin",()=>{
+  it("keeps redirects and CSRF checks on the configured HTTPS origin behind a proxy",async()=>{
+    vi.stubEnv("NODE_ENV","production");
+    vi.stubEnv("BUILDSPHERE_PUBLIC_ORIGIN","https://app.example.com");
+    const {applicationUrl,sameOrigin}=await import("./origin");
+    const request=new Request("http://internal:3000/api/auth/callback",{headers:{origin:"https://app.example.com"}});
+    expect(applicationUrl(request,"/onboarding").href).toBe("https://app.example.com/onboarding");
+    expect(sameOrigin(request)).toBe(true);
+    expect(sameOrigin(new Request(request.url,{headers:{origin:"https://untrusted.example"}}))).toBe(false);
+  });
+});
+
+
+describe("cookie session mutation origin",()=>{
+  it("refuses a cross-origin local-session clear",async()=>{
+    vi.stubEnv("BUILDSPHERE_AUTH_MODE","oidc");
+    jar.set("bs_session",SESSION);
+    const route=await import("@/app/api/session/route");
+    const response=await route.DELETE(new Request("http://web.test/api/session",{method:"DELETE",headers:{origin:"https://untrusted.example"}}));
+    expect(response.status).toBe(403);
+    expect(jar.get("bs_session")).toBe(SESSION);
   });
 });

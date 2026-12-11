@@ -1,3 +1,4 @@
+import { applicationUrl } from "@/lib/server/origin";
 import { cookies } from "next/headers";
 import { type NextRequest, NextResponse } from "next/server";
 
@@ -12,7 +13,7 @@ import { apiCall, authCookie, authMode, LOGIN_COOKIE, SESSION_COOKIE } from "@/l
 export const dynamic = "force-dynamic";
 
 export async function GET(request: NextRequest) {
-  const fail = (reason: string) => NextResponse.redirect(new URL(`/onboarding?reason=${reason}`, request.url));
+  const fail = (reason: string) => NextResponse.redirect(applicationUrl(request,`/onboarding?reason=${reason}`));
   if (authMode().mode !== "oidc") return fail("login_unavailable");
   const jar = await cookies();
   const binding = jar.get(LOGIN_COOKIE)?.value;
@@ -25,6 +26,6 @@ export async function GET(request: NextRequest) {
   const session = (await r.json()) as { session_token: string; expires_at: string; return_to: string };
   const seconds = (Date.parse(session.expires_at) - Date.now()) / 1000;
   jar.set(SESSION_COOKIE, session.session_token, authCookie(seconds));
-  const target = session.return_to.startsWith("/") && !session.return_to.startsWith("//") ? session.return_to : "/";
-  return NextResponse.redirect(new URL(target, request.url));
+  const target = session.return_to.startsWith("/") && !session.return_to.startsWith("//") && !session.return_to.includes("\\") && !/[\x00-\x1f]/.test(session.return_to) ? session.return_to : "/";
+  return NextResponse.redirect(applicationUrl(request,target));
 }
