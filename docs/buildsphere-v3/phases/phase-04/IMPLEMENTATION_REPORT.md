@@ -40,7 +40,7 @@ The populated service benchmark kept seven queries at12/120/1000 projects, page 
 
 ## J. Acceptance record
 
-[ACCEPTANCE.md](ACCEPTANCE.md) records all28 requested criteria plus13 master/scope/approval criteria. PASS always has scoped evidence. External authentication, permanent erasure/retention and owner approval remain explicit. Criterion27 is pending at documentation freeze; the final delivery handoff and exact-commit GitHub check conclusions resolve its publication status.
+[ACCEPTANCE.md](ACCEPTANCE.md) records all28 requested criteria plus14 master/scope/approval criteria. PASS always has scoped evidence. External authentication, permanent erasure/retention and owner approval remain explicit. Criterion27 is pending at documentation freeze; the final delivery handoff and exact-commit GitHub check conclusions resolve its publication status.
 
 ## K. Runtime evidence
 

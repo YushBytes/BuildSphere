@@ -8,12 +8,13 @@ from fastapi.responses import JSONResponse
 from pydantic import BaseModel, ConfigDict, Field
 from sqlalchemy.orm import Session
 
+from src.auth import require_api_key
 from src.platform.api.deps import get_authorized_project, get_db, get_org_membership
 from src.platform.models import Project, User
 from src.platform.services.auth import get_current_user
 from src.project_intel.portfolio import classify_input, portfolio_page, record_visit
 
-router = APIRouter(tags=["workspace"])
+router = APIRouter(tags=["workspace"], dependencies=[Depends(require_api_key)])
 
 
 class WorkspacePage(BaseModel):

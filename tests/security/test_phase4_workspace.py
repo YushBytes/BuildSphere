@@ -12,6 +12,17 @@ def test_signed_identity_cannot_discover_or_modify_another_workspace(client, idp
     response = client.post(f"/platform/organizations/{own}/projects", headers=h, json={"name": "Own private project"})
     assert response.status_code == 201
     own_id = response.json()["id"]
+    no_service_key = {key: value for key, value in h.items() if key.lower() != "x-api-key"}
+    assert client.get(f"/platform/organizations/{own}/workspace", headers=no_service_key).status_code == 401
+    assert client.get(f"/platform/projects/{own_id}/workspace", headers=no_service_key).status_code == 401
+    assert (
+        client.post(
+            f"/platform/organizations/{own}/workspace/classify",
+            headers=no_service_key,
+            json={"text": "Explain the source"},
+        ).status_code
+        == 401
+    )
     page = client.get(f"/platform/organizations/{own}/workspace", headers=h).json()
     assert [entry["project"]["id"] for entry in page["items"]] == [own_id]
     assert client.get(f"/platform/organizations/{project.organization_id}/workspace", headers=h).status_code == 403

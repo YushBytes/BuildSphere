@@ -2,6 +2,8 @@
 
 Every endpoint remains behind the platform service API key and the existing current-user resolver. Organization reads/classification require current membership; project context/visits require project access; metadata, archive and restore require owner/admin. No request supplies the authoritative user or organization of a project. Project create/update schemas now reject extra ownership/role fields.
 
+The workflow-owned workspace router is registered in api.py, the application composition root, with its own explicit require_api_key dependency. The platform package does not import the workflow package. This preserves the existing architecture invariant and service-key boundary independently of URL prefix.
+
 | API | Contract and bounds |
 |---|---|
 | GET /platform/organizations/{id}/workspace | q up to 200 characters, literal name/description substring; state allowlist; analyzed language; active/archived/all; sort activity/updated/name/recent; limit 1–50, offset 0–100000. Returns items/total/limit/offset, factual summary, up to six personal recent projects, four attention projects and six audit actions. |

@@ -24,6 +24,12 @@ The live runtime harness uses an explicitly enabled unverified local identity, r
 
 External Auth0/social/passwordless/recovery/abuse criteria remain unverified and deferred by the owner. No local fixture, signed issuer or development identity marks them passed.
 
+## First published CI correction
+
+Run48762420423 at c916910 completed six jobs successfully, including112 frontend tests,58 fixture-browser tests (two existing mobile skips), five live compose browser journeys, hardened runtime, integration/security and quality/audit. The comprehensive PostgreSQL job reported1091 passed,22 skipped and four failures; SQLite was skipped after that failed step. Three failures were synthetic performance fixture labels longer than the existing20-character analyzer_version column. The fourth caught workspace route registration importing the workflow layer from platform/api/router.py, contrary to the unchanged architecture invariant.
+
+The fixture label now fits the existing schema. Workspace route registration moved to api.py, the established composition root, and the workspace router explicitly retains the service API-key dependency. Signed security tests additionally require401 when the service key is omitted. Neither schema limits nor architecture/security assertions were relaxed. The corrected local workspace, performance, signed-security and composition selection passed19 tests. This changes registration placement and test data, not rendered UI or route URLs; existing screenshots remain applicable. The corrected published SHA must receive its own complete seven-job run before delivery passes.
+
 ## Commands and local harness
 
 Executed from the repository root with the installed environment (frontend commands from web):

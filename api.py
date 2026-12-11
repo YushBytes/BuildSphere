@@ -42,6 +42,7 @@ from src.workflows.quality_api import router as quality_router
 from src.workflows.recovery_api import router as recovery_router
 from src.workflows.delivery_api import router as delivery_router
 from src.workflows.sandbox_api import router as sandbox_router
+from src.workflows.workspace_api import router as workspace_router
 from src.workflows.agents import build_agent_registry
 from src.workflows.definitions import build_registry
 
@@ -79,6 +80,7 @@ register_exception_handlers(app)
 register_intelligence_error_handlers(app)
 app.include_router(auth_router)
 app.include_router(platform_router)
+app.include_router(workspace_router)
 app.include_router(secrets_router)
 app.include_router(readiness_router)
 app.include_router(bench_router)

@@ -53,7 +53,7 @@ def test_bounded_portfolio_workloads(db, organization, user, size):
                     snapshot_id=snapshot.id,
                     project_id=project.id,
                     organization_id=org_id,
-                    analyzer_version="synthetic-performance",
+                    analyzer_version="synthetic-perf",
                     status="ready",
                 )
             )
