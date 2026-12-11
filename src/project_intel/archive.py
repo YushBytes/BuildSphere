@@ -20,8 +20,9 @@ import posixpath
 import re
 import stat
 import tarfile
+import unicodedata
 import zipfile
-from collections.abc import Iterator
+from collections.abc import Callable, Iterator
 from dataclasses import dataclass
 from typing import IO
 
@@ -63,6 +64,7 @@ def detect_format(data: bytes) -> str:
 
 
 def safe_path(name: str) -> str:
+    name = unicodedata.normalize("NFC", name)
     if not name or len(name) > 500 or "\\" in name or _CONTROL.search(name):
         raise ArchiveError("UNSAFE_PATH", "The archive contains an unsafe path.")
     if name.startswith("/") or re.match(r"^[A-Za-z]:", name):
@@ -83,11 +85,13 @@ def _strip_common_root(entries: list[ArchiveEntry]) -> list[ArchiveEntry]:
     return entries
 
 
-def read_archive(data: bytes, limits: ArchiveLimits, *, strip_root: bool = True) -> list[ArchiveEntry]:
+def read_archive(
+    data: bytes, limits: ArchiveLimits, *, strip_root: bool = True, check: Callable[[], None] | None = None
+) -> list[ArchiveEntry]:
     if len(data) > limits.max_archive_bytes:
         raise ArchiveError("ARCHIVE_TOO_LARGE", f"The archive exceeds {limits.max_archive_bytes} bytes.")
     fmt = detect_format(data)
-    entries = list(_zip_entries(data, limits) if fmt == "zip" else _tar_entries(data, fmt, limits))
+    entries = list(_zip_entries(data, limits, check) if fmt == "zip" else _tar_entries(data, fmt, limits, check))
     seen: set[str] = set()
     for e in entries:
         if e.path in seen:
@@ -97,16 +101,21 @@ def read_archive(data: bytes, limits: ArchiveLimits, *, strip_root: bool = True)
 
 
 class _Budget:
-    def __init__(self, limits: ArchiveLimits, compressed_total: int):
+    def __init__(self, limits: ArchiveLimits, compressed_total: int, check: Callable[[], None] | None = None):
+        self.check = check
         self.limits, self.total, self.count = limits, 0, 0
         self.compressed_total = max(compressed_total, 1)
 
     def entry(self) -> None:
+        if self.check:
+            self.check()
         self.count += 1
         if self.count > self.limits.max_entries:
             raise ArchiveError("TOO_MANY_ENTRIES", f"The archive has more than {self.limits.max_entries} entries.")
 
     def add(self, n: int) -> None:
+        if self.check:
+            self.check()
         self.total += n
         if self.total > self.limits.max_total_bytes:
             raise ArchiveError("UNCOMPRESSED_TOO_LARGE", "The archive expands beyond the allowed total size.")
@@ -132,12 +141,12 @@ def _read_bounded(stream: IO[bytes], limit: int, budget: _Budget) -> tuple[bytes
     return (b"".join(chunks) if keep else None), size
 
 
-def _zip_entries(data: bytes, limits: ArchiveLimits) -> Iterator[ArchiveEntry]:
+def _zip_entries(data: bytes, limits: ArchiveLimits, check: Callable[[], None] | None = None) -> Iterator[ArchiveEntry]:
     try:
         archive = zipfile.ZipFile(io.BytesIO(data))
     except zipfile.BadZipFile:
         raise ArchiveError("CORRUPT_ARCHIVE", "The zip archive is corrupt.") from None
-    budget = _Budget(limits, len(data))
+    budget = _Budget(limits, len(data), check)
     with archive:
         for info in archive.infolist():
             budget.entry()
@@ -157,12 +166,14 @@ def _zip_entries(data: bytes, limits: ArchiveLimits) -> Iterator[ArchiveEntry]:
             yield ArchiveEntry(path, content, size)
 
 
-def _tar_entries(data: bytes, fmt: str, limits: ArchiveLimits) -> Iterator[ArchiveEntry]:
+def _tar_entries(
+    data: bytes, fmt: str, limits: ArchiveLimits, check: Callable[[], None] | None = None
+) -> Iterator[ArchiveEntry]:
     try:
         archive = tarfile.open(fileobj=io.BytesIO(data), mode="r:gz" if fmt == "tar.gz" else "r:")
     except (tarfile.TarError, EOFError, OSError):
         raise ArchiveError("CORRUPT_ARCHIVE", "The tar archive is corrupt.") from None
-    budget = _Budget(limits, len(data))
+    budget = _Budget(limits, len(data), check)
     with archive:
         try:
             for member in archive:  # streams headers; never extractall

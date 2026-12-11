@@ -26,9 +26,10 @@ from src.platform.workspace import project_root, read_file_contained, write_cont
 from . import analyzers, dependencies, inventory
 from .archive import ArchiveEntry, ArchiveLimits, read_archive
 from .github import GitHubClient, GitHubError, parse_repository_url
+from .module_resolution import aliases
 
 DEEP_LANGUAGES = frozenset({"python", "javascript", "typescript", "sql"})
-STATIC_LANGUAGES = inventory.SOURCE_LANGS | DEEP_LANGUAGES | {"shell"}
+STATIC_LANGUAGES = inventory.SOURCE_LANGS | DEEP_LANGUAGES | {"shell", "html"}
 
 
 class ImportFailure(Exception):
@@ -168,6 +169,7 @@ def import_github(
     client: GitHubClient,
     check: Callable[[], None] | None = None,
     strategy: str = "tarball",
+    expected_commit_sha: str | None = None,
 ) -> tuple[dict[str, Any], IngestResult]:
     """
     tarball (default): one archive of exactly the resolved commit, read by the same safe archive reader as
@@ -179,15 +181,17 @@ def import_github(
     try:
         repo = parse_repository_url(url)
         meta = client.repository(repo)
-        selected = ref or meta["default_branch"]
+        selected = expected_commit_sha or ref or meta["default_branch"]
         if not selected:
             raise ImportFailure("REPOSITORY_EMPTY", "The repository has no default branch.")
         commit_sha, tree_sha = client.resolve_commit(repo, selected)
+        if expected_commit_sha and commit_sha != expected_commit_sha:
+            raise ImportFailure("SOURCE_REVISION_CHANGED", "The resolved revision does not match the verified commit.")
         if strategy == "tarball":
             arch_limits = archive_limits()
             data = client.tarball(repo, commit_sha, arch_limits.max_archive_bytes)
             try:
-                archive_entries = read_archive(data, arch_limits)
+                archive_entries = read_archive(data, arch_limits, check=check)
             except ArchiveError as exc:
                 raise ImportFailure(exc.code, exc.message) from None
             result = ingest(((e.path, e.data, e.size) for e in archive_entries), blobs, limits, check)
@@ -199,10 +203,11 @@ def import_github(
         "source_type": "github",
         "repository_url": repo.url,
         "default_branch": meta["default_branch"],
-        "ref": selected,
+        "ref": ref or meta["default_branch"] or selected,
         "commit_sha": commit_sha,
         "github_requests": client.requests,
         "strategy": strategy,
+        "visibility": meta.get("visibility", "public"),
     }, result
 
 
@@ -238,7 +243,7 @@ def import_archive(
     from .archive import ArchiveError
 
     try:
-        entries: list[ArchiveEntry] = read_archive(data, archive_limits())
+        entries: list[ArchiveEntry] = read_archive(data, archive_limits(), check=check)
     except ArchiveError as exc:
         raise ImportFailure(exc.code, exc.message) from None
     result = ingest(((e.path, e.data, e.size) for e in entries), blobs, limits, check)
@@ -254,15 +259,38 @@ def _text(blobs: BlobStore, f: dict[str, Any]) -> str | None:
     return blobs.get(f["sha256"], get_settings().pi_max_file_bytes).decode("utf-8")
 
 
-def static_analysis(files: list[dict[str, Any]], blobs: BlobStore) -> list[dict[str, Any]]:
+def static_analysis(
+    files: list[dict[str, Any]], blobs: BlobStore, check: Callable[[], None] | None = None
+) -> list[dict[str, Any]]:
     out = []
+    configs = {
+        file["path"]: _text(blobs, file) or ""
+        for file in files
+        if posixpath.basename(file["path"]) in {"tsconfig.json", "jsconfig.json"}
+    }
     for f in files:
-        if f["language"] not in STATIC_LANGUAGES or f["category"] in ("generated", "static_asset"):
+        if check:
+            check()
+        api_document = posixpath.basename(f["path"]).lower() in {
+            "openapi.json",
+            "openapi.yaml",
+            "openapi.yml",
+            "swagger.json",
+            "swagger.yaml",
+            "swagger.yml",
+        }
+        if (f["language"] not in STATIC_LANGUAGES and not api_document) or f["category"] in (
+            "generated",
+            "static_asset",
+        ):
             continue
         text = _text(blobs, f)
         if text is None:
             continue
-        out.append(analyzers.analyze_file(f["path"], f["language"], text))
+        parsed = analyzers.analyze_file(f["path"], f["language"], text)
+        if f["language"] in {"javascript", "typescript"}:
+            parsed["module_aliases"] = aliases(configs, f["path"])
+        out.append(parsed)
     return out
 
 

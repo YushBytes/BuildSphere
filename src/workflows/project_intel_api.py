@@ -8,6 +8,7 @@ work runs in Boom (`repository_analysis@1`); these handlers only validate
 input, store the upload and read results.
 """
 
+import hashlib
 import json
 from threading import Lock
 from typing import Any, Literal
@@ -86,6 +87,7 @@ def _run_view(db: Session, run: WorkflowRun) -> dict[str, Any]:
         "snapshot_id": results.get("import", {}).get("snapshot_id"),
         "reused_snapshot": results.get("import", {}).get("reused_snapshot"),
         "analysis_id": next((r.get("analysis_id") for r in results.values() if r.get("analysis_id")), None),
+        "acquisition": results.get("import", {}).get("acquisition"),
     }
 
 
@@ -98,6 +100,14 @@ def _start(
     key: str | None,
     response: Response,
 ) -> dict[str, Any] | JSONResponse:
+    if run_input.get("source") in {"archive", "api"} and key:
+        try:
+            repeated = _upload_retry(db, project, key, run_input["source"], run_input["archive_sha256"])
+        except engine.RunConflict as exc:
+            return _error(409, "idempotency_conflict", str(exc))
+        if repeated:
+            response.status_code = 200
+            return _run_view(db, repeated)
     try:
         run, created = engine.create_run(
             db,
@@ -110,6 +120,15 @@ def _start(
             idempotency_key=key,
         )
     except engine.RunConflict as exc:
+        db.rollback()
+        if run_input.get("source") in {"archive", "api"} and key:
+            try:
+                repeated = _upload_retry(db, project, key, run_input["source"], run_input["archive_sha256"])
+            except engine.RunConflict:
+                repeated = None
+            if repeated:
+                response.status_code = 200
+                return _run_view(db, repeated)
         return _error(409, "idempotency_conflict", str(exc))
     response.status_code = 202 if created else 200
     return _run_view(db, run)
@@ -123,6 +142,8 @@ class GitHubImport(BaseModel):
 
     repository_url: str = Field(min_length=10, max_length=300)
     ref: str | None = Field(default=None, max_length=200)
+    credential_ref: str | None = Field(default=None, pattern=r"^secret:[0-9a-f-]{36}$")
+    expected_commit_sha: str | None = Field(default=None, pattern=r"^[0-9a-f]{40}$")
 
 
 @router.post("/imports/github", status_code=202)
@@ -136,16 +157,33 @@ def import_github(
     idempotency_key: str | None = IdempotencyKey,
 ):
     try:
+        if project.is_archived:
+            return _error(409, "project_archived", "Restore the project before acquiring source.")
         repo = parse_repository_url(payload.repository_url)
         ref = validate_ref(payload.ref) if payload.ref else None
     except GitHubError as exc:
         return _error(422, exc.code.lower(), exc.message)
+    if payload.credential_ref:
+        from src.platform.secrets.service import SecretError
+
+        from .acquisition import check_credential
+
+        try:
+            check_credential(db, project, user, payload.credential_ref)
+        except SecretError as exc:
+            return _error(exc.status, exc.code.lower(), exc.message)
     return _start(
         db,
         registry,
         project,
         user,
-        {"source": "github", "repository_url": repo.url, "ref": ref},
+        {
+            "source": "github",
+            "repository_url": repo.url,
+            "ref": ref,
+            **({"credential_ref": payload.credential_ref} if payload.credential_ref else {}),
+            **({"expected_commit_sha": payload.expected_commit_sha} if payload.expected_commit_sha else {}),
+        },
         idempotency_key,
         response,
     )
@@ -156,8 +194,8 @@ def import_private(project: Project = Depends(get_authorized_project)):
     return _error(
         501,
         "private_repositories_unavailable",
-        "Private repositories need a credentials vault and verified authentication, which do not exist "
-        "yet. Import a public repository or upload an archive.",
+        "Use the GitHub import endpoint with an authorized project-scoped managed repository credential "
+        "reference. This legacy private-import endpoint does not accept credentials.",
     )
 
 
@@ -171,6 +209,8 @@ async def import_archive(
     registry: Registry = Depends(get_registry),
     idempotency_key: str | None = IdempotencyKey,
 ):
+    if project.is_archived:
+        return _error(409, "project_archived", "Restore the project before acquiring source.")
     content_type = request.headers.get("content-type", "").split(";")[0].strip().lower()
     if content_type not in (
         "application/zip",
@@ -193,6 +233,14 @@ async def import_archive(
         fmt = detect_format(data)
     except ArchiveError as exc:
         return _error(422, exc.code.lower(), exc.message)
+    if idempotency_key:
+        try:
+            repeated = _upload_retry(db, project, idempotency_key, "archive", hashlib.sha256(data).hexdigest())
+        except engine.RunConflict as exc:
+            return _error(409, "idempotency_conflict", str(exc))
+        if repeated:
+            response.status_code = 200
+            return _run_view(db, repeated)
     row = artifacts.register(
         db,
         organization_id=project.organization_id,
@@ -218,6 +266,19 @@ async def import_archive(
         idempotency_key,
         response,
     )
+
+
+def _upload_retry(db: Session, project: Project, key: str, source: str, sha256: str) -> WorkflowRun | None:
+    previous = db.scalar(
+        select(WorkflowRun).where(WorkflowRun.project_id == project.id, WorkflowRun.idempotency_key == key)
+    )
+    if previous is not None and (
+        previous.workflow_type != WORKFLOW
+        or previous.input.get("source") != source
+        or previous.input.get("archive_sha256") != sha256
+    ):
+        raise engine.RunConflict("This idempotency key was already used with different source content.")
+    return previous
 
 
 def _import_run(db: Session, project: Project, run_id: str) -> WorkflowRun:

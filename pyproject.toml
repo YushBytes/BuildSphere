@@ -17,6 +17,11 @@ dependencies = [
     # Phase 12: OIDC ID-token verification and GitHub App JWTs (established JOSE implementation; no homemade crypto).
     "PyJWT==2.15.1",
     "cryptography==50.0.1",
+    # Phase 5: maintained MIT parsers; no execution of imported source.
+    "tree-sitter==0.27.0",
+    "tree-sitter-javascript==0.25.0",
+    "tree-sitter-typescript==0.23.2",
+    "PyYAML==6.0.4",
 ]
 
 [project.optional-dependencies]
@@ -58,7 +63,7 @@ select = ["F", "E9"]
 
 [tool.mypy]
 python_version = "3.12"
-files = ["src/intelligence", "src/llm", "src/boom/specification_intake.py", "src/boom/engine",
+files = ["src/intelligence", "src/llm", "src/acquisition", "src/boom/specification_intake.py", "src/boom/engine",
          "src/platform/workspace.py", "src/platform/api/limits.py", "src/platform/api/retired.py",
          "src/platform/usage", "src/platform/artifacts",
          "src/workflows", "src/boom/planning.py", "src/boom/sandbox_contract.py", "src/platform/identity.py",

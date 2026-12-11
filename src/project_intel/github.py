@@ -1,5 +1,5 @@
 """
-Public GitHub repository access (Phase 5, Mode A).
+Bounded public and explicitly authorized private GitHub repository access.
 
 Security properties:
 - Only https://api.github.com is ever contacted; the URL is built here from
@@ -7,8 +7,8 @@ Security properties:
   repository metadata (clone URLs, download URLs, redirects) is followed.
 - Redirects are refused (a 3xx is an error), so a response can never steer
   the client to another host.
-- No credentials: anonymous requests only. Private repositories are
-  deferred until a credentials vault and verified authentication exist.
+- Public requests are anonymous. Optional managed repository credentials
+  are resolved server-side and sent only to the fixed GitHub API host.
 - Bounded: per-import request budget, per-response size cap, timeouts;
   rate limiting surfaces as a retryable error with the reset time.
 - File contents are fetched as git blobs by SHA from the resolved commit's
@@ -24,6 +24,10 @@ import urllib.request
 from collections.abc import Callable
 from dataclasses import dataclass
 from typing import Any
+
+from src.acquisition.network import AcquisitionError
+from src.acquisition.network import get as pinned_get
+from src.config import get_settings
 
 API_HOST = "api.github.com"
 API_BASE = f"https://{API_HOST}"
@@ -101,9 +105,51 @@ def urllib_transport(url: str, headers: dict[str, str], timeout: float) -> tuple
         raise GitHubError("GITHUB_UNREACHABLE", "GitHub could not be reached.", retryable=True) from None
 
 
+def pinned_transport(url: str, headers: dict[str, str], timeout: float) -> tuple[int, dict[str, str], bytes]:
+    """Default transport: fixed GitHub hosts plus pinned public DNS/TLS."""
+    try:
+        parsed = urllib.parse.urlsplit(url)
+        port = parsed.port
+    except ValueError:
+        raise GitHubError("ENDPOINT_NOT_ALLOWED", "Only approved GitHub HTTPS hosts are allowed.") from None
+    if (
+        parsed.hostname not in {API_HOST, ARCHIVE_HOST}
+        or parsed.scheme != "https"
+        or port not in (None, 443)
+        or parsed.username
+        or parsed.password
+    ):
+        raise GitHubError("ENDPOINT_NOT_ALLOWED", "Only approved GitHub HTTPS hosts are allowed.")
+    try:
+        budget = (
+            MAX_RESPONSE_BYTES
+            if parsed.hostname == API_HOST
+            else min(MAX_DOWNLOAD_BYTES, get_settings().pi_max_archive_bytes)
+        )
+        result = pinned_get(url, max_bytes=budget, timeout=timeout, headers=headers, allow_query=True)
+    except AcquisitionError as exc:
+        raise GitHubError(
+            exc.code,
+            "GitHub could not be retrieved within the network safety policy.",
+            retryable=exc.code in {"NETWORK_TIMEOUT", "NETWORK_UNAVAILABLE"},
+        ) from None
+    return result.status, result.headers, result.body
+
+
 class GitHubClient:
-    def __init__(self, *, transport: Transport = urllib_transport, max_requests: int = 300, timeout: float = 20.0):
-        self.transport = transport
+    def __init__(
+        self,
+        *,
+        transport: Transport | None = None,
+        max_requests: int = 300,
+        timeout: float = 20.0,
+        token: str | None = None,
+        allow_private: bool = False,
+    ):
+        if token and not re.fullmatch(r"[A-Za-z0-9_]{10,255}", token):
+            raise GitHubError("INVALID_CREDENTIAL", "The repository credential has an unsupported format.")
+        self._token, self.allow_private = token, allow_private
+        self.transport = transport or pinned_transport
         self.max_requests = max_requests
         self.timeout = timeout
         self.requests = 0
@@ -120,6 +166,7 @@ class GitHubClient:
                 "Accept": "application/vnd.github+json",
                 "User-Agent": USER_AGENT,
                 "X-GitHub-Api-Version": "2022-11-28",
+                **({"Authorization": f"Bearer {self._token}"} if self._token else {}),
             },
             self.timeout,
         )
@@ -171,15 +218,23 @@ class GitHubClient:
         if status not in (301, 302, 303, 307, 308):
             self._raise_for(status, headers)
             raise GitHubError("GITHUB_ERROR", "GitHub did not provide an archive download.")
-        location = urllib.parse.urlsplit(headers.get("location", ""))
-        expected_prefix = f"/{repo.owner}/{repo.name}/".lower()
+        try:
+            location = urllib.parse.urlsplit(headers.get("location", ""))
+            port = location.port
+        except ValueError:
+            raise GitHubError("REDIRECT_REFUSED", "GitHub returned an invalid archive destination.") from None
+        expected_paths = {
+            f"/{repo.owner}/{repo.name}/legacy.tar.gz/{commit_sha}".lower(),
+            f"/{repo.owner}/{repo.name}/tar.gz/{commit_sha}".lower(),
+        }
         if (
             location.scheme != "https"
             or location.hostname != ARCHIVE_HOST
-            or location.port not in (None, 443)
+            or port not in (None, 443)
             or location.username
-            or not location.path.lower().startswith(expected_prefix)
-            or commit_sha not in location.path
+            or location.password
+            or location.path.lower() not in expected_paths
+            or location.fragment
         ):
             raise GitHubError("REDIRECT_REFUSED", "GitHub redirected to an unexpected location; it was not followed.")
         if self.requests >= self.max_requests:
@@ -197,13 +252,14 @@ class GitHubClient:
 
     def repository(self, repo: RepoRef) -> dict[str, Any]:
         data = self._get(f"/repos/{repo.owner}/{repo.name}")
-        if data.get("private"):
+        if data.get("private") and not (self._token and self.allow_private):
             raise GitHubError("PRIVATE_REPOSITORY_UNSUPPORTED", "Private repositories are not supported yet.")
         return {
             "full_name": data.get("full_name"),
             "default_branch": data.get("default_branch"),
             "description": (data.get("description") or "")[:500],
             "size_kb": data.get("size"),
+            "visibility": "private" if data.get("private") else "public",
         }
 
     def resolve_commit(self, repo: RepoRef, ref: str) -> tuple[str, str]:

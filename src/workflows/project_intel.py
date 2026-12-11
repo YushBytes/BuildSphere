@@ -27,6 +27,7 @@ from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
+from src.acquisition.network import AcquisitionError
 from src.boom.engine import (
     GateDecision,
     TaskCancelled,
@@ -42,10 +43,15 @@ from src.config import get_settings
 from src.intelligence.contracts import canonical_bytes
 from src.platform.artifacts import service as artifacts
 from src.platform.artifacts.models import Artifact
+from src.platform.models import Project, User
+from src.platform.secrets.service import SecretError
+from src.platform.services.errors import ForbiddenError, NotFoundError
 from src.project_intel import architecture, docs, graph, risks, service
 from src.project_intel.analyzers import ANALYZER_VERSION
 from src.project_intel.github import GitHubClient
 from src.project_intel.models import Finding, ProjectAnalysis, RepositorySnapshot, SnapshotFile
+
+from .acquisition import github_client, public_document
 
 WORKFLOW = "repository_analysis"
 T = TypeVar("T")
@@ -162,17 +168,37 @@ class ImportHandler(_Base):
         limits = service.Limits.from_settings()
         db = ctx.db
         try:
+            project = db.get(Project, ctx.project_id)
+            if project is None or project.is_archived:
+                raise TaskFailure(
+                    "SOURCE_ACCESS_REVOKED",
+                    "Restore the project before acquiring or analyzing source.",
+                    retryable=False,
+                )
             if spec.get("source") == "github":
+                credential_ref = spec.get("credential_ref")
+                client = self.github_factory()
+                if credential_ref:
+                    project = db.get(Project, ctx.project_id)
+                    actor = db.get(User, ctx.created_by)
+                    if project is None or actor is None:
+                        raise TaskFailure(
+                            "SOURCE_ACCESS_REVOKED",
+                            "The source acquisition identity is no longer available.",
+                            retryable=False,
+                        )
+                    client = github_client(db, project, actor, credential_ref)
                 meta, result = service.import_github(
                     spec["repository_url"],
                     spec.get("ref"),
                     blobs,
                     limits,
-                    self.github_factory(),
+                    client,
                     _check(ctx),
                     strategy=get_settings().pi_github_strategy,
+                    expected_commit_sha=spec.get("expected_commit_sha"),
                 )
-            elif spec.get("source") == "archive":
+            elif spec.get("source") in {"archive", "api"}:
                 row = artifacts.get_for_project(db, ctx.project_id, str(spec.get("archive_artifact_id")))
                 if row is None:
                     raise TaskFailure("ARCHIVE_NOT_FOUND", "The uploaded archive is missing.", retryable=False)
@@ -184,10 +210,37 @@ class ImportHandler(_Base):
                     ) from None
                 meta, result = service.import_archive(data, blobs, limits, _check(ctx))
                 meta["archive_artifact_id"] = row.id
+                if spec.get("source") == "api":
+                    meta["source_type"] = "api"
+            elif spec.get("source") == "website":
+                data, provenance = public_document(spec["url"])
+                _check(ctx)()
+                meta, result = service.import_archive(data, blobs, limits, _check(ctx))
+                meta.update(provenance)
+            elif spec.get("source") == "snapshot":
+                snapshot = db.get(RepositorySnapshot, spec.get("snapshot_id"))
+                if (
+                    snapshot is None
+                    or snapshot.project_id != ctx.project_id
+                    or snapshot.organization_id != ctx.organization_id
+                ):
+                    raise TaskFailure("SNAPSHOT_MISSING", "Source version not found in this project.", retryable=False)
+                return TaskOutcome.succeeded(
+                    snapshot_id=snapshot.id,
+                    reused_snapshot=True,
+                    manifest_sha256=snapshot.manifest_sha256,
+                    files=snapshot.file_count,
+                )
             else:
                 raise TaskFailure("INVALID_SOURCE", "Unknown import source.", retryable=False)
         except service.ImportFailure as exc:
             raise TaskFailure(exc.code, exc.message, retryable=exc.retryable) from None
+        except (SecretError, AcquisitionError) as exc:
+            raise TaskFailure(exc.code, exc.message, retryable=False) from None
+        except (ForbiddenError, NotFoundError):
+            raise TaskFailure(
+                "SOURCE_ACCESS_REVOKED", "Repository acquisition permission is no longer available.", retryable=False
+            ) from None
         finally:
             db.rollback()
         if not result.files:
@@ -282,6 +335,7 @@ class ImportHandler(_Base):
             manifest_sha256=manifest_sha,
             commit_sha=meta.get("commit_sha"),
             files=len(result.files),
+            acquisition={**meta, "observed_at": datetime.now(UTC).isoformat()},
         )
 
 
@@ -442,7 +496,7 @@ class StaticStep(StepHandler):
     task_type, step, json_output = "project_intel.static", "static", False
 
     def compute(self, ctx, snap, files, inputs, blobs):
-        return service.static_analysis(files, blobs), {}
+        return service.static_analysis(files, blobs, _check(ctx)), {}
 
 
 class DependenciesStep(StepHandler):

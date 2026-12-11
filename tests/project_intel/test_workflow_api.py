@@ -23,6 +23,7 @@ from src.platform.models import MembershipRole
 from src.platform.repositories import organizations as organizations_repo
 from src.platform.repositories import projects as projects_repo
 from src.platform.usage.models import UsageLedgerEntry
+from src.project_intel.analyzers import ANALYZER_VERSION
 from src.project_intel.github import GitHubClient
 from src.project_intel.models import ProjectAnalysis, RepositorySnapshot
 from src.workflows.agents import build_agent_registry
@@ -670,7 +671,7 @@ def test_repository_tools_are_read_only():
 
 def test_analysis_rows_are_project_scoped(analyzed, db, project):
     a = db.get(ProjectAnalysis, analyzed["analysis_id"])
-    assert a.project_id == project.id and a.analyzer_version == "pi-1.0"
+    assert a.project_id == project.id and a.analyzer_version == ANALYZER_VERSION
 
 
 def test_a_failed_step_can_be_resumed_without_recomputing_earlier_steps(client, wired, project, user, db, monkeypatch):

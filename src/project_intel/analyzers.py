@@ -1,9 +1,9 @@
 """
 Static analyzers (Phase 5). Parsing only: repository code is NEVER imported,
 executed, built or installed. Python uses the standard-library `ast` parser
-(`ast.parse` does not run code). JavaScript/TypeScript use conservative
-regular expressions and are labelled `heuristic` everywhere: they are not
-equivalent to a real parser. Other languages are inventoried only.
+(`ast.parse` does not run code). JavaScript/TypeScript use bounded Tree-sitter
+syntax parsing and conservative relationship resolution. SQL DDL remains
+heuristic. Other programming languages are inventoried only.
 
 Every extracted item carries its line range so that downstream evidence
 always points to real source locations.
@@ -15,8 +15,8 @@ import posixpath
 import re
 from typing import Any
 
-ANALYZER_VERSION = "pi-1.0"
-SUPPORT = {"python": "full", "javascript": "heuristic", "typescript": "heuristic", "sql": "heuristic"}
+ANALYZER_VERSION = "pi-2.1"
+SUPPORT = {"python": "full", "javascript": "structured", "typescript": "structured", "sql": "heuristic"}
 HTTP_METHODS = ("get", "post", "put", "patch", "delete", "options", "head")
 _AUTH_HINT = re.compile(r"auth|user|admin|token|security|permission|current|principal|login|scope", re.IGNORECASE)
 
@@ -42,14 +42,36 @@ def analyze_file(path: str, language: str, text: str) -> dict[str, Any]:
         "migration": None,
         "signals": [],
         "entrypoints": [],
+        "environment_reads": [],
         "error": None,
     }
     if language == "python":
         return _python(path, text, base)
     if language in ("javascript", "typescript"):
-        return _javascript(path, text, base)
+        from .javascript import analyze as analyze_javascript
+
+        return analyze_javascript(path, language, text, base)
     if language == "sql":
         return _sql(text, base)
+    if language == "html":
+        from .observations import analyze as analyze_html
+
+        return analyze_html(text, base)
+    if language in {"json", "yaml"} and posixpath.basename(path).lower() in {
+        "openapi.json",
+        "openapi.yaml",
+        "openapi.yml",
+        "swagger.json",
+        "swagger.yaml",
+        "swagger.yml",
+    }:
+        from .api_documents import analyze as analyze_api
+
+        try:
+            return analyze_api(path, text, base)
+        except ValueError as exc:
+            base.update(support="failed", error=str(exc))
+            return base
     return base
 
 
@@ -89,10 +111,12 @@ def _resolve_relative(path: str, module: str | None, level: int) -> str:
 
 
 def _signature(fn: ast.FunctionDef | ast.AsyncFunctionDef) -> str:
+    from src.quality.secrets import redact
+
     try:
         args = ast.unparse(fn.args)
         returns = f" -> {ast.unparse(fn.returns)}" if fn.returns else ""
-        return f"({args}){returns}"[:300]
+        return redact(f"({args}){returns}")[:300]
     except Exception:  # noqa: BLE001 — unparse is best-effort display text
         return "(…)"
 
@@ -168,6 +192,22 @@ def _python(path: str, text: str, out: dict[str, Any]) -> dict[str, Any]:
     if posixpath.basename(path) == "urls.py":
         _django_urls(tree, out)
     _python_signals(tree, out)
+    for env_node in ast.walk(tree):
+        key = None
+        if (
+            isinstance(env_node, ast.Call)
+            and _dotted(env_node.func) in {"os.getenv", "os.environ.get"}
+            and env_node.args
+        ):
+            key = _const_str(env_node.args[0])
+        elif isinstance(env_node, ast.Subscript) and _dotted(env_node.value) == "os.environ":
+            key = _const_str(env_node.slice)
+        if (
+            isinstance(env_node, (ast.Call, ast.Subscript))
+            and key
+            and re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]{0,127}", key)
+        ):
+            out["environment_reads"].append({"name": key, "line": env_node.lineno, "method": "python_ast"})
     return out
 
 
@@ -502,77 +542,8 @@ def _python_signals(tree: ast.Module, out: dict[str, Any]) -> None:
             )
 
 
-# ── JavaScript / TypeScript (heuristic) ─────────────────────────────────────
-
-_JS_IMPORT = re.compile(r"""^\s*import\s+(?:[\w*{}\s,]+\s+from\s+)?['"]([^'"]+)['"]""", re.MULTILINE)
-_JS_REQUIRE = re.compile(r"""require\(\s*['"]([^'"]+)['"]\s*\)""")
-_JS_FUNC = re.compile(
-    r"^\s*(?:export\s+)?(?:default\s+)?(?:async\s+)?function\s*\*?\s*([A-Za-z_$][\w$]*)", re.MULTILINE
-)
-_JS_ARROW = re.compile(r"^\s*(?:export\s+)?(?:const|let|var)\s+([A-Za-z_$][\w$]*)\s*=\s*(?:async\s*)?\(", re.MULTILINE)
-_JS_CLASS = re.compile(r"^\s*(?:export\s+)?(?:default\s+)?class\s+([A-Za-z_$][\w$]*)", re.MULTILINE)
-_JS_ROUTE = re.compile(r"""\b([A-Za-z_$][\w$]*)\.(get|post|put|patch|delete|all)\(\s*['"`]([^'"`]+)['"`]""")
-_JS_EVAL = re.compile(r"\beval\s*\(|new\s+Function\s*\(")
-
-
 def _line_of(text: str, index: int) -> int:
     return text.count("\n", 0, index) + 1
-
-
-def _javascript(path: str, text: str, out: dict[str, Any]) -> dict[str, Any]:
-    out["module"] = path
-    for regex in (_JS_IMPORT, _JS_REQUIRE):
-        for m in regex.finditer(text):
-            spec = m.group(1)
-            target = posixpath.normpath(posixpath.join(posixpath.dirname(path), spec)) if spec.startswith(".") else spec
-            out["imports"].append(
-                {
-                    "module": target,
-                    "names": [],
-                    "line": _line_of(text, m.start()),
-                    "relative": spec.startswith("."),
-                    "raw": spec,
-                }
-            )
-    for regex, kind in ((_JS_CLASS, "class"), (_JS_FUNC, "function"), (_JS_ARROW, "function")):
-        for m in regex.finditer(text):
-            line = _line_of(text, m.start())
-            out["symbols"].append(
-                {
-                    "kind": kind,
-                    "name": m.group(1),
-                    "qualname": m.group(1),
-                    "line_start": line,
-                    "line_end": line,
-                    "decorators": [],
-                    "signature": None,
-                    "async": False,
-                }
-            )
-    for m in _JS_ROUTE.finditer(text):
-        if m.group(1) in ("app", "router", "server", "api", "routes") or m.group(1).endswith("Router"):
-            line = _line_of(text, m.start())
-            out["routes"].append(
-                {
-                    "method": m.group(2).upper() if m.group(2) != "all" else "ANY",
-                    "path": m.group(3),
-                    "handler": None,
-                    "line_start": line,
-                    "line_end": line,
-                    "framework": "express",
-                    "router": m.group(1),
-                    "auth": [],
-                    "request_model": None,
-                    "response_model": None,
-                    "support": "heuristic",
-                    "prefix_resolved": False,
-                }
-            )
-    for m in _JS_EVAL.finditer(text):
-        out["signals"].append(
-            {"rule": "dynamic_execution", "line": _line_of(text, m.start()), "detail": "eval()/new Function()"}
-        )
-    return out
 
 
 # ── SQL (heuristic DDL) ─────────────────────────────────────────────────────

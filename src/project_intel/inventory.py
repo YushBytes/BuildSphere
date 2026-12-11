@@ -59,6 +59,8 @@ LANGUAGES_BY_EXT = {
     ".jsx": "javascript",
     ".ts": "typescript",
     ".tsx": "typescript",
+    ".mts": "typescript",
+    ".cts": "typescript",
     ".java": "java",
     ".c": "c",
     ".h": "c",

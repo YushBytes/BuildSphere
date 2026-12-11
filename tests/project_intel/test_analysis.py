@@ -177,16 +177,21 @@ def test_syntax_errors_and_unsupported_languages_are_reported_honestly(analyzed)
     assert java["support"] == "inventory_only" and java["symbols"] == []
     unknowns = analyzed["arch"]["unknowns"]
     assert unknowns["inventory_only_languages"] == {"java": 1}
-    assert {"javascript", "sql"} <= set(unknowns["heuristic_languages"])
+    assert set(unknowns["heuristic_languages"]) == {"sql"}
+    assert analyzed["static"]["web/server.js"]["parser"] == "tree_sitter"
     assert {"path": "broken.py", "error": broken["error"]} in unknowns["parse_failures"]
 
 
-def test_javascript_is_heuristic_and_sql_ddl_is_extracted(analyzed):
+def test_javascript_is_structured_and_sql_ddl_is_extracted(analyzed):
     js = analyzed["static"]["web/server.js"]
-    assert js["support"] == "heuristic"
+    assert js["support"] == "structured" and js["parser_version"] == "0.27.0"
     assert {i["module"] for i in js["imports"]} == {"express", "web/util"}
     assert {(r["method"], r["path"]) for r in js["routes"]} == {("GET", "/health"), ("POST", "/items")}
-    assert all(r["support"] == "heuristic" for r in js["routes"])
+    routes = {route["path"]: route for route in js["routes"]}
+    assert routes["/health"]["support"] == "structured"
+    assert routes["/health"]["reachability"] == "declared_only"
+    assert routes["/items"]["support"] == "heuristic"
+    assert routes["/items"]["reachability"] == "unresolved_receiver"
     sql = analyzed["static"]["db/schema.sql"]["models"][0]
     assert sql["table"] == "invoices" and sql["foreign_keys"][0]["target_table"] == "orders"
 
@@ -362,7 +367,14 @@ def test_graph_relationships_come_from_extracted_facts(analyzed):
     assert {b[1] for a, b in _edges(g, "EXPOSES")} == {"GET /orders/", "POST /orders/", "GET /health", "POST /items"}
     assert ("Order", "Customer") in {(a[1], b[1]) for a, b in _edges(g, "RELATED_TO")}
     for e in g["edges"]:
-        assert e["evidence"]["method"] in ("inventory", "python_ast", "heuristic_regex", "manifest", "derived")
+        assert e["evidence"]["method"] in (
+            "inventory",
+            "python_ast",
+            "tree_sitter",
+            "heuristic_regex",
+            "manifest",
+            "derived",
+        )
         path = e["evidence"]["path"]
         if path:  # a real file, or a directory that contains real files
             assert path in SAMPLE_REPO or any(f.startswith(path + "/") for f in SAMPLE_REPO), path

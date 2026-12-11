@@ -35,6 +35,10 @@ NODE_KINDS = (
     "table",
     "dependency",
     "component",
+    "interface",
+    "enum",
+    "constant",
+    "type",
 )
 EDGE_KINDS = (
     "CONTAINS",
@@ -60,6 +64,10 @@ _PRIORITY = {
     "module": 7,
     "class": 8,
     "function": 9,
+    "interface": 8,
+    "enum": 8,
+    "constant": 9,
+    "type": 9,
 }
 
 
@@ -188,9 +196,9 @@ def build(
             modules[f["module"]] = mid
             g.edge("IMPLEMENTS", file_node, mid, path=f["path"], line=1, method="python_ast")
             g.edge("CONTAINS", components[component_of(f["path"])], mid, path=f["path"], line=None, method="derived")
-        method = "python_ast" if f["language"] == "python" else "heuristic_regex"
+        method = f.get("parser") or ("python_ast" if f["language"] == "python" else "heuristic_regex")
         for sym in f["symbols"]:
-            kind = "class" if sym["kind"] == "class" else "function"
+            kind = sym["kind"] if sym["kind"] in NODE_KINDS else "function"
             sid = g.node(
                 kind,
                 f"{f['path']}::{sym['qualname']}",
@@ -248,6 +256,22 @@ def build(
                     "CALLS", caller, callee, path=f["path"], line=call["line"], method="python_ast", support="resolved"
                 )
 
+    from .javascript import relationships
+
+    for relation in relationships(static, architecture["_module_edges"]):
+        source_node = symbols.get(relation["source"])
+        target_node = symbols.get(relation["target"])
+        if source_node and target_node:
+            g.edge(
+                relation["kind"],
+                source_node,
+                target_node,
+                path=relation["source"][0],
+                line=relation["line"],
+                method="tree_sitter",
+                basis=relation["basis"],
+            )
+
     for f in static:
         for r in f["routes"]:
             eid = g.node(
@@ -271,11 +295,18 @@ def build(
                 eid,
                 path=f["path"],
                 line=r["line_start"],
-                method="python_ast" if f["language"] == "python" else "heuristic_regex",
+                method=f.get("parser") or ("python_ast" if f["language"] == "python" else "heuristic_regex"),
             )
             handler = symbols.get((f["path"], r["handler"])) if r.get("handler") else None
             if handler:
-                g.edge("IMPLEMENTS", handler, eid, path=f["path"], line=r["line_start"], method="python_ast")
+                g.edge(
+                    "IMPLEMENTS",
+                    handler,
+                    eid,
+                    path=f["path"],
+                    line=r["line_start"],
+                    method=f.get("parser") or "python_ast",
+                )
 
     table_ids: dict[str, str] = {}
     for f in static:

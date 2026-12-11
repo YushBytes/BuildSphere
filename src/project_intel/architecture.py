@@ -14,6 +14,8 @@ import re
 from collections import Counter, defaultdict
 from typing import Any
 
+from .module_resolution import resolve
+
 FRAMEWORKS = {
     "fastapi": ("FastAPI", "web framework"),
     "flask": ("Flask", "web framework"),
@@ -28,6 +30,14 @@ FRAMEWORKS = {
     "react": ("React", "UI library"),
     "next": ("Next.js", "web framework"),
     "vue": ("Vue", "UI framework"),
+    "svelte": ("Svelte", "UI framework"),
+    "@nestjs/core": ("NestJS", "web framework"),
+    "@sveltejs/kit": ("SvelteKit", "web framework"),
+    "vite": ("Vite", "build tool"),
+    "tailwindcss": ("Tailwind CSS", "styling"),
+    "psycopg2-binary": ("PostgreSQL driver", "database client"),
+    "redis": ("Redis client", "database client"),
+    "mongoose": ("Mongoose", "ODM"),
     "@angular/core": ("Angular", "UI framework"),
     "jest": ("Jest", "testing"),
     "vitest": ("Vitest", "testing"),
@@ -86,22 +96,25 @@ def resolve_internal_imports(static: list[dict[str, Any]]) -> list[dict[str, Any
                             break
                     if target:
                         break
-            elif imp.get("relative"):
-                base = imp["module"]
-                for ext in ("", ".ts", ".tsx", ".js", ".jsx", ".mjs", "/index.ts", "/index.js", "/index.tsx"):
-                    if base + ext in paths:
-                        target = base + ext
-                        break
+            elif f["language"] in {"javascript", "typescript"}:
+                target, _ = resolve(imp, f, paths)
             if target and target != f["path"]:
                 edges.append(
                     {
                         "source": f["path"],
                         "target": target,
                         "line": imp["line"],
-                        "method": "python_ast" if f["language"] == "python" else "heuristic_regex",
+                        "specifiers": [imp["module"]],
+                        "method": f.get("parser") or ("python_ast" if f["language"] == "python" else "heuristic_regex"),
                     }
                 )
-    unique = {(e["source"], e["target"]): e for e in sorted(edges, key=lambda e: (e["source"], e["target"], e["line"]))}
+    unique: dict[tuple[str, str], dict[str, Any]] = {}
+    for edge in sorted(edges, key=lambda e: (e["source"], e["target"], e["line"])):
+        key = edge["source"], edge["target"]
+        if key in unique:
+            unique[key]["specifiers"] = sorted(set(unique[key]["specifiers"] + edge["specifiers"]))
+        else:
+            unique[key] = edge
     return list(unique.values())
 
 
@@ -268,13 +281,31 @@ def build_report(
     heuristic = sorted({f["language"] for f in static if f["support"] == "heuristic"})
     tests = by_cat.get("test", 0)
     sources = by_cat.get("source", 0)
+    resolution_counts: Counter[str] = Counter()
+    unresolved: list[dict[str, Any]] = []
+    source_paths = {file["path"] for file in static}
+    for file in static:
+        if file["language"] not in {"javascript", "typescript"}:
+            continue
+        for imp in file["imports"]:
+            _, resolution = resolve(imp, file, source_paths)
+            resolution_counts[resolution] += 1
+            if resolution != "resolved" and len(unresolved) < 100:
+                unresolved.append(
+                    {
+                        "path": file["path"],
+                        "module": imp.get("raw", imp["module"]),
+                        "line": imp["line"],
+                        "classification": resolution,
+                    }
+                )
 
     return {
         "schema": "buildsphere.architecture-report/1",
         "snapshot": snapshot,
         "overview": {
             "files": len(inventory),
-            "analyzed_files": len(static),
+            "analyzed_files": sum(file["support"] not in {"failed", "inventory_only"} for file in static),
             "by_category": dict(sorted(by_cat.items())),
             "languages": languages,
             "test_files": tests,
@@ -317,11 +348,65 @@ def build_report(
         "unknowns": {
             "inventory_only_languages": dict(sorted(unsupported.items())),
             "heuristic_languages": heuristic,
+            "partial_languages": sorted(
+                {file["language"] for file in static if file["support"] == "structured_partial"}
+            ),
             "parse_failures": failed[:100],
             "not_analyzed": "Runtime behaviour, dynamic imports, reflection, generated code and configuration "
             "loaded at runtime are not analyzed. Nothing was executed.",
         },
         "_module_edges": module_edges,
+        "coverage": {
+            "by_language": dict(Counter(file["language"] for file in static)),
+            "javascript_import_resolution": dict(resolution_counts),
+            "unresolved_javascript_imports": unresolved,
+            "unresolved_javascript_imports_truncated": sum(
+                count for kind, count in resolution_counts.items() if kind != "resolved"
+            )
+            > len(unresolved),
+            "by_support": dict(Counter(file["support"] for file in static)),
+            "by_parser": dict(
+                Counter(
+                    file.get(
+                        "parser",
+                        "python_ast"
+                        if file["language"] == "python"
+                        else "heuristic_regex"
+                        if file["support"] == "heuristic"
+                        else "inventory_only",
+                    )
+                    for file in static
+                )
+            ),
+            "symbols_extracted": sum(len(file["symbols"]) for file in static),
+            "calls_observed": sum(len(file["calls"]) for file in static),
+            "diagnostics": [
+                {"path": file["path"], "support": file["support"], "error": file["error"]}
+                for file in static
+                if file["error"]
+            ][:100],
+            "api_specifications": [
+                {"path": file["path"], **file["api_specification"]} for file in static if file.get("api_specification")
+            ][:20],
+            "public_observations": [
+                {"path": file["path"], **file["public_observations"]}
+                for file in static
+                if file.get("public_observations")
+            ][:20],
+            "note": "Syntax extraction is not runtime execution, endpoint testing or complete semantic resolution.",
+        },
+        "configuration": {
+            "environment_reads": [
+                {"path": file["path"], **read} for file in static for read in file.get("environment_reads", [])
+            ][:500],
+            "environment_reads_total": sum(len(file.get("environment_reads", [])) for file in static),
+            "scope": (
+                "Literal conventional environment reads; names only, no default or secret values. Aliases unresolved."
+            ),
+            "files": [
+                file["path"] for file in inventory if file["category"] in {"configuration", "infrastructure", "build"}
+            ][:200],
+        },
     }
 
 
