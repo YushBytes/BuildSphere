@@ -15,7 +15,7 @@ export function layoutXray(input: GraphNode[], relationships: GraphEdge[], mode:
     for (const node of chosen) {
         const group = mode === "Journey" ? directedPath ? "Directed source pathway" : "Available source entities" : layer(node.kind);
         const members = bands.get(group) ?? [];
-        members.push({ id: node.id, label: node.name, kind: node.kind, shape: form(node.kind), group, findings: typeof node.attrs.findings_count === "number" ? node.attrs.findings_count : 0,
+        members.push({ id: node.id, label: node.name + (typeof node.attrs.findings_count === "number" && node.attrs.findings_count > 0 ? ` · ${node.attrs.findings_count} path findings (loaded page)` : ""), kind: node.kind, shape: form(node.kind), group, findings: typeof node.attrs.findings_count === "number" ? node.attrs.findings_count : 0,
             source: node.path ? { path: node.path, line: node.line_start ?? undefined } : null });
         bands.set(group, members);
     }

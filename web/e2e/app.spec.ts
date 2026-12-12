@@ -653,7 +653,7 @@ test("X-Ray cold loading never poisons the overview camera",async({page})=>{
   await api(page,base());
   let release=()=>{};
   const pending=new Promise<void>(resolve=>{release=resolve;});
-  await page.route("**/xray/**",async route=>{await pending;await route.fallback();});
+  await page.route("**/api/bs/**/xray/**",async route=>{await pending;await route.fallback();});
   await page.goto(`/projects/${P}/xray`);
   const canvas=page.getByTestId("observatory-canvas");
   await expect(canvas).toBeVisible();
