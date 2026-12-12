@@ -45,8 +45,33 @@ async function api(page: Page, routes: Record<string, Route>) {
 const org = () => fx("platform_organizations")[0].organization.id as string;
 const project = () => ({ ...fx("platform_project"), id: P, name: "Gym Booking" });
 
+function understandingRoutes(): Record<string, Route> {
+  const view = fx("understanding");
+  const root = `${v1}/repository/snapshots/${view.version_id}/analyses/${view.analysis_id}`;
+  const routes: Record<string, Route> = {
+    [`GET ${v1}/repository/snapshots`]: fx("understanding_snapshots"),
+    [`GET ${v1}/repository/snapshots/${view.version_id}/context`]: { ...fx("understanding_context"), project_name: "Gym Booking" },
+    [`GET ${root}/understanding`]: view,
+    [`GET ${root}/semantic`]: fx("understanding_semantic"),
+    [`GET ${root}/understanding/check`]: fx("understanding_check"),
+    [`POST ${root}/understanding/check`]: fx("understanding_check_answer"),
+    [`GET ${v1}/repository/local-ai`]: { available: false, model: "qwen3.5:4b" },
+  };
+  const navigation = fx("understanding_navigation");
+  for (const [key, scene] of Object.entries(navigation.scenes)) {
+    const [focus, include_context] = key.split(":");
+    routes[`GET ${root}/semantic?${new URLSearchParams({ focus: focus!, include_context: include_context! })}`] = scene;
+  }
+  for (const proof of navigation.proofs) {
+    const url = `${root}/evidence/${proof.symbol_id}${proof.line ? `?start_line=${proof.line}` : ""}`;
+    routes[`GET ${url}`] = () => ({ status: proof.status, body: proof.body });
+  }
+  return routes;
+}
+
 function base(): Record<string, Route> {
   return {
+    ...understandingRoutes(),
     "GET platform/organizations": fx("platform_organizations"),
     "GET platform/users/me": fx("platform_me"),
     [`GET platform/organizations/${org()}/workspace`]: {...fx("workspace_portfolio"),items:fx("workspace_portfolio").items.map((entry:Record<string,unknown>)=>({...entry,project:project()}))},
@@ -221,6 +246,14 @@ test("observatory preserves scoped source access when WebGL is unavailable", asy
       version:{version_id:version,analysis_id:analysis,analysis_status:"ready",analyzer_version:"fixture"},
       capabilities:{semantic_graph:true,source:true},
     },
+    [`GET ${path}/understanding`]: {
+      schema_version:1, version_id:version, analysis_id:analysis, analyzer_version:"fixture", source_type:"archive",
+      source_scope:"Controlled static source fixture; runtime behavior unknown.", counts:{graph_nodes:1,graph_edges:0,files:1},
+      coverage:{by_support:{full:1}}, unknowns:["Runtime behavior is unknown."], excerpt:false,
+      topics:[{id:"overview", title:"What this project does",category:"overview",basis:"controlled source declaration",
+        description:"The source declares booking; its wider product purpose is unknown.",
+        evidence:[{symbol_id:node,path:"booking.py",line:7}],steps:[],details:{},limitations:"Static source only."}],
+    },
     [`GET ${path}/semantic`]: {
       version_id:version,analysis_id:analysis,truncated:false,
       entities:[{id:node,name:"booking",kind:"function",path:"booking.py"}],relationships:[],
@@ -235,7 +268,8 @@ test("observatory preserves scoped source access when WebGL is unavailable", asy
   await expect(page.getByText("3D is unavailable. Explore the same source entities below.")).toBeVisible();
   await expect(page.getByRole("button",{name:"booking function"})).toHaveAttribute("aria-pressed","true");
   await expect(page.getByRole("region",{name:"Source excerpt"})).toContainText("return True");
-  await expect(page.getByRole("button",{name:"Explain with local AI"})).toBeDisabled();
+  await expect(page.getByRole("button",{name:"Explain with local AI"})).toHaveCount(0);
+  await expect(page.getByRole("button",{name:"Find saved explanation"})).toBeVisible();
   await expectAccessible(page);
 });
 
@@ -658,7 +692,7 @@ test("large repositories start with architecture and imported-code guidance",asy
   await expect(page.getByText(/Loaded \d+ of 3805 matching nodes/)).toBeVisible();
 });
 
-test("learning progress survives reload for the selected repository version", async ({page}) => {
+test("earlier learning tools preserve progress for the selected repository version", async ({page}) => {
   const analyses = fx("repo_analyses");
   const analysis = analyses.items[0];
   await api(page, {
@@ -668,10 +702,13 @@ test("learning progress survives reload for the selected repository version", as
     [`GET ${v1}/copilot/turns`]: [],
   });
   await page.goto(`/projects/${P}/learn`);
-  await expect(page.getByRole("heading",{name:"Learn your project"})).toBeVisible();
-  await page.getByRole("button",{name:"Mark reviewed",exact:true}).click();
+  await expect(page.getByRole("heading",{name:"Learn your project",exact:true})).toBeVisible();
+  await page.getByRole("button",{name:"Earlier learning and presentation tools",exact:true}).click();
+  const legacy=page.getByRole("region",{name:"Earlier learning tools",exact:true});
+  await legacy.getByRole("button",{name:"Mark reviewed",exact:true}).click();
   await page.reload();
-  await expect(page.getByRole("button",{name:"Mark unread",exact:true})).toBeVisible();
+  await page.getByRole("button",{name:"Earlier learning and presentation tools",exact:true}).click();
+  await expect(legacy.getByRole("button",{name:"Mark unread",exact:true})).toBeVisible();
   await expectAccessible(page);
   const learningCaptureDir = process.env.BUILDSPHERE_SCREENSHOT_ROOT ?? join(__dirname, "..", "..", "docs", "buildsphere-v2", "screenshots");
   mkdirSync(learningCaptureDir, {recursive:true});
@@ -877,4 +914,45 @@ test("keyboard: skip link and focusable navigation", async ({ page, isMobile }) 
   await expect(page.getByRole("link", { name: "Skip to content" })).toBeFocused();
   await page.keyboard.press("Enter");
   await expect(page.locator("#main")).toBeVisible();
+});
+
+
+test("understanding follows scoped pathways and learning resumes without automatic inference", async ({page}) => {
+  const view=fx("understanding"), version=view.version_id;
+  const posted=await api(page,base());
+  await page.goto(`/projects/${P}/understand?version=${version}`);
+  await expect(page.getByRole("heading",{name:"What this project does",exact:true})).toBeVisible();
+  await expect(page.getByRole("region",{name:"Source excerpt",exact:true})).toContainText("README.md");
+  await expect(page.getByText(/The scene is a bounded excerpt/)).toBeVisible();
+  await page.getByLabel("Explanation depth",{exact:true}).selectOption("developer");
+  await expect(page.getByRole("heading",{name:"Follow the implementation",exact:true})).toBeVisible();
+  await page.getByRole("button",{name:"Features & pathways",exact:true}).click();
+  const feature=view.topics.find((topic:{category:string})=>topic.category==="feature");
+  await expect(page.getByRole("heading",{name:feature.title,exact:true})).toBeVisible();
+  await expect(page.getByRole("heading",{name:"Explanatory pathway",exact:true})).toBeVisible();
+  await page.getByRole("button",{name:"Next step",exact:true}).click();
+  const step=feature.steps[1];
+  await expect(page.getByRole("region",{name:"Selected explanation step",exact:true})).toContainText(step.explanation);
+  const proof=step.evidence.find((ref:{symbol_id:string})=>ref.symbol_id===step.entity_id);
+  await expect(page.getByRole("region",{name:"Source excerpt",exact:true})).toContainText(proof.path);
+  await page.goto(`/projects/${P}/learn?version=${version}`);
+  await page.getByRole("button",{name:"Project story",exact:true}).click();
+  await page.getByRole("button",{name:"Check your understanding",exact:true}).click();
+  const practice=page.getByRole("region",{name:"Optional comprehension check",exact:true});
+  await practice.getByRole("button",{name:"README.md",exact:true}).click();
+  await expect(practice.getByText(/Correct source location/)).toBeVisible();
+  await page.getByRole("button",{name:"Mark reviewed",exact:true}).click();
+  await page.reload();
+  await expect(page.getByRole("button",{name:"Mark unread",exact:true})).toBeVisible();
+  expect(posted.some(call=>call.path.includes("/explanations"))).toBe(false);
+  await expectAccessible(page);
+});
+
+test("understanding rejects an unavailable explicit source without substituting another version",async({page})=>{
+  const posted=await api(page,base());
+  await page.goto(`/projects/${P}/understand?version=ffffffff-ffff-4fff-8fff-ffffffffffff`);
+  await expect(page.getByRole("alert").filter({hasText:"another version has not been substituted"})).toBeVisible();
+  await expect(page.getByTestId("observatory-canvas")).toHaveCount(0);
+  expect(posted.some(call=>call.path.includes("/explanations"))).toBe(false);
+  await expectAccessible(page);
 });

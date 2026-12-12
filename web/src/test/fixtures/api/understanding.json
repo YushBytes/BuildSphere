@@ -1,0 +1,2837 @@
+{
+  "analysis_current": true,
+  "analysis_id": "b816f275-2ae6-4d15-b706-065dca2d239b",
+  "analyzer_version": "pi-2.3",
+  "counts": {
+    "feature_candidates_shown": 18,
+    "files": 24,
+    "graph_edges": 125,
+    "graph_nodes": 90
+  },
+  "coverage": {
+    "api_specifications_shown": 0,
+    "by_language": {
+      "java": 1,
+      "javascript": 2,
+      "python": 13,
+      "sql": 1
+    },
+    "by_parser": {
+      "heuristic_regex": 1,
+      "inventory_only": 1,
+      "python_ast": 13,
+      "tree_sitter": 2
+    },
+    "by_support": {
+      "failed": 1,
+      "full": 12,
+      "heuristic": 1,
+      "inventory_only": 1,
+      "structured": 2
+    },
+    "calls_observed": 17,
+    "diagnostics": [
+      {
+        "error": "syntax_error: line 1",
+        "path": "broken.py",
+        "support": "failed"
+      }
+    ],
+    "diagnostics_excerpt": false,
+    "note": "Syntax extraction is not runtime execution, endpoint testing or complete semantic resolution.",
+    "public_observations_shown": 0,
+    "symbols_extracted": 16
+  },
+  "excerpt": true,
+  "objective": null,
+  "schema_version": 1,
+  "source_scope": "Repository source; static analysis, not observed execution.",
+  "source_type": "archive",
+  "topics": [
+    {
+      "basis": "documentation and source inventory",
+      "category": "overview",
+      "description": "Compare the project's description with extracted declarations. Purpose and intended users remain unknown unless supported by those sources.",
+      "details": {
+        "documentation_excerpts": [],
+        "documentation_is_implementation_proof": false,
+        "languages": [
+          {
+            "files": 14,
+            "language": "python"
+          },
+          {
+            "files": 2,
+            "language": "javascript"
+          },
+          {
+            "files": 1,
+            "language": "java"
+          },
+          {
+            "files": 1,
+            "language": "json"
+          },
+          {
+            "files": 1,
+            "language": "markdown"
+          },
+          {
+            "files": 1,
+            "language": "requirements"
+          },
+          {
+            "files": 1,
+            "language": "sql"
+          },
+          {
+            "files": 1,
+            "language": "toml"
+          }
+        ],
+        "source_type": "static source"
+      },
+      "evidence": [
+        {
+          "line": null,
+          "path": "README.md",
+          "symbol_id": "a451623ea511a512c23c810f"
+        }
+      ],
+      "id": "overview",
+      "limitations": "README claims and repository names do not prove implemented functionality.",
+      "steps": [],
+      "title": "What this project does"
+    },
+    {
+      "basis": "inventory grouping",
+      "category": "architecture",
+      "description": "This source group contains 6 inventoried files.",
+      "details": {
+        "layer_basis": "directory naming inference",
+        "possible_layer": null
+      },
+      "evidence": [
+        {
+          "line": null,
+          "path": ".env",
+          "symbol_id": "56c17ad5d9463672f323ab46"
+        },
+        {
+          "line": null,
+          "path": "README.md",
+          "symbol_id": "a451623ea511a512c23c810f"
+        },
+        {
+          "line": null,
+          "path": "broken.py",
+          "symbol_id": "2fb78547562689aa9f32398d"
+        }
+      ],
+      "id": "architecture:(root)",
+      "limitations": "Directory names suggest organization; they do not prove deployed service boundaries.",
+      "steps": [],
+      "title": "(root)"
+    },
+    {
+      "basis": "inventory grouping",
+      "category": "architecture",
+      "description": "This source group contains 4 inventoried files.",
+      "details": {
+        "layer_basis": "directory naming inference",
+        "possible_layer": null
+      },
+      "evidence": [
+        {
+          "line": null,
+          "path": "app/__init__.py",
+          "symbol_id": "e5adb2979033c6570e9f664c"
+        },
+        {
+          "line": null,
+          "path": "app/auth.py",
+          "symbol_id": "df1770850b915742626cdfc7"
+        },
+        {
+          "line": null,
+          "path": "app/generated_pb2.py",
+          "symbol_id": "062020adc11633df8104c66b"
+        }
+      ],
+      "id": "architecture:app",
+      "limitations": "Directory names suggest organization; they do not prove deployed service boundaries.",
+      "steps": [],
+      "title": "app"
+    },
+    {
+      "basis": "inventory grouping",
+      "category": "architecture",
+      "description": "This source group contains 3 inventoried files.",
+      "details": {
+        "layer_basis": "directory naming inference",
+        "possible_layer": "domain"
+      },
+      "evidence": [
+        {
+          "line": null,
+          "path": "app/services/__init__.py",
+          "symbol_id": "ca117ef189c32f5d0b88b4ee"
+        },
+        {
+          "line": null,
+          "path": "app/services/helpers.py",
+          "symbol_id": "c279aadcc1704964405da788"
+        },
+        {
+          "line": null,
+          "path": "app/services/orders.py",
+          "symbol_id": "5ea2df8205271eaec6aeed48"
+        }
+      ],
+      "id": "architecture:app/services",
+      "limitations": "Directory names suggest organization; they do not prove deployed service boundaries.",
+      "steps": [],
+      "title": "app/services"
+    },
+    {
+      "basis": "inventory grouping",
+      "category": "architecture",
+      "description": "This source group contains 2 inventoried files.",
+      "details": {
+        "layer_basis": "directory naming inference",
+        "possible_layer": "interface"
+      },
+      "evidence": [
+        {
+          "line": null,
+          "path": "app/api/__init__.py",
+          "symbol_id": "af0bc1a2f8d704d30845637c"
+        },
+        {
+          "line": null,
+          "path": "app/api/orders.py",
+          "symbol_id": "8846c270c226e20ec75d4159"
+        }
+      ],
+      "id": "architecture:app/api",
+      "limitations": "Directory names suggest organization; they do not prove deployed service boundaries.",
+      "steps": [],
+      "title": "app/api"
+    },
+    {
+      "basis": "inventory grouping",
+      "category": "architecture",
+      "description": "This source group contains 2 inventoried files.",
+      "details": {
+        "layer_basis": "directory naming inference",
+        "possible_layer": "data"
+      },
+      "evidence": [
+        {
+          "line": null,
+          "path": "app/db/__init__.py",
+          "symbol_id": "5dd70110de8fc299e4e8ec58"
+        },
+        {
+          "line": null,
+          "path": "app/db/models.py",
+          "symbol_id": "018ee776d552d3070be2825d"
+        }
+      ],
+      "id": "architecture:app/db",
+      "limitations": "Directory names suggest organization; they do not prove deployed service boundaries.",
+      "steps": [],
+      "title": "app/db"
+    },
+    {
+      "basis": "inventory grouping",
+      "category": "architecture",
+      "description": "This source group contains 2 inventoried files.",
+      "details": {
+        "layer_basis": "directory naming inference",
+        "possible_layer": "interface"
+      },
+      "evidence": [
+        {
+          "line": null,
+          "path": "web/server.js",
+          "symbol_id": "dd9a6ad067720872e61981cb"
+        },
+        {
+          "line": null,
+          "path": "web/util.js",
+          "symbol_id": "83d8993e270a34556c50de80"
+        }
+      ],
+      "id": "architecture:web",
+      "limitations": "Directory names suggest organization; they do not prove deployed service boundaries.",
+      "steps": [],
+      "title": "web"
+    },
+    {
+      "basis": "inventory grouping",
+      "category": "architecture",
+      "description": "This source group contains 1 inventoried files.",
+      "details": {
+        "layer_basis": "directory naming inference",
+        "possible_layer": "data"
+      },
+      "evidence": [
+        {
+          "line": null,
+          "path": "db/schema.sql",
+          "symbol_id": "a03be0d5c6ed527376932b9b"
+        }
+      ],
+      "id": "architecture:db",
+      "limitations": "Directory names suggest organization; they do not prove deployed service boundaries.",
+      "steps": [],
+      "title": "db"
+    },
+    {
+      "basis": "inventory grouping",
+      "category": "architecture",
+      "description": "This source group contains 1 inventoried files.",
+      "details": {
+        "layer_basis": "directory naming inference",
+        "possible_layer": null
+      },
+      "evidence": [
+        {
+          "line": null,
+          "path": "migrations/versions/0001_init.py",
+          "symbol_id": "504afc422d772dac02bc91e9"
+        }
+      ],
+      "id": "architecture:migrations",
+      "limitations": "Directory names suggest organization; they do not prove deployed service boundaries.",
+      "steps": [],
+      "title": "migrations"
+    },
+    {
+      "basis": "inventory grouping",
+      "category": "architecture",
+      "description": "This source group contains 1 inventoried files.",
+      "details": {
+        "layer_basis": "directory naming inference",
+        "possible_layer": null
+      },
+      "evidence": [
+        {
+          "line": null,
+          "path": "src/Main.java",
+          "symbol_id": "5aa56827d426028da1e7adc8"
+        }
+      ],
+      "id": "architecture:src",
+      "limitations": "Directory names suggest organization; they do not prove deployed service boundaries.",
+      "steps": [],
+      "title": "src"
+    },
+    {
+      "basis": "inventory grouping",
+      "category": "architecture",
+      "description": "This source group contains 1 inventoried files.",
+      "details": {
+        "layer_basis": "directory naming inference",
+        "possible_layer": null
+      },
+      "evidence": [
+        {
+          "line": null,
+          "path": "static/logo.png",
+          "symbol_id": "3c9d00d03554db4f92591056"
+        }
+      ],
+      "id": "architecture:static",
+      "limitations": "Directory names suggest organization; they do not prove deployed service boundaries.",
+      "steps": [],
+      "title": "static"
+    },
+    {
+      "basis": "inventory grouping",
+      "category": "architecture",
+      "description": "This source group contains 1 inventoried files.",
+      "details": {
+        "layer_basis": "directory naming inference",
+        "possible_layer": "tests"
+      },
+      "evidence": [
+        {
+          "line": null,
+          "path": "tests/test_orders.py",
+          "symbol_id": "f05b04c49bef3e3cf4d864b2"
+        }
+      ],
+      "id": "architecture:tests",
+      "limitations": "Directory names suggest organization; they do not prove deployed service boundaries.",
+      "steps": [],
+      "title": "tests"
+    },
+    {
+      "basis": "declared/imported",
+      "category": "technology",
+      "description": "Detected as migrations; inspect its declaration or import evidence.",
+      "details": {
+        "category": "migrations",
+        "declarations": [],
+        "observations": [
+          {
+            "line": 1,
+            "path": "migrations/versions/0001_init.py",
+            "via": "import"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "line": 1,
+          "path": "migrations/versions/0001_init.py",
+          "symbol_id": "504afc422d772dac02bc91e9"
+        }
+      ],
+      "id": "technology:Alembic",
+      "limitations": "Declarations/imports do not prove live configuration or developer motives.",
+      "steps": [],
+      "title": "Alembic"
+    },
+    {
+      "basis": "declared/imported",
+      "category": "technology",
+      "description": "Detected as web framework; inspect its declaration or import evidence.",
+      "details": {
+        "category": "web framework",
+        "declarations": [
+          {
+            "constraint": "^4.18.0",
+            "line": 1,
+            "name": "express",
+            "path": "package.json"
+          }
+        ],
+        "observations": [
+          {
+            "line": 1,
+            "path": "package.json",
+            "via": "manifest"
+          },
+          {
+            "line": 1,
+            "path": "web/server.js",
+            "via": "import"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "line": 1,
+          "path": "package.json",
+          "symbol_id": "d7f6204f00b61069dcb6653b"
+        },
+        {
+          "line": 1,
+          "path": "web/server.js",
+          "symbol_id": "dd9a6ad067720872e61981cb"
+        }
+      ],
+      "id": "technology:Express",
+      "limitations": "Declarations/imports do not prove live configuration or developer motives.",
+      "steps": [],
+      "title": "Express"
+    },
+    {
+      "basis": "declared/imported",
+      "category": "technology",
+      "description": "Detected as web framework; inspect its declaration or import evidence.",
+      "details": {
+        "category": "web framework",
+        "declarations": [
+          {
+            "constraint": ">=0.100",
+            "line": 3,
+            "name": "fastapi",
+            "path": "pyproject.toml"
+          },
+          {
+            "constraint": "unspecified",
+            "line": 1,
+            "name": "fastapi",
+            "path": "requirements.txt"
+          }
+        ],
+        "observations": [
+          {
+            "line": 3,
+            "path": "pyproject.toml",
+            "via": "manifest"
+          },
+          {
+            "line": 1,
+            "path": "requirements.txt",
+            "via": "manifest"
+          },
+          {
+            "line": 1,
+            "path": "app/api/orders.py",
+            "via": "import"
+          },
+          {
+            "line": 1,
+            "path": "app/main.py",
+            "via": "import"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "line": 3,
+          "path": "pyproject.toml",
+          "symbol_id": "0ea01f10142a849753317c03"
+        },
+        {
+          "line": 1,
+          "path": "requirements.txt",
+          "symbol_id": "9eff2bb9998aa4e313215ef8"
+        },
+        {
+          "line": 1,
+          "path": "app/api/orders.py",
+          "symbol_id": "8846c270c226e20ec75d4159"
+        },
+        {
+          "line": 1,
+          "path": "app/main.py",
+          "symbol_id": "e931f4eab742695d7985bfe1"
+        }
+      ],
+      "id": "technology:FastAPI",
+      "limitations": "Declarations/imports do not prove live configuration or developer motives.",
+      "steps": [],
+      "title": "FastAPI"
+    },
+    {
+      "basis": "declared/imported",
+      "category": "technology",
+      "description": "Detected as testing; inspect its declaration or import evidence.",
+      "details": {
+        "category": "testing",
+        "declarations": [
+          {
+            "constraint": "29.0.0",
+            "line": 1,
+            "name": "jest",
+            "path": "package.json"
+          }
+        ],
+        "observations": [
+          {
+            "line": 1,
+            "path": "package.json",
+            "via": "manifest"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "line": 1,
+          "path": "package.json",
+          "symbol_id": "d7f6204f00b61069dcb6653b"
+        }
+      ],
+      "id": "technology:Jest",
+      "limitations": "Declarations/imports do not prove live configuration or developer motives.",
+      "steps": [],
+      "title": "Jest"
+    },
+    {
+      "basis": "declared/imported",
+      "category": "technology",
+      "description": "Detected as ORM; inspect its declaration or import evidence.",
+      "details": {
+        "category": "ORM",
+        "declarations": [
+          {
+            "constraint": "==2.0.36",
+            "line": 3,
+            "name": "sqlalchemy",
+            "path": "pyproject.toml"
+          }
+        ],
+        "observations": [
+          {
+            "line": 3,
+            "path": "pyproject.toml",
+            "via": "manifest"
+          },
+          {
+            "line": 1,
+            "path": "app/db/models.py",
+            "via": "import"
+          },
+          {
+            "line": 2,
+            "path": "app/db/models.py",
+            "via": "import"
+          },
+          {
+            "line": 2,
+            "path": "migrations/versions/0001_init.py",
+            "via": "import"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "line": 3,
+          "path": "pyproject.toml",
+          "symbol_id": "0ea01f10142a849753317c03"
+        },
+        {
+          "line": 1,
+          "path": "app/db/models.py",
+          "symbol_id": "018ee776d552d3070be2825d"
+        },
+        {
+          "line": 2,
+          "path": "app/db/models.py",
+          "symbol_id": "018ee776d552d3070be2825d"
+        },
+        {
+          "line": 2,
+          "path": "migrations/versions/0001_init.py",
+          "symbol_id": "504afc422d772dac02bc91e9"
+        }
+      ],
+      "id": "technology:SQLAlchemy",
+      "limitations": "Declarations/imports do not prove live configuration or developer motives.",
+      "steps": [],
+      "title": "SQLAlchemy"
+    },
+    {
+      "basis": "declared/imported",
+      "category": "technology",
+      "description": "Detected as testing; inspect its declaration or import evidence.",
+      "details": {
+        "category": "testing",
+        "declarations": [
+          {
+            "constraint": "unspecified",
+            "line": 6,
+            "name": "pytest",
+            "path": "pyproject.toml"
+          }
+        ],
+        "observations": [
+          {
+            "line": 6,
+            "path": "pyproject.toml",
+            "via": "manifest"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "line": 6,
+          "path": "pyproject.toml",
+          "symbol_id": "0ea01f10142a849753317c03"
+        }
+      ],
+      "id": "technology:pytest",
+      "limitations": "Declarations/imports do not prove live configuration or developer motives.",
+      "steps": [],
+      "title": "pytest"
+    },
+    {
+      "basis": "declared/imported",
+      "category": "technology",
+      "description": "Detected as HTTP client; inspect its declaration or import evidence.",
+      "details": {
+        "category": "HTTP client",
+        "declarations": [
+          {
+            "constraint": "==2.31.0",
+            "line": 2,
+            "name": "requests",
+            "path": "requirements.txt"
+          }
+        ],
+        "observations": [
+          {
+            "line": 2,
+            "path": "requirements.txt",
+            "via": "manifest"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "line": 2,
+          "path": "requirements.txt",
+          "symbol_id": "9eff2bb9998aa4e313215ef8"
+        }
+      ],
+      "id": "technology:requests",
+      "limitations": "Declarations/imports do not prove live configuration or developer motives.",
+      "steps": [],
+      "title": "requests"
+    },
+    {
+      "basis": "source inventory",
+      "category": "structure",
+      "description": "Prioritized as a source inventory entry. Language: python. Content: stored.",
+      "details": {
+        "category": "source",
+        "language": "python",
+        "reason": "source inventory entry"
+      },
+      "evidence": [
+        {
+          "line": null,
+          "path": "app/api/orders.py",
+          "symbol_id": "8846c270c226e20ec75d4159"
+        }
+      ],
+      "id": "file:8846c270c226e20ec75d4159",
+      "limitations": "Inventory presence does not prove behavior; source may be excluded or unsupported.",
+      "steps": [],
+      "title": "app/api/orders.py"
+    },
+    {
+      "basis": "source inventory",
+      "category": "structure",
+      "description": "Prioritized as a source inventory entry. Language: python. Content: stored.",
+      "details": {
+        "category": "source",
+        "language": "python",
+        "reason": "source inventory entry"
+      },
+      "evidence": [
+        {
+          "line": null,
+          "path": "app/auth.py",
+          "symbol_id": "df1770850b915742626cdfc7"
+        }
+      ],
+      "id": "file:df1770850b915742626cdfc7",
+      "limitations": "Inventory presence does not prove behavior; source may be excluded or unsupported.",
+      "steps": [],
+      "title": "app/auth.py"
+    },
+    {
+      "basis": "source inventory",
+      "category": "structure",
+      "description": "Prioritized as a source inventory entry. Language: python. Content: stored.",
+      "details": {
+        "category": "source",
+        "language": "python",
+        "reason": "source inventory entry"
+      },
+      "evidence": [
+        {
+          "line": null,
+          "path": "app/db/models.py",
+          "symbol_id": "018ee776d552d3070be2825d"
+        }
+      ],
+      "id": "file:018ee776d552d3070be2825d",
+      "limitations": "Inventory presence does not prove behavior; source may be excluded or unsupported.",
+      "steps": [],
+      "title": "app/db/models.py"
+    },
+    {
+      "basis": "source inventory",
+      "category": "structure",
+      "description": "Prioritized as a declared entry point. Language: python. Content: stored.",
+      "details": {
+        "category": "source",
+        "language": "python",
+        "reason": "declared entry point"
+      },
+      "evidence": [
+        {
+          "line": null,
+          "path": "app/main.py",
+          "symbol_id": "e931f4eab742695d7985bfe1"
+        }
+      ],
+      "id": "file:e931f4eab742695d7985bfe1",
+      "limitations": "Inventory presence does not prove behavior; source may be excluded or unsupported.",
+      "steps": [],
+      "title": "app/main.py"
+    },
+    {
+      "basis": "source inventory",
+      "category": "structure",
+      "description": "Prioritized as a source inventory entry. Language: python. Content: stored.",
+      "details": {
+        "category": "source",
+        "language": "python",
+        "reason": "source inventory entry"
+      },
+      "evidence": [
+        {
+          "line": null,
+          "path": "app/services/helpers.py",
+          "symbol_id": "c279aadcc1704964405da788"
+        }
+      ],
+      "id": "file:c279aadcc1704964405da788",
+      "limitations": "Inventory presence does not prove behavior; source may be excluded or unsupported.",
+      "steps": [],
+      "title": "app/services/helpers.py"
+    },
+    {
+      "basis": "source inventory",
+      "category": "structure",
+      "description": "Prioritized as a source inventory entry. Language: python. Content: stored.",
+      "details": {
+        "category": "source",
+        "language": "python",
+        "reason": "source inventory entry"
+      },
+      "evidence": [
+        {
+          "line": null,
+          "path": "app/services/orders.py",
+          "symbol_id": "5ea2df8205271eaec6aeed48"
+        }
+      ],
+      "id": "file:5ea2df8205271eaec6aeed48",
+      "limitations": "Inventory presence does not prove behavior; source may be excluded or unsupported.",
+      "steps": [],
+      "title": "app/services/orders.py"
+    },
+    {
+      "basis": "source inventory",
+      "category": "structure",
+      "description": "Prioritized as a database inventory entry. Language: python. Content: stored.",
+      "details": {
+        "category": "database",
+        "language": "python",
+        "reason": "database inventory entry"
+      },
+      "evidence": [
+        {
+          "line": null,
+          "path": "migrations/versions/0001_init.py",
+          "symbol_id": "504afc422d772dac02bc91e9"
+        }
+      ],
+      "id": "file:504afc422d772dac02bc91e9",
+      "limitations": "Inventory presence does not prove behavior; source may be excluded or unsupported.",
+      "steps": [],
+      "title": "migrations/versions/0001_init.py"
+    },
+    {
+      "basis": "source inventory",
+      "category": "structure",
+      "description": "Prioritized as a dependencies inventory entry. Language: json. Content: stored.",
+      "details": {
+        "category": "dependencies",
+        "language": "json",
+        "reason": "dependencies inventory entry"
+      },
+      "evidence": [
+        {
+          "line": null,
+          "path": "package.json",
+          "symbol_id": "d7f6204f00b61069dcb6653b"
+        }
+      ],
+      "id": "file:d7f6204f00b61069dcb6653b",
+      "limitations": "Inventory presence does not prove behavior; source may be excluded or unsupported.",
+      "steps": [],
+      "title": "package.json"
+    },
+    {
+      "basis": "source inventory",
+      "category": "structure",
+      "description": "Prioritized as a declared entry point. Language: toml. Content: stored.",
+      "details": {
+        "category": "dependencies",
+        "language": "toml",
+        "reason": "declared entry point"
+      },
+      "evidence": [
+        {
+          "line": null,
+          "path": "pyproject.toml",
+          "symbol_id": "0ea01f10142a849753317c03"
+        }
+      ],
+      "id": "file:0ea01f10142a849753317c03",
+      "limitations": "Inventory presence does not prove behavior; source may be excluded or unsupported.",
+      "steps": [],
+      "title": "pyproject.toml"
+    },
+    {
+      "basis": "source inventory",
+      "category": "structure",
+      "description": "Prioritized as a dependencies inventory entry. Language: requirements. Content: stored.",
+      "details": {
+        "category": "dependencies",
+        "language": "requirements",
+        "reason": "dependencies inventory entry"
+      },
+      "evidence": [
+        {
+          "line": null,
+          "path": "requirements.txt",
+          "symbol_id": "9eff2bb9998aa4e313215ef8"
+        }
+      ],
+      "id": "file:9eff2bb9998aa4e313215ef8",
+      "limitations": "Inventory presence does not prove behavior; source may be excluded or unsupported.",
+      "steps": [],
+      "title": "requirements.txt"
+    },
+    {
+      "basis": "source inventory",
+      "category": "structure",
+      "description": "Prioritized as a source inventory entry. Language: javascript. Content: stored.",
+      "details": {
+        "category": "source",
+        "language": "javascript",
+        "reason": "source inventory entry"
+      },
+      "evidence": [
+        {
+          "line": null,
+          "path": "web/server.js",
+          "symbol_id": "dd9a6ad067720872e61981cb"
+        }
+      ],
+      "id": "file:dd9a6ad067720872e61981cb",
+      "limitations": "Inventory presence does not prove behavior; source may be excluded or unsupported.",
+      "steps": [],
+      "title": "web/server.js"
+    },
+    {
+      "basis": "source inventory",
+      "category": "structure",
+      "description": "Prioritized as a source inventory entry. Language: javascript. Content: stored.",
+      "details": {
+        "category": "source",
+        "language": "javascript",
+        "reason": "source inventory entry"
+      },
+      "evidence": [
+        {
+          "line": null,
+          "path": "web/util.js",
+          "symbol_id": "83d8993e270a34556c50de80"
+        }
+      ],
+      "id": "file:83d8993e270a34556c50de80",
+      "limitations": "Inventory presence does not prove behavior; source may be excluded or unsupported.",
+      "steps": [],
+      "title": "web/util.js"
+    },
+    {
+      "basis": "source inventory",
+      "category": "structure",
+      "description": "Prioritized as a documentation inventory entry. Language: markdown. Content: stored.",
+      "details": {
+        "category": "documentation",
+        "language": "markdown",
+        "reason": "documentation inventory entry"
+      },
+      "evidence": [
+        {
+          "line": null,
+          "path": "README.md",
+          "symbol_id": "a451623ea511a512c23c810f"
+        }
+      ],
+      "id": "file:a451623ea511a512c23c810f",
+      "limitations": "Inventory presence does not prove behavior; source may be excluded or unsupported.",
+      "steps": [],
+      "title": "README.md"
+    },
+    {
+      "basis": "source inventory",
+      "category": "structure",
+      "description": "Prioritized as a configuration inventory entry. Language: unknown. Content: secret_excluded.",
+      "details": {
+        "category": "configuration",
+        "language": "unknown",
+        "reason": "configuration inventory entry"
+      },
+      "evidence": [],
+      "id": "file:56c17ad5d9463672f323ab46",
+      "limitations": "Inventory presence does not prove behavior; source may be excluded or unsupported.",
+      "steps": [],
+      "title": ".env"
+    },
+    {
+      "basis": "source inventory",
+      "category": "structure",
+      "description": "Prioritized as a source inventory entry. Language: python. Content: stored.",
+      "details": {
+        "category": "source",
+        "language": "python",
+        "reason": "source inventory entry"
+      },
+      "evidence": [
+        {
+          "line": null,
+          "path": "app/__init__.py",
+          "symbol_id": "e5adb2979033c6570e9f664c"
+        }
+      ],
+      "id": "file:e5adb2979033c6570e9f664c",
+      "limitations": "Inventory presence does not prove behavior; source may be excluded or unsupported.",
+      "steps": [],
+      "title": "app/__init__.py"
+    },
+    {
+      "basis": "source inventory",
+      "category": "structure",
+      "description": "Prioritized as a source inventory entry. Language: python. Content: stored.",
+      "details": {
+        "category": "source",
+        "language": "python",
+        "reason": "source inventory entry"
+      },
+      "evidence": [
+        {
+          "line": null,
+          "path": "app/api/__init__.py",
+          "symbol_id": "af0bc1a2f8d704d30845637c"
+        }
+      ],
+      "id": "file:af0bc1a2f8d704d30845637c",
+      "limitations": "Inventory presence does not prove behavior; source may be excluded or unsupported.",
+      "steps": [],
+      "title": "app/api/__init__.py"
+    },
+    {
+      "basis": "source inventory",
+      "category": "structure",
+      "description": "Prioritized as a source inventory entry. Language: python. Content: stored.",
+      "details": {
+        "category": "source",
+        "language": "python",
+        "reason": "source inventory entry"
+      },
+      "evidence": [
+        {
+          "line": null,
+          "path": "app/db/__init__.py",
+          "symbol_id": "5dd70110de8fc299e4e8ec58"
+        }
+      ],
+      "id": "file:5dd70110de8fc299e4e8ec58",
+      "limitations": "Inventory presence does not prove behavior; source may be excluded or unsupported.",
+      "steps": [],
+      "title": "app/db/__init__.py"
+    },
+    {
+      "basis": "source inventory",
+      "category": "structure",
+      "description": "Prioritized as a generated inventory entry. Language: python. Content: stored.",
+      "details": {
+        "category": "generated",
+        "language": "python",
+        "reason": "generated inventory entry"
+      },
+      "evidence": [
+        {
+          "line": null,
+          "path": "app/generated_pb2.py",
+          "symbol_id": "062020adc11633df8104c66b"
+        }
+      ],
+      "id": "file:062020adc11633df8104c66b",
+      "limitations": "Inventory presence does not prove behavior; source may be excluded or unsupported.",
+      "steps": [],
+      "title": "app/generated_pb2.py"
+    },
+    {
+      "basis": "source inventory",
+      "category": "structure",
+      "description": "Prioritized as a source inventory entry. Language: python. Content: stored.",
+      "details": {
+        "category": "source",
+        "language": "python",
+        "reason": "source inventory entry"
+      },
+      "evidence": [
+        {
+          "line": null,
+          "path": "app/services/__init__.py",
+          "symbol_id": "ca117ef189c32f5d0b88b4ee"
+        }
+      ],
+      "id": "file:ca117ef189c32f5d0b88b4ee",
+      "limitations": "Inventory presence does not prove behavior; source may be excluded or unsupported.",
+      "steps": [],
+      "title": "app/services/__init__.py"
+    },
+    {
+      "basis": "source inventory",
+      "category": "structure",
+      "description": "Prioritized as a source inventory entry. Language: python. Content: stored.",
+      "details": {
+        "category": "source",
+        "language": "python",
+        "reason": "source inventory entry"
+      },
+      "evidence": [
+        {
+          "line": null,
+          "path": "broken.py",
+          "symbol_id": "2fb78547562689aa9f32398d"
+        }
+      ],
+      "id": "file:2fb78547562689aa9f32398d",
+      "limitations": "Inventory presence does not prove behavior; source may be excluded or unsupported.",
+      "steps": [],
+      "title": "broken.py"
+    },
+    {
+      "basis": "source inventory",
+      "category": "structure",
+      "description": "Prioritized as a database inventory entry. Language: sql. Content: stored.",
+      "details": {
+        "category": "database",
+        "language": "sql",
+        "reason": "database inventory entry"
+      },
+      "evidence": [
+        {
+          "line": null,
+          "path": "db/schema.sql",
+          "symbol_id": "a03be0d5c6ed527376932b9b"
+        }
+      ],
+      "id": "file:a03be0d5c6ed527376932b9b",
+      "limitations": "Inventory presence does not prove behavior; source may be excluded or unsupported.",
+      "steps": [],
+      "title": "db/schema.sql"
+    },
+    {
+      "basis": "source inventory",
+      "category": "structure",
+      "description": "Prioritized as a source inventory entry. Language: java. Content: stored.",
+      "details": {
+        "category": "source",
+        "language": "java",
+        "reason": "source inventory entry"
+      },
+      "evidence": [
+        {
+          "line": null,
+          "path": "src/Main.java",
+          "symbol_id": "5aa56827d426028da1e7adc8"
+        }
+      ],
+      "id": "file:5aa56827d426028da1e7adc8",
+      "limitations": "Inventory presence does not prove behavior; source may be excluded or unsupported.",
+      "steps": [],
+      "title": "src/Main.java"
+    },
+    {
+      "basis": "source inventory",
+      "category": "structure",
+      "description": "Prioritized as a static_asset inventory entry. Language: binary. Content: binary.",
+      "details": {
+        "category": "static_asset",
+        "language": "binary",
+        "reason": "static_asset inventory entry"
+      },
+      "evidence": [],
+      "id": "file:3c9d00d03554db4f92591056",
+      "limitations": "Inventory presence does not prove behavior; source may be excluded or unsupported.",
+      "steps": [],
+      "title": "static/logo.png"
+    },
+    {
+      "basis": "source inventory",
+      "category": "structure",
+      "description": "Prioritized as a test inventory entry. Language: python. Content: stored.",
+      "details": {
+        "category": "test",
+        "language": "python",
+        "reason": "test inventory entry"
+      },
+      "evidence": [
+        {
+          "line": null,
+          "path": "tests/test_orders.py",
+          "symbol_id": "f05b04c49bef3e3cf4d864b2"
+        }
+      ],
+      "id": "file:f05b04c49bef3e3cf4d864b2",
+      "limitations": "Inventory presence does not prove behavior; source may be excluded or unsupported.",
+      "steps": [],
+      "title": "tests/test_orders.py"
+    },
+    {
+      "basis": "extracted declaration",
+      "category": "feature",
+      "description": "A endpoint declaration is present in app/api/orders.py. Study its supported source relationships.",
+      "details": {
+        "kind": "endpoint",
+        "request_model": null,
+        "response_model": null,
+        "support": "full"
+      },
+      "evidence": [
+        {
+          "line": 9,
+          "path": "app/api/orders.py",
+          "symbol_id": "f2c2855f1f485ea92fe71ed4"
+        }
+      ],
+      "id": "feature:f2c2855f1f485ea92fe71ed4",
+      "limitations": "A feature candidate, not proof of a complete user-facing feature. Dynamic behavior is unresolved.",
+      "steps": [
+        {
+          "classification": "source_fact",
+          "entity_id": "f2c2855f1f485ea92fe71ed4",
+          "evidence": [
+            {
+              "line": 9,
+              "path": "app/api/orders.py",
+              "symbol_id": "f2c2855f1f485ea92fe71ed4"
+            }
+          ],
+          "explanation": "Inspect the extracted endpoint declaration in app/api/orders.py.",
+          "id": "f2c2855f1f485ea92fe71ed4",
+          "relationship_id": null,
+          "title": "GET /orders/",
+          "uncertainty": "Static source does not establish runtime execution order."
+        },
+        {
+          "classification": "derived",
+          "entity_id": "7bef62c16f4ccc24babc983c",
+          "evidence": [
+            {
+              "line": 9,
+              "path": "app/api/orders.py",
+              "symbol_id": "f2c2855f1f485ea92fe71ed4"
+            },
+            {
+              "line": 9,
+              "path": "app/api/orders.py",
+              "symbol_id": "7bef62c16f4ccc24babc983c"
+            }
+          ],
+          "explanation": "Stored incoming IMPLEMENTS relationship with index.",
+          "id": "ed9c8579d9c5c81176281aa1",
+          "relationship_id": "ed9c8579d9c5c81176281aa1",
+          "title": "index",
+          "uncertainty": "Producer: python_ast. Not a runtime trace."
+        },
+        {
+          "classification": "derived",
+          "entity_id": "8846c270c226e20ec75d4159",
+          "evidence": [
+            {
+              "line": 9,
+              "path": "app/api/orders.py",
+              "symbol_id": "f2c2855f1f485ea92fe71ed4"
+            },
+            {
+              "line": 9,
+              "path": "app/api/orders.py",
+              "symbol_id": "8846c270c226e20ec75d4159"
+            }
+          ],
+          "explanation": "Stored incoming EXPOSES relationship with orders.py.",
+          "id": "ccfba39ffbcaa2743cb9ba44",
+          "relationship_id": "ccfba39ffbcaa2743cb9ba44",
+          "title": "orders.py",
+          "uncertainty": "Producer: python_ast. Not a runtime trace."
+        },
+        {
+          "classification": "derived",
+          "entity_id": "e0d5931424a211fba3911239",
+          "evidence": [
+            {
+              "line": 10,
+              "path": "app/api/orders.py",
+              "symbol_id": "7bef62c16f4ccc24babc983c"
+            },
+            {
+              "line": 12,
+              "path": "app/services/orders.py",
+              "symbol_id": "e0d5931424a211fba3911239"
+            }
+          ],
+          "explanation": "Stored outgoing CALLS relationship with list_orders.",
+          "id": "7e23a21ca45404c3cc20fce2",
+          "relationship_id": "7e23a21ca45404c3cc20fce2",
+          "title": "list_orders",
+          "uncertainty": "Producer: python_ast. Not a runtime trace."
+        },
+        {
+          "classification": "derived",
+          "entity_id": "de845c4a294e592d882156ce",
+          "evidence": [
+            {
+              "line": 1,
+              "path": "app/api/orders.py",
+              "symbol_id": "8846c270c226e20ec75d4159"
+            },
+            {
+              "line": 1,
+              "path": "app/api/orders.py",
+              "symbol_id": "de845c4a294e592d882156ce"
+            }
+          ],
+          "explanation": "Stored outgoing IMPLEMENTS relationship with app.api.orders.",
+          "id": "48fefff88fb99ee32d31a6c8",
+          "relationship_id": "48fefff88fb99ee32d31a6c8",
+          "title": "app.api.orders",
+          "uncertainty": "Producer: python_ast. Not a runtime trace."
+        },
+        {
+          "classification": "unknown",
+          "entity_id": null,
+          "evidence": [],
+          "explanation": "Runtime reachability, execution order and external service state need separate verification.",
+          "id": "f2c2855f1f485ea92fe71ed4:unknown",
+          "relationship_id": null,
+          "title": "What the source cannot establish",
+          "uncertainty": "Static source does not establish runtime execution order."
+        }
+      ],
+      "title": "GET /orders/ (app/api/orders.py)"
+    },
+    {
+      "basis": "extracted declaration",
+      "category": "feature",
+      "description": "A endpoint declaration is present in app/api/orders.py. Study its supported source relationships.",
+      "details": {
+        "kind": "endpoint",
+        "request_model": "OrderIn",
+        "response_model": "dict",
+        "support": "full"
+      },
+      "evidence": [
+        {
+          "line": 14,
+          "path": "app/api/orders.py",
+          "symbol_id": "a5285817760f50eefcd2529e"
+        }
+      ],
+      "id": "feature:a5285817760f50eefcd2529e",
+      "limitations": "A feature candidate, not proof of a complete user-facing feature. Dynamic behavior is unresolved.",
+      "steps": [
+        {
+          "classification": "source_fact",
+          "entity_id": "a5285817760f50eefcd2529e",
+          "evidence": [
+            {
+              "line": 14,
+              "path": "app/api/orders.py",
+              "symbol_id": "a5285817760f50eefcd2529e"
+            }
+          ],
+          "explanation": "Inspect the extracted endpoint declaration in app/api/orders.py.",
+          "id": "a5285817760f50eefcd2529e",
+          "relationship_id": null,
+          "title": "POST /orders/",
+          "uncertainty": "Static source does not establish runtime execution order."
+        },
+        {
+          "classification": "derived",
+          "entity_id": "72979266fdab234e0256717e",
+          "evidence": [
+            {
+              "line": 14,
+              "path": "app/api/orders.py",
+              "symbol_id": "a5285817760f50eefcd2529e"
+            },
+            {
+              "line": 14,
+              "path": "app/api/orders.py",
+              "symbol_id": "72979266fdab234e0256717e"
+            }
+          ],
+          "explanation": "Stored incoming IMPLEMENTS relationship with create.",
+          "id": "a6c9ff00033ccb717f957ad0",
+          "relationship_id": "a6c9ff00033ccb717f957ad0",
+          "title": "create",
+          "uncertainty": "Producer: python_ast. Not a runtime trace."
+        },
+        {
+          "classification": "derived",
+          "entity_id": "8846c270c226e20ec75d4159",
+          "evidence": [
+            {
+              "line": 14,
+              "path": "app/api/orders.py",
+              "symbol_id": "a5285817760f50eefcd2529e"
+            },
+            {
+              "line": 14,
+              "path": "app/api/orders.py",
+              "symbol_id": "8846c270c226e20ec75d4159"
+            }
+          ],
+          "explanation": "Stored incoming EXPOSES relationship with orders.py.",
+          "id": "e4e2ed321bb16b4cd5d5c689",
+          "relationship_id": "e4e2ed321bb16b4cd5d5c689",
+          "title": "orders.py",
+          "uncertainty": "Producer: python_ast. Not a runtime trace."
+        },
+        {
+          "classification": "derived",
+          "entity_id": "f15ca391c2cdb7d13f48e247",
+          "evidence": [
+            {
+              "line": 15,
+              "path": "app/api/orders.py",
+              "symbol_id": "72979266fdab234e0256717e"
+            },
+            {
+              "line": 8,
+              "path": "app/services/orders.py",
+              "symbol_id": "f15ca391c2cdb7d13f48e247"
+            }
+          ],
+          "explanation": "Stored outgoing CALLS relationship with create_order.",
+          "id": "f7fb5392ad7a9d621e977980",
+          "relationship_id": "f7fb5392ad7a9d621e977980",
+          "title": "create_order",
+          "uncertainty": "Producer: python_ast. Not a runtime trace."
+        },
+        {
+          "classification": "derived",
+          "entity_id": "de845c4a294e592d882156ce",
+          "evidence": [
+            {
+              "line": 1,
+              "path": "app/api/orders.py",
+              "symbol_id": "8846c270c226e20ec75d4159"
+            },
+            {
+              "line": 1,
+              "path": "app/api/orders.py",
+              "symbol_id": "de845c4a294e592d882156ce"
+            }
+          ],
+          "explanation": "Stored outgoing IMPLEMENTS relationship with app.api.orders.",
+          "id": "48fefff88fb99ee32d31a6c8",
+          "relationship_id": "48fefff88fb99ee32d31a6c8",
+          "title": "app.api.orders",
+          "uncertainty": "Producer: python_ast. Not a runtime trace."
+        },
+        {
+          "classification": "unknown",
+          "entity_id": null,
+          "evidence": [],
+          "explanation": "Runtime reachability, execution order and external service state need separate verification.",
+          "id": "a5285817760f50eefcd2529e:unknown",
+          "relationship_id": null,
+          "title": "What the source cannot establish",
+          "uncertainty": "Static source does not establish runtime execution order."
+        }
+      ],
+      "title": "POST /orders/ (app/api/orders.py)"
+    },
+    {
+      "basis": "extracted declaration",
+      "category": "feature",
+      "description": "A endpoint declaration is present in web/server.js. Study its supported source relationships.",
+      "details": {
+        "kind": "endpoint",
+        "request_model": null,
+        "response_model": null,
+        "support": "structured"
+      },
+      "evidence": [
+        {
+          "line": 4,
+          "path": "web/server.js",
+          "symbol_id": "a5d8aec0eb27499621c30b7b"
+        }
+      ],
+      "id": "feature:a5d8aec0eb27499621c30b7b",
+      "limitations": "A feature candidate, not proof of a complete user-facing feature. Dynamic behavior is unresolved.",
+      "steps": [
+        {
+          "classification": "source_fact",
+          "entity_id": "a5d8aec0eb27499621c30b7b",
+          "evidence": [
+            {
+              "line": 4,
+              "path": "web/server.js",
+              "symbol_id": "a5d8aec0eb27499621c30b7b"
+            }
+          ],
+          "explanation": "Inspect the extracted endpoint declaration in web/server.js.",
+          "id": "a5d8aec0eb27499621c30b7b",
+          "relationship_id": null,
+          "title": "GET /health",
+          "uncertainty": "Static source does not establish runtime execution order."
+        },
+        {
+          "classification": "derived",
+          "entity_id": "dd9a6ad067720872e61981cb",
+          "evidence": [
+            {
+              "line": 4,
+              "path": "web/server.js",
+              "symbol_id": "a5d8aec0eb27499621c30b7b"
+            },
+            {
+              "line": 4,
+              "path": "web/server.js",
+              "symbol_id": "dd9a6ad067720872e61981cb"
+            }
+          ],
+          "explanation": "Stored incoming EXPOSES relationship with server.js.",
+          "id": "f7d0ed5cf3dcd8f1ecd73570",
+          "relationship_id": "f7d0ed5cf3dcd8f1ecd73570",
+          "title": "server.js",
+          "uncertainty": "Producer: tree_sitter. Not a runtime trace."
+        },
+        {
+          "classification": "derived",
+          "entity_id": "83d8993e270a34556c50de80",
+          "evidence": [
+            {
+              "line": 2,
+              "path": "web/server.js",
+              "symbol_id": "dd9a6ad067720872e61981cb"
+            },
+            {
+              "line": null,
+              "path": "web/util.js",
+              "symbol_id": "83d8993e270a34556c50de80"
+            }
+          ],
+          "explanation": "Stored outgoing IMPORTS relationship with util.js.",
+          "id": "a4fdcf65e783fdfb7924a393",
+          "relationship_id": "a4fdcf65e783fdfb7924a393",
+          "title": "util.js",
+          "uncertainty": "Producer: tree_sitter. Not a runtime trace."
+        },
+        {
+          "classification": "derived",
+          "entity_id": "09f0824477909df98ae76771",
+          "evidence": [
+            {
+              "line": 5,
+              "path": "web/server.js",
+              "symbol_id": "dd9a6ad067720872e61981cb"
+            },
+            {
+              "line": 5,
+              "path": "web/server.js",
+              "symbol_id": "09f0824477909df98ae76771"
+            }
+          ],
+          "explanation": "Stored outgoing EXPOSES relationship with POST /items.",
+          "id": "eafc399f669c460cebed305e",
+          "relationship_id": "eafc399f669c460cebed305e",
+          "title": "POST /items",
+          "uncertainty": "Producer: tree_sitter. Not a runtime trace."
+        },
+        {
+          "classification": "unknown",
+          "entity_id": null,
+          "evidence": [],
+          "explanation": "Runtime reachability, execution order and external service state need separate verification.",
+          "id": "a5d8aec0eb27499621c30b7b:unknown",
+          "relationship_id": null,
+          "title": "What the source cannot establish",
+          "uncertainty": "Static source does not establish runtime execution order."
+        }
+      ],
+      "title": "GET /health (web/server.js)"
+    },
+    {
+      "basis": "heuristic extraction",
+      "category": "feature",
+      "description": "A endpoint declaration is present in web/server.js. Study its supported source relationships.",
+      "details": {
+        "kind": "endpoint",
+        "request_model": null,
+        "response_model": null,
+        "support": "heuristic"
+      },
+      "evidence": [
+        {
+          "line": 5,
+          "path": "web/server.js",
+          "symbol_id": "09f0824477909df98ae76771"
+        }
+      ],
+      "id": "feature:09f0824477909df98ae76771",
+      "limitations": "A feature candidate, not proof of a complete user-facing feature. Dynamic behavior is unresolved.",
+      "steps": [
+        {
+          "classification": "heuristic",
+          "entity_id": "09f0824477909df98ae76771",
+          "evidence": [
+            {
+              "line": 5,
+              "path": "web/server.js",
+              "symbol_id": "09f0824477909df98ae76771"
+            }
+          ],
+          "explanation": "Inspect the extracted endpoint declaration in web/server.js.",
+          "id": "09f0824477909df98ae76771",
+          "relationship_id": null,
+          "title": "POST /items",
+          "uncertainty": "Static source does not establish runtime execution order."
+        },
+        {
+          "classification": "derived",
+          "entity_id": "761aab79f3ecc4919d3b0c8c",
+          "evidence": [
+            {
+              "line": 5,
+              "path": "web/server.js",
+              "symbol_id": "09f0824477909df98ae76771"
+            },
+            {
+              "line": 5,
+              "path": "web/server.js",
+              "symbol_id": "761aab79f3ecc4919d3b0c8c"
+            }
+          ],
+          "explanation": "Stored incoming IMPLEMENTS relationship with handler.",
+          "id": "e682ca18ead73f5fddd82133",
+          "relationship_id": "e682ca18ead73f5fddd82133",
+          "title": "handler",
+          "uncertainty": "Producer: tree_sitter. Not a runtime trace."
+        },
+        {
+          "classification": "derived",
+          "entity_id": "dd9a6ad067720872e61981cb",
+          "evidence": [
+            {
+              "line": 5,
+              "path": "web/server.js",
+              "symbol_id": "09f0824477909df98ae76771"
+            },
+            {
+              "line": 5,
+              "path": "web/server.js",
+              "symbol_id": "dd9a6ad067720872e61981cb"
+            }
+          ],
+          "explanation": "Stored incoming EXPOSES relationship with server.js.",
+          "id": "eafc399f669c460cebed305e",
+          "relationship_id": "eafc399f669c460cebed305e",
+          "title": "server.js",
+          "uncertainty": "Producer: tree_sitter. Not a runtime trace."
+        },
+        {
+          "classification": "derived",
+          "entity_id": "83d8993e270a34556c50de80",
+          "evidence": [
+            {
+              "line": 2,
+              "path": "web/server.js",
+              "symbol_id": "dd9a6ad067720872e61981cb"
+            },
+            {
+              "line": null,
+              "path": "web/util.js",
+              "symbol_id": "83d8993e270a34556c50de80"
+            }
+          ],
+          "explanation": "Stored outgoing IMPORTS relationship with util.js.",
+          "id": "a4fdcf65e783fdfb7924a393",
+          "relationship_id": "a4fdcf65e783fdfb7924a393",
+          "title": "util.js",
+          "uncertainty": "Producer: tree_sitter. Not a runtime trace."
+        },
+        {
+          "classification": "derived",
+          "entity_id": "a5d8aec0eb27499621c30b7b",
+          "evidence": [
+            {
+              "line": 4,
+              "path": "web/server.js",
+              "symbol_id": "dd9a6ad067720872e61981cb"
+            },
+            {
+              "line": 4,
+              "path": "web/server.js",
+              "symbol_id": "a5d8aec0eb27499621c30b7b"
+            }
+          ],
+          "explanation": "Stored outgoing EXPOSES relationship with GET /health.",
+          "id": "f7d0ed5cf3dcd8f1ecd73570",
+          "relationship_id": "f7d0ed5cf3dcd8f1ecd73570",
+          "title": "GET /health",
+          "uncertainty": "Producer: tree_sitter. Not a runtime trace."
+        },
+        {
+          "classification": "unknown",
+          "entity_id": null,
+          "evidence": [],
+          "explanation": "Runtime reachability, execution order and external service state need separate verification.",
+          "id": "09f0824477909df98ae76771:unknown",
+          "relationship_id": null,
+          "title": "What the source cannot establish",
+          "uncertainty": "Static source does not establish runtime execution order."
+        }
+      ],
+      "title": "POST /items (web/server.js)"
+    },
+    {
+      "basis": "extracted declaration",
+      "category": "feature",
+      "description": "A class declaration is present in app/db/models.py. Study its supported source relationships.",
+      "details": {
+        "kind": "class",
+        "request_model": null,
+        "response_model": null,
+        "support": "full"
+      },
+      "evidence": [
+        {
+          "line": 7,
+          "path": "app/db/models.py",
+          "symbol_id": "8b0251f71d7dc4e34c53efda"
+        }
+      ],
+      "id": "feature:8b0251f71d7dc4e34c53efda",
+      "limitations": "A feature candidate, not proof of a complete user-facing feature. Dynamic behavior is unresolved.",
+      "steps": [
+        {
+          "classification": "source_fact",
+          "entity_id": "8b0251f71d7dc4e34c53efda",
+          "evidence": [
+            {
+              "line": 7,
+              "path": "app/db/models.py",
+              "symbol_id": "8b0251f71d7dc4e34c53efda"
+            }
+          ],
+          "explanation": "Inspect the extracted class declaration in app/db/models.py.",
+          "id": "8b0251f71d7dc4e34c53efda",
+          "relationship_id": null,
+          "title": "Customer",
+          "uncertainty": "Static source does not establish runtime execution order."
+        },
+        {
+          "classification": "derived",
+          "entity_id": "8b6c3c0f4c8a5541d81a2230",
+          "evidence": [
+            {
+              "line": 7,
+              "path": "app/db/models.py",
+              "symbol_id": "8b0251f71d7dc4e34c53efda"
+            },
+            {
+              "line": 7,
+              "path": "app/db/models.py",
+              "symbol_id": "8b6c3c0f4c8a5541d81a2230"
+            }
+          ],
+          "explanation": "Stored outgoing IMPLEMENTS relationship with customers.",
+          "id": "1941b7d0ffcf108c13d0f9a8",
+          "relationship_id": "1941b7d0ffcf108c13d0f9a8",
+          "title": "customers",
+          "uncertainty": "Producer: python_ast. Not a runtime trace."
+        },
+        {
+          "classification": "derived",
+          "entity_id": "504afc422d772dac02bc91e9",
+          "evidence": [
+            {
+              "line": 7,
+              "path": "app/db/models.py",
+              "symbol_id": "8b6c3c0f4c8a5541d81a2230"
+            },
+            {
+              "line": 9,
+              "path": "migrations/versions/0001_init.py",
+              "symbol_id": "504afc422d772dac02bc91e9"
+            }
+          ],
+          "explanation": "Stored incoming WRITES_TO relationship with 0001_init.py.",
+          "id": "6465d25c04eb8d605b141714",
+          "relationship_id": "6465d25c04eb8d605b141714",
+          "title": "0001_init.py",
+          "uncertainty": "Producer: python_ast. Not a runtime trace."
+        },
+        {
+          "classification": "derived",
+          "entity_id": "4ec5cdf2c12f58fad5b22df6",
+          "evidence": [
+            {
+              "line": 7,
+              "path": "app/db/models.py",
+              "symbol_id": "8b6c3c0f4c8a5541d81a2230"
+            },
+            {
+              "line": 16,
+              "path": "app/db/models.py",
+              "symbol_id": "4ec5cdf2c12f58fad5b22df6"
+            }
+          ],
+          "explanation": "Stored incoming REFERENCES relationship with orders.",
+          "id": "8e3365a7347756e0a754d0a5",
+          "relationship_id": "8e3365a7347756e0a754d0a5",
+          "title": "orders",
+          "uncertainty": "Producer: python_ast. Not a runtime trace."
+        },
+        {
+          "classification": "unknown",
+          "entity_id": null,
+          "evidence": [],
+          "explanation": "Runtime reachability, execution order and external service state need separate verification.",
+          "id": "8b0251f71d7dc4e34c53efda:unknown",
+          "relationship_id": null,
+          "title": "What the source cannot establish",
+          "uncertainty": "Static source does not establish runtime execution order."
+        }
+      ],
+      "title": "Customer"
+    },
+    {
+      "basis": "extracted declaration",
+      "category": "feature",
+      "description": "A class declaration is present in app/db/models.py. Study its supported source relationships.",
+      "details": {
+        "kind": "class",
+        "request_model": null,
+        "response_model": null,
+        "support": "full"
+      },
+      "evidence": [
+        {
+          "line": 13,
+          "path": "app/db/models.py",
+          "symbol_id": "5a3c7ab85eb150868dced7b1"
+        }
+      ],
+      "id": "feature:5a3c7ab85eb150868dced7b1",
+      "limitations": "A feature candidate, not proof of a complete user-facing feature. Dynamic behavior is unresolved.",
+      "steps": [
+        {
+          "classification": "source_fact",
+          "entity_id": "5a3c7ab85eb150868dced7b1",
+          "evidence": [
+            {
+              "line": 13,
+              "path": "app/db/models.py",
+              "symbol_id": "5a3c7ab85eb150868dced7b1"
+            }
+          ],
+          "explanation": "Inspect the extracted class declaration in app/db/models.py.",
+          "id": "5a3c7ab85eb150868dced7b1",
+          "relationship_id": null,
+          "title": "Order",
+          "uncertainty": "Static source does not establish runtime execution order."
+        },
+        {
+          "classification": "derived",
+          "entity_id": "f15ca391c2cdb7d13f48e247",
+          "evidence": [
+            {
+              "line": 13,
+              "path": "app/db/models.py",
+              "symbol_id": "5a3c7ab85eb150868dced7b1"
+            },
+            {
+              "line": 9,
+              "path": "app/services/orders.py",
+              "symbol_id": "f15ca391c2cdb7d13f48e247"
+            }
+          ],
+          "explanation": "Stored incoming CALLS relationship with create_order.",
+          "id": "4a14b367d60d6249d72f5c19",
+          "relationship_id": "4a14b367d60d6249d72f5c19",
+          "title": "create_order",
+          "uncertainty": "Producer: python_ast. Not a runtime trace."
+        },
+        {
+          "classification": "derived",
+          "entity_id": "4ec5cdf2c12f58fad5b22df6",
+          "evidence": [
+            {
+              "line": 13,
+              "path": "app/db/models.py",
+              "symbol_id": "5a3c7ab85eb150868dced7b1"
+            },
+            {
+              "line": 13,
+              "path": "app/db/models.py",
+              "symbol_id": "4ec5cdf2c12f58fad5b22df6"
+            }
+          ],
+          "explanation": "Stored outgoing IMPLEMENTS relationship with orders.",
+          "id": "0a1aa04e7a285d4905e93993",
+          "relationship_id": "0a1aa04e7a285d4905e93993",
+          "title": "orders",
+          "uncertainty": "Producer: python_ast. Not a runtime trace."
+        },
+        {
+          "classification": "derived",
+          "entity_id": "72979266fdab234e0256717e",
+          "evidence": [
+            {
+              "line": 8,
+              "path": "app/services/orders.py",
+              "symbol_id": "f15ca391c2cdb7d13f48e247"
+            },
+            {
+              "line": 15,
+              "path": "app/api/orders.py",
+              "symbol_id": "72979266fdab234e0256717e"
+            }
+          ],
+          "explanation": "Stored incoming CALLS relationship with create.",
+          "id": "f7fb5392ad7a9d621e977980",
+          "relationship_id": "f7fb5392ad7a9d621e977980",
+          "title": "create",
+          "uncertainty": "Producer: python_ast. Not a runtime trace."
+        },
+        {
+          "classification": "derived",
+          "entity_id": "504afc422d772dac02bc91e9",
+          "evidence": [
+            {
+              "line": 13,
+              "path": "app/db/models.py",
+              "symbol_id": "4ec5cdf2c12f58fad5b22df6"
+            },
+            {
+              "line": 10,
+              "path": "migrations/versions/0001_init.py",
+              "symbol_id": "504afc422d772dac02bc91e9"
+            }
+          ],
+          "explanation": "Stored incoming WRITES_TO relationship with 0001_init.py.",
+          "id": "727c3d7381b91a41576826ee",
+          "relationship_id": "727c3d7381b91a41576826ee",
+          "title": "0001_init.py",
+          "uncertainty": "Producer: python_ast. Not a runtime trace."
+        },
+        {
+          "classification": "unknown",
+          "entity_id": null,
+          "evidence": [],
+          "explanation": "Runtime reachability, execution order and external service state need separate verification.",
+          "id": "5a3c7ab85eb150868dced7b1:unknown",
+          "relationship_id": null,
+          "title": "What the source cannot establish",
+          "uncertainty": "Static source does not establish runtime execution order."
+        }
+      ],
+      "title": "Order"
+    },
+    {
+      "basis": "extracted declaration",
+      "category": "feature",
+      "description": "A function declaration is present in app/api/orders.py. Study its supported source relationships.",
+      "details": {
+        "kind": "function",
+        "request_model": null,
+        "response_model": null,
+        "support": "full"
+      },
+      "evidence": [
+        {
+          "line": 9,
+          "path": "app/api/orders.py",
+          "symbol_id": "7bef62c16f4ccc24babc983c"
+        }
+      ],
+      "id": "feature:7bef62c16f4ccc24babc983c",
+      "limitations": "A feature candidate, not proof of a complete user-facing feature. Dynamic behavior is unresolved.",
+      "steps": [
+        {
+          "classification": "source_fact",
+          "entity_id": "7bef62c16f4ccc24babc983c",
+          "evidence": [
+            {
+              "line": 9,
+              "path": "app/api/orders.py",
+              "symbol_id": "7bef62c16f4ccc24babc983c"
+            }
+          ],
+          "explanation": "Inspect the extracted function declaration in app/api/orders.py.",
+          "id": "7bef62c16f4ccc24babc983c",
+          "relationship_id": null,
+          "title": "index",
+          "uncertainty": "Static source does not establish runtime execution order."
+        },
+        {
+          "classification": "derived",
+          "entity_id": "e0d5931424a211fba3911239",
+          "evidence": [
+            {
+              "line": 10,
+              "path": "app/api/orders.py",
+              "symbol_id": "7bef62c16f4ccc24babc983c"
+            },
+            {
+              "line": 12,
+              "path": "app/services/orders.py",
+              "symbol_id": "e0d5931424a211fba3911239"
+            }
+          ],
+          "explanation": "Stored outgoing CALLS relationship with list_orders.",
+          "id": "7e23a21ca45404c3cc20fce2",
+          "relationship_id": "7e23a21ca45404c3cc20fce2",
+          "title": "list_orders",
+          "uncertainty": "Producer: python_ast. Not a runtime trace."
+        },
+        {
+          "classification": "derived",
+          "entity_id": "f2c2855f1f485ea92fe71ed4",
+          "evidence": [
+            {
+              "line": 9,
+              "path": "app/api/orders.py",
+              "symbol_id": "7bef62c16f4ccc24babc983c"
+            },
+            {
+              "line": 9,
+              "path": "app/api/orders.py",
+              "symbol_id": "f2c2855f1f485ea92fe71ed4"
+            }
+          ],
+          "explanation": "Stored outgoing IMPLEMENTS relationship with GET /orders/.",
+          "id": "ed9c8579d9c5c81176281aa1",
+          "relationship_id": "ed9c8579d9c5c81176281aa1",
+          "title": "GET /orders/",
+          "uncertainty": "Producer: python_ast. Not a runtime trace."
+        },
+        {
+          "classification": "derived",
+          "entity_id": "8846c270c226e20ec75d4159",
+          "evidence": [
+            {
+              "line": 9,
+              "path": "app/api/orders.py",
+              "symbol_id": "f2c2855f1f485ea92fe71ed4"
+            },
+            {
+              "line": 9,
+              "path": "app/api/orders.py",
+              "symbol_id": "8846c270c226e20ec75d4159"
+            }
+          ],
+          "explanation": "Stored incoming EXPOSES relationship with orders.py.",
+          "id": "ccfba39ffbcaa2743cb9ba44",
+          "relationship_id": "ccfba39ffbcaa2743cb9ba44",
+          "title": "orders.py",
+          "uncertainty": "Producer: python_ast. Not a runtime trace."
+        },
+        {
+          "classification": "unknown",
+          "entity_id": null,
+          "evidence": [],
+          "explanation": "Runtime reachability, execution order and external service state need separate verification.",
+          "id": "7bef62c16f4ccc24babc983c:unknown",
+          "relationship_id": null,
+          "title": "What the source cannot establish",
+          "uncertainty": "Static source does not establish runtime execution order."
+        }
+      ],
+      "title": "index"
+    },
+    {
+      "basis": "extracted declaration",
+      "category": "feature",
+      "description": "A function declaration is present in app/api/orders.py. Study its supported source relationships.",
+      "details": {
+        "kind": "function",
+        "request_model": null,
+        "response_model": null,
+        "support": "full"
+      },
+      "evidence": [
+        {
+          "line": 14,
+          "path": "app/api/orders.py",
+          "symbol_id": "72979266fdab234e0256717e"
+        }
+      ],
+      "id": "feature:72979266fdab234e0256717e",
+      "limitations": "A feature candidate, not proof of a complete user-facing feature. Dynamic behavior is unresolved.",
+      "steps": [
+        {
+          "classification": "source_fact",
+          "entity_id": "72979266fdab234e0256717e",
+          "evidence": [
+            {
+              "line": 14,
+              "path": "app/api/orders.py",
+              "symbol_id": "72979266fdab234e0256717e"
+            }
+          ],
+          "explanation": "Inspect the extracted function declaration in app/api/orders.py.",
+          "id": "72979266fdab234e0256717e",
+          "relationship_id": null,
+          "title": "create",
+          "uncertainty": "Static source does not establish runtime execution order."
+        },
+        {
+          "classification": "derived",
+          "entity_id": "f15ca391c2cdb7d13f48e247",
+          "evidence": [
+            {
+              "line": 15,
+              "path": "app/api/orders.py",
+              "symbol_id": "72979266fdab234e0256717e"
+            },
+            {
+              "line": 8,
+              "path": "app/services/orders.py",
+              "symbol_id": "f15ca391c2cdb7d13f48e247"
+            }
+          ],
+          "explanation": "Stored outgoing CALLS relationship with create_order.",
+          "id": "f7fb5392ad7a9d621e977980",
+          "relationship_id": "f7fb5392ad7a9d621e977980",
+          "title": "create_order",
+          "uncertainty": "Producer: python_ast. Not a runtime trace."
+        },
+        {
+          "classification": "derived",
+          "entity_id": "a5285817760f50eefcd2529e",
+          "evidence": [
+            {
+              "line": 14,
+              "path": "app/api/orders.py",
+              "symbol_id": "72979266fdab234e0256717e"
+            },
+            {
+              "line": 14,
+              "path": "app/api/orders.py",
+              "symbol_id": "a5285817760f50eefcd2529e"
+            }
+          ],
+          "explanation": "Stored outgoing IMPLEMENTS relationship with POST /orders/.",
+          "id": "a6c9ff00033ccb717f957ad0",
+          "relationship_id": "a6c9ff00033ccb717f957ad0",
+          "title": "POST /orders/",
+          "uncertainty": "Producer: python_ast. Not a runtime trace."
+        },
+        {
+          "classification": "derived",
+          "entity_id": "5a3c7ab85eb150868dced7b1",
+          "evidence": [
+            {
+              "line": 9,
+              "path": "app/services/orders.py",
+              "symbol_id": "f15ca391c2cdb7d13f48e247"
+            },
+            {
+              "line": 13,
+              "path": "app/db/models.py",
+              "symbol_id": "5a3c7ab85eb150868dced7b1"
+            }
+          ],
+          "explanation": "Stored outgoing CALLS relationship with Order.",
+          "id": "4a14b367d60d6249d72f5c19",
+          "relationship_id": "4a14b367d60d6249d72f5c19",
+          "title": "Order",
+          "uncertainty": "Producer: python_ast. Not a runtime trace."
+        },
+        {
+          "classification": "derived",
+          "entity_id": "8846c270c226e20ec75d4159",
+          "evidence": [
+            {
+              "line": 14,
+              "path": "app/api/orders.py",
+              "symbol_id": "a5285817760f50eefcd2529e"
+            },
+            {
+              "line": 14,
+              "path": "app/api/orders.py",
+              "symbol_id": "8846c270c226e20ec75d4159"
+            }
+          ],
+          "explanation": "Stored incoming EXPOSES relationship with orders.py.",
+          "id": "e4e2ed321bb16b4cd5d5c689",
+          "relationship_id": "e4e2ed321bb16b4cd5d5c689",
+          "title": "orders.py",
+          "uncertainty": "Producer: python_ast. Not a runtime trace."
+        },
+        {
+          "classification": "unknown",
+          "entity_id": null,
+          "evidence": [],
+          "explanation": "Runtime reachability, execution order and external service state need separate verification.",
+          "id": "72979266fdab234e0256717e:unknown",
+          "relationship_id": null,
+          "title": "What the source cannot establish",
+          "uncertainty": "Static source does not establish runtime execution order."
+        }
+      ],
+      "title": "create"
+    },
+    {
+      "basis": "extracted declaration",
+      "category": "feature",
+      "description": "A function declaration is present in app/auth.py. Study its supported source relationships.",
+      "details": {
+        "kind": "function",
+        "request_model": null,
+        "response_model": null,
+        "support": "full"
+      },
+      "evidence": [
+        {
+          "line": 1,
+          "path": "app/auth.py",
+          "symbol_id": "5d6aad0bb85eeaeaed770bbf"
+        }
+      ],
+      "id": "feature:5d6aad0bb85eeaeaed770bbf",
+      "limitations": "A feature candidate, not proof of a complete user-facing feature. Dynamic behavior is unresolved.",
+      "steps": [
+        {
+          "classification": "source_fact",
+          "entity_id": "5d6aad0bb85eeaeaed770bbf",
+          "evidence": [
+            {
+              "line": 1,
+              "path": "app/auth.py",
+              "symbol_id": "5d6aad0bb85eeaeaed770bbf"
+            }
+          ],
+          "explanation": "Inspect the extracted function declaration in app/auth.py.",
+          "id": "5d6aad0bb85eeaeaed770bbf",
+          "relationship_id": null,
+          "title": "get_current_user",
+          "uncertainty": "Static source does not establish runtime execution order."
+        },
+        {
+          "classification": "unknown",
+          "entity_id": null,
+          "evidence": [],
+          "explanation": "Runtime reachability, execution order and external service state need separate verification.",
+          "id": "5d6aad0bb85eeaeaed770bbf:unknown",
+          "relationship_id": null,
+          "title": "What the source cannot establish",
+          "uncertainty": "Static source does not establish runtime execution order."
+        }
+      ],
+      "title": "get_current_user"
+    },
+    {
+      "basis": "extracted declaration",
+      "category": "feature",
+      "description": "A function declaration is present in app/main.py. Study its supported source relationships.",
+      "details": {
+        "kind": "function",
+        "request_model": null,
+        "response_model": null,
+        "support": "full"
+      },
+      "evidence": [
+        {
+          "line": 8,
+          "path": "app/main.py",
+          "symbol_id": "2b23e3a97485737dae48ea4f"
+        }
+      ],
+      "id": "feature:2b23e3a97485737dae48ea4f",
+      "limitations": "A feature candidate, not proof of a complete user-facing feature. Dynamic behavior is unresolved.",
+      "steps": [
+        {
+          "classification": "source_fact",
+          "entity_id": "2b23e3a97485737dae48ea4f",
+          "evidence": [
+            {
+              "line": 8,
+              "path": "app/main.py",
+              "symbol_id": "2b23e3a97485737dae48ea4f"
+            }
+          ],
+          "explanation": "Inspect the extracted function declaration in app/main.py.",
+          "id": "2b23e3a97485737dae48ea4f",
+          "relationship_id": null,
+          "title": "run",
+          "uncertainty": "Static source does not establish runtime execution order."
+        },
+        {
+          "classification": "unknown",
+          "entity_id": null,
+          "evidence": [],
+          "explanation": "Runtime reachability, execution order and external service state need separate verification.",
+          "id": "2b23e3a97485737dae48ea4f:unknown",
+          "relationship_id": null,
+          "title": "What the source cannot establish",
+          "uncertainty": "Static source does not establish runtime execution order."
+        }
+      ],
+      "title": "run"
+    },
+    {
+      "basis": "extracted declaration",
+      "category": "feature",
+      "description": "A function declaration is present in app/services/helpers.py. Study its supported source relationships.",
+      "details": {
+        "kind": "function",
+        "request_model": null,
+        "response_model": null,
+        "support": "full"
+      },
+      "evidence": [
+        {
+          "line": 4,
+          "path": "app/services/helpers.py",
+          "symbol_id": "65c6eaf9c00be1b92326c6a9"
+        }
+      ],
+      "id": "feature:65c6eaf9c00be1b92326c6a9",
+      "limitations": "A feature candidate, not proof of a complete user-facing feature. Dynamic behavior is unresolved.",
+      "steps": [
+        {
+          "classification": "source_fact",
+          "entity_id": "65c6eaf9c00be1b92326c6a9",
+          "evidence": [
+            {
+              "line": 4,
+              "path": "app/services/helpers.py",
+              "symbol_id": "65c6eaf9c00be1b92326c6a9"
+            }
+          ],
+          "explanation": "Inspect the extracted function declaration in app/services/helpers.py.",
+          "id": "65c6eaf9c00be1b92326c6a9",
+          "relationship_id": null,
+          "title": "noop",
+          "uncertainty": "Static source does not establish runtime execution order."
+        },
+        {
+          "classification": "unknown",
+          "entity_id": null,
+          "evidence": [],
+          "explanation": "Runtime reachability, execution order and external service state need separate verification.",
+          "id": "65c6eaf9c00be1b92326c6a9:unknown",
+          "relationship_id": null,
+          "title": "What the source cannot establish",
+          "uncertainty": "Static source does not establish runtime execution order."
+        }
+      ],
+      "title": "noop"
+    },
+    {
+      "basis": "extracted declaration",
+      "category": "feature",
+      "description": "A function declaration is present in app/services/orders.py. Study its supported source relationships.",
+      "details": {
+        "kind": "function",
+        "request_model": null,
+        "response_model": null,
+        "support": "full"
+      },
+      "evidence": [
+        {
+          "line": 8,
+          "path": "app/services/orders.py",
+          "symbol_id": "f15ca391c2cdb7d13f48e247"
+        }
+      ],
+      "id": "feature:f15ca391c2cdb7d13f48e247",
+      "limitations": "A feature candidate, not proof of a complete user-facing feature. Dynamic behavior is unresolved.",
+      "steps": [
+        {
+          "classification": "source_fact",
+          "entity_id": "f15ca391c2cdb7d13f48e247",
+          "evidence": [
+            {
+              "line": 8,
+              "path": "app/services/orders.py",
+              "symbol_id": "f15ca391c2cdb7d13f48e247"
+            }
+          ],
+          "explanation": "Inspect the extracted function declaration in app/services/orders.py.",
+          "id": "f15ca391c2cdb7d13f48e247",
+          "relationship_id": null,
+          "title": "create_order",
+          "uncertainty": "Static source does not establish runtime execution order."
+        },
+        {
+          "classification": "derived",
+          "entity_id": "5a3c7ab85eb150868dced7b1",
+          "evidence": [
+            {
+              "line": 9,
+              "path": "app/services/orders.py",
+              "symbol_id": "f15ca391c2cdb7d13f48e247"
+            },
+            {
+              "line": 13,
+              "path": "app/db/models.py",
+              "symbol_id": "5a3c7ab85eb150868dced7b1"
+            }
+          ],
+          "explanation": "Stored outgoing CALLS relationship with Order.",
+          "id": "4a14b367d60d6249d72f5c19",
+          "relationship_id": "4a14b367d60d6249d72f5c19",
+          "title": "Order",
+          "uncertainty": "Producer: python_ast. Not a runtime trace."
+        },
+        {
+          "classification": "derived",
+          "entity_id": "72979266fdab234e0256717e",
+          "evidence": [
+            {
+              "line": 8,
+              "path": "app/services/orders.py",
+              "symbol_id": "f15ca391c2cdb7d13f48e247"
+            },
+            {
+              "line": 15,
+              "path": "app/api/orders.py",
+              "symbol_id": "72979266fdab234e0256717e"
+            }
+          ],
+          "explanation": "Stored incoming CALLS relationship with create.",
+          "id": "f7fb5392ad7a9d621e977980",
+          "relationship_id": "f7fb5392ad7a9d621e977980",
+          "title": "create",
+          "uncertainty": "Producer: python_ast. Not a runtime trace."
+        },
+        {
+          "classification": "derived",
+          "entity_id": "4ec5cdf2c12f58fad5b22df6",
+          "evidence": [
+            {
+              "line": 13,
+              "path": "app/db/models.py",
+              "symbol_id": "5a3c7ab85eb150868dced7b1"
+            },
+            {
+              "line": 13,
+              "path": "app/db/models.py",
+              "symbol_id": "4ec5cdf2c12f58fad5b22df6"
+            }
+          ],
+          "explanation": "Stored outgoing IMPLEMENTS relationship with orders.",
+          "id": "0a1aa04e7a285d4905e93993",
+          "relationship_id": "0a1aa04e7a285d4905e93993",
+          "title": "orders",
+          "uncertainty": "Producer: python_ast. Not a runtime trace."
+        },
+        {
+          "classification": "derived",
+          "entity_id": "a5285817760f50eefcd2529e",
+          "evidence": [
+            {
+              "line": 14,
+              "path": "app/api/orders.py",
+              "symbol_id": "72979266fdab234e0256717e"
+            },
+            {
+              "line": 14,
+              "path": "app/api/orders.py",
+              "symbol_id": "a5285817760f50eefcd2529e"
+            }
+          ],
+          "explanation": "Stored outgoing IMPLEMENTS relationship with POST /orders/.",
+          "id": "a6c9ff00033ccb717f957ad0",
+          "relationship_id": "a6c9ff00033ccb717f957ad0",
+          "title": "POST /orders/",
+          "uncertainty": "Producer: python_ast. Not a runtime trace."
+        },
+        {
+          "classification": "unknown",
+          "entity_id": null,
+          "evidence": [],
+          "explanation": "Runtime reachability, execution order and external service state need separate verification.",
+          "id": "f15ca391c2cdb7d13f48e247:unknown",
+          "relationship_id": null,
+          "title": "What the source cannot establish",
+          "uncertainty": "Static source does not establish runtime execution order."
+        }
+      ],
+      "title": "create_order"
+    },
+    {
+      "basis": "extracted declaration",
+      "category": "feature",
+      "description": "A function declaration is present in app/services/orders.py. Study its supported source relationships.",
+      "details": {
+        "kind": "function",
+        "request_model": null,
+        "response_model": null,
+        "support": "full"
+      },
+      "evidence": [
+        {
+          "line": 12,
+          "path": "app/services/orders.py",
+          "symbol_id": "e0d5931424a211fba3911239"
+        }
+      ],
+      "id": "feature:e0d5931424a211fba3911239",
+      "limitations": "A feature candidate, not proof of a complete user-facing feature. Dynamic behavior is unresolved.",
+      "steps": [
+        {
+          "classification": "source_fact",
+          "entity_id": "e0d5931424a211fba3911239",
+          "evidence": [
+            {
+              "line": 12,
+              "path": "app/services/orders.py",
+              "symbol_id": "e0d5931424a211fba3911239"
+            }
+          ],
+          "explanation": "Inspect the extracted function declaration in app/services/orders.py.",
+          "id": "e0d5931424a211fba3911239",
+          "relationship_id": null,
+          "title": "list_orders",
+          "uncertainty": "Static source does not establish runtime execution order."
+        },
+        {
+          "classification": "derived",
+          "entity_id": "7bef62c16f4ccc24babc983c",
+          "evidence": [
+            {
+              "line": 12,
+              "path": "app/services/orders.py",
+              "symbol_id": "e0d5931424a211fba3911239"
+            },
+            {
+              "line": 10,
+              "path": "app/api/orders.py",
+              "symbol_id": "7bef62c16f4ccc24babc983c"
+            }
+          ],
+          "explanation": "Stored incoming CALLS relationship with index.",
+          "id": "7e23a21ca45404c3cc20fce2",
+          "relationship_id": "7e23a21ca45404c3cc20fce2",
+          "title": "index",
+          "uncertainty": "Producer: python_ast. Not a runtime trace."
+        },
+        {
+          "classification": "derived",
+          "entity_id": "f2c2855f1f485ea92fe71ed4",
+          "evidence": [
+            {
+              "line": 9,
+              "path": "app/api/orders.py",
+              "symbol_id": "7bef62c16f4ccc24babc983c"
+            },
+            {
+              "line": 9,
+              "path": "app/api/orders.py",
+              "symbol_id": "f2c2855f1f485ea92fe71ed4"
+            }
+          ],
+          "explanation": "Stored outgoing IMPLEMENTS relationship with GET /orders/.",
+          "id": "ed9c8579d9c5c81176281aa1",
+          "relationship_id": "ed9c8579d9c5c81176281aa1",
+          "title": "GET /orders/",
+          "uncertainty": "Producer: python_ast. Not a runtime trace."
+        },
+        {
+          "classification": "unknown",
+          "entity_id": null,
+          "evidence": [],
+          "explanation": "Runtime reachability, execution order and external service state need separate verification.",
+          "id": "e0d5931424a211fba3911239:unknown",
+          "relationship_id": null,
+          "title": "What the source cannot establish",
+          "uncertainty": "Static source does not establish runtime execution order."
+        }
+      ],
+      "title": "list_orders"
+    },
+    {
+      "basis": "extracted declaration",
+      "category": "feature",
+      "description": "A function declaration is present in app/services/orders.py. Study its supported source relationships.",
+      "details": {
+        "kind": "function",
+        "request_model": null,
+        "response_model": null,
+        "support": "full"
+      },
+      "evidence": [
+        {
+          "line": 19,
+          "path": "app/services/orders.py",
+          "symbol_id": "26b1dad44d7284e1da071b4a"
+        }
+      ],
+      "id": "feature:26b1dad44d7284e1da071b4a",
+      "limitations": "A feature candidate, not proof of a complete user-facing feature. Dynamic behavior is unresolved.",
+      "steps": [
+        {
+          "classification": "source_fact",
+          "entity_id": "26b1dad44d7284e1da071b4a",
+          "evidence": [
+            {
+              "line": 19,
+              "path": "app/services/orders.py",
+              "symbol_id": "26b1dad44d7284e1da071b4a"
+            }
+          ],
+          "explanation": "Inspect the extracted function declaration in app/services/orders.py.",
+          "id": "26b1dad44d7284e1da071b4a",
+          "relationship_id": null,
+          "title": "restore",
+          "uncertainty": "Static source does not establish runtime execution order."
+        },
+        {
+          "classification": "unknown",
+          "entity_id": null,
+          "evidence": [],
+          "explanation": "Runtime reachability, execution order and external service state need separate verification.",
+          "id": "26b1dad44d7284e1da071b4a:unknown",
+          "relationship_id": null,
+          "title": "What the source cannot establish",
+          "uncertainty": "Static source does not establish runtime execution order."
+        }
+      ],
+      "title": "restore"
+    },
+    {
+      "basis": "extracted declaration",
+      "category": "feature",
+      "description": "A function declaration is present in migrations/versions/0001_init.py. Study its supported source relationships.",
+      "details": {
+        "kind": "function",
+        "request_model": null,
+        "response_model": null,
+        "support": "full"
+      },
+      "evidence": [
+        {
+          "line": 8,
+          "path": "migrations/versions/0001_init.py",
+          "symbol_id": "1af0dfb78ff862eea538f117"
+        }
+      ],
+      "id": "feature:1af0dfb78ff862eea538f117",
+      "limitations": "A feature candidate, not proof of a complete user-facing feature. Dynamic behavior is unresolved.",
+      "steps": [
+        {
+          "classification": "source_fact",
+          "entity_id": "1af0dfb78ff862eea538f117",
+          "evidence": [
+            {
+              "line": 8,
+              "path": "migrations/versions/0001_init.py",
+              "symbol_id": "1af0dfb78ff862eea538f117"
+            }
+          ],
+          "explanation": "Inspect the extracted function declaration in migrations/versions/0001_init.py.",
+          "id": "1af0dfb78ff862eea538f117",
+          "relationship_id": null,
+          "title": "upgrade",
+          "uncertainty": "Static source does not establish runtime execution order."
+        },
+        {
+          "classification": "unknown",
+          "entity_id": null,
+          "evidence": [],
+          "explanation": "Runtime reachability, execution order and external service state need separate verification.",
+          "id": "1af0dfb78ff862eea538f117:unknown",
+          "relationship_id": null,
+          "title": "What the source cannot establish",
+          "uncertainty": "Static source does not establish runtime execution order."
+        }
+      ],
+      "title": "upgrade"
+    },
+    {
+      "basis": "extracted declaration",
+      "category": "feature",
+      "description": "A function declaration is present in web/server.js. Study its supported source relationships.",
+      "details": {
+        "kind": "function",
+        "request_model": null,
+        "response_model": null,
+        "support": "structured"
+      },
+      "evidence": [
+        {
+          "line": 6,
+          "path": "web/server.js",
+          "symbol_id": "761aab79f3ecc4919d3b0c8c"
+        }
+      ],
+      "id": "feature:761aab79f3ecc4919d3b0c8c",
+      "limitations": "A feature candidate, not proof of a complete user-facing feature. Dynamic behavior is unresolved.",
+      "steps": [
+        {
+          "classification": "source_fact",
+          "entity_id": "761aab79f3ecc4919d3b0c8c",
+          "evidence": [
+            {
+              "line": 6,
+              "path": "web/server.js",
+              "symbol_id": "761aab79f3ecc4919d3b0c8c"
+            }
+          ],
+          "explanation": "Inspect the extracted function declaration in web/server.js.",
+          "id": "761aab79f3ecc4919d3b0c8c",
+          "relationship_id": null,
+          "title": "handler",
+          "uncertainty": "Static source does not establish runtime execution order."
+        },
+        {
+          "classification": "derived",
+          "entity_id": "09f0824477909df98ae76771",
+          "evidence": [
+            {
+              "line": 5,
+              "path": "web/server.js",
+              "symbol_id": "761aab79f3ecc4919d3b0c8c"
+            },
+            {
+              "line": 5,
+              "path": "web/server.js",
+              "symbol_id": "09f0824477909df98ae76771"
+            }
+          ],
+          "explanation": "Stored outgoing IMPLEMENTS relationship with POST /items.",
+          "id": "e682ca18ead73f5fddd82133",
+          "relationship_id": "e682ca18ead73f5fddd82133",
+          "title": "POST /items",
+          "uncertainty": "Producer: tree_sitter. Not a runtime trace."
+        },
+        {
+          "classification": "derived",
+          "entity_id": "dd9a6ad067720872e61981cb",
+          "evidence": [
+            {
+              "line": 5,
+              "path": "web/server.js",
+              "symbol_id": "09f0824477909df98ae76771"
+            },
+            {
+              "line": 5,
+              "path": "web/server.js",
+              "symbol_id": "dd9a6ad067720872e61981cb"
+            }
+          ],
+          "explanation": "Stored incoming EXPOSES relationship with server.js.",
+          "id": "eafc399f669c460cebed305e",
+          "relationship_id": "eafc399f669c460cebed305e",
+          "title": "server.js",
+          "uncertainty": "Producer: tree_sitter. Not a runtime trace."
+        },
+        {
+          "classification": "unknown",
+          "entity_id": null,
+          "evidence": [],
+          "explanation": "Runtime reachability, execution order and external service state need separate verification.",
+          "id": "761aab79f3ecc4919d3b0c8c:unknown",
+          "relationship_id": null,
+          "title": "What the source cannot establish",
+          "uncertainty": "Static source does not establish runtime execution order."
+        }
+      ],
+      "title": "handler"
+    },
+    {
+      "basis": "extracted declaration",
+      "category": "feature",
+      "description": "A function declaration is present in web/util.js. Study its supported source relationships.",
+      "details": {
+        "kind": "function",
+        "request_model": null,
+        "response_model": null,
+        "support": "structured"
+      },
+      "evidence": [
+        {
+          "line": 1,
+          "path": "web/util.js",
+          "symbol_id": "f5e9cff95ae365cfbb1d1a06"
+        }
+      ],
+      "id": "feature:f5e9cff95ae365cfbb1d1a06",
+      "limitations": "A feature candidate, not proof of a complete user-facing feature. Dynamic behavior is unresolved.",
+      "steps": [
+        {
+          "classification": "source_fact",
+          "entity_id": "f5e9cff95ae365cfbb1d1a06",
+          "evidence": [
+            {
+              "line": 1,
+              "path": "web/util.js",
+              "symbol_id": "f5e9cff95ae365cfbb1d1a06"
+            }
+          ],
+          "explanation": "Inspect the extracted function declaration in web/util.js.",
+          "id": "f5e9cff95ae365cfbb1d1a06",
+          "relationship_id": null,
+          "title": "helper",
+          "uncertainty": "Static source does not establish runtime execution order."
+        },
+        {
+          "classification": "unknown",
+          "entity_id": null,
+          "evidence": [],
+          "explanation": "Runtime reachability, execution order and external service state need separate verification.",
+          "id": "f5e9cff95ae365cfbb1d1a06:unknown",
+          "relationship_id": null,
+          "title": "What the source cannot establish",
+          "uncertainty": "Static source does not establish runtime execution order."
+        }
+      ],
+      "title": "helper"
+    },
+    {
+      "basis": "extracted declaration",
+      "category": "feature",
+      "description": "A function declaration is present in tests/test_orders.py. Study its supported source relationships.",
+      "details": {
+        "kind": "function",
+        "request_model": null,
+        "response_model": null,
+        "support": "full"
+      },
+      "evidence": [
+        {
+          "line": 1,
+          "path": "tests/test_orders.py",
+          "symbol_id": "af1a63847d4aa904ca7b5292"
+        }
+      ],
+      "id": "feature:af1a63847d4aa904ca7b5292",
+      "limitations": "A feature candidate, not proof of a complete user-facing feature. Dynamic behavior is unresolved.",
+      "steps": [
+        {
+          "classification": "source_fact",
+          "entity_id": "af1a63847d4aa904ca7b5292",
+          "evidence": [
+            {
+              "line": 1,
+              "path": "tests/test_orders.py",
+              "symbol_id": "af1a63847d4aa904ca7b5292"
+            }
+          ],
+          "explanation": "Inspect the extracted function declaration in tests/test_orders.py.",
+          "id": "af1a63847d4aa904ca7b5292",
+          "relationship_id": null,
+          "title": "test_orders",
+          "uncertainty": "Static source does not establish runtime execution order."
+        },
+        {
+          "classification": "unknown",
+          "entity_id": null,
+          "evidence": [],
+          "explanation": "Runtime reachability, execution order and external service state need separate verification.",
+          "id": "af1a63847d4aa904ca7b5292:unknown",
+          "relationship_id": null,
+          "title": "What the source cannot establish",
+          "uncertainty": "Static source does not establish runtime execution order."
+        }
+      ],
+      "title": "test_orders"
+    }
+  ],
+  "unknowns": [
+    "Static relationships are not observed execution traces.",
+    "Personal technology-selection reasons and contributions are unknown.",
+    "Missing/unsupported/dynamic source cannot be filled in by AI.",
+    "This is a prioritized excerpt; use source inventory and entity search for other declarations."
+  ],
+  "version_id": "4d24b0db-13c8-4a03-8a5c-ab4e58c20283"
+}

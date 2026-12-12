@@ -1,4 +1,5 @@
 import { request } from "./client";
+import type { TeachingContext } from "./understanding";
 
 export interface Context {
   project_name: string;
@@ -25,6 +26,8 @@ export interface Semantics {
   entities: Entity[];
   relationships: { id: string; source_id: string; target_id: string; kind: string; method: string | null }[];
   truncated: boolean;
+  total_nodes?: number;
+  total_edges?: number;
 }
 
 export interface Evidence {
@@ -43,6 +46,7 @@ export interface Job {
   analysis_id: string;
   status: string;
   error_message: string | null;
+  cached?: boolean;
   result: {
     claims: { id: string; text: string; evidence_ids: string[]; category: "ai_inferred" | "source_confirmed" }[];
     evidence: Evidence[];
@@ -57,15 +61,16 @@ const analysis = (p: string, v: string, a: string) => `${root(p)}/snapshots/${v}
 export const sharedIntelligence = {
   context: (p: string, v: string, signal: AbortSignal) =>
     request<Context>(`${root(p)}/snapshots/${v}/context`, { signal }),
-  semantics: (p: string, v: string, a: string, signal: AbortSignal) =>
-    request<Semantics>(`${analysis(p, v, a)}/semantic`, { signal }),
-  evidence: (p: string, v: string, a: string, s: string, signal: AbortSignal) =>
-    request<Evidence>(`${analysis(p, v, a)}/evidence/${s}`, { signal }),
+  semantics: (p: string, v: string, a: string, signal: AbortSignal, focus?: string, includeContext = false) =>
+    request<Semantics>(`${analysis(p, v, a)}/semantic${focus ? `?${new URLSearchParams({ focus, include_context: String(includeContext) })}` : ""}`, { signal }),
+  evidence: (p: string, v: string, a: string, s: string, signal: AbortSignal, line?: number) =>
+    request<Evidence>(`${analysis(p, v, a)}/evidence/${s}${line ? `?${new URLSearchParams({ start_line: String(line) })}` : ""}`, { signal }),
   availability: (p: string, signal: AbortSignal) =>
     request<{ available: boolean; model: string }>(`${root(p)}/local-ai`, { signal }),
-  submit: (p: string, v: string, a: string, s: string, question: string) =>
+  submit: (p: string, v: string, a: string, s: string, question: string, teaching?: TeachingContext, regenerate = false, cachedOnly = false) =>
     request<Job>(`${root(p)}/explanations`, {
-      method: "POST", body: { version_id: v, analysis_id: a, symbol_id: s, question },
+      method: "POST", body: { version_id: v, analysis_id: a, symbol_id: s, question,
+        ...(teaching ? { purpose: teaching.purpose, level: teaching.level, topic_id: teaching.topicId, step_id: teaching.stepId } : {}), regenerate, cached_only: cachedOnly },
     }),
   job: (p: string, id: string, signal: AbortSignal) =>
     request<Job>(`${root(p)}/explanations/${id}`, { signal }),

@@ -5,6 +5,8 @@ const graph = z.object({
   version_id: key,
   analysis_id: key,
   truncated: z.boolean(),
+  total_nodes: z.number().int().nonnegative().optional(),
+  total_edges: z.number().int().nonnegative().optional(),
   entities: z.array(z.object({
     id: key, name: z.string().min(1).max(500), kind: key,
     path: z.string().max(600).nullable(), line: z.number().int().positive().nullable().optional(),
@@ -42,6 +44,7 @@ export interface SceneEdge {
 export interface SemanticScene {
   id: string; project: string; version: string; analysis: string;
   nodes: SceneNode[]; edges: SceneEdge[]; truncated: boolean;
+  totalNodes?: number; totalEdges?: number;
 }
 
 function shape(kind: string): Shape {
@@ -72,7 +75,8 @@ export function sceneFromGraph(input: unknown, scope: { project: string; version
       : e.method ? "static" : "unknown",
     source: e.path ? { path: e.path, line: e.line ?? undefined } : null,
   }));
-  return { ...scope, id: JSON.stringify([scope.project, scope.version, scope.analysis]), nodes, edges, truncated: data.truncated };
+  return { ...scope, id: JSON.stringify([scope.project, scope.version, scope.analysis]), nodes, edges, truncated: data.truncated,
+    totalNodes: data.total_nodes, totalEdges: data.total_edges };
 }
 
 export const profiles = {

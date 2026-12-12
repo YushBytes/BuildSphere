@@ -1,0 +1,38 @@
+{
+  "items": [
+    {
+      "archive_sha256": "bde0c4135c4b0aa5993741f59a7bfa99eceb452e90b1823066dbef49c7f2cd1d",
+      "commit_sha": null,
+      "created_at": "2026-12-12T07:59:26.909183",
+      "default_branch": null,
+      "file_count": 24,
+      "id": "4d24b0db-13c8-4a03-8a5c-ab4e58c20283",
+      "import_run_id": "2b95660b-0652-4c16-854b-b34657c0dbb6",
+      "languages": {
+        "java": 1,
+        "javascript": 2,
+        "json": 1,
+        "markdown": 1,
+        "python": 14,
+        "requirements": 1,
+        "sql": 1,
+        "toml": 1
+      },
+      "manifest_artifact_id": "0da3a6b9-0f89-4ac4-8fa2-0170f3c354df",
+      "manifest_sha256": "e32ea24b934d2b2e556b19429e09f14b5afe64d6cb1e110b7e6e8a5eebb3c577",
+      "ref": null,
+      "repository_url": null,
+      "skipped": {
+        "binary": 1,
+        "excluded_directory": 2,
+        "secret_excluded": 1
+      },
+      "source_type": "archive",
+      "status": "ready",
+      "total_bytes": 2730
+    }
+  ],
+  "limit": 50,
+  "offset": 0,
+  "total": 1
+}

@@ -2,7 +2,7 @@
 
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Network } from "lucide-react";
-import { useParams } from "next/navigation";
+import { useParams, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 
 import { AcquisitionWorkbench } from "@/components/acquisition/workbench";
@@ -20,6 +20,7 @@ import { formatBytes, formatDateTime, humanize, relativeTime } from "@/lib/forma
 
 export default function RepositoryPage() {
   const { projectId } = useParams<{ projectId: string }>();
+  const search = useSearchParams();
   const client=useQueryClient();
   const analyses = useQuery({ queryKey: ["analyses", projectId], queryFn: ({ signal }) => repository.analyses(projectId, signal) });
   const imports = useQuery({
@@ -31,7 +32,8 @@ export default function RepositoryPage() {
   useEffect(() => {if(completedImports) void client.invalidateQueries({queryKey:["analyses",projectId]});},[completedImports,client,projectId]);
   const [selected, setSelected] = useState<string | null>(null);
   const list = itemsOf(analyses.data);
-  const current = list.find((a) => a.id === selected) ?? list[0] ?? null;
+  const requestedAnalysis = selected ?? search.get("analysis");
+  const current = requestedAnalysis ? list.find((a) => a.id === requestedAnalysis) ?? null : list[0] ?? null;
   return (
     <div className="space-y-4">
       <PageHeader
@@ -43,6 +45,7 @@ export default function RepositoryPage() {
         </> : undefined}
       />
       <AcquisitionWorkbench key={projectId} projectId={projectId} />
+      {requestedAnalysis && analyses.isSuccess && !current && <p role="alert">The requested analysis is unavailable in this project. Another source version has not been substituted.</p>}
       <Panel title="Import history" bodyClassName="p-0">
         <QueryState query={imports} isEmpty={(d) => itemsOf(d).length === 0} empty={<EmptyState title="No imports yet" description="Import a public GitHub repository or upload a zip archive." />} compact>
           {(d) => (

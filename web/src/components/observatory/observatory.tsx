@@ -10,7 +10,7 @@ import type { SceneMetrics } from "./renderer";
 import styles from "./observatory.module.css";
 
 const Canvas = dynamic(() => import("./canvas"), {
-  ssr: false, loading: () => <div className={styles.stage} role="status">Preparing the 3D viewâ€¦</div>,
+  ssr: false, loading: () => <div className={styles.stage} role="status">Preparing the 3D view...</div>,
 });
 const profiles: Quality[] = ["cinematic", "balanced", "compatibility"];
 
@@ -122,13 +122,14 @@ export function Observatory({ scene, selected, onSelect }: {
           </section>)}
         </div>
       ) : <Canvas layout={layout} selected={selected} quality={quality} pick={onSelect}
+        overviewOnResize={view === "overview"}
         hover={setHovered} fault={() => setFailed(true)} measure={measure} />}
       <div className={styles.marker}>
         {active && <div className={styles.selected}><span aria-hidden /> <strong>{active.label}</strong><small>{active.kind}</small></div>}
-        <small>{layout.nodes.length} of {layout.total} entities{scene.truncated ? " Â· Analysis excerpt" : ""}</small>
+        <small>{layout.nodes.length} of {layout.total} loaded entities{scene.truncated ? ` · Excerpt of ${scene.totalNodes ?? "more"} stored entities` : ""}</small>
       </div>
       {hoveredNode && hoveredNode.id !== selected && !list && !failed &&
-        <div className={styles.hover}>Under pointer Â· {hoveredNode.label} Â· {hoveredNode.kind}</div>}
+        <div className={styles.hover}>Under pointer · {hoveredNode.label} · {hoveredNode.kind}</div>}
       <ul aria-label="Scene legend" className={styles.legend}>
         {shapes.map(kind => <li key={kind}>
           <span className={styles[kind]} style={{ "--swatch": vocabulary[kind].color } as React.CSSProperties} aria-hidden />

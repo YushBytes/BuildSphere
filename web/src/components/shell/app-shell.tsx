@@ -267,9 +267,11 @@ function Topbar({ onOpenMenu, navigationOpen }: { onOpenMenu: () => void; naviga
   const pathname = usePathname();
   const page = pathname.split("/")[3] || "overview";
   const params = useSearchParams();
-  const analysisId = page === "xray" ? params.get("analysis") ?? undefined : undefined;
+  const analysisId = ["xray", "repository", "code"].includes(page) ? params.get("analysis") ?? undefined : undefined;
   const nodeId = analysisId ? params.get("node") ?? undefined : undefined;
   const [copilotOpen, setCopilotOpen] = useState(false);
+  const [guideNotice, setGuideNotice] = useState("");
+  const contextual = page === "understand" || page === "learn";
   const { memberships, current, setCurrent } = useWorkspace();
   const { theme, setTheme } = useTheme();
   const projects = useProjects();
@@ -283,8 +285,16 @@ function Topbar({ onOpenMenu, navigationOpen }: { onOpenMenu: () => void; naviga
       <Breadcrumbs />
       <div className="ml-auto flex items-center gap-2">
         {projectId && <div>
-          <Button size="sm" aria-expanded={copilotOpen} onClick={() => setCopilotOpen(!copilotOpen)}>Copilot</Button>
-          {copilotOpen && <aside aria-label="Project assistance" className="absolute right-2 top-full z-30 mt-1 max-h-[80vh] w-[min(94vw,440px)] overflow-auto rounded-xl border border-border bg-surface p-4 shadow-lg">
+          <Button size="sm" aria-expanded={contextual ? undefined : copilotOpen} title={contextual ? "Jump to the selected source question" : undefined} onClick={() => {
+            if (!contextual) { setCopilotOpen(!copilotOpen); return; }
+            const target = document.getElementById("source-question");
+            if (target instanceof HTMLTextAreaElement) {
+              target.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+              target.focus({ preventScroll: true }); setGuideNotice("");
+            } else setGuideNotice("Select a verified source in this workspace to ask a contextual question.");
+          }}>Copilot</Button>
+          {contextual && guideNotice && <p role="status" className="absolute right-3 top-full z-30 max-w-sm rounded border border-border bg-surface p-3 text-sm">{guideNotice}</p>}
+          {copilotOpen && !contextual && <aside aria-label="Project assistance" className="absolute right-2 top-full z-30 mt-1 max-h-[80vh] w-[min(94vw,440px)] overflow-auto rounded-xl border border-border bg-surface p-4 shadow-lg">
             <Copilot key={`${projectId}/${page}/${analysisId}/${nodeId}`} projectId={projectId} page={page} analysisId={analysisId} nodeId={nodeId} />
           </aside>}
         </div>}

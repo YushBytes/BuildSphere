@@ -1,0 +1,23 @@
+{
+  "note": "Optional source-location practice; this does not measure mastery.",
+  "options": [
+    {
+      "id": "56c17ad5d9463672f323ab46",
+      "label": ".env"
+    },
+    {
+      "id": "a451623ea511a512c23c810f",
+      "label": "README.md"
+    },
+    {
+      "id": "e5adb2979033c6570e9f664c",
+      "label": "app/__init__.py"
+    },
+    {
+      "id": "af0bc1a2f8d704d30845637c",
+      "label": "app/api/__init__.py"
+    }
+  ],
+  "question": "Which file supplies the first source evidence for What this project does?",
+  "topic_id": "overview"
+}
