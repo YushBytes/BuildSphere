@@ -1,0 +1,1047 @@
+[
+  {
+    "repository": "https://github.com/pallets/flask",
+    "project": "2b8fa2b8-b0ce-4ee7-a658-9452bd490d73",
+    "version": "7fb76c97-8d16-483d-b510-bd6a356457d8",
+    "analysis": "67f460a4-2a53-49b3-bfd7-04cedf2c4004",
+    "source_provenance": {
+      "source_type": "github",
+      "repository_url": "https://github.com/pallets/flask",
+      "default_branch": "main",
+      "ref": "main",
+      "commit_sha": "49943b5a94413a530761350f04e896f76e8d620e",
+      "github_requests": 4,
+      "strategy": "tarball",
+      "visibility": "public",
+      "observed_at": "2026-12-11T16:05:32.261264+00:00"
+    },
+    "measurements": {
+      "hierarchy": {
+        "runs": 7,
+        "median_ms": 28.56,
+        "p95_ms": 30.31,
+        "payload_bytes": 2187,
+        "sql_queries": 13,
+        "samples_ms": [
+          30.311499984236434,
+          28.560300008393824,
+          26.899000018602237,
+          27.02459998545237,
+          30.22020001662895,
+          24.38590000383556,
+          29.013899998972192
+        ]
+      },
+      "entities": {
+        "runs": 7,
+        "median_ms": 25.86,
+        "p95_ms": 27.99,
+        "payload_bytes": 64825,
+        "sql_queries": 9,
+        "samples_ms": [
+          26.664800010621548,
+          24.796999990940094,
+          27.9859000002034,
+          25.855999992927536,
+          23.85530000901781,
+          23.786200006725267,
+          26.567699998850003
+        ]
+      },
+      "neighborhood": {
+        "runs": 7,
+        "median_ms": 15.34,
+        "p95_ms": 18.18,
+        "payload_bytes": 12562,
+        "sql_queries": 10,
+        "samples_ms": [
+          18.175599980168045,
+          15.460599999642,
+          16.01459999801591,
+          15.336400014348328,
+          15.101800003321841,
+          14.598500012652948,
+          14.160899998387322
+        ]
+      }
+    },
+    "hierarchy": {
+      "version_id": "7fb76c97-8d16-483d-b510-bd6a356457d8",
+      "analysis_id": "67f460a4-2a53-49b3-bfd7-04cedf2c4004",
+      "prefix": "",
+      "parent": "",
+      "groups": [
+        {
+          "id": "group:91e7eec3fdb6ac2e06b99e33",
+          "key": "dir:src",
+          "name": "src",
+          "kind": "directory_group",
+          "prefix": "src/",
+          "files": 24,
+          "bytes": 350348,
+          "basis": "Deterministic grouping of actual immutable inventory paths; not a running service.",
+          "entity_kinds": {
+            "class": 46,
+            "file": 24,
+            "function": 333,
+            "module": 24
+          }
+        },
+        {
+          "id": "group:a5ccc3119ae952d4b1d49960",
+          "key": "dir:.github",
+          "name": ".github",
+          "kind": "directory_group",
+          "prefix": ".github/",
+          "files": 9,
+          "bytes": 9241,
+          "basis": "Deterministic grouping of actual immutable inventory paths; not a running service.",
+          "entity_kinds": {
+            "file": 9
+          }
+        },
+        {
+          "id": "group:a35ec62ccf0d625a11e1a9dd",
+          "key": "files:",
+          "name": "Files in this directory",
+          "kind": "file_group",
+          "prefix": "",
+          "files": 5,
+          "bytes": 7817,
+          "basis": "Deterministic grouping of actual immutable inventory paths; not a running service.",
+          "entity_kinds": {
+            "file": 5
+          }
+        },
+        {
+          "id": "group:953670db6bfcf7beee1eb321",
+          "key": "dir:.devcontainer",
+          "name": ".devcontainer",
+          "kind": "directory_group",
+          "prefix": ".devcontainer/",
+          "files": 2,
+          "bytes": 599,
+          "basis": "Deterministic grouping of actual immutable inventory paths; not a running service.",
+          "entity_kinds": {
+            "file": 2
+          }
+        },
+        {
+          "id": "group:08f36959624cd91180a428fd",
+          "key": "dir:tests",
+          "name": "tests",
+          "kind": "directory_group",
+          "prefix": "tests/",
+          "files": 1,
+          "bytes": 33,
+          "basis": "Deterministic grouping of actual immutable inventory paths; not a running service.",
+          "entity_kinds": {
+            "file": 1
+          }
+        }
+      ],
+      "relationships": [
+        {
+          "source": "dir:src",
+          "target": "dir:src",
+          "kind": "CALLS",
+          "count": 148
+        },
+        {
+          "source": "dir:src",
+          "target": "dir:src",
+          "kind": "IMPORTS",
+          "count": 66
+        },
+        {
+          "source": "dir:src",
+          "target": "dir:src",
+          "kind": "IMPLEMENTS",
+          "count": 24
+        }
+      ],
+      "scope_files": 41,
+      "loaded_files": 41,
+      "total_groups": 5,
+      "loaded_groups": 5,
+      "total_aggregates": 3,
+      "loaded_aggregates": 3,
+      "omitted_aggregates": 0,
+      "stored_nodes": 1334,
+      "stored_edges": 1823,
+      "categories": [
+        "source",
+        "database",
+        "dependencies",
+        "configuration",
+        "build",
+        "infrastructure"
+      ],
+      "include_examples": false,
+      "limits": {
+        "groups": 100,
+        "aggregates": 300
+      },
+      "truncated": false,
+      "semantics": "Aggregates count stored directed relationships, not invented direct connections or runtime traffic."
+    },
+    "entity_page": {
+      "loaded": 200,
+      "matching": 428,
+      "edge_scope": "Relationships between the current node page; not the entire matching graph."
+    },
+    "aggregate_counts_checked": 3,
+    "selected": {
+      "id": "0165f5deb092f76442942c80",
+      "kind": "function",
+      "name": "Flask.handle_user_exception",
+      "path": "src/flask/app.py",
+      "line_start": 880,
+      "line_end": 914,
+      "attrs": {
+        "symbol_kind": "method",
+        "signature": "(self, ctx: AppContext, e: Exception) -> HTTPException | ft.ResponseReturnValue",
+        "decorators": [],
+        "support": "full"
+      }
+    },
+    "neighborhood": {
+      "nodes": 21,
+      "edges": 27,
+      "limits_reached": [],
+      "cycles": 0
+    },
+    "directed_path": {
+      "status": "found",
+      "source": "693d2d42ddc76f7884a85f47",
+      "target": "b181910ce65996bfbf58418e",
+      "direction": "out",
+      "depth": 1,
+      "nodes": [
+        {
+          "id": "693d2d42ddc76f7884a85f47",
+          "kind": "function",
+          "name": "Flask.process_response",
+          "path": "src/flask/app.py",
+          "line_start": 1441,
+          "line_end": 1469,
+          "attrs": {
+            "symbol_kind": "method",
+            "signature": "(self, ctx: AppContext, response: Response) -> Response",
+            "decorators": [],
+            "support": "full"
+          },
+          "depth": 0
+        },
+        {
+          "id": "b181910ce65996bfbf58418e",
+          "kind": "function",
+          "name": "Flask.ensure_sync",
+          "path": "src/flask/app.py",
+          "line_start": 1108,
+          "line_end": 1120,
+          "attrs": {
+            "symbol_kind": "method",
+            "signature": "(self, func: t.Callable[..., t.Any]) -> t.Callable[..., t.Any]",
+            "decorators": [],
+            "support": "full"
+          },
+          "depth": 1
+        }
+      ],
+      "edges": [
+        {
+          "id": "09788cd1bfc1e5f919bc3c66",
+          "kind": "CALLS",
+          "source": "693d2d42ddc76f7884a85f47",
+          "target": "b181910ce65996bfbf58418e",
+          "evidence": {
+            "path": "src/flask/app.py",
+            "line": 1459,
+            "method": "python_ast",
+            "support": "resolved"
+          }
+        }
+      ],
+      "visited_nodes": 2,
+      "truncated": false,
+      "limits_reached": [],
+      "limits": {
+        "nodes": 500,
+        "edges": 10000,
+        "seconds": 2.0,
+        "batch_size": 200
+      },
+      "semantics": "Shortest path in the returned bounded static graph; not an execution trace.",
+      "analysis_id": "67f460a4-2a53-49b3-bfd7-04cedf2c4004",
+      "version_id": "7fb76c97-8d16-483d-b510-bd6a356457d8"
+    },
+    "status": "passed"
+  },
+  {
+    "repository": "https://github.com/expressjs/express",
+    "project": "01fe6444-e0ed-40b4-8428-6b4951b0c260",
+    "version": "17002703-d8e7-45cc-a85e-aa495b16ed9e",
+    "analysis": "65fc45dc-d706-4ace-9182-f98bf411f9d9",
+    "source_provenance": {
+      "source_type": "github",
+      "repository_url": "https://github.com/expressjs/express",
+      "default_branch": "master",
+      "ref": "master",
+      "commit_sha": "43fca52d28a422c8be48fd489cbd4f2d6152bab6",
+      "github_requests": 4,
+      "strategy": "tarball",
+      "visibility": "public",
+      "observed_at": "2026-12-11T16:08:34.178641+00:00"
+    },
+    "measurements": {
+      "hierarchy": {
+        "runs": 7,
+        "median_ms": 26.04,
+        "p95_ms": 28.81,
+        "payload_bytes": 1644,
+        "sql_queries": 13,
+        "samples_ms": [
+          26.542399980826303,
+          23.272499995073304,
+          24.46410001721233,
+          26.103799988050014,
+          26.044700003694743,
+          23.17220001714304,
+          28.80840000580065
+        ]
+      },
+      "entities": {
+        "runs": 7,
+        "median_ms": 20.24,
+        "p95_ms": 21.65,
+        "payload_bytes": 32885,
+        "sql_queries": 9,
+        "samples_ms": [
+          20.244299987098202,
+          20.613000000594184,
+          21.648800000548363,
+          21.314900019206107,
+          19.247099990025163,
+          19.654000003356487,
+          20.183400018140674
+        ]
+      },
+      "neighborhood": {
+        "runs": 7,
+        "median_ms": 10.66,
+        "p95_ms": 11.12,
+        "payload_bytes": 780,
+        "sql_queries": 8,
+        "samples_ms": [
+          9.805000008782372,
+          10.685899993404746,
+          9.221200016327202,
+          11.120699986349791,
+          10.657799983164296,
+          10.292199993273243,
+          10.758899996289983
+        ]
+      }
+    },
+    "hierarchy": {
+      "version_id": "17002703-d8e7-45cc-a85e-aa495b16ed9e",
+      "analysis_id": "65fc45dc-d706-4ace-9182-f98bf411f9d9",
+      "prefix": "",
+      "parent": "",
+      "groups": [
+        {
+          "id": "group:60528909c83bb20238054bc5",
+          "key": "files:",
+          "name": "Files in this directory",
+          "kind": "file_group",
+          "prefix": "",
+          "files": 7,
+          "bytes": 3901,
+          "basis": "Deterministic grouping of actual immutable inventory paths; not a running service.",
+          "entity_kinds": {
+            "file": 7
+          }
+        },
+        {
+          "id": "group:81755db411d7e651ebdf64e6",
+          "key": "dir:.github",
+          "name": ".github",
+          "kind": "directory_group",
+          "prefix": ".github/",
+          "files": 6,
+          "bytes": 14881,
+          "basis": "Deterministic grouping of actual immutable inventory paths; not a running service.",
+          "entity_kinds": {
+            "file": 6
+          }
+        },
+        {
+          "id": "group:dfd3ac87f58ff94dee2ad1fd",
+          "key": "dir:lib",
+          "name": "lib",
+          "kind": "directory_group",
+          "prefix": "lib/",
+          "files": 6,
+          "bytes": 62063,
+          "basis": "Deterministic grouping of actual immutable inventory paths; not a running service.",
+          "entity_kinds": {
+            "constant": 4,
+            "file": 6,
+            "function": 19,
+            "variable": 219
+          }
+        }
+      ],
+      "relationships": [
+        {
+          "source": "dir:lib",
+          "target": "dir:lib",
+          "kind": "IMPORTS",
+          "count": 6
+        },
+        {
+          "source": "dir:lib",
+          "target": "dir:lib",
+          "kind": "CALLS",
+          "count": 2
+        },
+        {
+          "source": "files:",
+          "target": "dir:lib",
+          "kind": "IMPORTS",
+          "count": 1
+        }
+      ],
+      "scope_files": 19,
+      "loaded_files": 19,
+      "total_groups": 3,
+      "loaded_groups": 3,
+      "total_aggregates": 3,
+      "loaded_aggregates": 3,
+      "omitted_aggregates": 0,
+      "stored_nodes": 2569,
+      "stored_edges": 2636,
+      "categories": [
+        "source",
+        "database",
+        "dependencies",
+        "configuration",
+        "build",
+        "infrastructure"
+      ],
+      "include_examples": false,
+      "limits": {
+        "groups": 100,
+        "aggregates": 300
+      },
+      "truncated": false,
+      "semantics": "Aggregates count stored directed relationships, not invented direct connections or runtime traffic."
+    },
+    "entity_page": {
+      "loaded": 82,
+      "matching": 82,
+      "edge_scope": "Relationships between the current node page; not the entire matching graph."
+    },
+    "aggregate_counts_checked": 3,
+    "selected": {
+      "id": "d4fbf0d8f81e33105c12074e",
+      "kind": "function",
+      "name": "logerror",
+      "path": "lib/application.js",
+      "line_start": 615,
+      "line_end": 618,
+      "attrs": {
+        "symbol_kind": "function",
+        "signature": "function logerror(err) ",
+        "decorators": [],
+        "support": "structured"
+      }
+    },
+    "neighborhood": {
+      "nodes": 1,
+      "edges": 0,
+      "limits_reached": [],
+      "cycles": 0
+    },
+    "status": "passed"
+  },
+  {
+    "repository": "https://github.com/vercel/next-learn",
+    "project": "a541ca71-8de3-4063-9f74-98cca72069a0",
+    "version": "9d38dd03-1ea1-434f-9dcc-7f2916c20abf",
+    "analysis": "5a6b66d4-99da-4668-9222-ffd2bf13141b",
+    "source_provenance": {
+      "source_type": "github",
+      "repository_url": "https://github.com/vercel/next-learn",
+      "default_branch": "main",
+      "ref": "main",
+      "commit_sha": "bb2558441a6673ab76c89914c25018bffa27a2ba",
+      "github_requests": 4,
+      "strategy": "tarball",
+      "visibility": "public",
+      "observed_at": "2026-12-11T16:08:48.763196+00:00"
+    },
+    "measurements": {
+      "hierarchy": {
+        "runs": 7,
+        "median_ms": 25.52,
+        "p95_ms": 27.41,
+        "payload_bytes": 2455,
+        "sql_queries": 13,
+        "samples_ms": [
+          25.813200016273186,
+          23.18869999726303,
+          24.183799978345633,
+          24.41370001179166,
+          26.491399999940768,
+          25.52479997393675,
+          27.41129999049008
+        ]
+      },
+      "entities": {
+        "runs": 7,
+        "median_ms": 23.45,
+        "p95_ms": 27.63,
+        "payload_bytes": 49631,
+        "sql_queries": 9,
+        "samples_ms": [
+          22.857700008898973,
+          22.241300001041964,
+          22.201199986739084,
+          23.837999993702397,
+          27.631500008283183,
+          23.452900000847876,
+          25.406200002180412
+        ]
+      },
+      "neighborhood": {
+        "runs": 7,
+        "median_ms": 10.4,
+        "p95_ms": 12.69,
+        "payload_bytes": 805,
+        "sql_queries": 8,
+        "samples_ms": [
+          10.397000005468726,
+          9.966899990104139,
+          12.694900011410937,
+          9.302599995862693,
+          12.431200011633337,
+          12.25140001042746,
+          9.374299988849089
+        ]
+      }
+    },
+    "hierarchy": {
+      "version_id": "9d38dd03-1ea1-434f-9dcc-7f2916c20abf",
+      "analysis_id": "5a6b66d4-99da-4668-9222-ffd2bf13141b",
+      "prefix": "",
+      "parent": "",
+      "groups": [
+        {
+          "id": "group:e2c13f726d73cd0d519bdcc0",
+          "key": "dir:basics",
+          "name": "basics",
+          "kind": "directory_group",
+          "prefix": "basics/",
+          "files": 110,
+          "bytes": 89125,
+          "basis": "Deterministic grouping of actual immutable inventory paths; not a running service.",
+          "entity_kinds": {
+            "constant": 105,
+            "file": 110,
+            "function": 66
+          }
+        },
+        {
+          "id": "group:aaeaf15d5b8e10bd048a36f5",
+          "key": "dir:dashboard",
+          "name": "dashboard",
+          "kind": "directory_group",
+          "prefix": "dashboard/",
+          "files": 90,
+          "bytes": 279830,
+          "basis": "Deterministic grouping of actual immutable inventory paths; not a running service.",
+          "entity_kinds": {
+            "constant": 136,
+            "file": 90,
+            "function": 108,
+            "interface": 4,
+            "type": 23,
+            "variable": 3
+          }
+        },
+        {
+          "id": "group:31efa19699278b214c7602e0",
+          "key": "dir:seo",
+          "name": "seo",
+          "kind": "directory_group",
+          "prefix": "seo/",
+          "files": 22,
+          "bytes": 69839,
+          "basis": "Deterministic grouping of actual immutable inventory paths; not a running service.",
+          "entity_kinds": {
+            "constant": 13,
+            "file": 22,
+            "function": 8
+          }
+        },
+        {
+          "id": "group:fae93c64420a69f373efde18",
+          "key": "files:",
+          "name": "Files in this directory",
+          "kind": "file_group",
+          "prefix": "",
+          "files": 7,
+          "bytes": 142295,
+          "basis": "Deterministic grouping of actual immutable inventory paths; not a running service.",
+          "entity_kinds": {
+            "constant": 1,
+            "file": 7
+          }
+        },
+        {
+          "id": "group:824ee79218c6b13f66c00897",
+          "key": "dir:.github",
+          "name": ".github",
+          "kind": "directory_group",
+          "prefix": ".github/",
+          "files": 5,
+          "bytes": 4251,
+          "basis": "Deterministic grouping of actual immutable inventory paths; not a running service.",
+          "entity_kinds": {
+            "file": 5
+          }
+        }
+      ],
+      "relationships": [
+        {
+          "source": "dir:dashboard",
+          "target": "dir:dashboard",
+          "kind": "IMPORTS",
+          "count": 85
+        },
+        {
+          "source": "dir:basics",
+          "target": "dir:basics",
+          "kind": "IMPORTS",
+          "count": 33
+        },
+        {
+          "source": "dir:dashboard",
+          "target": "dir:dashboard",
+          "kind": "CALLS",
+          "count": 20
+        },
+        {
+          "source": "dir:basics",
+          "target": "dir:basics",
+          "kind": "CALLS",
+          "count": 16
+        },
+        {
+          "source": "dir:seo",
+          "target": "dir:seo",
+          "kind": "IMPORTS",
+          "count": 3
+        }
+      ],
+      "scope_files": 234,
+      "loaded_files": 234,
+      "total_groups": 5,
+      "loaded_groups": 5,
+      "total_aggregates": 5,
+      "loaded_aggregates": 5,
+      "omitted_aggregates": 0,
+      "stored_nodes": 942,
+      "stored_edges": 1176,
+      "categories": [
+        "source",
+        "database",
+        "dependencies",
+        "configuration",
+        "build",
+        "infrastructure"
+      ],
+      "include_examples": false,
+      "limits": {
+        "groups": 100,
+        "aggregates": 300
+      },
+      "truncated": false,
+      "semantics": "Aggregates count stored directed relationships, not invented direct connections or runtime traffic."
+    },
+    "entity_page": {
+      "loaded": 200,
+      "matching": 450,
+      "edge_scope": "Relationships between the current node page; not the entire matching graph."
+    },
+    "aggregate_counts_checked": 5,
+    "selected": {
+      "id": "db460a7620aa4cb86e175fa5",
+      "kind": "function",
+      "name": "Date",
+      "path": "basics/api-routes-starter/components/date.js",
+      "line_start": 3,
+      "line_end": 6,
+      "attrs": {
+        "symbol_kind": "function",
+        "signature": "function Date({ dateString }) ",
+        "decorators": [],
+        "support": "structured"
+      }
+    },
+    "neighborhood": {
+      "nodes": 1,
+      "edges": 0,
+      "limits_reached": [],
+      "cycles": 0
+    },
+    "status": "passed"
+  },
+  {
+    "repository": "https://github.com/fastapi/full-stack-fastapi-template",
+    "project": "b607dc9e-178a-4b97-bff7-1f191c6bf438",
+    "version": "864ec2c6-1c7c-40ab-9198-f7704eb94ffe",
+    "analysis": "9b7850b5-6f56-4df9-a33a-526cf2d5b820",
+    "source_provenance": {
+      "source_type": "github",
+      "repository_url": "https://github.com/fastapi/full-stack-fastapi-template",
+      "default_branch": "master",
+      "ref": "0.7.0",
+      "commit_sha": "af086764b3615706f278f79273e86df682338108",
+      "github_requests": 4,
+      "strategy": "tarball",
+      "visibility": "public",
+      "observed_at": "2026-12-11T16:17:30.616661+00:00"
+    },
+    "measurements": {
+      "hierarchy": {
+        "runs": 7,
+        "median_ms": 24.93,
+        "p95_ms": 27.68,
+        "payload_bytes": 3252,
+        "sql_queries": 13,
+        "samples_ms": [
+          24.90410002064891,
+          24.92779999738559,
+          26.668399979826063,
+          25.12659999774769,
+          23.522600007709116,
+          24.000999983400106,
+          27.679699996951967
+        ]
+      },
+      "entities": {
+        "runs": 7,
+        "median_ms": 25.72,
+        "p95_ms": 29.02,
+        "payload_bytes": 55146,
+        "sql_queries": 9,
+        "samples_ms": [
+          27.260700007900596,
+          29.020899994065985,
+          24.613100016722456,
+          23.530199978267774,
+          25.719800003571436,
+          26.42709997599013,
+          23.802300012903288
+        ]
+      },
+      "neighborhood": {
+        "runs": 7,
+        "median_ms": 12.38,
+        "p95_ms": 13.51,
+        "payload_bytes": 1692,
+        "sql_queries": 10,
+        "samples_ms": [
+          12.590199999976903,
+          13.506699993740767,
+          11.183599999640137,
+          12.509599997429177,
+          12.376099999528378,
+          10.663599998224527,
+          12.083700014045462
+        ]
+      }
+    },
+    "hierarchy": {
+      "version_id": "864ec2c6-1c7c-40ab-9198-f7704eb94ffe",
+      "analysis_id": "9b7850b5-6f56-4df9-a33a-526cf2d5b820",
+      "prefix": "",
+      "parent": "",
+      "groups": [
+        {
+          "id": "group:c9858f5bdc9c7dca3c72b934",
+          "key": "dir:frontend",
+          "name": "frontend",
+          "kind": "directory_group",
+          "prefix": "frontend/",
+          "files": 59,
+          "bytes": 380422,
+          "basis": "Deterministic grouping of actual immutable inventory paths; not a running service.",
+          "entity_kinds": {
+            "class": 8,
+            "constant": 147,
+            "file": 59,
+            "function": 119,
+            "interface": 17,
+            "type": 45,
+            "variable": 5
+          }
+        },
+        {
+          "id": "group:a7eee255b94b37a3614b022a",
+          "key": "dir:backend",
+          "name": "backend",
+          "kind": "directory_group",
+          "prefix": "backend/",
+          "files": 37,
+          "bytes": 235624,
+          "basis": "Deterministic grouping of actual immutable inventory paths; not a running service.",
+          "entity_kinds": {
+            "class": 21,
+            "endpoint": 21,
+            "file": 37,
+            "function": 61,
+            "module": 23,
+            "table": 2
+          }
+        },
+        {
+          "id": "group:b9ae5feda3fcce55e26d840a",
+          "key": "dir:.github",
+          "name": ".github",
+          "kind": "directory_group",
+          "prefix": ".github/",
+          "files": 12,
+          "bytes": 14649,
+          "basis": "Deterministic grouping of actual immutable inventory paths; not a running service.",
+          "entity_kinds": {
+            "file": 12
+          }
+        },
+        {
+          "id": "group:092946cb1aa0ea03ce9c985a",
+          "key": "files:",
+          "name": "Files in this directory",
+          "kind": "file_group",
+          "prefix": "",
+          "files": 8,
+          "bytes": 16467,
+          "basis": "Deterministic grouping of actual immutable inventory paths; not a running service.",
+          "entity_kinds": {
+            "file": 8
+          }
+        },
+        {
+          "id": "group:730f57fff245d0144e55502b",
+          "key": "dir:scripts",
+          "name": "scripts",
+          "kind": "directory_group",
+          "prefix": "scripts/",
+          "files": 5,
+          "bytes": 1434,
+          "basis": "Deterministic grouping of actual immutable inventory paths; not a running service.",
+          "entity_kinds": {
+            "file": 5
+          }
+        },
+        {
+          "id": "group:bf501c48c5e5020bd9f0a529",
+          "key": "dir:.copier",
+          "name": ".copier",
+          "kind": "directory_group",
+          "prefix": ".copier/",
+          "files": 2,
+          "bytes": 1008,
+          "basis": "Deterministic grouping of actual immutable inventory paths; not a running service.",
+          "entity_kinds": {
+            "file": 2,
+            "module": 1
+          }
+        },
+        {
+          "id": "group:d5d51afb248d7ff968404660",
+          "key": "dir:hooks",
+          "name": "hooks",
+          "kind": "directory_group",
+          "prefix": "hooks/",
+          "files": 1,
+          "bytes": 179,
+          "basis": "Deterministic grouping of actual immutable inventory paths; not a running service.",
+          "entity_kinds": {
+            "file": 1,
+            "module": 1
+          }
+        }
+      ],
+      "relationships": [
+        {
+          "source": "dir:frontend",
+          "target": "dir:frontend",
+          "kind": "IMPORTS",
+          "count": 87
+        },
+        {
+          "source": "dir:frontend",
+          "target": "dir:frontend",
+          "kind": "CALLS",
+          "count": 68
+        },
+        {
+          "source": "dir:backend",
+          "target": "dir:backend",
+          "kind": "IMPLEMENTS",
+          "count": 44
+        },
+        {
+          "source": "dir:backend",
+          "target": "dir:backend",
+          "kind": "EXPOSES",
+          "count": 21
+        },
+        {
+          "source": "dir:backend",
+          "target": "dir:backend",
+          "kind": "CALLS",
+          "count": 13
+        },
+        {
+          "source": "dir:backend",
+          "target": "dir:backend",
+          "kind": "WRITES_TO",
+          "count": 4
+        },
+        {
+          "source": "dir:.copier",
+          "target": "dir:.copier",
+          "kind": "IMPLEMENTS",
+          "count": 1
+        },
+        {
+          "source": "dir:hooks",
+          "target": "dir:hooks",
+          "kind": "IMPLEMENTS",
+          "count": 1
+        }
+      ],
+      "scope_files": 124,
+      "loaded_files": 124,
+      "total_groups": 7,
+      "loaded_groups": 7,
+      "total_aggregates": 8,
+      "loaded_aggregates": 8,
+      "omitted_aggregates": 0,
+      "stored_nodes": 935,
+      "stored_edges": 1180,
+      "categories": [
+        "source",
+        "database",
+        "dependencies",
+        "configuration",
+        "build",
+        "infrastructure"
+      ],
+      "include_examples": false,
+      "limits": {
+        "groups": 100,
+        "aggregates": 300
+      },
+      "truncated": false,
+      "semantics": "Aggregates count stored directed relationships, not invented direct connections or runtime traffic."
+    },
+    "entity_page": {
+      "loaded": 200,
+      "matching": 407,
+      "edge_scope": "Relationships between the current node page; not the entire matching graph."
+    },
+    "aggregate_counts_checked": 8,
+    "selected": {
+      "id": "2eb8f78d2b527aa5ef25cfc6",
+      "kind": "function",
+      "name": "run_migrations_offline",
+      "path": "backend/app/alembic/env.py",
+      "line_start": 36,
+      "line_end": 54,
+      "attrs": {
+        "symbol_kind": "function",
+        "signature": "()",
+        "decorators": [],
+        "support": "full"
+      }
+    },
+    "neighborhood": {
+      "nodes": 3,
+      "edges": 2,
+      "limits_reached": [],
+      "cycles": 0
+    },
+    "directed_path": {
+      "status": "found",
+      "source": "ba4b8fb2d268a217c98956a8",
+      "target": "3ccddaab59ec72293d89ed54",
+      "direction": "out",
+      "depth": 1,
+      "nodes": [
+        {
+          "id": "ba4b8fb2d268a217c98956a8",
+          "kind": "function",
+          "name": "run_migrations_online",
+          "path": "backend/app/alembic/env.py",
+          "line_start": 57,
+          "line_end": 78,
+          "attrs": {
+            "symbol_kind": "function",
+            "signature": "()",
+            "decorators": [],
+            "support": "full"
+          },
+          "depth": 0
+        },
+        {
+          "id": "3ccddaab59ec72293d89ed54",
+          "kind": "function",
+          "name": "get_url",
+          "path": "backend/app/alembic/env.py",
+          "line_start": 32,
+          "line_end": 33,
+          "attrs": {
+            "symbol_kind": "function",
+            "signature": "()",
+            "decorators": [],
+            "support": "full"
+          },
+          "depth": 1
+        }
+      ],
+      "edges": [
+        {
+          "id": "a17e8a0b35eb6d03c7efc327",
+          "kind": "CALLS",
+          "source": "ba4b8fb2d268a217c98956a8",
+          "target": "3ccddaab59ec72293d89ed54",
+          "evidence": {
+            "path": "backend/app/alembic/env.py",
+            "line": 65,
+            "method": "python_ast",
+            "support": "resolved"
+          }
+        }
+      ],
+      "visited_nodes": 2,
+      "truncated": false,
+      "limits_reached": [],
+      "limits": {
+        "nodes": 500,
+        "edges": 10000,
+        "seconds": 2.0,
+        "batch_size": 200
+      },
+      "semantics": "Shortest path in the returned bounded static graph; not an execution trace.",
+      "analysis_id": "9b7850b5-6f56-4df9-a33a-526cf2d5b820",
+      "version_id": "864ec2c6-1c7c-40ab-9198-f7704eb94ffe"
+    },
+    "status": "passed"
+  }
+]

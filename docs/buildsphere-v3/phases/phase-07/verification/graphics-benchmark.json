@@ -1,0 +1,410 @@
+[
+  {
+    "software_requested": false,
+    "dpr": 1,
+    "quality": "cinematic",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "first_scene_ms": 1738.5555000000002,
+    "sample_duration_ms": 4000,
+    "frame_intervals": {
+      "count": 240,
+      "p50_ms": 16.699999999999818,
+      "p95_ms": 16.900000000000546,
+      "p99_ms": 17.300000000000182
+    },
+    "renderer": {
+      "vendor": "Google Inc. (AMD)",
+      "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001638) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+    },
+    "resources": {
+      "testid": "observatory-canvas",
+      "drawCalls": "6",
+      "cpuRenderMs": "0.4000000059604645",
+      "drawnNodes": "200",
+      "frustumNodes": "200",
+      "triangles": "5018",
+      "pixelRatio": "1",
+      "geometries": "7",
+      "textures": "1"
+    },
+    "errors": []
+  },
+  {
+    "software_requested": false,
+    "dpr": 1,
+    "quality": "balanced",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "first_scene_ms": 673.5987000000005,
+    "sample_duration_ms": 4000,
+    "frame_intervals": {
+      "count": 240,
+      "p50_ms": 16.699999999999818,
+      "p95_ms": 16.800000000000182,
+      "p99_ms": 17.199999999999818
+    },
+    "renderer": {
+      "vendor": "Google Inc. (AMD)",
+      "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001638) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+    },
+    "resources": {
+      "testid": "observatory-canvas",
+      "drawCalls": "6",
+      "cpuRenderMs": "0.5",
+      "drawnNodes": "140",
+      "frustumNodes": "140",
+      "triangles": "3578",
+      "pixelRatio": "1",
+      "geometries": "7",
+      "textures": "1"
+    },
+    "errors": []
+  },
+  {
+    "software_requested": false,
+    "dpr": 1,
+    "quality": "compatibility",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "first_scene_ms": 848.6718000000001,
+    "sample_duration_ms": 4000,
+    "frame_intervals": {
+      "count": 240,
+      "p50_ms": 16.699999999999818,
+      "p95_ms": 16.799999999999955,
+      "p99_ms": 16.800000000000182
+    },
+    "renderer": {
+      "vendor": "Google Inc. (AMD)",
+      "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001638) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+    },
+    "resources": {
+      "testid": "observatory-canvas",
+      "drawCalls": "5",
+      "cpuRenderMs": "0.3999999761581421",
+      "drawnNodes": "80",
+      "frustumNodes": "80",
+      "triangles": "2030",
+      "pixelRatio": "1",
+      "geometries": "6",
+      "textures": "1"
+    },
+    "errors": []
+  },
+  {
+    "software_requested": false,
+    "dpr": 2,
+    "quality": "cinematic",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "first_scene_ms": 1174.8951000000015,
+    "sample_duration_ms": 4000,
+    "frame_intervals": {
+      "count": 240,
+      "p50_ms": 16.699999999999818,
+      "p95_ms": 16.800000000000182,
+      "p99_ms": 17.09999999999991
+    },
+    "renderer": {
+      "vendor": "Google Inc. (AMD)",
+      "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001638) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+    },
+    "resources": {
+      "testid": "observatory-canvas",
+      "drawCalls": "6",
+      "cpuRenderMs": "0.6000000238418579",
+      "drawnNodes": "200",
+      "frustumNodes": "200",
+      "triangles": "5018",
+      "pixelRatio": "2",
+      "geometries": "7",
+      "textures": "1"
+    },
+    "errors": []
+  },
+  {
+    "software_requested": false,
+    "dpr": 2,
+    "quality": "balanced",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "first_scene_ms": 971.5406999999977,
+    "sample_duration_ms": 4000,
+    "frame_intervals": {
+      "count": 241,
+      "p50_ms": 16.699999999999818,
+      "p95_ms": 16.800000000000182,
+      "p99_ms": 16.90000000000009
+    },
+    "renderer": {
+      "vendor": "Google Inc. (AMD)",
+      "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001638) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+    },
+    "resources": {
+      "testid": "observatory-canvas",
+      "drawCalls": "6",
+      "cpuRenderMs": "0.5",
+      "drawnNodes": "140",
+      "frustumNodes": "140",
+      "triangles": "3578",
+      "pixelRatio": "1.25",
+      "geometries": "7",
+      "textures": "1"
+    },
+    "errors": []
+  },
+  {
+    "software_requested": false,
+    "dpr": 2,
+    "quality": "compatibility",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "first_scene_ms": 1244.4588000000003,
+    "sample_duration_ms": 4000,
+    "frame_intervals": {
+      "count": 240,
+      "p50_ms": 16.699999999999818,
+      "p95_ms": 16.90000000000009,
+      "p99_ms": 17.100000000000364
+    },
+    "renderer": {
+      "vendor": "Google Inc. (AMD)",
+      "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001638) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+    },
+    "resources": {
+      "testid": "observatory-canvas",
+      "drawCalls": "5",
+      "cpuRenderMs": "0.4000000059604645",
+      "drawnNodes": "80",
+      "frustumNodes": "80",
+      "triangles": "2030",
+      "pixelRatio": "1",
+      "geometries": "6",
+      "textures": "1"
+    },
+    "errors": []
+  },
+  {
+    "software_requested": true,
+    "dpr": 1,
+    "quality": "cinematic",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "first_scene_ms": 4023.3376999999964,
+    "sample_duration_ms": 4000,
+    "frame_intervals": {
+      "count": 167,
+      "p50_ms": 16.699999999999818,
+      "p95_ms": 50,
+      "p99_ms": 66.60000000000036
+    },
+    "renderer": {
+      "vendor": "Google Inc. (Google)",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+    },
+    "resources": {
+      "testid": "observatory-canvas",
+      "drawCalls": "6",
+      "cpuRenderMs": "0.29999998211860657",
+      "drawnNodes": "200",
+      "frustumNodes": "200",
+      "triangles": "5018",
+      "pixelRatio": "1",
+      "geometries": "7",
+      "textures": "1"
+    },
+    "errors": []
+  },
+  {
+    "software_requested": true,
+    "dpr": 1,
+    "quality": "balanced",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "first_scene_ms": 1703.6560000000027,
+    "sample_duration_ms": 4000,
+    "frame_intervals": {
+      "count": 180,
+      "p50_ms": 16.699999999999818,
+      "p95_ms": 33.40000000000009,
+      "p99_ms": 49.899999999999864
+    },
+    "renderer": {
+      "vendor": "Google Inc. (Google)",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+    },
+    "resources": {
+      "testid": "observatory-canvas",
+      "drawCalls": "6",
+      "cpuRenderMs": "2.7000000178813934",
+      "drawnNodes": "140",
+      "frustumNodes": "140",
+      "triangles": "3578",
+      "pixelRatio": "1",
+      "geometries": "7",
+      "textures": "1"
+    },
+    "errors": []
+  },
+  {
+    "software_requested": true,
+    "dpr": 1,
+    "quality": "compatibility",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "first_scene_ms": 2912.2442999999985,
+    "sample_duration_ms": 4000,
+    "frame_intervals": {
+      "count": 191,
+      "p50_ms": 16.699999999999818,
+      "p95_ms": 33.40000000000009,
+      "p99_ms": 50
+    },
+    "renderer": {
+      "vendor": "Google Inc. (Google)",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+    },
+    "resources": {
+      "testid": "observatory-canvas",
+      "drawCalls": "5",
+      "cpuRenderMs": "0.800000011920929",
+      "drawnNodes": "80",
+      "frustumNodes": "80",
+      "triangles": "2030",
+      "pixelRatio": "1",
+      "geometries": "6",
+      "textures": "1"
+    },
+    "errors": []
+  },
+  {
+    "software_requested": true,
+    "dpr": 2,
+    "quality": "cinematic",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "first_scene_ms": 1798.9765000000043,
+    "sample_duration_ms": 4000,
+    "frame_intervals": {
+      "count": 92,
+      "p50_ms": 16.699999999999818,
+      "p95_ms": 100,
+      "p99_ms": 116.69999999999982
+    },
+    "renderer": {
+      "vendor": "Google Inc. (Google)",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+    },
+    "resources": {
+      "testid": "observatory-canvas",
+      "drawCalls": "6",
+      "cpuRenderMs": "1.199999988079071",
+      "drawnNodes": "200",
+      "frustumNodes": "200",
+      "triangles": "5018",
+      "pixelRatio": "2",
+      "geometries": "7",
+      "textures": "1"
+    },
+    "errors": []
+  },
+  {
+    "software_requested": true,
+    "dpr": 2,
+    "quality": "balanced",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "first_scene_ms": 1550.5813999999955,
+    "sample_duration_ms": 4000,
+    "frame_intervals": {
+      "count": 173,
+      "p50_ms": 16.699999999999818,
+      "p95_ms": 50,
+      "p99_ms": 66.60000000000036
+    },
+    "renderer": {
+      "vendor": "Google Inc. (Google)",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+    },
+    "resources": {
+      "testid": "observatory-canvas",
+      "drawCalls": "6",
+      "cpuRenderMs": "0.7999999821186066",
+      "drawnNodes": "140",
+      "frustumNodes": "140",
+      "triangles": "3578",
+      "pixelRatio": "1.25",
+      "geometries": "7",
+      "textures": "1"
+    },
+    "errors": []
+  },
+  {
+    "software_requested": true,
+    "dpr": 2,
+    "quality": "compatibility",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "first_scene_ms": 1737.0915999999997,
+    "sample_duration_ms": 4000,
+    "frame_intervals": {
+      "count": 189,
+      "p50_ms": 16.699999999999818,
+      "p95_ms": 33.400000000000546,
+      "p99_ms": 50.09999999999991
+    },
+    "renderer": {
+      "vendor": "Google Inc. (Google)",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+    },
+    "resources": {
+      "testid": "observatory-canvas",
+      "drawCalls": "5",
+      "cpuRenderMs": "0.5",
+      "drawnNodes": "80",
+      "frustumNodes": "80",
+      "triangles": "2030",
+      "pixelRatio": "1",
+      "geometries": "6",
+      "textures": "1"
+    },
+    "errors": []
+  }
+]

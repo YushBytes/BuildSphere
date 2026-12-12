@@ -1,0 +1,13 @@
+{
+  "errors": [],
+  "status": "passed",
+  "aggregate": {
+    "source": "dir:src",
+    "target": "dir:src",
+    "kind": "CALLS",
+    "count": 148
+  },
+  "actual_backing_total": 148,
+  "loaded_backing_edges": 50,
+  "changed_scope_clears_stale_aggregate": true
+}

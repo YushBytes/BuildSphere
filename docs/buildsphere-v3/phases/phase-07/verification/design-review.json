@@ -1,0 +1,388 @@
+{
+  "summary": {
+    "errors": 0,
+    "warnings": 0,
+    "suggestions": 42
+  },
+  "filesReviewed": 2,
+  "findings": [
+    {
+      "ruleId": "design-hardcoded-color",
+      "severity": "info",
+      "category": "design-system",
+      "file": "web/src/components/xray/xray.module.css",
+      "line": 2,
+      "column": 13,
+      "message": "Hardcoded color may drift from project design tokens."
+    },
+    {
+      "ruleId": "design-hardcoded-color",
+      "severity": "info",
+      "category": "design-system",
+      "file": "web/src/components/xray/xray.module.css",
+      "line": 3,
+      "column": 15,
+      "message": "Hardcoded color may drift from project design tokens."
+    },
+    {
+      "ruleId": "design-hardcoded-color",
+      "severity": "info",
+      "category": "design-system",
+      "file": "web/src/components/xray/xray.module.css",
+      "line": 5,
+      "column": 14,
+      "message": "Hardcoded color may drift from project design tokens."
+    },
+    {
+      "ruleId": "design-hardcoded-color",
+      "severity": "info",
+      "category": "design-system",
+      "file": "web/src/components/xray/xray.module.css",
+      "line": 9,
+      "column": 26,
+      "message": "Hardcoded color may drift from project design tokens."
+    },
+    {
+      "ruleId": "design-hardcoded-color",
+      "severity": "info",
+      "category": "design-system",
+      "file": "web/src/components/xray/xray.module.css",
+      "line": 16,
+      "column": 47,
+      "message": "Hardcoded color may drift from project design tokens."
+    },
+    {
+      "ruleId": "design-hardcoded-color",
+      "severity": "info",
+      "category": "design-system",
+      "file": "web/src/components/xray/xray.module.css",
+      "line": 20,
+      "column": 9,
+      "message": "Hardcoded color may drift from project design tokens."
+    },
+    {
+      "ruleId": "design-hardcoded-color",
+      "severity": "info",
+      "category": "design-system",
+      "file": "web/src/components/xray/xray.module.css",
+      "line": 34,
+      "column": 9,
+      "message": "Hardcoded color may drift from project design tokens."
+    },
+    {
+      "ruleId": "design-hardcoded-color",
+      "severity": "info",
+      "category": "design-system",
+      "file": "web/src/components/xray/xray.module.css",
+      "line": 37,
+      "column": 9,
+      "message": "Hardcoded color may drift from project design tokens."
+    },
+    {
+      "ruleId": "design-hardcoded-color",
+      "severity": "info",
+      "category": "design-system",
+      "file": "web/src/components/xray/xray.module.css",
+      "line": 42,
+      "column": 27,
+      "message": "Hardcoded color may drift from project design tokens."
+    },
+    {
+      "ruleId": "design-hardcoded-color",
+      "severity": "info",
+      "category": "design-system",
+      "file": "web/src/components/xray/xray.module.css",
+      "line": 54,
+      "column": 16,
+      "message": "Hardcoded color may drift from project design tokens."
+    },
+    {
+      "ruleId": "design-hardcoded-color",
+      "severity": "info",
+      "category": "design-system",
+      "file": "web/src/components/xray/xray.module.css",
+      "line": 55,
+      "column": 9,
+      "message": "Hardcoded color may drift from project design tokens."
+    },
+    {
+      "ruleId": "design-hardcoded-color",
+      "severity": "info",
+      "category": "design-system",
+      "file": "web/src/components/xray/xray.module.css",
+      "line": 60,
+      "column": 9,
+      "message": "Hardcoded color may drift from project design tokens."
+    },
+    {
+      "ruleId": "design-hardcoded-color",
+      "severity": "info",
+      "category": "design-system",
+      "file": "web/src/components/xray/xray.module.css",
+      "line": 69,
+      "column": 14,
+      "message": "Hardcoded color may drift from project design tokens."
+    },
+    {
+      "ruleId": "design-hardcoded-color",
+      "severity": "info",
+      "category": "design-system",
+      "file": "web/src/components/xray/xray.module.css",
+      "line": 83,
+      "column": 14,
+      "message": "Hardcoded color may drift from project design tokens."
+    },
+    {
+      "ruleId": "design-hardcoded-color",
+      "severity": "info",
+      "category": "design-system",
+      "file": "web/src/components/xray/xray.module.css",
+      "line": 84,
+      "column": 20,
+      "message": "Hardcoded color may drift from project design tokens."
+    },
+    {
+      "ruleId": "design-hardcoded-color",
+      "severity": "info",
+      "category": "design-system",
+      "file": "web/src/components/xray/xray.module.css",
+      "line": 85,
+      "column": 9,
+      "message": "Hardcoded color may drift from project design tokens."
+    },
+    {
+      "ruleId": "design-hardcoded-color",
+      "severity": "info",
+      "category": "design-system",
+      "file": "web/src/components/xray/xray.module.css",
+      "line": 102,
+      "column": 21,
+      "message": "Hardcoded color may drift from project design tokens."
+    },
+    {
+      "ruleId": "design-hardcoded-color",
+      "severity": "info",
+      "category": "design-system",
+      "file": "web/src/components/xray/xray.module.css",
+      "line": 106,
+      "column": 20,
+      "message": "Hardcoded color may drift from project design tokens."
+    },
+    {
+      "ruleId": "design-hardcoded-color",
+      "severity": "info",
+      "category": "design-system",
+      "file": "web/src/components/xray/xray.module.css",
+      "line": 120,
+      "column": 14,
+      "message": "Hardcoded color may drift from project design tokens."
+    },
+    {
+      "ruleId": "design-hardcoded-color",
+      "severity": "info",
+      "category": "design-system",
+      "file": "web/src/components/xray/xray.module.css",
+      "line": 124,
+      "column": 26,
+      "message": "Hardcoded color may drift from project design tokens."
+    },
+    {
+      "ruleId": "design-hardcoded-color",
+      "severity": "info",
+      "category": "design-system",
+      "file": "web/src/components/xray/xray.module.css",
+      "line": 127,
+      "column": 25,
+      "message": "Hardcoded color may drift from project design tokens."
+    },
+    {
+      "ruleId": "design-hardcoded-color",
+      "severity": "info",
+      "category": "design-system",
+      "file": "web/src/components/xray/xray.module.css",
+      "line": 140,
+      "column": 9,
+      "message": "Hardcoded color may drift from project design tokens."
+    },
+    {
+      "ruleId": "design-hardcoded-color",
+      "severity": "info",
+      "category": "design-system",
+      "file": "web/src/components/xray/xray.module.css",
+      "line": 152,
+      "column": 27,
+      "message": "Hardcoded color may drift from project design tokens."
+    },
+    {
+      "ruleId": "design-hardcoded-color",
+      "severity": "info",
+      "category": "design-system",
+      "file": "web/src/components/xray/xray.module.css",
+      "line": 157,
+      "column": 9,
+      "message": "Hardcoded color may drift from project design tokens."
+    },
+    {
+      "ruleId": "design-hardcoded-color",
+      "severity": "info",
+      "category": "design-system",
+      "file": "web/src/components/xray/xray.module.css",
+      "line": 169,
+      "column": 9,
+      "message": "Hardcoded color may drift from project design tokens."
+    },
+    {
+      "ruleId": "design-hardcoded-color",
+      "severity": "info",
+      "category": "design-system",
+      "file": "web/src/components/xray/xray.module.css",
+      "line": 177,
+      "column": 14,
+      "message": "Hardcoded color may drift from project design tokens."
+    },
+    {
+      "ruleId": "design-hardcoded-color",
+      "severity": "info",
+      "category": "design-system",
+      "file": "web/src/components/xray/xray.module.css",
+      "line": 197,
+      "column": 9,
+      "message": "Hardcoded color may drift from project design tokens."
+    },
+    {
+      "ruleId": "design-hardcoded-color",
+      "severity": "info",
+      "category": "design-system",
+      "file": "web/src/components/xray/xray.module.css",
+      "line": 214,
+      "column": 9,
+      "message": "Hardcoded color may drift from project design tokens."
+    },
+    {
+      "ruleId": "design-hardcoded-color",
+      "severity": "info",
+      "category": "design-system",
+      "file": "web/src/components/xray/xray.module.css",
+      "line": 219,
+      "column": 9,
+      "message": "Hardcoded color may drift from project design tokens."
+    },
+    {
+      "ruleId": "design-hardcoded-color",
+      "severity": "info",
+      "category": "design-system",
+      "file": "web/src/components/xray/xray.module.css",
+      "line": 225,
+      "column": 9,
+      "message": "Hardcoded color may drift from project design tokens."
+    },
+    {
+      "ruleId": "design-hardcoded-color",
+      "severity": "info",
+      "category": "design-system",
+      "file": "web/src/components/xray/xray.module.css",
+      "line": 238,
+      "column": 27,
+      "message": "Hardcoded color may drift from project design tokens."
+    },
+    {
+      "ruleId": "design-hardcoded-color",
+      "severity": "info",
+      "category": "design-system",
+      "file": "web/src/components/xray/xray.module.css",
+      "line": 243,
+      "column": 9,
+      "message": "Hardcoded color may drift from project design tokens."
+    },
+    {
+      "ruleId": "design-hardcoded-color",
+      "severity": "info",
+      "category": "design-system",
+      "file": "web/src/components/xray/xray.module.css",
+      "line": 247,
+      "column": 14,
+      "message": "Hardcoded color may drift from project design tokens."
+    },
+    {
+      "ruleId": "design-hardcoded-color",
+      "severity": "info",
+      "category": "design-system",
+      "file": "web/src/components/xray/xray.module.css",
+      "line": 279,
+      "column": 27,
+      "message": "Hardcoded color may drift from project design tokens."
+    },
+    {
+      "ruleId": "design-hardcoded-color",
+      "severity": "info",
+      "category": "design-system",
+      "file": "web/src/components/xray/xray.module.css",
+      "line": 284,
+      "column": 9,
+      "message": "Hardcoded color may drift from project design tokens."
+    },
+    {
+      "ruleId": "design-hardcoded-color",
+      "severity": "info",
+      "category": "design-system",
+      "file": "web/src/components/xray/xray.module.css",
+      "line": 291,
+      "column": 9,
+      "message": "Hardcoded color may drift from project design tokens."
+    },
+    {
+      "ruleId": "design-hardcoded-color",
+      "severity": "info",
+      "category": "design-system",
+      "file": "web/src/components/xray/xray.module.css",
+      "line": 295,
+      "column": 9,
+      "message": "Hardcoded color may drift from project design tokens."
+    },
+    {
+      "ruleId": "design-hardcoded-color",
+      "severity": "info",
+      "category": "design-system",
+      "file": "web/src/components/xray/xray.module.css",
+      "line": 300,
+      "column": 24,
+      "message": "Hardcoded color may drift from project design tokens."
+    },
+    {
+      "ruleId": "design-hardcoded-color",
+      "severity": "info",
+      "category": "design-system",
+      "file": "web/src/components/xray/xray.module.css",
+      "line": 304,
+      "column": 9,
+      "message": "Hardcoded color may drift from project design tokens."
+    },
+    {
+      "ruleId": "design-hardcoded-color",
+      "severity": "info",
+      "category": "design-system",
+      "file": "web/src/components/xray/xray.module.css",
+      "line": 334,
+      "column": 26,
+      "message": "Hardcoded color may drift from project design tokens."
+    },
+    {
+      "ruleId": "design-hardcoded-color",
+      "severity": "info",
+      "category": "design-system",
+      "file": "web/src/components/xray/xray.module.css",
+      "line": 445,
+      "column": 14,
+      "message": "Hardcoded color may drift from project design tokens."
+    },
+    {
+      "ruleId": "design-hardcoded-color",
+      "severity": "info",
+      "category": "design-system",
+      "file": "web/src/components/xray/xray.module.css",
+      "line": 460,
+      "column": 9,
+      "message": "Hardcoded color may drift from project design tokens."
+    }
+  ]
+}

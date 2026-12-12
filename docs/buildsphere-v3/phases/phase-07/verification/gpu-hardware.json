@@ -1,0 +1,12 @@
+[
+  {
+    "Name": "AMD Radeon(TM) Graphics",
+    "DriverVersion": "31.0.21925.1001",
+    "AdapterRAM": 536870912
+  },
+  {
+    "Name": "Radeon RX 5500M",
+    "DriverVersion": "32.0.21045.29003",
+    "AdapterRAM": 4278190080
+  }
+]

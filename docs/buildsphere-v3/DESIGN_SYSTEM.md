@@ -1,5 +1,11 @@
 # Approved graphical direction and proposed design system
 
+## Phase 7 implementation record — 13 December 2026
+
+The X-Ray workbench applies source-anatomy grouping, semantic glyphs, inspectable aggregate relationships, bounded directed paths and a focused canvas within exactly three primary modes. Actual inventory/source/graph data determine the content; derived directory groups are not running services, and height is not an invented importance metric. Existing Three.js lifecycle/vocabulary is reused with a distinct X-Ray layout rather than another graphics framework.
+
+The scoped ink/teal/mineral palette, source typography, accessible labels, patterned direction grammar and visible evidence controls are evaluated through actual native screenshots and measurements. The final visual result remains subject to owner approval, not inferred from a build or generated concept. See [Phase 7 research](phases/phase-07/DESIGN_AND_RESEARCH.md), [runtime evidence](phases/phase-07/SCREENSHOT_INDEX.md) and [quality acceptance](phases/phase-07/FRONTEND_QUALITY_ACCEPTANCE.md). The permanent [frontend quality standard](FRONTEND_QUALITY_STANDARD.md) applies.
+
 ## Phase 4 implementation record — 11 December 2026
 
 The implemented workspace retains the approved Phase 2 teal/graphite foundation and source Observatory. Its source-derived SVG inventory, resume hierarchy, responsive library and native controls follow the [permanent frontend quality standard](FRONTEND_QUALITY_STANDARD.md). See [Phase 4 design research](phases/phase-04/DESIGN_AND_RESEARCH.md) and [quality checklist](phases/phase-04/FRONTEND_QUALITY_ACCEPTANCE.md). Product-owner Phase 4 visual approval remains outstanding. The original proposed palette below is historical; it is not an instruction to replace the approved implementation.

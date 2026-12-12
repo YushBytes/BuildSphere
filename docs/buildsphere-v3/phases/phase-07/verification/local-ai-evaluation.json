@@ -1,0 +1,669 @@
+[
+  {
+    "repository": "https://github.com/pallets/flask",
+    "version": "7fb76c97-8d16-483d-b510-bd6a356457d8",
+    "analysis": "67f460a4-2a53-49b3-bfd7-04cedf2c4004",
+    "node": {
+      "id": "0165f5deb092f76442942c80",
+      "kind": "function",
+      "name": "Flask.handle_user_exception",
+      "path": "src/flask/app.py",
+      "line_start": 880,
+      "line_end": 914,
+      "attrs": {
+        "symbol_kind": "method",
+        "signature": "(self, ctx: AppContext, e: Exception) -> HTTPException | ft.ResponseReturnValue",
+        "decorators": [],
+        "support": "full"
+      }
+    },
+    "edge": {
+      "id": "7283e2e1b38775d921671ca2",
+      "kind": "CALLS",
+      "source": "0165f5deb092f76442942c80",
+      "target": "b181910ce65996bfbf58418e",
+      "evidence": {
+        "path": "src/flask/app.py",
+        "line": 914,
+        "method": "python_ast",
+        "support": "resolved"
+      }
+    },
+    "request": {
+      "version_id": "7fb76c97-8d16-483d-b510-bd6a356457d8",
+      "analysis_id": "67f460a4-2a53-49b3-bfd7-04cedf2c4004",
+      "symbol_id": "0165f5deb092f76442942c80",
+      "relationship_id": "7283e2e1b38775d921671ca2",
+      "question": "Explain the recorded CALLS relationship from Flask.handle_user_exception. What does its source establish and what runtime behavior remains unknown?",
+      "regenerate": true
+    },
+    "job": {
+      "id": "380a2411-f26f-486a-a86a-a7c18f15fcc5",
+      "version_id": "7fb76c97-8d16-483d-b510-bd6a356457d8",
+      "analysis_id": "67f460a4-2a53-49b3-bfd7-04cedf2c4004",
+      "status": "completed",
+      "error_code": null,
+      "error_message": null,
+      "result": {
+        "claims": [
+          {
+            "id": "1",
+            "category": "ai_inferred",
+            "text": "Flask.handle_user_exception calls ensure_sync(handler)(e) to handle exceptions.",
+            "evidence_ids": [
+              "989a35445880331ee4cd246c6051feb6c2d834381a6adb83f0710e8d58929c47"
+            ],
+            "support_check": "scope_validated"
+          }
+        ],
+        "uncertainty": "These explanations are interpretations of static source.",
+        "evidence": [
+          {
+            "category": "source_confirmed",
+            "id": "989a35445880331ee4cd246c6051feb6c2d834381a6adb83f0710e8d58929c47",
+            "project_id": "2b8fa2b8-b0ce-4ee7-a658-9452bd490d73",
+            "version_id": "7fb76c97-8d16-483d-b510-bd6a356457d8",
+            "analysis_id": "67f460a4-2a53-49b3-bfd7-04cedf2c4004",
+            "producer_version": "pi-2.3",
+            "symbol_id": "e7304b79847b82bd8519dd83",
+            "declared_route": null,
+            "file_id": "62925a83-b86d-4188-b604-92f51924fbc6",
+            "path": "src/flask/app.py",
+            "sha256": "7aa83b45da812d20cdde46e8a84ec7919c6fa222197965f924496d4594f76150",
+            "start_line": 914,
+            "end_line": 925,
+            "lines": [
+              "        return self.ensure_sync(handler)(e)  # type: ignore[no-any-return]",
+              "",
+              "    def handle_exception(self, ctx: AppContext, e: Exception) -> Response:",
+              "        \"\"\"Handle an exception that did not have an error handler",
+              "        associated with it, or that was raised from an error handler.",
+              "        This always causes a 500 ``InternalServerError``.",
+              "",
+              "        Always sends the :data:`got_request_exception` signal.",
+              "",
+              "        If :data:`PROPAGATE_EXCEPTIONS` is ``True``, such as in debug",
+              "        mode, the error will be re-raised so that the debugger can",
+              "        display it. Otherwise, the original exception is logged, and"
+            ]
+          },
+          {
+            "category": "source_confirmed",
+            "id": "d68a65b015125a65e9bc2ebf028a9ce2cdf57f06e85bf6ed37faa2363ec04bf5",
+            "project_id": "2b8fa2b8-b0ce-4ee7-a658-9452bd490d73",
+            "version_id": "7fb76c97-8d16-483d-b510-bd6a356457d8",
+            "analysis_id": "67f460a4-2a53-49b3-bfd7-04cedf2c4004",
+            "producer_version": "pi-2.3",
+            "symbol_id": "0165f5deb092f76442942c80",
+            "declared_route": null,
+            "file_id": "62925a83-b86d-4188-b604-92f51924fbc6",
+            "path": "src/flask/app.py",
+            "sha256": "7aa83b45da812d20cdde46e8a84ec7919c6fa222197965f924496d4594f76150",
+            "start_line": 880,
+            "end_line": 891,
+            "lines": [
+              "    def handle_user_exception(",
+              "        self, ctx: AppContext, e: Exception",
+              "    ) -> HTTPException | ft.ResponseReturnValue:",
+              "        \"\"\"This method is called whenever an exception occurs that",
+              "        should be handled. A special case is :class:`~werkzeug",
+              "        .exceptions.HTTPException` which is forwarded to the",
+              "        :meth:`handle_http_exception` method. This function will either",
+              "        return a response value or reraise the exception with the same",
+              "        traceback.",
+              "",
+              "        .. versionchanged:: 3.2",
+              "            Takes ``ctx: AppContext`` as the first parameter. The old signature"
+            ]
+          },
+          {
+            "category": "source_confirmed",
+            "id": "0139d1082a22de50548b6107643a82b2d307ee46577efc411a1be09082a0ef18",
+            "project_id": "2b8fa2b8-b0ce-4ee7-a658-9452bd490d73",
+            "version_id": "7fb76c97-8d16-483d-b510-bd6a356457d8",
+            "analysis_id": "67f460a4-2a53-49b3-bfd7-04cedf2c4004",
+            "producer_version": "pi-2.3",
+            "symbol_id": "b181910ce65996bfbf58418e",
+            "declared_route": null,
+            "file_id": "62925a83-b86d-4188-b604-92f51924fbc6",
+            "path": "src/flask/app.py",
+            "sha256": "7aa83b45da812d20cdde46e8a84ec7919c6fa222197965f924496d4594f76150",
+            "start_line": 1108,
+            "end_line": 1119,
+            "lines": [
+              "    def ensure_sync(self, func: t.Callable[..., t.Any]) -> t.Callable[..., t.Any]:",
+              "        \"\"\"Ensure that the function is synchronous for WSGI workers.",
+              "        Plain ``def`` functions are returned as-is. ``async def``",
+              "        functions are wrapped to run and wait for the response.",
+              "",
+              "        Override this method to change how the app runs async views.",
+              "",
+              "        .. versionadded:: 2.0",
+              "        \"\"\"",
+              "        if iscoroutinefunction(func):",
+              "            return self.async_to_sync(func)",
+              ""
+            ]
+          }
+        ],
+        "model": "qwen3.5:4b",
+        "model_digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+        "prompt_version": 5,
+        "index_version": 1,
+        "generation_ms": 23172,
+        "generation_metrics": {
+          "prompt_bytes": 2522,
+          "system_bytes": 952,
+          "response_bytes": 192,
+          "prompt_tokens": 875,
+          "completion_tokens": 64,
+          "time_to_first_token_ms": null
+        }
+      },
+      "cached": false
+    },
+    "observed_states": [
+      "pending",
+      "running"
+    ],
+    "wall_ms": 24401,
+    "citation_scope_validated": true,
+    "source_bytes_validated": true
+  },
+  {
+    "repository": "https://github.com/expressjs/express",
+    "version": "17002703-d8e7-45cc-a85e-aa495b16ed9e",
+    "analysis": "65fc45dc-d706-4ace-9182-f98bf411f9d9",
+    "node": {
+      "id": "62ecba171b65f1be97e989e6",
+      "kind": "function",
+      "name": "sendfile.onfinish",
+      "path": "lib/response.js",
+      "line_start": 968,
+      "line_end": 983,
+      "attrs": {
+        "symbol_kind": "function",
+        "signature": "function onfinish(err) ",
+        "decorators": [],
+        "support": "structured"
+      }
+    },
+    "edge": {
+      "id": "6071f31a8f4c0cd2f02575f1",
+      "kind": "CALLS",
+      "source": "62ecba171b65f1be97e989e6",
+      "target": "f8b07b1540925dd586cba14f",
+      "evidence": {
+        "path": "lib/response.js",
+        "line": 970,
+        "method": "tree_sitter",
+        "basis": "lexically resolved syntax; runtime dispatch unverified"
+      }
+    },
+    "request": {
+      "version_id": "17002703-d8e7-45cc-a85e-aa495b16ed9e",
+      "analysis_id": "65fc45dc-d706-4ace-9182-f98bf411f9d9",
+      "symbol_id": "62ecba171b65f1be97e989e6",
+      "relationship_id": "6071f31a8f4c0cd2f02575f1",
+      "question": "Explain the recorded CALLS relationship from sendfile.onfinish. What does its source establish and what runtime behavior remains unknown?",
+      "regenerate": true
+    },
+    "job": {
+      "id": "48c8386a-5965-421c-b34a-ccd16af56a36",
+      "version_id": "17002703-d8e7-45cc-a85e-aa495b16ed9e",
+      "analysis_id": "65fc45dc-d706-4ace-9182-f98bf411f9d9",
+      "status": "completed",
+      "error_code": null,
+      "error_message": null,
+      "result": {
+        "claims": [
+          {
+            "id": "1",
+            "category": "ai_inferred",
+            "text": "sendfile.onfinish calls onerror if an error occurs.",
+            "evidence_ids": [
+              "45beadd8d43bca6647704494525ceecd8d4fc33402d272d0a9b78a262d8488bb"
+            ],
+            "support_check": "scope_validated"
+          },
+          {
+            "id": "2",
+            "category": "ai_inferred",
+            "text": "The source establishes a static CALLS relationship via lexically resolved syntax, but runtime dispatch is unverified.",
+            "evidence_ids": [
+              "45beadd8d43bca6647704494525ceecd8d4fc33402d272d0a9b78a262d8488bb"
+            ],
+            "support_check": "scope_validated"
+          }
+        ],
+        "uncertainty": "These explanations are interpretations of static source.",
+        "evidence": [
+          {
+            "category": "source_confirmed",
+            "id": "45beadd8d43bca6647704494525ceecd8d4fc33402d272d0a9b78a262d8488bb",
+            "project_id": "01fe6444-e0ed-40b4-8428-6b4951b0c260",
+            "version_id": "17002703-d8e7-45cc-a85e-aa495b16ed9e",
+            "analysis_id": "65fc45dc-d706-4ace-9182-f98bf411f9d9",
+            "producer_version": "pi-2.3",
+            "symbol_id": "deff769f7778128396833025",
+            "declared_route": null,
+            "file_id": "7cfd33f9-8f09-4ec5-b8f2-ed1d40aff611",
+            "path": "lib/response.js",
+            "sha256": "efe24afe2978d0bf2ad52d5b163a7af0d25d965e5dfc75979c4fcc883c60a510",
+            "start_line": 970,
+            "end_line": 981,
+            "lines": [
+              "    if (err) return onerror(err);",
+              "    if (done) return;",
+              "",
+              "    setImmediate(function () {",
+              "      if (streaming !== false && !done) {",
+              "        onaborted();",
+              "        return;",
+              "      }",
+              "",
+              "      if (done) return;",
+              "      done = true;",
+              "      callback();"
+            ]
+          },
+          {
+            "category": "source_confirmed",
+            "id": "18087eaa4ae8d297c52d16c6b372abc50f14e9078749ca6abd1735c1569badd6",
+            "project_id": "01fe6444-e0ed-40b4-8428-6b4951b0c260",
+            "version_id": "17002703-d8e7-45cc-a85e-aa495b16ed9e",
+            "analysis_id": "65fc45dc-d706-4ace-9182-f98bf411f9d9",
+            "producer_version": "pi-2.3",
+            "symbol_id": "62ecba171b65f1be97e989e6",
+            "declared_route": null,
+            "file_id": "7cfd33f9-8f09-4ec5-b8f2-ed1d40aff611",
+            "path": "lib/response.js",
+            "sha256": "efe24afe2978d0bf2ad52d5b163a7af0d25d965e5dfc75979c4fcc883c60a510",
+            "start_line": 968,
+            "end_line": 979,
+            "lines": [
+              "  function onfinish(err) {",
+              "    if (err && err.code === 'ECONNRESET') return onaborted();",
+              "    if (err) return onerror(err);",
+              "    if (done) return;",
+              "",
+              "    setImmediate(function () {",
+              "      if (streaming !== false && !done) {",
+              "        onaborted();",
+              "        return;",
+              "      }",
+              "",
+              "      if (done) return;"
+            ]
+          },
+          {
+            "category": "source_confirmed",
+            "id": "dcb7e0b177e8de4f3399f654274e9d84f254103e0744733afa6d7fb539a7994a",
+            "project_id": "01fe6444-e0ed-40b4-8428-6b4951b0c260",
+            "version_id": "17002703-d8e7-45cc-a85e-aa495b16ed9e",
+            "analysis_id": "65fc45dc-d706-4ace-9182-f98bf411f9d9",
+            "producer_version": "pi-2.3",
+            "symbol_id": "f8b07b1540925dd586cba14f",
+            "declared_route": null,
+            "file_id": "7cfd33f9-8f09-4ec5-b8f2-ed1d40aff611",
+            "path": "lib/response.js",
+            "sha256": "efe24afe2978d0bf2ad52d5b163a7af0d25d965e5dfc75979c4fcc883c60a510",
+            "start_line": 949,
+            "end_line": 953,
+            "lines": [
+              "  function onerror(err) {",
+              "    if (done) return;",
+              "    done = true;",
+              "    callback(err);",
+              "  }"
+            ]
+          }
+        ],
+        "model": "qwen3.5:4b",
+        "model_digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+        "prompt_version": 5,
+        "index_version": 1,
+        "generation_ms": 11437,
+        "generation_metrics": {
+          "prompt_bytes": 1449,
+          "system_bytes": 952,
+          "response_bytes": 353,
+          "prompt_tokens": 661,
+          "completion_tokens": 108,
+          "time_to_first_token_ms": null
+        }
+      },
+      "cached": false
+    },
+    "observed_states": [
+      "pending",
+      "running"
+    ],
+    "wall_ms": 12260,
+    "citation_scope_validated": true,
+    "source_bytes_validated": true
+  },
+  {
+    "repository": "https://github.com/vercel/next-learn",
+    "version": "9d38dd03-1ea1-434f-9dcc-7f2916c20abf",
+    "analysis": "5a6b66d4-99da-4668-9222-ffd2bf13141b",
+    "node": {
+      "id": "d35d3381c1ef6ebecca9ac88",
+      "kind": "function",
+      "name": "getStaticProps",
+      "path": "basics/api-routes-starter/pages/index.js",
+      "line_start": 39,
+      "line_end": 46,
+      "attrs": {
+        "symbol_kind": "function",
+        "signature": "async function getStaticProps() ",
+        "decorators": [],
+        "support": "structured"
+      }
+    },
+    "edge": {
+      "id": "59a51d263c1c8f817ee03220",
+      "kind": "CALLS",
+      "source": "d35d3381c1ef6ebecca9ac88",
+      "target": "39a7e2b43c3ab4c1b6dd0b33",
+      "evidence": {
+        "path": "basics/api-routes-starter/pages/index.js",
+        "line": 40,
+        "method": "tree_sitter",
+        "basis": "lexically resolved syntax; runtime dispatch unverified"
+      }
+    },
+    "request": {
+      "version_id": "9d38dd03-1ea1-434f-9dcc-7f2916c20abf",
+      "analysis_id": "5a6b66d4-99da-4668-9222-ffd2bf13141b",
+      "symbol_id": "d35d3381c1ef6ebecca9ac88",
+      "relationship_id": "59a51d263c1c8f817ee03220",
+      "question": "Explain the recorded CALLS relationship from getStaticProps. What does its source establish and what runtime behavior remains unknown?",
+      "regenerate": true
+    },
+    "job": {
+      "id": "dfa3fecf-2eb1-4df7-a22c-24ae8e3f99c5",
+      "version_id": "9d38dd03-1ea1-434f-9dcc-7f2916c20abf",
+      "analysis_id": "5a6b66d4-99da-4668-9222-ffd2bf13141b",
+      "status": "completed",
+      "error_code": null,
+      "error_message": null,
+      "result": {
+        "claims": [
+          {
+            "id": "1",
+            "category": "ai_inferred",
+            "text": "The CALLS relationship from getStaticProps establishes that the function calls getSortedPostsData() to populate props, but this is a stored static relationship without verified runtime behavior.",
+            "evidence_ids": [
+              "0db69da8c1c96427e546229f2f0ecc74bf0f7b10dcdb89a0ccabc05ad0e7baaf"
+            ],
+            "support_check": "scope_validated"
+          }
+        ],
+        "uncertainty": "These explanations are interpretations of static source.",
+        "evidence": [
+          {
+            "category": "source_confirmed",
+            "id": "0db69da8c1c96427e546229f2f0ecc74bf0f7b10dcdb89a0ccabc05ad0e7baaf",
+            "project_id": "a541ca71-8de3-4063-9f74-98cca72069a0",
+            "version_id": "9d38dd03-1ea1-434f-9dcc-7f2916c20abf",
+            "analysis_id": "5a6b66d4-99da-4668-9222-ffd2bf13141b",
+            "producer_version": "pi-2.3",
+            "symbol_id": "a8254f0e9c8141af0859f98e",
+            "declared_route": null,
+            "file_id": "98f4fd7d-b556-4922-b6f1-1edbb1eeed92",
+            "path": "basics/api-routes-starter/pages/index.js",
+            "sha256": "76a94a9989b466de5e8fd6738ade54ea8366d6d2c9f1816c1eb8437e45fb4642",
+            "start_line": 40,
+            "end_line": 46,
+            "lines": [
+              "  const allPostsData = getSortedPostsData();",
+              "  return {",
+              "    props: {",
+              "      allPostsData,",
+              "    },",
+              "  };",
+              "}"
+            ]
+          },
+          {
+            "category": "source_confirmed",
+            "id": "8096761cde0a80a290125734790d6c675a5b8dad8f46921a13fd5fa51d52b4d2",
+            "project_id": "a541ca71-8de3-4063-9f74-98cca72069a0",
+            "version_id": "9d38dd03-1ea1-434f-9dcc-7f2916c20abf",
+            "analysis_id": "5a6b66d4-99da-4668-9222-ffd2bf13141b",
+            "producer_version": "pi-2.3",
+            "symbol_id": "d35d3381c1ef6ebecca9ac88",
+            "declared_route": null,
+            "file_id": "98f4fd7d-b556-4922-b6f1-1edbb1eeed92",
+            "path": "basics/api-routes-starter/pages/index.js",
+            "sha256": "76a94a9989b466de5e8fd6738ade54ea8366d6d2c9f1816c1eb8437e45fb4642",
+            "start_line": 39,
+            "end_line": 46,
+            "lines": [
+              "export async function getStaticProps() {",
+              "  const allPostsData = getSortedPostsData();",
+              "  return {",
+              "    props: {",
+              "      allPostsData,",
+              "    },",
+              "  };",
+              "}"
+            ]
+          },
+          {
+            "category": "source_confirmed",
+            "id": "09936942fe38f8fc2d8bf85e7861cd8962d138ab668a7597e0f0b5d9c9ae20a0",
+            "project_id": "a541ca71-8de3-4063-9f74-98cca72069a0",
+            "version_id": "9d38dd03-1ea1-434f-9dcc-7f2916c20abf",
+            "analysis_id": "5a6b66d4-99da-4668-9222-ffd2bf13141b",
+            "producer_version": "pi-2.3",
+            "symbol_id": "39a7e2b43c3ab4c1b6dd0b33",
+            "declared_route": null,
+            "file_id": "1691fff1-8ff6-41cd-9c4d-1f02c6266f6b",
+            "path": "basics/api-routes-starter/lib/posts.js",
+            "sha256": "bd41754f9a3fea682dce69d09fa6fcce19121f7b6ed793e9d09b70661637b955",
+            "start_line": 9,
+            "end_line": 20,
+            "lines": [
+              "export function getSortedPostsData() {",
+              "  // Get file names under /posts",
+              "  const fileNames = fs.readdirSync(postsDirectory);",
+              "  const allPostsData = fileNames.map((fileName) => {",
+              "    // Remove \".md\" from file name to get id",
+              "    const id = fileName.replace(/\\.md$/, '');",
+              "",
+              "    // Read markdown file as string",
+              "    const fullPath = path.join(postsDirectory, fileName);",
+              "    const fileContents = fs.readFileSync(fullPath, 'utf8');",
+              "",
+              "    // Use gray-matter to parse the post metadata section"
+            ]
+          }
+        ],
+        "model": "qwen3.5:4b",
+        "model_digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+        "prompt_version": 5,
+        "index_version": 1,
+        "generation_ms": 7890,
+        "generation_metrics": {
+          "prompt_bytes": 1651,
+          "system_bytes": 952,
+          "response_bytes": 253,
+          "prompt_tokens": 694,
+          "completion_tokens": 52,
+          "time_to_first_token_ms": null
+        }
+      },
+      "cached": false
+    },
+    "observed_states": [
+      "pending",
+      "running"
+    ],
+    "wall_ms": 9252,
+    "citation_scope_validated": true,
+    "source_bytes_validated": true
+  },
+  {
+    "repository": "https://github.com/fastapi/full-stack-fastapi-template",
+    "version": "864ec2c6-1c7c-40ab-9198-f7704eb94ffe",
+    "analysis": "9b7850b5-6f56-4df9-a33a-526cf2d5b820",
+    "node": {
+      "id": "2eb8f78d2b527aa5ef25cfc6",
+      "kind": "function",
+      "name": "run_migrations_offline",
+      "path": "backend/app/alembic/env.py",
+      "line_start": 36,
+      "line_end": 54,
+      "attrs": {
+        "symbol_kind": "function",
+        "signature": "()",
+        "decorators": [],
+        "support": "full"
+      }
+    },
+    "edge": {
+      "id": "d455bd2e60f64519fc435d19",
+      "kind": "CALLS",
+      "source": "2eb8f78d2b527aa5ef25cfc6",
+      "target": "3ccddaab59ec72293d89ed54",
+      "evidence": {
+        "path": "backend/app/alembic/env.py",
+        "line": 48,
+        "method": "python_ast",
+        "support": "resolved"
+      }
+    },
+    "request": {
+      "version_id": "864ec2c6-1c7c-40ab-9198-f7704eb94ffe",
+      "analysis_id": "9b7850b5-6f56-4df9-a33a-526cf2d5b820",
+      "symbol_id": "2eb8f78d2b527aa5ef25cfc6",
+      "relationship_id": "d455bd2e60f64519fc435d19",
+      "question": "Explain the recorded CALLS relationship from run_migrations_offline. What does its source establish and what runtime behavior remains unknown?",
+      "regenerate": true
+    },
+    "job": {
+      "id": "6582e17c-2845-4416-838b-10fa132ee517",
+      "version_id": "864ec2c6-1c7c-40ab-9198-f7704eb94ffe",
+      "analysis_id": "9b7850b5-6f56-4df9-a33a-526cf2d5b820",
+      "status": "completed",
+      "error_code": null,
+      "error_message": null,
+      "result": {
+        "claims": [
+          {
+            "id": "1",
+            "category": "ai_inferred",
+            "text": "run_migrations_offline calls get_url to retrieve the database URL.",
+            "evidence_ids": [
+              "11d789af10de6026b4fa595636f819c641be7ceb1335260cb271e606d946d329"
+            ],
+            "support_check": "scope_validated"
+          }
+        ],
+        "uncertainty": "These explanations are interpretations of static source.",
+        "evidence": [
+          {
+            "category": "source_confirmed",
+            "id": "11d789af10de6026b4fa595636f819c641be7ceb1335260cb271e606d946d329",
+            "project_id": "b607dc9e-178a-4b97-bff7-1f191c6bf438",
+            "version_id": "864ec2c6-1c7c-40ab-9198-f7704eb94ffe",
+            "analysis_id": "9b7850b5-6f56-4df9-a33a-526cf2d5b820",
+            "producer_version": "pi-2.3",
+            "symbol_id": "eb41ef46aa419926ed263520",
+            "declared_route": null,
+            "file_id": "ebb179b8-82ca-43ad-8faa-04861ce55b39",
+            "path": "backend/app/alembic/env.py",
+            "sha256": "02cdd530d8bc068a11f98fd04c7744e24f87393a095abf9df1557483461e728f",
+            "start_line": 48,
+            "end_line": 59,
+            "lines": [
+              "    url = get_url()",
+              "    context.configure(",
+              "        url=url, target_metadata=target_metadata, literal_binds=True, compare_type=True",
+              "    )",
+              "",
+              "    with context.begin_transaction():",
+              "        context.run_migrations()",
+              "",
+              "",
+              "def run_migrations_online():",
+              "    \"\"\"Run migrations in 'online' mode.",
+              ""
+            ]
+          },
+          {
+            "category": "source_confirmed",
+            "id": "484cb108bb17409a5e2104575c896e68e7198deb8bee357a0dc5338b313214da",
+            "project_id": "b607dc9e-178a-4b97-bff7-1f191c6bf438",
+            "version_id": "864ec2c6-1c7c-40ab-9198-f7704eb94ffe",
+            "analysis_id": "9b7850b5-6f56-4df9-a33a-526cf2d5b820",
+            "producer_version": "pi-2.3",
+            "symbol_id": "2eb8f78d2b527aa5ef25cfc6",
+            "declared_route": null,
+            "file_id": "ebb179b8-82ca-43ad-8faa-04861ce55b39",
+            "path": "backend/app/alembic/env.py",
+            "sha256": "02cdd530d8bc068a11f98fd04c7744e24f87393a095abf9df1557483461e728f",
+            "start_line": 36,
+            "end_line": 47,
+            "lines": [
+              "def run_migrations_offline():",
+              "    \"\"\"Run migrations in 'offline' mode.",
+              "",
+              "    This configures the context with just a URL",
+              "    and not an Engine, though an Engine is acceptable",
+              "    here as well.  By skipping the Engine creation",
+              "    we don't even need a DBAPI to be available.",
+              "",
+              "    Calls to context.execute() here emit the given string to the",
+              "    script output.",
+              "",
+              "    \"\"\""
+            ]
+          },
+          {
+            "category": "source_confirmed",
+            "id": "d10b75c20659990c771c81993c55b1519ca482398211c15dd0ea75a6eb464421",
+            "project_id": "b607dc9e-178a-4b97-bff7-1f191c6bf438",
+            "version_id": "864ec2c6-1c7c-40ab-9198-f7704eb94ffe",
+            "analysis_id": "9b7850b5-6f56-4df9-a33a-526cf2d5b820",
+            "producer_version": "pi-2.3",
+            "symbol_id": "3ccddaab59ec72293d89ed54",
+            "declared_route": null,
+            "file_id": "ebb179b8-82ca-43ad-8faa-04861ce55b39",
+            "path": "backend/app/alembic/env.py",
+            "sha256": "02cdd530d8bc068a11f98fd04c7744e24f87393a095abf9df1557483461e728f",
+            "start_line": 32,
+            "end_line": 33,
+            "lines": [
+              "def get_url():",
+              "    return str(settings.SQLALCHEMY_DATABASE_URI)"
+            ]
+          }
+        ],
+        "model": "qwen3.5:4b",
+        "model_digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+        "prompt_version": 5,
+        "index_version": 1,
+        "generation_ms": 9485,
+        "generation_metrics": {
+          "prompt_bytes": 1783,
+          "system_bytes": 952,
+          "response_bytes": 179,
+          "prompt_tokens": 724,
+          "completion_tokens": 62,
+          "time_to_first_token_ms": null
+        }
+      },
+      "cached": false
+    },
+    "observed_states": [
+      "pending",
+      "running"
+    ],
+    "wall_ms": 10658,
+    "citation_scope_validated": true,
+    "source_bytes_validated": true
+  }
+]

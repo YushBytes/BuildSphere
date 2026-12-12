@@ -1,0 +1,2769 @@
+{
+  "started": "2026-12-12T20:35:32.027Z",
+  "method": "One continuously open SPA document, actual mode/version/quality controls; no page reload between samples",
+  "errors": [],
+  "samples": [
+    {
+      "iteration": 0,
+      "elapsed_seconds": 2,
+      "mode": "Architecture",
+      "version": "eefeb43d-96a1-48e6-b4ed-47d742c71dd2",
+      "analysis": "80c50299-b3a8-49f6-91d9-ea29d53e0031",
+      "heap": {
+        "usedSize": 10048644,
+        "totalSize": 11411456,
+        "embedderHeapUsedSize": 3102184,
+        "backingStorageSize": 1545394
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 1188,
+        "jsEventListeners": 489
+      },
+      "time_origin": 1797107732040,
+      "canvas_count": 1,
+      "resources": {
+        "testid": "observatory-canvas",
+        "drawCalls": "12",
+        "cpuRenderMs": "1.0999999940395355",
+        "drawnNodes": "5",
+        "frustumNodes": "5",
+        "triangles": "986",
+        "pixelRatio": "1",
+        "geometries": "11",
+        "textures": "1"
+      },
+      "overflow": false
+    },
+    {
+      "iteration": 1,
+      "elapsed_seconds": 13,
+      "mode": "Product",
+      "version": "eefeb43d-96a1-48e6-b4ed-47d742c71dd2",
+      "analysis": "80c50299-b3a8-49f6-91d9-ea29d53e0031",
+      "heap": {
+        "usedSize": 10531056,
+        "totalSize": 11149312,
+        "embedderHeapUsedSize": 2754776,
+        "backingStorageSize": 1543593
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 926,
+        "jsEventListeners": 480
+      },
+      "time_origin": 1797107732040,
+      "canvas_count": 1,
+      "resources": {
+        "testid": "observatory-canvas",
+        "drawCalls": "12",
+        "cpuRenderMs": "0.5",
+        "drawnNodes": "15",
+        "frustumNodes": "15",
+        "triangles": "826",
+        "pixelRatio": "1",
+        "geometries": "13",
+        "textures": "1"
+      },
+      "overflow": false
+    },
+    {
+      "iteration": 2,
+      "elapsed_seconds": 23,
+      "mode": "Journey",
+      "version": "eefeb43d-96a1-48e6-b4ed-47d742c71dd2",
+      "analysis": "80c50299-b3a8-49f6-91d9-ea29d53e0031",
+      "heap": {
+        "usedSize": 10528492,
+        "totalSize": 11935744,
+        "embedderHeapUsedSize": 2745072,
+        "backingStorageSize": 1536028
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 1207,
+        "jsEventListeners": 451
+      },
+      "time_origin": 1797107732040,
+      "canvas_count": 1,
+      "resources": {
+        "testid": "observatory-canvas",
+        "drawCalls": "5",
+        "cpuRenderMs": "27.80000001192093",
+        "drawnNodes": "3",
+        "frustumNodes": "3",
+        "triangles": "290",
+        "pixelRatio": "1",
+        "geometries": "6",
+        "textures": "1"
+      },
+      "overflow": false
+    },
+    {
+      "iteration": 3,
+      "elapsed_seconds": 34,
+      "mode": "Architecture",
+      "version": "eefeb43d-96a1-48e6-b4ed-47d742c71dd2",
+      "analysis": "80c50299-b3a8-49f6-91d9-ea29d53e0031",
+      "heap": {
+        "usedSize": 10844708,
+        "totalSize": 11935744,
+        "embedderHeapUsedSize": 2968808,
+        "backingStorageSize": 1546388
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 1194,
+        "jsEventListeners": 462
+      },
+      "time_origin": 1797107732040,
+      "canvas_count": 1,
+      "resources": {
+        "testid": "observatory-canvas",
+        "drawCalls": "12",
+        "cpuRenderMs": "0.4000000059604645",
+        "drawnNodes": "5",
+        "frustumNodes": "5",
+        "triangles": "986",
+        "pixelRatio": "1",
+        "geometries": "11",
+        "textures": "1"
+      },
+      "overflow": false
+    },
+    {
+      "iteration": 4,
+      "elapsed_seconds": 44,
+      "mode": "Product",
+      "version": "eefeb43d-96a1-48e6-b4ed-47d742c71dd2",
+      "analysis": "80c50299-b3a8-49f6-91d9-ea29d53e0031",
+      "heap": {
+        "usedSize": 10959448,
+        "totalSize": 11935744,
+        "embedderHeapUsedSize": 2823712,
+        "backingStorageSize": 1544497
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 927,
+        "jsEventListeners": 480
+      },
+      "time_origin": 1797107732040,
+      "canvas_count": 1,
+      "resources": {
+        "testid": "observatory-canvas",
+        "drawCalls": "12",
+        "cpuRenderMs": "0.5",
+        "drawnNodes": "15",
+        "frustumNodes": "15",
+        "triangles": "826",
+        "pixelRatio": "1",
+        "geometries": "13",
+        "textures": "1"
+      },
+      "overflow": false
+    },
+    {
+      "iteration": 5,
+      "elapsed_seconds": 54,
+      "mode": "Journey",
+      "version": "eefeb43d-96a1-48e6-b4ed-47d742c71dd2",
+      "analysis": "80c50299-b3a8-49f6-91d9-ea29d53e0031",
+      "heap": {
+        "usedSize": 10935796,
+        "totalSize": 11935744,
+        "embedderHeapUsedSize": 2816768,
+        "backingStorageSize": 1536229
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 1207,
+        "jsEventListeners": 451
+      },
+      "time_origin": 1797107732040,
+      "canvas_count": 1,
+      "resources": {
+        "testid": "observatory-canvas",
+        "drawCalls": "5",
+        "cpuRenderMs": "27.900000005960464",
+        "drawnNodes": "3",
+        "frustumNodes": "3",
+        "triangles": "290",
+        "pixelRatio": "1",
+        "geometries": "6",
+        "textures": "1"
+      },
+      "overflow": false
+    },
+    {
+      "iteration": 6,
+      "elapsed_seconds": 65,
+      "mode": "Architecture",
+      "version": "eefeb43d-96a1-48e6-b4ed-47d742c71dd2",
+      "analysis": "80c50299-b3a8-49f6-91d9-ea29d53e0031",
+      "heap": {
+        "usedSize": 11329860,
+        "totalSize": 12197888,
+        "embedderHeapUsedSize": 2996912,
+        "backingStorageSize": 1546478
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 1194,
+        "jsEventListeners": 462
+      },
+      "time_origin": 1797107732040,
+      "canvas_count": 1,
+      "resources": {
+        "testid": "observatory-canvas",
+        "drawCalls": "12",
+        "cpuRenderMs": "0.4000000059604645",
+        "drawnNodes": "5",
+        "frustumNodes": "5",
+        "triangles": "986",
+        "pixelRatio": "1",
+        "geometries": "11",
+        "textures": "1"
+      },
+      "overflow": false
+    },
+    {
+      "iteration": 7,
+      "elapsed_seconds": 75,
+      "mode": "Product",
+      "version": "eefeb43d-96a1-48e6-b4ed-47d742c71dd2",
+      "analysis": "80c50299-b3a8-49f6-91d9-ea29d53e0031",
+      "heap": {
+        "usedSize": 11502220,
+        "totalSize": 12460032,
+        "embedderHeapUsedSize": 2975376,
+        "backingStorageSize": 1536518
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 1241,
+        "jsEventListeners": 513
+      },
+      "time_origin": 1797107732040,
+      "canvas_count": 1,
+      "resources": {
+        "testid": "observatory-canvas",
+        "drawCalls": "4",
+        "cpuRenderMs": "0.29999998211860657",
+        "drawnNodes": "1",
+        "frustumNodes": "1",
+        "triangles": "134",
+        "pixelRatio": "1",
+        "geometries": "4",
+        "textures": "1"
+      },
+      "overflow": false
+    },
+    {
+      "iteration": 8,
+      "elapsed_seconds": 86,
+      "mode": "Journey",
+      "version": "eefeb43d-96a1-48e6-b4ed-47d742c71dd2",
+      "analysis": "80c50299-b3a8-49f6-91d9-ea29d53e0031",
+      "heap": {
+        "usedSize": 11405008,
+        "totalSize": 12460032,
+        "embedderHeapUsedSize": 2810080,
+        "backingStorageSize": 1536720
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 1213,
+        "jsEventListeners": 452
+      },
+      "time_origin": 1797107732040,
+      "canvas_count": 1,
+      "resources": {
+        "testid": "observatory-canvas",
+        "drawCalls": "5",
+        "cpuRenderMs": "29.30000001192093",
+        "drawnNodes": "3",
+        "frustumNodes": "3",
+        "triangles": "290",
+        "pixelRatio": "1",
+        "geometries": "6",
+        "textures": "1"
+      },
+      "overflow": false
+    },
+    {
+      "iteration": 9,
+      "elapsed_seconds": 96,
+      "mode": "Architecture",
+      "version": "dc01ebc0-dcb2-4646-9f02-c63cbf4df7c6",
+      "analysis": "8e63210f-2591-4551-9b07-b7166b2f5f08",
+      "heap": {
+        "usedSize": 11639664,
+        "totalSize": 12460032,
+        "embedderHeapUsedSize": 3186880,
+        "backingStorageSize": 1547714
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 1195,
+        "jsEventListeners": 489
+      },
+      "time_origin": 1797107732040,
+      "canvas_count": 1,
+      "resources": {
+        "testid": "observatory-canvas",
+        "drawCalls": "12",
+        "cpuRenderMs": "0.5",
+        "drawnNodes": "5",
+        "frustumNodes": "5",
+        "triangles": "986",
+        "pixelRatio": "1",
+        "geometries": "11",
+        "textures": "1"
+      },
+      "overflow": false
+    },
+    {
+      "iteration": 10,
+      "elapsed_seconds": 107,
+      "mode": "Product",
+      "version": "dc01ebc0-dcb2-4646-9f02-c63cbf4df7c6",
+      "analysis": "8e63210f-2591-4551-9b07-b7166b2f5f08",
+      "heap": {
+        "usedSize": 11533152,
+        "totalSize": 12460032,
+        "embedderHeapUsedSize": 3083928,
+        "backingStorageSize": 1540682
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 1241,
+        "jsEventListeners": 474
+      },
+      "time_origin": 1797107732040,
+      "canvas_count": 1,
+      "resources": {
+        "testid": "observatory-canvas",
+        "drawCalls": "4",
+        "cpuRenderMs": "0.19999998807907104",
+        "drawnNodes": "1",
+        "frustumNodes": "1",
+        "triangles": "134",
+        "pixelRatio": "1",
+        "geometries": "4",
+        "textures": "1"
+      },
+      "overflow": false
+    },
+    {
+      "iteration": 11,
+      "elapsed_seconds": 117,
+      "mode": "Journey",
+      "version": "dc01ebc0-dcb2-4646-9f02-c63cbf4df7c6",
+      "analysis": "8e63210f-2591-4551-9b07-b7166b2f5f08",
+      "heap": {
+        "usedSize": 11689828,
+        "totalSize": 13246464,
+        "embedderHeapUsedSize": 2968024,
+        "backingStorageSize": 1537962
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 1233,
+        "jsEventListeners": 452
+      },
+      "time_origin": 1797107732040,
+      "canvas_count": 1,
+      "resources": {
+        "testid": "observatory-canvas",
+        "drawCalls": "5",
+        "cpuRenderMs": "24.599999994039536",
+        "drawnNodes": "3",
+        "frustumNodes": "3",
+        "triangles": "290",
+        "pixelRatio": "1",
+        "geometries": "6",
+        "textures": "1"
+      },
+      "overflow": false
+    },
+    {
+      "iteration": 12,
+      "elapsed_seconds": 128,
+      "mode": "Architecture",
+      "version": "dc01ebc0-dcb2-4646-9f02-c63cbf4df7c6",
+      "analysis": "8e63210f-2591-4551-9b07-b7166b2f5f08",
+      "heap": {
+        "usedSize": 11985344,
+        "totalSize": 12984320,
+        "embedderHeapUsedSize": 3148400,
+        "backingStorageSize": 1548373
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 1204,
+        "jsEventListeners": 491
+      },
+      "time_origin": 1797107732040,
+      "canvas_count": 1,
+      "resources": {
+        "testid": "observatory-canvas",
+        "drawCalls": "12",
+        "cpuRenderMs": "0.5",
+        "drawnNodes": "5",
+        "frustumNodes": "5",
+        "triangles": "986",
+        "pixelRatio": "1",
+        "geometries": "11",
+        "textures": "1"
+      },
+      "overflow": false
+    },
+    {
+      "iteration": 13,
+      "elapsed_seconds": 138,
+      "mode": "Product",
+      "version": "dc01ebc0-dcb2-4646-9f02-c63cbf4df7c6",
+      "analysis": "8e63210f-2591-4551-9b07-b7166b2f5f08",
+      "heap": {
+        "usedSize": 12140828,
+        "totalSize": 12984320,
+        "embedderHeapUsedSize": 3184600,
+        "backingStorageSize": 1538106
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 1245,
+        "jsEventListeners": 513
+      },
+      "time_origin": 1797107732040,
+      "canvas_count": 1,
+      "resources": {
+        "testid": "observatory-canvas",
+        "drawCalls": "4",
+        "cpuRenderMs": "0.30000001192092896",
+        "drawnNodes": "1",
+        "frustumNodes": "1",
+        "triangles": "134",
+        "pixelRatio": "1",
+        "geometries": "4",
+        "textures": "1"
+      },
+      "overflow": false
+    },
+    {
+      "iteration": 14,
+      "elapsed_seconds": 149,
+      "mode": "Journey",
+      "version": "dc01ebc0-dcb2-4646-9f02-c63cbf4df7c6",
+      "analysis": "8e63210f-2591-4551-9b07-b7166b2f5f08",
+      "heap": {
+        "usedSize": 12060316,
+        "totalSize": 12984320,
+        "embedderHeapUsedSize": 2998440,
+        "backingStorageSize": 1538253
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 1233,
+        "jsEventListeners": 452
+      },
+      "time_origin": 1797107732040,
+      "canvas_count": 1,
+      "resources": {
+        "testid": "observatory-canvas",
+        "drawCalls": "5",
+        "cpuRenderMs": "28.19999998807907",
+        "drawnNodes": "3",
+        "frustumNodes": "3",
+        "triangles": "290",
+        "pixelRatio": "1",
+        "geometries": "6",
+        "textures": "1"
+      },
+      "overflow": false
+    },
+    {
+      "iteration": 15,
+      "elapsed_seconds": 159,
+      "mode": "Architecture",
+      "version": "dc01ebc0-dcb2-4646-9f02-c63cbf4df7c6",
+      "analysis": "8e63210f-2591-4551-9b07-b7166b2f5f08",
+      "heap": {
+        "usedSize": 12208160,
+        "totalSize": 13246464,
+        "embedderHeapUsedSize": 3179608,
+        "backingStorageSize": 1548571
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 1204,
+        "jsEventListeners": 491
+      },
+      "time_origin": 1797107732040,
+      "canvas_count": 1,
+      "resources": {
+        "testid": "observatory-canvas",
+        "drawCalls": "12",
+        "cpuRenderMs": "0.5999999940395355",
+        "drawnNodes": "5",
+        "frustumNodes": "5",
+        "triangles": "986",
+        "pixelRatio": "1",
+        "geometries": "11",
+        "textures": "1"
+      },
+      "overflow": false
+    },
+    {
+      "iteration": 16,
+      "elapsed_seconds": 170,
+      "mode": "Product",
+      "version": "dc01ebc0-dcb2-4646-9f02-c63cbf4df7c6",
+      "analysis": "8e63210f-2591-4551-9b07-b7166b2f5f08",
+      "heap": {
+        "usedSize": 12304220,
+        "totalSize": 12984320,
+        "embedderHeapUsedSize": 3140912,
+        "backingStorageSize": 1538141
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 1245,
+        "jsEventListeners": 513
+      },
+      "time_origin": 1797107732040,
+      "canvas_count": 1,
+      "resources": {
+        "testid": "observatory-canvas",
+        "drawCalls": "4",
+        "cpuRenderMs": "0.20000001788139343",
+        "drawnNodes": "1",
+        "frustumNodes": "1",
+        "triangles": "134",
+        "pixelRatio": "1",
+        "geometries": "4",
+        "textures": "1"
+      },
+      "overflow": false
+    },
+    {
+      "iteration": 17,
+      "elapsed_seconds": 180,
+      "mode": "Journey",
+      "version": "dc01ebc0-dcb2-4646-9f02-c63cbf4df7c6",
+      "analysis": "8e63210f-2591-4551-9b07-b7166b2f5f08",
+      "heap": {
+        "usedSize": 12208632,
+        "totalSize": 13246464,
+        "embedderHeapUsedSize": 2935400,
+        "backingStorageSize": 1538253
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 1233,
+        "jsEventListeners": 452
+      },
+      "time_origin": 1797107732040,
+      "canvas_count": 1,
+      "resources": {
+        "testid": "observatory-canvas",
+        "drawCalls": "5",
+        "cpuRenderMs": "25.400000005960464",
+        "drawnNodes": "3",
+        "frustumNodes": "3",
+        "triangles": "290",
+        "pixelRatio": "1",
+        "geometries": "6",
+        "textures": "1"
+      },
+      "overflow": false
+    },
+    {
+      "iteration": 18,
+      "elapsed_seconds": 191,
+      "mode": "Architecture",
+      "version": "eefeb43d-96a1-48e6-b4ed-47d742c71dd2",
+      "analysis": "80c50299-b3a8-49f6-91d9-ea29d53e0031",
+      "heap": {
+        "usedSize": 12363736,
+        "totalSize": 13246464,
+        "embedderHeapUsedSize": 3193128,
+        "backingStorageSize": 1548704
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 1199,
+        "jsEventListeners": 491
+      },
+      "time_origin": 1797107732040,
+      "canvas_count": 1,
+      "resources": {
+        "testid": "observatory-canvas",
+        "drawCalls": "12",
+        "cpuRenderMs": "0.5",
+        "drawnNodes": "5",
+        "frustumNodes": "5",
+        "triangles": "986",
+        "pixelRatio": "1",
+        "geometries": "11",
+        "textures": "1"
+      },
+      "overflow": false
+    },
+    {
+      "iteration": 19,
+      "elapsed_seconds": 201,
+      "mode": "Product",
+      "version": "eefeb43d-96a1-48e6-b4ed-47d742c71dd2",
+      "analysis": "80c50299-b3a8-49f6-91d9-ea29d53e0031",
+      "heap": {
+        "usedSize": 12415288,
+        "totalSize": 13508608,
+        "embedderHeapUsedSize": 3166712,
+        "backingStorageSize": 1538458
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 1242,
+        "jsEventListeners": 511
+      },
+      "time_origin": 1797107732040,
+      "canvas_count": 1,
+      "resources": {
+        "testid": "observatory-canvas",
+        "drawCalls": "4",
+        "cpuRenderMs": "0.20000001788139343",
+        "drawnNodes": "1",
+        "frustumNodes": "1",
+        "triangles": "134",
+        "pixelRatio": "1",
+        "geometries": "4",
+        "textures": "1"
+      },
+      "overflow": false
+    },
+    {
+      "iteration": 20,
+      "elapsed_seconds": 212,
+      "mode": "Journey",
+      "version": "eefeb43d-96a1-48e6-b4ed-47d742c71dd2",
+      "analysis": "80c50299-b3a8-49f6-91d9-ea29d53e0031",
+      "heap": {
+        "usedSize": 12283368,
+        "totalSize": 12984320,
+        "embedderHeapUsedSize": 2849296,
+        "backingStorageSize": 1538528
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 1214,
+        "jsEventListeners": 452
+      },
+      "time_origin": 1797107732040,
+      "canvas_count": 1,
+      "resources": {
+        "testid": "observatory-canvas",
+        "drawCalls": "5",
+        "cpuRenderMs": "0.19999998807907104",
+        "drawnNodes": "3",
+        "frustumNodes": "3",
+        "triangles": "290",
+        "pixelRatio": "1",
+        "geometries": "6",
+        "textures": "1"
+      },
+      "overflow": false
+    },
+    {
+      "iteration": 21,
+      "elapsed_seconds": 223,
+      "mode": "Architecture",
+      "version": "eefeb43d-96a1-48e6-b4ed-47d742c71dd2",
+      "analysis": "80c50299-b3a8-49f6-91d9-ea29d53e0031",
+      "heap": {
+        "usedSize": 12430900,
+        "totalSize": 13770752,
+        "embedderHeapUsedSize": 3153080,
+        "backingStorageSize": 1548849
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 1204,
+        "jsEventListeners": 491
+      },
+      "time_origin": 1797107732040,
+      "canvas_count": 1,
+      "resources": {
+        "testid": "observatory-canvas",
+        "drawCalls": "12",
+        "cpuRenderMs": "0.3999999761581421",
+        "drawnNodes": "5",
+        "frustumNodes": "5",
+        "triangles": "986",
+        "pixelRatio": "1",
+        "geometries": "11",
+        "textures": "1"
+      },
+      "overflow": false
+    },
+    {
+      "iteration": 22,
+      "elapsed_seconds": 233,
+      "mode": "Product",
+      "version": "eefeb43d-96a1-48e6-b4ed-47d742c71dd2",
+      "analysis": "80c50299-b3a8-49f6-91d9-ea29d53e0031",
+      "heap": {
+        "usedSize": 12481580,
+        "totalSize": 13246464,
+        "embedderHeapUsedSize": 3212064,
+        "backingStorageSize": 1538458
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 1243,
+        "jsEventListeners": 511
+      },
+      "time_origin": 1797107732040,
+      "canvas_count": 1,
+      "resources": {
+        "testid": "observatory-canvas",
+        "drawCalls": "4",
+        "cpuRenderMs": "0.20000001788139343",
+        "drawnNodes": "1",
+        "frustumNodes": "1",
+        "triangles": "134",
+        "pixelRatio": "1",
+        "geometries": "4",
+        "textures": "1"
+      },
+      "overflow": false
+    },
+    {
+      "iteration": 23,
+      "elapsed_seconds": 243,
+      "mode": "Journey",
+      "version": "eefeb43d-96a1-48e6-b4ed-47d742c71dd2",
+      "analysis": "80c50299-b3a8-49f6-91d9-ea29d53e0031",
+      "heap": {
+        "usedSize": 12380716,
+        "totalSize": 13770752,
+        "embedderHeapUsedSize": 2950480,
+        "backingStorageSize": 1538534
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 1217,
+        "jsEventListeners": 452
+      },
+      "time_origin": 1797107732040,
+      "canvas_count": 1,
+      "resources": {
+        "testid": "observatory-canvas",
+        "drawCalls": "5",
+        "cpuRenderMs": "25",
+        "drawnNodes": "3",
+        "frustumNodes": "3",
+        "triangles": "290",
+        "pixelRatio": "1",
+        "geometries": "6",
+        "textures": "1"
+      },
+      "overflow": false
+    },
+    {
+      "iteration": 24,
+      "elapsed_seconds": 254,
+      "mode": "Architecture",
+      "version": "eefeb43d-96a1-48e6-b4ed-47d742c71dd2",
+      "analysis": "80c50299-b3a8-49f6-91d9-ea29d53e0031",
+      "heap": {
+        "usedSize": 12647272,
+        "totalSize": 13770752,
+        "embedderHeapUsedSize": 3241048,
+        "backingStorageSize": 1548783
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 1204,
+        "jsEventListeners": 463
+      },
+      "time_origin": 1797107732040,
+      "canvas_count": 1,
+      "resources": {
+        "testid": "observatory-canvas",
+        "drawCalls": "12",
+        "cpuRenderMs": "0.4000000059604645",
+        "drawnNodes": "5",
+        "frustumNodes": "5",
+        "triangles": "986",
+        "pixelRatio": "1",
+        "geometries": "11",
+        "textures": "1"
+      },
+      "overflow": false
+    },
+    {
+      "iteration": 25,
+      "elapsed_seconds": 264,
+      "mode": "Product",
+      "version": "eefeb43d-96a1-48e6-b4ed-47d742c71dd2",
+      "analysis": "80c50299-b3a8-49f6-91d9-ea29d53e0031",
+      "heap": {
+        "usedSize": 12719148,
+        "totalSize": 13508608,
+        "embedderHeapUsedSize": 3283600,
+        "backingStorageSize": 1538458
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 1243,
+        "jsEventListeners": 511
+      },
+      "time_origin": 1797107732040,
+      "canvas_count": 1,
+      "resources": {
+        "testid": "observatory-canvas",
+        "drawCalls": "4",
+        "cpuRenderMs": "0.29999998211860657",
+        "drawnNodes": "1",
+        "frustumNodes": "1",
+        "triangles": "134",
+        "pixelRatio": "1",
+        "geometries": "4",
+        "textures": "1"
+      },
+      "overflow": false
+    },
+    {
+      "iteration": 26,
+      "elapsed_seconds": 275,
+      "mode": "Journey",
+      "version": "eefeb43d-96a1-48e6-b4ed-47d742c71dd2",
+      "analysis": "80c50299-b3a8-49f6-91d9-ea29d53e0031",
+      "heap": {
+        "usedSize": 12843112,
+        "totalSize": 13942784,
+        "embedderHeapUsedSize": 2966928,
+        "backingStorageSize": 1538534
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 1217,
+        "jsEventListeners": 452
+      },
+      "time_origin": 1797107732040,
+      "canvas_count": 1,
+      "resources": {
+        "testid": "observatory-canvas",
+        "drawCalls": "5",
+        "cpuRenderMs": "26.099999994039536",
+        "drawnNodes": "3",
+        "frustumNodes": "3",
+        "triangles": "290",
+        "pixelRatio": "1",
+        "geometries": "6",
+        "textures": "1"
+      },
+      "overflow": false
+    },
+    {
+      "iteration": 27,
+      "elapsed_seconds": 285,
+      "mode": "Architecture",
+      "version": "dc01ebc0-dcb2-4646-9f02-c63cbf4df7c6",
+      "analysis": "8e63210f-2591-4551-9b07-b7166b2f5f08",
+      "heap": {
+        "usedSize": 12951504,
+        "totalSize": 13942784,
+        "embedderHeapUsedSize": 3301008,
+        "backingStorageSize": 1549079
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 1199,
+        "jsEventListeners": 489
+      },
+      "time_origin": 1797107732040,
+      "canvas_count": 1,
+      "resources": {
+        "testid": "observatory-canvas",
+        "drawCalls": "12",
+        "cpuRenderMs": "0.30000001192092896",
+        "drawnNodes": "5",
+        "frustumNodes": "5",
+        "triangles": "986",
+        "pixelRatio": "1",
+        "geometries": "11",
+        "textures": "1"
+      },
+      "overflow": false
+    },
+    {
+      "iteration": 28,
+      "elapsed_seconds": 296,
+      "mode": "Product",
+      "version": "dc01ebc0-dcb2-4646-9f02-c63cbf4df7c6",
+      "analysis": "8e63210f-2591-4551-9b07-b7166b2f5f08",
+      "heap": {
+        "usedSize": 13020908,
+        "totalSize": 13942784,
+        "embedderHeapUsedSize": 3320696,
+        "backingStorageSize": 1538651
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 1244,
+        "jsEventListeners": 513
+      },
+      "time_origin": 1797107732040,
+      "canvas_count": 1,
+      "resources": {
+        "testid": "observatory-canvas",
+        "drawCalls": "4",
+        "cpuRenderMs": "0.09999999403953552",
+        "drawnNodes": "1",
+        "frustumNodes": "1",
+        "triangles": "134",
+        "pixelRatio": "1",
+        "geometries": "4",
+        "textures": "1"
+      },
+      "overflow": false
+    },
+    {
+      "iteration": 29,
+      "elapsed_seconds": 306,
+      "mode": "Journey",
+      "version": "dc01ebc0-dcb2-4646-9f02-c63cbf4df7c6",
+      "analysis": "8e63210f-2591-4551-9b07-b7166b2f5f08",
+      "heap": {
+        "usedSize": 13052108,
+        "totalSize": 13942784,
+        "embedderHeapUsedSize": 3065984,
+        "backingStorageSize": 1538941
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 1233,
+        "jsEventListeners": 474
+      },
+      "time_origin": 1797107732040,
+      "canvas_count": 1,
+      "resources": {
+        "testid": "observatory-canvas",
+        "drawCalls": "5",
+        "cpuRenderMs": "0.30000001192092896",
+        "drawnNodes": "3",
+        "frustumNodes": "3",
+        "triangles": "290",
+        "pixelRatio": "1",
+        "geometries": "6",
+        "textures": "1"
+      },
+      "overflow": false
+    },
+    {
+      "iteration": 30,
+      "elapsed_seconds": 317,
+      "mode": "Architecture",
+      "version": "dc01ebc0-dcb2-4646-9f02-c63cbf4df7c6",
+      "analysis": "8e63210f-2591-4551-9b07-b7166b2f5f08",
+      "heap": {
+        "usedSize": 13011720,
+        "totalSize": 13942784,
+        "embedderHeapUsedSize": 3327472,
+        "backingStorageSize": 1549028
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 1201,
+        "jsEventListeners": 463
+      },
+      "time_origin": 1797107732040,
+      "canvas_count": 1,
+      "resources": {
+        "testid": "observatory-canvas",
+        "drawCalls": "12",
+        "cpuRenderMs": "0.5999999940395355",
+        "drawnNodes": "5",
+        "frustumNodes": "5",
+        "triangles": "986",
+        "pixelRatio": "1",
+        "geometries": "11",
+        "textures": "1"
+      },
+      "overflow": false
+    },
+    {
+      "iteration": 31,
+      "elapsed_seconds": 327,
+      "mode": "Product",
+      "version": "dc01ebc0-dcb2-4646-9f02-c63cbf4df7c6",
+      "analysis": "8e63210f-2591-4551-9b07-b7166b2f5f08",
+      "heap": {
+        "usedSize": 13097320,
+        "totalSize": 13942784,
+        "embedderHeapUsedSize": 3402440,
+        "backingStorageSize": 1538673
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 1245,
+        "jsEventListeners": 513
+      },
+      "time_origin": 1797107732040,
+      "canvas_count": 1,
+      "resources": {
+        "testid": "observatory-canvas",
+        "drawCalls": "4",
+        "cpuRenderMs": "0.19999998807907104",
+        "drawnNodes": "1",
+        "frustumNodes": "1",
+        "triangles": "134",
+        "pixelRatio": "1",
+        "geometries": "4",
+        "textures": "1"
+      },
+      "overflow": false
+    },
+    {
+      "iteration": 32,
+      "elapsed_seconds": 338,
+      "mode": "Journey",
+      "version": "dc01ebc0-dcb2-4646-9f02-c63cbf4df7c6",
+      "analysis": "8e63210f-2591-4551-9b07-b7166b2f5f08",
+      "heap": {
+        "usedSize": 12996996,
+        "totalSize": 13942784,
+        "embedderHeapUsedSize": 3057560,
+        "backingStorageSize": 1538785
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 1233,
+        "jsEventListeners": 452
+      },
+      "time_origin": 1797107732040,
+      "canvas_count": 1,
+      "resources": {
+        "testid": "observatory-canvas",
+        "drawCalls": "5",
+        "cpuRenderMs": "26.900000005960464",
+        "drawnNodes": "3",
+        "frustumNodes": "3",
+        "triangles": "290",
+        "pixelRatio": "1",
+        "geometries": "6",
+        "textures": "1"
+      },
+      "overflow": false
+    },
+    {
+      "iteration": 33,
+      "elapsed_seconds": 348,
+      "mode": "Architecture",
+      "version": "dc01ebc0-dcb2-4646-9f02-c63cbf4df7c6",
+      "analysis": "8e63210f-2591-4551-9b07-b7166b2f5f08",
+      "heap": {
+        "usedSize": 13178028,
+        "totalSize": 14204928,
+        "embedderHeapUsedSize": 3283440,
+        "backingStorageSize": 1549034
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 1204,
+        "jsEventListeners": 463
+      },
+      "time_origin": 1797107732040,
+      "canvas_count": 1,
+      "resources": {
+        "testid": "observatory-canvas",
+        "drawCalls": "12",
+        "cpuRenderMs": "0.4000000059604645",
+        "drawnNodes": "5",
+        "frustumNodes": "5",
+        "triangles": "986",
+        "pixelRatio": "1",
+        "geometries": "11",
+        "textures": "1"
+      },
+      "overflow": false
+    },
+    {
+      "iteration": 34,
+      "elapsed_seconds": 359,
+      "mode": "Product",
+      "version": "dc01ebc0-dcb2-4646-9f02-c63cbf4df7c6",
+      "analysis": "8e63210f-2591-4551-9b07-b7166b2f5f08",
+      "heap": {
+        "usedSize": 13258280,
+        "totalSize": 14204928,
+        "embedderHeapUsedSize": 3360208,
+        "backingStorageSize": 1538672
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 1245,
+        "jsEventListeners": 513
+      },
+      "time_origin": 1797107732040,
+      "canvas_count": 1,
+      "resources": {
+        "testid": "observatory-canvas",
+        "drawCalls": "4",
+        "cpuRenderMs": "0.4000000059604645",
+        "drawnNodes": "1",
+        "frustumNodes": "1",
+        "triangles": "134",
+        "pixelRatio": "1",
+        "geometries": "4",
+        "textures": "1"
+      },
+      "overflow": false
+    },
+    {
+      "iteration": 35,
+      "elapsed_seconds": 369,
+      "mode": "Journey",
+      "version": "dc01ebc0-dcb2-4646-9f02-c63cbf4df7c6",
+      "analysis": "8e63210f-2591-4551-9b07-b7166b2f5f08",
+      "heap": {
+        "usedSize": 13101732,
+        "totalSize": 14204928,
+        "embedderHeapUsedSize": 3063984,
+        "backingStorageSize": 1538785
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 1233,
+        "jsEventListeners": 452
+      },
+      "time_origin": 1797107732040,
+      "canvas_count": 1,
+      "resources": {
+        "testid": "observatory-canvas",
+        "drawCalls": "5",
+        "cpuRenderMs": "27.69999998807907",
+        "drawnNodes": "3",
+        "frustumNodes": "3",
+        "triangles": "290",
+        "pixelRatio": "1",
+        "geometries": "6",
+        "textures": "1"
+      },
+      "overflow": false
+    },
+    {
+      "iteration": 36,
+      "elapsed_seconds": 380,
+      "mode": "Architecture",
+      "version": "eefeb43d-96a1-48e6-b4ed-47d742c71dd2",
+      "analysis": "80c50299-b3a8-49f6-91d9-ea29d53e0031",
+      "heap": {
+        "usedSize": 13229952,
+        "totalSize": 13942784,
+        "embedderHeapUsedSize": 3297024,
+        "backingStorageSize": 1549079
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 1199,
+        "jsEventListeners": 491
+      },
+      "time_origin": 1797107732040,
+      "canvas_count": 1,
+      "resources": {
+        "testid": "observatory-canvas",
+        "drawCalls": "12",
+        "cpuRenderMs": "0.4000000059604645",
+        "drawnNodes": "5",
+        "frustumNodes": "5",
+        "triangles": "986",
+        "pixelRatio": "1",
+        "geometries": "11",
+        "textures": "1"
+      },
+      "overflow": false
+    },
+    {
+      "iteration": 37,
+      "elapsed_seconds": 390,
+      "mode": "Product",
+      "version": "eefeb43d-96a1-48e6-b4ed-47d742c71dd2",
+      "analysis": "80c50299-b3a8-49f6-91d9-ea29d53e0031",
+      "heap": {
+        "usedSize": 13550460,
+        "totalSize": 14467072,
+        "embedderHeapUsedSize": 3218552,
+        "backingStorageSize": 1538673
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 1242,
+        "jsEventListeners": 511
+      },
+      "time_origin": 1797107732040,
+      "canvas_count": 1,
+      "resources": {
+        "testid": "observatory-canvas",
+        "drawCalls": "4",
+        "cpuRenderMs": "0.19999998807907104",
+        "drawnNodes": "1",
+        "frustumNodes": "1",
+        "triangles": "134",
+        "pixelRatio": "1",
+        "geometries": "4",
+        "textures": "1"
+      },
+      "overflow": false
+    },
+    {
+      "iteration": 38,
+      "elapsed_seconds": 401,
+      "mode": "Journey",
+      "version": "eefeb43d-96a1-48e6-b4ed-47d742c71dd2",
+      "analysis": "80c50299-b3a8-49f6-91d9-ea29d53e0031",
+      "heap": {
+        "usedSize": 12771348,
+        "totalSize": 13942784,
+        "embedderHeapUsedSize": 3051592,
+        "backingStorageSize": 1538280
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 1217,
+        "jsEventListeners": 452
+      },
+      "time_origin": 1797107732040,
+      "canvas_count": 1,
+      "resources": {
+        "testid": "observatory-canvas",
+        "drawCalls": "5",
+        "cpuRenderMs": "25.400000005960464",
+        "drawnNodes": "3",
+        "frustumNodes": "3",
+        "triangles": "290",
+        "pixelRatio": "1",
+        "geometries": "6",
+        "textures": "1"
+      },
+      "overflow": false
+    },
+    {
+      "iteration": 39,
+      "elapsed_seconds": 411,
+      "mode": "Architecture",
+      "version": "eefeb43d-96a1-48e6-b4ed-47d742c71dd2",
+      "analysis": "80c50299-b3a8-49f6-91d9-ea29d53e0031",
+      "heap": {
+        "usedSize": 12895168,
+        "totalSize": 14204928,
+        "embedderHeapUsedSize": 3288392,
+        "backingStorageSize": 1548529
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 1204,
+        "jsEventListeners": 463
+      },
+      "time_origin": 1797107732040,
+      "canvas_count": 1,
+      "resources": {
+        "testid": "observatory-canvas",
+        "drawCalls": "12",
+        "cpuRenderMs": "0.29999998211860657",
+        "drawnNodes": "5",
+        "frustumNodes": "5",
+        "triangles": "986",
+        "pixelRatio": "1",
+        "geometries": "11",
+        "textures": "1"
+      },
+      "overflow": false
+    },
+    {
+      "iteration": 40,
+      "elapsed_seconds": 422,
+      "mode": "Product",
+      "version": "eefeb43d-96a1-48e6-b4ed-47d742c71dd2",
+      "analysis": "80c50299-b3a8-49f6-91d9-ea29d53e0031",
+      "heap": {
+        "usedSize": 12830856,
+        "totalSize": 13942784,
+        "embedderHeapUsedSize": 3297416,
+        "backingStorageSize": 1541252
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 1240,
+        "jsEventListeners": 473
+      },
+      "time_origin": 1797107732040,
+      "canvas_count": 1,
+      "resources": {
+        "testid": "observatory-canvas",
+        "drawCalls": "4",
+        "cpuRenderMs": "0.19999998807907104",
+        "drawnNodes": "1",
+        "frustumNodes": "1",
+        "triangles": "134",
+        "pixelRatio": "1",
+        "geometries": "4",
+        "textures": "1"
+      },
+      "overflow": false
+    },
+    {
+      "iteration": 41,
+      "elapsed_seconds": 432,
+      "mode": "Journey",
+      "version": "eefeb43d-96a1-48e6-b4ed-47d742c71dd2",
+      "analysis": "80c50299-b3a8-49f6-91d9-ea29d53e0031",
+      "heap": {
+        "usedSize": 12801000,
+        "totalSize": 14204928,
+        "embedderHeapUsedSize": 3070816,
+        "backingStorageSize": 1538587
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 1217,
+        "jsEventListeners": 452
+      },
+      "time_origin": 1797107732040,
+      "canvas_count": 1,
+      "resources": {
+        "testid": "observatory-canvas",
+        "drawCalls": "5",
+        "cpuRenderMs": "30.69999998807907",
+        "drawnNodes": "3",
+        "frustumNodes": "3",
+        "triangles": "290",
+        "pixelRatio": "1",
+        "geometries": "6",
+        "textures": "1"
+      },
+      "overflow": false
+    },
+    {
+      "iteration": 42,
+      "elapsed_seconds": 443,
+      "mode": "Architecture",
+      "version": "eefeb43d-96a1-48e6-b4ed-47d742c71dd2",
+      "analysis": "80c50299-b3a8-49f6-91d9-ea29d53e0031",
+      "heap": {
+        "usedSize": 12932220,
+        "totalSize": 14204928,
+        "embedderHeapUsedSize": 3199944,
+        "backingStorageSize": 1548851
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 1204,
+        "jsEventListeners": 491
+      },
+      "time_origin": 1797107732040,
+      "canvas_count": 1,
+      "resources": {
+        "testid": "observatory-canvas",
+        "drawCalls": "12",
+        "cpuRenderMs": "0.5999999940395355",
+        "drawnNodes": "5",
+        "frustumNodes": "5",
+        "triangles": "986",
+        "pixelRatio": "1",
+        "geometries": "11",
+        "textures": "1"
+      },
+      "overflow": false
+    },
+    {
+      "iteration": 43,
+      "elapsed_seconds": 453,
+      "mode": "Product",
+      "version": "eefeb43d-96a1-48e6-b4ed-47d742c71dd2",
+      "analysis": "80c50299-b3a8-49f6-91d9-ea29d53e0031",
+      "heap": {
+        "usedSize": 12977044,
+        "totalSize": 13942784,
+        "embedderHeapUsedSize": 3284808,
+        "backingStorageSize": 1538460
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 1243,
+        "jsEventListeners": 511
+      },
+      "time_origin": 1797107732040,
+      "canvas_count": 1,
+      "resources": {
+        "testid": "observatory-canvas",
+        "drawCalls": "4",
+        "cpuRenderMs": "0.29999998211860657",
+        "drawnNodes": "1",
+        "frustumNodes": "1",
+        "triangles": "134",
+        "pixelRatio": "1",
+        "geometries": "4",
+        "textures": "1"
+      },
+      "overflow": false
+    },
+    {
+      "iteration": 44,
+      "elapsed_seconds": 463,
+      "mode": "Journey",
+      "version": "eefeb43d-96a1-48e6-b4ed-47d742c71dd2",
+      "analysis": "80c50299-b3a8-49f6-91d9-ea29d53e0031",
+      "heap": {
+        "usedSize": 12829700,
+        "totalSize": 13942784,
+        "embedderHeapUsedSize": 2998280,
+        "backingStorageSize": 1538536
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 1217,
+        "jsEventListeners": 452
+      },
+      "time_origin": 1797107732040,
+      "canvas_count": 1,
+      "resources": {
+        "testid": "observatory-canvas",
+        "drawCalls": "5",
+        "cpuRenderMs": "24.200000017881393",
+        "drawnNodes": "3",
+        "frustumNodes": "3",
+        "triangles": "290",
+        "pixelRatio": "1",
+        "geometries": "6",
+        "textures": "1"
+      },
+      "overflow": false
+    },
+    {
+      "iteration": 45,
+      "elapsed_seconds": 474,
+      "mode": "Architecture",
+      "version": "dc01ebc0-dcb2-4646-9f02-c63cbf4df7c6",
+      "analysis": "8e63210f-2591-4551-9b07-b7166b2f5f08",
+      "heap": {
+        "usedSize": 12999704,
+        "totalSize": 14204928,
+        "embedderHeapUsedSize": 3223320,
+        "backingStorageSize": 1548903
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 1199,
+        "jsEventListeners": 491
+      },
+      "time_origin": 1797107732040,
+      "canvas_count": 1,
+      "resources": {
+        "testid": "observatory-canvas",
+        "drawCalls": "12",
+        "cpuRenderMs": "0.30000001192092896",
+        "drawnNodes": "5",
+        "frustumNodes": "5",
+        "triangles": "986",
+        "pixelRatio": "1",
+        "geometries": "11",
+        "textures": "1"
+      },
+      "overflow": false
+    },
+    {
+      "iteration": 46,
+      "elapsed_seconds": 484,
+      "mode": "Product",
+      "version": "dc01ebc0-dcb2-4646-9f02-c63cbf4df7c6",
+      "analysis": "8e63210f-2591-4551-9b07-b7166b2f5f08",
+      "heap": {
+        "usedSize": 13030940,
+        "totalSize": 13942784,
+        "embedderHeapUsedSize": 3226736,
+        "backingStorageSize": 1538460
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 1244,
+        "jsEventListeners": 513
+      },
+      "time_origin": 1797107732040,
+      "canvas_count": 1,
+      "resources": {
+        "testid": "observatory-canvas",
+        "drawCalls": "4",
+        "cpuRenderMs": "0.19999998807907104",
+        "drawnNodes": "1",
+        "frustumNodes": "1",
+        "triangles": "134",
+        "pixelRatio": "1",
+        "geometries": "4",
+        "textures": "1"
+      },
+      "overflow": false
+    },
+    {
+      "iteration": 47,
+      "elapsed_seconds": 495,
+      "mode": "Journey",
+      "version": "dc01ebc0-dcb2-4646-9f02-c63cbf4df7c6",
+      "analysis": "8e63210f-2591-4551-9b07-b7166b2f5f08",
+      "heap": {
+        "usedSize": 12892816,
+        "totalSize": 13942784,
+        "embedderHeapUsedSize": 3088248,
+        "backingStorageSize": 1538586
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 1233,
+        "jsEventListeners": 474
+      },
+      "time_origin": 1797107732040,
+      "canvas_count": 1,
+      "resources": {
+        "testid": "observatory-canvas",
+        "drawCalls": "5",
+        "cpuRenderMs": "0.5",
+        "drawnNodes": "3",
+        "frustumNodes": "3",
+        "triangles": "290",
+        "pixelRatio": "1",
+        "geometries": "6",
+        "textures": "1"
+      },
+      "overflow": false
+    },
+    {
+      "iteration": 48,
+      "elapsed_seconds": 506,
+      "mode": "Architecture",
+      "version": "dc01ebc0-dcb2-4646-9f02-c63cbf4df7c6",
+      "analysis": "8e63210f-2591-4551-9b07-b7166b2f5f08",
+      "heap": {
+        "usedSize": 13012320,
+        "totalSize": 14204928,
+        "embedderHeapUsedSize": 3277064,
+        "backingStorageSize": 1548821
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 1204,
+        "jsEventListeners": 463
+      },
+      "time_origin": 1797107732040,
+      "canvas_count": 1,
+      "resources": {
+        "testid": "observatory-canvas",
+        "drawCalls": "12",
+        "cpuRenderMs": "0.29999998211860657",
+        "drawnNodes": "5",
+        "frustumNodes": "5",
+        "triangles": "986",
+        "pixelRatio": "1",
+        "geometries": "11",
+        "textures": "1"
+      },
+      "overflow": false
+    },
+    {
+      "iteration": 49,
+      "elapsed_seconds": 516,
+      "mode": "Product",
+      "version": "dc01ebc0-dcb2-4646-9f02-c63cbf4df7c6",
+      "analysis": "8e63210f-2591-4551-9b07-b7166b2f5f08",
+      "heap": {
+        "usedSize": 12816328,
+        "totalSize": 13942784,
+        "embedderHeapUsedSize": 3092816,
+        "backingStorageSize": 1538301
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 933,
+        "jsEventListeners": 484
+      },
+      "time_origin": 1797107732040,
+      "canvas_count": 1,
+      "resources": {
+        "testid": "observatory-canvas",
+        "drawCalls": "3",
+        "cpuRenderMs": "0.20000001788139343",
+        "drawnNodes": "1",
+        "frustumNodes": "1",
+        "triangles": "134",
+        "pixelRatio": "1",
+        "geometries": "4",
+        "textures": "1"
+      },
+      "overflow": false
+    },
+    {
+      "iteration": 50,
+      "elapsed_seconds": 526,
+      "mode": "Journey",
+      "version": "dc01ebc0-dcb2-4646-9f02-c63cbf4df7c6",
+      "analysis": "8e63210f-2591-4551-9b07-b7166b2f5f08",
+      "heap": {
+        "usedSize": 12879060,
+        "totalSize": 13942784,
+        "embedderHeapUsedSize": 3121080,
+        "backingStorageSize": 1538566
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 1230,
+        "jsEventListeners": 452
+      },
+      "time_origin": 1797107732040,
+      "canvas_count": 1,
+      "resources": {
+        "testid": "observatory-canvas",
+        "drawCalls": "5",
+        "cpuRenderMs": "0.09999999403953552",
+        "drawnNodes": "3",
+        "frustumNodes": "3",
+        "triangles": "290",
+        "pixelRatio": "1",
+        "geometries": "6",
+        "textures": "1"
+      },
+      "overflow": false
+    },
+    {
+      "iteration": 51,
+      "elapsed_seconds": 537,
+      "mode": "Architecture",
+      "version": "dc01ebc0-dcb2-4646-9f02-c63cbf4df7c6",
+      "analysis": "8e63210f-2591-4551-9b07-b7166b2f5f08",
+      "heap": {
+        "usedSize": 12902976,
+        "totalSize": 13942784,
+        "embedderHeapUsedSize": 3313928,
+        "backingStorageSize": 1548887
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 1204,
+        "jsEventListeners": 491
+      },
+      "time_origin": 1797107732040,
+      "canvas_count": 1,
+      "resources": {
+        "testid": "observatory-canvas",
+        "drawCalls": "12",
+        "cpuRenderMs": "0.3999999761581421",
+        "drawnNodes": "5",
+        "frustumNodes": "5",
+        "triangles": "986",
+        "pixelRatio": "1",
+        "geometries": "11",
+        "textures": "1"
+      },
+      "overflow": false
+    },
+    {
+      "iteration": 52,
+      "elapsed_seconds": 547,
+      "mode": "Product",
+      "version": "dc01ebc0-dcb2-4646-9f02-c63cbf4df7c6",
+      "analysis": "8e63210f-2591-4551-9b07-b7166b2f5f08",
+      "heap": {
+        "usedSize": 12964784,
+        "totalSize": 13942784,
+        "embedderHeapUsedSize": 3358576,
+        "backingStorageSize": 1538460
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 1245,
+        "jsEventListeners": 513
+      },
+      "time_origin": 1797107732040,
+      "canvas_count": 1,
+      "resources": {
+        "testid": "observatory-canvas",
+        "drawCalls": "4",
+        "cpuRenderMs": "0.19999998807907104",
+        "drawnNodes": "1",
+        "frustumNodes": "1",
+        "triangles": "134",
+        "pixelRatio": "1",
+        "geometries": "4",
+        "textures": "1"
+      },
+      "overflow": false
+    },
+    {
+      "iteration": 53,
+      "elapsed_seconds": 558,
+      "mode": "Journey",
+      "version": "dc01ebc0-dcb2-4646-9f02-c63cbf4df7c6",
+      "analysis": "8e63210f-2591-4551-9b07-b7166b2f5f08",
+      "heap": {
+        "usedSize": 12826388,
+        "totalSize": 13942784,
+        "embedderHeapUsedSize": 3084920,
+        "backingStorageSize": 1538572
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 1233,
+        "jsEventListeners": 452
+      },
+      "time_origin": 1797107732040,
+      "canvas_count": 1,
+      "resources": {
+        "testid": "observatory-canvas",
+        "drawCalls": "5",
+        "cpuRenderMs": "26.30000001192093",
+        "drawnNodes": "3",
+        "frustumNodes": "3",
+        "triangles": "290",
+        "pixelRatio": "1",
+        "geometries": "6",
+        "textures": "1"
+      },
+      "overflow": false
+    },
+    {
+      "iteration": 54,
+      "elapsed_seconds": 568,
+      "mode": "Architecture",
+      "version": "eefeb43d-96a1-48e6-b4ed-47d742c71dd2",
+      "analysis": "80c50299-b3a8-49f6-91d9-ea29d53e0031",
+      "heap": {
+        "usedSize": 12918624,
+        "totalSize": 13942784,
+        "embedderHeapUsedSize": 3276280,
+        "backingStorageSize": 1548866
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 1199,
+        "jsEventListeners": 491
+      },
+      "time_origin": 1797107732040,
+      "canvas_count": 1,
+      "resources": {
+        "testid": "observatory-canvas",
+        "drawCalls": "12",
+        "cpuRenderMs": "0.3999999761581421",
+        "drawnNodes": "5",
+        "frustumNodes": "5",
+        "triangles": "986",
+        "pixelRatio": "1",
+        "geometries": "11",
+        "textures": "1"
+      },
+      "overflow": false
+    },
+    {
+      "iteration": 55,
+      "elapsed_seconds": 579,
+      "mode": "Product",
+      "version": "eefeb43d-96a1-48e6-b4ed-47d742c71dd2",
+      "analysis": "80c50299-b3a8-49f6-91d9-ea29d53e0031",
+      "heap": {
+        "usedSize": 12980824,
+        "totalSize": 13942784,
+        "embedderHeapUsedSize": 3314232,
+        "backingStorageSize": 1538460
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 1242,
+        "jsEventListeners": 511
+      },
+      "time_origin": 1797107732040,
+      "canvas_count": 1,
+      "resources": {
+        "testid": "observatory-canvas",
+        "drawCalls": "4",
+        "cpuRenderMs": "0.20000001788139343",
+        "drawnNodes": "1",
+        "frustumNodes": "1",
+        "triangles": "134",
+        "pixelRatio": "1",
+        "geometries": "4",
+        "textures": "1"
+      },
+      "overflow": false
+    },
+    {
+      "iteration": 56,
+      "elapsed_seconds": 589,
+      "mode": "Journey",
+      "version": "eefeb43d-96a1-48e6-b4ed-47d742c71dd2",
+      "analysis": "80c50299-b3a8-49f6-91d9-ea29d53e0031",
+      "heap": {
+        "usedSize": 12846364,
+        "totalSize": 13942784,
+        "embedderHeapUsedSize": 3096864,
+        "backingStorageSize": 1538536
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 1217,
+        "jsEventListeners": 452
+      },
+      "time_origin": 1797107732040,
+      "canvas_count": 1,
+      "resources": {
+        "testid": "observatory-canvas",
+        "drawCalls": "5",
+        "cpuRenderMs": "24.599999994039536",
+        "drawnNodes": "3",
+        "frustumNodes": "3",
+        "triangles": "290",
+        "pixelRatio": "1",
+        "geometries": "6",
+        "textures": "1"
+      },
+      "overflow": false
+    },
+    {
+      "iteration": 57,
+      "elapsed_seconds": 600,
+      "mode": "Architecture",
+      "version": "eefeb43d-96a1-48e6-b4ed-47d742c71dd2",
+      "analysis": "80c50299-b3a8-49f6-91d9-ea29d53e0031",
+      "heap": {
+        "usedSize": 12971460,
+        "totalSize": 13942784,
+        "embedderHeapUsedSize": 3311896,
+        "backingStorageSize": 1548785
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 1204,
+        "jsEventListeners": 463
+      },
+      "time_origin": 1797107732040,
+      "canvas_count": 1,
+      "resources": {
+        "testid": "observatory-canvas",
+        "drawCalls": "12",
+        "cpuRenderMs": "0.4000000059604645",
+        "drawnNodes": "5",
+        "frustumNodes": "5",
+        "triangles": "986",
+        "pixelRatio": "1",
+        "geometries": "11",
+        "textures": "1"
+      },
+      "overflow": false
+    },
+    {
+      "iteration": 58,
+      "elapsed_seconds": 610,
+      "mode": "Product",
+      "version": "eefeb43d-96a1-48e6-b4ed-47d742c71dd2",
+      "analysis": "80c50299-b3a8-49f6-91d9-ea29d53e0031",
+      "heap": {
+        "usedSize": 13072264,
+        "totalSize": 14204928,
+        "embedderHeapUsedSize": 3274296,
+        "backingStorageSize": 1538460
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 1243,
+        "jsEventListeners": 511
+      },
+      "time_origin": 1797107732040,
+      "canvas_count": 1,
+      "resources": {
+        "testid": "observatory-canvas",
+        "drawCalls": "4",
+        "cpuRenderMs": "0.19999998807907104",
+        "drawnNodes": "1",
+        "frustumNodes": "1",
+        "triangles": "134",
+        "pixelRatio": "1",
+        "geometries": "4",
+        "textures": "1"
+      },
+      "overflow": false
+    },
+    {
+      "iteration": 59,
+      "elapsed_seconds": 621,
+      "mode": "Journey",
+      "version": "eefeb43d-96a1-48e6-b4ed-47d742c71dd2",
+      "analysis": "80c50299-b3a8-49f6-91d9-ea29d53e0031",
+      "heap": {
+        "usedSize": 12930632,
+        "totalSize": 13942784,
+        "embedderHeapUsedSize": 3115504,
+        "backingStorageSize": 1538530
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 1217,
+        "jsEventListeners": 452
+      },
+      "time_origin": 1797107732040,
+      "canvas_count": 1,
+      "resources": {
+        "testid": "observatory-canvas",
+        "drawCalls": "5",
+        "cpuRenderMs": "25.600000023841858",
+        "drawnNodes": "3",
+        "frustumNodes": "3",
+        "triangles": "290",
+        "pixelRatio": "1",
+        "geometries": "6",
+        "textures": "1"
+      },
+      "overflow": false
+    },
+    {
+      "iteration": 60,
+      "elapsed_seconds": 631,
+      "mode": "Architecture",
+      "version": "eefeb43d-96a1-48e6-b4ed-47d742c71dd2",
+      "analysis": "80c50299-b3a8-49f6-91d9-ea29d53e0031",
+      "heap": {
+        "usedSize": 13015132,
+        "totalSize": 13680640,
+        "embedderHeapUsedSize": 3320688,
+        "backingStorageSize": 1548804
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 1201,
+        "jsEventListeners": 463
+      },
+      "time_origin": 1797107732040,
+      "canvas_count": 1,
+      "resources": {
+        "testid": "observatory-canvas",
+        "drawCalls": "12",
+        "cpuRenderMs": "0.800000011920929",
+        "drawnNodes": "5",
+        "frustumNodes": "5",
+        "triangles": "986",
+        "pixelRatio": "1",
+        "geometries": "11",
+        "textures": "1"
+      },
+      "overflow": false
+    },
+    {
+      "iteration": 61,
+      "elapsed_seconds": 642,
+      "mode": "Product",
+      "version": "eefeb43d-96a1-48e6-b4ed-47d742c71dd2",
+      "analysis": "80c50299-b3a8-49f6-91d9-ea29d53e0031",
+      "heap": {
+        "usedSize": 13081556,
+        "totalSize": 13942784,
+        "embedderHeapUsedSize": 3329880,
+        "backingStorageSize": 1538482
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 1243,
+        "jsEventListeners": 511
+      },
+      "time_origin": 1797107732040,
+      "canvas_count": 1,
+      "resources": {
+        "testid": "observatory-canvas",
+        "drawCalls": "4",
+        "cpuRenderMs": "0.29999998211860657",
+        "drawnNodes": "1",
+        "frustumNodes": "1",
+        "triangles": "134",
+        "pixelRatio": "1",
+        "geometries": "4",
+        "textures": "1"
+      },
+      "overflow": false
+    },
+    {
+      "iteration": 62,
+      "elapsed_seconds": 652,
+      "mode": "Journey",
+      "version": "eefeb43d-96a1-48e6-b4ed-47d742c71dd2",
+      "analysis": "80c50299-b3a8-49f6-91d9-ea29d53e0031",
+      "heap": {
+        "usedSize": 12941312,
+        "totalSize": 13942784,
+        "embedderHeapUsedSize": 3092424,
+        "backingStorageSize": 1538558
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 1217,
+        "jsEventListeners": 452
+      },
+      "time_origin": 1797107732040,
+      "canvas_count": 1,
+      "resources": {
+        "testid": "observatory-canvas",
+        "drawCalls": "5",
+        "cpuRenderMs": "26.19999998807907",
+        "drawnNodes": "3",
+        "frustumNodes": "3",
+        "triangles": "290",
+        "pixelRatio": "1",
+        "geometries": "6",
+        "textures": "1"
+      },
+      "overflow": false
+    },
+    {
+      "iteration": 63,
+      "elapsed_seconds": 663,
+      "mode": "Architecture",
+      "version": "dc01ebc0-dcb2-4646-9f02-c63cbf4df7c6",
+      "analysis": "8e63210f-2591-4551-9b07-b7166b2f5f08",
+      "heap": {
+        "usedSize": 13071140,
+        "totalSize": 14204928,
+        "embedderHeapUsedSize": 3286960,
+        "backingStorageSize": 1548924
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 1199,
+        "jsEventListeners": 491
+      },
+      "time_origin": 1797107732040,
+      "canvas_count": 1,
+      "resources": {
+        "testid": "observatory-canvas",
+        "drawCalls": "12",
+        "cpuRenderMs": "0.4000000059604645",
+        "drawnNodes": "5",
+        "frustumNodes": "5",
+        "triangles": "986",
+        "pixelRatio": "1",
+        "geometries": "11",
+        "textures": "1"
+      },
+      "overflow": false
+    },
+    {
+      "iteration": 64,
+      "elapsed_seconds": 673,
+      "mode": "Product",
+      "version": "dc01ebc0-dcb2-4646-9f02-c63cbf4df7c6",
+      "analysis": "8e63210f-2591-4551-9b07-b7166b2f5f08",
+      "heap": {
+        "usedSize": 13128416,
+        "totalSize": 13942784,
+        "embedderHeapUsedSize": 3349176,
+        "backingStorageSize": 1538482
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 1244,
+        "jsEventListeners": 513
+      },
+      "time_origin": 1797107732040,
+      "canvas_count": 1,
+      "resources": {
+        "testid": "observatory-canvas",
+        "drawCalls": "4",
+        "cpuRenderMs": "0.20000001788139343",
+        "drawnNodes": "1",
+        "frustumNodes": "1",
+        "triangles": "134",
+        "pixelRatio": "1",
+        "geometries": "4",
+        "textures": "1"
+      },
+      "overflow": false
+    },
+    {
+      "iteration": 65,
+      "elapsed_seconds": 684,
+      "mode": "Journey",
+      "version": "dc01ebc0-dcb2-4646-9f02-c63cbf4df7c6",
+      "analysis": "8e63210f-2591-4551-9b07-b7166b2f5f08",
+      "heap": {
+        "usedSize": 12990960,
+        "totalSize": 14204928,
+        "embedderHeapUsedSize": 3112856,
+        "backingStorageSize": 1538594
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 1233,
+        "jsEventListeners": 452
+      },
+      "time_origin": 1797107732040,
+      "canvas_count": 1,
+      "resources": {
+        "testid": "observatory-canvas",
+        "drawCalls": "5",
+        "cpuRenderMs": "29.400000005960464",
+        "drawnNodes": "3",
+        "frustumNodes": "3",
+        "triangles": "290",
+        "pixelRatio": "1",
+        "geometries": "6",
+        "textures": "1"
+      },
+      "overflow": false
+    },
+    {
+      "iteration": 66,
+      "elapsed_seconds": 694,
+      "mode": "Architecture",
+      "version": "dc01ebc0-dcb2-4646-9f02-c63cbf4df7c6",
+      "analysis": "8e63210f-2591-4551-9b07-b7166b2f5f08",
+      "heap": {
+        "usedSize": 13063872,
+        "totalSize": 14204928,
+        "embedderHeapUsedSize": 3373016,
+        "backingStorageSize": 1548843
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 1204,
+        "jsEventListeners": 463
+      },
+      "time_origin": 1797107732040,
+      "canvas_count": 1,
+      "resources": {
+        "testid": "observatory-canvas",
+        "drawCalls": "12",
+        "cpuRenderMs": "0.5",
+        "drawnNodes": "5",
+        "frustumNodes": "5",
+        "triangles": "986",
+        "pixelRatio": "1",
+        "geometries": "11",
+        "textures": "1"
+      },
+      "overflow": false
+    },
+    {
+      "iteration": 67,
+      "elapsed_seconds": 705,
+      "mode": "Product",
+      "version": "dc01ebc0-dcb2-4646-9f02-c63cbf4df7c6",
+      "analysis": "8e63210f-2591-4551-9b07-b7166b2f5f08",
+      "heap": {
+        "usedSize": 13130684,
+        "totalSize": 13942784,
+        "embedderHeapUsedSize": 3477528,
+        "backingStorageSize": 1538482
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 1245,
+        "jsEventListeners": 513
+      },
+      "time_origin": 1797107732040,
+      "canvas_count": 1,
+      "resources": {
+        "testid": "observatory-canvas",
+        "drawCalls": "4",
+        "cpuRenderMs": "0.19999998807907104",
+        "drawnNodes": "1",
+        "frustumNodes": "1",
+        "triangles": "134",
+        "pixelRatio": "1",
+        "geometries": "4",
+        "textures": "1"
+      },
+      "overflow": false
+    },
+    {
+      "iteration": 68,
+      "elapsed_seconds": 715,
+      "mode": "Journey",
+      "version": "dc01ebc0-dcb2-4646-9f02-c63cbf4df7c6",
+      "analysis": "8e63210f-2591-4551-9b07-b7166b2f5f08",
+      "heap": {
+        "usedSize": 12993044,
+        "totalSize": 13942784,
+        "embedderHeapUsedSize": 3120096,
+        "backingStorageSize": 1538594
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 1233,
+        "jsEventListeners": 452
+      },
+      "time_origin": 1797107732040,
+      "canvas_count": 1,
+      "resources": {
+        "testid": "observatory-canvas",
+        "drawCalls": "5",
+        "cpuRenderMs": "25.599999994039536",
+        "drawnNodes": "3",
+        "frustumNodes": "3",
+        "triangles": "290",
+        "pixelRatio": "1",
+        "geometries": "6",
+        "textures": "1"
+      },
+      "overflow": false
+    },
+    {
+      "iteration": 69,
+      "elapsed_seconds": 726,
+      "mode": "Architecture",
+      "version": "dc01ebc0-dcb2-4646-9f02-c63cbf4df7c6",
+      "analysis": "8e63210f-2591-4551-9b07-b7166b2f5f08",
+      "heap": {
+        "usedSize": 13037464,
+        "totalSize": 14204928,
+        "embedderHeapUsedSize": 3417624,
+        "backingStorageSize": 1548894
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 1204,
+        "jsEventListeners": 491
+      },
+      "time_origin": 1797107732040,
+      "canvas_count": 1,
+      "resources": {
+        "testid": "observatory-canvas",
+        "drawCalls": "12",
+        "cpuRenderMs": "0.5",
+        "drawnNodes": "5",
+        "frustumNodes": "5",
+        "triangles": "986",
+        "pixelRatio": "1",
+        "geometries": "11",
+        "textures": "1"
+      },
+      "overflow": false
+    },
+    {
+      "iteration": 70,
+      "elapsed_seconds": 736,
+      "mode": "Product",
+      "version": "dc01ebc0-dcb2-4646-9f02-c63cbf4df7c6",
+      "analysis": "8e63210f-2591-4551-9b07-b7166b2f5f08",
+      "heap": {
+        "usedSize": 12976716,
+        "totalSize": 13942784,
+        "embedderHeapUsedSize": 3504264,
+        "backingStorageSize": 1541404
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 1242,
+        "jsEventListeners": 474
+      },
+      "time_origin": 1797107732040,
+      "canvas_count": 1,
+      "resources": {
+        "testid": "observatory-canvas",
+        "drawCalls": "4",
+        "cpuRenderMs": "0.30000001192092896",
+        "drawnNodes": "1",
+        "frustumNodes": "1",
+        "triangles": "134",
+        "pixelRatio": "1",
+        "geometries": "4",
+        "textures": "1"
+      },
+      "overflow": false
+    },
+    {
+      "iteration": 71,
+      "elapsed_seconds": 747,
+      "mode": "Journey",
+      "version": "dc01ebc0-dcb2-4646-9f02-c63cbf4df7c6",
+      "analysis": "8e63210f-2591-4551-9b07-b7166b2f5f08",
+      "heap": {
+        "usedSize": 13029468,
+        "totalSize": 14204928,
+        "embedderHeapUsedSize": 3238496,
+        "backingStorageSize": 1538594
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 1233,
+        "jsEventListeners": 452
+      },
+      "time_origin": 1797107732040,
+      "canvas_count": 1,
+      "resources": {
+        "testid": "observatory-canvas",
+        "drawCalls": "5",
+        "cpuRenderMs": "26.799999982118607",
+        "drawnNodes": "3",
+        "frustumNodes": "3",
+        "triangles": "290",
+        "pixelRatio": "1",
+        "geometries": "6",
+        "textures": "1"
+      },
+      "overflow": false
+    },
+    {
+      "iteration": 72,
+      "elapsed_seconds": 757,
+      "mode": "Architecture",
+      "version": "eefeb43d-96a1-48e6-b4ed-47d742c71dd2",
+      "analysis": "80c50299-b3a8-49f6-91d9-ea29d53e0031",
+      "heap": {
+        "usedSize": 13116780,
+        "totalSize": 14467072,
+        "embedderHeapUsedSize": 3415560,
+        "backingStorageSize": 1549047
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 1199,
+        "jsEventListeners": 489
+      },
+      "time_origin": 1797107732040,
+      "canvas_count": 1,
+      "resources": {
+        "testid": "observatory-canvas",
+        "drawCalls": "12",
+        "cpuRenderMs": "0.5",
+        "drawnNodes": "5",
+        "frustumNodes": "5",
+        "triangles": "986",
+        "pixelRatio": "1",
+        "geometries": "11",
+        "textures": "1"
+      },
+      "overflow": false
+    },
+    {
+      "iteration": 73,
+      "elapsed_seconds": 768,
+      "mode": "Product",
+      "version": "eefeb43d-96a1-48e6-b4ed-47d742c71dd2",
+      "analysis": "80c50299-b3a8-49f6-91d9-ea29d53e0031",
+      "heap": {
+        "usedSize": 13185844,
+        "totalSize": 13942784,
+        "embedderHeapUsedSize": 3435096,
+        "backingStorageSize": 1538671
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 1242,
+        "jsEventListeners": 511
+      },
+      "time_origin": 1797107732040,
+      "canvas_count": 1,
+      "resources": {
+        "testid": "observatory-canvas",
+        "drawCalls": "4",
+        "cpuRenderMs": "0.19999998807907104",
+        "drawnNodes": "1",
+        "frustumNodes": "1",
+        "triangles": "134",
+        "pixelRatio": "1",
+        "geometries": "4",
+        "textures": "1"
+      },
+      "overflow": false
+    },
+    {
+      "iteration": 74,
+      "elapsed_seconds": 778,
+      "mode": "Journey",
+      "version": "eefeb43d-96a1-48e6-b4ed-47d742c71dd2",
+      "analysis": "80c50299-b3a8-49f6-91d9-ea29d53e0031",
+      "heap": {
+        "usedSize": 13046400,
+        "totalSize": 14204928,
+        "embedderHeapUsedSize": 3157176,
+        "backingStorageSize": 1538747
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 1217,
+        "jsEventListeners": 452
+      },
+      "time_origin": 1797107732040,
+      "canvas_count": 1,
+      "resources": {
+        "testid": "observatory-canvas",
+        "drawCalls": "5",
+        "cpuRenderMs": "25.799999982118607",
+        "drawnNodes": "3",
+        "frustumNodes": "3",
+        "triangles": "290",
+        "pixelRatio": "1",
+        "geometries": "6",
+        "textures": "1"
+      },
+      "overflow": false
+    },
+    {
+      "iteration": 75,
+      "elapsed_seconds": 789,
+      "mode": "Architecture",
+      "version": "eefeb43d-96a1-48e6-b4ed-47d742c71dd2",
+      "analysis": "80c50299-b3a8-49f6-91d9-ea29d53e0031",
+      "heap": {
+        "usedSize": 13158112,
+        "totalSize": 14467072,
+        "embedderHeapUsedSize": 3412808,
+        "backingStorageSize": 1549047
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 1204,
+        "jsEventListeners": 491
+      },
+      "time_origin": 1797107732040,
+      "canvas_count": 1,
+      "resources": {
+        "testid": "observatory-canvas",
+        "drawCalls": "12",
+        "cpuRenderMs": "0.5",
+        "drawnNodes": "5",
+        "frustumNodes": "5",
+        "triangles": "986",
+        "pixelRatio": "1",
+        "geometries": "11",
+        "textures": "1"
+      },
+      "overflow": false
+    },
+    {
+      "iteration": 76,
+      "elapsed_seconds": 799,
+      "mode": "Product",
+      "version": "eefeb43d-96a1-48e6-b4ed-47d742c71dd2",
+      "analysis": "80c50299-b3a8-49f6-91d9-ea29d53e0031",
+      "heap": {
+        "usedSize": 13231836,
+        "totalSize": 14204928,
+        "embedderHeapUsedSize": 3453136,
+        "backingStorageSize": 1538671
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 1243,
+        "jsEventListeners": 511
+      },
+      "time_origin": 1797107732040,
+      "canvas_count": 1,
+      "resources": {
+        "testid": "observatory-canvas",
+        "drawCalls": "4",
+        "cpuRenderMs": "0.19999998807907104",
+        "drawnNodes": "1",
+        "frustumNodes": "1",
+        "triangles": "134",
+        "pixelRatio": "1",
+        "geometries": "4",
+        "textures": "1"
+      },
+      "overflow": false
+    },
+    {
+      "iteration": 77,
+      "elapsed_seconds": 809,
+      "mode": "Journey",
+      "version": "eefeb43d-96a1-48e6-b4ed-47d742c71dd2",
+      "analysis": "80c50299-b3a8-49f6-91d9-ea29d53e0031",
+      "heap": {
+        "usedSize": 13095104,
+        "totalSize": 14204928,
+        "embedderHeapUsedSize": 3236256,
+        "backingStorageSize": 1538747
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 1217,
+        "jsEventListeners": 452
+      },
+      "time_origin": 1797107732040,
+      "canvas_count": 1,
+      "resources": {
+        "testid": "observatory-canvas",
+        "drawCalls": "5",
+        "cpuRenderMs": "27.599999994039536",
+        "drawnNodes": "3",
+        "frustumNodes": "3",
+        "triangles": "290",
+        "pixelRatio": "1",
+        "geometries": "6",
+        "textures": "1"
+      },
+      "overflow": false
+    },
+    {
+      "iteration": 78,
+      "elapsed_seconds": 820,
+      "mode": "Architecture",
+      "version": "eefeb43d-96a1-48e6-b4ed-47d742c71dd2",
+      "analysis": "80c50299-b3a8-49f6-91d9-ea29d53e0031",
+      "heap": {
+        "usedSize": 13164716,
+        "totalSize": 14467072,
+        "embedderHeapUsedSize": 3575952,
+        "backingStorageSize": 1548996
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 1204,
+        "jsEventListeners": 463
+      },
+      "time_origin": 1797107732040,
+      "canvas_count": 1,
+      "resources": {
+        "testid": "observatory-canvas",
+        "drawCalls": "12",
+        "cpuRenderMs": "0.5",
+        "drawnNodes": "5",
+        "frustumNodes": "5",
+        "triangles": "986",
+        "pixelRatio": "1",
+        "geometries": "11",
+        "textures": "1"
+      },
+      "overflow": false
+    },
+    {
+      "iteration": 79,
+      "elapsed_seconds": 830,
+      "mode": "Product",
+      "version": "eefeb43d-96a1-48e6-b4ed-47d742c71dd2",
+      "analysis": "80c50299-b3a8-49f6-91d9-ea29d53e0031",
+      "heap": {
+        "usedSize": 13244360,
+        "totalSize": 14204928,
+        "embedderHeapUsedSize": 3456760,
+        "backingStorageSize": 1538671
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 1243,
+        "jsEventListeners": 511
+      },
+      "time_origin": 1797107732040,
+      "canvas_count": 1,
+      "resources": {
+        "testid": "observatory-canvas",
+        "drawCalls": "4",
+        "cpuRenderMs": "0.10000002384185791",
+        "drawnNodes": "1",
+        "frustumNodes": "1",
+        "triangles": "134",
+        "pixelRatio": "1",
+        "geometries": "4",
+        "textures": "1"
+      },
+      "overflow": false
+    },
+    {
+      "iteration": 80,
+      "elapsed_seconds": 841,
+      "mode": "Journey",
+      "version": "eefeb43d-96a1-48e6-b4ed-47d742c71dd2",
+      "analysis": "80c50299-b3a8-49f6-91d9-ea29d53e0031",
+      "heap": {
+        "usedSize": 12973212,
+        "totalSize": 14467072,
+        "embedderHeapUsedSize": 3089768,
+        "backingStorageSize": 1538741
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 1214,
+        "jsEventListeners": 452
+      },
+      "time_origin": 1797107732040,
+      "canvas_count": 1,
+      "resources": {
+        "testid": "observatory-canvas",
+        "drawCalls": "5",
+        "cpuRenderMs": "0.29999998211860657",
+        "drawnNodes": "3",
+        "frustumNodes": "3",
+        "triangles": "290",
+        "pixelRatio": "1",
+        "geometries": "6",
+        "textures": "1"
+      },
+      "overflow": false
+    },
+    {
+      "iteration": 81,
+      "elapsed_seconds": 852,
+      "mode": "Architecture",
+      "version": "dc01ebc0-dcb2-4646-9f02-c63cbf4df7c6",
+      "analysis": "8e63210f-2591-4551-9b07-b7166b2f5f08",
+      "heap": {
+        "usedSize": 13193172,
+        "totalSize": 14729216,
+        "embedderHeapUsedSize": 3467384,
+        "backingStorageSize": 1549098
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 1199,
+        "jsEventListeners": 490
+      },
+      "time_origin": 1797107732040,
+      "canvas_count": 1,
+      "resources": {
+        "testid": "observatory-canvas",
+        "drawCalls": "12",
+        "cpuRenderMs": "0.5",
+        "drawnNodes": "5",
+        "frustumNodes": "5",
+        "triangles": "986",
+        "pixelRatio": "1",
+        "geometries": "11",
+        "textures": "1"
+      },
+      "overflow": false
+    },
+    {
+      "iteration": 82,
+      "elapsed_seconds": 862,
+      "mode": "Product",
+      "version": "dc01ebc0-dcb2-4646-9f02-c63cbf4df7c6",
+      "analysis": "8e63210f-2591-4551-9b07-b7166b2f5f08",
+      "heap": {
+        "usedSize": 13261064,
+        "totalSize": 14467072,
+        "embedderHeapUsedSize": 3528680,
+        "backingStorageSize": 1538671
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 1244,
+        "jsEventListeners": 513
+      },
+      "time_origin": 1797107732040,
+      "canvas_count": 1,
+      "resources": {
+        "testid": "observatory-canvas",
+        "drawCalls": "4",
+        "cpuRenderMs": "0.20000001788139343",
+        "drawnNodes": "1",
+        "frustumNodes": "1",
+        "triangles": "134",
+        "pixelRatio": "1",
+        "geometries": "4",
+        "textures": "1"
+      },
+      "overflow": false
+    },
+    {
+      "iteration": 83,
+      "elapsed_seconds": 872,
+      "mode": "Journey",
+      "version": "dc01ebc0-dcb2-4646-9f02-c63cbf4df7c6",
+      "analysis": "8e63210f-2591-4551-9b07-b7166b2f5f08",
+      "heap": {
+        "usedSize": 13129896,
+        "totalSize": 14467072,
+        "embedderHeapUsedSize": 3341040,
+        "backingStorageSize": 1538783
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 1233,
+        "jsEventListeners": 452
+      },
+      "time_origin": 1797107732040,
+      "canvas_count": 1,
+      "resources": {
+        "testid": "observatory-canvas",
+        "drawCalls": "5",
+        "cpuRenderMs": "26.19999998807907",
+        "drawnNodes": "3",
+        "frustumNodes": "3",
+        "triangles": "290",
+        "pixelRatio": "1",
+        "geometries": "6",
+        "textures": "1"
+      },
+      "overflow": false
+    },
+    {
+      "iteration": 84,
+      "elapsed_seconds": 883,
+      "mode": "Architecture",
+      "version": "dc01ebc0-dcb2-4646-9f02-c63cbf4df7c6",
+      "analysis": "8e63210f-2591-4551-9b07-b7166b2f5f08",
+      "heap": {
+        "usedSize": 13203892,
+        "totalSize": 14729216,
+        "embedderHeapUsedSize": 3396240,
+        "backingStorageSize": 1549032
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 1204,
+        "jsEventListeners": 463
+      },
+      "time_origin": 1797107732040,
+      "canvas_count": 1,
+      "resources": {
+        "testid": "observatory-canvas",
+        "drawCalls": "12",
+        "cpuRenderMs": "0.4000000059604645",
+        "drawnNodes": "5",
+        "frustumNodes": "5",
+        "triangles": "986",
+        "pixelRatio": "1",
+        "geometries": "11",
+        "textures": "1"
+      },
+      "overflow": false
+    },
+    {
+      "iteration": 85,
+      "elapsed_seconds": 893,
+      "mode": "Product",
+      "version": "dc01ebc0-dcb2-4646-9f02-c63cbf4df7c6",
+      "analysis": "8e63210f-2591-4551-9b07-b7166b2f5f08",
+      "heap": {
+        "usedSize": 13272244,
+        "totalSize": 14204928,
+        "embedderHeapUsedSize": 3502816,
+        "backingStorageSize": 1538671
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 1245,
+        "jsEventListeners": 513
+      },
+      "time_origin": 1797107732040,
+      "canvas_count": 1,
+      "resources": {
+        "testid": "observatory-canvas",
+        "drawCalls": "4",
+        "cpuRenderMs": "0.19999998807907104",
+        "drawnNodes": "1",
+        "frustumNodes": "1",
+        "triangles": "134",
+        "pixelRatio": "1",
+        "geometries": "4",
+        "textures": "1"
+      },
+      "overflow": false
+    }
+  ],
+  "context_losses": 8,
+  "context_recoveries": 8,
+  "duration_seconds": 903,
+  "document_time_origins": [
+    1797107732040
+  ],
+  "cleanup": {
+    "canvas_count": 0
+  },
+  "status": "passed"
+}

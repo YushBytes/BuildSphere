@@ -1,0 +1,50 @@
+{
+  "runtime": "v24.18.1",
+  "records": [
+    {
+      "synthetic_input_nodes": 100,
+      "visible_nodes": 100,
+      "profile": "cinematic",
+      "runs": 40,
+      "p50_ms": 0.09550000000001546,
+      "p95_ms": 1.0316000000000258,
+      "p99_ms": 11.201200000000085
+    },
+    {
+      "synthetic_input_nodes": 500,
+      "visible_nodes": 200,
+      "profile": "cinematic",
+      "runs": 40,
+      "p50_ms": 0.2300999999999931,
+      "p95_ms": 0.4693999999999505,
+      "p99_ms": 0.5035000000000309
+    },
+    {
+      "synthetic_input_nodes": 1000,
+      "visible_nodes": 200,
+      "profile": "cinematic",
+      "runs": 40,
+      "p50_ms": 0.5095000000000027,
+      "p95_ms": 0.8258999999999332,
+      "p99_ms": 1.3564999999999827
+    },
+    {
+      "synthetic_input_nodes": 2500,
+      "visible_nodes": 200,
+      "profile": "cinematic",
+      "runs": 40,
+      "p50_ms": 0.7504999999999882,
+      "p95_ms": 1.3203999999999496,
+      "p99_ms": 1.4130999999999858
+    },
+    {
+      "synthetic_input_nodes": 10000,
+      "visible_nodes": 200,
+      "profile": "cinematic",
+      "runs": 40,
+      "p50_ms": 3.3805000000000973,
+      "p95_ms": 5.454299999999989,
+      "p99_ms": 7.257799999999975
+    }
+  ]
+}

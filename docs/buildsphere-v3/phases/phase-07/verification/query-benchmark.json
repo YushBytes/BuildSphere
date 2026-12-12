@@ -1,0 +1,97 @@
+[
+  {
+    "stored_nodes": 100,
+    "stored_edges": 99,
+    "retrieval_budget": 2000,
+    "visible_budget": 140,
+    "synthetic": true,
+    "per_node_reference": {
+      "median_ms": 23.213,
+      "p95_ms": 42.972,
+      "sql_queries": 100,
+      "retrieved_nodes": 100
+    },
+    "batched": {
+      "median_ms": 4.605,
+      "p95_ms": 7.252,
+      "sql_queries": 4,
+      "retrieved_nodes": 100
+    }
+  },
+  {
+    "stored_nodes": 500,
+    "stored_edges": 499,
+    "retrieval_budget": 2000,
+    "visible_budget": 140,
+    "synthetic": true,
+    "per_node_reference": {
+      "median_ms": 180.168,
+      "p95_ms": 190.1,
+      "sql_queries": 500,
+      "retrieved_nodes": 500
+    },
+    "batched": {
+      "median_ms": 25.841,
+      "p95_ms": 43.175,
+      "sql_queries": 6,
+      "retrieved_nodes": 500
+    }
+  },
+  {
+    "stored_nodes": 1000,
+    "stored_edges": 999,
+    "retrieval_budget": 2000,
+    "visible_budget": 140,
+    "synthetic": true,
+    "per_node_reference": {
+      "median_ms": 479.171,
+      "p95_ms": 524.686,
+      "sql_queries": 1000,
+      "retrieved_nodes": 1000
+    },
+    "batched": {
+      "median_ms": 35.675,
+      "p95_ms": 57.646,
+      "sql_queries": 8,
+      "retrieved_nodes": 1000
+    }
+  },
+  {
+    "stored_nodes": 2500,
+    "stored_edges": 2499,
+    "retrieval_budget": 2000,
+    "visible_budget": 140,
+    "synthetic": true,
+    "per_node_reference": {
+      "median_ms": 1951.297,
+      "p95_ms": 2315.172,
+      "sql_queries": 2000,
+      "retrieved_nodes": 2000
+    },
+    "batched": {
+      "median_ms": 99.876,
+      "p95_ms": 115.47,
+      "sql_queries": 13,
+      "retrieved_nodes": 2000
+    }
+  },
+  {
+    "stored_nodes": 10000,
+    "stored_edges": 9999,
+    "retrieval_budget": 2000,
+    "visible_budget": 140,
+    "synthetic": true,
+    "per_node_reference": {
+      "median_ms": 8739.253,
+      "p95_ms": 8918.156,
+      "sql_queries": 2000,
+      "retrieved_nodes": 2000
+    },
+    "batched": {
+      "median_ms": 313.518,
+      "p95_ms": 408.575,
+      "sql_queries": 13,
+      "retrieved_nodes": 2000
+    }
+  }
+]

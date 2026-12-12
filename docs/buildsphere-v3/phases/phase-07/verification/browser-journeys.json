@@ -1,0 +1,358 @@
+{
+  "started": "2026-12-12T19:35:25.289Z",
+  "journeys": {
+    "A": {
+      "status": "passed",
+      "projects": [
+        {
+          "repository": "https://github.com/pallets/flask",
+          "version": "7fb76c97-8d16-483d-b510-bd6a356457d8",
+          "analysis": "67f460a4-2a53-49b3-bfd7-04cedf2c4004"
+        },
+        {
+          "repository": "https://github.com/expressjs/express",
+          "version": "17002703-d8e7-45cc-a85e-aa495b16ed9e",
+          "analysis": "65fc45dc-d706-4ace-9182-f98bf411f9d9"
+        },
+        {
+          "repository": "https://github.com/vercel/next-learn",
+          "version": "9d38dd03-1ea1-434f-9dcc-7f2916c20abf",
+          "analysis": "5a6b66d4-99da-4668-9222-ffd2bf13141b"
+        },
+        {
+          "repository": "https://github.com/fastapi/full-stack-fastapi-template",
+          "version": "864ec2c6-1c7c-40ab-9198-f7704eb94ffe",
+          "analysis": "9b7850b5-6f56-4df9-a33a-526cf2d5b820"
+        }
+      ]
+    },
+    "B": {
+      "status": "passed",
+      "prefix": "src/"
+    },
+    "C": {
+      "status": "passed",
+      "outcomes": [
+        {
+          "lens": "api",
+          "kinds": [
+            "endpoint",
+            "class",
+            "function"
+          ],
+          "nodes": 140
+        },
+        {
+          "lens": "persistence",
+          "kinds": [
+            "class",
+            "table"
+          ],
+          "nodes": 31
+        },
+        {
+          "lens": "dependencies",
+          "kinds": [
+            "file",
+            "dependency"
+          ],
+          "nodes": 140
+        }
+      ]
+    },
+    "D": {
+      "status": "passed",
+      "cycle": "alpha → beta → alpha",
+      "unresolved": "dynamic.py uses registry[name](); no invented resolved target"
+    },
+    "E": {
+      "status": "passed",
+      "found": {
+        "status": "found",
+        "source": "c9018136715b8ea16432bc88",
+        "target": "562b812aca2324a801f3572b",
+        "direction": "out",
+        "depth": 2,
+        "nodes": [
+          {
+            "id": "c9018136715b8ea16432bc88",
+            "kind": "function",
+            "name": "read_orders",
+            "path": "app.py",
+            "line_start": 11,
+            "line_end": 12,
+            "attrs": {
+              "symbol_kind": "function",
+              "signature": "()",
+              "decorators": [
+                "app.get"
+              ],
+              "support": "full"
+            },
+            "depth": 0
+          },
+          {
+            "id": "1d8c2cc4df86ea33bf879b6b",
+            "kind": "function",
+            "name": "build_order",
+            "path": "app.py",
+            "line_start": 7,
+            "line_end": 8,
+            "attrs": {
+              "symbol_kind": "function",
+              "signature": "(value)",
+              "decorators": [],
+              "support": "full"
+            },
+            "depth": 1
+          },
+          {
+            "id": "562b812aca2324a801f3572b",
+            "kind": "function",
+            "name": "persist_order",
+            "path": "app.py",
+            "line_start": 4,
+            "line_end": 5,
+            "attrs": {
+              "symbol_kind": "function",
+              "signature": "(value)",
+              "decorators": [],
+              "support": "full"
+            },
+            "depth": 2
+          }
+        ],
+        "edges": [
+          {
+            "id": "2a123ade989038547cf164ba",
+            "kind": "CALLS",
+            "source": "c9018136715b8ea16432bc88",
+            "target": "1d8c2cc4df86ea33bf879b6b",
+            "evidence": {
+              "path": "app.py",
+              "line": 12,
+              "method": "python_ast",
+              "support": "resolved"
+            }
+          },
+          {
+            "id": "39d9105e64576b660302baee",
+            "kind": "CALLS",
+            "source": "1d8c2cc4df86ea33bf879b6b",
+            "target": "562b812aca2324a801f3572b",
+            "evidence": {
+              "path": "app.py",
+              "line": 8,
+              "method": "python_ast",
+              "support": "resolved"
+            }
+          }
+        ],
+        "visited_nodes": 4,
+        "truncated": false,
+        "limits_reached": [],
+        "limits": {
+          "nodes": 200,
+          "edges": 10000,
+          "seconds": 2,
+          "batch_size": 200
+        },
+        "semantics": "Shortest path in the returned bounded static graph; not an execution trace.",
+        "analysis_id": "8e63210f-2591-4551-9b07-b7166b2f5f08",
+        "version_id": "dc01ebc0-dcb2-4646-9f02-c63cbf4df7c6"
+      },
+      "no_path": "no_path_within_depth"
+    },
+    "F": {
+      "status": "passed",
+      "nodes": 4,
+      "direction": "in"
+    },
+    "G": {
+      "status": "passed",
+      "href": "/projects/6c5d5227-029d-4d5e-8185-24095a22703e/xray?analysis=8e63210f-2591-4551-9b07-b7166b2f5f08&mode=Product&topic=feature%3A562b812aca2324a801f3572b&node=562b812aca2324a801f3572b&step=562b812aca2324a801f3572b"
+    },
+    "H": {
+      "status": "passed",
+      "model": "qwen3.5:4b",
+      "digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+      "job": "cb538d9d-7ad0-452b-93aa-bc6237178369",
+      "citations": 3,
+      "cancellation": "confirmed durable cancelled status"
+    },
+    "I": {
+      "status": "passed",
+      "stored_nodes": 2569,
+      "searched_node": "5a11f921e22b3972037facbf",
+      "retrieved": 1
+    },
+    "J": {
+      "status": "passed",
+      "original": "eefeb43d-96a1-48e6-b4ed-47d742c71dd2",
+      "updated": "dc01ebc0-dcb2-4646-9f02-c63cbf4df7c6",
+      "mixed_pair_status": 404
+    },
+    "K": {
+      "status": "passed",
+      "cross_workspace": [
+        {
+          "suffix": "/hierarchy",
+          "status": 403
+        },
+        {
+          "suffix": "/neighborhood?node=dede8be6c55951a645b5b0d7",
+          "status": 403
+        }
+      ],
+      "path_status": 403,
+      "foreign_entity_status": 404
+    },
+    "L": {
+      "status": "passed",
+      "recovery": "actual WEBGL_lose_context extension, new owned renderer",
+      "viewports": [
+        {
+          "width": 1920,
+          "height": 1080,
+          "overflow": false,
+          "axe_violations": 0,
+          "reduced_motion": true
+        },
+        {
+          "width": 1440,
+          "height": 900,
+          "overflow": false,
+          "axe_violations": 0,
+          "reduced_motion": true
+        },
+        {
+          "width": 1366,
+          "height": 768,
+          "overflow": false,
+          "axe_violations": 0,
+          "reduced_motion": true
+        },
+        {
+          "width": 1024,
+          "height": 768,
+          "overflow": false,
+          "axe_violations": 0,
+          "reduced_motion": true
+        },
+        {
+          "width": 768,
+          "height": 1024,
+          "overflow": false,
+          "axe_violations": 0,
+          "reduced_motion": true
+        },
+        {
+          "width": 390,
+          "height": 844,
+          "overflow": false,
+          "axe_violations": 0,
+          "reduced_motion": true
+        }
+      ]
+    }
+  },
+  "screenshots": [
+    "architecture-flask.png",
+    "architecture-express.png",
+    "architecture-next-learn.png",
+    "architecture-fastapi.png",
+    "hierarchy-src.png",
+    "source-evidence.png",
+    "lens-api.png",
+    "lens-persistence.png",
+    "lens-dependencies.png",
+    "outgoing-cycle.png",
+    "incoming-cycle.png",
+    "directed-path.png",
+    "no-path.png",
+    "potential-static-impact.png",
+    "phase6-context-return.png",
+    "local-ai-generating.png",
+    "local-ai-answer.png",
+    "local-ai-citation.png",
+    "local-ai-cancelled.png",
+    "local-ai-provider-failure.png",
+    "local-ai-unavailable.png",
+    "failure-I.png",
+    "failure-I.png",
+    "failure-I.png",
+    "large-project-search.png",
+    "source-version-original.png",
+    "source-version-updated.png",
+    "failure-K.png",
+    "webgl-fallback.png",
+    "failure-L.png",
+    "webgl-fallback.png",
+    "webgl-recovered.png",
+    "responsive-1920x1080.png",
+    "responsive-1440x900.png",
+    "responsive-1366x768.png",
+    "responsive-1024x768.png",
+    "responsive-768x1024.png",
+    "responsive-390x844.png",
+    "large-project-search.png",
+    "source-version-original.png",
+    "source-version-updated.png",
+    "webgl-fallback.png",
+    "webgl-recovered.png",
+    "responsive-1920x1080.png",
+    "responsive-1440x900.png",
+    "responsive-1366x768.png",
+    "responsive-1024x768.png",
+    "responsive-768x1024.png",
+    "responsive-390x844.png"
+  ],
+  "errors": [],
+  "responsive": [
+    {
+      "width": 1920,
+      "height": 1080,
+      "overflow": false,
+      "axe_violations": 0,
+      "reduced_motion": true
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "overflow": false,
+      "axe_violations": 0,
+      "reduced_motion": true
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "overflow": false,
+      "axe_violations": 0,
+      "reduced_motion": true
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "overflow": false,
+      "axe_violations": 0,
+      "reduced_motion": true
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "overflow": false,
+      "axe_violations": 0,
+      "reduced_motion": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "overflow": false,
+      "axe_violations": 0,
+      "reduced_motion": true
+    }
+  ],
+  "status": "passed",
+  "finished": "2026-12-12T19:41:33.984Z",
+  "resumed": "2026-12-12T19:41:22.318Z"
+}

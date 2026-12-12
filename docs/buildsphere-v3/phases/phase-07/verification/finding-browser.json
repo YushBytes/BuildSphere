@@ -1,0 +1,25 @@
+{
+  "errors": [],
+  "status": "passed",
+  "repository": "https://github.com/pallets/flask",
+  "selected_path": "src/flask/cli.py",
+  "loaded_path_findings": 2,
+  "actual_finding": {
+    "id": "6924d94a9f7f5155b032",
+    "rule": "dynamic_execution",
+    "category": "security",
+    "severity": "high",
+    "confidence": "high",
+    "title": "Dynamic code execution",
+    "description": "eval() call",
+    "recommendation": "Avoid eval/exec on any data that can be influenced externally.",
+    "evidence": [
+      {
+        "path": "src/flask/cli.py",
+        "line": 1022
+      }
+    ],
+    "static_indicator": true
+  },
+  "non_color_alternative": true
+}

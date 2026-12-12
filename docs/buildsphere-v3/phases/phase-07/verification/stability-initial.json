@@ -1,0 +1,2114 @@
+{
+  "started": "2026-12-12T19:17:08.177Z",
+  "duration_target_seconds": 900,
+  "errors": [],
+  "samples": [
+    {
+      "elapsed_seconds": 3,
+      "project": "https://github.com/pallets/flask",
+      "mode": "Architecture",
+      "heap": {
+        "usedSize": 10049356,
+        "totalSize": 11149312,
+        "embedderHeapUsedSize": 3667032,
+        "backingStorageSize": 1532733
+      },
+      "canvas_count": 1,
+      "renderers": [
+        {
+          "testid": "observatory-canvas",
+          "drawCalls": "2",
+          "cpuRenderMs": "0.3999999761581421",
+          "drawnNodes": "0",
+          "triangles": "2",
+          "pixelRatio": "1",
+          "geometries": "3",
+          "textures": "1"
+        }
+      ],
+      "document_overflow": false
+    },
+    {
+      "elapsed_seconds": 14,
+      "project": "https://github.com/pallets/flask",
+      "mode": "Product",
+      "heap": {
+        "usedSize": 9322108,
+        "totalSize": 11411456,
+        "embedderHeapUsedSize": 2867680,
+        "backingStorageSize": 1537358
+      },
+      "canvas_count": 1,
+      "renderers": [
+        {
+          "testid": "observatory-canvas",
+          "drawCalls": "5",
+          "cpuRenderMs": "0.699999988079071",
+          "drawnNodes": "80",
+          "triangles": "2030",
+          "pixelRatio": "1",
+          "geometries": "6",
+          "textures": "1"
+        }
+      ],
+      "document_overflow": false
+    },
+    {
+      "elapsed_seconds": 24,
+      "project": "https://github.com/pallets/flask",
+      "mode": "Journey",
+      "heap": {
+        "usedSize": 9443908,
+        "totalSize": 11149312,
+        "embedderHeapUsedSize": 2815168,
+        "backingStorageSize": 1548967
+      },
+      "canvas_count": 1,
+      "renderers": [
+        {
+          "testid": "observatory-canvas",
+          "drawCalls": "6",
+          "cpuRenderMs": "0.7000000178813934",
+          "drawnNodes": "140",
+          "triangles": "3578",
+          "pixelRatio": "1",
+          "geometries": "7",
+          "textures": "1"
+        }
+      ],
+      "document_overflow": false
+    },
+    {
+      "elapsed_seconds": 35,
+      "project": "https://github.com/pallets/flask",
+      "mode": "Architecture",
+      "heap": {
+        "usedSize": 9306940,
+        "totalSize": 9838592,
+        "embedderHeapUsedSize": 2673456,
+        "backingStorageSize": 1507033
+      },
+      "canvas_count": 1,
+      "renderers": [
+        {
+          "testid": "observatory-canvas",
+          "drawCalls": "5",
+          "cpuRenderMs": "0.5999999940395355",
+          "drawnNodes": "7",
+          "triangles": "1190",
+          "pixelRatio": "1",
+          "geometries": "6",
+          "textures": "1"
+        }
+      ],
+      "document_overflow": false
+    },
+    {
+      "elapsed_seconds": 46,
+      "project": "https://github.com/pallets/flask",
+      "mode": "Product",
+      "heap": {
+        "usedSize": 9971020,
+        "totalSize": 10887168,
+        "embedderHeapUsedSize": 3681704,
+        "backingStorageSize": 1534523
+      },
+      "canvas_count": 1,
+      "renderers": [
+        {
+          "testid": "observatory-canvas",
+          "drawCalls": "4",
+          "cpuRenderMs": "0.5999999940395355",
+          "drawnNodes": "1",
+          "triangles": "134",
+          "pixelRatio": "1",
+          "geometries": "4",
+          "textures": "1"
+        }
+      ],
+      "document_overflow": false
+    },
+    {
+      "elapsed_seconds": 58,
+      "project": "https://github.com/pallets/flask",
+      "mode": "Journey",
+      "heap": {
+        "usedSize": 10382068,
+        "totalSize": 11673600,
+        "embedderHeapUsedSize": 2776904,
+        "backingStorageSize": 1571014
+      },
+      "canvas_count": 1,
+      "renderers": [
+        {
+          "testid": "observatory-canvas",
+          "drawCalls": "10",
+          "cpuRenderMs": "0.5999999940395355",
+          "drawnNodes": "136",
+          "triangles": "4070",
+          "pixelRatio": "1",
+          "geometries": "11",
+          "textures": "1"
+        }
+      ],
+      "document_overflow": false
+    },
+    {
+      "elapsed_seconds": 69,
+      "project": "https://github.com/expressjs/express",
+      "mode": "Architecture",
+      "heap": {
+        "usedSize": 9721140,
+        "totalSize": 10887168,
+        "embedderHeapUsedSize": 2736440,
+        "backingStorageSize": 1531750
+      },
+      "canvas_count": 1,
+      "renderers": [
+        {
+          "testid": "observatory-canvas",
+          "drawCalls": "7",
+          "cpuRenderMs": "0.9000000059604645",
+          "drawnNodes": "6",
+          "triangles": "734",
+          "pixelRatio": "1",
+          "geometries": "8",
+          "textures": "1"
+        }
+      ],
+      "document_overflow": false
+    },
+    {
+      "elapsed_seconds": 80,
+      "project": "https://github.com/expressjs/express",
+      "mode": "Product",
+      "heap": {
+        "usedSize": 9591800,
+        "totalSize": 10625024,
+        "embedderHeapUsedSize": 2810600,
+        "backingStorageSize": 1544551
+      },
+      "canvas_count": 1,
+      "renderers": [
+        {
+          "testid": "observatory-canvas",
+          "drawCalls": "9",
+          "cpuRenderMs": "0.800000011920929",
+          "drawnNodes": "80",
+          "triangles": "7298",
+          "pixelRatio": "1",
+          "geometries": "10",
+          "textures": "1"
+        }
+      ],
+      "document_overflow": false
+    },
+    {
+      "elapsed_seconds": 91,
+      "project": "https://github.com/expressjs/express",
+      "mode": "Journey",
+      "heap": {
+        "usedSize": 9855740,
+        "totalSize": 11411456,
+        "embedderHeapUsedSize": 2967696,
+        "backingStorageSize": 1531689
+      },
+      "canvas_count": 1,
+      "renderers": [
+        {
+          "testid": "observatory-canvas",
+          "drawCalls": "5",
+          "cpuRenderMs": "0.5999999940395355",
+          "drawnNodes": "1",
+          "triangles": "242",
+          "pixelRatio": "1",
+          "geometries": "4",
+          "textures": "1"
+        }
+      ],
+      "document_overflow": false
+    },
+    {
+      "elapsed_seconds": 102,
+      "project": "https://github.com/expressjs/express",
+      "mode": "Architecture",
+      "heap": {
+        "usedSize": 9723860,
+        "totalSize": 11149312,
+        "embedderHeapUsedSize": 2957176,
+        "backingStorageSize": 1532127
+      },
+      "canvas_count": 1,
+      "renderers": [
+        {
+          "testid": "observatory-canvas",
+          "drawCalls": "7",
+          "cpuRenderMs": "1",
+          "drawnNodes": "6",
+          "triangles": "734",
+          "pixelRatio": "1",
+          "geometries": "8",
+          "textures": "1"
+        }
+      ],
+      "document_overflow": false
+    },
+    {
+      "elapsed_seconds": 113,
+      "project": "https://github.com/expressjs/express",
+      "mode": "Product",
+      "heap": {
+        "usedSize": 9561756,
+        "totalSize": 10362880,
+        "embedderHeapUsedSize": 2590848,
+        "backingStorageSize": 1530836
+      },
+      "canvas_count": 1,
+      "renderers": [
+        {
+          "testid": "observatory-canvas",
+          "drawCalls": "5",
+          "cpuRenderMs": "0.699999988079071",
+          "drawnNodes": "5",
+          "triangles": "326",
+          "pixelRatio": "1",
+          "geometries": "6",
+          "textures": "1"
+        }
+      ],
+      "document_overflow": false
+    },
+    {
+      "elapsed_seconds": 124,
+      "project": "https://github.com/expressjs/express",
+      "mode": "Journey",
+      "heap": {
+        "usedSize": 9475824,
+        "totalSize": 11673600,
+        "embedderHeapUsedSize": 2712640,
+        "backingStorageSize": 1554435
+      },
+      "canvas_count": 1,
+      "renderers": [
+        {
+          "testid": "observatory-canvas",
+          "drawCalls": "10",
+          "cpuRenderMs": "1",
+          "drawnNodes": "82",
+          "triangles": "9062",
+          "pixelRatio": "1",
+          "geometries": "11",
+          "textures": "1"
+        }
+      ],
+      "document_overflow": false
+    },
+    {
+      "elapsed_seconds": 135,
+      "project": "https://github.com/vercel/next-learn",
+      "mode": "Architecture",
+      "heap": {
+        "usedSize": 9837404,
+        "totalSize": 11411456,
+        "embedderHeapUsedSize": 3133816,
+        "backingStorageSize": 1537379
+      },
+      "canvas_count": 1,
+      "renderers": [
+        {
+          "testid": "observatory-canvas",
+          "drawCalls": "5",
+          "cpuRenderMs": "0.5",
+          "drawnNodes": "1",
+          "triangles": "242",
+          "pixelRatio": "1",
+          "geometries": "4",
+          "textures": "1"
+        }
+      ],
+      "document_overflow": false
+    },
+    {
+      "elapsed_seconds": 145,
+      "project": "https://github.com/vercel/next-learn",
+      "mode": "Product",
+      "heap": {
+        "usedSize": 9540088,
+        "totalSize": 11673600,
+        "embedderHeapUsedSize": 2912712,
+        "backingStorageSize": 1536347
+      },
+      "canvas_count": 1,
+      "renderers": [
+        {
+          "testid": "observatory-canvas",
+          "drawCalls": "5",
+          "cpuRenderMs": "0.7999999821186066",
+          "drawnNodes": "80",
+          "triangles": "2030",
+          "pixelRatio": "1",
+          "geometries": "6",
+          "textures": "1"
+        }
+      ],
+      "document_overflow": false
+    },
+    {
+      "elapsed_seconds": 156,
+      "project": "https://github.com/vercel/next-learn",
+      "mode": "Journey",
+      "heap": {
+        "usedSize": 9450748,
+        "totalSize": 11411456,
+        "embedderHeapUsedSize": 2724312,
+        "backingStorageSize": 1542225
+      },
+      "canvas_count": 1,
+      "renderers": [
+        {
+          "testid": "observatory-canvas",
+          "drawCalls": "6",
+          "cpuRenderMs": "0.5",
+          "drawnNodes": "140",
+          "triangles": "3578",
+          "pixelRatio": "1",
+          "geometries": "7",
+          "textures": "1"
+        }
+      ],
+      "document_overflow": false
+    },
+    {
+      "elapsed_seconds": 167,
+      "project": "https://github.com/vercel/next-learn",
+      "mode": "Architecture",
+      "heap": {
+        "usedSize": 9766416,
+        "totalSize": 11935744,
+        "embedderHeapUsedSize": 2914504,
+        "backingStorageSize": 1545017
+      },
+      "canvas_count": 1,
+      "renderers": [
+        {
+          "testid": "observatory-canvas",
+          "drawCalls": "8",
+          "cpuRenderMs": "0.5",
+          "drawnNodes": "140",
+          "triangles": "3494",
+          "pixelRatio": "1",
+          "geometries": "9",
+          "textures": "1"
+        }
+      ],
+      "document_overflow": false
+    },
+    {
+      "elapsed_seconds": 178,
+      "project": "https://github.com/vercel/next-learn",
+      "mode": "Product",
+      "heap": {
+        "usedSize": 9774908,
+        "totalSize": 11411456,
+        "embedderHeapUsedSize": 3223584,
+        "backingStorageSize": 1537212
+      },
+      "canvas_count": 1,
+      "renderers": [
+        {
+          "testid": "observatory-canvas",
+          "drawCalls": "4",
+          "cpuRenderMs": "0.4000000059604645",
+          "drawnNodes": "1",
+          "triangles": "134",
+          "pixelRatio": "1",
+          "geometries": "4",
+          "textures": "1"
+        }
+      ],
+      "document_overflow": false
+    },
+    {
+      "elapsed_seconds": 188,
+      "project": "https://github.com/vercel/next-learn",
+      "mode": "Journey",
+      "heap": {
+        "usedSize": 9378224,
+        "totalSize": 11935744,
+        "embedderHeapUsedSize": 2791888,
+        "backingStorageSize": 1542236
+      },
+      "canvas_count": 1,
+      "renderers": [
+        {
+          "testid": "observatory-canvas",
+          "drawCalls": "6",
+          "cpuRenderMs": "1",
+          "drawnNodes": "140",
+          "triangles": "3578",
+          "pixelRatio": "1",
+          "geometries": "7",
+          "textures": "1"
+        }
+      ],
+      "document_overflow": false
+    },
+    {
+      "elapsed_seconds": 199,
+      "project": "https://github.com/fastapi/full-stack-fastapi-template",
+      "mode": "Architecture",
+      "heap": {
+        "usedSize": 9150368,
+        "totalSize": 10887168,
+        "embedderHeapUsedSize": 2773864,
+        "backingStorageSize": 1536749
+      },
+      "canvas_count": 1,
+      "renderers": [
+        {
+          "testid": "observatory-canvas",
+          "drawCalls": "8",
+          "cpuRenderMs": "0.9000000059604645",
+          "drawnNodes": "16",
+          "triangles": "1798",
+          "pixelRatio": "1",
+          "geometries": "9",
+          "textures": "1"
+        }
+      ],
+      "document_overflow": false
+    },
+    {
+      "elapsed_seconds": 210,
+      "project": "https://github.com/fastapi/full-stack-fastapi-template",
+      "mode": "Product",
+      "heap": {
+        "usedSize": 9421256,
+        "totalSize": 11411456,
+        "embedderHeapUsedSize": 2906496,
+        "backingStorageSize": 1537557
+      },
+      "canvas_count": 1,
+      "renderers": [
+        {
+          "testid": "observatory-canvas",
+          "drawCalls": "7",
+          "cpuRenderMs": "0.800000011920929",
+          "drawnNodes": "80",
+          "triangles": "1994",
+          "pixelRatio": "1",
+          "geometries": "8",
+          "textures": "1"
+        }
+      ],
+      "document_overflow": false
+    },
+    {
+      "elapsed_seconds": 221,
+      "project": "https://github.com/fastapi/full-stack-fastapi-template",
+      "mode": "Journey",
+      "heap": {
+        "usedSize": 10481408,
+        "totalSize": 11149312,
+        "embedderHeapUsedSize": 2890816,
+        "backingStorageSize": 1588835
+      },
+      "canvas_count": 1,
+      "renderers": [
+        {
+          "testid": "observatory-canvas",
+          "drawCalls": "15",
+          "cpuRenderMs": "0.800000011920929",
+          "drawnNodes": "140",
+          "triangles": "6350",
+          "pixelRatio": "1",
+          "geometries": "14",
+          "textures": "1"
+        }
+      ],
+      "document_overflow": false
+    },
+    {
+      "elapsed_seconds": 232,
+      "project": "https://github.com/fastapi/full-stack-fastapi-template",
+      "mode": "Architecture",
+      "heap": {
+        "usedSize": 9755756,
+        "totalSize": 11411456,
+        "embedderHeapUsedSize": 2972352,
+        "backingStorageSize": 1537097
+      },
+      "canvas_count": 1,
+      "renderers": [
+        {
+          "testid": "observatory-canvas",
+          "drawCalls": "8",
+          "cpuRenderMs": "0.7000000178813934",
+          "drawnNodes": "16",
+          "triangles": "1798",
+          "pixelRatio": "1",
+          "geometries": "9",
+          "textures": "1"
+        }
+      ],
+      "document_overflow": false
+    },
+    {
+      "elapsed_seconds": 242,
+      "project": "https://github.com/fastapi/full-stack-fastapi-template",
+      "mode": "Product",
+      "heap": {
+        "usedSize": 10290900,
+        "totalSize": 11411456,
+        "embedderHeapUsedSize": 2918872,
+        "backingStorageSize": 1537379
+      },
+      "canvas_count": 1,
+      "renderers": [
+        {
+          "testid": "observatory-canvas",
+          "drawCalls": "7",
+          "cpuRenderMs": "0.5",
+          "drawnNodes": "80",
+          "triangles": "1994",
+          "pixelRatio": "1",
+          "geometries": "8",
+          "textures": "1"
+        }
+      ],
+      "document_overflow": false
+    },
+    {
+      "elapsed_seconds": 253,
+      "project": "https://github.com/fastapi/full-stack-fastapi-template",
+      "mode": "Journey",
+      "heap": {
+        "usedSize": 9568660,
+        "totalSize": 11935744,
+        "embedderHeapUsedSize": 2964184,
+        "backingStorageSize": 1545372
+      },
+      "canvas_count": 1,
+      "renderers": [
+        {
+          "testid": "observatory-canvas",
+          "drawCalls": "8",
+          "cpuRenderMs": "0.699999988079071",
+          "drawnNodes": "140",
+          "triangles": "3242",
+          "pixelRatio": "1",
+          "geometries": "9",
+          "textures": "1"
+        }
+      ],
+      "document_overflow": false
+    },
+    {
+      "elapsed_seconds": 264,
+      "project": "https://github.com/pallets/flask",
+      "mode": "Architecture",
+      "heap": {
+        "usedSize": 9978972,
+        "totalSize": 11673600,
+        "embedderHeapUsedSize": 3731648,
+        "backingStorageSize": 1534882
+      },
+      "canvas_count": 1,
+      "renderers": [
+        {
+          "testid": "observatory-canvas",
+          "drawCalls": "5",
+          "cpuRenderMs": "0.699999988079071",
+          "drawnNodes": "1",
+          "triangles": "242",
+          "pixelRatio": "1",
+          "geometries": "4",
+          "textures": "1"
+        }
+      ],
+      "document_overflow": false
+    },
+    {
+      "elapsed_seconds": 275,
+      "project": "https://github.com/pallets/flask",
+      "mode": "Product",
+      "heap": {
+        "usedSize": 11223892,
+        "totalSize": 15081472,
+        "embedderHeapUsedSize": 2990528,
+        "backingStorageSize": 1550566
+      },
+      "canvas_count": 1,
+      "renderers": [
+        {
+          "testid": "observatory-canvas",
+          "drawCalls": "8",
+          "cpuRenderMs": "36.099999994039536",
+          "drawnNodes": "80",
+          "triangles": "2090",
+          "pixelRatio": "1",
+          "geometries": "9",
+          "textures": "1"
+        }
+      ],
+      "document_overflow": false
+    },
+    {
+      "elapsed_seconds": 286,
+      "project": "https://github.com/pallets/flask",
+      "mode": "Journey",
+      "heap": {
+        "usedSize": 9436820,
+        "totalSize": 11411456,
+        "embedderHeapUsedSize": 2893784,
+        "backingStorageSize": 1548778
+      },
+      "canvas_count": 1,
+      "renderers": [
+        {
+          "testid": "observatory-canvas",
+          "drawCalls": "6",
+          "cpuRenderMs": "0.800000011920929",
+          "drawnNodes": "140",
+          "triangles": "3578",
+          "pixelRatio": "1",
+          "geometries": "7",
+          "textures": "1"
+        }
+      ],
+      "document_overflow": false
+    },
+    {
+      "elapsed_seconds": 296,
+      "project": "https://github.com/pallets/flask",
+      "mode": "Architecture",
+      "heap": {
+        "usedSize": 8966252,
+        "totalSize": 10625024,
+        "embedderHeapUsedSize": 2748920,
+        "backingStorageSize": 1531506
+      },
+      "canvas_count": 1,
+      "renderers": [
+        {
+          "testid": "observatory-canvas",
+          "drawCalls": "5",
+          "cpuRenderMs": "0.7000000178813934",
+          "drawnNodes": "7",
+          "triangles": "1190",
+          "pixelRatio": "1",
+          "geometries": "6",
+          "textures": "1"
+        }
+      ],
+      "document_overflow": false
+    },
+    {
+      "elapsed_seconds": 308,
+      "project": "https://github.com/pallets/flask",
+      "mode": "Product",
+      "heap": {
+        "usedSize": 10037556,
+        "totalSize": 12460032,
+        "embedderHeapUsedSize": 3916048,
+        "backingStorageSize": 1534812
+      },
+      "canvas_count": 1,
+      "renderers": [
+        {
+          "testid": "observatory-canvas",
+          "drawCalls": "4",
+          "cpuRenderMs": "0.4000000059604645",
+          "drawnNodes": "1",
+          "triangles": "134",
+          "pixelRatio": "1",
+          "geometries": "4",
+          "textures": "1"
+        }
+      ],
+      "document_overflow": false
+    },
+    {
+      "elapsed_seconds": 318,
+      "project": "https://github.com/pallets/flask",
+      "mode": "Journey",
+      "heap": {
+        "usedSize": 9435868,
+        "totalSize": 10625024,
+        "embedderHeapUsedSize": 2724584,
+        "backingStorageSize": 1548827
+      },
+      "canvas_count": 1,
+      "renderers": [
+        {
+          "testid": "observatory-canvas",
+          "drawCalls": "6",
+          "cpuRenderMs": "0.9000000059604645",
+          "drawnNodes": "140",
+          "triangles": "3578",
+          "pixelRatio": "1",
+          "geometries": "7",
+          "textures": "1"
+        }
+      ],
+      "document_overflow": false
+    },
+    {
+      "elapsed_seconds": 329,
+      "project": "https://github.com/expressjs/express",
+      "mode": "Architecture",
+      "heap": {
+        "usedSize": 9545928,
+        "totalSize": 11673600,
+        "embedderHeapUsedSize": 2841360,
+        "backingStorageSize": 1531539
+      },
+      "canvas_count": 1,
+      "renderers": [
+        {
+          "testid": "observatory-canvas",
+          "drawCalls": "6",
+          "cpuRenderMs": "0.5",
+          "drawnNodes": "5",
+          "triangles": "542",
+          "pixelRatio": "1",
+          "geometries": "7",
+          "textures": "1"
+        }
+      ],
+      "document_overflow": false
+    },
+    {
+      "elapsed_seconds": 340,
+      "project": "https://github.com/expressjs/express",
+      "mode": "Product",
+      "heap": {
+        "usedSize": 9691264,
+        "totalSize": 11411456,
+        "embedderHeapUsedSize": 2933664,
+        "backingStorageSize": 1544802
+      },
+      "canvas_count": 1,
+      "renderers": [
+        {
+          "testid": "observatory-canvas",
+          "drawCalls": "9",
+          "cpuRenderMs": "0.9000000059604645",
+          "drawnNodes": "80",
+          "triangles": "7298",
+          "pixelRatio": "1",
+          "geometries": "10",
+          "textures": "1"
+        }
+      ],
+      "document_overflow": false
+    },
+    {
+      "elapsed_seconds": 351,
+      "project": "https://github.com/expressjs/express",
+      "mode": "Journey",
+      "heap": {
+        "usedSize": 9707108,
+        "totalSize": 10887168,
+        "embedderHeapUsedSize": 2947280,
+        "backingStorageSize": 1531800
+      },
+      "canvas_count": 1,
+      "renderers": [
+        {
+          "testid": "observatory-canvas",
+          "drawCalls": "5",
+          "cpuRenderMs": "0.5",
+          "drawnNodes": "1",
+          "triangles": "242",
+          "pixelRatio": "1",
+          "geometries": "4",
+          "textures": "1"
+        }
+      ],
+      "document_overflow": false
+    },
+    {
+      "elapsed_seconds": 361,
+      "project": "https://github.com/expressjs/express",
+      "mode": "Architecture",
+      "heap": {
+        "usedSize": 9563140,
+        "totalSize": 11149312,
+        "embedderHeapUsedSize": 2909768,
+        "backingStorageSize": 1532187
+      },
+      "canvas_count": 1,
+      "renderers": [
+        {
+          "testid": "observatory-canvas",
+          "drawCalls": "7",
+          "cpuRenderMs": "0.9000000059604645",
+          "drawnNodes": "6",
+          "triangles": "734",
+          "pixelRatio": "1",
+          "geometries": "8",
+          "textures": "1"
+        }
+      ],
+      "document_overflow": false
+    },
+    {
+      "elapsed_seconds": 372,
+      "project": "https://github.com/expressjs/express",
+      "mode": "Product",
+      "heap": {
+        "usedSize": 9380316,
+        "totalSize": 11411456,
+        "embedderHeapUsedSize": 3001168,
+        "backingStorageSize": 1545373
+      },
+      "canvas_count": 1,
+      "renderers": [
+        {
+          "testid": "observatory-canvas",
+          "drawCalls": "9",
+          "cpuRenderMs": "0.699999988079071",
+          "drawnNodes": "80",
+          "triangles": "7298",
+          "pixelRatio": "1",
+          "geometries": "10",
+          "textures": "1"
+        }
+      ],
+      "document_overflow": false
+    },
+    {
+      "elapsed_seconds": 382,
+      "project": "https://github.com/expressjs/express",
+      "mode": "Journey",
+      "heap": {
+        "usedSize": 9563288,
+        "totalSize": 10625024,
+        "embedderHeapUsedSize": 2809656,
+        "backingStorageSize": 1540411
+      },
+      "canvas_count": 1,
+      "renderers": [
+        {
+          "testid": "observatory-canvas",
+          "drawCalls": "6",
+          "cpuRenderMs": "1",
+          "drawnNodes": "5",
+          "triangles": "422",
+          "pixelRatio": "1",
+          "geometries": "7",
+          "textures": "1"
+        }
+      ],
+      "document_overflow": false
+    },
+    {
+      "elapsed_seconds": 394,
+      "project": "https://github.com/vercel/next-learn",
+      "mode": "Architecture",
+      "heap": {
+        "usedSize": 9831000,
+        "totalSize": 11673600,
+        "embedderHeapUsedSize": 3085320,
+        "backingStorageSize": 1537446
+      },
+      "canvas_count": 1,
+      "renderers": [
+        {
+          "testid": "observatory-canvas",
+          "drawCalls": "5",
+          "cpuRenderMs": "0.7000000178813934",
+          "drawnNodes": "1",
+          "triangles": "242",
+          "pixelRatio": "1",
+          "geometries": "4",
+          "textures": "1"
+        }
+      ],
+      "document_overflow": false
+    },
+    {
+      "elapsed_seconds": 404,
+      "project": "https://github.com/vercel/next-learn",
+      "mode": "Product",
+      "heap": {
+        "usedSize": 9495068,
+        "totalSize": 10362880,
+        "embedderHeapUsedSize": 2861272,
+        "backingStorageSize": 1536379
+      },
+      "canvas_count": 1,
+      "renderers": [
+        {
+          "testid": "observatory-canvas",
+          "drawCalls": "5",
+          "cpuRenderMs": "0.5",
+          "drawnNodes": "80",
+          "triangles": "2030",
+          "pixelRatio": "1",
+          "geometries": "6",
+          "textures": "1"
+        }
+      ],
+      "document_overflow": false
+    },
+    {
+      "elapsed_seconds": 415,
+      "project": "https://github.com/vercel/next-learn",
+      "mode": "Journey",
+      "heap": {
+        "usedSize": 9264844,
+        "totalSize": 11411456,
+        "embedderHeapUsedSize": 2772992,
+        "backingStorageSize": 1542270
+      },
+      "canvas_count": 1,
+      "renderers": [
+        {
+          "testid": "observatory-canvas",
+          "drawCalls": "6",
+          "cpuRenderMs": "0.9000000059604645",
+          "drawnNodes": "140",
+          "triangles": "3578",
+          "pixelRatio": "1",
+          "geometries": "7",
+          "textures": "1"
+        }
+      ],
+      "document_overflow": false
+    },
+    {
+      "elapsed_seconds": 425,
+      "project": "https://github.com/vercel/next-learn",
+      "mode": "Architecture",
+      "heap": {
+        "usedSize": 8982880,
+        "totalSize": 10362880,
+        "embedderHeapUsedSize": 2807400,
+        "backingStorageSize": 1532910
+      },
+      "canvas_count": 1,
+      "renderers": [
+        {
+          "testid": "observatory-canvas",
+          "drawCalls": "6",
+          "cpuRenderMs": "1.0999999940395355",
+          "drawnNodes": "15",
+          "triangles": "1310",
+          "pixelRatio": "1",
+          "geometries": "7",
+          "textures": "1"
+        }
+      ],
+      "document_overflow": false
+    },
+    {
+      "elapsed_seconds": 437,
+      "project": "https://github.com/vercel/next-learn",
+      "mode": "Product",
+      "heap": {
+        "usedSize": 10100088,
+        "totalSize": 12197888,
+        "embedderHeapUsedSize": 3259856,
+        "backingStorageSize": 1545381
+      },
+      "canvas_count": 1,
+      "renderers": [
+        {
+          "testid": "observatory-canvas",
+          "drawCalls": "7",
+          "cpuRenderMs": "0.5",
+          "drawnNodes": "80",
+          "triangles": "2018",
+          "pixelRatio": "1",
+          "geometries": "7",
+          "textures": "1"
+        }
+      ],
+      "document_overflow": false
+    },
+    {
+      "elapsed_seconds": 447,
+      "project": "https://github.com/vercel/next-learn",
+      "mode": "Journey",
+      "heap": {
+        "usedSize": 9543300,
+        "totalSize": 11935744,
+        "embedderHeapUsedSize": 2871456,
+        "backingStorageSize": 1542798
+      },
+      "canvas_count": 1,
+      "renderers": [
+        {
+          "testid": "observatory-canvas",
+          "drawCalls": "6",
+          "cpuRenderMs": "0.7999999821186066",
+          "drawnNodes": "140",
+          "triangles": "3578",
+          "pixelRatio": "1",
+          "geometries": "7",
+          "textures": "1"
+        }
+      ],
+      "document_overflow": false
+    },
+    {
+      "elapsed_seconds": 458,
+      "project": "https://github.com/fastapi/full-stack-fastapi-template",
+      "mode": "Architecture",
+      "heap": {
+        "usedSize": 9749860,
+        "totalSize": 10887168,
+        "embedderHeapUsedSize": 2994896,
+        "backingStorageSize": 1536937
+      },
+      "canvas_count": 1,
+      "renderers": [
+        {
+          "testid": "observatory-canvas",
+          "drawCalls": "8",
+          "cpuRenderMs": "1.300000011920929",
+          "drawnNodes": "16",
+          "triangles": "1798",
+          "pixelRatio": "1",
+          "geometries": "9",
+          "textures": "1"
+        }
+      ],
+      "document_overflow": false
+    },
+    {
+      "elapsed_seconds": 469,
+      "project": "https://github.com/fastapi/full-stack-fastapi-template",
+      "mode": "Product",
+      "heap": {
+        "usedSize": 9754040,
+        "totalSize": 11935744,
+        "embedderHeapUsedSize": 2954600,
+        "backingStorageSize": 1537433
+      },
+      "canvas_count": 1,
+      "renderers": [
+        {
+          "testid": "observatory-canvas",
+          "drawCalls": "7",
+          "cpuRenderMs": "0.5",
+          "drawnNodes": "80",
+          "triangles": "1994",
+          "pixelRatio": "1",
+          "geometries": "8",
+          "textures": "1"
+        }
+      ],
+      "document_overflow": false
+    },
+    {
+      "elapsed_seconds": 480,
+      "project": "https://github.com/fastapi/full-stack-fastapi-template",
+      "mode": "Journey",
+      "heap": {
+        "usedSize": 10145652,
+        "totalSize": 11673600,
+        "embedderHeapUsedSize": 3213816,
+        "backingStorageSize": 1566039
+      },
+      "canvas_count": 1,
+      "renderers": [
+        {
+          "testid": "observatory-canvas",
+          "drawCalls": "11",
+          "cpuRenderMs": "0.699999988079071",
+          "drawnNodes": "8",
+          "triangles": "754",
+          "pixelRatio": "1",
+          "geometries": "10",
+          "textures": "1"
+        }
+      ],
+      "document_overflow": false
+    },
+    {
+      "elapsed_seconds": 490,
+      "project": "https://github.com/fastapi/full-stack-fastapi-template",
+      "mode": "Architecture",
+      "heap": {
+        "usedSize": 10196356,
+        "totalSize": 12197888,
+        "embedderHeapUsedSize": 2909432,
+        "backingStorageSize": 1555486
+      },
+      "canvas_count": 1,
+      "renderers": [
+        {
+          "testid": "observatory-canvas",
+          "drawCalls": "13",
+          "cpuRenderMs": "1",
+          "drawnNodes": "140",
+          "triangles": "3542",
+          "pixelRatio": "1",
+          "geometries": "14",
+          "textures": "1"
+        }
+      ],
+      "document_overflow": false
+    },
+    {
+      "elapsed_seconds": 501,
+      "project": "https://github.com/fastapi/full-stack-fastapi-template",
+      "mode": "Product",
+      "heap": {
+        "usedSize": 9468936,
+        "totalSize": 11411456,
+        "embedderHeapUsedSize": 2912400,
+        "backingStorageSize": 1537567
+      },
+      "canvas_count": 1,
+      "renderers": [
+        {
+          "testid": "observatory-canvas",
+          "drawCalls": "7",
+          "cpuRenderMs": "0.699999988079071",
+          "drawnNodes": "80",
+          "triangles": "1994",
+          "pixelRatio": "1",
+          "geometries": "8",
+          "textures": "1"
+        }
+      ],
+      "document_overflow": false
+    },
+    {
+      "elapsed_seconds": 512,
+      "project": "https://github.com/fastapi/full-stack-fastapi-template",
+      "mode": "Journey",
+      "heap": {
+        "usedSize": 9669020,
+        "totalSize": 10887168,
+        "embedderHeapUsedSize": 2756624,
+        "backingStorageSize": 1545294
+      },
+      "canvas_count": 1,
+      "renderers": [
+        {
+          "testid": "observatory-canvas",
+          "drawCalls": "8",
+          "cpuRenderMs": "0.5",
+          "drawnNodes": "140",
+          "triangles": "3242",
+          "pixelRatio": "1",
+          "geometries": "9",
+          "textures": "1"
+        }
+      ],
+      "document_overflow": false
+    },
+    {
+      "elapsed_seconds": 523,
+      "project": "https://github.com/pallets/flask",
+      "mode": "Architecture",
+      "heap": {
+        "usedSize": 10079160,
+        "totalSize": 12197888,
+        "embedderHeapUsedSize": 3708088,
+        "backingStorageSize": 1535511
+      },
+      "canvas_count": 1,
+      "renderers": [
+        {
+          "testid": "observatory-canvas",
+          "drawCalls": "5",
+          "cpuRenderMs": "0.29999998211860657",
+          "drawnNodes": "1",
+          "triangles": "242",
+          "pixelRatio": "1",
+          "geometries": "4",
+          "textures": "1"
+        }
+      ],
+      "document_overflow": false
+    },
+    {
+      "elapsed_seconds": 533,
+      "project": "https://github.com/pallets/flask",
+      "mode": "Product",
+      "heap": {
+        "usedSize": 9440256,
+        "totalSize": 11411456,
+        "embedderHeapUsedSize": 2910872,
+        "backingStorageSize": 1537739
+      },
+      "canvas_count": 1,
+      "renderers": [
+        {
+          "testid": "observatory-canvas",
+          "drawCalls": "5",
+          "cpuRenderMs": "0.699999988079071",
+          "drawnNodes": "80",
+          "triangles": "2030",
+          "pixelRatio": "1",
+          "geometries": "6",
+          "textures": "1"
+        }
+      ],
+      "document_overflow": false
+    },
+    {
+      "elapsed_seconds": 544,
+      "project": "https://github.com/pallets/flask",
+      "mode": "Journey",
+      "heap": {
+        "usedSize": 10012068,
+        "totalSize": 10625024,
+        "embedderHeapUsedSize": 2324264,
+        "backingStorageSize": 1576344
+      },
+      "canvas_count": 1,
+      "renderers": [
+        {
+          "testid": "observatory-canvas",
+          "drawCalls": "10",
+          "cpuRenderMs": "0.7000000178813934",
+          "drawnNodes": "136",
+          "triangles": "4070",
+          "pixelRatio": "1",
+          "geometries": "11",
+          "textures": "1"
+        }
+      ],
+      "document_overflow": false
+    },
+    {
+      "elapsed_seconds": 555,
+      "project": "https://github.com/pallets/flask",
+      "mode": "Architecture",
+      "heap": {
+        "usedSize": 8803992,
+        "totalSize": 10100736,
+        "embedderHeapUsedSize": 2807112,
+        "backingStorageSize": 1531932
+      },
+      "canvas_count": 1,
+      "renderers": [
+        {
+          "testid": "observatory-canvas",
+          "drawCalls": "5",
+          "cpuRenderMs": "1.0999999940395355",
+          "drawnNodes": "7",
+          "triangles": "1190",
+          "pixelRatio": "1",
+          "geometries": "6",
+          "textures": "1"
+        }
+      ],
+      "document_overflow": false
+    },
+    {
+      "elapsed_seconds": 566,
+      "project": "https://github.com/pallets/flask",
+      "mode": "Product",
+      "heap": {
+        "usedSize": 10036620,
+        "totalSize": 12460032,
+        "embedderHeapUsedSize": 3817112,
+        "backingStorageSize": 1534835
+      },
+      "canvas_count": 1,
+      "renderers": [
+        {
+          "testid": "observatory-canvas",
+          "drawCalls": "4",
+          "cpuRenderMs": "0.5999999940395355",
+          "drawnNodes": "1",
+          "triangles": "134",
+          "pixelRatio": "1",
+          "geometries": "4",
+          "textures": "1"
+        }
+      ],
+      "document_overflow": false
+    },
+    {
+      "elapsed_seconds": 576,
+      "project": "https://github.com/pallets/flask",
+      "mode": "Journey",
+      "heap": {
+        "usedSize": 9443092,
+        "totalSize": 11673600,
+        "embedderHeapUsedSize": 2823448,
+        "backingStorageSize": 1549331
+      },
+      "canvas_count": 1,
+      "renderers": [
+        {
+          "testid": "observatory-canvas",
+          "drawCalls": "6",
+          "cpuRenderMs": "0.699999988079071",
+          "drawnNodes": "140",
+          "triangles": "3578",
+          "pixelRatio": "1",
+          "geometries": "7",
+          "textures": "1"
+        }
+      ],
+      "document_overflow": false
+    },
+    {
+      "elapsed_seconds": 587,
+      "project": "https://github.com/expressjs/express",
+      "mode": "Architecture",
+      "heap": {
+        "usedSize": 9594492,
+        "totalSize": 11673600,
+        "embedderHeapUsedSize": 2875464,
+        "backingStorageSize": 1532074
+      },
+      "canvas_count": 1,
+      "renderers": [
+        {
+          "testid": "observatory-canvas",
+          "drawCalls": "7",
+          "cpuRenderMs": "0.7000000178813934",
+          "drawnNodes": "6",
+          "triangles": "734",
+          "pixelRatio": "1",
+          "geometries": "8",
+          "textures": "1"
+        }
+      ],
+      "document_overflow": false
+    },
+    {
+      "elapsed_seconds": 598,
+      "project": "https://github.com/expressjs/express",
+      "mode": "Product",
+      "heap": {
+        "usedSize": 10047176,
+        "totalSize": 12984320,
+        "embedderHeapUsedSize": 2980432,
+        "backingStorageSize": 1541685
+      },
+      "canvas_count": 1,
+      "renderers": [
+        {
+          "testid": "observatory-canvas",
+          "drawCalls": "5",
+          "cpuRenderMs": "27.099999994039536",
+          "drawnNodes": "5",
+          "triangles": "326",
+          "pixelRatio": "1",
+          "geometries": "6",
+          "textures": "1"
+        }
+      ],
+      "document_overflow": false
+    },
+    {
+      "elapsed_seconds": 609,
+      "project": "https://github.com/expressjs/express",
+      "mode": "Journey",
+      "heap": {
+        "usedSize": 9781636,
+        "totalSize": 12722176,
+        "embedderHeapUsedSize": 2959208,
+        "backingStorageSize": 1531799
+      },
+      "canvas_count": 1,
+      "renderers": [
+        {
+          "testid": "observatory-canvas",
+          "drawCalls": "5",
+          "cpuRenderMs": "1",
+          "drawnNodes": "1",
+          "triangles": "242",
+          "pixelRatio": "1",
+          "geometries": "4",
+          "textures": "1"
+        }
+      ],
+      "document_overflow": false
+    },
+    {
+      "elapsed_seconds": 619,
+      "project": "https://github.com/expressjs/express",
+      "mode": "Architecture",
+      "heap": {
+        "usedSize": 8863112,
+        "totalSize": 9838592,
+        "embedderHeapUsedSize": 2780776,
+        "backingStorageSize": 1531840
+      },
+      "canvas_count": 1,
+      "renderers": [
+        {
+          "testid": "observatory-canvas",
+          "drawCalls": "7",
+          "cpuRenderMs": "1.699999988079071",
+          "drawnNodes": "6",
+          "triangles": "734",
+          "pixelRatio": "1",
+          "geometries": "8",
+          "textures": "1"
+        }
+      ],
+      "document_overflow": false
+    },
+    {
+      "elapsed_seconds": 630,
+      "project": "https://github.com/expressjs/express",
+      "mode": "Product",
+      "heap": {
+        "usedSize": 9777856,
+        "totalSize": 10887168,
+        "embedderHeapUsedSize": 2819440,
+        "backingStorageSize": 1544756
+      },
+      "canvas_count": 1,
+      "renderers": [
+        {
+          "testid": "observatory-canvas",
+          "drawCalls": "9",
+          "cpuRenderMs": "0.4000000059604645",
+          "drawnNodes": "80",
+          "triangles": "7298",
+          "pixelRatio": "1",
+          "geometries": "10",
+          "textures": "1"
+        }
+      ],
+      "document_overflow": false
+    },
+    {
+      "elapsed_seconds": 641,
+      "project": "https://github.com/expressjs/express",
+      "mode": "Journey",
+      "heap": {
+        "usedSize": 9286528,
+        "totalSize": 11411456,
+        "embedderHeapUsedSize": 2785720,
+        "backingStorageSize": 1554512
+      },
+      "canvas_count": 1,
+      "renderers": [
+        {
+          "testid": "observatory-canvas",
+          "drawCalls": "10",
+          "cpuRenderMs": "0.699999988079071",
+          "drawnNodes": "82",
+          "triangles": "9062",
+          "pixelRatio": "1",
+          "geometries": "11",
+          "textures": "1"
+        }
+      ],
+      "document_overflow": false
+    },
+    {
+      "elapsed_seconds": 652,
+      "project": "https://github.com/vercel/next-learn",
+      "mode": "Architecture",
+      "heap": {
+        "usedSize": 10096896,
+        "totalSize": 11935744,
+        "embedderHeapUsedSize": 3278800,
+        "backingStorageSize": 1552772
+      },
+      "canvas_count": 1,
+      "renderers": [
+        {
+          "testid": "observatory-canvas",
+          "drawCalls": "9",
+          "cpuRenderMs": "0.29999998211860657",
+          "drawnNodes": "140",
+          "triangles": "3494",
+          "pixelRatio": "1",
+          "geometries": "8",
+          "textures": "1"
+        }
+      ],
+      "document_overflow": false
+    },
+    {
+      "elapsed_seconds": 662,
+      "project": "https://github.com/vercel/next-learn",
+      "mode": "Product",
+      "heap": {
+        "usedSize": 9592112,
+        "totalSize": 11673600,
+        "embedderHeapUsedSize": 2913704,
+        "backingStorageSize": 1536465
+      },
+      "canvas_count": 1,
+      "renderers": [
+        {
+          "testid": "observatory-canvas",
+          "drawCalls": "5",
+          "cpuRenderMs": "0.4000000059604645",
+          "drawnNodes": "80",
+          "triangles": "2030",
+          "pixelRatio": "1",
+          "geometries": "6",
+          "textures": "1"
+        }
+      ],
+      "document_overflow": false
+    },
+    {
+      "elapsed_seconds": 673,
+      "project": "https://github.com/vercel/next-learn",
+      "mode": "Journey",
+      "heap": {
+        "usedSize": 9475860,
+        "totalSize": 11935744,
+        "embedderHeapUsedSize": 2908488,
+        "backingStorageSize": 1542393
+      },
+      "canvas_count": 1,
+      "renderers": [
+        {
+          "testid": "observatory-canvas",
+          "drawCalls": "6",
+          "cpuRenderMs": "0.6000000238418579",
+          "drawnNodes": "140",
+          "triangles": "3578",
+          "pixelRatio": "1",
+          "geometries": "7",
+          "textures": "1"
+        }
+      ],
+      "document_overflow": false
+    },
+    {
+      "elapsed_seconds": 683,
+      "project": "https://github.com/vercel/next-learn",
+      "mode": "Architecture",
+      "heap": {
+        "usedSize": 9222460,
+        "totalSize": 11149312,
+        "embedderHeapUsedSize": 2728800,
+        "backingStorageSize": 1532948
+      },
+      "canvas_count": 1,
+      "renderers": [
+        {
+          "testid": "observatory-canvas",
+          "drawCalls": "6",
+          "cpuRenderMs": "0.6000000238418579",
+          "drawnNodes": "15",
+          "triangles": "1310",
+          "pixelRatio": "1",
+          "geometries": "7",
+          "textures": "1"
+        }
+      ],
+      "document_overflow": false
+    },
+    {
+      "elapsed_seconds": 694,
+      "project": "https://github.com/vercel/next-learn",
+      "mode": "Product",
+      "heap": {
+        "usedSize": 9942304,
+        "totalSize": 12197888,
+        "embedderHeapUsedSize": 3095888,
+        "backingStorageSize": 1537466
+      },
+      "canvas_count": 1,
+      "renderers": [
+        {
+          "testid": "observatory-canvas",
+          "drawCalls": "4",
+          "cpuRenderMs": "0.30000001192092896",
+          "drawnNodes": "1",
+          "triangles": "134",
+          "pixelRatio": "1",
+          "geometries": "4",
+          "textures": "1"
+        }
+      ],
+      "document_overflow": false
+    },
+    {
+      "elapsed_seconds": 705,
+      "project": "https://github.com/vercel/next-learn",
+      "mode": "Journey",
+      "heap": {
+        "usedSize": 10149840,
+        "totalSize": 12197888,
+        "embedderHeapUsedSize": 2787264,
+        "backingStorageSize": 1554523
+      },
+      "canvas_count": 1,
+      "renderers": [
+        {
+          "testid": "observatory-canvas",
+          "drawCalls": "8",
+          "cpuRenderMs": "0.9000000059604645",
+          "drawnNodes": "140",
+          "triangles": "5678",
+          "pixelRatio": "1",
+          "geometries": "9",
+          "textures": "1"
+        }
+      ],
+      "document_overflow": false
+    },
+    {
+      "elapsed_seconds": 715,
+      "project": "https://github.com/fastapi/full-stack-fastapi-template",
+      "mode": "Architecture",
+      "heap": {
+        "usedSize": 9558692,
+        "totalSize": 11673600,
+        "embedderHeapUsedSize": 3042472,
+        "backingStorageSize": 1536846
+      },
+      "canvas_count": 1,
+      "renderers": [
+        {
+          "testid": "observatory-canvas",
+          "drawCalls": "8",
+          "cpuRenderMs": "0.5999999940395355",
+          "drawnNodes": "16",
+          "triangles": "1798",
+          "pixelRatio": "1",
+          "geometries": "9",
+          "textures": "1"
+        }
+      ],
+      "document_overflow": false
+    },
+    {
+      "elapsed_seconds": 726,
+      "project": "https://github.com/fastapi/full-stack-fastapi-template",
+      "mode": "Product",
+      "heap": {
+        "usedSize": 9711884,
+        "totalSize": 11411456,
+        "embedderHeapUsedSize": 3009680,
+        "backingStorageSize": 1537493
+      },
+      "canvas_count": 1,
+      "renderers": [
+        {
+          "testid": "observatory-canvas",
+          "drawCalls": "7",
+          "cpuRenderMs": "0.5999999940395355",
+          "drawnNodes": "80",
+          "triangles": "1994",
+          "pixelRatio": "1",
+          "geometries": "8",
+          "textures": "1"
+        }
+      ],
+      "document_overflow": false
+    },
+    {
+      "elapsed_seconds": 737,
+      "project": "https://github.com/fastapi/full-stack-fastapi-template",
+      "mode": "Journey",
+      "heap": {
+        "usedSize": 10028532,
+        "totalSize": 11411456,
+        "embedderHeapUsedSize": 3008936,
+        "backingStorageSize": 1566253
+      },
+      "canvas_count": 1,
+      "renderers": [
+        {
+          "testid": "observatory-canvas",
+          "drawCalls": "11",
+          "cpuRenderMs": "0.5999999940395355",
+          "drawnNodes": "8",
+          "triangles": "754",
+          "pixelRatio": "1",
+          "geometries": "10",
+          "textures": "1"
+        }
+      ],
+      "document_overflow": false
+    },
+    {
+      "elapsed_seconds": 747,
+      "project": "https://github.com/fastapi/full-stack-fastapi-template",
+      "mode": "Architecture",
+      "heap": {
+        "usedSize": 8989176,
+        "totalSize": 11149312,
+        "embedderHeapUsedSize": 2857640,
+        "backingStorageSize": 1536817
+      },
+      "canvas_count": 1,
+      "renderers": [
+        {
+          "testid": "observatory-canvas",
+          "drawCalls": "8",
+          "cpuRenderMs": "1.2000000178813934",
+          "drawnNodes": "16",
+          "triangles": "1798",
+          "pixelRatio": "1",
+          "geometries": "9",
+          "textures": "1"
+        }
+      ],
+      "document_overflow": false
+    },
+    {
+      "elapsed_seconds": 758,
+      "project": "https://github.com/fastapi/full-stack-fastapi-template",
+      "mode": "Product",
+      "heap": {
+        "usedSize": 10063112,
+        "totalSize": 11935744,
+        "embedderHeapUsedSize": 3082640,
+        "backingStorageSize": 1545571
+      },
+      "canvas_count": 1,
+      "renderers": [
+        {
+          "testid": "observatory-canvas",
+          "drawCalls": "12",
+          "cpuRenderMs": "0.699999988079071",
+          "drawnNodes": "80",
+          "triangles": "2006",
+          "pixelRatio": "1",
+          "geometries": "13",
+          "textures": "1"
+        }
+      ],
+      "document_overflow": false
+    },
+    {
+      "elapsed_seconds": 769,
+      "project": "https://github.com/fastapi/full-stack-fastapi-template",
+      "mode": "Journey",
+      "heap": {
+        "usedSize": 9427836,
+        "totalSize": 11149312,
+        "embedderHeapUsedSize": 2913808,
+        "backingStorageSize": 1545721
+      },
+      "canvas_count": 1,
+      "renderers": [
+        {
+          "testid": "observatory-canvas",
+          "drawCalls": "8",
+          "cpuRenderMs": "0.800000011920929",
+          "drawnNodes": "140",
+          "triangles": "3242",
+          "pixelRatio": "1",
+          "geometries": "9",
+          "textures": "1"
+        }
+      ],
+      "document_overflow": false
+    },
+    {
+      "elapsed_seconds": 780,
+      "project": "https://github.com/pallets/flask",
+      "mode": "Architecture",
+      "heap": {
+        "usedSize": 9979404,
+        "totalSize": 12722176,
+        "embedderHeapUsedSize": 3819536,
+        "backingStorageSize": 1535461
+      },
+      "canvas_count": 1,
+      "renderers": [
+        {
+          "testid": "observatory-canvas",
+          "drawCalls": "5",
+          "cpuRenderMs": "0.5999999940395355",
+          "drawnNodes": "1",
+          "triangles": "242",
+          "pixelRatio": "1",
+          "geometries": "4",
+          "textures": "1"
+        }
+      ],
+      "document_overflow": false
+    },
+    {
+      "elapsed_seconds": 790,
+      "project": "https://github.com/pallets/flask",
+      "mode": "Product",
+      "heap": {
+        "usedSize": 9806412,
+        "totalSize": 11673600,
+        "embedderHeapUsedSize": 2890024,
+        "backingStorageSize": 1537776
+      },
+      "canvas_count": 1,
+      "renderers": [
+        {
+          "testid": "observatory-canvas",
+          "drawCalls": "5",
+          "cpuRenderMs": "0.5",
+          "drawnNodes": "80",
+          "triangles": "2030",
+          "pixelRatio": "1",
+          "geometries": "6",
+          "textures": "1"
+        }
+      ],
+      "document_overflow": false
+    },
+    {
+      "elapsed_seconds": 801,
+      "project": "https://github.com/pallets/flask",
+      "mode": "Journey",
+      "heap": {
+        "usedSize": 9722804,
+        "totalSize": 10887168,
+        "embedderHeapUsedSize": 2841496,
+        "backingStorageSize": 1548679
+      },
+      "canvas_count": 1,
+      "renderers": [
+        {
+          "testid": "observatory-canvas",
+          "drawCalls": "6",
+          "cpuRenderMs": "0.8999999761581421",
+          "drawnNodes": "140",
+          "triangles": "3578",
+          "pixelRatio": "1",
+          "geometries": "7",
+          "textures": "1"
+        }
+      ],
+      "document_overflow": false
+    },
+    {
+      "elapsed_seconds": 812,
+      "project": "https://github.com/pallets/flask",
+      "mode": "Architecture",
+      "heap": {
+        "usedSize": 9917068,
+        "totalSize": 11673600,
+        "embedderHeapUsedSize": 2775728,
+        "backingStorageSize": 1552037
+      },
+      "canvas_count": 1,
+      "renderers": [
+        {
+          "testid": "observatory-canvas",
+          "drawCalls": "10",
+          "cpuRenderMs": "1.5",
+          "drawnNodes": "136",
+          "triangles": "3614",
+          "pixelRatio": "1",
+          "geometries": "11",
+          "textures": "1"
+        }
+      ],
+      "document_overflow": false
+    },
+    {
+      "elapsed_seconds": 823,
+      "project": "https://github.com/pallets/flask",
+      "mode": "Product",
+      "heap": {
+        "usedSize": 10337960,
+        "totalSize": 12460032,
+        "embedderHeapUsedSize": 3806984,
+        "backingStorageSize": 1534989
+      },
+      "canvas_count": 1,
+      "renderers": [
+        {
+          "testid": "observatory-canvas",
+          "drawCalls": "4",
+          "cpuRenderMs": "0.3999999761581421",
+          "drawnNodes": "1",
+          "triangles": "134",
+          "pixelRatio": "1",
+          "geometries": "4",
+          "textures": "1"
+        }
+      ],
+      "document_overflow": false
+    },
+    {
+      "elapsed_seconds": 834,
+      "project": "https://github.com/pallets/flask",
+      "mode": "Journey",
+      "heap": {
+        "usedSize": 9429208,
+        "totalSize": 11411456,
+        "embedderHeapUsedSize": 2886120,
+        "backingStorageSize": 1548832
+      },
+      "canvas_count": 1,
+      "renderers": [
+        {
+          "testid": "observatory-canvas",
+          "drawCalls": "6",
+          "cpuRenderMs": "0.5999999940395355",
+          "drawnNodes": "140",
+          "triangles": "3578",
+          "pixelRatio": "1",
+          "geometries": "7",
+          "textures": "1"
+        }
+      ],
+      "document_overflow": false
+    },
+    {
+      "elapsed_seconds": 844,
+      "project": "https://github.com/expressjs/express",
+      "mode": "Architecture",
+      "heap": {
+        "usedSize": 9601144,
+        "totalSize": 11411456,
+        "embedderHeapUsedSize": 2958960,
+        "backingStorageSize": 1532051
+      },
+      "canvas_count": 1,
+      "renderers": [
+        {
+          "testid": "observatory-canvas",
+          "drawCalls": "7",
+          "cpuRenderMs": "0.5",
+          "drawnNodes": "6",
+          "triangles": "734",
+          "pixelRatio": "1",
+          "geometries": "8",
+          "textures": "1"
+        }
+      ],
+      "document_overflow": false
+    },
+    {
+      "elapsed_seconds": 855,
+      "project": "https://github.com/expressjs/express",
+      "mode": "Product",
+      "heap": {
+        "usedSize": 9383700,
+        "totalSize": 11673600,
+        "embedderHeapUsedSize": 2843328,
+        "backingStorageSize": 1544713
+      },
+      "canvas_count": 1,
+      "renderers": [
+        {
+          "testid": "observatory-canvas",
+          "drawCalls": "9",
+          "cpuRenderMs": "0.4000000059604645",
+          "drawnNodes": "80",
+          "triangles": "7298",
+          "pixelRatio": "1",
+          "geometries": "10",
+          "textures": "1"
+        }
+      ],
+      "document_overflow": false
+    },
+    {
+      "elapsed_seconds": 866,
+      "project": "https://github.com/expressjs/express",
+      "mode": "Journey",
+      "heap": {
+        "usedSize": 10027500,
+        "totalSize": 11673600,
+        "embedderHeapUsedSize": 3089272,
+        "backingStorageSize": 1546309
+      },
+      "canvas_count": 1,
+      "renderers": [
+        {
+          "testid": "observatory-canvas",
+          "drawCalls": "8",
+          "cpuRenderMs": "0.7999999821186066",
+          "drawnNodes": "5",
+          "triangles": "550",
+          "pixelRatio": "1",
+          "geometries": "7",
+          "textures": "1"
+        }
+      ],
+      "document_overflow": false
+    },
+    {
+      "elapsed_seconds": 876,
+      "project": "https://github.com/expressjs/express",
+      "mode": "Architecture",
+      "heap": {
+        "usedSize": 8857344,
+        "totalSize": 10625024,
+        "embedderHeapUsedSize": 2871944,
+        "backingStorageSize": 1532140
+      },
+      "canvas_count": 1,
+      "renderers": [
+        {
+          "testid": "observatory-canvas",
+          "drawCalls": "7",
+          "cpuRenderMs": "1.7000000178813934",
+          "drawnNodes": "6",
+          "triangles": "734",
+          "pixelRatio": "1",
+          "geometries": "8",
+          "textures": "1"
+        }
+      ],
+      "document_overflow": false
+    },
+    {
+      "elapsed_seconds": 887,
+      "project": "https://github.com/expressjs/express",
+      "mode": "Product",
+      "heap": {
+        "usedSize": 9578532,
+        "totalSize": 11149312,
+        "embedderHeapUsedSize": 2827816,
+        "backingStorageSize": 1544837
+      },
+      "canvas_count": 1,
+      "renderers": [
+        {
+          "testid": "observatory-canvas",
+          "drawCalls": "9",
+          "cpuRenderMs": "0.5",
+          "drawnNodes": "80",
+          "triangles": "7298",
+          "pixelRatio": "1",
+          "geometries": "10",
+          "textures": "1"
+        }
+      ],
+      "document_overflow": false
+    },
+    {
+      "elapsed_seconds": 897,
+      "project": "https://github.com/expressjs/express",
+      "mode": "Journey",
+      "heap": {
+        "usedSize": 9445584,
+        "totalSize": 11411456,
+        "embedderHeapUsedSize": 2826552,
+        "backingStorageSize": 1555151
+      },
+      "canvas_count": 1,
+      "renderers": [
+        {
+          "testid": "observatory-canvas",
+          "drawCalls": "10",
+          "cpuRenderMs": "0.5",
+          "drawnNodes": "82",
+          "triangles": "9062",
+          "pixelRatio": "1",
+          "geometries": "11",
+          "textures": "1"
+        }
+      ],
+      "document_overflow": false
+    }
+  ],
+  "context_losses": 8,
+  "context_recoveries": 8,
+  "duration_seconds": 907,
+  "status": "passed",
+  "cleanup": {
+    "canvas_count": 0
+  }
+}

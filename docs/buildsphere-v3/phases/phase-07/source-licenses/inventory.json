@@ -1,0 +1,50 @@
+[
+  {
+    "repository": "https://github.com/pallets/flask",
+    "commit": "49943b5a94413a530761350f04e896f76e8d620e",
+    "license_record": {
+      "path": "LICENSE.txt",
+      "sha256": "489a8e1108509ed98a37bb983e11e0f7e1d31f0bd8f99a79c8448e7ff37d07ea",
+      "recorded_lines": 28,
+      "total_lines": 28,
+      "copied_file": "flask.txt"
+    },
+    "purpose": "Source analysis/evidence only; no third-party source executed or adopted into the application."
+  },
+  {
+    "repository": "https://github.com/expressjs/express",
+    "commit": "43fca52d28a422c8be48fd489cbd4f2d6152bab6",
+    "license_record": {
+      "path": "LICENSE",
+      "sha256": "95a5762890e5c1c9808921cef095661fc482c5e1f0bba31446ac85595df6237c",
+      "recorded_lines": 24,
+      "total_lines": 24,
+      "copied_file": "express.txt"
+    },
+    "purpose": "Source analysis/evidence only; no third-party source executed or adopted into the application."
+  },
+  {
+    "repository": "https://github.com/vercel/next-learn",
+    "commit": "bb2558441a6673ab76c89914c25018bffa27a2ba",
+    "license_record": {
+      "path": "license.md",
+      "sha256": "e4f76a7a19ef2989dd79339bd3abf8afcf1d6f065e5a10c76c19415ffd727eb3",
+      "recorded_lines": 21,
+      "total_lines": 21,
+      "copied_file": "next-learn.txt"
+    },
+    "purpose": "Source analysis/evidence only; no third-party source executed or adopted into the application."
+  },
+  {
+    "repository": "https://github.com/fastapi/full-stack-fastapi-template",
+    "commit": "af086764b3615706f278f79273e86df682338108",
+    "license_record": {
+      "path": "LICENSE",
+      "sha256": "0bd4e76cdd06ab24cce2de5e74f490920897f90a22ad35e8403ed006d4560f48",
+      "recorded_lines": 21,
+      "total_lines": 21,
+      "copied_file": "full-stack-fastapi-template.txt"
+    },
+    "purpose": "Source analysis/evidence only; no third-party source executed or adopted into the application."
+  }
+]

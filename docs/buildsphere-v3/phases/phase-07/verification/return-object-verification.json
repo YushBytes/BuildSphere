@@ -1,0 +1,77 @@
+{
+  "status": "completed",
+  "node": {
+    "id": "6d61afcd9c3a3a0db69b90ff",
+    "kind": "function",
+    "name": "read_items",
+    "path": "backend/app/api/routes/items.py",
+    "line_start": 14,
+    "line_end": 41,
+    "attrs": {
+      "symbol_kind": "function",
+      "signature": "(session: SessionDep, current_user: CurrentUser, skip: int=0, limit: int=100) -> Any",
+      "decorators": [
+        "router.get"
+      ],
+      "support": "full"
+    }
+  },
+  "edge": null,
+  "job": {
+    "id": "a0348339-07f1-44f5-a2f5-5822ae39760b",
+    "version_id": "864ec2c6-1c7c-40ab-9198-f7704eb94ffe",
+    "analysis_id": "9b7850b5-6f56-4df9-a33a-526cf2d5b820",
+    "status": "completed",
+    "error_code": null,
+    "error_message": null,
+    "result": {
+      "claims": [
+        {
+          "id": "1",
+          "category": "ai_inferred",
+          "text": "read_items returns an ItemsPublic object.",
+          "evidence_ids": [
+            "400d43e22be193896a2aca5383d5e51dfc1baac259467031bc003ff7d3c2bcbe"
+          ],
+          "support_check": "scope_validated"
+        }
+      ],
+      "uncertainty": "These explanations are interpretations of static source.",
+      "evidence": [
+        {
+          "category": "source_confirmed",
+          "id": "400d43e22be193896a2aca5383d5e51dfc1baac259467031bc003ff7d3c2bcbe",
+          "project_id": "b607dc9e-178a-4b97-bff7-1f191c6bf438",
+          "version_id": "864ec2c6-1c7c-40ab-9198-f7704eb94ffe",
+          "analysis_id": "9b7850b5-6f56-4df9-a33a-526cf2d5b820",
+          "producer_version": "pi-2.3",
+          "symbol_id": "6d61afcd9c3a3a0db69b90ff",
+          "declared_route": null,
+          "file_id": "f93a222f-f654-47aa-a78a-dd919755e9bd",
+          "path": "backend/app/api/routes/items.py",
+          "sha256": "aff58d56d28abf347b95026392745929262449131137df42ada4a3cb1d60cde8",
+          "start_line": 41,
+          "end_line": 41,
+          "lines": [
+            "    return ItemsPublic(data=items, count=count)"
+          ]
+        }
+      ],
+      "model": "qwen3.5:4b",
+      "model_digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+      "prompt_version": 5,
+      "index_version": 1,
+      "generation_ms": 6250,
+      "generation_metrics": {
+        "prompt_bytes": 293,
+        "system_bytes": 771,
+        "response_bytes": 154,
+        "prompt_tokens": 240,
+        "completion_tokens": 56,
+        "time_to_first_token_ms": null
+      }
+    },
+    "cached": false
+  },
+  "wall_seconds": 27.312999999994645
+}

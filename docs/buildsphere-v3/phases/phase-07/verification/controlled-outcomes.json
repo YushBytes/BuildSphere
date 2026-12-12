@@ -1,0 +1,55 @@
+{
+  "project": "6c5d5227-029d-4d5e-8185-24095a22703e",
+  "version": "dc01ebc0-dcb2-4646-9f02-c63cbf4df7c6",
+  "analysis": "8e63210f-2591-4551-9b07-b7166b2f5f08",
+  "unsupported_source": {
+    "version_id": "dc01ebc0-dcb2-4646-9f02-c63cbf4df7c6",
+    "analysis_id": "8e63210f-2591-4551-9b07-b7166b2f5f08",
+    "nodes": [
+      {
+        "id": "bc913757eb75125e8d21b736",
+        "kind": "file",
+        "name": "Unsupported.java",
+        "path": "Unsupported.java",
+        "line_start": null,
+        "line_end": null,
+        "attrs": {
+          "language": "java",
+          "category": "source",
+          "size": 60,
+          "content_status": "stored"
+        }
+      }
+    ],
+    "edges": [],
+    "total_nodes": 1,
+    "loaded_nodes": 1,
+    "total_scope_edges": 0,
+    "loaded_edges": 0,
+    "limit": 120,
+    "offset": 0,
+    "has_more": false,
+    "truncated": false,
+    "prefix": "",
+    "edge_scope": "Relationships between the current node page; not the entire matching graph."
+  },
+  "unresolved_dispatch": {
+    "selected": {
+      "id": "756205eff0baea443389a83d",
+      "kind": "function",
+      "name": "dispatch",
+      "path": "dynamic.py",
+      "line_start": 1,
+      "line_end": 2,
+      "attrs": {
+        "symbol_kind": "function",
+        "signature": "(registry, name)",
+        "decorators": [],
+        "support": "full"
+      }
+    },
+    "outgoing_calls": [],
+    "semantics": "No stored resolved target; no invented edge or exhaustive unresolved-reference claim."
+  },
+  "status": "passed"
+}

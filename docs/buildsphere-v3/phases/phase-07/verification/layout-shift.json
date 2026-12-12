@@ -1,0 +1,1280 @@
+[
+  {
+    "repository": "https://github.com/pallets/flask",
+    "viewport": {
+      "width": 1920,
+      "height": 1080
+    },
+    "wall_ms": 2884.3652,
+    "cls": 0.005080625212241592,
+    "shifts": [
+      {
+        "value": 0.0009241886845341435,
+        "start": 406.2999999821186,
+        "sources": [
+          "DIV",
+          "LI"
+        ]
+      },
+      {
+        "value": 0.0012192161779835391,
+        "start": 914,
+        "sources": [
+          "DIV"
+        ]
+      },
+      {
+        "value": 0.00293722034972391,
+        "start": 1348.3999999761581,
+        "sources": [
+          "DETAILS",
+          "LABEL",
+          "LABEL"
+        ]
+      }
+    ],
+    "overflow": false,
+    "renderer": {
+      "testid": "observatory-canvas",
+      "drawCalls": "5",
+      "cpuRenderMs": "1.5999999940395355",
+      "drawnNodes": "7",
+      "frustumNodes": "7",
+      "triangles": "1190",
+      "pixelRatio": "1",
+      "geometries": "6",
+      "textures": "1"
+    }
+  },
+  {
+    "repository": "https://github.com/pallets/flask",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "wall_ms": 2220.1164,
+    "cls": 0.007768794173043126,
+    "shifts": [
+      {
+        "value": 0.001971602527006173,
+        "start": 450.90000000596046,
+        "sources": [
+          "DIV",
+          "LI"
+        ]
+      },
+      {
+        "value": 0.0026009945130315505,
+        "start": 554.5999999940395,
+        "sources": [
+          "DIV"
+        ]
+      },
+      {
+        "value": 0.002920702924061214,
+        "start": 640.5999999940395,
+        "sources": [
+          "LABEL",
+          "DETAILS",
+          "LABEL"
+        ]
+      },
+      {
+        "value": 0.000049770653493119853,
+        "start": 696.6999999880791,
+        "sources": [
+          "SPAN",
+          "SPAN",
+          "SPAN"
+        ]
+      },
+      {
+        "value": 0.00004701935777284808,
+        "start": 711.5999999940395,
+        "sources": [
+          "SPAN",
+          "SPAN",
+          "SPAN"
+        ]
+      },
+      {
+        "value": 0.00003666730967078189,
+        "start": 729.0999999940395,
+        "sources": [
+          "SPAN",
+          "SPAN",
+          "SPAN"
+        ]
+      },
+      {
+        "value": 0.000040914778846772125,
+        "start": 745.4000000059605,
+        "sources": [
+          "SPAN",
+          "SPAN",
+          "SPAN",
+          "SPAN"
+        ]
+      },
+      {
+        "value": 0.00003945995691872428,
+        "start": 761.5999999940395,
+        "sources": [
+          "SPAN",
+          "SPAN",
+          "SPAN",
+          "SPAN"
+        ]
+      },
+      {
+        "value": 0.000023782813303755147,
+        "start": 778,
+        "sources": [
+          "SPAN",
+          "SPAN"
+        ]
+      },
+      {
+        "value": 0.000018234792952674898,
+        "start": 795.0999999940395,
+        "sources": [
+          "SPAN",
+          "SPAN"
+        ]
+      },
+      {
+        "value": 0.000015125868055555556,
+        "start": 811.5999999940395,
+        "sources": [
+          "SPAN",
+          "SPAN"
+        ]
+      },
+      {
+        "value": 0.000004518677929955419,
+        "start": 828.8000000119209,
+        "sources": [
+          "SPAN"
+        ]
+      }
+    ],
+    "overflow": false,
+    "renderer": {
+      "testid": "observatory-canvas",
+      "drawCalls": "5",
+      "cpuRenderMs": "0.800000011920929",
+      "drawnNodes": "7",
+      "frustumNodes": "7",
+      "triangles": "1190",
+      "pixelRatio": "1",
+      "geometries": "6",
+      "textures": "1"
+    }
+  },
+  {
+    "repository": "https://github.com/pallets/flask",
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "wall_ms": 2087.1705999999995,
+    "cls": 0.010330316424342127,
+    "shifts": [
+      {
+        "value": 0.0001181974652838813,
+        "start": 257.40000000596046,
+        "sources": [
+          "LI"
+        ]
+      },
+      {
+        "value": 0.002284597806365745,
+        "start": 314.2999999821186,
+        "sources": [
+          "DIV"
+        ]
+      },
+      {
+        "value": 0.0033872270657328823,
+        "start": 364.09999999403954,
+        "sources": [
+          "DIV"
+        ]
+      },
+      {
+        "value": 0.0038035774184754356,
+        "start": 512.5999999940395,
+        "sources": [
+          "LABEL",
+          "DETAILS",
+          "LABEL"
+        ]
+      },
+      {
+        "value": 0.00029484102521472793,
+        "start": 519.7999999821186,
+        "sources": [
+          "SPAN"
+        ]
+      },
+      {
+        "value": 0.00031841817110103346,
+        "start": 533,
+        "sources": [
+          "SPAN"
+        ]
+      },
+      {
+        "value": 0.0000660201822595674,
+        "start": 539.1999999880791,
+        "sources": [
+          "SPAN",
+          "SPAN"
+        ]
+      },
+      {
+        "value": 0.000019491706398171366,
+        "start": 555.6999999880791,
+        "sources": [
+          "SPAN"
+        ]
+      },
+      {
+        "value": 0.000012653361627057168,
+        "start": 572.5,
+        "sources": [
+          "SPAN"
+        ]
+      },
+      {
+        "value": 0.000008640374474934028,
+        "start": 589.2999999821186,
+        "sources": [
+          "SPAN"
+        ]
+      },
+      {
+        "value": 0.0000062122562777471715,
+        "start": 605.2999999821186,
+        "sources": [
+          "SPAN"
+        ]
+      },
+      {
+        "value": 0.000004538492831389111,
+        "start": 623,
+        "sources": [
+          "SPAN"
+        ]
+      },
+      {
+        "value": 0.0000034433667773717602,
+        "start": 639.1999999880791,
+        "sources": [
+          "SPAN"
+        ]
+      },
+      {
+        "value": 0.0000024577315221839815,
+        "start": 655.7999999821186,
+        "sources": [
+          "SPAN"
+        ]
+      }
+    ],
+    "overflow": false,
+    "renderer": {
+      "testid": "observatory-canvas",
+      "drawCalls": "5",
+      "cpuRenderMs": "0.800000011920929",
+      "drawnNodes": "7",
+      "frustumNodes": "7",
+      "triangles": "1190",
+      "pixelRatio": "1",
+      "geometries": "6",
+      "textures": "1"
+    }
+  },
+  {
+    "repository": "https://github.com/pallets/flask",
+    "viewport": {
+      "width": 1024,
+      "height": 768
+    },
+    "wall_ms": 2134.784600000001,
+    "cls": 0.012160844130751988,
+    "shifts": [
+      {
+        "value": 0.003085590898990631,
+        "start": 314.90000000596046,
+        "sources": [
+          "DIV",
+          "LI"
+        ]
+      },
+      {
+        "value": 0.005053268124659857,
+        "start": 358.5,
+        "sources": [
+          "DIV",
+          "LI",
+          "LI",
+          "LI"
+        ]
+      },
+      {
+        "value": 0.0038733151741325855,
+        "start": 535.3000000119209,
+        "sources": [
+          "LABEL",
+          "LABEL"
+        ]
+      },
+      {
+        "value": 0.000008052913472056389,
+        "start": 575.2000000178814,
+        "sources": [
+          "SPAN"
+        ]
+      },
+      {
+        "value": 0.000058272387832403176,
+        "start": 587.8000000119209,
+        "sources": [
+          "SPAN"
+        ]
+      },
+      {
+        "value": 0.00003519058615590135,
+        "start": 605,
+        "sources": [
+          "SPAN"
+        ]
+      },
+      {
+        "value": 0.00002051598858088255,
+        "start": 623.2000000178814,
+        "sources": [
+          "SPAN"
+        ]
+      },
+      {
+        "value": 0.000011247194682558378,
+        "start": 637.8000000119209,
+        "sources": [
+          "SPAN"
+        ]
+      },
+      {
+        "value": 0.000006707734428346157,
+        "start": 654.3000000119209,
+        "sources": [
+          "SPAN"
+        ]
+      },
+      {
+        "value": 0.000004244735464453697,
+        "start": 672.1000000238419,
+        "sources": [
+          "SPAN"
+        ]
+      },
+      {
+        "value": 0.0000027604983188211918,
+        "start": 687.8000000119209,
+        "sources": [
+          "SPAN"
+        ]
+      },
+      {
+        "value": 0.0000016778940334916115,
+        "start": 704.7000000178814,
+        "sources": [
+          "SPAN"
+        ]
+      }
+    ],
+    "overflow": false,
+    "renderer": {
+      "testid": "observatory-canvas",
+      "drawCalls": "5",
+      "cpuRenderMs": "0.7000000178813934",
+      "drawnNodes": "7",
+      "frustumNodes": "7",
+      "triangles": "1190",
+      "pixelRatio": "1",
+      "geometries": "6",
+      "textures": "1"
+    }
+  },
+  {
+    "repository": "https://github.com/pallets/flask",
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "wall_ms": 2098.0925000000007,
+    "cls": 0.00933239667210728,
+    "shifts": [
+      {
+        "value": 0.00021033408120274544,
+        "start": 264,
+        "sources": [
+          "LI"
+        ]
+      },
+      {
+        "value": 0.003021441400051117,
+        "start": 323.40000000596046,
+        "sources": [
+          "DIV",
+          "LI",
+          "LI",
+          "LI"
+        ]
+      },
+      {
+        "value": 0.005809972761198878,
+        "start": 504.7999999821186,
+        "sources": [
+          "LABEL",
+          "LABEL",
+          "DETAILS"
+        ]
+      },
+      {
+        "value": 0.00012493401300162077,
+        "start": 523.6999999880791,
+        "sources": [
+          "SPAN"
+        ]
+      },
+      {
+        "value": 0.00004696188261732459,
+        "start": 535.2999999821186,
+        "sources": [
+          "SPAN"
+        ]
+      },
+      {
+        "value": 0.000047962472308427095,
+        "start": 547.6999999880791,
+        "sources": [
+          "SPAN",
+          "SPAN"
+        ]
+      },
+      {
+        "value": 0.00003029774719228347,
+        "start": 567.1999999880791,
+        "sources": [
+          "SPAN",
+          "SPAN"
+        ]
+      },
+      {
+        "value": 0.00002116011455655098,
+        "start": 581.9000000059605,
+        "sources": [
+          "SPAN",
+          "SPAN"
+        ]
+      },
+      {
+        "value": 0.000014722347259521484,
+        "start": 598.1999999880791,
+        "sources": [
+          "SPAN",
+          "SPAN"
+        ]
+      },
+      {
+        "value": 0.00000460985271881024,
+        "start": 614.4000000059605,
+        "sources": [
+          "SPAN"
+        ]
+      }
+    ],
+    "overflow": false,
+    "renderer": {
+      "testid": "observatory-canvas",
+      "drawCalls": "5",
+      "cpuRenderMs": "0.800000011920929",
+      "drawnNodes": "7",
+      "frustumNodes": "7",
+      "triangles": "1190",
+      "pixelRatio": "1",
+      "geometries": "6",
+      "textures": "1"
+    }
+  },
+  {
+    "repository": "https://github.com/pallets/flask",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "wall_ms": 2190.4948000000004,
+    "cls": 0.0005148052926550363,
+    "shifts": [
+      {
+        "value": 0.00008695557509161623,
+        "start": 267.30000001192093,
+        "sources": [
+          "LI",
+          "LI",
+          "LI"
+        ]
+      },
+      {
+        "value": 0.00020251883708437217,
+        "start": 618.5999999940395,
+        "sources": [
+          "SPAN"
+        ]
+      },
+      {
+        "value": 0.00008275150350396443,
+        "start": 634.3000000119209,
+        "sources": [
+          "SPAN"
+        ]
+      },
+      {
+        "value": 0.000051705558569594644,
+        "start": 651.3000000119209,
+        "sources": [
+          "SPAN"
+        ]
+      },
+      {
+        "value": 0.000035174088113992874,
+        "start": 668.2000000178814,
+        "sources": [
+          "SPAN"
+        ]
+      },
+      {
+        "value": 0.000024620208127797946,
+        "start": 684.2000000178814,
+        "sources": [
+          "SPAN"
+        ]
+      },
+      {
+        "value": 0.000018007181248088626,
+        "start": 701.7000000178814,
+        "sources": [
+          "SPAN"
+        ]
+      },
+      {
+        "value": 0.000013072340915609402,
+        "start": 717.4000000059605,
+        "sources": [
+          "SPAN"
+        ]
+      }
+    ],
+    "overflow": false,
+    "renderer": {
+      "testid": "observatory-canvas",
+      "drawCalls": "5",
+      "cpuRenderMs": "0.699999988079071",
+      "drawnNodes": "7",
+      "frustumNodes": "7",
+      "triangles": "1190",
+      "pixelRatio": "1",
+      "geometries": "6",
+      "textures": "1"
+    }
+  },
+  {
+    "repository": "https://github.com/fastapi/full-stack-fastapi-template",
+    "viewport": {
+      "width": 1920,
+      "height": 1080
+    },
+    "wall_ms": 2174.7034000000003,
+    "cls": 0.006733132735201359,
+    "shifts": [
+      {
+        "value": 0.000013454241026576165,
+        "start": 263,
+        "sources": [
+          "LI"
+        ]
+      },
+      {
+        "value": 0.0008223300509982639,
+        "start": 456.2999999821186,
+        "sources": [
+          "DIV"
+        ]
+      },
+      {
+        "value": 0.0033210480458451884,
+        "start": 571,
+        "sources": [
+          "LABEL",
+          "LABEL",
+          "DETAILS"
+        ]
+      },
+      {
+        "value": 0.0012192161779835391,
+        "start": 583,
+        "sources": [
+          "DIV"
+        ]
+      },
+      {
+        "value": 0.00017464209976510256,
+        "start": 589.4000000059605,
+        "sources": [
+          "SPAN"
+        ]
+      },
+      {
+        "value": 0.00010042688189220037,
+        "start": 598.5999999940395,
+        "sources": [
+          "SPAN",
+          "SPAN",
+          "SPAN"
+        ]
+      },
+      {
+        "value": 0.0002458878505377122,
+        "start": 615.1999999880791,
+        "sources": [
+          "SPAN",
+          "SPAN",
+          "SPAN",
+          "SPAN"
+        ]
+      },
+      {
+        "value": 0.0002671153064617895,
+        "start": 631.6999999880791,
+        "sources": [
+          "SPAN",
+          "SPAN",
+          "SPAN",
+          "SPAN",
+          "SPAN"
+        ]
+      },
+      {
+        "value": 0.00015105932730215567,
+        "start": 648.0999999940395,
+        "sources": [
+          "SPAN",
+          "SPAN",
+          "SPAN",
+          "SPAN",
+          "SPAN"
+        ]
+      },
+      {
+        "value": 0.00009823188860229994,
+        "start": 664.7999999821186,
+        "sources": [
+          "SPAN",
+          "SPAN",
+          "SPAN",
+          "SPAN",
+          "SPAN"
+        ]
+      },
+      {
+        "value": 0.0001277635519396621,
+        "start": 681.0999999940395,
+        "sources": [
+          "SPAN",
+          "SPAN",
+          "SPAN",
+          "SPAN",
+          "SPAN"
+        ]
+      },
+      {
+        "value": 0.0000779737268455725,
+        "start": 698,
+        "sources": [
+          "SPAN",
+          "SPAN",
+          "SPAN",
+          "SPAN",
+          "SPAN"
+        ]
+      },
+      {
+        "value": 0.00004801529228932573,
+        "start": 714.5,
+        "sources": [
+          "SPAN",
+          "SPAN",
+          "SPAN",
+          "SPAN",
+          "SPAN"
+        ]
+      },
+      {
+        "value": 0.000028365523726851855,
+        "start": 731.5,
+        "sources": [
+          "SPAN",
+          "SPAN",
+          "SPAN",
+          "SPAN"
+        ]
+      },
+      {
+        "value": 0.00002049198857060185,
+        "start": 747.6999999880791,
+        "sources": [
+          "SPAN",
+          "SPAN",
+          "SPAN",
+          "SPAN"
+        ]
+      },
+      {
+        "value": 0.000014401286717795542,
+        "start": 764.9000000059605,
+        "sources": [
+          "SPAN",
+          "SPAN",
+          "SPAN",
+          "SPAN"
+        ]
+      },
+      {
+        "value": 0.0000016326668821735147,
+        "start": 781.4000000059605,
+        "sources": [
+          "SPAN"
+        ]
+      },
+      {
+        "value": 0.0000010768278145495756,
+        "start": 798.5999999940395,
+        "sources": [
+          "SPAN"
+        ]
+      }
+    ],
+    "overflow": false,
+    "renderer": {
+      "testid": "observatory-canvas",
+      "drawCalls": "8",
+      "cpuRenderMs": "1.0999999940395355",
+      "drawnNodes": "16",
+      "frustumNodes": "16",
+      "triangles": "1798",
+      "pixelRatio": "1",
+      "geometries": "9",
+      "textures": "1"
+    }
+  },
+  {
+    "repository": "https://github.com/fastapi/full-stack-fastapi-template",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "wall_ms": 2159.6528,
+    "cls": 0.01237247812613865,
+    "shifts": [
+      {
+        "value": 0.000028702380856695818,
+        "start": 268.59999999403954,
+        "sources": [
+          "LI"
+        ]
+      },
+      {
+        "value": 0.0017543041087962963,
+        "start": 425.2999999821186,
+        "sources": [
+          "DIV"
+        ]
+      },
+      {
+        "value": 0.009542637535901063,
+        "start": 550.5999999940395,
+        "sources": [
+          "DIV",
+          "LABEL",
+          "DETAILS",
+          "LABEL"
+        ]
+      },
+      {
+        "value": 0.00007769727667663324,
+        "start": 590.5999999940395,
+        "sources": [
+          "SPAN",
+          "SPAN",
+          "SPAN"
+        ]
+      },
+      {
+        "value": 0.0003003023124035494,
+        "start": 602.1999999880791,
+        "sources": [
+          "SPAN",
+          "SPAN",
+          "SPAN",
+          "SPAN",
+          "SPAN"
+        ]
+      },
+      {
+        "value": 0.00023706603082936813,
+        "start": 619.5999999940395,
+        "sources": [
+          "SPAN",
+          "SPAN",
+          "SPAN",
+          "SPAN",
+          "SPAN"
+        ]
+      },
+      {
+        "value": 0.000154508530521262,
+        "start": 636.4000000059605,
+        "sources": [
+          "SPAN",
+          "SPAN",
+          "SPAN",
+          "SPAN",
+          "SPAN"
+        ]
+      },
+      {
+        "value": 0.00009224470057441701,
+        "start": 653.2999999821186,
+        "sources": [
+          "SPAN",
+          "SPAN",
+          "SPAN",
+          "SPAN",
+          "SPAN"
+        ]
+      },
+      {
+        "value": 0.00005734324095507545,
+        "start": 668.9000000059605,
+        "sources": [
+          "SPAN",
+          "SPAN",
+          "SPAN",
+          "SPAN"
+        ]
+      },
+      {
+        "value": 0.00003352399912390689,
+        "start": 686.4000000059605,
+        "sources": [
+          "SPAN",
+          "SPAN",
+          "SPAN"
+        ]
+      },
+      {
+        "value": 0.00004798883718064129,
+        "start": 702.5999999940395,
+        "sources": [
+          "SPAN",
+          "SPAN",
+          "SPAN",
+          "SPAN"
+        ]
+      },
+      {
+        "value": 0.00003483704199352709,
+        "start": 718.9000000059605,
+        "sources": [
+          "SPAN",
+          "SPAN",
+          "SPAN",
+          "SPAN"
+        ]
+      },
+      {
+        "value": 0.000008485812382115913,
+        "start": 735.7999999821186,
+        "sources": [
+          "SPAN",
+          "SPAN"
+        ]
+      },
+      {
+        "value": 0.000002836317944101509,
+        "start": 752.6999999880791,
+        "sources": [
+          "SPAN"
+        ]
+      }
+    ],
+    "overflow": false,
+    "renderer": {
+      "testid": "observatory-canvas",
+      "drawCalls": "8",
+      "cpuRenderMs": "1.0999999940395355",
+      "drawnNodes": "16",
+      "frustumNodes": "16",
+      "triangles": "1798",
+      "pixelRatio": "1",
+      "geometries": "9",
+      "textures": "1"
+    }
+  },
+  {
+    "repository": "https://github.com/fastapi/full-stack-fastapi-template",
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "wall_ms": 2207.5362000000023,
+    "cls": 0.010953859818155602,
+    "shifts": [
+      {
+        "value": 0.002284597806365745,
+        "start": 317.39999997615814,
+        "sources": [
+          "DIV"
+        ]
+      },
+      {
+        "value": 0.00003737857992459138,
+        "start": 347,
+        "sources": [
+          "LI"
+        ]
+      },
+      {
+        "value": 0.0033872270657328823,
+        "start": 445.19999998807907,
+        "sources": [
+          "DIV"
+        ]
+      },
+      {
+        "value": 0.0052446563661323825,
+        "start": 653.3999999761581,
+        "sources": [
+          "LABEL",
+          "DETAILS",
+          "LABEL"
+        ]
+      }
+    ],
+    "overflow": false,
+    "renderer": {
+      "testid": "observatory-canvas",
+      "drawCalls": "8",
+      "cpuRenderMs": "1.199999988079071",
+      "drawnNodes": "16",
+      "frustumNodes": "16",
+      "triangles": "1798",
+      "pixelRatio": "1",
+      "geometries": "9",
+      "textures": "1"
+    }
+  },
+  {
+    "repository": "https://github.com/fastapi/full-stack-fastapi-template",
+    "viewport": {
+      "width": 1024,
+      "height": 768
+    },
+    "wall_ms": 2118.4710000000014,
+    "cls": 0.013722412656837452,
+    "shifts": [
+      {
+        "value": 0.0029444620013237,
+        "start": 266.59999999403954,
+        "sources": [
+          "DIV",
+          "LI"
+        ]
+      },
+      {
+        "value": 0.005039568990468979,
+        "start": 367.5,
+        "sources": [
+          "DIV",
+          "LI",
+          "LI",
+          "LI"
+        ]
+      },
+      {
+        "value": 0.0053408159874379635,
+        "start": 512.9000000059605,
+        "sources": [
+          "LABEL",
+          "LABEL"
+        ]
+      },
+      {
+        "value": 0.000020728951009611286,
+        "start": 568.9000000059605,
+        "sources": [
+          "SPAN",
+          "SPAN"
+        ]
+      },
+      {
+        "value": 0.00020208425121381876,
+        "start": 577.1999999880791,
+        "sources": [
+          "SPAN",
+          "SPAN"
+        ]
+      },
+      {
+        "value": 0.00011323815366874138,
+        "start": 582.5999999940395,
+        "sources": [
+          "SPAN",
+          "SPAN",
+          "SPAN"
+        ]
+      },
+      {
+        "value": 0.00003072957042604685,
+        "start": 598.5999999940395,
+        "sources": [
+          "SPAN",
+          "SPAN"
+        ]
+      },
+      {
+        "value": 0.00002175808185711503,
+        "start": 615.6999999880791,
+        "sources": [
+          "SPAN",
+          "SPAN"
+        ]
+      },
+      {
+        "value": 0.000009026669431477785,
+        "start": 631.5,
+        "sources": [
+          "SPAN"
+        ]
+      }
+    ],
+    "overflow": false,
+    "renderer": {
+      "testid": "observatory-canvas",
+      "drawCalls": "8",
+      "cpuRenderMs": "0.699999988079071",
+      "drawnNodes": "16",
+      "frustumNodes": "16",
+      "triangles": "1798",
+      "pixelRatio": "1",
+      "geometries": "9",
+      "textures": "1"
+    }
+  },
+  {
+    "repository": "https://github.com/fastapi/full-stack-fastapi-template",
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "wall_ms": 2153.8194000000003,
+    "cls": 0.011424725467804818,
+    "shifts": [
+      {
+        "value": 0.0030150264501571655,
+        "start": 270.59999999403954,
+        "sources": [
+          "DIV",
+          "LI",
+          "LI",
+          "LI"
+        ]
+      },
+      {
+        "value": 0.008011223981156945,
+        "start": 553,
+        "sources": [
+          "LABEL",
+          "LABEL",
+          "DETAILS"
+        ]
+      },
+      {
+        "value": 0.00016242403459424773,
+        "start": 582,
+        "sources": [
+          "SPAN",
+          "SPAN",
+          "SPAN",
+          "SPAN"
+        ]
+      },
+      {
+        "value": 0.00009469342573235433,
+        "start": 596.7999999821186,
+        "sources": [
+          "SPAN",
+          "SPAN",
+          "SPAN"
+        ]
+      },
+      {
+        "value": 0.000040551822166889906,
+        "start": 613.0999999940395,
+        "sources": [
+          "SPAN",
+          "SPAN"
+        ]
+      },
+      {
+        "value": 0.00004947156412526965,
+        "start": 630.1999999880791,
+        "sources": [
+          "SPAN",
+          "SPAN",
+          "SPAN"
+        ]
+      },
+      {
+        "value": 0.000025559915229678157,
+        "start": 646.5999999940395,
+        "sources": [
+          "SPAN",
+          "SPAN"
+        ]
+      },
+      {
+        "value": 0.0000187432742677629,
+        "start": 663.5,
+        "sources": [
+          "SPAN",
+          "SPAN"
+        ]
+      },
+      {
+        "value": 0.000007031000374505917,
+        "start": 680,
+        "sources": [
+          "SPAN"
+        ]
+      }
+    ],
+    "overflow": false,
+    "renderer": {
+      "testid": "observatory-canvas",
+      "drawCalls": "8",
+      "cpuRenderMs": "1.300000011920929",
+      "drawnNodes": "16",
+      "frustumNodes": "16",
+      "triangles": "1798",
+      "pixelRatio": "1",
+      "geometries": "9",
+      "textures": "1"
+    }
+  },
+  {
+    "repository": "https://github.com/fastapi/full-stack-fastapi-template",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "wall_ms": 2135.055400000001,
+    "cls": 0.0013381018578311355,
+    "shifts": [
+      {
+        "value": 0.00003223166545145218,
+        "start": 239.5,
+        "sources": [
+          "LI",
+          "LI"
+        ]
+      },
+      {
+        "value": 0.0004526523788435477,
+        "start": 577.1999999880791,
+        "sources": [
+          "SPAN",
+          "SPAN"
+        ]
+      },
+      {
+        "value": 0.00044850505671048925,
+        "start": 590.3000000119209,
+        "sources": [
+          "SPAN",
+          "SPAN"
+        ]
+      },
+      {
+        "value": 0.00008815203807235307,
+        "start": 606.5,
+        "sources": [
+          "SPAN",
+          "SPAN"
+        ]
+      },
+      {
+        "value": 0.0001492246312457561,
+        "start": 622.0999999940395,
+        "sources": [
+          "SPAN",
+          "SPAN"
+        ]
+      },
+      {
+        "value": 0.00009907706736564537,
+        "start": 639,
+        "sources": [
+          "SPAN",
+          "SPAN"
+        ]
+      },
+      {
+        "value": 0.00002602195902653833,
+        "start": 655,
+        "sources": [
+          "SPAN"
+        ]
+      },
+      {
+        "value": 0.00001809627058017565,
+        "start": 671.8000000119209,
+        "sources": [
+          "SPAN"
+        ]
+      },
+      {
+        "value": 0.000024140790535178154,
+        "start": 688.5,
+        "sources": [
+          "SPAN",
+          "SPAN"
+        ]
+      }
+    ],
+    "overflow": false,
+    "renderer": {
+      "testid": "observatory-canvas",
+      "drawCalls": "8",
+      "cpuRenderMs": "0.7999999821186066",
+      "drawnNodes": "16",
+      "frustumNodes": "16",
+      "triangles": "1798",
+      "pixelRatio": "1",
+      "geometries": "9",
+      "textures": "1"
+    }
+  }
+]

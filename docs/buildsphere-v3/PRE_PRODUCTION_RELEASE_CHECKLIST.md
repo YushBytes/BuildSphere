@@ -48,3 +48,8 @@ Local source-understanding evidence does not close the external authentication, 
 - [ ] Verify source/version/tenant-bound retrieval and stored-result/cache integrity in the release environment, including unavailable source and revoked access.
 - [ ] Measure release workload latency, cooperative cancellation, rendering, resource limits and model-unavailable behavior. Nonstreaming TTFT and unmeasured GPU FPS are not passed targets.
 - [ ] Retain visible uncertainty, unsupported-language/excerpt disclosure, reduced-motion and accessible source alternatives. Obtain the product owner's Phase 6 visual and functional decision separately; do not infer Phase 7 authorization.
+
+
+## Phase 7 local verification boundary — 13 December 2026
+
+Phase 7 source/graph/AI/browser/CI verification does not close any external authentication or deployment requirement in this checklist. Auth0 configuration guidance is preserved; provider registration and real GitHub/Google/passwordless/recovery/abuse verification remain mandatory at the separately authorized release-readiness stage. The application continues locally with explicitly enabled, visibly unverified development identity and existing isolated issuer tests. No row above is promoted to PASS by Phase 7.

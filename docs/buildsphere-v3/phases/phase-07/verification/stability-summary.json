@@ -1,0 +1,36 @@
+[
+  {
+    "name": "Cross-project / document lifecycle",
+    "record": "stability.json",
+    "seconds": 905,
+    "samples": 83,
+    "recoveries": 8,
+    "errors": 0,
+    "heap_min_mib": 8.84450912475586,
+    "heap_max_mib": 10.80875015258789,
+    "heap_first_mib": 9.672870635986328,
+    "heap_last_mib": 9.497261047363281,
+    "max_geometries": 14,
+    "max_textures": 1,
+    "max_canvas": 1,
+    "cleanup": 0,
+    "origins": "multiple document loads"
+  },
+  {
+    "name": "One continuously open SPA document",
+    "record": "stability-spa.json",
+    "seconds": 903,
+    "samples": 86,
+    "recoveries": 8,
+    "errors": 0,
+    "heap_min_mib": 9.583133697509766,
+    "heap_max_mib": 12.922725677490234,
+    "heap_first_mib": 9.583133697509766,
+    "heap_last_mib": 12.657398223876953,
+    "max_geometries": 13,
+    "max_textures": 1,
+    "max_canvas": 1,
+    "cleanup": 0,
+    "origins": 1
+  }
+]
