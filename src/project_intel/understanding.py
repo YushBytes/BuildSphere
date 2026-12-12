@@ -25,7 +25,7 @@ from .models import GraphEdge, GraphNode, ProjectAnalysis, RepositorySnapshot, S
 from .source import SourceUnavailable, excerpt
 
 SCHEMA_VERSION = 1
-PROMPT_VERSION = 3
+PROMPT_VERSION = 4
 Level = Literal["beginner", "developer", "advanced"]
 Purpose = Literal["source", "overview", "technology", "feature", "workflow", "lesson", "interview"]
 

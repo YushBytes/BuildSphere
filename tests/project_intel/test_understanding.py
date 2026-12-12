@@ -329,6 +329,29 @@ def test_feature_retrieval_keeps_nearby_branches_before_remote_neighbors(client,
     assert all(record.symbol_id == topic.evidence[0].symbol_id for record in records)
 
 
+def test_lesson_does_not_replace_selected_module_with_an_unrelated_lexical_match(client, wired, project, user):
+    from src.platform.database import get_session_factory
+
+    code = "def logerror(err):\n    print(err)\n\ndef teach():\n    return 'unrelated lesson'\n"
+    status, run = _run(client, project, user, _upload(client, project, user, make_zip({"app.py": code})))
+    assert status == "completed"
+    with get_session_factory()() as db:
+        analysis = db.get(ProjectAnalysis, run["analysis_id"])
+        topic = next(item for item in build(db, project, analysis).topics if item.title == "logerror")
+        request = local_explanation.ExplanationRequest(
+            version_id=run["snapshot_id"],
+            analysis_id=run["analysis_id"],
+            symbol_id=topic.evidence[0].symbol_id,
+            topic_id=topic.id,
+            purpose="lesson",
+            question="Teach this declaration as a lesson.",
+        )
+        records = local_explanation.selected_evidence(db, project, analysis, request)
+    assert records
+    assert all(record.symbol_id == request.symbol_id for record in records)
+    assert "unrelated lesson" not in "\n".join(line for record in records for line in record.lines)
+
+
 def test_saved_only_missing_explanation_never_starts_inference(client, analyzed, project, user):
     from sqlalchemy import func, select
 

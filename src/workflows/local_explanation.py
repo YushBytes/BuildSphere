@@ -52,7 +52,9 @@ def selected_evidence(db, project, analysis, request):
     topic = topic.model_copy(
         update={"evidence": sorted(topic.evidence, key=lambda item: item.symbol_id != request.symbol_id)}
     )
-    evidence = retrieve_topic(db, project, analysis, topic, request.question)
+    # A lesson teaches the selected module; generic teaching vocabulary must not
+    # replace its evidence with lexically similar but unrelated declarations.
+    evidence = retrieve_topic(db, project, analysis, topic, "" if request.purpose == "lesson" else request.question)
     if request.symbol_id not in {item.symbol_id for item in evidence}:
         raise NotFoundError("Selected source does not belong to this explanation topic.")
     return evidence
