@@ -59,18 +59,18 @@ const root = (project: string) => `/v1/projects/${encodeURIComponent(project)}/r
 const analysis = (p: string, v: string, a: string) => `${root(p)}/snapshots/${v}/analyses/${a}`;
 
 export const sharedIntelligence = {
-  context: (p: string, v: string, signal: AbortSignal) =>
-    request<Context>(`${root(p)}/snapshots/${v}/context`, { signal }),
+  context: (p: string, v: string, signal: AbortSignal, analysisId?: string) =>
+    request<Context>(`${root(p)}/snapshots/${v}/context${analysisId ? `?${new URLSearchParams({analysis_id:analysisId})}` : ""}`, { signal }),
   semantics: (p: string, v: string, a: string, signal: AbortSignal, focus?: string, includeContext = false) =>
     request<Semantics>(`${analysis(p, v, a)}/semantic${focus ? `?${new URLSearchParams({ focus, include_context: String(includeContext) })}` : ""}`, { signal }),
   evidence: (p: string, v: string, a: string, s: string, signal: AbortSignal, line?: number) =>
     request<Evidence>(`${analysis(p, v, a)}/evidence/${s}${line ? `?${new URLSearchParams({ start_line: String(line) })}` : ""}`, { signal }),
   availability: (p: string, signal: AbortSignal) =>
     request<{ available: boolean; model: string }>(`${root(p)}/local-ai`, { signal }),
-  submit: (p: string, v: string, a: string, s: string, question: string, teaching?: TeachingContext, regenerate = false, cachedOnly = false) =>
+  submit: (p: string, v: string, a: string, s: string, question: string, teaching?: TeachingContext, regenerate = false, cachedOnly = false, relationshipId?: string) =>
     request<Job>(`${root(p)}/explanations`, {
       method: "POST", body: { version_id: v, analysis_id: a, symbol_id: s, question,
-        ...(teaching ? { purpose: teaching.purpose, level: teaching.level, topic_id: teaching.topicId, step_id: teaching.stepId } : {}), regenerate, cached_only: cachedOnly },
+        ...(teaching ? { purpose: teaching.purpose, level: teaching.level, topic_id: teaching.topicId, step_id: teaching.stepId } : {}), relationship_id: relationshipId, regenerate, cached_only: cachedOnly },
     }),
   job: (p: string, id: string, signal: AbortSignal) =>
     request<Job>(`${root(p)}/explanations/${id}`, { signal }),

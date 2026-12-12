@@ -23,6 +23,7 @@ export function UnderstandingExperience({ learning = false }: { learning?: boole
   const search = useSearchParams();
   const router = useRouter();
   const versionChoice = search.get("version") ?? "";
+  const analysisChoice = search.get("analysis") ?? "";
   const destination = learning ? "learn" : "understand";
   const [visitWarning,setVisitWarning] = useState("");
   const snapshots = useQuery({
@@ -39,8 +40,8 @@ export function UnderstandingExperience({ learning = false }: { learning?: boole
     if(versionId) void workspaceApi.visit(projectId,destination,versionId,new Date().toISOString()).catch(()=>{});
   },[versionId,projectId,destination]);
   const context = useQuery({
-    queryKey: ["shared-context", projectId, versionId],
-    queryFn: ({ signal }) => api.context(projectId, versionId, signal),
+    queryKey: ["shared-context", projectId, versionId, analysisChoice],
+    queryFn: ({ signal }) => api.context(projectId, versionId, signal, analysisChoice||undefined),
     enabled: Boolean(versionId),
   });
   const detail = context.data;
@@ -186,9 +187,9 @@ function Inspector({ project, context, analysis, focusId = "", teaching }: {
   );
 }
 
-function SourceInspector({ project, version, analysis, entity, available, checking, refresh, teaching }: {
+export function SourceInspector({ project, version, analysis, entity, available, checking, refresh, teaching, relationshipId }: {
   project: string; version: string; analysis: string; entity: Entity; available: boolean; checking: boolean; refresh: () => void;
-  teaching?: TeachingContext;
+  teaching?: TeachingContext; relationshipId?: string;
 }) {
   const [question, setQuestion] = useState(teaching?.prompt ?? "");
   const [cached, setCached] = useState(false);
@@ -211,7 +212,7 @@ function SourceInspector({ project, version, analysis, entity, available, checki
     refetchInterval: query => !query.state.data || active(query.state.data) ? 1400 : false,
   });
   const submit = useMutation({
-    mutationFn: () => api.submit(project, version, analysis, entity.id, question.trim(), teaching, regenerate && available, !available),
+    mutationFn: () => api.submit(project, version, analysis, entity.id, question.trim(), teaching, regenerate && available, !available, relationshipId),
     onSuccess: value => {
       setCitation(undefined);
       client.setQueryData(["shared-job", project, version, analysis, value.id], value);

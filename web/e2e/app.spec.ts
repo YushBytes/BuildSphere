@@ -69,9 +69,27 @@ function understandingRoutes(): Record<string, Route> {
   return routes;
 }
 
+function xrayRoutes():Record<string,Route>{
+  const a=fx("repo_analyses").items[0],g=fx("graph");
+  const root=`${v1}/repository/snapshots/${a.snapshot_id}/analyses/${a.id}/xray`;
+  const routes:Record<string,Route>={
+    [`GET ${root}/hierarchy`]:{version_id:a.snapshot_id,analysis_id:a.id,prefix:"",parent:"",groups:[{id:"group:app",key:"dir:app",name:"app",kind:"directory_group",prefix:"app/",files:2,bytes:100,entity_kinds:{file:2,function:3},basis:"Contract fixture derived from captured source inventory"}],relationships:[],scope_files:2,loaded_files:2,total_groups:1,stored_nodes:g.nodes.length,stored_edges:g.edges.length,omitted_aggregates:0,truncated:false},
+    [`GET ${root}/entities`]:{nodes:g.nodes,edges:g.edges,total_nodes:g.nodes.length,truncated:false},
+    [`GET ${root}/neighborhood`]:{nodes:g.nodes,edges:g.edges,truncated:false,cycle_witnesses:[]},
+    [`GET ${v1}/repository/analyses/${a.id}/graph/path`]:{nodes:[],edges:[],truncated:false,status:"no_path_within_depth"},
+    [`GET ${v1}/repository/local-ai`]:{available:false,model:"qwen3.5:4b"},
+  };
+  for(const node of g.nodes){
+    routes[`GET ${v1}/repository/analyses/${a.id}/graph/nodes/${node.id}`]={node,neighbors:g.nodes.filter((n:{id:string})=>n.id!==node.id),edges:g.edges.filter((e:{source:string;target:string})=>e.source===node.id||e.target===node.id),truncated:false};
+    if(node.path)routes[`GET ${v1}/repository/snapshots/${a.snapshot_id}/analyses/${a.id}/evidence/${node.id}`]={symbol_id:node.id,path:node.path,sha256:"contract-fixture",id:"contract-evidence",start_line:node.line_start??1,end_line:(node.line_start??1)+1,lines:["# Captured contract fixture"]};
+  }
+  return routes;
+}
+
 function base(): Record<string, Route> {
   return {
     ...understandingRoutes(),
+    ...xrayRoutes(),
     "GET platform/organizations": fx("platform_organizations"),
     "GET platform/users/me": fx("platform_me"),
     [`GET platform/organizations/${org()}/workspace`]: {...fx("workspace_portfolio"),items:fx("workspace_portfolio").items.map((entry:Record<string,unknown>)=>({...entry,project:project()}))},
@@ -592,104 +610,71 @@ test("review workflow builder persists its selection and submits the exact scope
   await capture(page,"review-workflow-report");
 });
 
-test("Project X-Ray renders the real graph and its accessible table", async ({ page }) => {
-  const analyses = fx("repo_analyses");
-  const a = analyses.items[0];
-  const graph = fx("graph");
-  const readme = graph.nodes.find((n: {path:string;kind:string}) => n.path === "README.md" && n.kind === "file");
-  const related = graph.edges.filter((e:{source:string;target:string}) => e.source === readme.id || e.target === readme.id);
-  const neighborIds = new Set(related.flatMap((e:{source:string;target:string}) => [e.source,e.target]));
-  await api(page, { ...base(),
-    [`GET ${v1}/repository/analyses`]: analyses,
-    [`GET ${v1}/repository/analyses/${a.id}/graph`]: graph,
-    [`GET ${v1}/repository/analyses/${a.id}/findings`]: fx("repo_findings"),
-    [`GET ${v1}/repository/analyses/${a.id}/graph/nodes/${readme.id}`]: {node:readme,edges:related,neighbors:graph.nodes.filter((n:{id:string}) => neighborIds.has(n.id) && n.id !== readme.id),truncated:false},
-  });
+test("Project X-Ray has exactly three primary modes and an accessible source alternative", async ({ page }) => {
+  await api(page,base());
   await page.goto(`/projects/${P}/xray`);
-  await expect(page.getByRole("group", { name: /Project graph: \d+ nodes/ })).toBeVisible();
-  await page.getByRole("tab",{name:"Interactive 3D",exact:true}).click();
-  await expect(page.getByLabel("Interactive project architecture scene. Use the graph or node table for keyboard selection.")).toBeVisible();
-  if(await page.evaluate(() => document.fullscreenEnabled)) {
+  const modes=page.getByRole("navigation",{name:"Primary X-Ray modes"});
+  await expect(modes.getByRole("button")).toHaveCount(3);
+  await expect(modes.getByRole("button",{name:/Architecture/})).toHaveAttribute("aria-pressed","true");
+  await page.getByRole("button",{name:"Accessible list",exact:true}).click();
+  await expect(page.getByRole("button",{name:/app:.*derived group/}).first()).toBeVisible();
+  await page.getByRole("button",{name:"Individual entities",exact:true}).click();
+  const node=fx("graph").nodes.find((n:{kind:string})=>n.kind==="file");
+  await page.getByRole("button",{name:new RegExp(node.name.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"))}).first().click();
+  await expect(page).toHaveURL(new RegExp(`node=${node.id}`));
+  await expect(page.getByRole("heading",{name:"Evidence inspector",exact:true})).toBeVisible();
+  await expect(page.getByText("Local AI is unavailable. Source inspection is still available.",{exact:false})).toBeVisible();
+  await page.getByLabel("Quality",{exact:true}).selectOption("compatibility");
+  await page.getByRole("button",{name:"Spatial view",exact:true}).click();
+  await expect(page.getByTestId("observatory-canvas")).toBeVisible();
+  await page.getByRole("button",{name:"Frame entire scene",exact:true}).click();
+  await page.getByRole("button",{name:"Focus selected entity",exact:true}).click();
+  const widthBefore=(await page.getByTestId("observatory-canvas").boundingBox())!.width;
+  await page.getByRole("button",{name:"Focus canvas",exact:true}).click();
+  await expect(page.getByRole("heading",{name:"Evidence inspector",exact:true})).toBeHidden();
+  expect((await page.getByTestId("observatory-canvas").boundingBox())!.width).toBeGreaterThanOrEqual(widthBefore);
+  await page.getByRole("button",{name:"Show source panels",exact:true}).click();
+  await expect(page.getByRole("heading",{name:"Evidence inspector",exact:true})).toBeVisible();
+  if(await page.evaluate(()=>document.fullscreenEnabled)){
     await page.getByRole("button",{name:"Fullscreen",exact:true}).click();
-    await expect.poll(() => page.evaluate(() => Boolean(document.fullscreenElement))).toBe(true);
-    await expect.poll(() => page.evaluate(() => {
-      const host=document.fullscreenElement;
-      return host ? Math.abs(host.getBoundingClientRect().height-(host.querySelector("canvas")?.getBoundingClientRect().height ?? 0)) : 999;
-    })).toBeLessThan(2);
-    await page.evaluate(() => document.exitFullscreen());
+    await expect.poll(()=>page.evaluate(()=>!!document.fullscreenElement)).toBe(true);
+    await expect(page.getByText(/UNVERIFIED development identity/)).toBeVisible();
+    await page.evaluate(()=>document.exitFullscreen());
   }
-  await page.getByRole("combobox",{name:"Visualization",exact:true}).selectOption("network");
-  await page.getByRole("combobox",{name:"3D detail limit",exact:true}).selectOption("150");
-  await page.getByRole("button",{name:"Reset camera",exact:true}).click();
-  await page.getByRole("combobox",{name:"Visualization",exact:true}).selectOption("impact");
-  await expect(page.getByText(/Red indicates loaded static findings/)).toBeVisible();
-  await page.getByRole("tab", { name: "3D Code City" }).click();
-  const city = page.getByRole("region", { name: "3D code city" });
-  await expect(city).toBeVisible();
-  const screenshotDir = process.env.BUILDSPHERE_SCREENSHOT_ROOT ?? join(__dirname, "..", "..", "docs", "buildsphere-v2", "screenshots");
-  mkdirSync(screenshotDir, { recursive: true });
-  await city.screenshot({ path: join(screenshotDir, `code-city-${test.info().project.name}.png`) });
-  const building = city.getByRole("button", { name: "README.md", exact: true });
-  await building.focus();
-  await building.press("Enter");
-  await expect(building).toHaveAttribute("aria-pressed", "true");
-  await city.getByRole("button", { name: "Rotate", exact: true }).click();
-  await city.getByRole("button", { name: "Reset view" }).click();
-  await page.getByRole("tab",{name:"Interactive 3D",exact:true}).click();
-  await page.getByRole("combobox",{name:"Visualization",exact:true}).selectOption("city");
-  await expect(page.getByRole("button",{name:"Focus selection",exact:true})).toBeEnabled();
-  await page.getByRole("button",{name:"Focus selection",exact:true}).click();
-  await page.getByRole("button",{name:"Reset camera",exact:true}).click();
-  await page.getByRole("tab", { name: /Nodes/ }).click();
-  await expect(page.getByRole("table", { name: "Graph nodes" })).toBeVisible();
   await expectAccessible(page);
-  await page.screenshot({ path: join(screenshotDir, `xray-nodes-${test.info().project.name}.png`), fullPage: true });
+  await capture(page,"phase07-xray-evidence");
 });
 
-test("X-Ray scope queries the full analysis and keeps component selection history",async ({page}) => {
-  const analysis=fx("repo_analyses").items[0],graph=fx("graph");
-  const files=graph.nodes.filter((node:{kind:string;path:string}) => node.kind === "file").slice(0,2);
-  const routes:Record<string,Route>={...base(),[`GET ${v1}/repository/analyses/${analysis.id}/graph`]:graph};
-  for(const node of files) routes[`GET ${v1}/repository/analyses/${analysis.id}/graph/nodes/${node.id}`]={node,edges:[],neighbors:[],truncated:false};
-  await api(page,routes);
-  await page.goto(`/projects/${P}/xray`);
-  await page.getByRole("tab",{name:/^Nodes/}).click();
-  const table=page.getByRole("table",{name:"Graph nodes",exact:true});
-  await table.getByRole("button",{name:files[0].name,exact:true}).click();
-  await table.getByRole("button",{name:files[1].name,exact:true}).click();
-  await page.getByRole("button",{name:"Previous component",exact:true}).click();
+test("X-Ray search, scoped queries and selection history preserve analysis identity",async ({page})=>{
+  await api(page,base());
+  const analysis=fx("repo_analyses").items[0];
+  await page.goto(`/projects/${P}/xray?analysis=${analysis.id}`);
+  await page.getByRole("textbox",{name:"Search source entities",exact:true}).fill("README");
+  const searched=page.waitForRequest(r=>new URL(r.url()).searchParams.get("search")==="README");
+  await page.getByRole("button",{name:"Find",exact:true}).click();await searched;
+  await page.getByRole("button",{name:"Overview",exact:true}).click();
+  const scoped=page.waitForRequest(r=>new URL(r.url()).searchParams.get("prefix")==="app/");
+  await page.getByRole("button",{name:"app 2 source files",exact:true}).click();await scoped;
+  await expect(page.getByRole("navigation",{name:"Source scope"})).toContainText("/ app");
+  await page.getByRole("button",{name:"Individual entities",exact:true}).click();
+  await page.getByRole("button",{name:"Accessible list",exact:true}).click();
+  const files=fx("graph").nodes.filter((n:{kind:string})=>n.kind==="file").slice(0,2);
+  for(const n of files)await page.getByRole("button",{name:new RegExp(`^${n.name}`)}).first().click();
+  await page.getByRole("button",{name:"Previous selection",exact:true}).click();
   await expect(page).toHaveURL(new RegExp(`node=${files[0].id}`));
-  await page.getByRole("button",{name:"Next component",exact:true}).click();
-  await expect(page).toHaveURL(new RegExp(`node=${files[1].id}`));
-  await page.getByRole("textbox",{name:"Search",exact:true}).fill("README");
-  const request=page.waitForRequest(req => new URL(req.url()).searchParams.get("q") === "README");
-  await page.getByRole("button",{name:"Search entire analysis",exact:true}).click();
-  await request;
-  await page.getByRole("button",{name:"Reset analysis scope",exact:true}).click();
-  await expect(page.getByRole("textbox",{name:"Search",exact:true})).toHaveValue("");
-  await page.getByText("Expand loaded directories",{exact:true}).click();
-  const directoryRequest=page.waitForRequest(req => new URL(req.url()).searchParams.get("path_prefix") === "app/");
-  await page.getByRole("button",{name:"app/",exact:true}).click();
-  await directoryRequest;
-  await expect(page.getByRole("navigation",{name:"Directory breadcrumbs",exact:true}).getByRole("button",{name:"/ app",exact:true})).toBeVisible();
+  await expect(page).toHaveURL(new RegExp(`analysis=${analysis.id}`));
 });
 
-test("large repositories start with architecture and imported-code guidance",async ({page}) => {
-  const analysis=fx("repo_analyses").items[0],graph=fx("graph");
-  const tables=graph.nodes.filter((node:{kind:string}) => node.kind === "table");
-  expect(tables.length).toBeGreaterThan(0);
-  await api(page,{...base(),
-    [`GET ${v1}/intelligence`]:{...fx("intelligence_overview"),idea_revision:null},
-    [`GET ${v1}/repository/analyses/${analysis.id}/graph?limit=2000&node_kinds=component%2Cendpoint%2Ctable%2Cdependency`]:{...graph,nodes:tables,edges:[],total_nodes:tables.length},
-    [`GET ${v1}/repository/analyses/${analysis.id}/graph`]:{...graph,nodes:graph.nodes.filter((node:{kind:string}) => node.kind !== "table"),total_nodes:3805,statistics:{...graph.statistics,nodes:3805}},
-  });
-  await page.goto(`/projects/${P}`);
-  await expect(page.getByRole("link",{name:"Visualize · Explore components, dependencies and source evidence.",exact:true})).toBeVisible();
-  await page.goto(`/projects/${P}/xray`);
-  await expect(page.getByRole("tab",{name:"Interactive 3D",exact:true})).toHaveAttribute("aria-selected","true");
-  await expect(page.getByRole("combobox",{name:"Visualization",exact:true})).toHaveValue("architecture");
-  await expect(page.getByText(`Displaying ${tables.length} of ${tables.length} eligible nodes.`,{exact:true})).toBeVisible();
-  await expect(page.getByText(/Loaded \d+ of 3805 matching nodes/)).toBeVisible();
+test("large repositories begin with derived boundaries and honest bounded coverage",async ({page})=>{
+  const routes=base(),a=fx("repo_analyses").items[0];
+  const root=`${v1}/repository/snapshots/${a.snapshot_id}/analyses/${a.id}/xray`;
+  routes[`GET ${root}/hierarchy`]={...(routes[`GET ${root}/hierarchy`] as object),stored_nodes:3805,stored_edges:9000};
+  await api(page,routes);await page.goto(`/projects/${P}/xray`);
+  await expect(page.getByText(/files grouped into/)).toBeVisible();
+  await expect(page.getByText(/Derived directory boundaries/)).toBeVisible();
+  await page.getByText("Source coverage and rendering measurements",{exact:true}).click();
+  await expect(page.getByText(/3805 stored nodes; 9000 stored relationships/)).toBeVisible();
+  await expectAccessible(page);
 });
 
 test("earlier learning tools preserve progress for the selected repository version", async ({page}) => {

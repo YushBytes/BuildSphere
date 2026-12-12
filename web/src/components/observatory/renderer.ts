@@ -16,7 +16,7 @@ export interface ObservatoryRenderer {
 
 const amber = new THREE.Color("#ffce89");
 
-const position = (node: PositionedNode) => new THREE.Vector3(node.x, vocabulary[node.shape].height * .5, node.z);
+const position = (node: PositionedNode) => new THREE.Vector3(node.x, (node.y ?? 0) + vocabulary[node.shape].height * .5, node.z);
 
 function geometry(shape: Shape, quality: Quality) {
   if (shape === "endpoint") return new THREE.OctahedronGeometry(.78);
@@ -138,6 +138,8 @@ export function mountObservatory(
       triangles: renderer.info.render.triangles, pixelRatio: renderer.getPixelRatio(),
     };
     host.dataset.drawCalls = String(metrics.calls);
+    host.dataset.cpuRenderMs = String(metrics.frameMs);
+    host.dataset.drawnNodes = String(positions.size);
     host.dataset.triangles = String(metrics.triangles);
     host.dataset.pixelRatio = String(metrics.pixelRatio);
     host.dataset.geometries = String(renderer.info.memory.geometries);
@@ -182,8 +184,8 @@ export function mountObservatory(
     const target = node ? position(node) : new THREE.Vector3();
     const bounds = new THREE.Box3();
     for (const district of size?.districts ?? []) {
-      bounds.expandByPoint(new THREE.Vector3(district.x-district.width/2, 0, district.z-district.depth/2));
-      bounds.expandByPoint(new THREE.Vector3(district.x+district.width/2, 2, district.z+district.depth/2));
+      bounds.expandByPoint(new THREE.Vector3(district.x-district.width/2, district.y ?? 0, district.z-district.depth/2));
+      bounds.expandByPoint(new THREE.Vector3(district.x+district.width/2, (district.y ?? 0) + 3, district.z+district.depth/2));
     }
     const sphere = bounds.isEmpty() ? new THREE.Sphere(new THREE.Vector3(), 5) : bounds.getBoundingSphere(new THREE.Sphere());
     if (!node) target.copy(sphere.center);
@@ -243,7 +245,7 @@ export function mountObservatory(
     for (const { mesh, nodes } of instances) {
       nodes.forEach((node, i) => {
         if (node.id === id || node.id === previous || !mesh.instanceColor) {
-          mesh.setColorAt(i, node.id === id ? amber : new THREE.Color(vocabulary[node.shape].color));
+          mesh.setColorAt(i, node.id === id ? amber : new THREE.Color(node.findings ? "#e7a178" : vocabulary[node.shape].color));
         }
       });
       if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
@@ -303,7 +305,7 @@ export function mountObservatory(
     const slabMaterial = new THREE.MeshStandardMaterial({ color: "#48645e", roughness: .48, metalness: .32 });
     const platforms = new THREE.InstancedMesh(slabs, slabMaterial, layout.districts.length);
     layout.districts.forEach((group, index) => {
-      transform.position.set(group.x, -.15, group.z);
+      transform.position.set(group.x, (group.y ?? 0) - .15, group.z);
       transform.scale.set(group.width, 1, group.depth);
       transform.updateMatrix();
       platforms.setMatrixAt(index, transform.matrix);
@@ -316,7 +318,7 @@ export function mountObservatory(
       const baseMaterial = new THREE.MeshStandardMaterial({color:"#253a36",roughness:.7,metalness:.2});
       const bases = new THREE.InstancedMesh(slabs,baseMaterial,layout.districts.length);
       layout.districts.forEach((group,index) => {
-        transform.position.set(group.x,-.42,group.z);
+        transform.position.set(group.x,(group.y ?? 0)-.42,group.z);
         transform.scale.set(group.width+.45,1.1,group.depth+.45);
         transform.updateMatrix();
         bases.setMatrixAt(index,transform.matrix);
@@ -331,7 +333,7 @@ export function mountObservatory(
         const element = document.createElement("span");
         element.textContent = district.group;
         labels.prepend(element);
-        captions.push({ element, anchor: new THREE.Vector3(district.x, -.1, district.z + district.depth * .5) });
+        captions.push({ element, anchor: new THREE.Vector3(district.x, (district.y ?? 0) - .1, district.z + district.depth * .5) });
       }
     }
 
@@ -348,7 +350,7 @@ export function mountObservatory(
         transform.position.copy(position(node));
         transform.updateMatrix();
         mesh.setMatrixAt(i, transform.matrix);
-        mesh.setColorAt(i, new THREE.Color(vocabulary[node.shape].color));
+        mesh.setColorAt(i, new THREE.Color(node.findings ? "#e7a178" : vocabulary[node.shape].color));
       });
       geometries.add(form);
       materials.add(material);

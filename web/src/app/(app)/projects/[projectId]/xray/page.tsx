@@ -1,285 +1,212 @@
 "use client";
-
 import { useQuery } from "@tanstack/react-query";
 import dynamic from "next/dynamic";
+import Link from "next/link";
 import { useParams, useSearchParams } from "next/navigation";
 import { useMemo, useState } from "react";
-
-import { DataTable, TabPanel, Tabs } from "@/components/ui/data";
-import { Checkbox, Field, Input, Select } from "@/components/ui/form";
-import { PageHeader } from "@/components/ui/page";
-import { Badge, Button, ButtonLink, KeyValue, Notice, Panel } from "@/components/ui/primitives";
-import { EmptyState, ErrorState, LoadingBlock, QueryState } from "@/components/ui/states";
-import { itemsOf } from "@/lib/api/client";
+import { itemsOf, request } from "@/lib/api/client";
 import { repository } from "@/lib/api/endpoints";
-import type { GraphEdge } from "@/lib/api/types";
-import { filterGraph } from "@/lib/graph-layout";
-import { SourcePreview } from "@/components/xray/source-preview";
+import { sharedIntelligence } from "@/lib/api/shared-intelligence";
+import { understandingApi } from "@/lib/api/understanding";
+import { coreCategories, xrayRoot, xrayQuery, type Hierarchy, type Exploration, type Aggregate } from "@/lib/api/xray";
+import type { GraphNode, GraphEdge } from "@/lib/api/types";
+import type { Quality } from "@/lib/observatory/scene";
+import { layoutXray, layoutBoundaries, type XrayMode } from "@/lib/xray-layout";
+import { SourceInspector } from "@/components/understanding/experience";
 import { SnapshotComparison } from "@/components/xray/snapshot-comparison";
-
-const GraphCanvas = dynamic(() => import("@/components/xray/graph-canvas"), { ssr: false, loading: () => <LoadingBlock rows={8} label="Loading graph view" /> });
-const CodeCity = dynamic(() => import("@/components/xray/code-city"), { ssr: false, loading: () => <LoadingBlock rows={8} label="Loading code city" /> });
-const ProjectScene = dynamic(() => import("@/components/xray/scene"), { ssr: false, loading: () => <LoadingBlock rows={8} label="Loading 3D scene" /> });
-
+import styles from "@/components/xray/xray.module.css";
+const Canvas = dynamic(() => import("@/components/observatory/canvas"), { ssr: false, loading: () => <p role="status">Preparing spatial renderer…</p> });
+const modes: XrayMode[] = ["Product", "Journey", "Architecture"];
+const relationships = "CALLS,IMPORTS,DEPENDS_ON,EXPOSES,IMPLEMENTS,READS_FROM,WRITES_TO,REFERENCES";
 export default function XRayPage() {
-  const { projectId } = useParams<{ projectId: string }>();
-  const search = useSearchParams();
-  const analyses = useQuery({ queryKey: ["analyses", projectId], queryFn: ({ signal }) => repository.analyses(projectId, signal) });
-  const analysisId = search.get("analysis") ?? itemsOf(analyses.data).find((a) => a.status === "ready")?.id ?? null;
-  const [serverSearch,setServerSearch]=useState("");
-  const [directory,setDirectory]=useState("");
-  // null = the defaults for this graph (structural containment hidden; everything stays one click away).
-  const [kindChoice, setKinds] = useState<Set<string> | null>(null);
-  const [edgeChoice, setEdgeKinds] = useState<Set<string> | null>(null);
-  const nodeScope=kindChoice ? [...kindChoice].sort().join(",") : "";
-  const edgeScope=edgeChoice ? [...edgeChoice].sort().join(",") : "";
-  const graph = useQuery({ queryKey: ["graph", projectId, analysisId,serverSearch,directory,nodeScope,edgeScope], queryFn: ({ signal }) => repository.graph(projectId, analysisId as string, 2000, signal,{q:serverSearch || undefined,path_prefix:directory || undefined,node_kinds:nodeScope || undefined,edge_kinds:edgeScope || undefined}), enabled: Boolean(analysisId) });
-  const [text, setText] = useState("");
-  const selected = search.get("node");
-  const [selectionHistory,setSelectionHistory]=useState<{analysis:string|null;ids:string[];index:number}>({analysis:analysisId,ids:[],index:-1});
-  function navigateSelection(id:string) {
-    const url = new URL(window.location.href);
-    url.searchParams.set("node", id);
-    if (analysisId) url.searchParams.set("analysis", analysisId);
-    window.history.replaceState(null, "", url);
-  }
-  function setSelected(id: string) {
-    setSelectionHistory(previous => {
-      const prior=previous.analysis === analysisId ? previous.ids.slice(0,previous.index+1) : [];
-      const ids=[...prior.filter(node => node !== id),id].slice(-20);
-      return {analysis:analysisId,ids,index:ids.length-1};
-    });
-    navigateSelection(id);
-  }
-  const [sourceNode, setSourceNode] = useState<string | null>(null);
-  const activeAnalysis = itemsOf(analyses.data).find(a => a.id === analysisId);
-  const [traverseStart, setTraverseStart] = useState("");
-  const [traverseDepth, setTraverseDepth] = useState("2");
-  const [traverseDirection, setTraverseDirection] = useState<"out" | "in" | "both">("both");
-  const [viewChoice, setView] = useState<string|null>(null);
-  const view=viewChoice ?? ((graph.data?.statistics.nodes ?? graph.data?.total_nodes ?? 0)>600 ? "webgl" : "graph");
-  const [sceneMode,setSceneMode] = useState<"city" | "network" | "architecture" | "flow" | "impact">("architecture");
-  const architectureGraph=useQuery({
-    queryKey:["architecture-graph",projectId,analysisId,serverSearch,directory],
-    queryFn:({signal}) => repository.graph(projectId,analysisId as string,2000,signal,{node_kinds:"component,endpoint,table,dependency",q:serverSearch || undefined,path_prefix:directory || undefined}),
-    enabled:Boolean(analysisId && view === "webgl" && sceneMode === "architecture" && !traverseStart),
-  });
-  const stats = useQuery({ queryKey: ["graph-stats", projectId, analysisId], queryFn: ({ signal }) => repository.graphStats(projectId, analysisId as string, signal), enabled: Boolean(analysisId) });
-  const kinds = useMemo(
-    () => kindChoice ?? new Set(Object.keys(graph.data?.statistics.nodes_by_kind ?? {}).filter((k) => !["directory", "repository"].includes(k))),
-    [kindChoice, graph.data],
-  );
-  const edgeKinds = useMemo(() => edgeChoice ?? new Set(Object.keys(graph.data?.statistics.edges_by_kind ?? {}).filter((k) => k !== "CONTAINS")), [edgeChoice, graph.data]);
-  const filtered = useMemo(() => (graph.data ? filterGraph(graph.data.nodes, graph.data.edges, { kinds, edgeKinds, search: text }) : { nodes: [], edges: [] }), [graph.data, kinds, edgeKinds, text]);
-  const detail = useQuery({ queryKey: ["graph-node", projectId, analysisId, selected], queryFn: ({ signal }) => repository.graphNode(projectId, analysisId as string, selected as string, signal), enabled: Boolean(selected && analysisId) });
-  const traversal = useQuery({
-    queryKey: ["graph-traverse", projectId, analysisId, traverseStart, traverseDepth, traverseDirection],
-    queryFn: ({ signal }) => repository.graphTraverse(projectId, analysisId as string, { start: traverseStart, depth: Number(traverseDepth), direction: traverseDirection, max_nodes: 500 }, signal),
-    enabled: Boolean(traverseStart && analysisId),
-  });
-  const findings = useQuery({
-    queryKey:["repository-findings",projectId,analysisId],
-    queryFn:({signal}) => repository.findings(projectId,analysisId as string,signal),
-    enabled:Boolean(analysisId),
-  });
-  const sceneNodes = useMemo(() => {
-    const counts = new Map<string,number>();
-    for (const finding of findings.data?.items ?? []) {
-      const paths = new Set(finding.evidence.map(e => e.path).filter((path):path is string => typeof path === "string"));
-      for (const path of paths) counts.set(path,(counts.get(path) ?? 0)+1);
+    const { projectId } = useParams<{
+        projectId: string;
+    }>();
+    const search = useSearchParams();
+    const analyses = useQuery({ queryKey: ["analyses", projectId], queryFn: ({ signal }) => repository.analyses(projectId, signal) });
+    const analysisId = search.get("analysis") ?? itemsOf(analyses.data).find(a => a.status === "ready")?.id;
+    const analysis = itemsOf(analyses.data).find(a => a.id === analysisId);
+    if (analyses.isError)
+        return <p role="alert">Permission denied or source analyses unavailable. <button onClick={() => void analyses.refetch()}>Retry</button></p>;
+    if (!analysis)
+        return <p role="status">{analyses.isPending ? "Loading source analyses…" : "Select a ready repository analysis to open X-Ray."} <Link href={`/projects/${projectId}/repository`}>Repository</Link></p>;
+    return <Xray key={`${projectId}:${analysis.id}`} project={projectId} version={analysis.snapshot_id} analysis={analysis.id} versions={itemsOf(analyses.data).filter(a => a.status === "ready")}/>;
+}
+function Xray({ project, version, analysis, versions }: {
+    project: string;
+    version: string;
+    analysis: string;
+    versions: {
+        id: string;
+        snapshot_id: string;
+        analyzer_version: string;
+    }[];
+}) {
+    const params = useSearchParams();
+    const mode = (modes.find(m => m === params.get("mode")) ?? "Architecture");
+    const selected = params.get("node") ?? "";
+    const prefix = params.get("scope") ?? "";
+    const [quality, setQuality] = useState<Quality>("balanced");
+    const [lens, setLens] = useState("structure");
+    const [entityKind,setEntityKind]=useState("");
+    const [allCategories, setAllCategories] = useState(false);
+    const [examples, setExamples] = useState(false);
+    const [text, setText] = useState("");
+    const [query, setQuery] = useState("");
+    const [list, setList] = useState(false);
+    const [immersive,setImmersive]=useState(false);
+    const [fullscreenNotice,setFullscreenNotice]=useState("");
+    const [fault, setFault] = useState(false);
+    const [generation, setGeneration] = useState(0);
+    const [depth, setDepth] = useState(2);
+    const [direction, setDirection] = useState("both");
+    const [edgeKind, setEdgeKind] = useState(relationships);
+    const [confidence, setConfidence] = useState("all");
+    const [origin, setOrigin] = useState("");
+    const [target, setTarget] = useState("");
+    const [aggregate, setAggregate] = useState<Aggregate | null>(null);
+    const [metrics, setMetrics] = useState({ frameMs: 0, calls: 0, triangles: 0, pixelRatio: 0 });
+    const [history, setHistory] = useState<string[]>([]);
+    const [relationshipId, setRelationshipId] = useState("");
+    const [topic, setTopic] = useState(params.get("topic") ?? "");
+    const [inspectEntities, setInspectEntities] = useState(false);
+    const root = xrayRoot(project, version, analysis);
+    const scope = { prefix, category: allCategories ? "all" : coreCategories, include_examples: examples };
+    function navigate(changes: Record<string, string>) {
+        const url = new URL(window.location.href);
+        url.searchParams.set("analysis", analysis);
+        for (const [k, v] of Object.entries(changes)) {
+            if (v)
+                url.searchParams.set(k, v);
+            else
+                url.searchParams.delete(k);
+        }
+        window.history.replaceState(null, "", url);
     }
-    const architecture=architectureGraph.data ? filterGraph(architectureGraph.data.nodes,architectureGraph.data.edges,{kinds,edgeKinds,search:text}) : null;
-    return (traversal.data?.nodes ?? (sceneMode === "architecture" ? architecture?.nodes ?? filtered.nodes : filtered.nodes)).map(node => ({
-      ...node,attrs:{...node.attrs,findings_count:node.path ? counts.get(node.path) ?? 0 : 0},
-    }));
-  },[findings.data,traversal.data,filtered.nodes,architectureGraph.data,sceneMode,kinds,edgeKinds,text]);
-  const architectureEdges=useMemo(() => architectureGraph.data ? filterGraph(architectureGraph.data.nodes,architectureGraph.data.edges,{kinds,edgeKinds,search:text}).edges : [],[architectureGraph.data,kinds,edgeKinds,text]);
-
-  if (!analysisId && analyses.isPending) return <LoadingBlock rows={6} />;
-  if (!analysisId && analyses.isError) return <ErrorState error={analyses.error} onRetry={() => void analyses.refetch()} />;
-  if (!analysisId) {
-    return (
-      <div className="space-y-4">
-        <PageHeader title="Project X-Ray" description="An evidence-backed graph of files, modules, symbols, APIs, data and dependencies." />
-        <Panel><EmptyState title="No analysed repository yet" description="Import a repository in Project Intelligence; the graph is built from its analysis." action={<ButtonLink href={`/projects/${projectId}/repository`} variant="primary">Import a repository</ButtonLink>} /></Panel>
-      </div>
-    );
-  }
-  const toggle = (set: Set<string>, value: string, update: (s: Set<string>) => void) => {
-    const next = new Set(set);
-    if (next.has(value)) next.delete(value);
-    else next.add(value);
-    update(next);
-  };
-  const shownNodes = traversal.data?.nodes ?? filtered.nodes;
-  const shownEdges = traversal.data?.edges ?? filtered.edges;
-  return (
-    <div className="space-y-4">
-      <PageHeader title="Project X-Ray" description="Every node and relationship comes from the analysis with its evidence (file, line, method). Nothing is added by the interface." />
-      <div className="flex flex-wrap gap-2" aria-label="Component selection history">
-        <Button size="sm" disabled={selectionHistory.analysis !== analysisId || selectionHistory.index<=0} onClick={() => {const index=selectionHistory.index-1;navigateSelection(selectionHistory.ids[index]!);setSelectionHistory({...selectionHistory,index});}}>Previous component</Button>
-        <Button size="sm" disabled={selectionHistory.analysis !== analysisId || selectionHistory.index>=selectionHistory.ids.length-1} onClick={() => {const index=selectionHistory.index+1;navigateSelection(selectionHistory.ids[index]!);setSelectionHistory({...selectionHistory,index});}}>Next component</Button>
-      </div>
-      <details className="rounded-xl border border-border p-4">
-        <summary className="cursor-pointer text-sm font-medium">Compare repository snapshots</summary>
-        <div className="mt-4"><SnapshotComparison projectId={projectId}/></div>
-      </details>
-      <QueryState query={graph}>
-        {(g) => (
-          <div className="grid gap-4 xl:grid-cols-[260px_1fr_320px]">
-            <Panel title="Filters">
-              <div className="space-y-4">
-                <label className="block">
-                  <span className="text-xs font-medium">Search</span>
-                  <Input value={text} maxLength={200} onChange={(e) => setText(e.target.value)} placeholder="Name or path" className="mt-1" />
-                </label>
-                <Button size="sm" disabled={!text.trim() || graph.isFetching} onClick={() => {setServerSearch(text.trim());setTraverseStart("");}}>Search entire analysis</Button>
-                {(serverSearch || directory) && <Button size="sm" onClick={() => {setServerSearch("");setDirectory("");setText("");setTraverseStart("");}}>Reset analysis scope</Button>}
-                <div className="space-y-2">
-                  <p className="text-xs font-medium">Directory scope</p>
-                  <nav aria-label="Directory breadcrumbs" className="flex flex-wrap gap-1 text-xs"><button className="text-accent underline" onClick={() => {setDirectory("");setTraverseStart("");}}>Repository</button>{directory.split("/").filter(Boolean).map((part,index,parts) => <button key={index} className="text-accent underline" onClick={() => {setDirectory(parts.slice(0,index+1).join("/")+"/");setTraverseStart("");}}>/ {part}</button>)}</nav>
-                  <details><summary className="cursor-pointer text-xs">Expand loaded directories</summary><div className="mt-2 max-h-44 space-y-1 overflow-auto">{[...new Set(g.nodes.flatMap(node => {
-                    const rest=node.path?.startsWith(directory) ? node.path.slice(directory.length) : "";
-                    return rest.includes("/") ? [directory+rest.split("/")[0]+"/"] : [];
-                  }))].sort().slice(0,100).map(path => <button key={path} className="block break-all text-left text-xs text-accent underline" onClick={() => {setDirectory(path);setTraverseStart("");}}>{path}</button>)}</div></details>
-                  <p className="text-xs text-muted">Directory choices come from this bounded graph page. Selecting a directory queries the full analysis.</p>
-                </div>
-                <fieldset>
-                  <legend className="mb-1 text-xs font-medium">Node kinds</legend>
-                  <div className="space-y-1">
-                    {Object.entries(g.statistics.nodes_by_kind).map(([k, n]) => (
-                      <Checkbox key={k} label={<span>{k} <span className="text-subtle">({n})</span></span>} checked={kinds.has(k)} onChange={() => toggle(kinds, k, setKinds)} />
-                    ))}
-                  </div>
-                </fieldset>
-                <fieldset>
-                  <legend className="mb-1 text-xs font-medium">Relationships</legend>
-                  <div className="space-y-1">
-                    {Object.entries(g.statistics.edges_by_kind).map(([k, n]) => (
-                      <Checkbox key={k} label={<span>{k} <span className="text-subtle">({n})</span></span>} checked={edgeKinds.has(k)} onChange={() => toggle(edgeKinds, k, setEdgeKinds)} />
-                    ))}
-                  </div>
-                </fieldset>
-                {g.total_nodes>g.nodes.length && <Notice tone="warning">Loaded {g.nodes.length} of {g.total_nodes} matching nodes. Search the entire analysis or select a directory to focus.</Notice>}
-                {traversal.data && <Notice tone={traversal.data.truncated ? "warning" : "accent"} title={`Neighbourhood · depth ${traversal.data.depth} · ${traversal.data.direction}`}>
-                  {traversal.data.nodes.length} nodes and {traversal.data.edges.length} returned from the selected start node.
-                  <Button size="sm" className="ml-2" onClick={() => setTraverseStart("")}>Clear exploration</Button>
-                </Notice>}
-                {selected && <div className="space-y-2 border-t border-border pt-3">
-                  <p className="text-xs font-semibold text-fg">Explore relationships</p>
-                  <Field label="Depth">{(p) => <Select {...p} value={traverseDepth} onChange={(event) => setTraverseDepth(event.target.value)}><option value="1">1 hop</option><option value="2">2 hops</option><option value="3">3 hops</option><option value="4">4 hops</option></Select>}</Field>
-                  <Field label="Direction">{(p) => <Select {...p} value={traverseDirection} onChange={(event) => setTraverseDirection(event.target.value as typeof traverseDirection)}><option value="both">Both directions</option><option value="out">Outgoing</option><option value="in">Incoming</option></Select>}</Field>
-                  <Button size="sm" onClick={() => setTraverseStart(selected)} disabled={traversal.isFetching}>{traversal.isFetching ? "Exploring…" : "Explore selected node"}</Button>
-                  {traversal.isError && traverseStart === selected && <p role="alert" className="text-xs text-danger">{traversal.error.message}</p>}
-                </div>}
-              </div>
-            </Panel>
-            <div className="min-w-0">
-              <div className="mb-3 flex flex-wrap items-center gap-2 text-xs text-muted">
-                <span className="font-medium text-fg">API graph statistics</span>
-                {stats.data ? <><Badge>{String(stats.data.nodes ?? "—")} nodes</Badge><Badge>{String(stats.data.edges ?? "—")} relationships</Badge></> : stats.isError ? <span role="status">Statistics unavailable</span> : <span>Loading…</span>}
-              </div>
-              <Tabs label="X-Ray views" value={view} onChange={setView} tabs={[{ id: "graph", label: "Graph" }, { id: "webgl", label: "Interactive 3D" }, { id: "city", label: "3D Code City" }, { id: "nodes", label: "Nodes", count: shownNodes.length }, { id: "edges", label: "Relationships", count: shownEdges.length }]} />
-              <TabPanel id={view}>
-                {view === "webgl" && <div className="space-y-3">
-                  <label className="block text-sm">Visualization
-                    <Select value={sceneMode} onChange={e => setSceneMode(e.target.value as typeof sceneMode)}>
-                      <option value="city">Code City</option><option value="network">Dependency Network</option>
-                      <option value="architecture">Architecture</option><option value="flow">Static Execution Flow</option><option value="impact">Impact and static findings</option>
-                    </Select>
-                  </label>
-                  {sceneMode === "impact" && findings.isError && <Notice tone="warning">Static findings could not be loaded. Only dependency concentration is available.</Notice>}
-                  {sceneMode === "impact" && findings.data && findings.data.total > findings.data.items.length && <Notice tone="warning">Indicators cover the loaded findings page. Open repository analysis for additional results.</Notice>}
-                  {sceneMode === "architecture" && !traverseStart ? <QueryState query={architectureGraph}>{data => <>
-                    <p className="text-xs text-muted">Architecture layers are queried before the graph limit: {data.nodes.length} of {data.total_nodes} matching components, endpoints, tables and dependencies. Unresolved relationships remain absent.</p>
-                    <ProjectScene nodes={sceneNodes} edges={architectureEdges} selected={selected} onSelect={setSelected} mode={sceneMode}/>
-                  </>}</QueryState> : <ProjectScene nodes={sceneNodes} edges={shownEdges} selected={selected} onSelect={setSelected} mode={sceneMode}/>}
-                </div>}
-                {view === "city" && <CodeCity nodes={shownNodes} selected={selected} onSelect={setSelected} />}
-                {view === "graph" && (shownNodes.length ? <GraphCanvas nodes={shownNodes} edges={shownEdges} selected={selected} onSelect={setSelected} /> : <EmptyState title="No nodes match the filters" />)}
-                {view === "nodes" && (
-                  <DataTable caption="Graph nodes" rows={shownNodes} rowKey={(n) => n.id} pageSize={50}
-                    columns={[
-                      { key: "name", header: "Name", cell: (n) => <button type="button" className="font-mono text-xs hover:text-accent" onClick={() => setSelected(n.id)}>{n.name}</button> },
-                      { key: "kind", header: "Kind", cell: (n) => <Badge>{n.kind}</Badge> },
-                      { key: "path", header: "Location", cell: (n) => <span className="font-mono text-xs text-muted">{n.path ?? "—"}{n.line_start ? `:${n.line_start}` : ""}</span>, hideBelow: "sm" },
-                    ]} />
-                )}
-                {view === "edges" && <EdgeTable edges={shownEdges} names={new Map(g.nodes.map((n) => [n.id, n.name]))} />}
-              </TabPanel>
-            </div>
-            <Panel title="Details" description={selected ? undefined : "Select a node in the graph or the table."}>
-              {!selected ? <p className="text-xs text-muted">Nodes show their kind, location and every relationship with its evidence.</p> : (
-                <QueryState query={detail}>
-                  {(d) => (
-                    <div className="space-y-3">
-                      <KeyValue columns={1} items={[
-                        ["Name", <span key="n" className="font-mono text-xs">{d.node.name}</span>],
-                        ["Kind", d.node.kind],
-                        ["Location", d.node.path ? `${d.node.path}${d.node.line_start ? `:${d.node.line_start}–${d.node.line_end}` : ""}` : "—"],
-                        ["Support", String(d.node.attrs.support ?? "—")],
-                      ]} />
-                      <details>
-                        <summary className="cursor-pointer text-sm">Static findings for this file</summary>
-                        <QueryState query={findings}>{data => {
-                          const related = data.items.filter(f => f.evidence.some(e => e.path === d.node.path));
-                          return <div className="mt-2 space-y-3">
-                            <p className="text-xs text-muted">Static indicators require review. This view covers {data.items.length} of {data.total} findings.</p>
-                            {related.length ? related.map(f => <article key={f.id} className="rounded border border-border p-2 text-xs">
-                              <p className="font-semibold">{f.title} · {f.severity}</p><p>{f.description}</p><p className="mt-1 text-muted">{f.recommendation}</p>
-                            </article>) : <p className="text-xs">No matching indicators in the loaded results.</p>}
-                          </div>;
-                        }}</QueryState>
-                      </details>
-                      {activeAnalysis && d.node.path && <div>
-                        <Button size="sm" onClick={() => {setDirectory(d.node.path!.includes("/") ? d.node.path!.slice(0,d.node.path!.lastIndexOf("/")+1) : "");setServerSearch("");setText("");setTraverseStart("");}}>Isolate containing directory</Button>
-                        <ButtonLink href={`/projects/${projectId}/code?${new URLSearchParams({ analysis: analysisId as string, file: d.node.path })}`}>Open code workspace</ButtonLink>
-                        <Button size="sm" aria-expanded={sourceNode === selected} onClick={() => setSourceNode(sourceNode === selected ? null : selected)}>
-                          {sourceNode === selected ? "Close source" : "Open source"}
-                        </Button>
-                        {sourceNode === selected && <SourcePreview key={`${analysisId}/${d.node.id}`} projectId={projectId} snapshotId={activeAnalysis.snapshot_id} path={d.node.path} line={d.node.line_start ?? 1} />}
-                      </div>}
-                      <div>
-                        <h3 className="mb-1 text-xs font-semibold uppercase tracking-wide text-subtle">Relationships ({d.edges.length})</h3>
-                        <ul className="max-h-80 space-y-1.5 overflow-y-auto">
-                          {d.edges.map((e) => {
-                            const other = e.source === d.node.id ? e.target : e.source;
-                            const name = d.neighbors.find((n) => n.id === other)?.name ?? other;
-                            return (
-                              <li key={e.id} className="rounded border border-border bg-surface-2 px-2 py-1.5 text-xs">
-                                <div className="flex items-center gap-1.5"><Badge>{e.kind}</Badge>{e.source === d.node.id ? "→" : "←"}<button type="button" className="truncate font-mono hover:text-accent" onClick={() => setSelected(other)}>{name}</button></div>
-                                <p className="mt-0.5 font-mono text-[11px] text-subtle">{evidenceText(e)}</p>
-                              </li>
-                            );
-                          })}
-                        </ul>
-                        {d.truncated && <p className="mt-1 text-[11px] text-warning">Relationships truncated by the API.</p>}
-                      </div>
-                    </div>
-                  )}
-                </QueryState>
-              )}
-            </Panel>
-          </div>
-        )}
-      </QueryState>
+    function pick(id: string) {
+        setRelationshipId("");
+        const group = hierarchy.data?.groups.find(g => id.startsWith(g.id + ":"));
+        if (group) {
+            setInspectEntities(group.kind === "file_group");
+            if (group.kind === "directory_group")
+                drill(group.prefix);
+            return;
+        }
+        setImmersive(false);
+        setHistory(h => [...h.filter(n => n !== id), id].slice(-20));
+        navigate({ node: id });
+    }
+    function drill(next: string) { setInspectEntities(false); setOrigin(""); setTarget(""); setAggregate(null); navigate({ scope: next, node: "" }); }
+    const hierarchy = useQuery({ queryKey: ["xray-hierarchy", project, version, analysis, scope], queryFn: ({ signal }) => xrayQuery<Hierarchy>(root, "hierarchy", scope, signal) });
+    const kinds = entityKind || (lens === "api" ? "endpoint,function,class" : lens === "persistence" ? "table,class" : lens === "dependencies" ? "dependency,file" : "file,module,class,function,endpoint,table,dependency,component");
+    const entities = useQuery({ queryKey: ["xray-entities", project, version, analysis, scope, kinds, query, quality], queryFn: ({ signal }) => xrayQuery<Exploration>(root, "entities", { ...scope, kinds, search: query, limit: quality === "cinematic" ? 200 : quality === "compatibility" ? 80 : 140 }, signal) });
+    const detail = useQuery({ queryKey: ["xray-detail", project, version, analysis, selected], queryFn: ({ signal }) => repository.graphNode(project, analysis, selected, signal), enabled: !!selected });
+    const explore = useQuery({ queryKey: ["xray-neighborhood", project, version, analysis, origin, lens, depth, direction, edgeKind], queryFn: ({ signal }) => xrayQuery<Exploration>(root, "neighborhood", { node: origin, depth, direction: lens === "impact" ? "in" : direction, kinds: edgeKind, max_nodes: 200 }, signal), enabled: !!origin });
+    const path = useQuery({ queryKey: ["xray-path", project, version, analysis, origin, target, depth], queryFn: ({ signal }) => request<Exploration>(`/v1/projects/${project}/repository/analyses/${analysis}/graph/path?${new URLSearchParams({ source: origin, target, depth: String(depth), direction: "out", edge_kinds: relationships, max_nodes: "200" })}`, { signal }), enabled: mode === "Journey" && !!origin && !!target });
+    const story = useQuery({ queryKey: ["xray-understanding", project, version, analysis], queryFn: ({ signal }) => understandingApi.context(project, version, analysis, signal), enabled: mode === "Product" || mode === "Journey" });
+    const availability = useQuery({ queryKey: ["local-ai", project], queryFn: ({ signal }) => sharedIntelligence.availability(project, signal), staleTime: 30000 });
+    const members = useQuery({ queryKey: ["xray-aggregate", project, version, analysis, scope, aggregate], queryFn: ({ signal }) => xrayQuery<{
+            items: GraphEdge[];
+            total: number;
+        }>(root, "aggregate-members", { ...scope, source_key: aggregate!.source, target_key: aggregate!.target, kind: aggregate!.kind }, signal), enabled: !!aggregate });
+    const data = mode === "Journey" && origin && target ? path.data : origin ? explore.data : entities.data;
+    const topicData = story.data?.topics.find(t => t.id === topic);
+    const findings=useQuery({queryKey:["xray-findings",project,version,analysis],queryFn:({signal})=>repository.findings(project,analysis,signal),enabled:lens==="impact"});
+    const nodes = useMemo(() => {
+        const n = (data?.nodes ?? []).map(node=>({...node,attrs:{...node.attrs,findings_count:lens==="impact"?(findings.data?.items??[]).filter(f=>f.evidence.some(proof=>proof.path===node.path)).length:0}}));
+        if (mode !== "Product" || !topicData)
+            return n;
+        const ids = new Set(topicData.evidence.map(e => e.symbol_id));
+        return n.filter(e => ids.has(e.id) || e.id === selected);
+    }, [data, mode, topicData, selected, lens, findings.data]);
+    const boundaryOverview = mode === "Architecture" && lens === "structure" && !origin && !query && !inspectEntities && !entityKind;
+    const layout = boundaryOverview && hierarchy.data
+        ? layoutBoundaries(hierarchy.data.groups, hierarchy.data.relationships, quality)
+        : layoutXray(nodes, (data?.edges ?? []).filter(e => { const method = (e.evidence as {
+            method?: string;
+        }).method; return confidence === "all" || (confidence === "heuristic" ? method?.includes("heuristic") : confidence === "derived" ? method === "derived" : !!method && method !== "derived" && !method.includes("heuristic")); }), mode, quality, selected);
+    const current = detail.data?.node;
+    const pending = entities.isFetching || explore.isFetching || path.isFetching;
+    const error = entities.error ?? explore.error ?? path.error ?? hierarchy.error;
+    return <section className={`${styles.experience} ${immersive?styles.focused:""}`} aria-label="Project X-Ray">
+    <header className={styles.header}><div><p>Project X-Ray</p><h1>Software, opened up.</h1></div><div className={styles.identity}><label>Source version <select aria-label="Source version" value={analysis} onChange={e => navigate({ analysis: e.target.value, node: "", scope: "" })}>{versions.map(a => <option key={a.id} value={a.id}>{a.snapshot_id.slice(0, 8)} · {a.analyzer_version}</option>)}</select></label><code>{version.slice(0, 12)}</code><Link href={`/projects/${project}/understand?version=${version}&analysis=${analysis}${topic ? `&topic=${encodeURIComponent(topic)}` : ""}${selected ? `&node=${selected}` : ""}`}>Understand this source</Link></div></header>
+    <nav className={styles.modes} aria-label="Primary X-Ray modes">{modes.map(m => <button key={m} aria-pressed={mode === m} onClick={() => { setOrigin(""); setTarget(""); navigate({ mode: m }); }}>{m}<small>{m === "Product" ? "What the source supports" : m === "Journey" ? "Follow a directed pathway" : "Reveal source anatomy"}</small></button>)}</nav>
+    <div className={styles.toolbar}>
+      <label>Explore <select aria-label="Explore" value={lens} onChange={e => { setLens(e.target.value); setEntityKind(""); setOrigin(""); }}><option value="structure">Source anatomy</option><option value="dependencies">Dependencies</option><option value="api">API relationships</option><option value="persistence">Persistence</option><option value="impact">Potential static impact</option></select></label>
+      <form onSubmit={e => { e.preventDefault(); setQuery(text.trim()); if(mode !== "Journey")setOrigin(""); }}><label className="sr-only" htmlFor="xray-search">Search source entities</label><input id="xray-search" placeholder="Find a symbol or source path" maxLength={200} value={text} onChange={e => setText(e.target.value)}/><button>Find</button></form>
+      <button onClick={() => { drill(""); setQuery(""); setText(""); setLens("structure"); setEntityKind(""); navigate({ scope: "", node: "", mode: "Architecture" }); }}>Overview</button>
+      <button aria-pressed={immersive} onClick={()=>setImmersive(!immersive)}>{immersive?"Show source panels":"Focus canvas"}</button>
+      <button onClick={async()=>{try{setFullscreenNotice("");if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();}catch{setFullscreenNotice("Fullscreen is unavailable. Focus canvas remains available.");}}}>Fullscreen</button>
+      <button onClick={() => setInspectEntities(!inspectEntities)}>{inspectEntities ? "Source boundaries" : "Individual entities"}</button>
+      <button aria-pressed={list} onClick={() => setList(!list)}>{list ? "Spatial view" : "Accessible list"}</button>
+      <label>Quality <select aria-label="Quality" value={quality} onChange={e => setQuality(e.target.value as Quality)}><option value="cinematic">Cinematic</option><option value="balanced">Balanced</option><option value="compatibility">Compatibility</option></select></label>
     </div>
-  );
+    {fullscreenNotice&&<p role="status">{fullscreenNotice}</p>}
+    {mode === "Journey" && <div className={styles.pathControls}>
+      <label>Path start <select aria-label="Path start" value={origin} onChange={e=>setOrigin(e.target.value)}><option value="">Choose a stored entity</option>{entities.data?.nodes.map(n=><option key={n.id} value={n.id}>{n.name} · {n.kind}</option>)}</select></label>
+      <label>Path end <select aria-label="Path end" value={target} onChange={e=>setTarget(e.target.value)}><option value="">Choose a stored entity</option>{entities.data?.nodes.map(n=><option key={n.id} value={n.id}>{n.name} · {n.kind}</option>)}</select></label>
+      <p>Directed static path, bounded to {depth} hops and 200 visited entities. Search to load another bounded endpoint page.</p>
+    </div>}
+    <div className={styles.workspace}>
+      <aside className={styles.tree}><h2>Source boundaries</h2><nav aria-label="Source scope"><button onClick={() => drill("")}>Repository</button>{prefix.split("/").filter(Boolean).map((part, i, parts) => <button key={i} onClick={() => drill(parts.slice(0, i + 1).join("/") + "/")}>/ {part}</button>)}</nav>
+        <label>Entity kind <select aria-label="Entity kind" value={entityKind} onChange={e=>setEntityKind(e.target.value)}><option value="">All kinds in lens</option>{["file","module","class","function","endpoint","table","dependency","component","interface"].map(k=><option key={k}>{k}</option>)}</select></label>
+        <div className={styles.groups}>{hierarchy.data?.groups.map(g => <button key={g.id} disabled={g.kind !== "directory_group"} onClick={() => drill(g.prefix)}><span>{g.name}</span><small>{g.files} source files</small></button>)}</div>
+        <label><input type="checkbox" checked={allCategories} onChange={e => setAllCategories(e.target.checked)}/> Include tests, docs and assets</label><label><input type="checkbox" checked={examples} onChange={e => setExamples(e.target.checked)}/> Include example projects</label>
+        {mode === "Product" && <><h2>Source-backed candidates</h2>{story.data?.topics.filter(t => t.category === "feature").map(t => <button key={t.id} aria-pressed={topic === t.id} onClick={() => { setTopic(t.id); if (t.evidence[0]) {
+        pick(t.evidence[0].symbol_id);
+        setOrigin(t.evidence[0].symbol_id);
+    } }}>{t.title}</button>)}<p>Inferred candidates from stored evidence; not a complete product specification.</p></>}
+        {topicData && <p>{topicData.description} {topicData.limitations}</p>}
+        <details><summary>Aggregate relationships</summary>{hierarchy.data?.relationships.map((e, i) => <button key={i} onClick={() => setAggregate(e)}>{e.source} → {e.target}<small>{e.kind} · {e.count} stored edges</small></button>)}<p>Derived path groups. Counts may combine different evidence methods.</p></details>
+      </aside>
+      <section className={styles.scene} aria-label="Source anatomy scene">
+        <div className={styles.sceneHeading}><h2>{mode === "Journey" ? "Trace the source" : mode === "Product" ? "Product constellations" : "Anatomy of this version"}</h2><span>{pending ? "Updating source scope…" : boundaryOverview ? `${hierarchy.data?.loaded_files ?? 0} files grouped into ${hierarchy.data?.total_groups ?? 0} boundaries; ${layout.districts.length} displayed` : `${layout.nodes.length} displayed / ${data?.total_nodes ?? nodes.length} matching entities`}</span></div>
+        {error && <p role="alert">{error.message} <button onClick={() => { void entities.refetch(); void hierarchy.refetch(); }}>Retry source scope</button></p>}
+        {!list && !fault && <div className={styles.stage}><Canvas key={generation} layout={layout} selected={selected} quality={quality} pick={pick} hover={() => { }} fault={() => setFault(true)} measure={setMetrics} overviewOnResize/></div>}
+        {(list || fault) && <div className={styles.entityList}>{fault && <p role="status">The graphics context is unavailable. All loaded source entities remain accessible. <button onClick={() => { setFault(false); setGeneration(n => n + 1); }}>Restore spatial view</button></p>}{(boundaryOverview ? layout.nodes.map(n => ({ id: n.id, name: n.label, kind: n.kind, path: null })) : nodes).map(n => <button key={n.id} aria-pressed={selected === n.id} onClick={() => pick(n.id)}><strong>{n.name}</strong><span>{n.kind} · {n.path ?? "No source path recorded"}</span></button>)}</div>}
+        {!pending && !nodes.length && <p className={styles.empty}>No stored entities match this scope. Broaden the source categories or choose another boundary.</p>}
+        <footer className={styles.legend}><span>◈ API boundary</span><span>▥ Source file</span><span>⬡ Symbol</span><span>▰ Data model</span><span>◎ Dependency</span><p>{boundaryOverview ? "Derived directory boundaries; one glyph per stored entity kind, not per entity. Select a boundary to drill into actual source." : "Spatial bands encode entity kinds. Height does not indicate importance, health or runtime deployment."}</p></footer>
+        {mode === "Journey" && path.data?.status === "found" && <ol className={styles.pathSteps} aria-label="Directed path steps">{path.data.nodes.map((n,i)=><li key={n.id}><button onClick={()=>pick(n.id)}>{i+1}. {n.name}</button>{path.data?.edges[i]&&<span> → {path.data.edges[i].kind}</span>}</li>)}</ol>}
+        <div className={styles.status} role="status">{data?.truncated ? "Bounded result · additional entities or relationships are omitted." : "Current bounded source scope"} {data?.limits_reached?.join(", ")}{path.data?.status && ` · ${path.data.status.replaceAll("_", " ")}`}</div>
+      </section>
+      <aside className={styles.inspector}><h2>{current?.name ?? "Follow your curiosity"}</h2>{!current ? <p>Select a source entity to reveal its relationships and evidence. Use the accessible list for keyboard exploration.</p> : <>
+        <p>{current.kind} <code>{current.path ?? "No source location stored"}</code></p>
+        <div className={styles.actions}><button onClick={() => setOrigin(selected)}>Explore neighborhood</button><button onClick={() => { setLens("impact"); setOrigin(selected); }}>Review potential impact</button><button onClick={() => { setOrigin(selected); navigate({ mode: "Journey" }); }}>Set pathway start</button><button disabled={!origin} onClick={() => { setTarget(selected); navigate({ mode: "Journey" }); }}>Set pathway end</button></div>
+        <label>Direction <select value={direction} onChange={e => setDirection(e.target.value)}><option value="both">Both directions</option><option value="in">Incoming</option><option value="out">Outgoing</option></select></label>
+        <label>Relationship kind <select value={edgeKind} onChange={e => setEdgeKind(e.target.value)}><option value={relationships}>All semantic relationships</option>{relationships.split(",").map(k => <option key={k}>{k}</option>)}</select></label>
+        <label>Evidence method <select value={confidence} onChange={e => setConfidence(e.target.value)}><option value="all">All methods</option><option value="static">Static extracted</option><option value="heuristic">Heuristic</option><option value="derived">Derived</option></select></label><p>Method filters affect the displayed bounded scene; they do not upgrade evidence confidence.</p>
+        <label>Traversal depth <select value={depth} onChange={e => setDepth(Number(e.target.value))}>{[1, 2, 3, 4].map(d => <option key={d}>{d}</option>)}</select></label>
+        {origin && <button onClick={() => { setOrigin(""); setTarget(""); }}>Return to source scope</button>}
+        {lens === "impact" && findings.isError && <p role="alert">Stored findings could not be loaded. No findings status is inferred.</p>}
+        {lens === "impact" && <p>Amber entities have findings in the loaded report page ({findings.data?.items.length??0} of {findings.data?.total??0} findings). Source findings are static indicators, not verified failures.</p>}
+        {lens === "impact" && <p>Incoming static reachability identifies potential review candidates. It does not predict runtime effects or a guaranteed blast radius.</p>}
+        {explore.data?.cycle_witnesses?.length ? <details><summary>Directed cycle witnesses ({explore.data.cycle_witnesses.length})</summary><p>{explore.data.cycle_scope}</p>{explore.data.cycle_witnesses.map((cycle, i) => <div key={i}>{cycle.edges.map(edge => <Relationship key={edge.id} edge={edge} nodes={explore.data!.nodes} pick={pick}/>)}</div>)}</details> : origin && explore.data ? <p>No directed cycle witness found in this bounded neighborhood. This does not establish an acyclic repository.</p> : null}
+        <label>AI relationship context <select value={relationshipId} onChange={e => setRelationshipId(e.target.value)}><option value="">Selected entity</option>{detail.data?.edges.map(e => <option key={e.id} value={e.id}>{e.kind} · {e.id.slice(0, 8)}</option>)}</select></label>
+        <details open><summary>Stored relationships</summary>{detail.data?.edges.map(e => <Relationship key={e.id} edge={e} nodes={[current, ...detail.data.neighbors]} pick={pick}/>)}{detail.data?.truncated && <p>Additional relationships are omitted. Use bounded neighborhood exploration.</p>}</details>
+        {current.path && <SourceInspector key={`${analysis}:${current.id}:${relationshipId}`} relationshipId={relationshipId || undefined} project={project} version={version} analysis={analysis} entity={current} available={availability.data?.available === true} checking={availability.isFetching} refresh={() => void availability.refetch()}/>}
+      </>}{detail.isError && <p role="alert">{detail.error.message}</p>}
+        {history.length > 1 && <button onClick={() => { const prior = history.at(-2); if (prior) {
+        setHistory(history.slice(0, -1));
+        navigate({ node: prior });
+    } }}>Previous selection</button>}
+        {aggregate && <section><h3>Aggregate evidence</h3><p>{aggregate.count} stored {aggregate.kind} relationships</p>{members.data?.items.map(e => <Relationship key={e.id} edge={e} nodes={nodes} pick={pick}/>)}{members.data && members.data.total > members.data.items.length && <p>Showing the first {members.data.items.length} of {members.data.total} backing edges.</p>}{members.isError && <p role="alert">{members.error.message}</p>}</section>}
+      </aside>
+    </div>
+    <details className={styles.diagnostics}><summary>Source coverage and rendering measurements</summary><p>{hierarchy.data?.stored_nodes} stored nodes; {hierarchy.data?.stored_edges} stored relationships. {hierarchy.data?.scope_files} inventory files in scope. {hierarchy.data?.omitted_aggregates} aggregate relationships omitted.</p><p>{metrics.calls} draw calls · {metrics.triangles} triangles · {metrics.frameMs.toFixed(1)} ms CPU render callback · DPR {metrics.pixelRatio}. This is not GPU frame time or measured FPS.</p><p>Unresolved references have no invented targets. File groups are derived from paths and do not establish running services. Source AI runs only when requested.</p></details>
+    <details className={styles.diagnostics}><summary>Compare repository snapshots</summary><SnapshotComparison projectId={project}/></details>
+  </section>;
 }
-
-function evidenceText(e: GraphEdge): string {
-  const ev = e.evidence as { path?: string; line?: number; method?: string; support?: string };
-  return [ev.path ? `${ev.path}${ev.line ? `:${ev.line}` : ""}` : null, ev.method, ev.support].filter(Boolean).join(" · ") || "no evidence recorded";
-}
-
-function EdgeTable({ edges, names }: { edges: GraphEdge[]; names: Map<string, string> }) {
-  return (
-    <DataTable caption="Graph relationships" rows={edges} rowKey={(e) => e.id} pageSize={50}
-      columns={[
-        { key: "src", header: "From", cell: (e) => <span className="font-mono text-xs">{names.get(e.source) ?? e.source}</span> },
-        { key: "kind", header: "Relationship", cell: (e) => <Badge>{e.kind}</Badge> },
-        { key: "dst", header: "To", cell: (e) => <span className="font-mono text-xs">{names.get(e.target) ?? e.target}</span> },
-        { key: "ev", header: "Evidence", cell: (e) => <span className="font-mono text-[11px] text-subtle">{evidenceText(e)}</span>, hideBelow: "md" },
-      ]} />
-  );
+function Relationship({ edge, nodes, pick }: {
+    edge: GraphEdge;
+    nodes: GraphNode[];
+    pick: (id: string) => void;
+}) {
+    const proof = edge.evidence as {
+        path?: string;
+        line?: number;
+        method?: string;
+        support?: string;
+    };
+    const name = (id: string) => nodes.find(n => n.id === id)?.name ?? id;
+    return <div className={styles.relationship}><button onClick={() => pick(edge.source)}>{name(edge.source)}</button><span>→ {edge.kind} →</span><button onClick={() => pick(edge.target)}>{name(edge.target)}</button><small>{proof.method ?? "Unknown method"} {proof.path ? `${proof.path}:${proof.line ?? "?"}` : "No source location recorded"} {proof.support}</small></div>;
 }

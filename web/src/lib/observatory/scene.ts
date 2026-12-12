@@ -33,6 +33,7 @@ export const vocabulary: Record<Shape, { label: string; color: string; height: n
 export interface SceneNode {
   id: string; label: string; kind: string; shape: Shape; group: string;
   source: { path: string; line?: number } | null;
+  findings?: number;
 }
 
 export interface SceneEdge {
@@ -85,8 +86,8 @@ export const profiles = {
   compatibility: { dpr: 1, nodes: 80, edges: 120 },
 } satisfies Record<Quality, { dpr: number; nodes: number; edges: number }>;
 
-export interface PositionedNode extends SceneNode { x: number; z: number }
-export interface District { group: string; x: number; z: number; width: number; depth: number }
+export interface PositionedNode extends SceneNode { x: number; z: number; y?: number }
+export interface District { group: string; x: number; z: number; width: number; depth: number; y?: number }
 export interface Layout {
   nodes: PositionedNode[]; edges: SceneEdge[]; districts: District[];
   total: number; width: number; depth: number;

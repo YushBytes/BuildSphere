@@ -271,7 +271,7 @@ function Topbar({ onOpenMenu, navigationOpen }: { onOpenMenu: () => void; naviga
   const nodeId = analysisId ? params.get("node") ?? undefined : undefined;
   const [copilotOpen, setCopilotOpen] = useState(false);
   const [guideNotice, setGuideNotice] = useState("");
-  const contextual = page === "understand" || page === "learn";
+  const contextual = page === "understand" || page === "learn" || page === "xray";
   const { memberships, current, setCurrent } = useWorkspace();
   const { theme, setTheme } = useTheme();
   const projects = useProjects();

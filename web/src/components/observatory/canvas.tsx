@@ -18,7 +18,7 @@ export default function ObservatoryCanvas({ layout, selected, quality, pick, hov
   const callbacks = useRef({ pick, hover, fault, measure });
   const selection = useRef(selected);
   const geometryKey = JSON.stringify([
-    layout.nodes.map(node => [node.id, node.shape, node.label, node.group, node.x, node.z]),
+    layout.nodes.map(node => [node.id, node.shape, node.label, node.group, node.x, node.z, node.y, node.findings]),
     layout.edges.map(edge => [edge.id, edge.from, edge.to, edge.provenance]),
   ]);
   const geometry = useRef({ key: "", renderer: null as ObservatoryRenderer | null });

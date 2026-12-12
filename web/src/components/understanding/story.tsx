@@ -3,6 +3,7 @@
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { ArrowLeft, ArrowRight, BookOpen, Check, Compass } from "lucide-react";
 import Link from "next/link";
+import {useSearchParams} from "next/navigation";
 import { useState, type ReactNode } from "react";
 import { useSession } from "@/components/providers";
 import { Button } from "@/components/ui/primitives";
@@ -42,9 +43,10 @@ function Story({ project, version, analysis, view, learning, renderWorkspace }: 
   const { session } = useSession();
   const [reviewed, setReviewed] = usePreference(`bs.learning.${session?.userId}.${project}.${analysis}.phase6`);
   const [resume, setResume] = usePreference(`bs.learning.resume.${session?.userId}.${project}.${version}.${analysis}`);
-  const [chosen, setChosen] = useState("");
+  const incoming=useSearchParams();
+  const [chosen, setChosen] = useState(incoming.get("topic")??view.topics.find(t=>t.evidence.some(e=>e.symbol_id===incoming.get("node")))?.id??"");
   const [level, setLevel] = useState<Level>("beginner");
-  const [stepId, setStep] = useState("");
+  const [stepId, setStep] = useState(incoming.get("step")??"");
   const [referenceFocus, setReferenceFocus] = useState<Reference>();
   const [present, setPresent] = useState(false);
   const topic = view.topics.find(item => item.id === chosen || !chosen && item.id === resume) ?? view.topics[0];
@@ -90,6 +92,7 @@ function Story({ project, version, analysis, view, learning, renderWorkspace }: 
             <option value="beginner">Beginner</option><option value="developer">Developer</option><option value="advanced">Advanced</option>
           </select></label></header>
         <p className={styles.description}>{topic.description}</p>
+        <Link href={`/projects/${project}/xray?${new URLSearchParams({analysis,mode:"Product",topic:topic.id,...(focus?{node:focus}:{}),...(step?{step:step.id}:{})})}`}>Explore this context in Project X-Ray</Link>
         {renderWorkspace(focus, teaching)}
         {Array.isArray(topic.details.documentation_excerpts) && topic.details.documentation_excerpts.length > 0 && <details className={styles.depth}>
           <summary>Read the project’s own description</summary>
