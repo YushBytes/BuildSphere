@@ -15,7 +15,7 @@ from typing import Any, Literal
 
 from fastapi import APIRouter, Depends, Header, Query, Request, Response
 from fastapi.responses import JSONResponse, PlainTextResponse
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, ValidationError
 from sqlalchemy import case, func, literal, select, union_all
 from sqlalchemy.orm import Session
 
@@ -26,7 +26,7 @@ from src.boom.engine.api import RunRead, TaskSummary, get_registry
 from src.boom.engine.models import Task, WorkflowRun
 from src.config import get_settings
 from src.llm.errors import LLMError
-from src.llm.ollama_provider import DEFAULT_MODEL, OllamaClient
+from src.llm.ollama_provider import DEFAULT_DIGEST, DEFAULT_MODEL, OllamaClient
 from src.platform.api.deps import get_authorized_project, get_db
 from src.platform.artifacts import service as artifacts
 from src.platform.models import Project, User
@@ -52,7 +52,7 @@ from src.project_intel.source import SourceUnavailable, excerpt
 from src.quality.secrets import redact
 
 from .local_explanation import WORKFLOW as EXPLANATION_WORKFLOW
-from .local_explanation import ExplanationInput
+from .local_explanation import ExplanationInput, ExplanationRequest, selected_evidence
 from .project_intel import WORKFLOW
 
 _EXPLANATION_ADMISSION = Lock()
@@ -458,8 +458,12 @@ def shared_semantics(
     project: Project = Depends(get_authorized_project),
     db: Session = Depends(get_db),
     limit: int = Query(120, ge=1, le=200),
+    focus: str | None = Query(None, pattern=r"^[a-f0-9]{24}$"),
+    include_context: bool = False,
 ):
-    return semantic_view(db, scoped_analysis(db, project, snapshot_id, analysis_id), limit)
+    return semantic_view(
+        db, scoped_analysis(db, project, snapshot_id, analysis_id), limit, focus, include_context=include_context
+    )
 
 
 @router.get("/snapshots/{snapshot_id}/analyses/{analysis_id}/evidence/{symbol_id}", response_model=SourceEvidence)
@@ -470,10 +474,11 @@ def shared_evidence(
     response: Response,
     project: Project = Depends(get_authorized_project),
     db: Session = Depends(get_db),
+    start_line: int | None = Query(None, ge=1, le=1_000_000),
 ):
     analysis = scoped_analysis(db, project, snapshot_id, analysis_id)
     try:
-        result = source_evidence(db, project, analysis, symbol_id)
+        result = source_evidence(db, project, analysis, symbol_id, start_line)
     except SourceUnavailable as error:
         return _error(error.status, error.code, error.detail)
     response.headers["Cache-Control"] = "private, no-store"
@@ -502,27 +507,49 @@ class ExplanationJob(BaseModel):
     error_code: str | None
     error_message: str | None
     result: Explanation | None
+    cached: bool = False
 
 
-def _explanation_view(run: WorkflowRun) -> ExplanationJob:
+def _explanation_view(run: WorkflowRun, *, cached: bool = False) -> ExplanationJob:
     result = None
     if run.status == "completed":
         result = (run.tasks[0].result or {}).get("explanation")
     task = run.tasks[0]
+    parsed = None
+    invalid = False
+    if run.status == "completed":
+        try:
+            parsed = Explanation.model_validate(result)
+            scope = (run.project_id, run.input["version_id"], run.input["analysis_id"])
+            invalid = not parsed.evidence or any(
+                (record.project_id, record.version_id, record.analysis_id) != scope for record in parsed.evidence
+            )
+            citations = {record.id for record in parsed.evidence}
+            invalid = invalid or any(
+                not claim.evidence_ids or not set(claim.evidence_ids) <= citations for claim in parsed.claims
+            )
+        except ValidationError:
+            invalid = True
+        if invalid:
+            parsed = None
     return ExplanationJob(
         id=run.id,
         version_id=run.input["version_id"],
         analysis_id=run.input["analysis_id"],
-        status=run.status,
-        error_code=task.error_code or run.error_code,
-        error_message=task.error_message or run.error_message,
-        result=Explanation.model_validate(result) if result is not None else None,
+        status="failed" if invalid else run.status,
+        error_code="EXPLANATION_INTEGRITY" if invalid else task.error_code or run.error_code,
+        error_message="Stored explanation failed source-scope validation."
+        if invalid
+        else task.error_message or run.error_message,
+        result=parsed,
+        cached=cached,
     )
 
 
 @router.post("/explanations", status_code=202, response_model=ExplanationJob)
 def submit_explanation(
-    payload: ExplanationInput,
+    payload: ExplanationRequest,
+    response: Response,
     project: Project = Depends(get_authorized_project),
     user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
@@ -530,10 +557,35 @@ def submit_explanation(
 ):
     analysis = scoped_analysis(db, project, payload.version_id, payload.analysis_id)
     try:
-        source_evidence(db, project, analysis, payload.symbol_id)
+        evidence = selected_evidence(db, project, analysis, payload)
     except SourceUnavailable as error:
         return _error(error.status, error.code, error.detail)
-    data = payload.model_dump()
+    from src.project_intel.explanation import INDEX_VERSION, PROMPT_VERSION
+    from src.project_intel.understanding import PROMPT_VERSION as UNDERSTANDING_PROMPT_VERSION
+
+    fingerprint = hashlib.sha256(
+        json.dumps(
+            {
+                "project": project.id,
+                "snapshot": analysis.snapshot_id,
+                "analysis": analysis.id,
+                "engine": analysis.analyzer_version,
+                "schema": 1,
+                "prompt": PROMPT_VERSION,
+                "understanding_prompt": UNDERSTANDING_PROMPT_VERSION,
+                "index": INDEX_VERSION,
+                "model": DEFAULT_MODEL,
+                "digest": DEFAULT_DIGEST,
+                "objective": project.description,
+                "request": payload.model_dump(exclude={"regenerate", "cached_only"}),
+                "evidence": [item.model_dump(mode="json") for item in evidence],
+            },
+            sort_keys=True,
+        ).encode()
+    ).hexdigest()
+    data = ExplanationInput(
+        **payload.model_dump(exclude={"regenerate", "cached_only"}), cache_identity=fingerprint
+    ).model_dump()
     if redact(payload.question) != payload.question:
         return _error(422, "sensitive_question", "Remove detected credentials from the question.")
     if requires_observation(payload.question):
@@ -543,6 +595,50 @@ def submit_explanation(
             "This version has static source only. Ask what the source declares or does.",
         )
     with _EXPLANATION_ADMISSION:
+        if not payload.regenerate and (payload.purpose != "source" or payload.cached_only):
+            completed = db.scalars(
+                select(WorkflowRun)
+                .where(
+                    WorkflowRun.workflow_type == EXPLANATION_WORKFLOW,
+                    WorkflowRun.project_id == project.id,
+                    WorkflowRun.organization_id == project.organization_id,
+                    WorkflowRun.created_by == user.id,
+                    WorkflowRun.status == "completed",
+                )
+                .order_by(WorkflowRun.created_at.desc(), WorkflowRun.id)
+                .limit(100)
+            )
+            for previous in completed:
+                if previous.input.get("cache_identity") == fingerprint:
+                    try:
+                        view = _explanation_view(previous, cached=True)
+                    except ValidationError:
+                        continue
+                    expected = {item.id: item.model_dump(mode="json") for item in evidence}
+                    if view.result is None or any(
+                        record.model_dump(mode="json") != expected.get(record.id) for record in view.result.evidence
+                    ):
+                        continue
+                    cited = {record.id for record in view.result.evidence}
+                    if (
+                        view.result.prompt_version != PROMPT_VERSION
+                        or view.result.index_version != INDEX_VERSION
+                        or any(
+                            not claim.evidence_ids or not set(claim.evidence_ids) <= cited
+                            for claim in view.result.claims
+                        )
+                    ):
+                        continue
+                    if view.result and (
+                        view.result.model is None
+                        or (view.result.model == DEFAULT_MODEL and view.result.model_digest == DEFAULT_DIGEST)
+                    ):
+                        response.status_code = 200
+                        return view
+        if payload.cached_only:
+            return _error(
+                409, "no_compatible_explanation", "No compatible saved explanation exists for this source and context."
+            )
         pending = list(
             db.scalars(
                 select(WorkflowRun)

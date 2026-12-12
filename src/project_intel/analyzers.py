@@ -15,7 +15,7 @@ import posixpath
 import re
 from typing import Any
 
-ANALYZER_VERSION = "pi-2.2"
+ANALYZER_VERSION = "pi-2.3"
 SUPPORT = {"python": "full", "javascript": "structured", "typescript": "structured", "sql": "heuristic"}
 HTTP_METHODS = ("get", "post", "put", "patch", "delete", "options", "head")
 _AUTH_HINT = re.compile(r"auth|user|admin|token|security|permission|current|principal|login|scope", re.IGNORECASE)

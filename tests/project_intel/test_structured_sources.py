@@ -17,6 +17,16 @@ def js(path, text):
     return analyzers.analyze_file(path, "typescript" if path.endswith((".ts", ".tsx")) else "javascript", text)
 
 
+def test_express_configuration_getters_do_not_become_routes():
+    result = js(
+        "server.js",
+        'import express from "express";\nconst app = express();\n'
+        'const etag = app.get("etag fn");\napp.get("/not-a-registration");\n'
+        'app.get("/status", handler);\nrouter.get("setting");\n',
+    )
+    assert [(route["method"], route["path"]) for route in result["routes"]] == [("GET", "/status")]
+
+
 def test_multiline_typescript_has_real_unicode_ranges_and_no_comment_symbols():
     source = (
         '// function pretend() {}\nconst text = "function fictional() {}";\n'

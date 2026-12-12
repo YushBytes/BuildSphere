@@ -257,6 +257,7 @@ def analyze(path: str, language: str, text: str, out: dict[str, Any]) -> dict[st
                 (router in routers or router in {"app", "router", "server", "api", "routes"})
                 and method in {"get", "post", "put", "patch", "delete", "options", "head", "all"}
                 and route is not None
+                and len(args) >= 2
             ):
                 handler = _text(args[-1]) if args[-1].type == "identifier" else None
                 out["routes"].append(

@@ -215,6 +215,8 @@ def ask(
     db: Session = Depends(get_db),
     registry: Registry = Depends(get_registry),
 ):
+    if payload.page in {"understand", "learn"} and payload.analysis_id is None:
+        raise HTTPException(422, "Select an explicit source analysis before asking about this project version.")
     context = {
         "project": redact(project.name),
         "status": project.status.value,

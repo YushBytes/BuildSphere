@@ -772,7 +772,79 @@ def intelligence_ambiguity(task: dict, ctx: EvalContext) -> Outcome:
     )
 
 
+def understanding_validation(task: dict, ctx: EvalContext) -> Outcome:
+    """Score stored adversarial drafts through the real explanation validator, never as live AI quality."""
+    from src.llm.base import LLMClient, LLMResponse
+    from src.llm.errors import LLMResponseError
+    from src.project_intel.explanation import explain
+    from src.project_intel.foundation import SourceEvidence
+
+    data = expand(task["input"])
+
+    class RecordedDraft(LLMClient):
+        def generate(self, prompt):
+            raise AssertionError("Structured requests are required.")
+
+        def complete(self, request):
+            return LLMResponse(
+                json.dumps(data["candidate"]),
+                "recorded-validator-input",
+                "recorded-draft",
+                metadata={"digest": "recorded-not-live-inference"},
+            )
+
+    evidence = []
+    for index, item in enumerate(data.get("evidence", [])):
+        lines = item["source"].splitlines()
+        evidence.append(
+            SourceEvidence(
+                id=f"checked-{index}",
+                project_id=item.get("project", "controlled-project"),
+                version_id=item.get("version", "controlled-version"),
+                analysis_id="controlled-analysis",
+                producer_version="controlled-evaluation",
+                symbol_id=f"symbol-{index}",
+                file_id=f"file-{index}",
+                path=item["path"],
+                sha256=hashlib.sha256(item["source"].encode()).hexdigest(),
+                start_line=1,
+                end_line=len(lines),
+                lines=lines,
+            )
+        )
+    rejected, text, paths = False, "", []
+    try:
+        result = explain(
+            RecordedDraft(),
+            data["question"],
+            evidence,
+            purpose=data.get("purpose", "overview"),
+            level=data.get("level", "developer"),
+        )
+        text = " ".join([*(claim.text for claim in result.claims), result.uncertainty]).lower()
+        paths = [record.path for record in result.evidence]
+    except LLMResponseError:
+        rejected = True
+    expected = task["expected"]
+    checks = [(rejected == expected["rejected"], "draft rejection did not match the checked expectation")]
+    if not rejected:
+        checks.extend(
+            (word.lower() in text, f"missing checked phrase: {word}") for word in expected.get("contains", [])
+        )
+        checks.extend((path in paths, f"missing cited source: {path}") for path in expected.get("paths", []))
+    outcome = _cases(checks)
+    outcome.metrics.update(
+        {
+            "validator_rejected": rejected,
+            "score_basis": "stored-candidate validation; not a live-model factual-quality score",
+        }
+    )
+    outcome.evidence = {"paths": paths, "mode": "recorded validator inputs; no model called"}
+    return outcome
+
+
 EVALUATORS: dict[str, Callable[[dict, EvalContext], Outcome]] = {
+    "understanding.validation": understanding_validation,
     "pi.static": pi_static,
     "pi.architecture": pi_architecture,
     "pi.dependencies": pi_dependencies,

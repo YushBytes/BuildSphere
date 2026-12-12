@@ -14,17 +14,48 @@ from src.platform.services.errors import ForbiddenError, NotFoundError
 from src.project_intel.explanation import explain, retrieve
 from src.project_intel.foundation import scoped_analysis
 from src.project_intel.source import SourceUnavailable
+from src.project_intel.understanding import Level, Purpose, build, retrieve_topic, selected_topic
 
 WORKFLOW = "local_source_explanation"
 _LOCAL_SLOT = BoundedSemaphore(1)
 
 
-class ExplanationInput(BaseModel):
+class ExplanationRequest(BaseModel):
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
     version_id: str = Field(min_length=36, max_length=36)
     analysis_id: str = Field(min_length=36, max_length=36)
     symbol_id: str = Field(pattern=r"^[a-f0-9]{24}$")
     question: str = Field(min_length=4, max_length=500)
+    purpose: Purpose = "source"
+    level: Level = "developer"
+    topic_id: str | None = Field(default=None, min_length=1, max_length=550)
+    step_id: str | None = Field(default=None, min_length=1, max_length=100)
+    regenerate: bool = False
+    cached_only: bool = False
+
+
+class ExplanationInput(ExplanationRequest):
+    cache_identity: str | None = Field(default=None, pattern=r"^[a-f0-9]{64}$")
+
+
+def selected_evidence(db, project, analysis, request):
+    if request.purpose == "source":
+        return retrieve(db, project, analysis, request.symbol_id, request.question)
+    if not request.topic_id:
+        raise NotFoundError("Select a topic in the selected source analysis.")
+    topic = selected_topic(build(db, project, analysis), request.topic_id)
+    if request.step_id:
+        step = next((item for item in topic.steps if item.id == request.step_id), None)
+        if step is None or not step.evidence:
+            raise NotFoundError("This step has no supported source evidence.")
+        topic = topic.model_copy(update={"evidence": step.evidence, "steps": []})
+    topic = topic.model_copy(
+        update={"evidence": sorted(topic.evidence, key=lambda item: item.symbol_id != request.symbol_id)}
+    )
+    evidence = retrieve_topic(db, project, analysis, topic, request.question)
+    if request.symbol_id not in {item.symbol_id for item in evidence}:
+        raise NotFoundError("Selected source does not belong to this explanation topic.")
+    return evidence
 
 
 class GenerateExplanation:
@@ -45,7 +76,7 @@ class GenerateExplanation:
             if project.organization_id != ctx.organization_id:
                 raise NotFoundError("Project context changed.")
             analysis = scoped_analysis(ctx.db, project, request.version_id, request.analysis_id)
-            evidence = retrieve(ctx.db, project, analysis, request.symbol_id, request.question)
+            evidence = selected_evidence(ctx.db, project, analysis, request)
         except (NotFoundError, ForbiddenError, SourceUnavailable):
             raise TaskFailure("SOURCE_UNAVAILABLE", "The authorized source is no longer available.") from None
         # All model work uses detached values. Release DB reads before blocking on the local service.
@@ -54,7 +85,13 @@ class GenerateExplanation:
         if not _LOCAL_SLOT.acquire(blocking=False):
             raise TaskFailure("LOCAL_AI_BUSY", "The local model is already serving a request.", retryable=True)
         try:
-            result = explain(OllamaClient(check=ctx.raise_if_cancelled), request.question, evidence)
+            result = explain(
+                OllamaClient(check=ctx.raise_if_cancelled),
+                request.question,
+                evidence,
+                purpose=request.purpose,
+                level=request.level,
+            )
         except LLMError as error:
             raise TaskFailure("LOCAL_AI_ERROR", str(error)) from None
         finally:

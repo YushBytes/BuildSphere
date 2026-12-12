@@ -6,7 +6,7 @@ from datetime import datetime
 from typing import Literal
 
 from pydantic import BaseModel, Field
-from sqlalchemy import select
+from sqlalchemy import case, func, or_, select
 from sqlalchemy.orm import Session
 
 from src.platform.models import Project, User
@@ -90,6 +90,8 @@ class SemanticView(BaseModel):
     entities: list[SemanticEntity]
     relationships: list[SemanticRelationship]
     truncated: bool
+    total_nodes: int = 0
+    total_edges: int = 0
 
 
 def scoped_version(db: Session, project: Project, version_id: str) -> RepositorySnapshot:
@@ -153,13 +155,60 @@ def scoped_analysis(db: Session, project: Project, version_id: str, analysis_id:
     return row
 
 
-def semantic_view(db: Session, analysis: ProjectAnalysis, limit: int) -> SemanticView:
+def semantic_view(
+    db: Session, analysis: ProjectAnalysis, limit: int, focus: str | None = None, *, include_context: bool = False
+) -> SemanticView:
+    focused_ids = None
+    if focus:
+        selected_node = db.get(GraphNode, (analysis.id, focus))
+        if selected_node is None:
+            raise NotFoundError("Selected entity not found in this source analysis.")
+        adjacent = list(
+            db.scalars(
+                select(GraphEdge)
+                .where(
+                    GraphEdge.analysis_id == analysis.id,
+                    or_(GraphEdge.source_id == focus, GraphEdge.target_id == focus),
+                )
+                .order_by(GraphEdge.edge_id)
+                .limit(max(0, limit - 1))
+            )
+        )
+        focused_ids = list(
+            dict.fromkeys(
+                [focus, *(edge.target_id if edge.source_id == focus else edge.source_id for edge in adjacent)]
+            )
+        )[:limit]
+        if include_context and len(focused_ids) < limit:
+            focused_ids.extend(
+                db.scalars(
+                    select(GraphNode.node_id)
+                    .where(
+                        GraphNode.analysis_id == analysis.id,
+                        GraphNode.node_id.not_in(focused_ids),
+                    )
+                    .order_by(
+                        case(
+                            (GraphNode.kind == "component", 0),
+                            (GraphNode.kind.in_(["endpoint", "table"]), 1),
+                            (GraphNode.kind == "file", 2),
+                            else_=3,
+                        ),
+                        GraphNode.path,
+                        GraphNode.line_start,
+                        GraphNode.node_id,
+                    )
+                    .limit(limit - len(focused_ids))
+                )
+            )
+    query = select(GraphNode).where(GraphNode.analysis_id == analysis.id)
+    if focused_ids is not None:
+        query = query.where(GraphNode.node_id.in_(focused_ids))
     nodes = list(
         db.scalars(
-            select(GraphNode)
-            .where(GraphNode.analysis_id == analysis.id)
-            .order_by(GraphNode.path.is_(None), GraphNode.path, GraphNode.line_start, GraphNode.node_id)
-            .limit(limit + 1)
+            query.order_by(GraphNode.path.is_(None), GraphNode.path, GraphNode.line_start, GraphNode.node_id).limit(
+                limit + 1
+            )
         )
     )
     selected = nodes[:limit]
@@ -171,6 +220,12 @@ def semantic_view(db: Session, analysis: ProjectAnalysis, limit: int) -> Semanti
             .order_by(GraphEdge.edge_id)
             .limit(401)
         )
+    )
+    total_nodes = (
+        db.scalar(select(func.count()).select_from(GraphNode).where(GraphNode.analysis_id == analysis.id)) or 0
+    )
+    total_edges = (
+        db.scalar(select(func.count()).select_from(GraphEdge).where(GraphEdge.analysis_id == analysis.id)) or 0
     )
     return SemanticView(
         version_id=analysis.snapshot_id,
@@ -190,11 +245,15 @@ def semantic_view(db: Session, analysis: ProjectAnalysis, limit: int) -> Semanti
             )
             for e in edges[:400]
         ],
-        truncated=len(nodes) > limit or len(edges) > 400,
+        truncated=total_nodes > len(selected) or total_edges > min(len(edges), 400),
+        total_nodes=total_nodes,
+        total_edges=total_edges,
     )
 
 
-def source_evidence(db: Session, project: Project, analysis: ProjectAnalysis, symbol_id: str) -> SourceEvidence:
+def source_evidence(
+    db: Session, project: Project, analysis: ProjectAnalysis, symbol_id: str, line_hint: int | None = None
+) -> SourceEvidence:
     # The caller resolves the analysis against the authorized project and immutable version first.
     symbol = db.get(GraphNode, (analysis.id, symbol_id))
     if symbol is None or not symbol.path:
@@ -205,6 +264,12 @@ def source_evidence(db: Session, project: Project, analysis: ProjectAnalysis, sy
     if file is None:
         raise NotFoundError("Source file not found in this version.")
     declaration = symbol.line_start or 1
+    if line_hint is not None:
+        if line_hint < 1 or (
+            symbol.kind not in {"file", "module"} and not declaration <= line_hint <= (symbol.line_end or declaration)
+        ):
+            raise SourceUnavailable(409, "invalid_source_range", "The requested line is outside this source entity.")
+        declaration = line_hint
     if declaration < 1:
         raise SourceUnavailable(409, "invalid_source_range", "The source has no verifiable lines for this symbol.")
     start = (
