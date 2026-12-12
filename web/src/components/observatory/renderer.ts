@@ -101,6 +101,7 @@ export function mountObservatory(
   let highlight: THREE.LineSegments | undefined;
   let selectedPaths: THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial> | undefined;
   const captions: { element: HTMLElement; anchor: THREE.Vector3 }[] = [];
+  const captionWidths = new WeakMap<HTMLElement, { text: string | null; width: number; available: number }>();
   const selectionLabel = document.createElement("span");
   const projection = new THREE.Vector3();
   labels.append(selectionLabel);
@@ -109,9 +110,18 @@ export function mountObservatory(
     projection.copy(anchor).project(camera);
     const x = (projection.x + 1) * .5;
     const y = (1 - projection.y) * .5;
-    element.hidden = projection.z < -1 || projection.z > 1 || x < .08 || x > .92 || y < .08 || y > .91;
+    element.hidden = !Number.isFinite(x) || !Number.isFinite(y) || !Number.isFinite(projection.z)
+      || projection.z < -1 || projection.z > 1 || x < .08 || x > .92 || y < .08 || y > .91;
     if (!element.hidden) {
-      const left = `${(x * 100).toFixed(2)}%`;
+      const available = host.clientWidth;
+      let measured = captionWidths.get(element);
+      if (!measured || measured.text !== element.textContent || measured.available !== available) {
+        measured = { text: element.textContent, width: element.offsetWidth, available };
+        captionWidths.set(element, measured);
+      }
+      const margin = Math.min(measured.width * .5 + 8, available * .5);
+      const clamped = Math.max(margin, Math.min(available - margin, x * available));
+      const left = `${(clamped / Math.max(available, 1) * 100).toFixed(2)}%`;
       const top = `${(y * 100).toFixed(2)}%`;
       if (element.style.left !== left) element.style.left = left;
       if (element.style.top !== top) element.style.top = top;
@@ -140,6 +150,11 @@ export function mountObservatory(
     host.dataset.drawCalls = String(metrics.calls);
     host.dataset.cpuRenderMs = String(metrics.frameMs);
     host.dataset.drawnNodes = String(positions.size);
+    host.dataset.frustumNodes = String([...positions.values()].filter(node => {
+      const projected = position(node).project(camera);
+      return Number.isFinite(projected.x) && Number.isFinite(projected.y) && Number.isFinite(projected.z)
+        && Math.abs(projected.x) <= 1 && Math.abs(projected.y) <= 1 && Math.abs(projected.z) <= 1;
+    }).length);
     host.dataset.triangles = String(metrics.triangles);
     host.dataset.pixelRatio = String(metrics.pixelRatio);
     host.dataset.geometries = String(renderer.info.memory.geometries);
@@ -158,7 +173,8 @@ export function mountObservatory(
 
   function move(to: THREE.Vector3, target: THREE.Vector3) {
     stopMotion();
-    if (reduce.matches || quality === "compatibility" || document.hidden) {
+    const priorPose = [...camera.position.toArray(), ...controls.target.toArray()];
+    if (reduce.matches || quality === "compatibility" || document.hidden || !priorPose.every(Number.isFinite)) {
       camera.position.copy(to);
       controls.target.copy(target);
       controls.update();
@@ -187,6 +203,9 @@ export function mountObservatory(
       bounds.expandByPoint(new THREE.Vector3(district.x-district.width/2, district.y ?? 0, district.z-district.depth/2));
       bounds.expandByPoint(new THREE.Vector3(district.x+district.width/2, (district.y ?? 0) + 3, district.z+district.depth/2));
     }
+    // A loading/empty scope has no district bounds. Feeding +/-Infinity through
+    // the corner-framing calculation poisons OrbitControls before data arrives.
+    if (bounds.isEmpty()) bounds.set(new THREE.Vector3(-4, 0, -4), new THREE.Vector3(4, 3, 4));
     const sphere = bounds.isEmpty() ? new THREE.Sphere(new THREE.Vector3(), 5) : bounds.getBoundingSphere(new THREE.Sphere());
     if (!node) target.copy(sphere.center);
     let radius = frameDistance(1.7, camera.aspect, camera.fov);

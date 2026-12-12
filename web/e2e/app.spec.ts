@@ -73,6 +73,7 @@ function xrayRoutes():Record<string,Route>{
   const a=fx("repo_analyses").items[0],g=fx("graph");
   const root=`${v1}/repository/snapshots/${a.snapshot_id}/analyses/${a.id}/xray`;
   const routes:Record<string,Route>={
+    [`GET ${v1}/repository/snapshots/${a.snapshot_id}`]:{...fx("repo_snapshot"),id:a.snapshot_id},
     [`GET ${root}/hierarchy`]:{version_id:a.snapshot_id,analysis_id:a.id,prefix:"",parent:"",groups:[{id:"group:app",key:"dir:app",name:"app",kind:"directory_group",prefix:"app/",files:2,bytes:100,entity_kinds:{file:2,function:3},basis:"Contract fixture derived from captured source inventory"}],relationships:[],scope_files:2,loaded_files:2,total_groups:1,stored_nodes:g.nodes.length,stored_edges:g.edges.length,omitted_aggregates:0,truncated:false},
     [`GET ${root}/entities`]:{nodes:g.nodes,edges:g.edges,total_nodes:g.nodes.length,truncated:false},
     [`GET ${root}/neighborhood`]:{nodes:g.nodes,edges:g.edges,truncated:false,cycle_witnesses:[]},
@@ -627,11 +628,14 @@ test("Project X-Ray has exactly three primary modes and an accessible source alt
   await page.getByLabel("Quality",{exact:true}).selectOption("compatibility");
   await page.getByRole("button",{name:"Spatial view",exact:true}).click();
   await expect(page.getByTestId("observatory-canvas")).toBeVisible();
+  await expect.poll(()=>page.getByTestId("observatory-canvas").getAttribute("data-frustum-nodes").then(Number)).toBeGreaterThan(0);
   await page.getByRole("button",{name:"Frame entire scene",exact:true}).click();
   await page.getByRole("button",{name:"Focus selected entity",exact:true}).click();
   const widthBefore=(await page.getByTestId("observatory-canvas").boundingBox())!.width;
   await page.getByRole("button",{name:"Focus canvas",exact:true}).click();
   await expect(page.getByRole("heading",{name:"Evidence inspector",exact:true})).toBeHidden();
+  await page.getByTestId("observatory-canvas").scrollIntoViewIfNeeded();
+  await expect(page.locator("[data-dev-identity-banner]")).toBeInViewport();
   expect((await page.getByTestId("observatory-canvas").boundingBox())!.width).toBeGreaterThanOrEqual(widthBefore);
   await page.getByRole("button",{name:"Show source panels",exact:true}).click();
   await expect(page.getByRole("heading",{name:"Evidence inspector",exact:true})).toBeVisible();
@@ -643,6 +647,21 @@ test("Project X-Ray has exactly three primary modes and an accessible source alt
   }
   await expectAccessible(page);
   await capture(page,"phase07-xray-evidence");
+});
+
+test("X-Ray cold loading never poisons the overview camera",async({page})=>{
+  await api(page,base());
+  let release=()=>{};
+  const pending=new Promise<void>(resolve=>{release=resolve;});
+  await page.route("**/xray/**",async route=>{await pending;await route.fallback();});
+  await page.goto(`/projects/${P}/xray`);
+  const canvas=page.getByTestId("observatory-canvas");
+  await expect(canvas).toBeVisible();
+  await expect.poll(()=>canvas.getAttribute("data-draw-calls").then(Number)).toBeGreaterThan(0);
+  expect(Number(await canvas.getAttribute("data-drawn-nodes"))).toBe(0);
+  release();
+  await expect.poll(()=>canvas.getAttribute("data-frustum-nodes").then(Number)).toBeGreaterThan(0);
+  await expect(page.getByText(/files grouped into/)).toBeVisible();
 });
 
 test("X-Ray search, scoped queries and selection history preserve analysis identity",async ({page})=>{

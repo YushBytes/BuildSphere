@@ -8,12 +8,12 @@ const form = (kind: string): Shape => kind === "endpoint" ? "endpoint" : kind ==
 const layer = (kind: string) => kind === "endpoint" ? "API boundaries" : kind === "table" ? "Persistence"
     : kind === "dependency" ? "Declared dependencies" : ["class", "function", "interface"].includes(kind) ? "Source symbols" : "Source structure";
 /** Spatial bands encode stored entity kinds. Height never implies importance or health. */
-export function layoutXray(input: GraphNode[], relationships: GraphEdge[], mode: XrayMode, quality: Quality, selected: string): Layout {
+export function layoutXray(input: GraphNode[], relationships: GraphEdge[], mode: XrayMode, quality: Quality, selected: string, directedPath = false): Layout {
     const profile = profiles[quality];
     const chosen = [...input].sort((a, b) => Number(b.id === selected) - Number(a.id === selected) || a.id.localeCompare(b.id)).slice(0, profile.nodes);
     const bands = new Map<string, SceneNode[]>();
     for (const node of chosen) {
-        const group = mode === "Journey" ? "Directed source pathway" : layer(node.kind);
+        const group = mode === "Journey" ? directedPath ? "Directed source pathway" : "Available source entities" : layer(node.kind);
         const members = bands.get(group) ?? [];
         members.push({ id: node.id, label: node.name, kind: node.kind, shape: form(node.kind), group, findings: typeof node.attrs.findings_count === "number" ? node.attrs.findings_count : 0,
             source: node.path ? { path: node.path, line: node.line_start ?? undefined } : null });

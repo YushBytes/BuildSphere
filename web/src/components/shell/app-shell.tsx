@@ -74,12 +74,33 @@ export function AppShell({ children }: { children: ReactNode }) {
 
 export function DevIdentityBanner() {
   const { session } = useSession();
+  const banner = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const element = banner.current;
+    if (!element) return;
+    const scope = element.closest<HTMLElement>(".bs-app") ?? element.parentElement;
+    if (!scope) return;
+    const measure = () => scope.style.setProperty("--bs-dev-banner-height", `${element.getBoundingClientRect().height}px`);
+    measure();
+    if (typeof ResizeObserver === "undefined") {
+      window.addEventListener("resize", measure);
+      return () => { window.removeEventListener("resize", measure); scope.style.removeProperty("--bs-dev-banner-height"); };
+    }
+    const observer = new ResizeObserver(measure);
+    observer.observe(element);
+    return () => { observer.disconnect(); scope.style.removeProperty("--bs-dev-banner-height"); };
+  }, [session?.development]);
   if (!session?.development) return null;
   return (
     <div
+      ref={banner}
+      data-dev-identity-banner
+      style={{ background: session.productionOverride
+        ? "linear-gradient(var(--danger-bg), var(--danger-bg)), var(--bg)"
+        : "linear-gradient(var(--warning-bg), var(--warning-bg)), var(--bg)" }}
       role="status"
       className={cn(
-        "flex items-center justify-center gap-2 border-b px-3 py-1 text-center text-xs",
+        "sticky top-0 z-50 flex items-center justify-center gap-2 border-b px-3 py-1 text-center text-xs",
         session.productionOverride ? "border-danger/40 bg-danger-bg text-danger" : "border-warning/30 bg-warning-bg text-warning",
       )}
     >
@@ -167,6 +188,7 @@ function Sidebar({ collapsed, mobileOpen, onCloseMobile, onToggle }: { collapsed
         aria-modal={mobileOpen||undefined}
         id="primary-navigation"
         data-shell="sidebar"
+        style={{ top: "var(--bs-dev-banner-height, 0px)", height: "calc(100vh - var(--bs-dev-banner-height, 0px))" }}
         aria-label="Primary"
         className={cn(
           "fixed inset-y-0 left-0 z-40 flex w-[244px] flex-col border-r border-border bg-surface-2 transition-[width,transform] md:sticky md:top-0 md:h-screen md:translate-x-0",
@@ -278,7 +300,7 @@ function Topbar({ onOpenMenu, navigationOpen }: { onOpenMenu: () => void; naviga
   const selectedProject = useProjectContext();
   const router = useRouter();
   return (
-    <header className={cn("z-20 flex h-[60px] items-center gap-3 border-b border-border bg-bg/95 px-3 backdrop-blur-xl md:px-7 lg:px-9",pathname === "/" || pathname === "/projects" ? "relative" : "sticky top-0")}>
+    <header style={{ top: pathname === "/" || pathname === "/projects" ? undefined : "var(--bs-dev-banner-height, 0px)" }} className={cn("z-20 flex h-[60px] items-center gap-3 border-b border-border bg-bg/95 px-3 backdrop-blur-xl md:px-7 lg:px-9",pathname === "/" || pathname === "/projects" ? "relative" : "sticky top-0")}>
       <button type="button" className="flex size-10 min-h-[44px] min-w-[44px] items-center justify-center rounded-lg text-muted hover:bg-surface-2 hover:text-fg md:hidden" onClick={onOpenMenu} aria-label="Open navigation" aria-expanded={navigationOpen} aria-controls="primary-navigation">
         <Menu className="size-5" aria-hidden />
       </button>

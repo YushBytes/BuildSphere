@@ -62,7 +62,7 @@ function Xray({ project, version, analysis, versions }: {
     const [direction, setDirection] = useState("both");
     const [edgeKind, setEdgeKind] = useState(relationships);
     const [confidence, setConfidence] = useState("all");
-    const [origin, setOrigin] = useState("");
+    const [origin, setOrigin] = useState(mode === "Product" ? params.get("node") ?? "" : "");
     const [target, setTarget] = useState("");
     const [aggregate, setAggregate] = useState<Aggregate | null>(null);
     const [metrics, setMetrics] = useState({ frameMs: 0, calls: 0, triangles: 0, pixelRatio: 0 });
@@ -97,6 +97,7 @@ function Xray({ project, version, analysis, versions }: {
         navigate({ node: id });
     }
     function drill(next: string) { setInspectEntities(false); setOrigin(""); setTarget(""); setAggregate(null); navigate({ scope: next, node: "" }); }
+    const snapshot=useQuery({queryKey:["xray-source-version",project,version],queryFn:({signal})=>repository.snapshot(project,version,signal)});
     const hierarchy = useQuery({ queryKey: ["xray-hierarchy", project, version, analysis, scope], queryFn: ({ signal }) => xrayQuery<Hierarchy>(root, "hierarchy", scope, signal) });
     const kinds = entityKind || (lens === "api" ? "endpoint,function,class" : lens === "persistence" ? "table,class" : lens === "dependencies" ? "dependency,file" : "file,module,class,function,endpoint,table,dependency,component");
     const entities = useQuery({ queryKey: ["xray-entities", project, version, analysis, scope, kinds, query, quality], queryFn: ({ signal }) => xrayQuery<Exploration>(root, "entities", { ...scope, kinds, search: query, limit: quality === "cinematic" ? 200 : quality === "compatibility" ? 80 : 140 }, signal) });
@@ -124,12 +125,12 @@ function Xray({ project, version, analysis, versions }: {
         ? layoutBoundaries(hierarchy.data.groups, hierarchy.data.relationships, quality)
         : layoutXray(nodes, (data?.edges ?? []).filter(e => { const method = (e.evidence as {
             method?: string;
-        }).method; return confidence === "all" || (confidence === "heuristic" ? method?.includes("heuristic") : confidence === "derived" ? method === "derived" : !!method && method !== "derived" && !method.includes("heuristic")); }), mode, quality, selected);
+        }).method; return confidence === "all" || (confidence === "heuristic" ? method?.includes("heuristic") : confidence === "derived" ? method === "derived" : !!method && method !== "derived" && !method.includes("heuristic")); }), mode, quality, selected, mode === "Journey" && path.data?.status === "found");
     const current = detail.data?.node;
-    const pending = entities.isFetching || explore.isFetching || path.isFetching;
+    const pending = entities.isFetching || explore.isFetching || path.isFetching || hierarchy.isFetching;
     const error = entities.error ?? explore.error ?? path.error ?? hierarchy.error;
     return <section className={`${styles.experience} ${immersive?styles.focused:""}`} aria-label="Project X-Ray">
-    <header className={styles.header}><div><p>Project X-Ray</p><h1>Software, opened up.</h1></div><div className={styles.identity}><label>Source version <select aria-label="Source version" value={analysis} onChange={e => navigate({ analysis: e.target.value, node: "", scope: "" })}>{versions.map(a => <option key={a.id} value={a.id}>{a.snapshot_id.slice(0, 8)} · {a.analyzer_version}</option>)}</select></label><code>{version.slice(0, 12)}</code><Link href={`/projects/${project}/understand?version=${version}&analysis=${analysis}${topic ? `&topic=${encodeURIComponent(topic)}` : ""}${selected ? `&node=${selected}` : ""}`}>Understand this source</Link></div></header>
+    <header className={styles.header}><div><p>{snapshot.data?.repository_url?.replace(/^https:\/\/github\.com\//, "").replace(/\/$/, "") ?? "Project X-Ray"}</p><h1>Software, opened up.</h1></div><div className={styles.identity}><label>Source version <select aria-label="Source version" value={analysis} onChange={e => navigate({ analysis: e.target.value, node: "", scope: "" })}>{versions.map(a => <option key={a.id} value={a.id}>{a.snapshot_id.slice(0, 8)} · {a.analyzer_version}</option>)}</select></label><code>{version.slice(0, 12)}</code><Link href={`/projects/${project}/understand?version=${version}&analysis=${analysis}${topic ? `&topic=${encodeURIComponent(topic)}` : ""}${selected ? `&node=${selected}` : ""}`}>Understand this source</Link></div></header>
     <nav className={styles.modes} aria-label="Primary X-Ray modes">{modes.map(m => <button key={m} aria-pressed={mode === m} onClick={() => { setOrigin(""); setTarget(""); navigate({ mode: m }); }}>{m}<small>{m === "Product" ? "What the source supports" : m === "Journey" ? "Follow a directed pathway" : "Reveal source anatomy"}</small></button>)}</nav>
     <div className={styles.toolbar}>
       <label>Explore <select aria-label="Explore" value={lens} onChange={e => { setLens(e.target.value); setEntityKind(""); setOrigin(""); }}><option value="structure">Source anatomy</option><option value="dependencies">Dependencies</option><option value="api">API relationships</option><option value="persistence">Persistence</option><option value="impact">Potential static impact</option></select></label>
@@ -152,7 +153,7 @@ function Xray({ project, version, analysis, versions }: {
         <label>Entity kind <select aria-label="Entity kind" value={entityKind} onChange={e=>setEntityKind(e.target.value)}><option value="">All kinds in lens</option>{["file","module","class","function","endpoint","table","dependency","component","interface"].map(k=><option key={k}>{k}</option>)}</select></label>
         <div className={styles.groups}>{hierarchy.data?.groups.map(g => <button key={g.id} disabled={g.kind !== "directory_group"} onClick={() => drill(g.prefix)}><span>{g.name}</span><small>{g.files} source files</small></button>)}</div>
         <label><input type="checkbox" checked={allCategories} onChange={e => setAllCategories(e.target.checked)}/> Include tests, docs and assets</label><label><input type="checkbox" checked={examples} onChange={e => setExamples(e.target.checked)}/> Include example projects</label>
-        {mode === "Product" && <><h2>Source-backed candidates</h2>{story.data?.topics.filter(t => t.category === "feature").map(t => <button key={t.id} aria-pressed={topic === t.id} onClick={() => { setTopic(t.id); if (t.evidence[0]) {
+        {mode === "Product" && <><h2>Source-backed candidates</h2>{story.data?.topics.filter(t => t.category === "feature").map(t => <button key={t.id} aria-pressed={topic === t.id} onClick={() => { setTopic(t.id); navigate({topic:t.id}); if (t.evidence[0]) {
         pick(t.evidence[0].symbol_id);
         setOrigin(t.evidence[0].symbol_id);
     } }}>{t.title}</button>)}<p>Inferred candidates from stored evidence; not a complete product specification.</p></>}
