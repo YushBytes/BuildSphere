@@ -1,6 +1,6 @@
 # Phase 6 scope and architecture audit
 
-Status: implementation in progress. Owner authorization: Phase 6 brief, 12 December 2026; Phase 5 accepted for development progression. Existing protected `.taste-skill/`, `tests/test_parser.py`, and `web/AGENTS.md` are preserved and never staged; protected parser tests are not run. Branch `feature/buildsphere-v3`, origin `YushBytes/BuildSphere`, baseline `5e78687f42a713564580aaf9d9e681ef02eabd9e`.
+Initial audit status (historical): implementation in progress. Owner authorization: Phase 6 brief, 12 December 2026; Phase 5 accepted for development progression. Existing protected `.taste-skill/`, `tests/test_parser.py`, and `web/AGENTS.md` are preserved and never staged; protected parser tests are not run. Branch `feature/buildsphere-v3`, origin `YushBytes/BuildSphere`, baseline `5e78687f42a713564580aaf9d9e681ef02eabd9e`.
 
 ## Requirements reconciliation
 

@@ -371,7 +371,7 @@ def test_saved_only_missing_explanation_never_starts_inference(client, analyzed,
 
 
 @pytest.mark.parametrize("page", ["understand", "learn"])
-def test_legacy_copilot_cannot_silently_choose_latest_on_a_versioned_learning_page(client, project, user, page):
+def test_legacy_copilot_cannot_silently_choose_latest_on_a_versioned_learning_page(client, wired, project, user, page):
     response = client.post(
         f"/v1/projects/{project.id}/copilot/turns",
         json={
