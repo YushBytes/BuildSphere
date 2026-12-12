@@ -1,0 +1,552 @@
+[
+  {
+    "name": "https://github.com/pallets/flask",
+    "snapshot": "7fb76c97-8d16-483d-b510-bd6a356457d8",
+    "analysis": "1977aa93-44f3-49cd-b764-f4a98b645cca",
+    "engine": "pi-2.2",
+    "files": 236,
+    "files_parsed": 105,
+    "coverage": {
+      "inventory_only": 1,
+      "full": 83,
+      "structured_partial": 20,
+      "heuristic": 2
+    },
+    "symbols": 919,
+    "graph": {
+      "nodes": 1334,
+      "edges": 1823,
+      "nodes_by_kind": {
+        "class": 63,
+        "component": 7,
+        "dependency": 24,
+        "directory": 51,
+        "endpoint": 36,
+        "file": 236,
+        "function": 831,
+        "module": 83,
+        "repository": 1,
+        "table": 2
+      },
+      "edges_by_kind": {
+        "CALLS": 216,
+        "CONTAINS": 1273,
+        "DEPENDS_ON": 37,
+        "EXPOSES": 36,
+        "IMPLEMENTS": 119,
+        "IMPORTS": 141,
+        "REFERENCES": 1
+      },
+      "truncated": {
+        "nodes": false,
+        "edges": false,
+        "total_nodes": 1334,
+        "total_edges": 1823
+      }
+    },
+    "timings": [
+      {
+        "parse_ms": 8530.136300003505,
+        "dependencies_architecture_ms": 218.82709999044891,
+        "graph_ms": 88.37330000824295,
+        "total_ms": 8837.336700002197
+      },
+      {
+        "parse_ms": 3150.6270000099903,
+        "dependencies_architecture_ms": 127.72370000311639,
+        "graph_ms": 59.41849999362603,
+        "total_ms": 3337.7692000067327
+      },
+      {
+        "parse_ms": 3277.9620999936014,
+        "dependencies_architecture_ms": 51.8350000056671,
+        "graph_ms": 79.92760000342969,
+        "total_ms": 3409.7247000026982
+      }
+    ],
+    "medians_ms": {
+      "parse_ms": 3277.962,
+      "dependencies_architecture_ms": 127.724,
+      "graph_ms": 79.928,
+      "total_ms": 3409.725
+    },
+    "baseline_working_set_bytes": 72257536,
+    "sampled_peak_working_set_bytes": 97722368,
+    "graph_json_bytes": 797498,
+    "summary_bytes": 11047,
+    "summary_roundtrip_ms": [
+      48.97690001234878,
+      40.229799997177906,
+      26.815999997779727,
+      25.512699998216704,
+      24.367100006202236
+    ],
+    "note": "Three uncached function passes, warmed filesystem, same process, Windows sampled working set; excludes acquisition/network and DB persistence. Concurrent local regression/review work may affect timing."
+  },
+  {
+    "name": "https://github.com/expressjs/express",
+    "snapshot": "17002703-d8e7-45cc-a85e-aa495b16ed9e",
+    "analysis": "e3fdfbbc-e914-4c69-aac1-8fcf76761a68",
+    "engine": "pi-2.2",
+    "files": 216,
+    "files_parsed": 150,
+    "coverage": {
+      "structured": 142,
+      "structured_partial": 8
+    },
+    "symbols": 2027,
+    "graph": {
+      "nodes": 2601,
+      "edges": 2668,
+      "nodes_by_kind": {
+        "component": 5,
+        "constant": 19,
+        "dependency": 44,
+        "directory": 68,
+        "endpoint": 240,
+        "file": 216,
+        "function": 129,
+        "repository": 1,
+        "variable": 1879
+      },
+      "edges_by_kind": {
+        "CALLS": 4,
+        "CONTAINS": 2316,
+        "DEPENDS_ON": 48,
+        "EXPOSES": 240,
+        "IMPLEMENTS": 2,
+        "IMPORTS": 58
+      },
+      "truncated": {
+        "nodes": false,
+        "edges": false,
+        "total_nodes": 2601,
+        "total_edges": 2668
+      }
+    },
+    "timings": [
+      {
+        "parse_ms": 6041.107099998044,
+        "dependencies_architecture_ms": 25.003600007039495,
+        "graph_ms": 125.4276999970898,
+        "total_ms": 6191.538400002173
+      },
+      {
+        "parse_ms": 5616.7786000005435,
+        "dependencies_architecture_ms": 36.24510001100134,
+        "graph_ms": 102.36549998808187,
+        "total_ms": 5755.389199999627
+      },
+      {
+        "parse_ms": 4523.5402999969665,
+        "dependencies_architecture_ms": 19.113900008960627,
+        "graph_ms": 65.35710000025574,
+        "total_ms": 4608.011300006183
+      }
+    ],
+    "medians_ms": {
+      "parse_ms": 5616.779,
+      "dependencies_architecture_ms": 25.004,
+      "graph_ms": 102.365,
+      "total_ms": 5755.389
+    },
+    "baseline_working_set_bytes": 99098624,
+    "sampled_peak_working_set_bytes": 99663872,
+    "graph_json_bytes": 1284893,
+    "summary_bytes": 16769,
+    "summary_roundtrip_ms": [
+      23.152599998866208,
+      21.54230000451207,
+      23.963700004969724,
+      20.196700002998114,
+      21.703500009607524
+    ],
+    "note": "Three uncached function passes, warmed filesystem, same process, Windows sampled working set; excludes acquisition/network and DB persistence. Concurrent local regression/review work may affect timing."
+  },
+  {
+    "name": "https://github.com/vercel/next-learn",
+    "snapshot": "9d38dd03-1ea1-434f-9dcc-7f2916c20abf",
+    "analysis": "03234af2-d6f5-4864-b93f-e65ee0e9296f",
+    "engine": "pi-2.2",
+    "files": 311,
+    "files_parsed": 131,
+    "coverage": {
+      "structured": 125,
+      "structured_partial": 6
+    },
+    "symbols": 467,
+    "graph": {
+      "nodes": 942,
+      "edges": 1176,
+      "nodes_by_kind": {
+        "component": 5,
+        "constant": 255,
+        "dependency": 34,
+        "directory": 124,
+        "file": 311,
+        "function": 182,
+        "interface": 4,
+        "repository": 1,
+        "type": 23,
+        "variable": 3
+      },
+      "edges_by_kind": {
+        "CALLS": 36,
+        "CONTAINS": 907,
+        "DEPENDS_ON": 112,
+        "IMPORTS": 121
+      },
+      "truncated": {
+        "nodes": false,
+        "edges": false,
+        "total_nodes": 942,
+        "total_edges": 1176
+      }
+    },
+    "timings": [
+      {
+        "parse_ms": 1184.0931000042474,
+        "dependencies_architecture_ms": 94.87859999353532,
+        "graph_ms": 31.54799999902025,
+        "total_ms": 1310.519699996803
+      },
+      {
+        "parse_ms": 975.7854000054067,
+        "dependencies_architecture_ms": 103.68889999517705,
+        "graph_ms": 28.63850000721868,
+        "total_ms": 1108.1128000078024
+      },
+      {
+        "parse_ms": 1309.7710000001825,
+        "dependencies_architecture_ms": 106.71690000162926,
+        "graph_ms": 31.52089999639429,
+        "total_ms": 1448.008799998206
+      }
+    ],
+    "medians_ms": {
+      "parse_ms": 1184.093,
+      "dependencies_architecture_ms": 103.689,
+      "graph_ms": 31.521,
+      "total_ms": 1310.52
+    },
+    "baseline_working_set_bytes": 98168832,
+    "sampled_peak_working_set_bytes": 101797888,
+    "graph_json_bytes": 571002,
+    "summary_bytes": 20432,
+    "summary_roundtrip_ms": [
+      21.200700008193962,
+      19.466999990982004,
+      19.988700005342253,
+      18.733699995209463,
+      19.160600000759587
+    ],
+    "note": "Three uncached function passes, warmed filesystem, same process, Windows sampled working set; excludes acquisition/network and DB persistence. Concurrent local regression/review work may affect timing."
+  },
+  {
+    "name": "https://github.com/fastapi/full-stack-fastapi-template",
+    "snapshot": "864ec2c6-1c7c-40ab-9198-f7704eb94ffe",
+    "analysis": "a216a742-6299-4353-888f-a6d510d2fc33",
+    "engine": "pi-2.2",
+    "files": 174,
+    "files_parsed": 97,
+    "coverage": {
+      "full": 41,
+      "inventory_only": 10,
+      "structured_partial": 1,
+      "structured": 55
+    },
+    "symbols": 596,
+    "graph": {
+      "nodes": 935,
+      "edges": 1180,
+      "nodes_by_kind": {
+        "class": 29,
+        "component": 8,
+        "constant": 235,
+        "dependency": 51,
+        "directory": 41,
+        "endpoint": 21,
+        "file": 174,
+        "function": 259,
+        "interface": 17,
+        "module": 41,
+        "repository": 1,
+        "table": 2,
+        "type": 48,
+        "variable": 8
+      },
+      "edges_by_kind": {
+        "CALLS": 85,
+        "CONTAINS": 860,
+        "DEPENDS_ON": 51,
+        "EXPOSES": 21,
+        "IMPLEMENTS": 62,
+        "IMPORTS": 97,
+        "WRITES_TO": 4
+      },
+      "truncated": {
+        "nodes": false,
+        "edges": false,
+        "total_nodes": 935,
+        "total_edges": 1180
+      }
+    },
+    "timings": [
+      {
+        "parse_ms": 1068.9576000004308,
+        "dependencies_architecture_ms": 93.29439999419264,
+        "graph_ms": 27.356399994459935,
+        "total_ms": 1189.6083999890834
+      },
+      {
+        "parse_ms": 928.6191999999573,
+        "dependencies_architecture_ms": 110.34300000756048,
+        "graph_ms": 32.08999999333173,
+        "total_ms": 1071.0522000008496
+      },
+      {
+        "parse_ms": 1152.3306000017328,
+        "dependencies_architecture_ms": 106.18869999598246,
+        "graph_ms": 23.578300009830855,
+        "total_ms": 1282.0976000075461
+      }
+    ],
+    "medians_ms": {
+      "parse_ms": 1068.958,
+      "dependencies_architecture_ms": 106.189,
+      "graph_ms": 27.356,
+      "total_ms": 1189.608
+    },
+    "baseline_working_set_bytes": 101289984,
+    "sampled_peak_working_set_bytes": 101605376,
+    "graph_json_bytes": 565753,
+    "summary_bytes": 20784,
+    "summary_roundtrip_ms": [
+      20.353600004455075,
+      18.82179999665823,
+      20.466800007852726,
+      21.113499999046326,
+      21.941699989838526
+    ],
+    "note": "Three uncached function passes, warmed filesystem, same process, Windows sampled working set; excludes acquisition/network and DB persistence. Concurrent local regression/review work may affect timing."
+  },
+  {
+    "name": "controlled mixed/unsupported source",
+    "snapshot": "85f3b4a2-cf22-4ba1-946f-3dacbdce8e56",
+    "analysis": "a7331381-8d11-4a9f-b7c8-e2387bead352",
+    "engine": "pi-2.2",
+    "files": 6,
+    "files_parsed": 2,
+    "coverage": {
+      "failed": 1,
+      "structured": 2,
+      "inventory_only": 1
+    },
+    "symbols": 2,
+    "graph": {
+      "nodes": 12,
+      "edges": 14,
+      "nodes_by_kind": {
+        "component": 1,
+        "dependency": 1,
+        "file": 6,
+        "function": 2,
+        "module": 1,
+        "repository": 1
+      },
+      "edges_by_kind": {
+        "CALLS": 1,
+        "CONTAINS": 10,
+        "DEPENDS_ON": 1,
+        "IMPLEMENTS": 1,
+        "IMPORTS": 1
+      },
+      "truncated": {
+        "nodes": false,
+        "edges": false,
+        "total_nodes": 12,
+        "total_edges": 14
+      }
+    },
+    "timings": [
+      {
+        "parse_ms": 67.09770001180004,
+        "dependencies_architecture_ms": 17.1762999962084,
+        "graph_ms": 0.378700002329424,
+        "total_ms": 84.65270001033787
+      },
+      {
+        "parse_ms": 12.872699997387826,
+        "dependencies_architecture_ms": 3.6499999987427145,
+        "graph_ms": 0.32390000706072897,
+        "total_ms": 16.84660000319127
+      },
+      {
+        "parse_ms": 12.470800007577054,
+        "dependencies_architecture_ms": 3.090300000621937,
+        "graph_ms": 0.3121999907307327,
+        "total_ms": 15.873299998929724
+      }
+    ],
+    "medians_ms": {
+      "parse_ms": 12.873,
+      "dependencies_architecture_ms": 3.65,
+      "graph_ms": 0.324,
+      "total_ms": 16.847
+    },
+    "baseline_working_set_bytes": 101830656,
+    "sampled_peak_working_set_bytes": 101851136,
+    "graph_json_bytes": 5694,
+    "summary_bytes": 3836,
+    "summary_roundtrip_ms": [
+      16.646500007482246,
+      15.686900005675852,
+      15.446500008692965,
+      15.22050000494346,
+      16.860899995663203
+    ],
+    "note": "Three uncached function passes, warmed filesystem, same process, Windows sampled working set; excludes acquisition/network and DB persistence. Concurrent local regression/review work may affect timing."
+  },
+  {
+    "name": "controlled 1500-file source",
+    "snapshot": "7a67a8cd-52cb-4a06-9e69-3c75de5ad018",
+    "analysis": "f891dcda-359b-4d7b-a0ac-64c1158a8cf8",
+    "engine": "pi-2.2",
+    "files": 1500,
+    "files_parsed": 1500,
+    "coverage": {
+      "full": 1500
+    },
+    "symbols": 1500,
+    "graph": {
+      "nodes": 4651,
+      "edges": 6150,
+      "nodes_by_kind": {
+        "component": 75,
+        "directory": 75,
+        "file": 1500,
+        "function": 1500,
+        "module": 1500,
+        "repository": 1
+      },
+      "edges_by_kind": {
+        "CONTAINS": 4650,
+        "IMPLEMENTS": 1500
+      },
+      "truncated": {
+        "nodes": false,
+        "edges": false,
+        "total_nodes": 4651,
+        "total_edges": 6150
+      }
+    },
+    "timings": [
+      {
+        "parse_ms": 5967.71230000013,
+        "dependencies_architecture_ms": 38.58079999918118,
+        "graph_ms": 115.93159999756608,
+        "total_ms": 6122.2246999968775
+      },
+      {
+        "parse_ms": 5478.516100003617,
+        "dependencies_architecture_ms": 41.40479999477975,
+        "graph_ms": 213.16660000593401,
+        "total_ms": 5733.087500004331
+      },
+      {
+        "parse_ms": 6288.697399999364,
+        "dependencies_architecture_ms": 47.39330000302289,
+        "graph_ms": 150.4757999937283,
+        "total_ms": 6486.566499996115
+      }
+    ],
+    "medians_ms": {
+      "parse_ms": 5967.712,
+      "dependencies_architecture_ms": 41.405,
+      "graph_ms": 150.476,
+      "total_ms": 6122.225
+    },
+    "baseline_working_set_bytes": 101838848,
+    "sampled_peak_working_set_bytes": 107061248,
+    "graph_json_bytes": 2456759,
+    "summary_bytes": 3442,
+    "summary_roundtrip_ms": [
+      19.623300002422184,
+      16.729299997678027,
+      20.87559999199584,
+      16.05089999793563,
+      17.322300001978874
+    ],
+    "note": "Three uncached function passes, warmed filesystem, same process, Windows sampled working set; excludes acquisition/network and DB persistence. Concurrent local regression/review work may affect timing."
+  },
+  {
+    "name": "user-supplied API specification",
+    "snapshot": "444c8c9f-9e22-4abd-b38b-28064794ea8a",
+    "analysis": "be32db57-198c-49d7-9127-82397511cf85",
+    "engine": "pi-2.2",
+    "files": 1,
+    "files_parsed": 1,
+    "coverage": {
+      "structured": 1
+    },
+    "symbols": 0,
+    "graph": {
+      "nodes": 4,
+      "edges": 3,
+      "nodes_by_kind": {
+        "component": 1,
+        "endpoint": 1,
+        "file": 1,
+        "repository": 1
+      },
+      "edges_by_kind": {
+        "CONTAINS": 2,
+        "EXPOSES": 1
+      },
+      "truncated": {
+        "nodes": false,
+        "edges": false,
+        "total_nodes": 4,
+        "total_edges": 3
+      }
+    },
+    "timings": [
+      {
+        "parse_ms": 115.13010000635404,
+        "dependencies_architecture_ms": 0.3600000054575503,
+        "graph_ms": 0.34559999767225236,
+        "total_ms": 115.83570000948384
+      },
+      {
+        "parse_ms": 11.49420000729151,
+        "dependencies_architecture_ms": 0.20139999105595052,
+        "graph_ms": 0.12710000737570226,
+        "total_ms": 11.822700005723163
+      },
+      {
+        "parse_ms": 9.780799999134615,
+        "dependencies_architecture_ms": 0.24870000197552145,
+        "graph_ms": 0.15409999468829483,
+        "total_ms": 10.183599995798431
+      }
+    ],
+    "medians_ms": {
+      "parse_ms": 11.494,
+      "dependencies_architecture_ms": 0.249,
+      "graph_ms": 0.154,
+      "total_ms": 11.823
+    },
+    "baseline_working_set_bytes": 110706688,
+    "sampled_peak_working_set_bytes": 110907392,
+    "graph_json_bytes": 1714,
+    "summary_bytes": 3824,
+    "summary_roundtrip_ms": [
+      16.905800002859905,
+      16.480799997225404,
+      16.39789999171626,
+      16.255599999567494,
+      15.72870000381954
+    ],
+    "note": "Three uncached function passes, warmed filesystem, same process, Windows sampled working set; excludes acquisition/network and DB persistence. Concurrent local regression/review work may affect timing."
+  }
+]

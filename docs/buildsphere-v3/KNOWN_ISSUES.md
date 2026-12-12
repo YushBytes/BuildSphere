@@ -1,6 +1,14 @@
 # Known issues, missing evidence and limitations
 
-## Current phase authorization — 11 December 2026
+## Current Phase 5 limitations — 11 December 2026
+
+Phase 4 is accepted for development progression. Phase 5 is locally implemented/verified and awaits final publication/CI verification and owner visual/functional approval. Read [current limitations](phases/phase-05/REMAINING_LIMITATIONS.md), [language coverage](phases/phase-05/LANGUAGE_CAPABILITY_MATRIX.md), [acceptance](phases/phase-05/ACCEPTANCE.md) and the [mandatory release gates](PRE_PRODUCTION_RELEASE_CHECKLIST.md). Phase 6 is not authorized.
+
+JS/TS now use structured Tree-sitter extraction with explicitly partial/dynamic/alias limits; SQL remains heuristic. Public acquisition, explicit local folder/archive/specification and bounded public observations are implemented. Managed-reference private architecture is tested, while actual external private GitHub/managed-store verification is deferred. Local Qwen source citations and model-off deterministic behavior were exercised. Complete erasure is not implemented; archive/restore preserves data. Local Docker was unavailable; hosted exact-commit PostgreSQL/Compose verification is required. External Auth0/social/email/recovery/abuse gates remain mandatory and unverified.
+
+The gap/environment statements below describe earlier audit states and are historical, not the current Phase 5 capability inventory.
+
+## Historical phase authorization — 11 December 2026
 
 **Phase 3: CONDITIONALLY ACCEPTED FOR LOCAL DEVELOPMENT PROGRESSION ONLY. External authentication verification remains outstanding. Phase 4 awaits a separate implementation prompt.**
 

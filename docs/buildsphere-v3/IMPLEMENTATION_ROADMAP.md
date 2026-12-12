@@ -1,6 +1,14 @@
 # Approved implementation roadmap and permanent phase gate
 
-## Phase 4 authorization and implementation — 11 December 2026
+## Current authorization — Phase 5, 11 December 2026
+
+The owner accepted Phase 4 for local development progression and explicitly authorized Phase 5 universal acquisition and source analysis. See [Phase 4 acceptance](phases/phase-04/DEVELOPMENT_ACCEPTANCE.md) and [Phase 5 report](phases/phase-05/IMPLEMENTATION_REPORT.md). Phase 5 is implemented and locally verified; final owner visual approval remains outstanding, and exact publication/CI is verified in the post-publication delivery receipt. Phase 6 is not authorized. Apply the [frontend quality standard](FRONTEND_QUALITY_STANDARD.md) and a phase acceptance checklist.
+
+External Auth0, GitHub/Google account sign-in, passwordless email, recovery and abuse protection remain mandatory and unverified under the [release checklist](PRE_PRODUCTION_RELEASE_CHECKLIST.md). Actual private repository credential verification is a separate release gate. Complete permanent project-data erasure is assigned to Phase 15 implementation and Phase 17 verification, with active tasks, source/derived data, shared references, retained audit and backup expiry explicitly accounted for. Archive/restore is not erasure.
+
+The earlier authorization/status sections below are historical and superseded by this current record.
+
+## Historical Phase 4 authorization and implementation — 11 December 2026
 
 Phase 4 implementation and local verification evidence are prepared for product-owner review; final publication and exact-commit CI must be verified in the delivery handoff. Phase 4 is not owner-approved. Phase 3 remains conditionally accepted for local development only. Preserve the explicitly enabled development identity, isolated signed OIDC tests and all production authentication/security requirements. Do not configure deferred external identity providers, purchase services or enable billing. Phase 5 is not authorized.
 
@@ -28,9 +36,9 @@ Phase 2: Visual Design System and 3D Graphics Engine.
 
 Phase 3: Landing Page, Login and Registration. **Conditionally accepted for local development progression only**; external authentication verification is deferred to the mandatory release gate.
 
-Phase 4: Homepage and Project Management. **Authorized; implementation and verification in progress.**
+Phase 4: Homepage and Project Management. **Accepted by the product owner for development progression.**
 
-Phase 5: Project Import and Intelligent Analysis.
+Phase 5: Project Import and Intelligent Analysis. **Implemented and locally verified; owner visual/functional approval outstanding.** Review [acceptance](phases/phase-05/ACCEPTANCE.md), actual evidence and the exact-commit delivery receipt before progression.
 
 ## Milestone 3 — Project Understanding
 
@@ -54,13 +62,13 @@ Phase 13: AI Project Insights and Cross-Feature Inference.
 
 ## Milestone 5 — Evolution and Completion
 
-Phase 14: Project Evolution and Revalidation.
+Phase 14: Project Evolution and Revalidation. Preserve per-file/cross-version incremental analysis and invalidation requirements; Phase 5's compatible same-snapshot step caching does not complete them.
 
-Phase 15: Release Readiness and Improvement Lifecycle. Close the deferred mandatory [external authentication release gate](PRE_PRODUCTION_RELEASE_CHECKLIST.md) at pre-production readiness before deployment.
+Phase 15: Release Readiness and Improvement Lifecycle. Close mandatory [release gates](PRE_PRODUCTION_RELEASE_CHECKLIST.md), including external account authentication, real private-repository/managed-store verification and complete authorized project-data erasure, before deployment.
 
 Phase 16: Complete Product Refinement and Optimization.
 
-Phase 17: Final Engineering Validation and Documentation. Reverify the external authentication release evidence against the release configuration and exact commit; conditional local-development approval is insufficient for release.
+Phase 17: Final Engineering Validation and Documentation. Reverify all authentication, private-source and erasure release evidence against the release configuration and exact commit; conditional local-development approval is insufficient for release.
 
 The roadmap may be adjusted only through documented technical justification and product-owner approval.
 

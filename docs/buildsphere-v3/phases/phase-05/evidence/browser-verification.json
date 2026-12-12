@@ -1,0 +1,164 @@
+{
+  "browser": "158.0.4370.61",
+  "profile": "Real local API/worker, fresh isolated database, explicitly unverified development identity. Controlled source fixtures are identified separately from public repositories.",
+  "viewports": [
+    {
+      "width": 1920,
+      "height": 1080,
+      "overflow": false,
+      "axe": []
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "overflow": false,
+      "axe": []
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "overflow": false,
+      "axe": []
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "overflow": false,
+      "axe": []
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "overflow": false,
+      "axe": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "overflow": false,
+      "axe": []
+    }
+  ],
+  "errors": [],
+  "journeys": {
+    "universalHandoff": true,
+    "github": {
+      "run": "64ad34cf-e5ac-4948-b19a-b596a9ad1789",
+      "sha": "49943b5a94413a530761350f04e896f76e8d620e"
+    },
+    "reanalysis": "d81edbbc-67ef-45b1-8f5b-7826ed081dce",
+    "folder": {
+      "run": "5144d51b-9a90-443a-82ce-82193d46048a"
+    },
+    "api": {
+      "run": "cb71c7c5-e070-4739-afda-b62830c7888d"
+    },
+    "archive": {
+      "run": "aaa2856d-835a-4981-8b7c-b58914dbd6b8"
+    },
+    "versionIsolation": {
+      "original": "4ea3c471-2042-4613-a416-0e4650a5c8b5",
+      "changed": "85f3b4a2-cf22-4ba1-946f-3dacbdce8e56"
+    },
+    "qwen": true,
+    "modelUnavailable": true,
+    "retry": true,
+    "unsafeMetadata": true,
+    "cancelledRun": "ce5351af-8fda-4a32-afff-2781ad18c26e",
+    "successfulResume": "ce5351af-8fda-4a32-afff-2781ad18c26e",
+    "observatory": true,
+    "mobileRun": "6fff2a26-11ab-4612-bb52-c1ef2b8fda39",
+    "persistedHomepage": true,
+    "publicWebsite": "702ec359-ab16-49ff-9ce1-34603416ee7f",
+    "tenantDenial": 403
+  },
+  "reducedMotion": true,
+  "mobileAxe": [],
+  "mobileWebGLIndependent": true,
+  "keyboardValidation": true,
+  "keyboardPath": [
+    "INPUT",
+    "Authorized private repository",
+    "Validate repository"
+  ],
+  "frontendPerformance": {
+    "cls": 0.004920093342764061,
+    "lcp": 1176,
+    "longTasks": 2,
+    "scriptBytes": 236148,
+    "canvases": 0
+  },
+  "finalRuntimeChecks": "passed",
+  "queuedWorkerCheck": {
+    "run": "51015caf-a168-44fe-b469-0d20cf5770ed",
+    "states": [
+      "pending",
+      "running",
+      "completed"
+    ],
+    "control": "Isolated review worker startup intentionally delayed until a genuine persisted queued run was captured; then the real worker was started. No task status or product API was mocked."
+  },
+  "observedNetworkFailure": {
+    "source": "https://example.com/",
+    "code": "NETWORK_UNAVAILABLE",
+    "scope": "Actual secure acquisition failed; not marked a successful observation"
+  },
+  "screenshots": [
+    "universal-acquisition-entry.png",
+    "authorized-duplicate-detection.png",
+    "selected-immutable-revision.png",
+    "github-actual-processing.png",
+    "immutable-content-reused.png",
+    "reanalysis-confirmation.png",
+    "intake-1920.png",
+    "results-1920.png",
+    "intake-1440.png",
+    "results-1440.png",
+    "intake-1366.png",
+    "results-1366.png",
+    "intake-1024.png",
+    "results-1024.png",
+    "intake-768.png",
+    "results-768.png",
+    "intake-390.png",
+    "results-390.png",
+    "folder-explicit-selection.png",
+    "folder-upload-progress.png",
+    "folder-results.png",
+    "api-document-preview.png",
+    "api-declared-results.png",
+    "archive-preview.png",
+    "partial-and-unsupported-coverage.png",
+    "changed-version-source-evidence.png",
+    "original-version-source-evidence.png",
+    "real-local-qwen-citations.png",
+    "model-off-deterministic-analysis.png",
+    "model-off-source-exploration.png",
+    "unsafe-archive-rejected.png",
+    "retry-confirmation.png",
+    "invalid-repository-feedback.png",
+    "metadata-network-policy-refused.png",
+    "cancellable-actual-work.png",
+    "cancellation-confirmation.png",
+    "cancelled-source-work.png",
+    "real-source-observatory.png",
+    "mobile-api-selection.png",
+    "mobile-processing.png",
+    "mobile-completion.png",
+    "reduced-motion-intake.png",
+    "keyboard-focus.png",
+    "actual-queued-workflow.png",
+    "actual-running-analysis.png",
+    "actual-worker-completion.png",
+    "imported-project-homepage.png",
+    "public-metadata-preview.png",
+    "public-website-observations.png",
+    "cross-workspace-access-denied.png"
+  ],
+  "walkthroughs": [
+    "acquisition-walkthrough.mp4",
+    "source-and-local-ai-walkthrough.mp4",
+    "worker-lifecycle-walkthrough.mp4",
+    "mobile-walkthrough.mp4"
+  ]
+}

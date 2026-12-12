@@ -1,6 +1,14 @@
 # BuildSphere 3.0 — approved master product specification
 
-## Phase 4 authorization and implementation — 11 December 2026
+## Current owner authorization — Phase 5, 11 December 2026
+
+The owner accepted Phase 4 for development progression in the Phase 5 implementation prompt. The accepted baseline is 2aa365131f3fe4988504383c7c7f6582055bcc50, with all seven exact-commit CI jobs passing. [Phase 4 acceptance](phases/phase-04/DEVELOPMENT_ACCEPTANCE.md) records the decision. Phase 5 universal acquisition and deterministic source analysis are implemented and locally verified under the original roadmap and [scope reconciliation](phases/phase-05/ARCHITECTURE_AND_SCOPE.md). The [Phase 5 report](phases/phase-05/IMPLEMENTATION_REPORT.md) records evidence and limits; final publication/CI is checked in the post-publication delivery receipt. Owner visual/functional approval remains outstanding. Phase 6 is not authorized.
+
+Preserve the local-first decision, production fail-closed identity boundaries and deferred external account authentication requirements. Private repository permission is independent of account sign-in. Actual private-provider verification and complete permanent erasure remain open mandatory [release gates](PRE_PRODUCTION_RELEASE_CHECKLIST.md); erasure is assigned to Phase 15 implementation and Phase 17 verification. The permanent [frontend quality standard](FRONTEND_QUALITY_STANDARD.md) applies to Phase 5 and all later user-facing work. No Phase 5 completion or owner visual approval is recorded by this authorization supplement.
+
+Earlier authorization/status sections below are historical and superseded by this current record. The original product requirements remain authoritative.
+
+## Historical Phase 4 authorization and implementation — 11 December 2026
 
 Phase 4 implementation and local verification evidence are prepared for product-owner review; final publication and exact-commit CI must be verified in the delivery handoff. Phase 4 is not owner-approved. Phase 3 remains conditionally accepted for local development only. Preserve the explicitly enabled development identity, isolated signed OIDC tests and all production authentication/security requirements. Do not configure deferred external identity providers, purchase services or enable billing. Phase 5 is not authorized.
 

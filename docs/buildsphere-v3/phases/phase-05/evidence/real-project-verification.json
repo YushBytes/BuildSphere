@@ -1,0 +1,3196 @@
+[
+  {
+    "repository": "https://github.com/pallets/flask",
+    "commit_sha": "49943b5a94413a530761350f04e896f76e8d620e",
+    "ref": "main",
+    "source_version": "7fb76c97-8d16-483d-b510-bd6a356457d8",
+    "manifest_sha256": "1b5b17e5d918599dd9b3949be97f71e38b6c265e87dd94a86e9cc801190e4457",
+    "analysis": "1977aa93-44f3-49cd-b764-f4a98b645cca",
+    "engine": "pi-2.2",
+    "files": 236,
+    "files_parsed": 105,
+    "skipped": {
+      "binary": 5,
+      "secret_excluded": 1
+    },
+    "coverage": {
+      "api_specifications": [],
+      "by_language": {
+        "html": 20,
+        "python": 83,
+        "shell": 1,
+        "sql": 2
+      },
+      "by_parser": {
+        "heuristic_regex": 2,
+        "html_parser": 20,
+        "inventory_only": 1,
+        "python_ast": 83
+      },
+      "by_support": {
+        "full": 83,
+        "heuristic": 2,
+        "inventory_only": 1,
+        "structured_partial": 20
+      },
+      "calls_observed": 3800,
+      "diagnostics": [],
+      "javascript_import_resolution": {},
+      "note": "Syntax extraction is not runtime execution, endpoint testing or complete semantic resolution.",
+      "public_observations": [
+        {
+          "generators": [],
+          "limitations": [
+            "Static client markup only",
+            "No scripts or linked assets executed or fetched",
+            "Private backend implementation unavailable"
+          ],
+          "path": "examples/celery/src/task_app/templates/index.html",
+          "script_declarations": 1,
+          "title": "Celery Example"
+        },
+        {
+          "generators": [],
+          "limitations": [
+            "Static client markup only",
+            "No scripts or linked assets executed or fetched",
+            "Private backend implementation unavailable"
+          ],
+          "path": "examples/javascript/js_example/templates/base.html",
+          "script_declarations": 0,
+          "title": "JavaScript Example"
+        },
+        {
+          "generators": [],
+          "limitations": [
+            "Static client markup only",
+            "No scripts or linked assets executed or fetched",
+            "Private backend implementation unavailable"
+          ],
+          "path": "examples/javascript/js_example/templates/fetch.html",
+          "script_declarations": 1,
+          "title": ""
+        },
+        {
+          "generators": [],
+          "limitations": [
+            "Static client markup only",
+            "No scripts or linked assets executed or fetched",
+            "Private backend implementation unavailable"
+          ],
+          "path": "examples/javascript/js_example/templates/jquery.html",
+          "script_declarations": 2,
+          "title": ""
+        },
+        {
+          "generators": [],
+          "limitations": [
+            "Static client markup only",
+            "No scripts or linked assets executed or fetched",
+            "Private backend implementation unavailable"
+          ],
+          "path": "examples/javascript/js_example/templates/xhr.html",
+          "script_declarations": 1,
+          "title": ""
+        },
+        {
+          "generators": [],
+          "limitations": [
+            "Static client markup only",
+            "No scripts or linked assets executed or fetched",
+            "Private backend implementation unavailable"
+          ],
+          "path": "examples/tutorial/flaskr/templates/auth/login.html",
+          "script_declarations": 0,
+          "title": ""
+        },
+        {
+          "generators": [],
+          "limitations": [
+            "Static client markup only",
+            "No scripts or linked assets executed or fetched",
+            "Private backend implementation unavailable"
+          ],
+          "path": "examples/tutorial/flaskr/templates/auth/register.html",
+          "script_declarations": 0,
+          "title": ""
+        },
+        {
+          "generators": [],
+          "limitations": [
+            "Static client markup only",
+            "No scripts or linked assets executed or fetched",
+            "Private backend implementation unavailable"
+          ],
+          "path": "examples/tutorial/flaskr/templates/base.html",
+          "script_declarations": 0,
+          "title": "{% block title %}{% endblock %} - Flaskr"
+        },
+        {
+          "generators": [],
+          "limitations": [
+            "Static client markup only",
+            "No scripts or linked assets executed or fetched",
+            "Private backend implementation unavailable"
+          ],
+          "path": "examples/tutorial/flaskr/templates/blog/create.html",
+          "script_declarations": 0,
+          "title": ""
+        },
+        {
+          "generators": [],
+          "limitations": [
+            "Static client markup only",
+            "No scripts or linked assets executed or fetched",
+            "Private backend implementation unavailable"
+          ],
+          "path": "examples/tutorial/flaskr/templates/blog/index.html",
+          "script_declarations": 0,
+          "title": ""
+        },
+        {
+          "generators": [],
+          "limitations": [
+            "Static client markup only",
+            "No scripts or linked assets executed or fetched",
+            "Private backend implementation unavailable"
+          ],
+          "path": "examples/tutorial/flaskr/templates/blog/update.html",
+          "script_declarations": 0,
+          "title": ""
+        },
+        {
+          "generators": [],
+          "limitations": [
+            "Static client markup only",
+            "No scripts or linked assets executed or fetched",
+            "Private backend implementation unavailable"
+          ],
+          "path": "tests/static/index.html",
+          "script_declarations": 0,
+          "title": ""
+        },
+        {
+          "generators": [],
+          "limitations": [
+            "Static client markup only",
+            "No scripts or linked assets executed or fetched",
+            "Private backend implementation unavailable"
+          ],
+          "path": "tests/templates/_macro.html",
+          "script_declarations": 0,
+          "title": ""
+        },
+        {
+          "generators": [],
+          "limitations": [
+            "Static client markup only",
+            "No scripts or linked assets executed or fetched",
+            "Private backend implementation unavailable"
+          ],
+          "path": "tests/templates/context_template.html",
+          "script_declarations": 0,
+          "title": ""
+        },
+        {
+          "generators": [],
+          "limitations": [
+            "Static client markup only",
+            "No scripts or linked assets executed or fetched",
+            "Private backend implementation unavailable"
+          ],
+          "path": "tests/templates/escaping_template.html",
+          "script_declarations": 0,
+          "title": ""
+        },
+        {
+          "generators": [],
+          "limitations": [
+            "Static client markup only",
+            "No scripts or linked assets executed or fetched",
+            "Private backend implementation unavailable"
+          ],
+          "path": "tests/templates/simple_template.html",
+          "script_declarations": 0,
+          "title": ""
+        },
+        {
+          "generators": [],
+          "limitations": [
+            "Static client markup only",
+            "No scripts or linked assets executed or fetched",
+            "Private backend implementation unavailable"
+          ],
+          "path": "tests/templates/template_filter.html",
+          "script_declarations": 0,
+          "title": ""
+        },
+        {
+          "generators": [],
+          "limitations": [
+            "Static client markup only",
+            "No scripts or linked assets executed or fetched",
+            "Private backend implementation unavailable"
+          ],
+          "path": "tests/templates/template_test.html",
+          "script_declarations": 0,
+          "title": ""
+        },
+        {
+          "generators": [],
+          "limitations": [
+            "Static client markup only",
+            "No scripts or linked assets executed or fetched",
+            "Private backend implementation unavailable"
+          ],
+          "path": "tests/test_apps/blueprintapp/apps/admin/templates/admin/index.html",
+          "script_declarations": 0,
+          "title": ""
+        },
+        {
+          "generators": [],
+          "limitations": [
+            "Static client markup only",
+            "No scripts or linked assets executed or fetched",
+            "Private backend implementation unavailable"
+          ],
+          "path": "tests/test_apps/blueprintapp/apps/frontend/templates/frontend/index.html",
+          "script_declarations": 0,
+          "title": ""
+        }
+      ],
+      "symbols_extracted": 919,
+      "unresolved_javascript_imports": [],
+      "unresolved_javascript_imports_truncated": false
+    },
+    "graph": {
+      "nodes": 1334,
+      "edges": 1823,
+      "nodes_by_kind": {
+        "class": 63,
+        "component": 7,
+        "dependency": 24,
+        "directory": 51,
+        "endpoint": 36,
+        "file": 236,
+        "function": 831,
+        "module": 83,
+        "repository": 1,
+        "table": 2
+      },
+      "edges_by_kind": {
+        "CALLS": 216,
+        "CONTAINS": 1273,
+        "DEPENDS_ON": 37,
+        "EXPOSES": 36,
+        "IMPLEMENTS": 119,
+        "IMPORTS": 141,
+        "REFERENCES": 1
+      },
+      "truncated": {
+        "nodes": false,
+        "edges": false,
+        "total_nodes": 1334,
+        "total_edges": 1823
+      }
+    },
+    "frameworks": [
+      {
+        "basis": "declared",
+        "evidence": [
+          {
+            "line": 7,
+            "path": "examples/celery/pyproject.toml",
+            "via": "manifest"
+          },
+          {
+            "line": 15,
+            "path": "examples/celery/requirements.txt",
+            "via": "manifest"
+          },
+          {
+            "line": 1,
+            "path": "examples/celery/src/task_app/__init__.py",
+            "via": "import"
+          },
+          {
+            "line": 2,
+            "path": "examples/celery/src/task_app/__init__.py",
+            "via": "import"
+          },
+          {
+            "line": 3,
+            "path": "examples/celery/src/task_app/tasks.py",
+            "via": "import"
+          }
+        ],
+        "name": "Celery",
+        "role": "task queue"
+      },
+      {
+        "basis": "declared",
+        "evidence": [
+          {
+            "line": 2,
+            "path": "examples/celery/pyproject.toml",
+            "via": "manifest"
+          },
+          {
+            "line": 30,
+            "path": "examples/celery/requirements.txt",
+            "via": "manifest"
+          },
+          {
+            "line": 9,
+            "path": "examples/javascript/pyproject.toml",
+            "via": "manifest"
+          },
+          {
+            "line": 2,
+            "path": "examples/tutorial/pyproject.toml",
+            "via": "manifest"
+          },
+          {
+            "line": 3,
+            "path": "examples/celery/src/task_app/__init__.py",
+            "via": "import"
+          }
+        ],
+        "name": "Flask",
+        "role": "web framework"
+      },
+      {
+        "basis": "declared",
+        "evidence": [
+          {
+            "line": 46,
+            "path": "examples/celery/requirements.txt",
+            "via": "manifest"
+          }
+        ],
+        "name": "Redis client",
+        "role": "database client"
+      },
+      {
+        "basis": "declared",
+        "evidence": [
+          {
+            "line": 15,
+            "path": "examples/javascript/pyproject.toml",
+            "via": "manifest"
+          },
+          {
+            "line": 17,
+            "path": "examples/tutorial/pyproject.toml",
+            "via": "manifest"
+          },
+          {
+            "line": 1,
+            "path": "examples/javascript/tests/conftest.py",
+            "via": "import"
+          },
+          {
+            "line": 1,
+            "path": "examples/javascript/tests/test_js_example.py",
+            "via": "import"
+          },
+          {
+            "line": 4,
+            "path": "examples/tutorial/tests/conftest.py",
+            "via": "import"
+          }
+        ],
+        "name": "pytest",
+        "role": "testing"
+      }
+    ],
+    "symbol_samples": [
+      {
+        "name": "has_app_context",
+        "path": "src/flask/ctx.py",
+        "line": 235,
+        "source_status": 200,
+        "source_sha256": "e21952d044159438765eb27848b0fe4c75f83faee8645181a09a1eccb1d5cab7",
+        "name_observed": true
+      }
+    ],
+    "source_checks": {
+      "repository": "https://github.com/pallets/flask",
+      "imports": [
+        {
+          "source": "src/flask/sansio/app.py",
+          "target": "src/flask/sansio/scaffold.py",
+          "line": 32,
+          "status": 200,
+          "observed_source_line": "from .scaffold import _endpoint_from_view_func"
+        },
+        {
+          "source": "tests/conftest.py",
+          "target": "src/flask/globals.py",
+          "line": 7,
+          "status": 200,
+          "observed_source_line": "from flask.globals import app_ctx as _app_ctx"
+        },
+        {
+          "source": "src/flask/app.py",
+          "target": "src/flask/signals.py",
+          "line": 46,
+          "status": 200,
+          "observed_source_line": "from .signals import appcontext_tearing_down"
+        }
+      ],
+      "endpoints": [
+        {
+          "path": "examples/celery/src/task_app/views.py",
+          "method": "GET",
+          "declared_route": "/tasks/result/<id>",
+          "line": 11,
+          "status": 200,
+          "declaration_context": "from . import tasks\n\nbp = Blueprint(\"tasks\", __name__, url_prefix=\"/tasks\")\n\n\n@bp.get(\"/result/<id>\")\ndef result(id: str) -> dict[str, object]:\n    result = AsyncResult(id)\n    ready = result.ready()\n    return {"
+        },
+        {
+          "path": "examples/celery/src/task_app/views.py",
+          "method": "POST",
+          "declared_route": "/tasks/add",
+          "line": 22,
+          "status": 200,
+          "declaration_context": "        \"successful\": result.successful() if ready else None,\n        \"value\": result.get() if ready else result.result,\n    }\n\n\n@bp.post(\"/add\")\ndef add() -> dict[str, object]:\n    a = request.form.get(\"a\", type=int)\n    b = request.form.get(\"b\", type=int)\n    result = tasks.add.delay(a, b)"
+        }
+      ]
+    }
+  },
+  {
+    "repository": "https://github.com/expressjs/express",
+    "commit_sha": "43fca52d28a422c8be48fd489cbd4f2d6152bab6",
+    "ref": "master",
+    "source_version": "17002703-d8e7-45cc-a85e-aa495b16ed9e",
+    "manifest_sha256": "1b78b4fdc7ca381c003b6b11198ce5598bc5b2b99a51b707be1c0883c3d5a0c0",
+    "analysis": "e3fdfbbc-e914-4c69-aac1-8fcf76761a68",
+    "engine": "pi-2.2",
+    "files": 216,
+    "files_parsed": 150,
+    "skipped": {
+      "secret_excluded": 1
+    },
+    "coverage": {
+      "api_specifications": [],
+      "by_language": {
+        "html": 8,
+        "javascript": 142
+      },
+      "by_parser": {
+        "html_parser": 8,
+        "tree_sitter": 142
+      },
+      "by_support": {
+        "structured": 142,
+        "structured_partial": 8
+      },
+      "calls_observed": 347,
+      "diagnostics": [],
+      "javascript_import_resolution": {
+        "external_or_unmapped": 245,
+        "resolved": 64,
+        "unresolved_internal": 96
+      },
+      "note": "Syntax extraction is not runtime execution, endpoint testing or complete semantic resolution.",
+      "public_observations": [
+        {
+          "generators": [],
+          "limitations": [
+            "Static client markup only",
+            "No scripts or linked assets executed or fetched",
+            "Private backend implementation unavailable"
+          ],
+          "path": "examples/ejs/views/footer.html",
+          "script_declarations": 0,
+          "title": ""
+        },
+        {
+          "generators": [],
+          "limitations": [
+            "Static client markup only",
+            "No scripts or linked assets executed or fetched",
+            "Private backend implementation unavailable"
+          ],
+          "path": "examples/ejs/views/header.html",
+          "script_declarations": 0,
+          "title": "<%= title %>"
+        },
+        {
+          "generators": [],
+          "limitations": [
+            "Static client markup only",
+            "No scripts or linked assets executed or fetched",
+            "Private backend implementation unavailable"
+          ],
+          "path": "examples/ejs/views/users.html",
+          "script_declarations": 0,
+          "title": ""
+        },
+        {
+          "generators": [],
+          "limitations": [
+            "Static client markup only",
+            "No scripts or linked assets executed or fetched",
+            "Private backend implementation unavailable"
+          ],
+          "path": "examples/search/public/index.html",
+          "script_declarations": 1,
+          "title": "Search example"
+        },
+        {
+          "generators": [],
+          "limitations": [
+            "Static client markup only",
+            "No scripts or linked assets executed or fetched",
+            "Private backend implementation unavailable"
+          ],
+          "path": "test/fixtures/blog/index.html",
+          "script_declarations": 0,
+          "title": ""
+        },
+        {
+          "generators": [],
+          "limitations": [
+            "Static client markup only",
+            "No scripts or linked assets executed or fetched",
+            "Private backend implementation unavailable"
+          ],
+          "path": "test/fixtures/todo.html",
+          "script_declarations": 0,
+          "title": ""
+        },
+        {
+          "generators": [],
+          "limitations": [
+            "Static client markup only",
+            "No scripts or linked assets executed or fetched",
+            "Private backend implementation unavailable"
+          ],
+          "path": "test/fixtures/user.html",
+          "script_declarations": 0,
+          "title": ""
+        },
+        {
+          "generators": [],
+          "limitations": [
+            "Static client markup only",
+            "No scripts or linked assets executed or fetched",
+            "Private backend implementation unavailable"
+          ],
+          "path": "test/fixtures/users/index.html",
+          "script_declarations": 0,
+          "title": ""
+        }
+      ],
+      "symbols_extracted": 2027,
+      "unresolved_javascript_imports": [
+        {
+          "classification": "unresolved_internal",
+          "line": 7,
+          "module": "../..",
+          "path": "examples/auth/index.js"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 8,
+          "module": "pbkdf2-password",
+          "path": "examples/auth/index.js"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 9,
+          "module": "node:path",
+          "path": "examples/auth/index.js"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 10,
+          "module": "express-session",
+          "path": "examples/auth/index.js"
+        },
+        {
+          "classification": "unresolved_internal",
+          "line": 3,
+          "module": "../../",
+          "path": "examples/content-negotiation/index.js"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 7,
+          "module": "cookie-session",
+          "path": "examples/cookie-sessions/index.js"
+        },
+        {
+          "classification": "unresolved_internal",
+          "line": 8,
+          "module": "../../",
+          "path": "examples/cookie-sessions/index.js"
+        },
+        {
+          "classification": "unresolved_internal",
+          "line": 7,
+          "module": "../../",
+          "path": "examples/cookies/index.js"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 9,
+          "module": "morgan",
+          "path": "examples/cookies/index.js"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 10,
+          "module": "cookie-parser",
+          "path": "examples/cookies/index.js"
+        },
+        {
+          "classification": "unresolved_internal",
+          "line": 7,
+          "module": "../../",
+          "path": "examples/downloads/index.js"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 8,
+          "module": "node:path",
+          "path": "examples/downloads/index.js"
+        },
+        {
+          "classification": "unresolved_internal",
+          "line": 7,
+          "module": "../../",
+          "path": "examples/ejs/index.js"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 8,
+          "module": "node:path",
+          "path": "examples/ejs/index.js"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 23,
+          "module": "ejs",
+          "path": "examples/ejs/index.js"
+        },
+        {
+          "classification": "unresolved_internal",
+          "line": 7,
+          "module": "../../",
+          "path": "examples/error-pages/index.js"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 8,
+          "module": "node:path",
+          "path": "examples/error-pages/index.js"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 10,
+          "module": "morgan",
+          "path": "examples/error-pages/index.js"
+        },
+        {
+          "classification": "unresolved_internal",
+          "line": 7,
+          "module": "../../",
+          "path": "examples/error/index.js"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 8,
+          "module": "morgan",
+          "path": "examples/error/index.js"
+        },
+        {
+          "classification": "unresolved_internal",
+          "line": 3,
+          "module": "../../",
+          "path": "examples/hello-world/index.js"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 7,
+          "module": "escape-html",
+          "path": "examples/markdown/index.js"
+        },
+        {
+          "classification": "unresolved_internal",
+          "line": 8,
+          "module": "../..",
+          "path": "examples/markdown/index.js"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 9,
+          "module": "node:fs",
+          "path": "examples/markdown/index.js"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 10,
+          "module": "marked",
+          "path": "examples/markdown/index.js"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 11,
+          "module": "node:path",
+          "path": "examples/markdown/index.js"
+        },
+        {
+          "classification": "unresolved_internal",
+          "line": 3,
+          "module": "../../..",
+          "path": "examples/multi-router/controllers/api_v1.js"
+        },
+        {
+          "classification": "unresolved_internal",
+          "line": 3,
+          "module": "../../..",
+          "path": "examples/multi-router/controllers/api_v2.js"
+        },
+        {
+          "classification": "unresolved_internal",
+          "line": 3,
+          "module": "../..",
+          "path": "examples/multi-router/index.js"
+        },
+        {
+          "classification": "unresolved_internal",
+          "line": 7,
+          "module": "../..",
+          "path": "examples/mvc/index.js"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 8,
+          "module": "morgan",
+          "path": "examples/mvc/index.js"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 9,
+          "module": "node:path",
+          "path": "examples/mvc/index.js"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 10,
+          "module": "express-session",
+          "path": "examples/mvc/index.js"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 11,
+          "module": "method-override",
+          "path": "examples/mvc/index.js"
+        },
+        {
+          "classification": "unresolved_internal",
+          "line": 7,
+          "module": "../../..",
+          "path": "examples/mvc/lib/boot.js"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 8,
+          "module": "node:fs",
+          "path": "examples/mvc/lib/boot.js"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 9,
+          "module": "node:path",
+          "path": "examples/mvc/lib/boot.js"
+        },
+        {
+          "classification": "unresolved_internal",
+          "line": 14,
+          "module": "../..",
+          "path": "examples/online/index.js"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 15,
+          "module": "online",
+          "path": "examples/online/index.js"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 16,
+          "module": "redis",
+          "path": "examples/online/index.js"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 7,
+          "module": "http-errors",
+          "path": "examples/params/index.js"
+        },
+        {
+          "classification": "unresolved_internal",
+          "line": 8,
+          "module": "../../",
+          "path": "examples/params/index.js"
+        },
+        {
+          "classification": "unresolved_internal",
+          "line": 7,
+          "module": "../../",
+          "path": "examples/resource/index.js"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 7,
+          "module": "escape-html",
+          "path": "examples/route-map/index.js"
+        },
+        {
+          "classification": "unresolved_internal",
+          "line": 7,
+          "module": "../..",
+          "path": "examples/route-separation/index.js"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 8,
+          "module": "node:path",
+          "path": "examples/route-separation/index.js"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 10,
+          "module": "morgan",
+          "path": "examples/route-separation/index.js"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 11,
+          "module": "cookie-parser",
+          "path": "examples/route-separation/index.js"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 12,
+          "module": "method-override",
+          "path": "examples/route-separation/index.js"
+        },
+        {
+          "classification": "unresolved_internal",
+          "line": 14,
+          "module": "../..",
+          "path": "examples/search/index.js"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 15,
+          "module": "node:path",
+          "path": "examples/search/index.js"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 16,
+          "module": "redis",
+          "path": "examples/search/index.js"
+        },
+        {
+          "classification": "unresolved_internal",
+          "line": 10,
+          "module": "../..",
+          "path": "examples/session/index.js"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 11,
+          "module": "express-session",
+          "path": "examples/session/index.js"
+        },
+        {
+          "classification": "unresolved_internal",
+          "line": 7,
+          "module": "../..",
+          "path": "examples/session/redis.js"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 8,
+          "module": "morgan",
+          "path": "examples/session/redis.js"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 9,
+          "module": "express-session",
+          "path": "examples/session/redis.js"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 13,
+          "module": "connect-redis",
+          "path": "examples/session/redis.js"
+        },
+        {
+          "classification": "unresolved_internal",
+          "line": 7,
+          "module": "../..",
+          "path": "examples/static-files/index.js"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 8,
+          "module": "morgan",
+          "path": "examples/static-files/index.js"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 9,
+          "module": "node:path",
+          "path": "examples/static-files/index.js"
+        },
+        {
+          "classification": "unresolved_internal",
+          "line": 7,
+          "module": "../..",
+          "path": "examples/vhost/index.js"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 8,
+          "module": "morgan",
+          "path": "examples/vhost/index.js"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 9,
+          "module": "vhost",
+          "path": "examples/vhost/index.js"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 7,
+          "module": "node:https",
+          "path": "examples/view-constructor/github-view.js"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 8,
+          "module": "node:path",
+          "path": "examples/view-constructor/github-view.js"
+        },
+        {
+          "classification": "unresolved_internal",
+          "line": 7,
+          "module": "../../",
+          "path": "examples/view-constructor/index.js"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 9,
+          "module": "marked",
+          "path": "examples/view-constructor/index.js"
+        },
+        {
+          "classification": "unresolved_internal",
+          "line": 7,
+          "module": "../..",
+          "path": "examples/view-locals/index.js"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 8,
+          "module": "node:path",
+          "path": "examples/view-locals/index.js"
+        },
+        {
+          "classification": "unresolved_internal",
+          "line": 7,
+          "module": "../../",
+          "path": "examples/web-service/index.js"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 16,
+          "module": "finalhandler",
+          "path": "lib/application.js"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 17,
+          "module": "debug",
+          "path": "lib/application.js"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 19,
+          "module": "node:http",
+          "path": "lib/application.js"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 24,
+          "module": "node:path",
+          "path": "lib/application.js"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 25,
+          "module": "once",
+          "path": "lib/application.js"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 26,
+          "module": "router",
+          "path": "lib/application.js"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 15,
+          "module": "body-parser",
+          "path": "lib/express.js"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 16,
+          "module": "node:events",
+          "path": "lib/express.js"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 17,
+          "module": "merge-descriptors",
+          "path": "lib/express.js"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 19,
+          "module": "router",
+          "path": "lib/express.js"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 79,
+          "module": "serve-static",
+          "path": "lib/express.js"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 16,
+          "module": "accepts",
+          "path": "lib/request.js"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 17,
+          "module": "node:net",
+          "path": "lib/request.js"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 18,
+          "module": "type-is",
+          "path": "lib/request.js"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 19,
+          "module": "node:http",
+          "path": "lib/request.js"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 20,
+          "module": "fresh",
+          "path": "lib/request.js"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 21,
+          "module": "range-parser",
+          "path": "lib/request.js"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 22,
+          "module": "parseurl",
+          "path": "lib/request.js"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 23,
+          "module": "proxy-addr",
+          "path": "lib/request.js"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 15,
+          "module": "content-disposition",
+          "path": "lib/response.js"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 16,
+          "module": "http-errors",
+          "path": "lib/response.js"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 17,
+          "module": "depd",
+          "path": "lib/response.js"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 18,
+          "module": "encodeurl",
+          "path": "lib/response.js"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 19,
+          "module": "escape-html",
+          "path": "lib/response.js"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 20,
+          "module": "node:http",
+          "path": "lib/response.js"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 21,
+          "module": "on-finished",
+          "path": "lib/response.js"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 22,
+          "module": "mime-types",
+          "path": "lib/response.js"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 23,
+          "module": "node:path",
+          "path": "lib/response.js"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 24,
+          "module": "node:path",
+          "path": "lib/response.js"
+        }
+      ],
+      "unresolved_javascript_imports_truncated": true
+    },
+    "graph": {
+      "nodes": 2601,
+      "edges": 2668,
+      "nodes_by_kind": {
+        "component": 5,
+        "constant": 19,
+        "dependency": 44,
+        "directory": 68,
+        "endpoint": 240,
+        "file": 216,
+        "function": 129,
+        "repository": 1,
+        "variable": 1879
+      },
+      "edges_by_kind": {
+        "CALLS": 4,
+        "CONTAINS": 2316,
+        "DEPENDS_ON": 48,
+        "EXPOSES": 240,
+        "IMPLEMENTS": 2,
+        "IMPORTS": 58
+      },
+      "truncated": {
+        "nodes": false,
+        "edges": false,
+        "total_nodes": 2601,
+        "total_edges": 2668
+      }
+    },
+    "frameworks": [
+      {
+        "basis": "declared",
+        "evidence": [
+          {
+            "line": 16,
+            "path": "examples/online/index.js",
+            "via": "import"
+          },
+          {
+            "line": 16,
+            "path": "examples/search/index.js",
+            "via": "import"
+          }
+        ],
+        "name": "Redis client",
+        "role": "database client"
+      }
+    ],
+    "symbol_samples": [
+      {
+        "name": "createApplication",
+        "path": "lib/express.js",
+        "line": 36,
+        "source_status": 200,
+        "source_sha256": "4f35e8273a5e78c35e778d14e4a8c80a81ca3e1fc8047dc87d2077b860404572",
+        "name_observed": true
+      }
+    ],
+    "source_checks": {
+      "repository": "https://github.com/expressjs/express",
+      "imports": [
+        {
+          "source": "test/res.redirect.js",
+          "target": "test/support/utils.js",
+          "line": 5,
+          "status": 200,
+          "observed_source_line": "var utils = require('./support/utils');"
+        },
+        {
+          "source": "test/app.router.js",
+          "target": "test/support/utils.js",
+          "line": 9,
+          "status": 200,
+          "observed_source_line": "var shouldSkipQuery = require('./support/utils').shouldSkipQuery"
+        },
+        {
+          "source": "lib/response.js",
+          "target": "lib/utils.js",
+          "line": 27,
+          "status": 200,
+          "observed_source_line": "var normalizeType = require('./utils').normalizeType;"
+        }
+      ],
+      "endpoints": [
+        {
+          "path": "examples/auth/index.js",
+          "method": "GET",
+          "declared_route": "/",
+          "line": 84,
+          "status": 200,
+          "declaration_context": "  } else {\n    req.session.error = 'Access denied!';\n    res.redirect('/login');\n  }\n}\n\napp.get('/', function(req, res){\n  res.redirect('/login');\n});\n"
+        },
+        {
+          "path": "examples/auth/index.js",
+          "method": "GET",
+          "declared_route": "/restricted",
+          "line": 88,
+          "status": 200,
+          "declaration_context": "}\n\napp.get('/', function(req, res){\n  res.redirect('/login');\n});\n\napp.get('/restricted', restrict, function(req, res){\n  res.send('Wahoo! restricted area, click to <a href=\"/logout\">logout</a>');\n});\n"
+        }
+      ]
+    }
+  },
+  {
+    "repository": "https://github.com/vercel/next-learn",
+    "commit_sha": "bb2558441a6673ab76c89914c25018bffa27a2ba",
+    "ref": "main",
+    "source_version": "9d38dd03-1ea1-434f-9dcc-7f2916c20abf",
+    "manifest_sha256": "c790497e2b5bfbd7ae9481867af019c954329d235af2d021c46a11414939d50d",
+    "analysis": "03234af2-d6f5-4864-b93f-e65ee0e9296f",
+    "engine": "pi-2.2",
+    "files": 311,
+    "files_parsed": 131,
+    "skipped": {
+      "binary": 41,
+      "secret_excluded": 7
+    },
+    "coverage": {
+      "api_specifications": [],
+      "by_language": {
+        "javascript": 51,
+        "typescript": 80
+      },
+      "by_parser": {
+        "tree_sitter": 131
+      },
+      "by_support": {
+        "structured": 125,
+        "structured_partial": 6
+      },
+      "calls_observed": 395,
+      "diagnostics": [
+        {
+          "error": "syntax_errors: valid declarations outside error subtrees only",
+          "path": "basics/assets-metadata-css-starter/pages/index.js",
+          "support": "structured_partial"
+        },
+        {
+          "error": "syntax_errors: valid declarations outside error subtrees only",
+          "path": "basics/learn-starter/pages/index.js",
+          "support": "structured_partial"
+        },
+        {
+          "error": "syntax_errors: valid declarations outside error subtrees only",
+          "path": "basics/navigate-between-pages-starter/pages/index.js",
+          "support": "structured_partial"
+        },
+        {
+          "error": "syntax_errors: valid declarations outside error subtrees only",
+          "path": "dashboard/final-example/app/lib/data.ts",
+          "support": "structured_partial"
+        },
+        {
+          "error": "syntax_errors: valid declarations outside error subtrees only",
+          "path": "dashboard/final-example/auth.ts",
+          "support": "structured_partial"
+        },
+        {
+          "error": "syntax_errors: valid declarations outside error subtrees only",
+          "path": "dashboard/starter-example/app/lib/data.ts",
+          "support": "structured_partial"
+        }
+      ],
+      "javascript_import_resolution": {
+        "external_or_unmapped": 205,
+        "resolved": 121,
+        "unresolved_internal": 49
+      },
+      "note": "Syntax extraction is not runtime execution, endpoint testing or complete semantic resolution.",
+      "public_observations": [],
+      "symbols_extracted": 467,
+      "unresolved_javascript_imports": [
+        {
+          "classification": "external_or_unmapped",
+          "line": 1,
+          "module": "date-fns",
+          "path": "basics/api-routes-starter/components/date.js"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 1,
+          "module": "next/head",
+          "path": "basics/api-routes-starter/components/layout.js"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 2,
+          "module": "next/image",
+          "path": "basics/api-routes-starter/components/layout.js"
+        },
+        {
+          "classification": "unresolved_internal",
+          "line": 3,
+          "module": "./layout.module.css",
+          "path": "basics/api-routes-starter/components/layout.js"
+        },
+        {
+          "classification": "unresolved_internal",
+          "line": 4,
+          "module": "../styles/utils.module.css",
+          "path": "basics/api-routes-starter/components/layout.js"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 5,
+          "module": "next/link",
+          "path": "basics/api-routes-starter/components/layout.js"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 1,
+          "module": "fs",
+          "path": "basics/api-routes-starter/lib/posts.js"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 2,
+          "module": "path",
+          "path": "basics/api-routes-starter/lib/posts.js"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 3,
+          "module": "gray-matter",
+          "path": "basics/api-routes-starter/lib/posts.js"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 4,
+          "module": "remark",
+          "path": "basics/api-routes-starter/lib/posts.js"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 5,
+          "module": "remark-html",
+          "path": "basics/api-routes-starter/lib/posts.js"
+        },
+        {
+          "classification": "unresolved_internal",
+          "line": 1,
+          "module": "../styles/global.css",
+          "path": "basics/api-routes-starter/pages/_app.js"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 1,
+          "module": "next/head",
+          "path": "basics/api-routes-starter/pages/index.js"
+        },
+        {
+          "classification": "unresolved_internal",
+          "line": 3,
+          "module": "../styles/utils.module.css",
+          "path": "basics/api-routes-starter/pages/index.js"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 5,
+          "module": "next/link",
+          "path": "basics/api-routes-starter/pages/index.js"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 3,
+          "module": "next/head",
+          "path": "basics/api-routes-starter/pages/posts/[id].js"
+        },
+        {
+          "classification": "unresolved_internal",
+          "line": 5,
+          "module": "../../styles/utils.module.css",
+          "path": "basics/api-routes-starter/pages/posts/[id].js"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 1,
+          "module": "next/link",
+          "path": "basics/assets-metadata-css-starter/pages/index.js"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 2,
+          "module": "next/head",
+          "path": "basics/assets-metadata-css-starter/pages/index.js"
+        },
+        {
+          "classification": "unresolved_internal",
+          "line": 3,
+          "module": "../styles/Home.module.css",
+          "path": "basics/assets-metadata-css-starter/pages/index.js"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 1,
+          "module": "next/link",
+          "path": "basics/assets-metadata-css-starter/pages/posts/first-post.js"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 1,
+          "module": "date-fns",
+          "path": "basics/basics-final/components/date.js"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 1,
+          "module": "next/head",
+          "path": "basics/basics-final/components/layout.js"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 2,
+          "module": "next/image",
+          "path": "basics/basics-final/components/layout.js"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 3,
+          "module": "next/script",
+          "path": "basics/basics-final/components/layout.js"
+        },
+        {
+          "classification": "unresolved_internal",
+          "line": 5,
+          "module": "./layout.module.css",
+          "path": "basics/basics-final/components/layout.js"
+        },
+        {
+          "classification": "unresolved_internal",
+          "line": 6,
+          "module": "../styles/utils.module.css",
+          "path": "basics/basics-final/components/layout.js"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 7,
+          "module": "next/link",
+          "path": "basics/basics-final/components/layout.js"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 1,
+          "module": "fs",
+          "path": "basics/basics-final/lib/posts.js"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 2,
+          "module": "path",
+          "path": "basics/basics-final/lib/posts.js"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 3,
+          "module": "gray-matter",
+          "path": "basics/basics-final/lib/posts.js"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 4,
+          "module": "remark",
+          "path": "basics/basics-final/lib/posts.js"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 5,
+          "module": "remark-html",
+          "path": "basics/basics-final/lib/posts.js"
+        },
+        {
+          "classification": "unresolved_internal",
+          "line": 1,
+          "module": "../styles/global.css",
+          "path": "basics/basics-final/pages/_app.js"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 1,
+          "module": "next/head",
+          "path": "basics/basics-final/pages/index.js"
+        },
+        {
+          "classification": "unresolved_internal",
+          "line": 3,
+          "module": "../styles/utils.module.css",
+          "path": "basics/basics-final/pages/index.js"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 5,
+          "module": "next/link",
+          "path": "basics/basics-final/pages/index.js"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 3,
+          "module": "next/head",
+          "path": "basics/basics-final/pages/posts/[id].js"
+        },
+        {
+          "classification": "unresolved_internal",
+          "line": 5,
+          "module": "../../styles/utils.module.css",
+          "path": "basics/basics-final/pages/posts/[id].js"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 1,
+          "module": "next/head",
+          "path": "basics/data-fetching-starter/components/layout.js"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 2,
+          "module": "next/image",
+          "path": "basics/data-fetching-starter/components/layout.js"
+        },
+        {
+          "classification": "unresolved_internal",
+          "line": 3,
+          "module": "./layout.module.css",
+          "path": "basics/data-fetching-starter/components/layout.js"
+        },
+        {
+          "classification": "unresolved_internal",
+          "line": 4,
+          "module": "../styles/utils.module.css",
+          "path": "basics/data-fetching-starter/components/layout.js"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 5,
+          "module": "next/link",
+          "path": "basics/data-fetching-starter/components/layout.js"
+        },
+        {
+          "classification": "unresolved_internal",
+          "line": 1,
+          "module": "../styles/global.css",
+          "path": "basics/data-fetching-starter/pages/_app.js"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 1,
+          "module": "next/head",
+          "path": "basics/data-fetching-starter/pages/index.js"
+        },
+        {
+          "classification": "unresolved_internal",
+          "line": 3,
+          "module": "../styles/utils.module.css",
+          "path": "basics/data-fetching-starter/pages/index.js"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 1,
+          "module": "next/head",
+          "path": "basics/data-fetching-starter/pages/posts/first-post.js"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 2,
+          "module": "next/link",
+          "path": "basics/data-fetching-starter/pages/posts/first-post.js"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 1,
+          "module": "date-fns",
+          "path": "basics/demo/components/date.js"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 1,
+          "module": "next/head",
+          "path": "basics/demo/components/layout.js"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 2,
+          "module": "next/image",
+          "path": "basics/demo/components/layout.js"
+        },
+        {
+          "classification": "unresolved_internal",
+          "line": 3,
+          "module": "./layout.module.css",
+          "path": "basics/demo/components/layout.js"
+        },
+        {
+          "classification": "unresolved_internal",
+          "line": 4,
+          "module": "../styles/utils.module.css",
+          "path": "basics/demo/components/layout.js"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 5,
+          "module": "next/link",
+          "path": "basics/demo/components/layout.js"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 1,
+          "module": "fs",
+          "path": "basics/demo/lib/posts.js"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 2,
+          "module": "path",
+          "path": "basics/demo/lib/posts.js"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 3,
+          "module": "gray-matter",
+          "path": "basics/demo/lib/posts.js"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 4,
+          "module": "remark",
+          "path": "basics/demo/lib/posts.js"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 5,
+          "module": "remark-html",
+          "path": "basics/demo/lib/posts.js"
+        },
+        {
+          "classification": "unresolved_internal",
+          "line": 1,
+          "module": "../styles/global.css",
+          "path": "basics/demo/pages/_app.js"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 1,
+          "module": "next/head",
+          "path": "basics/demo/pages/index.js"
+        },
+        {
+          "classification": "unresolved_internal",
+          "line": 3,
+          "module": "../styles/utils.module.css",
+          "path": "basics/demo/pages/index.js"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 5,
+          "module": "next/link",
+          "path": "basics/demo/pages/index.js"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 3,
+          "module": "next/head",
+          "path": "basics/demo/pages/posts/[id].js"
+        },
+        {
+          "classification": "unresolved_internal",
+          "line": 5,
+          "module": "../../styles/utils.module.css",
+          "path": "basics/demo/pages/posts/[id].js"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 1,
+          "module": "next/head",
+          "path": "basics/dynamic-routes-starter/components/layout.js"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 2,
+          "module": "next/image",
+          "path": "basics/dynamic-routes-starter/components/layout.js"
+        },
+        {
+          "classification": "unresolved_internal",
+          "line": 3,
+          "module": "./layout.module.css",
+          "path": "basics/dynamic-routes-starter/components/layout.js"
+        },
+        {
+          "classification": "unresolved_internal",
+          "line": 4,
+          "module": "../styles/utils.module.css",
+          "path": "basics/dynamic-routes-starter/components/layout.js"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 5,
+          "module": "next/link",
+          "path": "basics/dynamic-routes-starter/components/layout.js"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 1,
+          "module": "fs",
+          "path": "basics/dynamic-routes-starter/lib/posts.js"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 2,
+          "module": "path",
+          "path": "basics/dynamic-routes-starter/lib/posts.js"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 3,
+          "module": "gray-matter",
+          "path": "basics/dynamic-routes-starter/lib/posts.js"
+        },
+        {
+          "classification": "unresolved_internal",
+          "line": 1,
+          "module": "../styles/global.css",
+          "path": "basics/dynamic-routes-starter/pages/_app.js"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 1,
+          "module": "next/head",
+          "path": "basics/dynamic-routes-starter/pages/index.js"
+        },
+        {
+          "classification": "unresolved_internal",
+          "line": 3,
+          "module": "../styles/utils.module.css",
+          "path": "basics/dynamic-routes-starter/pages/index.js"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 1,
+          "module": "next/head",
+          "path": "basics/dynamic-routes-starter/pages/posts/first-post.js"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 2,
+          "module": "next/link",
+          "path": "basics/dynamic-routes-starter/pages/posts/first-post.js"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 1,
+          "module": "next/head",
+          "path": "basics/dynamic-routes-step-1/components/layout.js"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 2,
+          "module": "next/image",
+          "path": "basics/dynamic-routes-step-1/components/layout.js"
+        },
+        {
+          "classification": "unresolved_internal",
+          "line": 3,
+          "module": "./layout.module.css",
+          "path": "basics/dynamic-routes-step-1/components/layout.js"
+        },
+        {
+          "classification": "unresolved_internal",
+          "line": 4,
+          "module": "../styles/utils.module.css",
+          "path": "basics/dynamic-routes-step-1/components/layout.js"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 5,
+          "module": "next/link",
+          "path": "basics/dynamic-routes-step-1/components/layout.js"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 1,
+          "module": "fs",
+          "path": "basics/dynamic-routes-step-1/lib/posts.js"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 2,
+          "module": "path",
+          "path": "basics/dynamic-routes-step-1/lib/posts.js"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 3,
+          "module": "gray-matter",
+          "path": "basics/dynamic-routes-step-1/lib/posts.js"
+        },
+        {
+          "classification": "unresolved_internal",
+          "line": 1,
+          "module": "../styles/global.css",
+          "path": "basics/dynamic-routes-step-1/pages/_app.js"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 1,
+          "module": "next/head",
+          "path": "basics/dynamic-routes-step-1/pages/index.js"
+        },
+        {
+          "classification": "unresolved_internal",
+          "line": 3,
+          "module": "../styles/utils.module.css",
+          "path": "basics/dynamic-routes-step-1/pages/index.js"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 1,
+          "module": "next/head",
+          "path": "basics/learn-starter/pages/index.js"
+        },
+        {
+          "classification": "unresolved_internal",
+          "line": 2,
+          "module": "../styles/Home.module.css",
+          "path": "basics/learn-starter/pages/index.js"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 1,
+          "module": "next/head",
+          "path": "basics/navigate-between-pages-starter/pages/index.js"
+        },
+        {
+          "classification": "unresolved_internal",
+          "line": 2,
+          "module": "../styles/Home.module.css",
+          "path": "basics/navigate-between-pages-starter/pages/index.js"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 2,
+          "module": "next/link",
+          "path": "basics/snippets/link-classname-example.js"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 1,
+          "module": "date-fns",
+          "path": "basics/typescript-final/components/date.tsx"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 1,
+          "module": "next/head",
+          "path": "basics/typescript-final/components/layout.tsx"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 2,
+          "module": "next/image",
+          "path": "basics/typescript-final/components/layout.tsx"
+        },
+        {
+          "classification": "unresolved_internal",
+          "line": 3,
+          "module": "./layout.module.css",
+          "path": "basics/typescript-final/components/layout.tsx"
+        },
+        {
+          "classification": "unresolved_internal",
+          "line": 4,
+          "module": "../styles/utils.module.css",
+          "path": "basics/typescript-final/components/layout.tsx"
+        }
+      ],
+      "unresolved_javascript_imports_truncated": true
+    },
+    "graph": {
+      "nodes": 942,
+      "edges": 1176,
+      "nodes_by_kind": {
+        "component": 5,
+        "constant": 255,
+        "dependency": 34,
+        "directory": 124,
+        "file": 311,
+        "function": 182,
+        "interface": 4,
+        "repository": 1,
+        "type": 23,
+        "variable": 3
+      },
+      "edges_by_kind": {
+        "CALLS": 36,
+        "CONTAINS": 907,
+        "DEPENDS_ON": 112,
+        "IMPORTS": 121
+      },
+      "truncated": {
+        "nodes": false,
+        "edges": false,
+        "total_nodes": 942,
+        "total_edges": 1176
+      }
+    },
+    "frameworks": [
+      {
+        "basis": "declared",
+        "evidence": [
+          {
+            "line": 11,
+            "path": "basics/api-routes-starter/package.json",
+            "via": "manifest"
+          },
+          {
+            "line": 9,
+            "path": "basics/assets-metadata-css-starter/package.json",
+            "via": "manifest"
+          },
+          {
+            "line": 11,
+            "path": "basics/basics-final/package.json",
+            "via": "manifest"
+          },
+          {
+            "line": 9,
+            "path": "basics/data-fetching-starter/package.json",
+            "via": "manifest"
+          },
+          {
+            "line": 11,
+            "path": "basics/demo/package.json",
+            "via": "manifest"
+          },
+          {
+            "line": 10,
+            "path": "basics/dynamic-routes-starter/package.json",
+            "via": "manifest"
+          },
+          {
+            "line": 10,
+            "path": "basics/dynamic-routes-step-1/package.json",
+            "via": "manifest"
+          },
+          {
+            "line": 9,
+            "path": "basics/learn-starter/package.json",
+            "via": "manifest"
+          },
+          {
+            "line": 9,
+            "path": "basics/navigate-between-pages-starter/package.json",
+            "via": "manifest"
+          },
+          {
+            "line": 11,
+            "path": "basics/typescript-final/package.json",
+            "via": "manifest"
+          },
+          {
+            "line": 14,
+            "path": "dashboard/final-example/package.json",
+            "via": "manifest"
+          },
+          {
+            "line": 14,
+            "path": "dashboard/starter-example/package.json",
+            "via": "manifest"
+          },
+          {
+            "line": 12,
+            "path": "package.json",
+            "via": "manifest"
+          },
+          {
+            "line": 11,
+            "path": "seo/demo/package.json",
+            "via": "manifest"
+          },
+          {
+            "line": 11,
+            "path": "seo/package.json",
+            "via": "manifest"
+          }
+        ],
+        "name": "Next.js",
+        "role": "web framework"
+      },
+      {
+        "basis": "declared",
+        "evidence": [
+          {
+            "line": 12,
+            "path": "basics/api-routes-starter/package.json",
+            "via": "manifest"
+          },
+          {
+            "line": 10,
+            "path": "basics/assets-metadata-css-starter/package.json",
+            "via": "manifest"
+          },
+          {
+            "line": 12,
+            "path": "basics/basics-final/package.json",
+            "via": "manifest"
+          },
+          {
+            "line": 10,
+            "path": "basics/data-fetching-starter/package.json",
+            "via": "manifest"
+          },
+          {
+            "line": 12,
+            "path": "basics/demo/package.json",
+            "via": "manifest"
+          },
+          {
+            "line": 11,
+            "path": "basics/dynamic-routes-starter/package.json",
+            "via": "manifest"
+          },
+          {
+            "line": 11,
+            "path": "basics/dynamic-routes-step-1/package.json",
+            "via": "manifest"
+          },
+          {
+            "line": 10,
+            "path": "basics/learn-starter/package.json",
+            "via": "manifest"
+          },
+          {
+            "line": 10,
+            "path": "basics/navigate-between-pages-starter/package.json",
+            "via": "manifest"
+          },
+          {
+            "line": 12,
+            "path": "basics/typescript-final/package.json",
+            "via": "manifest"
+          },
+          {
+            "line": 18,
+            "path": "dashboard/final-example/package.json",
+            "via": "manifest"
+          },
+          {
+            "line": 18,
+            "path": "dashboard/starter-example/package.json",
+            "via": "manifest"
+          },
+          {
+            "line": 12,
+            "path": "seo/demo/package.json",
+            "via": "manifest"
+          },
+          {
+            "line": 12,
+            "path": "seo/package.json",
+            "via": "manifest"
+          }
+        ],
+        "name": "React",
+        "role": "UI library"
+      },
+      {
+        "basis": "declared",
+        "evidence": [
+          {
+            "line": 20,
+            "path": "dashboard/final-example/package.json",
+            "via": "manifest"
+          },
+          {
+            "line": 20,
+            "path": "dashboard/starter-example/package.json",
+            "via": "manifest"
+          },
+          {
+            "line": 1,
+            "path": "dashboard/final-example/tailwind.config.ts",
+            "via": "import"
+          },
+          {
+            "line": 1,
+            "path": "dashboard/starter-example/tailwind.config.ts",
+            "via": "import"
+          }
+        ],
+        "name": "Tailwind CSS",
+        "role": "styling"
+      }
+    ],
+    "symbol_samples": [
+      {
+        "name": "InvoiceSkeleton",
+        "path": "dashboard/final-example/app/ui/skeletons.tsx",
+        "line": 47,
+        "source_status": 200,
+        "source_sha256": "33168f464a3bde5fd46a9f4e2707361acc5f84679454343e6f6ae2112ce69774",
+        "name_observed": true
+      },
+      {
+        "name": "InvoiceSkeleton",
+        "path": "dashboard/starter-example/app/ui/skeletons.tsx",
+        "line": 47,
+        "source_status": 200,
+        "source_sha256": "33168f464a3bde5fd46a9f4e2707361acc5f84679454343e6f6ae2112ce69774",
+        "name_observed": true
+      }
+    ],
+    "source_checks": {
+      "repository": "https://github.com/vercel/next-learn",
+      "imports": [
+        {
+          "source": "dashboard/final-example/app/ui/customers/table.tsx",
+          "target": "dashboard/final-example/app/ui/search.tsx",
+          "line": 3,
+          "status": 200,
+          "observed_source_line": "import Search from '@/app/ui/search';"
+        },
+        {
+          "source": "dashboard/starter-example/app/ui/invoices/table.tsx",
+          "target": "dashboard/starter-example/app/ui/invoices/buttons.tsx",
+          "line": 2,
+          "status": 200,
+          "observed_source_line": "import { UpdateInvoice, DeleteInvoice } from '@/app/ui/invoices/buttons';"
+        },
+        {
+          "source": "basics/basics-final/pages/index.js",
+          "target": "basics/basics-final/components/layout.js",
+          "line": 2,
+          "status": 200,
+          "observed_source_line": "import Layout, { siteTitle } from '../components/layout';"
+        }
+      ],
+      "endpoints": []
+    }
+  },
+  {
+    "repository": "https://github.com/fastapi/full-stack-fastapi-template",
+    "commit_sha": "af086764b3615706f278f79273e86df682338108",
+    "ref": "0.7.0",
+    "source_version": "864ec2c6-1c7c-40ab-9198-f7704eb94ffe",
+    "manifest_sha256": "92ff435e612d77a6c9e771f0d5f6577bcfb6c30baa05b733bd3ea69d98d91281",
+    "analysis": "a216a742-6299-4353-888f-a6d510d2fc33",
+    "engine": "pi-2.2",
+    "files": 174,
+    "files_parsed": 97,
+    "skipped": {
+      "binary": 9,
+      "excluded_directory": 4,
+      "secret_excluded": 2
+    },
+    "coverage": {
+      "api_specifications": [],
+      "by_language": {
+        "html": 1,
+        "javascript": 1,
+        "python": 41,
+        "shell": 10,
+        "typescript": 54
+      },
+      "by_parser": {
+        "html_parser": 1,
+        "inventory_only": 10,
+        "python_ast": 41,
+        "tree_sitter": 55
+      },
+      "by_support": {
+        "full": 41,
+        "inventory_only": 10,
+        "structured": 55,
+        "structured_partial": 1
+      },
+      "calls_observed": 1150,
+      "diagnostics": [],
+      "javascript_import_resolution": {
+        "external_or_unmapped": 115,
+        "resolved": 98,
+        "unresolved_internal": 1
+      },
+      "note": "Syntax extraction is not runtime execution, endpoint testing or complete semantic resolution.",
+      "public_observations": [
+        {
+          "generators": [],
+          "limitations": [
+            "Static client markup only",
+            "No scripts or linked assets executed or fetched",
+            "Private backend implementation unavailable"
+          ],
+          "path": "frontend/index.html",
+          "script_declarations": 1,
+          "title": "Full Stack FastAPI Project"
+        }
+      ],
+      "symbols_extracted": 596,
+      "unresolved_javascript_imports": [
+        {
+          "classification": "external_or_unmapped",
+          "line": 1,
+          "module": "node:fs",
+          "path": "frontend/modify-openapi-operationids.js"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 1,
+          "module": "@playwright/test",
+          "path": "frontend/playwright.config.ts"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 1,
+          "module": "axios",
+          "path": "frontend/src/client/core/OpenAPI.ts"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 1,
+          "module": "axios",
+          "path": "frontend/src/client/core/request.ts"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 2,
+          "module": "axios",
+          "path": "frontend/src/client/core/request.ts"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 1,
+          "module": "@chakra-ui/react",
+          "path": "frontend/src/components/Admin/AddUser.tsx"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 17,
+          "module": "@tanstack/react-query",
+          "path": "frontend/src/components/Admin/AddUser.tsx"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 18,
+          "module": "react-hook-form",
+          "path": "frontend/src/components/Admin/AddUser.tsx"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 1,
+          "module": "@chakra-ui/react",
+          "path": "frontend/src/components/Admin/EditUser.tsx"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 17,
+          "module": "@tanstack/react-query",
+          "path": "frontend/src/components/Admin/EditUser.tsx"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 18,
+          "module": "react-hook-form",
+          "path": "frontend/src/components/Admin/EditUser.tsx"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 1,
+          "module": "@chakra-ui/react",
+          "path": "frontend/src/components/Common/ActionsMenu.tsx"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 9,
+          "module": "react-icons/bs",
+          "path": "frontend/src/components/Common/ActionsMenu.tsx"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 10,
+          "module": "react-icons/fi",
+          "path": "frontend/src/components/Common/ActionsMenu.tsx"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 1,
+          "module": "@chakra-ui/react",
+          "path": "frontend/src/components/Common/DeleteAlert.tsx"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 10,
+          "module": "@tanstack/react-query",
+          "path": "frontend/src/components/Common/DeleteAlert.tsx"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 11,
+          "module": "react",
+          "path": "frontend/src/components/Common/DeleteAlert.tsx"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 12,
+          "module": "react-hook-form",
+          "path": "frontend/src/components/Common/DeleteAlert.tsx"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 1,
+          "module": "react",
+          "path": "frontend/src/components/Common/Navbar.tsx"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 3,
+          "module": "@chakra-ui/react",
+          "path": "frontend/src/components/Common/Navbar.tsx"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 4,
+          "module": "react-icons/fa",
+          "path": "frontend/src/components/Common/Navbar.tsx"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 1,
+          "module": "@chakra-ui/react",
+          "path": "frontend/src/components/Common/NotFound.tsx"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 2,
+          "module": "@tanstack/react-router",
+          "path": "frontend/src/components/Common/NotFound.tsx"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 1,
+          "module": "@chakra-ui/react",
+          "path": "frontend/src/components/Common/Sidebar.tsx"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 15,
+          "module": "@tanstack/react-query",
+          "path": "frontend/src/components/Common/Sidebar.tsx"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 16,
+          "module": "react-icons/fi",
+          "path": "frontend/src/components/Common/Sidebar.tsx"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 18,
+          "module": "/assets/images/fastapi-logo.svg",
+          "path": "frontend/src/components/Common/Sidebar.tsx"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 1,
+          "module": "@chakra-ui/react",
+          "path": "frontend/src/components/Common/SidebarItems.tsx"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 2,
+          "module": "@tanstack/react-query",
+          "path": "frontend/src/components/Common/SidebarItems.tsx"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 3,
+          "module": "@tanstack/react-router",
+          "path": "frontend/src/components/Common/SidebarItems.tsx"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 4,
+          "module": "react-icons/fi",
+          "path": "frontend/src/components/Common/SidebarItems.tsx"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 1,
+          "module": "@chakra-ui/react",
+          "path": "frontend/src/components/Common/UserMenu.tsx"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 9,
+          "module": "@tanstack/react-router",
+          "path": "frontend/src/components/Common/UserMenu.tsx"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 10,
+          "module": "react-icons/fa",
+          "path": "frontend/src/components/Common/UserMenu.tsx"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 11,
+          "module": "react-icons/fi",
+          "path": "frontend/src/components/Common/UserMenu.tsx"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 1,
+          "module": "@chakra-ui/react",
+          "path": "frontend/src/components/Items/AddItem.tsx"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 15,
+          "module": "@tanstack/react-query",
+          "path": "frontend/src/components/Items/AddItem.tsx"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 16,
+          "module": "react-hook-form",
+          "path": "frontend/src/components/Items/AddItem.tsx"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 1,
+          "module": "@chakra-ui/react",
+          "path": "frontend/src/components/Items/EditItem.tsx"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 15,
+          "module": "@tanstack/react-query",
+          "path": "frontend/src/components/Items/EditItem.tsx"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 16,
+          "module": "react-hook-form",
+          "path": "frontend/src/components/Items/EditItem.tsx"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 1,
+          "module": "@chakra-ui/react",
+          "path": "frontend/src/components/UserSettings/Appearance.tsx"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 1,
+          "module": "@chakra-ui/react",
+          "path": "frontend/src/components/UserSettings/ChangePassword.tsx"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 12,
+          "module": "@tanstack/react-query",
+          "path": "frontend/src/components/UserSettings/ChangePassword.tsx"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 13,
+          "module": "react-hook-form",
+          "path": "frontend/src/components/UserSettings/ChangePassword.tsx"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 1,
+          "module": "@chakra-ui/react",
+          "path": "frontend/src/components/UserSettings/DeleteAccount.tsx"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 1,
+          "module": "@chakra-ui/react",
+          "path": "frontend/src/components/UserSettings/DeleteConfirmation.tsx"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 10,
+          "module": "@tanstack/react-query",
+          "path": "frontend/src/components/UserSettings/DeleteConfirmation.tsx"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 11,
+          "module": "react",
+          "path": "frontend/src/components/UserSettings/DeleteConfirmation.tsx"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 12,
+          "module": "react-hook-form",
+          "path": "frontend/src/components/UserSettings/DeleteConfirmation.tsx"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 1,
+          "module": "@chakra-ui/react",
+          "path": "frontend/src/components/UserSettings/UserInformation.tsx"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 14,
+          "module": "@tanstack/react-query",
+          "path": "frontend/src/components/UserSettings/UserInformation.tsx"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 15,
+          "module": "react",
+          "path": "frontend/src/components/UserSettings/UserInformation.tsx"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 16,
+          "module": "react-hook-form",
+          "path": "frontend/src/components/UserSettings/UserInformation.tsx"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 1,
+          "module": "@tanstack/react-query",
+          "path": "frontend/src/hooks/useAuth.ts"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 2,
+          "module": "@tanstack/react-router",
+          "path": "frontend/src/hooks/useAuth.ts"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 3,
+          "module": "react",
+          "path": "frontend/src/hooks/useAuth.ts"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 5,
+          "module": "axios",
+          "path": "frontend/src/hooks/useAuth.ts"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 1,
+          "module": "@chakra-ui/react",
+          "path": "frontend/src/hooks/useCustomToast.ts"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 2,
+          "module": "react",
+          "path": "frontend/src/hooks/useCustomToast.ts"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 1,
+          "module": "@chakra-ui/react",
+          "path": "frontend/src/main.tsx"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 2,
+          "module": "@tanstack/react-query",
+          "path": "frontend/src/main.tsx"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 3,
+          "module": "@tanstack/react-router",
+          "path": "frontend/src/main.tsx"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 4,
+          "module": "react-dom/client",
+          "path": "frontend/src/main.tsx"
+        },
+        {
+          "classification": "unresolved_internal",
+          "line": 5,
+          "module": "./routeTree.gen",
+          "path": "frontend/src/main.tsx"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 7,
+          "module": "react",
+          "path": "frontend/src/main.tsx"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 1,
+          "module": "@tanstack/react-router",
+          "path": "frontend/src/routes/__root.tsx"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 2,
+          "module": "react",
+          "path": "frontend/src/routes/__root.tsx"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 1,
+          "module": "@chakra-ui/react",
+          "path": "frontend/src/routes/_layout.tsx"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 2,
+          "module": "@tanstack/react-router",
+          "path": "frontend/src/routes/_layout.tsx"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 1,
+          "module": "@chakra-ui/react",
+          "path": "frontend/src/routes/_layout/admin.tsx"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 17,
+          "module": "@tanstack/react-query",
+          "path": "frontend/src/routes/_layout/admin.tsx"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 18,
+          "module": "@tanstack/react-router",
+          "path": "frontend/src/routes/_layout/admin.tsx"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 19,
+          "module": "react",
+          "path": "frontend/src/routes/_layout/admin.tsx"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 20,
+          "module": "zod",
+          "path": "frontend/src/routes/_layout/admin.tsx"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 1,
+          "module": "@chakra-ui/react",
+          "path": "frontend/src/routes/_layout/index.tsx"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 2,
+          "module": "@tanstack/react-router",
+          "path": "frontend/src/routes/_layout/index.tsx"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 1,
+          "module": "@chakra-ui/react",
+          "path": "frontend/src/routes/_layout/items.tsx"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 15,
+          "module": "@tanstack/react-query",
+          "path": "frontend/src/routes/_layout/items.tsx"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 16,
+          "module": "@tanstack/react-router",
+          "path": "frontend/src/routes/_layout/items.tsx"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 17,
+          "module": "react",
+          "path": "frontend/src/routes/_layout/items.tsx"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 18,
+          "module": "zod",
+          "path": "frontend/src/routes/_layout/items.tsx"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 1,
+          "module": "@chakra-ui/react",
+          "path": "frontend/src/routes/_layout/settings.tsx"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 10,
+          "module": "@tanstack/react-query",
+          "path": "frontend/src/routes/_layout/settings.tsx"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 11,
+          "module": "@tanstack/react-router",
+          "path": "frontend/src/routes/_layout/settings.tsx"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 1,
+          "module": "@chakra-ui/icons",
+          "path": "frontend/src/routes/login.tsx"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 2,
+          "module": "@chakra-ui/react",
+          "path": "frontend/src/routes/login.tsx"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 16,
+          "module": "@tanstack/react-router",
+          "path": "frontend/src/routes/login.tsx"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 21,
+          "module": "react-hook-form",
+          "path": "frontend/src/routes/login.tsx"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 23,
+          "module": "/assets/images/fastapi-logo.svg",
+          "path": "frontend/src/routes/login.tsx"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 1,
+          "module": "@chakra-ui/react",
+          "path": "frontend/src/routes/recover-password.tsx"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 10,
+          "module": "@tanstack/react-query",
+          "path": "frontend/src/routes/recover-password.tsx"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 11,
+          "module": "@tanstack/react-router",
+          "path": "frontend/src/routes/recover-password.tsx"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 12,
+          "module": "react-hook-form",
+          "path": "frontend/src/routes/recover-password.tsx"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 1,
+          "module": "@chakra-ui/react",
+          "path": "frontend/src/routes/reset-password.tsx"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 11,
+          "module": "@tanstack/react-query",
+          "path": "frontend/src/routes/reset-password.tsx"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 12,
+          "module": "@tanstack/react-router",
+          "path": "frontend/src/routes/reset-password.tsx"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 13,
+          "module": "react-hook-form",
+          "path": "frontend/src/routes/reset-password.tsx"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 1,
+          "module": "@chakra-ui/react",
+          "path": "frontend/src/routes/signup.tsx"
+        },
+        {
+          "classification": "external_or_unmapped",
+          "line": 13,
+          "module": "@tanstack/react-router",
+          "path": "frontend/src/routes/signup.tsx"
+        }
+      ],
+      "unresolved_javascript_imports_truncated": true
+    },
+    "graph": {
+      "nodes": 935,
+      "edges": 1180,
+      "nodes_by_kind": {
+        "class": 29,
+        "component": 8,
+        "constant": 235,
+        "dependency": 51,
+        "directory": 41,
+        "endpoint": 21,
+        "file": 174,
+        "function": 259,
+        "interface": 17,
+        "module": 41,
+        "repository": 1,
+        "table": 2,
+        "type": 48,
+        "variable": 8
+      },
+      "edges_by_kind": {
+        "CALLS": 85,
+        "CONTAINS": 860,
+        "DEPENDS_ON": 51,
+        "EXPOSES": 21,
+        "IMPLEMENTS": 62,
+        "IMPORTS": 97,
+        "WRITES_TO": 4
+      },
+      "truncated": {
+        "nodes": false,
+        "edges": false,
+        "total_nodes": 935,
+        "total_edges": 1180
+      }
+    },
+    "frameworks": [
+      {
+        "basis": "declared",
+        "evidence": [
+          {
+            "line": 20,
+            "path": "backend/pyproject.toml",
+            "via": "manifest"
+          },
+          {
+            "line": 4,
+            "path": "backend/app/alembic/env.py",
+            "via": "import"
+          },
+          {
+            "line": 8,
+            "path": "backend/app/alembic/versions/9c0a54914c78_add_max_length_for_string_varchar_.py",
+            "via": "import"
+          },
+          {
+            "line": 8,
+            "path": "backend/app/alembic/versions/d98dd8ec85a3_edit_replace_id_integers_in_all_models_.py",
+            "via": "import"
+          }
+        ],
+        "name": "Alembic",
+        "role": "migrations"
+      },
+      {
+        "basis": "declared",
+        "evidence": [
+          {
+            "line": 10,
+            "path": "backend/pyproject.toml",
+            "via": "manifest"
+          },
+          {
+            "line": 5,
+            "path": "backend/app/api/deps.py",
+            "via": "import"
+          },
+          {
+            "line": 6,
+            "path": "backend/app/api/deps.py",
+            "via": "import"
+          },
+          {
+            "line": 1,
+            "path": "backend/app/api/main.py",
+            "via": "import"
+          },
+          {
+            "line": 4,
+            "path": "backend/app/api/routes/items.py",
+            "via": "import"
+          }
+        ],
+        "name": "FastAPI",
+        "role": "web framework"
+      },
+      {
+        "basis": "declared",
+        "evidence": [
+          {
+            "line": 21,
+            "path": "backend/pyproject.toml",
+            "via": "manifest"
+          }
+        ],
+        "name": "HTTPX",
+        "role": "HTTP client"
+      },
+      {
+        "basis": "declared",
+        "evidence": [
+          {
+            "line": 15,
+            "path": "backend/pyproject.toml",
+            "via": "manifest"
+          },
+          {
+            "line": 8,
+            "path": "backend/app/api/deps.py",
+            "via": "import"
+          },
+          {
+            "line": 2,
+            "path": "backend/app/api/routes/utils.py",
+            "via": "import"
+          },
+          {
+            "line": 5,
+            "path": "backend/app/core/config.py",
+            "via": "import"
+          },
+          {
+            "line": 3,
+            "path": "backend/app/models.py",
+            "via": "import"
+          }
+        ],
+        "name": "Pydantic",
+        "role": "validation"
+      },
+      {
+        "basis": "declared",
+        "evidence": [
+          {
+            "line": 24,
+            "path": "frontend/package.json",
+            "via": "manifest"
+          },
+          {
+            "line": 11,
+            "path": "frontend/src/components/Common/DeleteAlert.tsx",
+            "via": "import"
+          },
+          {
+            "line": 1,
+            "path": "frontend/src/components/Common/Navbar.tsx",
+            "via": "import"
+          },
+          {
+            "line": 11,
+            "path": "frontend/src/components/UserSettings/DeleteConfirmation.tsx",
+            "via": "import"
+          },
+          {
+            "line": 15,
+            "path": "frontend/src/components/UserSettings/UserInformation.tsx",
+            "via": "import"
+          }
+        ],
+        "name": "React",
+        "role": "UI library"
+      },
+      {
+        "basis": "declared",
+        "evidence": [
+          {
+            "line": 5,
+            "path": "backend/app/alembic/env.py",
+            "via": "import"
+          },
+          {
+            "line": 9,
+            "path": "backend/app/alembic/versions/9c0a54914c78_add_max_length_for_string_varchar_.py",
+            "via": "import"
+          },
+          {
+            "line": 9,
+            "path": "backend/app/alembic/versions/d98dd8ec85a3_edit_replace_id_integers_in_all_models_.py",
+            "via": "import"
+          },
+          {
+            "line": 11,
+            "path": "backend/app/alembic/versions/d98dd8ec85a3_edit_replace_id_integers_in_all_models_.py",
+            "via": "import"
+          },
+          {
+            "line": 3,
+            "path": "backend/app/backend_pre_start.py",
+            "via": "import"
+          }
+        ],
+        "name": "SQLAlchemy",
+        "role": "ORM"
+      },
+      {
+        "basis": "declared",
+        "evidence": [
+          {
+            "line": 4,
+            "path": "backend/app/main.py",
+            "via": "import"
+          }
+        ],
+        "name": "Starlette",
+        "role": "web framework"
+      },
+      {
+        "basis": "declared",
+        "evidence": [
+          {
+            "line": 7,
+            "path": "frontend/package.json",
+            "via": "manifest"
+          },
+          {
+            "line": 3,
+            "path": "frontend/vite.config.ts",
+            "via": "import"
+          }
+        ],
+        "name": "Vite",
+        "role": "build tool"
+      },
+      {
+        "basis": "declared",
+        "evidence": [
+          {
+            "line": 31,
+            "path": "backend/pyproject.toml",
+            "via": "manifest"
+          },
+          {
+            "line": 3,
+            "path": "backend/app/tests/conftest.py",
+            "via": "import"
+          }
+        ],
+        "name": "pytest",
+        "role": "testing"
+      }
+    ],
+    "symbol_samples": [
+      {
+        "name": "authenticate",
+        "path": "backend/app/crud.py",
+        "line": 40,
+        "source_status": 200,
+        "source_sha256": "b50f5b4a20cefb473a8dff0545533b485562a4e83970d359a61e6fa2994aab84",
+        "name_observed": true
+      }
+    ],
+    "source_checks": {
+      "repository": "https://github.com/fastapi/full-stack-fastapi-template",
+      "imports": [
+        {
+          "source": "frontend/src/client/core/ApiError.ts",
+          "target": "frontend/src/client/core/ApiRequestOptions.ts",
+          "line": 1,
+          "status": 200,
+          "observed_source_line": "import type { ApiRequestOptions } from \"./ApiRequestOptions\""
+        },
+        {
+          "source": "frontend/src/components/Items/EditItem.tsx",
+          "target": "frontend/src/utils.ts",
+          "line": 25,
+          "status": 200,
+          "observed_source_line": "import { handleError } from \"../../utils\""
+        },
+        {
+          "source": "frontend/src/routes/_layout.tsx",
+          "target": "frontend/src/hooks/useAuth.ts",
+          "line": 6,
+          "status": 200,
+          "observed_source_line": "import useAuth, { isLoggedIn } from \"../hooks/useAuth\""
+        }
+      ],
+      "endpoints": [
+        {
+          "path": "backend/app/api/routes/items.py",
+          "method": "GET",
+          "declared_route": "/",
+          "line": 14,
+          "status": 200,
+          "declaration_context": "from app.models import Item, ItemCreate, ItemPublic, ItemsPublic, ItemUpdate, Message\n\nrouter = APIRouter()\n\n\n@router.get(\"/\", response_model=ItemsPublic)\ndef read_items(\n    session: SessionDep, current_user: CurrentUser, skip: int = 0, limit: int = 100\n) -> Any:\n    \"\"\""
+        },
+        {
+          "path": "backend/app/api/routes/items.py",
+          "method": "GET",
+          "declared_route": "/{id}",
+          "line": 45,
+          "status": 200,
+          "declaration_context": "        items = session.exec(statement).all()\n\n    return ItemsPublic(data=items, count=count)\n\n\n@router.get(\"/{id}\", response_model=ItemPublic)\ndef read_item(session: SessionDep, current_user: CurrentUser, id: uuid.UUID) -> Any:\n    \"\"\"\n    Get item by ID.\n    \"\"\""
+        }
+      ]
+    }
+  }
+]

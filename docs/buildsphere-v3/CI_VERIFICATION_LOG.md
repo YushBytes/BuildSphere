@@ -70,3 +70,8 @@ Phase 1 uses the existing seven jobs and V3 push trigger. Record exact final com
 ## Phase 2 Observatory
 
 Phase 2 retains the existing trigger and jobs. The final exact local and remote SHA and hosted conclusions are verified in the publication receipt after push. [Phase 2 test record](phases/phase-02/TEST_REPORT.md)
+
+
+## Phase 5 acquisition and structured source analysis
+
+The final Phase 5 publication retains all seven existing CI jobs. Local checks and evidence are recorded in [Phase 5 verification](phases/phase-05/TEST_REPORT.md). This is a pre-publication record: after the final commit, independently verify the exact remote V3 SHA and every hosted job. Record the resulting SHA, run URL and conclusions in the post-publication delivery receipt/final handoff; earlier Phase 4 or intermediate results do not establish this gate. No report-only commit is required merely to restate the externally verified final run.

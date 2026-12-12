@@ -1,6 +1,16 @@
 # Development progress and execution checklist
 
-## Phase 4 authorization and implementation — 11 December 2026
+## Current status — Phase 5 local verification complete, 11 December 2026
+
+The Phase 5 prompt explicitly records product-owner acceptance of Phase 4 for development progression. The published Phase 4 baseline is 2aa365131f3fe4988504383c7c7f6582055bcc50; its seven exact-commit CI jobs passed. See [the acceptance record](phases/phase-04/DEVELOPMENT_ACCEPTANCE.md). Phase 5 extends the existing acquisition, snapshots, workers and shared intelligence; it does not authorize Phase 6. Local implementation, security, source/performance and browser verification are complete. Final exact-commit publication/CI is checked after committing this record; product-owner visual/functional approval remains outstanding.
+
+Review the [Phase 5 implementation report](phases/phase-05/IMPLEMENTATION_REPORT.md), [42-criterion acceptance](phases/phase-05/ACCEPTANCE.md), [test report](phases/phase-05/TEST_REPORT.md) and [51 screenshots/four walkthroughs](phases/phase-05/SCREENSHOT_INDEX.md). Recorded local checks include 1,144 full-suite backend passes with 27 explicit skips, 14 separate integration passes, 216 final repository-intelligence passes, 119 frontend passes and 58 browser passes with two existing skips. Counts overlap and must not be summed. No paid or external account provider was configured.
+
+External account authentication remains deferred mandatory/unverified. Private repository credentials are distinct from account sign-in. Permanent erasure is carried to Phase 15 implementation and Phase 17 verification as a mandatory release gate, not replaced by project archival. See the [release checklist](PRE_PRODUCTION_RELEASE_CHECKLIST.md) and permanent [frontend quality standard](FRONTEND_QUALITY_STANDARD.md).
+
+Earlier authorization/status sections below are historical and superseded by this current record.
+
+## Historical Phase 4 authorization and implementation — 11 December 2026
 
 Phase 4 implementation and local verification evidence are prepared for product-owner review; final publication and exact-commit CI must be verified in the delivery handoff. Phase 4 is not owner-approved. Phase 3 remains conditionally accepted for local development only. Preserve the explicitly enabled development identity, isolated signed OIDC tests and all production authentication/security requirements. Do not configure deferred external identity providers, purchase services or enable billing. Phase 5 is not authorized.
 

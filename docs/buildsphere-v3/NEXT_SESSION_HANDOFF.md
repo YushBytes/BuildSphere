@@ -1,6 +1,14 @@
 # Next-session handoff
 
-## Phase 4 authorization and implementation — 11 December 2026
+## Current handoff — Phase 5 owner review, 12 December 2026
+
+Phase 4 is accepted for development progression. Phase 5 acquisition/source analysis is implemented and locally verified; see the [implementation report](phases/phase-05/IMPLEMENTATION_REPORT.md), [acceptance](phases/phase-05/ACCEPTANCE.md), [test report](phases/phase-05/TEST_REPORT.md) and [actual screenshots/walkthroughs](phases/phase-05/SCREENSHOT_INDEX.md). Verify the final remote branch SHA and seven exact-commit jobs from the post-publication delivery receipt. Product-owner visual/functional approval remains separate. **Do not begin Phase 6 without the owner's approval and separate prompt.**
+
+Keep all six external account-authentication requirements unverified/deferred, preserve the Auth0 guide and production fail-closed boundaries. Real private repository/managed-store verification and complete Phase 15/17 project erasure remain mandatory release gates. Phase 14 still owns cross-version incremental evolution; no per-file incremental claim is made. Do not expose secrets or run imported code.
+
+Protected unrelated paths remain `.taste-skill/`, `tests/test_parser.py` and `web/AGENTS.md`; do not stage/edit them or run the protected parser test. Review services/data live only in the ignored `outputs/phase05` isolated environment, not the owner's original database. Earlier phase-status paragraphs below are historical and superseded by this record.
+
+## Historical Phase 4 authorization and implementation — 11 December 2026
 
 Phase 4 implementation and local verification evidence are prepared for product-owner review; final publication and exact-commit CI must be verified in the delivery handoff. Phase 4 is not owner-approved. Phase 3 remains conditionally accepted for local development only. Preserve the explicitly enabled development identity, isolated signed OIDC tests and all production authentication/security requirements. Do not configure deferred external identity providers, purchase services or enable billing. Phase 5 is not authorized.
 

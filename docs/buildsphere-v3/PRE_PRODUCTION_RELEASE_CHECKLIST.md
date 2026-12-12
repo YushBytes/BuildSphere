@@ -15,6 +15,17 @@ The service owner/release reviewer must record the deployed commit, environment,
 | V3-REL-AUTH-05 | Recovery | Real configured issuer recovery/re-entry process and delivery; applicable single-use/expiry/replay protections, generic errors, lost-access procedure and audited safe identity linking | DEFERRED — MANDATORY / UNVERIFIED |
 | V3-REL-AUTH-06 | External authentication abuse protection | Configure and exercise issuer protections for brute force, credential stuffing where applicable, registration/OTP/recovery abuse and delivery throttling; preserve and verify backend database rate limits/fail-closed behavior | DEFERRED — MANDATORY / UNVERIFIED |
 
+## Additional Phase 5 release gates
+
+Phase 4 acceptance and Phase 5 local development authorization do not waive these requirements.
+
+| ID | Mandatory requirement | Owner phase and evidence | Status |
+|---|---|---|---|
+| V3-REL-SOURCE-01 | Actual private GitHub access with a narrowly scoped owner-authorized repository credential | Phase 15 release readiness; configure/verify the real managed secret store, real authorized import/ref resolution, permission denial/revocation, server-side secret audit and tenant isolation. Isolated MemorySecretStore/transports do not prove real-provider/store access. Account OAuth remains separate. | DEFERRED — MANDATORY / UNVERIFIED |
+| V3-REL-ERASE-01 | Complete authorized project-data erasure | Phase 15 implementation, Phase 17 verification. Explicit owner confirmation; quiesce active acquisition/analysis jobs; remove eligible snapshots, scoped CAS blobs with reference accounting, artifacts, graphs, AI caches and temporary resources; retain only documented audit records and account for backup expiry. Prove cross-project/tenant data survives, interruptions recover safely, and the UI explains active-data erasure separately from retained backups/audit. | DEFERRED — MANDATORY / NOT IMPLEMENTED |
+
+Archive/restore preserves data and cannot close V3-REL-ERASE-01. No instantaneous deletion from backups is promised. Keep both gates open until their own recorded evidence and owner release approval exist.
+
 ## Required release verification
 
 - [ ] Complete all six requirements above with actual external-provider evidence using the preserved [Auth0 setup guide](phases/phase-03/AUTH0_SETUP.md).

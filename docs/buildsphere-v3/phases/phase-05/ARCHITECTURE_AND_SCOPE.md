@@ -1,0 +1,15 @@
+# Phase 5 architecture and scope
+
+Authorized by the product owner's Phase 5 brief. Baseline: 2aa365131f3fe4988504383c7c7f6582055bcc50. Phase 4 is accepted for development progression; external account identity remains deferred mandatory/unverified. No Phase 6 implementation or public deployment is authorized.
+
+Reuse the existing repository_analysis workflow, immutable snapshot/file/analysis/graph tables, project-scoped content store, artifact registry, source evidence contracts, source Observatory and local Qwen. Existing Python AST analysis remains authoritative. Extend JavaScript/TypeScript with pinned established structured parsers rather than a parallel intelligence engine. Other languages must disclose inventory/heuristic support precisely.
+
+Acquisition shares the existing workflow: public GitHub with verified revision/provenance, safe archives, explicit browser-selected local files packaged under archive limits, user-supplied OpenAPI JSON/YAML and bounded public HTTPS website/API metadata observations. Public HTML never represents inaccessible server implementation. No described API request, dependency installation or source command is executed.
+
+Private repository access reuses project-scoped managed repository secrets and server-side resolution independently of account sign-in. Actual private GitHub access remains unverified without owner credentials; isolated tests can verify permission, credential and transport boundaries. No external provider registration is required for development.
+
+Permanent erasure spans sources, shared blob references, task quiescence, artifacts, AI caches, audit retention and backup expiry across product modules. Carry its complete workflow to Phase15 release readiness and Phase17 final verification as a mandatory release gate; archive/restore is not erasure. This phase must not implement an unsafe partial delete that leaves other derived/private data behind.
+
+Design direction: an acquisition workbench with one prominent source intake, an evidence-based preview and a real durable processing pathway that reveals source inventory and coverage. Preserve the approved teal/graphite identity. Progress uses actual tasks/states, never invented percentages or simulated graph growth. No continuous homepage/import WebGL competes with parsing and local inference.
+
+This scope is reconciled with original master Part 3, the original roadmap and existing V2/shared capabilities. See [implementation](IMPLEMENTATION_REPORT.md), [acceptance and master traceability](ACCEPTANCE.md), [language matrix](LANGUAGE_CAPABILITY_MATRIX.md), [actual runtime evidence](SCREENSHOT_INDEX.md) and [remaining limits](REMAINING_LIMITATIONS.md). Per-file/cross-version incremental evolution remains assigned to Phase 14; existing compatible snapshot/step reuse is retained without an incremental claim. Full product stories, preview execution and browser/API labs remain in their authorized later phases. Final exact publication/CI and owner approval are distinct from this scope record.

@@ -2,17 +2,16 @@
 Bounded public and explicitly authorized private GitHub repository access.
 
 Security properties:
-- Only https://api.github.com is ever contacted; the URL is built here from
-  a validated owner/name and fixed endpoint templates. Nothing from
-  repository metadata (clone URLs, download URLs, redirects) is followed.
-- Redirects are refused (a 3xx is an error), so a response can never steer
-  the client to another host.
+- Repository metadata uses fixed https://api.github.com endpoint templates
+  from validated owner/name/ref values. Arbitrary metadata URLs are not followed.
+- API redirects are refused except for a tarball destination matching the exact
+  repository/commit path on https://codeload.github.com. Other redirects fail closed.
 - Public requests are anonymous. Optional managed repository credentials
   are resolved server-side and sent only to the fixed GitHub API host.
 - Bounded: per-import request budget, per-response size cap, timeouts;
   rate limiting surfaces as a retryable error with the reset time.
-- File contents are fetched as git blobs by SHA from the resolved commit's
-  tree, so every byte belongs to the selected repository and commit.
+- Tarballs or configured git-tree/blob reads are pinned to the verified commit;
+  source code, hooks, submodules and LFS objects are never executed/fetched recursively.
 """
 
 import base64

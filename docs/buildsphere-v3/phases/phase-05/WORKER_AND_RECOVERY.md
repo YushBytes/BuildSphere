@@ -1,0 +1,11 @@
+# Phase 5 worker and recovery
+
+The durable `repository_analysis@1` definition retains nine actual tasks: import, inventory, static, dependencies, API/database, architecture, risks, graph and report. Dependencies are the existing registered DAG, not a frontend simulation. The UI renders persisted task status, attempts and classified errors without guessed percentages.
+
+Pending/running/cancelling/completed/failed/cancelled states retain existing engine semantics. Retry resumes eligible work in the same workflow. Reanalysis starts a workflow referencing the same immutable source version; compatible engine-version artifacts may be cached. A successful retry is not permission to overwrite source evidence.
+
+Idempotency binds upload source type and exact packaged-content hash. A repeated matching key reuses its run/artifact; conflicting bytes return 409. Snapshot uniqueness handles equivalent content and concurrent imports within the project. Analysis uniqueness separates engine compatibility from source identity. Task writes lock the run and verify lease/fencing tokens in the same transaction; existing recovery tests cover expired leases and worker crashes.
+
+Cancellation checkpoints occur during archive entries/64 KiB chunks, file ingestion and per-file static analysis, plus existing task boundaries. Cancellation cannot interrupt every CPU or network instruction; configured bounded operations can finish first. No archive extraction directory exists to escape or recursively clean. Failed/cancelled ingestion can leave already-created scoped content-addressed blobs; complete reference-aware garbage collection/erasure remains an explicit release requirement, not a claimed success-path cleanup feature.
+
+Private credentials and project state are rechecked by the worker. A revoked credential, removed authorization or project archived after queueing cannot begin another acquisition. Safe errors distinguish refused paths/entries, rate limits, body/parser/report budgets, missing source and revoked access. Failed/partial analysis is never labeled workflow completion. Runtime fault injection belongs only to ignored isolated review harnesses; no production safety override is shipped.

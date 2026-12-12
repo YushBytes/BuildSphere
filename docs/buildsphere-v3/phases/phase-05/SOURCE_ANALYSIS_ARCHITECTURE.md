@@ -1,0 +1,17 @@
+# Phase 5 source analysis architecture
+
+The deterministic engine extends `src/project_intel`, with analysis version `pi-2.2`. Immutable source inventory, static facts, declared dependencies, API/database facts, architecture, risk indicators, graph and reports remain shared persisted workflow steps. Compatible steps are reused per source snapshot and engine version. This is whole-analysis/step reuse; per-file incremental analysis across different snapshots is not implemented or claimed.
+
+Python uses the standard-library AST. JavaScript/JSX and TypeScript/TSX use pinned Tree-sitter runtime and grammars. Source bytes are parsed without module loading or evaluation. Parser input has a deadline, file-size limit and syntax-node budget. Valid declarations outside parser error regions may be retained with `structured_partial` coverage and diagnostics. A grammar diagnostic is not proof that a project cannot compile: some valid modern syntax or JSX can exceed the installed grammar's coverage.
+
+JS/TS extraction includes named functions, function-valued variables, methods, classes, interfaces, enums, type aliases, constants, imports, supported direct exports, nesting, source ranges and signatures. Duplicate qualified names receive distinct line suffixes and ambiguous names are excluded from resolution. Constant initializer values are not copied into display signatures; detected credential patterns in signatures are redacted.
+
+Local imports resolve only to unique included paths. Supported cases include relative modules, extension/index lookup, JavaScript-to-TypeScript extension substitution and nearest strict-JSON tsconfig/jsconfig `baseUrl`/`paths`. Ambiguous candidates stay unresolved. JSONC, inherited/extended configuration, package export maps, arbitrary build plugins and runtime module loading are not resolved. Counts and bounded unresolved-import samples make these limits visible.
+
+Calls are observed syntax first. Graph calls require conservative lexical or explicit unique imported-export resolution. Parameter shadowing and ambiguous names block links. Dynamic dispatch, reassignment effects, callbacks, reflection and complete runtime behavior remain unverified. Same-file Express constructor/router identity and unambiguous literal mount prefixes support structured route declarations. Conventional unbound receiver patterns remain explicitly heuristic; neither category proves deployed reachability.
+
+Python routes/ORM/migrations and SQL DDL retain their existing bounded coverage. OpenAPI operations remain specification-only. Literal conventional Python/JS environment reads record names and lines, never values or defaults. Manifests and container/configuration files are evidence of declarations, not authorization to execute their commands.
+
+Reports retain direct, derived, heuristic, AI and unknown categories. Future modules should consume these shared artifacts and evidence contracts rather than re-importing or re-parsing source for each screen.
+
+Final parser correction: `let` and `var` bindings are variables; only `const` bindings are constants. The Observatory maps every supported declaration kind to its symbol shape. Derived static facts are capped before accumulation at the lower of `PI_MAX_REPORT_BYTES` (default 5 MiB) and 32 MiB. Alias patterns are bounded to 200 characters, replacements/base paths to 500; oversized entries are ignored. Exceeding the intermediate budget fails with `ANALYSIS_LIMIT_EXCEEDED`, rather than silently dropping facts.
