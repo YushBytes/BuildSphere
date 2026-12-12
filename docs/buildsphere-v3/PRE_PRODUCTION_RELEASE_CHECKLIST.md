@@ -39,3 +39,12 @@ Archive/restore preserves data and cannot close V3-REL-ERASE-01. No instantaneou
 - [ ] Obtain explicit product-owner/service-owner approval for deployment/release. Local-development conditional approval does not satisfy this item.
 
 This authentication supplement does not replace the broader [pre-deployment checklist](../final-completion/PRE_DEPLOYMENT_CHECKLIST.md), [security requirements](SECURITY_REQUIREMENTS.md), [frontend quality standard](FRONTEND_QUALITY_STANDARD.md) or future release-readiness gates. Keep secrets and real personal credentials out of published evidence.
+
+## Phase 6 intelligence release follow-through
+
+Local source-understanding evidence does not close the external authentication, private-repository credential, complete-erasure or deployment gates above. See the [Phase 6 report](phases/phase-06/IMPLEMENTATION_REPORT.md) and [AI quality review](phases/phase-06/AI_QUALITY_EVALUATION.md).
+
+- [ ] Re-evaluate the approved local model/digest and source-grounded teaching on the intended deployment hardware and a broader representative corpus; independent human review remains outstanding.
+- [ ] Verify source/version/tenant-bound retrieval and stored-result/cache integrity in the release environment, including unavailable source and revoked access.
+- [ ] Measure release workload latency, cooperative cancellation, rendering, resource limits and model-unavailable behavior. Nonstreaming TTFT and unmeasured GPU FPS are not passed targets.
+- [ ] Retain visible uncertainty, unsupported-language/excerpt disclosure, reduced-motion and accessible source alternatives. Obtain the product owner's Phase 6 visual and functional decision separately; do not infer Phase 7 authorization.

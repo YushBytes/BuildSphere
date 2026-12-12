@@ -1,0 +1,986 @@
+{
+  "api": {
+    "api": [
+      {
+        "repository": "https://github.com/pallets/flask",
+        "operation": "understanding",
+        "samples_ms": [
+          47.454,
+          44.115,
+          50.249
+        ],
+        "median_ms": 47.454,
+        "bytes": [
+          72469,
+          72469,
+          72469
+        ],
+        "sql_queries": [
+          18,
+          18,
+          18
+        ]
+      },
+      {
+        "repository": "https://github.com/pallets/flask",
+        "operation": "selected-evidence",
+        "samples_ms": [
+          11.779,
+          14.328,
+          12.143
+        ],
+        "median_ms": 12.143,
+        "bytes": [
+          1148,
+          1148,
+          1148
+        ],
+        "sql_queries": [
+          9,
+          9,
+          9
+        ]
+      },
+      {
+        "repository": "https://github.com/pallets/flask",
+        "operation": "bounded-semantic",
+        "samples_ms": [
+          21.124,
+          22.033,
+          23.124
+        ],
+        "median_ms": 22.033,
+        "bytes": [
+          17704,
+          17704,
+          17704
+        ],
+        "sql_queries": [
+          12,
+          12,
+          12
+        ]
+      },
+      {
+        "repository": "https://github.com/expressjs/express",
+        "operation": "understanding",
+        "samples_ms": [
+          51.518,
+          46.438,
+          54.485
+        ],
+        "median_ms": 51.518,
+        "bytes": [
+          65112,
+          65112,
+          65112
+        ],
+        "sql_queries": [
+          18,
+          18,
+          18
+        ]
+      },
+      {
+        "repository": "https://github.com/expressjs/express",
+        "operation": "selected-evidence",
+        "samples_ms": [
+          17.094,
+          17.213,
+          17.656
+        ],
+        "median_ms": 17.213,
+        "bytes": [
+          915,
+          915,
+          915
+        ],
+        "sql_queries": [
+          9,
+          9,
+          9
+        ]
+      },
+      {
+        "repository": "https://github.com/expressjs/express",
+        "operation": "bounded-semantic",
+        "samples_ms": [
+          34.608,
+          20.764,
+          22.722
+        ],
+        "median_ms": 22.722,
+        "bytes": [
+          15660,
+          15660,
+          15660
+        ],
+        "sql_queries": [
+          12,
+          12,
+          12
+        ]
+      },
+      {
+        "repository": "https://github.com/vercel/next-learn",
+        "operation": "understanding",
+        "samples_ms": [
+          41.905,
+          38.102,
+          41.874
+        ],
+        "median_ms": 41.874,
+        "bytes": [
+          66380,
+          66380,
+          66380
+        ],
+        "sql_queries": [
+          18,
+          18,
+          18
+        ]
+      },
+      {
+        "repository": "https://github.com/vercel/next-learn",
+        "operation": "selected-evidence",
+        "samples_ms": [
+          12.256,
+          12.538,
+          13.905
+        ],
+        "median_ms": 12.538,
+        "bytes": [
+          1384,
+          1384,
+          1384
+        ],
+        "sql_queries": [
+          9,
+          9,
+          9
+        ]
+      },
+      {
+        "repository": "https://github.com/vercel/next-learn",
+        "operation": "bounded-semantic",
+        "samples_ms": [
+          21.111,
+          17.677,
+          16.96
+        ],
+        "median_ms": 17.677,
+        "bytes": [
+          22836,
+          22836,
+          22836
+        ],
+        "sql_queries": [
+          12,
+          12,
+          12
+        ]
+      },
+      {
+        "repository": "https://github.com/fastapi/full-stack-fastapi-template",
+        "operation": "understanding",
+        "samples_ms": [
+          64.781,
+          60.032,
+          71.444
+        ],
+        "median_ms": 64.781,
+        "bytes": [
+          107642,
+          107642,
+          107642
+        ],
+        "sql_queries": [
+          18,
+          18,
+          18
+        ]
+      },
+      {
+        "repository": "https://github.com/fastapi/full-stack-fastapi-template",
+        "operation": "selected-evidence",
+        "samples_ms": [
+          18.666,
+          16.184,
+          15.445
+        ],
+        "median_ms": 16.184,
+        "bytes": [
+          1417,
+          1417,
+          1417
+        ],
+        "sql_queries": [
+          9,
+          9,
+          9
+        ]
+      },
+      {
+        "repository": "https://github.com/fastapi/full-stack-fastapi-template",
+        "operation": "bounded-semantic",
+        "samples_ms": [
+          21.254,
+          17.623,
+          19.637
+        ],
+        "median_ms": 19.637,
+        "bytes": [
+          24025,
+          24025,
+          24025
+        ],
+        "sql_queries": [
+          12,
+          12,
+          12
+        ]
+      }
+    ],
+    "cache": [
+      {
+        "repository": "https://github.com/pallets/flask",
+        "purpose": "overview",
+        "status": 200,
+        "cached": true,
+        "same_job": true,
+        "ms": 60.495
+      },
+      {
+        "repository": "https://github.com/pallets/flask",
+        "purpose": "feature",
+        "status": 200,
+        "cached": true,
+        "same_job": true,
+        "ms": 221.147
+      },
+      {
+        "repository": "https://github.com/pallets/flask",
+        "purpose": "lesson",
+        "status": 200,
+        "cached": true,
+        "same_job": true,
+        "ms": 123.95
+      },
+      {
+        "repository": "https://github.com/pallets/flask",
+        "purpose": "technology",
+        "status": 200,
+        "cached": true,
+        "same_job": true,
+        "ms": 81.251
+      }
+    ],
+    "cancellation": {
+      "status": "cancelled",
+      "cancel_to_terminal_ms": 14211.838,
+      "initial_status": "running"
+    },
+    "conditions": "Loopback HTTP; three warm sequential samples, existing isolated SQLite DB; no third-party code executed. Browser and local worker may coexist; not a production SLA or load test."
+  },
+  "renderer": {
+    "method": "Review-only rAF callback timing, retaining callbacks that issue WebGL draw submissions. Includes CPU/render submission and label work; excludes asynchronous GPU completion and is not an FPS benchmark. Timers/wrappers add small overhead. Local Qwen evaluation ran concurrently.",
+    "records": [
+      {
+        "repository": "https://github.com/pallets/flask",
+        "width": 1440,
+        "height": 900,
+        "quality": "balanced",
+        "metrics": {
+          "testid": "observatory-canvas",
+          "drawCalls": "12",
+          "triangles": "3010",
+          "pixelRatio": "1",
+          "geometries": "11",
+          "textures": "1"
+        },
+        "frames": [
+          {
+            "callback_ms": 254.19999998807907,
+            "draw_submissions": 12
+          },
+          {
+            "callback_ms": 1.5,
+            "draw_submissions": 12
+          },
+          {
+            "callback_ms": 1.0999999940395355,
+            "draw_submissions": 12
+          },
+          {
+            "callback_ms": 1,
+            "draw_submissions": 12
+          },
+          {
+            "callback_ms": 1.5,
+            "draw_submissions": 12
+          },
+          {
+            "callback_ms": 0.800000011920929,
+            "draw_submissions": 12
+          },
+          {
+            "callback_ms": 0.800000011920929,
+            "draw_submissions": 12
+          },
+          {
+            "callback_ms": 3.0999999940395355,
+            "draw_submissions": 12
+          },
+          {
+            "callback_ms": 1,
+            "draw_submissions": 12
+          },
+          {
+            "callback_ms": 1.0999999940395355,
+            "draw_submissions": 12
+          },
+          {
+            "callback_ms": 0.9000000059604645,
+            "draw_submissions": 12
+          },
+          {
+            "callback_ms": 0.800000011920929,
+            "draw_submissions": 12
+          },
+          {
+            "callback_ms": 0.9000000059604645,
+            "draw_submissions": 12
+          },
+          {
+            "callback_ms": 1.2000000178813934,
+            "draw_submissions": 12
+          },
+          {
+            "callback_ms": 1.5,
+            "draw_submissions": 12
+          },
+          {
+            "callback_ms": 0.9000000059604645,
+            "draw_submissions": 12
+          },
+          {
+            "callback_ms": 3.0999999940395355,
+            "draw_submissions": 12
+          },
+          {
+            "callback_ms": 1,
+            "draw_submissions": 12
+          },
+          {
+            "callback_ms": 0.7999999821186066,
+            "draw_submissions": 12
+          },
+          {
+            "callback_ms": 2,
+            "draw_submissions": 12
+          },
+          {
+            "callback_ms": 0.9000000059604645,
+            "draw_submissions": 12
+          },
+          {
+            "callback_ms": 0.7999999821186066,
+            "draw_submissions": 12
+          },
+          {
+            "callback_ms": 0.800000011920929,
+            "draw_submissions": 12
+          },
+          {
+            "callback_ms": 1.5,
+            "draw_submissions": 12
+          },
+          {
+            "callback_ms": 2.4000000059604645,
+            "draw_submissions": 12
+          },
+          {
+            "callback_ms": 0.9000000059604645,
+            "draw_submissions": 12
+          },
+          {
+            "callback_ms": 1.100000023841858,
+            "draw_submissions": 12
+          },
+          {
+            "callback_ms": 0.7999999821186066,
+            "draw_submissions": 12
+          },
+          {
+            "callback_ms": 0.8999999761581421,
+            "draw_submissions": 12
+          },
+          {
+            "callback_ms": 0.5999999940395355,
+            "draw_submissions": 12
+          },
+          {
+            "callback_ms": 0.699999988079071,
+            "draw_submissions": 12
+          },
+          {
+            "callback_ms": 1.2999999821186066,
+            "draw_submissions": 12
+          },
+          {
+            "callback_ms": 2,
+            "draw_submissions": 12
+          },
+          {
+            "callback_ms": 2.300000011920929,
+            "draw_submissions": 12
+          },
+          {
+            "callback_ms": 1.5,
+            "draw_submissions": 12
+          },
+          {
+            "callback_ms": 0.699999988079071,
+            "draw_submissions": 12
+          },
+          {
+            "callback_ms": 0.9000000059604645,
+            "draw_submissions": 12
+          },
+          {
+            "callback_ms": 0.9000000059604645,
+            "draw_submissions": 12
+          },
+          {
+            "callback_ms": 0.5999999940395355,
+            "draw_submissions": 12
+          },
+          {
+            "callback_ms": 1.0999999940395355,
+            "draw_submissions": 12
+          },
+          {
+            "callback_ms": 1.2000000178813934,
+            "draw_submissions": 12
+          },
+          {
+            "callback_ms": 1.9000000059604645,
+            "draw_submissions": 12
+          },
+          {
+            "callback_ms": 0.9000000059604645,
+            "draw_submissions": 12
+          },
+          {
+            "callback_ms": 0.8999999761581421,
+            "draw_submissions": 12
+          },
+          {
+            "callback_ms": 0.5,
+            "draw_submissions": 12
+          },
+          {
+            "callback_ms": 0.5,
+            "draw_submissions": 12
+          },
+          {
+            "callback_ms": 0.5999999940395355,
+            "draw_submissions": 12
+          },
+          {
+            "callback_ms": 0.699999988079071,
+            "draw_submissions": 12
+          },
+          {
+            "callback_ms": 0.5,
+            "draw_submissions": 12
+          },
+          {
+            "callback_ms": 0.3999999761581421,
+            "draw_submissions": 12
+          }
+        ],
+        "heap": {
+          "used": 14987433,
+          "total": 23910145
+        }
+      },
+      {
+        "repository": "https://github.com/expressjs/express",
+        "width": 1440,
+        "height": 900,
+        "quality": "balanced",
+        "metrics": {
+          "testid": "observatory-canvas",
+          "drawCalls": "10",
+          "triangles": "1982",
+          "pixelRatio": "1",
+          "geometries": "9",
+          "textures": "1"
+        },
+        "frames": [
+          {
+            "callback_ms": 51,
+            "draw_submissions": 10
+          },
+          {
+            "callback_ms": 1.300000011920929,
+            "draw_submissions": 10
+          },
+          {
+            "callback_ms": 1.5,
+            "draw_submissions": 10
+          },
+          {
+            "callback_ms": 1.5,
+            "draw_submissions": 10
+          },
+          {
+            "callback_ms": 0.5,
+            "draw_submissions": 10
+          },
+          {
+            "callback_ms": 0.5999999940395355,
+            "draw_submissions": 10
+          },
+          {
+            "callback_ms": 0.5999999940395355,
+            "draw_submissions": 10
+          },
+          {
+            "callback_ms": 0.5,
+            "draw_submissions": 10
+          },
+          {
+            "callback_ms": 0.6000000238418579,
+            "draw_submissions": 10
+          },
+          {
+            "callback_ms": 0.6000000238418579,
+            "draw_submissions": 10
+          },
+          {
+            "callback_ms": 0.5,
+            "draw_submissions": 10
+          },
+          {
+            "callback_ms": 0.5,
+            "draw_submissions": 10
+          },
+          {
+            "callback_ms": 0.5999999940395355,
+            "draw_submissions": 10
+          },
+          {
+            "callback_ms": 0.5999999940395355,
+            "draw_submissions": 10
+          },
+          {
+            "callback_ms": 0.5,
+            "draw_submissions": 10
+          },
+          {
+            "callback_ms": 0.5,
+            "draw_submissions": 10
+          },
+          {
+            "callback_ms": 2,
+            "draw_submissions": 10
+          },
+          {
+            "callback_ms": 0.5999999940395355,
+            "draw_submissions": 10
+          },
+          {
+            "callback_ms": 0.5999999940395355,
+            "draw_submissions": 10
+          },
+          {
+            "callback_ms": 0.5,
+            "draw_submissions": 10
+          },
+          {
+            "callback_ms": 2.4000000059604645,
+            "draw_submissions": 10
+          },
+          {
+            "callback_ms": 0.7999999821186066,
+            "draw_submissions": 10
+          },
+          {
+            "callback_ms": 0.9000000059604645,
+            "draw_submissions": 10
+          },
+          {
+            "callback_ms": 1.4000000059604645,
+            "draw_submissions": 10
+          },
+          {
+            "callback_ms": 0.5999999940395355,
+            "draw_submissions": 10
+          },
+          {
+            "callback_ms": 0.5999999940395355,
+            "draw_submissions": 10
+          },
+          {
+            "callback_ms": 0.9000000059604645,
+            "draw_submissions": 10
+          },
+          {
+            "callback_ms": 0.8999999761581421,
+            "draw_submissions": 10
+          },
+          {
+            "callback_ms": 0.800000011920929,
+            "draw_submissions": 10
+          },
+          {
+            "callback_ms": 0.5,
+            "draw_submissions": 10
+          },
+          {
+            "callback_ms": 0.5999999940395355,
+            "draw_submissions": 10
+          },
+          {
+            "callback_ms": 0.5,
+            "draw_submissions": 10
+          },
+          {
+            "callback_ms": 0.5,
+            "draw_submissions": 10
+          },
+          {
+            "callback_ms": 0.4000000059604645,
+            "draw_submissions": 10
+          },
+          {
+            "callback_ms": 0.5,
+            "draw_submissions": 10
+          },
+          {
+            "callback_ms": 0.5999999940395355,
+            "draw_submissions": 10
+          },
+          {
+            "callback_ms": 0.5999999940395355,
+            "draw_submissions": 10
+          },
+          {
+            "callback_ms": 0.5,
+            "draw_submissions": 10
+          },
+          {
+            "callback_ms": 0.5,
+            "draw_submissions": 10
+          },
+          {
+            "callback_ms": 0.9000000059604645,
+            "draw_submissions": 10
+          },
+          {
+            "callback_ms": 0.5999999940395355,
+            "draw_submissions": 10
+          },
+          {
+            "callback_ms": 0.7000000178813934,
+            "draw_submissions": 10
+          },
+          {
+            "callback_ms": 0.9000000059604645,
+            "draw_submissions": 10
+          },
+          {
+            "callback_ms": 0.4000000059604645,
+            "draw_submissions": 10
+          },
+          {
+            "callback_ms": 0.5,
+            "draw_submissions": 10
+          },
+          {
+            "callback_ms": 0.5,
+            "draw_submissions": 10
+          },
+          {
+            "callback_ms": 0.4000000059604645,
+            "draw_submissions": 10
+          },
+          {
+            "callback_ms": 0.4000000059604645,
+            "draw_submissions": 10
+          },
+          {
+            "callback_ms": 0.5999999940395355,
+            "draw_submissions": 10
+          }
+        ],
+        "heap": {
+          "used": 25011642,
+          "total": 35563122
+        }
+      },
+      {
+        "repository": "https://github.com/expressjs/express",
+        "width": 390,
+        "height": 844,
+        "quality": "balanced",
+        "metrics": {
+          "testid": "observatory-canvas",
+          "drawCalls": "10",
+          "triangles": "1982",
+          "pixelRatio": "1",
+          "geometries": "9",
+          "textures": "1"
+        },
+        "frames": [
+          {
+            "callback_ms": 63.5,
+            "draw_submissions": 10
+          },
+          {
+            "callback_ms": 1.7999999821186066,
+            "draw_submissions": 10
+          },
+          {
+            "callback_ms": 3.199999988079071,
+            "draw_submissions": 10
+          },
+          {
+            "callback_ms": 5.299999982118607,
+            "draw_submissions": 10
+          },
+          {
+            "callback_ms": 0.6000000238418579,
+            "draw_submissions": 10
+          },
+          {
+            "callback_ms": 0.5999999940395355,
+            "draw_submissions": 10
+          },
+          {
+            "callback_ms": 0.5,
+            "draw_submissions": 10
+          },
+          {
+            "callback_ms": 0.9000000059604645,
+            "draw_submissions": 10
+          },
+          {
+            "callback_ms": 0.7000000178813934,
+            "draw_submissions": 10
+          },
+          {
+            "callback_ms": 0.9000000059604645,
+            "draw_submissions": 10
+          },
+          {
+            "callback_ms": 0.5,
+            "draw_submissions": 10
+          },
+          {
+            "callback_ms": 0.5999999940395355,
+            "draw_submissions": 10
+          },
+          {
+            "callback_ms": 0.5999999940395355,
+            "draw_submissions": 10
+          },
+          {
+            "callback_ms": 1.5,
+            "draw_submissions": 10
+          },
+          {
+            "callback_ms": 1.300000011920929,
+            "draw_submissions": 10
+          },
+          {
+            "callback_ms": 0.7999999821186066,
+            "draw_submissions": 10
+          },
+          {
+            "callback_ms": 0.5999999940395355,
+            "draw_submissions": 10
+          },
+          {
+            "callback_ms": 0.5,
+            "draw_submissions": 10
+          },
+          {
+            "callback_ms": 0.5999999940395355,
+            "draw_submissions": 10
+          },
+          {
+            "callback_ms": 0.8999999761581421,
+            "draw_submissions": 10
+          },
+          {
+            "callback_ms": 0.5,
+            "draw_submissions": 10
+          },
+          {
+            "callback_ms": 0.5,
+            "draw_submissions": 10
+          },
+          {
+            "callback_ms": 0.9000000059604645,
+            "draw_submissions": 10
+          },
+          {
+            "callback_ms": 0.9000000059604645,
+            "draw_submissions": 10
+          },
+          {
+            "callback_ms": 0.7999999821186066,
+            "draw_submissions": 10
+          },
+          {
+            "callback_ms": 0.699999988079071,
+            "draw_submissions": 10
+          },
+          {
+            "callback_ms": 0.699999988079071,
+            "draw_submissions": 10
+          },
+          {
+            "callback_ms": 0.7999999821186066,
+            "draw_submissions": 10
+          },
+          {
+            "callback_ms": 0.5,
+            "draw_submissions": 10
+          },
+          {
+            "callback_ms": 1.5,
+            "draw_submissions": 10
+          },
+          {
+            "callback_ms": 0.800000011920929,
+            "draw_submissions": 10
+          },
+          {
+            "callback_ms": 0.5,
+            "draw_submissions": 10
+          },
+          {
+            "callback_ms": 1.100000023841858,
+            "draw_submissions": 10
+          },
+          {
+            "callback_ms": 0.5,
+            "draw_submissions": 10
+          },
+          {
+            "callback_ms": 0.3999999761581421,
+            "draw_submissions": 10
+          },
+          {
+            "callback_ms": 0.4000000059604645,
+            "draw_submissions": 10
+          },
+          {
+            "callback_ms": 0.4000000059604645,
+            "draw_submissions": 10
+          },
+          {
+            "callback_ms": 0.3999999761581421,
+            "draw_submissions": 10
+          },
+          {
+            "callback_ms": 1.0999999940395355,
+            "draw_submissions": 10
+          },
+          {
+            "callback_ms": 0.699999988079071,
+            "draw_submissions": 10
+          },
+          {
+            "callback_ms": 0.5,
+            "draw_submissions": 10
+          },
+          {
+            "callback_ms": 0.5,
+            "draw_submissions": 10
+          },
+          {
+            "callback_ms": 0.30000001192092896,
+            "draw_submissions": 10
+          },
+          {
+            "callback_ms": 0.5999999940395355,
+            "draw_submissions": 10
+          },
+          {
+            "callback_ms": 0.699999988079071,
+            "draw_submissions": 10
+          },
+          {
+            "callback_ms": 0.5,
+            "draw_submissions": 10
+          },
+          {
+            "callback_ms": 0.5999999940395355,
+            "draw_submissions": 10
+          },
+          {
+            "callback_ms": 0.5999999940395355,
+            "draw_submissions": 10
+          },
+          {
+            "callback_ms": 0.5999999940395355,
+            "draw_submissions": 10
+          },
+          {
+            "callback_ms": 0.6000000238418579,
+            "draw_submissions": 10
+          },
+          {
+            "callback_ms": 0.699999988079071,
+            "draw_submissions": 10
+          },
+          {
+            "callback_ms": 1.399999976158142,
+            "draw_submissions": 10
+          },
+          {
+            "callback_ms": 0.4000000059604645,
+            "draw_submissions": 10
+          }
+        ],
+        "heap": {
+          "used": 29808197,
+          "total": 43928921
+        }
+      }
+    ]
+  },
+  "cpu": {
+    "Name": "AMD Ryzen 5 5600H with Radeon Graphics         ",
+    "NumberOfCores": 6,
+    "NumberOfLogicalProcessors": 12
+  },
+  "memory": {
+    "TotalPhysicalMemory": 16477282304
+  },
+  "gpu_inventory": [
+    {
+      "Name": "AMD Radeon(TM) Graphics",
+      "AdapterRAM": 536870912,
+      "DriverVersion": "31.0.21925.1001"
+    },
+    {
+      "Name": "Radeon RX 5500M",
+      "AdapterRAM": 4278190080,
+      "DriverVersion": "32.0.21045.29003"
+    }
+  ],
+  "observed_renderer": {
+    "vendor": "Google Inc. (AMD)",
+    "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001638) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "webglVersion": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "devicePixelRatio": 1,
+    "hardwareConcurrency": 12
+  }
+}

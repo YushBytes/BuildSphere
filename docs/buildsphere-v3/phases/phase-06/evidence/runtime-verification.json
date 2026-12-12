@@ -1,0 +1,373 @@
+{
+  "shots": [
+    "00-local-home",
+    "01-understanding-overview",
+    "30-rendered-imported-observatory",
+    "02-documented-purpose",
+    "03-architecture-component",
+    "12-actual-source-evidence",
+    "04-technology-overview",
+    "05-technology-declaration",
+    "06-important-files",
+    "07-feature-understanding",
+    "09-interactive-pathway",
+    "10-selected-step-evidence",
+    "08-feature-components",
+    "11-highlighted-related-entity",
+    "39-unknown-runtime-step",
+    "23-real-ai-generation",
+    "21-real-qwen-answer",
+    "22-validated-citation",
+    "24-actual-cancellation",
+    "16-learning-overview",
+    "17-source-learning-module",
+    "13-beginner",
+    "14-developer",
+    "15-advanced",
+    "18-comprehension-check",
+    "19-checked-source-feedback",
+    "17b-resumed-learning",
+    "20-project-interview-study",
+    "26-original-version",
+    "27-changed-version",
+    "26b-return-original",
+    "25-model-off-deterministic",
+    "25b-model-off-source",
+    "28-large-project-scene",
+    "29-explicit-excerpt",
+    "28b-full-graph-entity-search",
+    "responsive-1920",
+    "responsive-1440",
+    "responsive-1366",
+    "responsive-1024",
+    "responsive-768",
+    "responsive-390",
+    "35-mobile-evidence",
+    "37-reduced-motion",
+    "36-keyboard-focus",
+    "38-webgl-unavailable",
+    "40a-forged-version-denied",
+    "40-denied-workspace"
+  ],
+  "journeys": {
+    "A-project": "passed",
+    "B-C-feature-pathway": "passed",
+    "D-local-Qwen": "passed",
+    "E-learning": "passed",
+    "F-versions": "passed",
+    "G-model-unavailable": "passed",
+    "I-large-source": "passed",
+    "responsive": "passed",
+    "J-fallback-keyboard": "passed",
+    "H-safe-denial": "passed"
+  },
+  "viewports": [
+    {
+      "width": 1920,
+      "height": 1080,
+      "overflow": false,
+      "performance": {
+        "cls": 0.10362199467788508,
+        "lcp": 496,
+        "longTasks": 2,
+        "scriptTransferBytes": 0
+      },
+      "axe": []
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "overflow": false,
+      "performance": {
+        "cls": 0.11220143999432014,
+        "lcp": 588,
+        "longTasks": 2,
+        "scriptTransferBytes": 0
+      },
+      "axe": []
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "overflow": false,
+      "performance": {
+        "cls": 0.11470399795057858,
+        "lcp": 356,
+        "longTasks": 2,
+        "scriptTransferBytes": 0
+      },
+      "axe": []
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "overflow": false,
+      "performance": {
+        "cls": 0.13542533526197076,
+        "lcp": 360,
+        "longTasks": 2,
+        "scriptTransferBytes": 0
+      },
+      "axe": []
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "overflow": false,
+      "performance": {
+        "cls": 0.1030966155230999,
+        "lcp": 352,
+        "longTasks": 2,
+        "scriptTransferBytes": 0
+      },
+      "axe": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "overflow": false,
+      "performance": {
+        "cls": 0.00671822113332861,
+        "lcp": 320,
+        "longTasks": 2,
+        "scriptTransferBytes": 0
+      },
+      "axe": []
+    }
+  ],
+  "errors": [],
+  "failures": [],
+  "browser": "158.0.4370.61",
+  "rendering": [
+    {
+      "screen": "30-rendered-imported-observatory",
+      "metrics": {
+        "testid": "observatory-canvas",
+        "drawCalls": "12",
+        "triangles": "3010",
+        "pixelRatio": "1",
+        "geometries": "11",
+        "textures": "1"
+      }
+    },
+    {
+      "screen": "03-architecture-component",
+      "metrics": {
+        "testid": "observatory-canvas",
+        "drawCalls": "12",
+        "triangles": "3010",
+        "pixelRatio": "1",
+        "geometries": "11",
+        "textures": "1"
+      }
+    },
+    {
+      "screen": "07-feature-understanding",
+      "metrics": {
+        "testid": "observatory-canvas",
+        "drawCalls": "9",
+        "triangles": "990",
+        "pixelRatio": "1",
+        "geometries": "8",
+        "textures": "1"
+      }
+    },
+    {
+      "screen": "11-highlighted-related-entity",
+      "metrics": {
+        "testid": "observatory-canvas",
+        "drawCalls": "9",
+        "triangles": "990",
+        "pixelRatio": "1",
+        "geometries": "8",
+        "textures": "1"
+      }
+    },
+    {
+      "screen": "25-model-off-deterministic",
+      "metrics": {
+        "testid": "observatory-canvas",
+        "drawCalls": "12",
+        "triangles": "3010",
+        "pixelRatio": "1",
+        "geometries": "11",
+        "textures": "1"
+      }
+    },
+    {
+      "screen": "28-large-project-scene",
+      "metrics": {
+        "testid": "observatory-canvas",
+        "drawCalls": "10",
+        "triangles": "1982",
+        "pixelRatio": "1",
+        "geometries": "9",
+        "textures": "1"
+      }
+    },
+    {
+      "screen": "28b-full-graph-entity-search",
+      "metrics": {
+        "testid": "observatory-canvas",
+        "drawCalls": "8",
+        "triangles": "534",
+        "pixelRatio": "1",
+        "geometries": "7",
+        "textures": "1"
+      }
+    },
+    {
+      "screen": "responsive-1920",
+      "metrics": {
+        "testid": "observatory-canvas",
+        "drawCalls": "12",
+        "triangles": "3010",
+        "pixelRatio": "1",
+        "geometries": "11",
+        "textures": "1"
+      }
+    },
+    {
+      "screen": "responsive-1440",
+      "metrics": {
+        "testid": "observatory-canvas",
+        "drawCalls": "12",
+        "triangles": "3010",
+        "pixelRatio": "1",
+        "geometries": "11",
+        "textures": "1"
+      }
+    },
+    {
+      "screen": "responsive-1366",
+      "metrics": {
+        "testid": "observatory-canvas",
+        "drawCalls": "12",
+        "triangles": "3010",
+        "pixelRatio": "1",
+        "geometries": "11",
+        "textures": "1"
+      }
+    },
+    {
+      "screen": "responsive-1024",
+      "metrics": {
+        "testid": "observatory-canvas",
+        "drawCalls": "12",
+        "triangles": "3010",
+        "pixelRatio": "1",
+        "geometries": "11",
+        "textures": "1"
+      }
+    },
+    {
+      "screen": "responsive-768",
+      "metrics": {
+        "testid": "observatory-canvas",
+        "drawCalls": "12",
+        "triangles": "3010",
+        "pixelRatio": "1",
+        "geometries": "11",
+        "textures": "1"
+      }
+    },
+    {
+      "screen": "responsive-390",
+      "metrics": {
+        "testid": "observatory-canvas",
+        "drawCalls": "12",
+        "triangles": "3010",
+        "pixelRatio": "1",
+        "geometries": "11",
+        "textures": "1"
+      }
+    },
+    {
+      "screen": "37-reduced-motion",
+      "metrics": {
+        "testid": "observatory-canvas",
+        "drawCalls": "12",
+        "triangles": "3010",
+        "pixelRatio": "1",
+        "geometries": "11",
+        "textures": "1"
+      }
+    }
+  ],
+  "inferenceResponsiveness": {
+    "rafIntervalsMs": [
+      11.928000005960257,
+      16.672000000000025,
+      16.5,
+      16.800000000000182,
+      16.59999999999991,
+      16.59999999999991,
+      16.800000000000182,
+      16.59999999999991,
+      16.700000000000273,
+      16.699999999999818,
+      16.59999999999991,
+      16.700000000000273,
+      16.59999999999991,
+      16.699999999999818,
+      16.59999999999991,
+      16.700000000000273,
+      16.699999999999818,
+      16.700000000000273,
+      16.5,
+      16.799999999999727,
+      16.59999999999991,
+      16.800000000000182,
+      16.59999999999991,
+      16.59999999999991,
+      16.700000000000273,
+      16.699999999999818,
+      16.59999999999991,
+      16.700000000000273,
+      16.59999999999991,
+      16.699999999999818
+    ],
+    "focusedControl": "BODY"
+  },
+  "versionIsolation": {
+    "original": "4ea3c471-2042-4613-a416-0e4650a5c8b5",
+    "changed": "85f3b4a2-cf22-4ba1-946f-3dacbdce8e56"
+  },
+  "reducedMotion": true,
+  "invalidCitation": 404,
+  "tenantDenial": 403,
+  "mobile": {
+    "errors": [],
+    "screens": [
+      "31-correct-loading-text",
+      "34-touch-observatory",
+      "35-touch-source-evidence",
+      "34b-touch-pathway"
+    ],
+    "renderer": {
+      "vendor": "Google Inc. (AMD)",
+      "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001638) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "webglVersion": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "devicePixelRatio": 1,
+      "hardwareConcurrency": 12
+    },
+    "status": "passed"
+  },
+  "outage": {
+    "errors": [],
+    "screens": [
+      "21b-current-qwen-answer",
+      "23b-real-generation-failure",
+      "25c-model-off-saved-real-answer",
+      "25d-model-restored"
+    ],
+    "job": "ba6896bc-1c8e-42e6-8f6f-13856b1e6245",
+    "savedOnly": "passed",
+    "status": "passed"
+  },
+  "walkthroughs": [
+    "walkthroughs/desktop-understanding.mp4",
+    "walkthroughs/mobile-touch.mp4",
+    "walkthroughs/real-ai-failure-and-recovery.mp4"
+  ]
+}

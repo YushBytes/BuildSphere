@@ -1,6 +1,13 @@
 # Next-session handoff
 
-## Current handoff — Phase 5 owner review, 12 December 2026
+## Current owner authorization — Phase 6, 12 December 2026
+
+The owner accepted Phase 5 for development progression at `5e78687f42a713564580aaf9d9e681ef02eabd9e` and explicitly authorized Phase 6 project understanding and interactive learning. See [Phase 5 owner acceptance](phases/phase-05/DEVELOPMENT_ACCEPTANCE.md) and [Phase 6 scope](phases/phase-06/ARCHITECTURE_AND_SCOPE.md). Phase 6 implementation and local verification are complete for review; exact published HEAD/seven-job CI is resolved in the final delivery receipt. Product-owner visual and functional approval is outstanding. See [Phase 6 report](phases/phase-06/IMPLEMENTATION_REPORT.md), [acceptance](phases/phase-06/ACCEPTANCE.md) and [actual runtime evidence](phases/phase-06/SCREENSHOT_INDEX.md). Phase 7 remains unauthorized. Preserve all mandatory external-authentication, private-source authorization, erasure and deployment release gates and the local-first decision.
+
+Earlier phase authorization/status entries below are historical and superseded by this record.
+
+
+## Historical handoff — Phase 5 owner review, 12 December 2026
 
 Phase 4 is accepted for development progression. Phase 5 acquisition/source analysis is implemented and locally verified; see the [implementation report](phases/phase-05/IMPLEMENTATION_REPORT.md), [acceptance](phases/phase-05/ACCEPTANCE.md), [test report](phases/phase-05/TEST_REPORT.md) and [actual screenshots/walkthroughs](phases/phase-05/SCREENSHOT_INDEX.md). Verify the final remote branch SHA and seven exact-commit jobs from the post-publication delivery receipt. Product-owner visual/functional approval remains separate. **Do not begin Phase 6 without the owner's approval and separate prompt.**
 

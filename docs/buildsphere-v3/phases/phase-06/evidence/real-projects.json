@@ -1,0 +1,93 @@
+[
+  {
+    "repository": "https://github.com/pallets/flask",
+    "commit_sha": "49943b5a94413a530761350f04e896f76e8d620e",
+    "analyzer": "pi-2.3",
+    "files": 236,
+    "parsed": 105,
+    "nodes": 1334,
+    "edges": 1823,
+    "coverage": {
+      "full": 83,
+      "heuristic": 2,
+      "inventory_only": 1,
+      "structured_partial": 20
+    },
+    "diagnostics": []
+  },
+  {
+    "repository": "https://github.com/expressjs/express",
+    "commit_sha": "43fca52d28a422c8be48fd489cbd4f2d6152bab6",
+    "analyzer": "pi-2.3",
+    "files": 216,
+    "parsed": 150,
+    "nodes": 2569,
+    "edges": 2636,
+    "coverage": {
+      "structured": 142,
+      "structured_partial": 8
+    },
+    "diagnostics": []
+  },
+  {
+    "repository": "https://github.com/vercel/next-learn",
+    "commit_sha": "bb2558441a6673ab76c89914c25018bffa27a2ba",
+    "analyzer": "pi-2.3",
+    "files": 311,
+    "parsed": 131,
+    "nodes": 942,
+    "edges": 1176,
+    "coverage": {
+      "structured": 125,
+      "structured_partial": 6
+    },
+    "diagnostics": [
+      {
+        "error": "syntax_errors: valid declarations outside error subtrees only",
+        "path": "basics/assets-metadata-css-starter/pages/index.js",
+        "support": "structured_partial"
+      },
+      {
+        "error": "syntax_errors: valid declarations outside error subtrees only",
+        "path": "basics/learn-starter/pages/index.js",
+        "support": "structured_partial"
+      },
+      {
+        "error": "syntax_errors: valid declarations outside error subtrees only",
+        "path": "basics/navigate-between-pages-starter/pages/index.js",
+        "support": "structured_partial"
+      },
+      {
+        "error": "syntax_errors: valid declarations outside error subtrees only",
+        "path": "dashboard/final-example/app/lib/data.ts",
+        "support": "structured_partial"
+      },
+      {
+        "error": "syntax_errors: valid declarations outside error subtrees only",
+        "path": "dashboard/final-example/auth.ts",
+        "support": "structured_partial"
+      },
+      {
+        "error": "syntax_errors: valid declarations outside error subtrees only",
+        "path": "dashboard/starter-example/app/lib/data.ts",
+        "support": "structured_partial"
+      }
+    ]
+  },
+  {
+    "repository": "https://github.com/fastapi/full-stack-fastapi-template",
+    "commit_sha": "af086764b3615706f278f79273e86df682338108",
+    "analyzer": "pi-2.3",
+    "files": 174,
+    "parsed": 97,
+    "nodes": 935,
+    "edges": 1180,
+    "coverage": {
+      "full": 41,
+      "inventory_only": 10,
+      "structured": 55,
+      "structured_partial": 1
+    },
+    "diagnostics": []
+  }
+]

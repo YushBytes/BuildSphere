@@ -1,6 +1,13 @@
 # Approved implementation roadmap and permanent phase gate
 
-## Current authorization — Phase 5, 11 December 2026
+## Current owner authorization — Phase 6, 12 December 2026
+
+The owner accepted Phase 5 for development progression at `5e78687f42a713564580aaf9d9e681ef02eabd9e` and explicitly authorized Phase 6 project understanding and interactive learning. See [Phase 5 owner acceptance](phases/phase-05/DEVELOPMENT_ACCEPTANCE.md) and [Phase 6 scope](phases/phase-06/ARCHITECTURE_AND_SCOPE.md). Phase 6 implementation and local verification are complete for review; exact published HEAD/seven-job CI is resolved in the final delivery receipt. Product-owner visual and functional approval is outstanding. See [Phase 6 report](phases/phase-06/IMPLEMENTATION_REPORT.md), [acceptance](phases/phase-06/ACCEPTANCE.md) and [actual runtime evidence](phases/phase-06/SCREENSHOT_INDEX.md). Phase 7 remains unauthorized. Preserve all mandatory external-authentication, private-source authorization, erasure and deployment release gates and the local-first decision.
+
+Earlier phase authorization/status entries below are historical and superseded by this record.
+
+
+## Historical authorization — Phase 5, 11 December 2026
 
 The owner accepted Phase 4 for local development progression and explicitly authorized Phase 5 universal acquisition and source analysis. See [Phase 4 acceptance](phases/phase-04/DEVELOPMENT_ACCEPTANCE.md) and [Phase 5 report](phases/phase-05/IMPLEMENTATION_REPORT.md). Phase 5 is implemented and locally verified; final owner visual approval remains outstanding, and exact publication/CI is verified in the post-publication delivery receipt. Phase 6 is not authorized. Apply the [frontend quality standard](FRONTEND_QUALITY_STANDARD.md) and a phase acceptance checklist.
 
@@ -38,11 +45,11 @@ Phase 3: Landing Page, Login and Registration. **Conditionally accepted for loca
 
 Phase 4: Homepage and Project Management. **Accepted by the product owner for development progression.**
 
-Phase 5: Project Import and Intelligent Analysis. **Implemented and locally verified; owner visual/functional approval outstanding.** Review [acceptance](phases/phase-05/ACCEPTANCE.md), actual evidence and the exact-commit delivery receipt before progression.
+Phase 5: Project Import and Intelligent Analysis. **Accepted by the product owner for development progression.** [Owner acceptance](phases/phase-05/DEVELOPMENT_ACCEPTANCE.md) records the exact baseline and the two defects assigned to Phase 6.
 
 ## Milestone 3 — Project Understanding
 
-Phase 6: Project Overview and AI Project Understanding.
+Phase 6: Project Overview and AI Project Understanding. **Implemented and locally verified for owner review; exact published-commit CI is the final delivery gate.** [Scope reconciliation](phases/phase-06/ARCHITECTURE_AND_SCOPE.md); final owner approval remains external.
 
 Phase 7: Smart Project X-Ray.
 

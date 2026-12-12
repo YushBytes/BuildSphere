@@ -1,6 +1,13 @@
 # Development progress and execution checklist
 
-## Current status — Phase 5 local verification complete, 11 December 2026
+## Current owner authorization — Phase 6, 12 December 2026
+
+The owner accepted Phase 5 for development progression at `5e78687f42a713564580aaf9d9e681ef02eabd9e` and explicitly authorized Phase 6 project understanding and interactive learning. See [Phase 5 owner acceptance](phases/phase-05/DEVELOPMENT_ACCEPTANCE.md) and [Phase 6 scope](phases/phase-06/ARCHITECTURE_AND_SCOPE.md). Phase 6 implementation and local verification are complete for review; exact published HEAD/seven-job CI is resolved in the final delivery receipt. Product-owner visual and functional approval is outstanding. See [Phase 6 report](phases/phase-06/IMPLEMENTATION_REPORT.md), [acceptance](phases/phase-06/ACCEPTANCE.md) and [actual runtime evidence](phases/phase-06/SCREENSHOT_INDEX.md). Phase 7 remains unauthorized. Preserve all mandatory external-authentication, private-source authorization, erasure and deployment release gates and the local-first decision.
+
+Earlier phase authorization/status entries below are historical and superseded by this record.
+
+
+## Historical status — Phase 5 local verification complete, 11 December 2026
 
 The Phase 5 prompt explicitly records product-owner acceptance of Phase 4 for development progression. The published Phase 4 baseline is 2aa365131f3fe4988504383c7c7f6582055bcc50; its seven exact-commit CI jobs passed. See [the acceptance record](phases/phase-04/DEVELOPMENT_ACCEPTANCE.md). Phase 5 extends the existing acquisition, snapshots, workers and shared intelligence; it does not authorize Phase 6. Local implementation, security, source/performance and browser verification are complete. Final exact-commit publication/CI is checked after committing this record; product-owner visual/functional approval remains outstanding.
 
