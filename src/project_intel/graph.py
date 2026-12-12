@@ -17,6 +17,7 @@ import hashlib
 import posixpath
 from collections import deque
 from dataclasses import dataclass, field
+from time import monotonic
 from typing import Any
 
 from sqlalchemy import or_, select
@@ -528,29 +529,56 @@ def traverse(
         return None
     seen = {start: 0}
     edges: dict[str, GraphEdge] = {}
-    frontier = deque([start])
+    frontier = [start]
     truncated = False
+    edge_limit = 10000
+    deadline = monotonic() + 2.0
+    limits_reached: set[str] = set()
     while frontier:
-        current = frontier.popleft()
-        if seen[current] >= depth:
-            continue
-        conditions = []
-        if direction in ("out", "both"):
-            conditions.append(GraphEdge.source_id == current)
-        if direction in ("in", "both"):
-            conditions.append(GraphEdge.target_id == current)
-        stmt = select(GraphEdge).where(GraphEdge.analysis_id == analysis_id, or_(*conditions))
-        if edge_kinds:
-            stmt = stmt.where(GraphEdge.kind.in_(edge_kinds))
-        for e in db.execute(stmt.order_by(GraphEdge.edge_id)).scalars():
-            other = e.target_id if e.source_id == current else e.source_id
-            if other not in seen:
-                if len(seen) >= max_nodes:
-                    truncated = True
+        next_frontier = []
+        level = seen[frontier[0]]
+        if level >= depth:
+            break
+        for offset in range(0, len(frontier), 200):
+            if monotonic() >= deadline:
+                limits_reached.add("time")
+                break
+            batch = set(frontier[offset : offset + 200])
+            conditions = []
+            if direction in ("out", "both"):
+                conditions.append(GraphEdge.source_id.in_(batch))
+            if direction in ("in", "both"):
+                conditions.append(GraphEdge.target_id.in_(batch))
+            stmt = select(GraphEdge).where(GraphEdge.analysis_id == analysis_id, or_(*conditions))
+            if edge_kinds:
+                stmt = stmt.where(GraphEdge.kind.in_(edge_kinds))
+            remaining = edge_limit - len(edges)
+            edge_rows = list(db.scalars(stmt.order_by(GraphEdge.edge_id).limit(remaining + 1)))
+            if len(edge_rows) > remaining:
+                limits_reached.add("edges")
+            for e in edge_rows[:remaining]:
+                if e.edge_id in edges:
                     continue
-                seen[other] = seen[current] + 1
-                frontier.append(other)
-            edges[e.edge_id] = e
+                endpoints = []
+                if direction in ("out", "both") and e.source_id in batch:
+                    endpoints.append(e.target_id)
+                if direction in ("in", "both") and e.target_id in batch:
+                    endpoints.append(e.source_id)
+                for other in endpoints:
+                    if other not in seen:
+                        if len(seen) >= max_nodes:
+                            limits_reached.add("nodes")
+                            continue
+                        seen[other] = level + 1
+                        next_frontier.append(other)
+                if e.source_id in seen and e.target_id in seen:
+                    edges[e.edge_id] = e
+            if "edges" in limits_reached:
+                break
+        if limits_reached & {"time", "edges"}:
+            break
+        frontier = next_frontier
+    truncated = bool(limits_reached)
     rows = db.execute(
         select(GraphNode).where(GraphNode.analysis_id == analysis_id, GraphNode.node_id.in_(list(seen)))
     ).scalars()
@@ -561,10 +589,74 @@ def traverse(
         "depth": depth,
         "direction": direction,
         "truncated": truncated,
+        "limits_reached": sorted(limits_reached),
+        "limits": {"nodes": max_nodes, "edges": edge_limit, "seconds": 2.0, "batch_size": 200},
         "nodes": nodes,
         "edges": [
             edge_view(e)
             for e in sorted(edges.values(), key=lambda e: e.edge_id)
             if e.source_id in kept and e.target_id in kept
         ],
+    }
+
+
+def find_path(
+    db: Session,
+    analysis_id: str,
+    start: str,
+    target: str,
+    *,
+    depth: int,
+    edge_kinds: list[str] | None,
+    direction: str,
+    max_nodes: int,
+) -> dict[str, Any] | None:
+    """Shortest path in the bounded returned graph, never an execution trace."""
+    if db.get(GraphNode, (analysis_id, target)) is None:
+        return None
+    scope = traverse(
+        db, analysis_id, start, depth=depth, edge_kinds=edge_kinds, direction=direction, max_nodes=max_nodes
+    )
+    if scope is None:
+        return None
+    adjacency: dict[str, list[tuple[str, dict[str, Any]]]] = {}
+    for edge in scope["edges"]:
+        if direction in ("out", "both"):
+            adjacency.setdefault(edge["source"], []).append((edge["target"], edge))
+        if direction in ("in", "both"):
+            adjacency.setdefault(edge["target"], []).append((edge["source"], edge))
+    queue = deque([start])
+    parents: dict[str, tuple[str, dict[str, Any]] | None] = {start: None}
+    while queue and target not in parents:
+        current = queue.popleft()
+        for other, edge in adjacency.get(current, []):
+            if other not in parents:
+                parents[other] = (current, edge)
+                queue.append(other)
+    path_ids, path_edges = [], []
+    if target in parents:
+        current = target
+        while True:
+            path_ids.append(current)
+            parent = parents[current]
+            if parent is None:
+                break
+            current, edge = parent
+            path_edges.append(edge)
+        path_ids.reverse()
+        path_edges.reverse()
+    indexed = {node["id"]: node for node in scope["nodes"]}
+    return {
+        "status": "found" if path_ids else "limit_reached" if scope["truncated"] else "no_path_within_depth",
+        "source": start,
+        "target": target,
+        "direction": direction,
+        "depth": depth,
+        "nodes": [indexed[nid] for nid in path_ids],
+        "edges": path_edges,
+        "visited_nodes": len(scope["nodes"]),
+        "truncated": scope["truncated"],
+        "limits_reached": scope["limits_reached"],
+        "limits": scope["limits"],
+        "semantics": "Shortest path in the returned bounded static graph; not an execution trace.",
     }

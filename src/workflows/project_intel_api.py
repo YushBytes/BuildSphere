@@ -443,12 +443,13 @@ def source_excerpt(
 def shared_context(
     snapshot_id: str,
     response: Response,
+    analysis_id: str | None = Query(None, min_length=36, max_length=36),
     project: Project = Depends(get_authorized_project),
     user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ):
     response.headers["Cache-Control"] = "private, no-store"
-    return resolve_context(db, project, user, snapshot_id)
+    return resolve_context(db, project, user, snapshot_id, analysis_id)
 
 
 @router.get("/snapshots/{snapshot_id}/analyses/{analysis_id}/semantic", response_model=SemanticView)
@@ -1046,6 +1047,39 @@ def graph_node(
         "neighbors": [n for n in result["nodes"] if n["id"] != node_id],
         "truncated": result["truncated"],
     }
+
+
+@router.get("/analyses/{analysis_id}/graph/path")
+def graph_path(
+    analysis_id: str,
+    source: str = Query(min_length=1, max_length=40),
+    target: str = Query(min_length=1, max_length=40),
+    depth: int = Query(4, ge=1),
+    direction: Literal["out", "in", "both"] = "out",
+    edge_kinds: str | None = Query(None, max_length=300),
+    max_nodes: int = Query(500, ge=1, le=2000),
+    project: Project = Depends(get_authorized_project),
+    db: Session = Depends(get_db),
+):
+    analysis = _ready_analysis(db, project, analysis_id)
+    limit = get_settings().pi_max_traversal_depth
+    if depth > limit:
+        return _error(422, "depth_limit_exceeded", f"Maximum traversal depth is {limit}.")
+    if edge_kinds and any(kind.strip() not in graph.EDGE_KINDS for kind in edge_kinds.split(",")):
+        return _error(422, "invalid_relationship_kind", "Select supported stored relationship kinds.")
+    result = graph.find_path(
+        db,
+        analysis.id,
+        source,
+        target,
+        depth=depth,
+        edge_kinds=_kinds(edge_kinds, graph.EDGE_KINDS),
+        direction=direction,
+        max_nodes=max_nodes,
+    )
+    if result is None:
+        raise NotFoundError("Path endpoints were not found in this analysis.")
+    return {**result, "analysis_id": analysis.id, "version_id": analysis.snapshot_id}
 
 
 @router.get("/analyses/{analysis_id}/graph/traverse")

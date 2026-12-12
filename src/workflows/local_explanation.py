@@ -4,6 +4,7 @@ from threading import BoundedSemaphore
 from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field
+from sqlalchemy import select
 
 from src.boom.engine.registry import Registry, TaskContext, TaskFailure, TaskOutcome, TaskSpec, WorkflowDefinition
 from src.llm.errors import LLMError
@@ -12,7 +13,8 @@ from src.platform.models import User, UserStatus
 from src.platform.services.authorization import require_project_access
 from src.platform.services.errors import ForbiddenError, NotFoundError
 from src.project_intel.explanation import explain, retrieve
-from src.project_intel.foundation import scoped_analysis
+from src.project_intel.foundation import scoped_analysis, source_evidence
+from src.project_intel.models import GraphEdge, GraphNode
 from src.project_intel.source import SourceUnavailable
 from src.project_intel.understanding import Level, Purpose, build, retrieve_topic, selected_topic
 
@@ -32,6 +34,7 @@ class ExplanationRequest(BaseModel):
     step_id: str | None = Field(default=None, min_length=1, max_length=100)
     regenerate: bool = False
     cached_only: bool = False
+    relationship_id: str | None = Field(default=None, pattern=r"^[a-f0-9]{24}$")
 
 
 class ExplanationInput(ExplanationRequest):
@@ -39,6 +42,32 @@ class ExplanationInput(ExplanationRequest):
 
 
 def selected_evidence(db, project, analysis, request):
+    if request.relationship_id:
+        edge = db.get(GraphEdge, (analysis.id, request.relationship_id))
+        if edge is None or request.symbol_id not in {edge.source_id, edge.target_id}:
+            raise NotFoundError("Relationship not found for this entity in the selected analysis.")
+        proof = edge.evidence or {}
+        records = []
+        if proof.get("path") and isinstance(proof.get("line"), int):
+            file = db.scalar(
+                select(GraphNode).where(
+                    GraphNode.analysis_id == analysis.id,
+                    GraphNode.kind == "file",
+                    GraphNode.path == proof["path"],
+                )
+            )
+            if file:
+                records.append(source_evidence(db, project, analysis, file.node_id, proof["line"]))
+        for node_id in dict.fromkeys([request.symbol_id, edge.source_id, edge.target_id]):
+            try:
+                record = source_evidence(db, project, analysis, node_id)
+            except (NotFoundError, SourceUnavailable):
+                continue
+            if record.id not in {item.id for item in records}:
+                records.append(record)
+        if not records:
+            raise NotFoundError("This stored relationship has no resolvable source evidence.")
+        return records[:3]
     if request.purpose == "source":
         return retrieve(db, project, analysis, request.symbol_id, request.question)
     if not request.topic_id:
@@ -79,6 +108,19 @@ class GenerateExplanation:
                 raise NotFoundError("Project context changed.")
             analysis = scoped_analysis(ctx.db, project, request.version_id, request.analysis_id)
             evidence = selected_evidence(ctx.db, project, analysis, request)
+            graph_context = None
+            if request.relationship_id:
+                edge = ctx.db.get(GraphEdge, (analysis.id, request.relationship_id))
+                if edge is None:
+                    raise NotFoundError("Relationship is no longer available.")
+                graph_context = {
+                    "id": edge.edge_id,
+                    "kind": edge.kind,
+                    "source": edge.source_id,
+                    "target": edge.target_id,
+                    "evidence": edge.evidence,
+                    "semantics": "Stored static relationship; not a runtime observation or guaranteed effect.",
+                }
         except (NotFoundError, ForbiddenError, SourceUnavailable):
             raise TaskFailure("SOURCE_UNAVAILABLE", "The authorized source is no longer available.") from None
         # All model work uses detached values. Release DB reads before blocking on the local service.
@@ -93,6 +135,7 @@ class GenerateExplanation:
                 evidence,
                 purpose=request.purpose,
                 level=request.level,
+                graph_context=graph_context,
             )
         except LLMError as error:
             raise TaskFailure("LOCAL_AI_ERROR", str(error)) from None

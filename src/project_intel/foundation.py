@@ -101,7 +101,9 @@ def scoped_version(db: Session, project: Project, version_id: str) -> Repository
     return row
 
 
-def resolve_context(db: Session, project: Project, user: User, version_id: str) -> ProjectContext:
+def resolve_context(
+    db: Session, project: Project, user: User, version_id: str, analysis_id: str | None = None
+) -> ProjectContext:
     version = scoped_version(db, project, version_id)
     analysis = db.scalar(
         select(ProjectAnalysis)
@@ -113,6 +115,8 @@ def resolve_context(db: Session, project: Project, user: User, version_id: str) 
         .order_by((ProjectAnalysis.status == "ready").desc(), ProjectAnalysis.created_at.desc(), ProjectAnalysis.id)
         .limit(1)
     )
+    if analysis_id:
+        analysis = scoped_analysis(db, project, version_id, analysis_id)
     has_source = db.scalar(
         select(SnapshotFile.id)
         .where(SnapshotFile.snapshot_id == version.id, SnapshotFile.content_status == "stored")
