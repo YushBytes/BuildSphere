@@ -1,11 +1,11 @@
 {
-  "archive_sha256": "c7c1867b75b408ba9a88518b6ac8d1575476c5d36ebf0577b8796e69ad0f6415",
+  "archive_sha256": "47020a29eb047a26d997abe87382aa826d7bbc72a2b8314256e3e9e4d337f2e4",
   "commit_sha": null,
-  "created_at": "2026-12-11T16:30:32.654033",
+  "created_at": "2026-12-12T05:24:24.526080",
   "default_branch": null,
   "file_count": 24,
-  "id": "864431d5-bb01-45d4-ae86-4c19ad59c459",
-  "import_run_id": "12300001-7bf4-4f2e-9df8-6ad35f77b315",
+  "id": "54f84b65-0ac2-49ef-8bec-812ee7685b6f",
+  "import_run_id": "06777ab3-8386-4e96-88c4-db79cdd7e50a",
   "languages": {
     "java": 1,
     "javascript": 2,
@@ -16,7 +16,7 @@
     "sql": 1,
     "toml": 1
   },
-  "manifest_artifact_id": "bfd1c1af-1ff9-4fd7-8c0e-d42fc56d3d7f",
+  "manifest_artifact_id": "0ff9b42c-3dd8-4b57-b94a-794040c80b8c",
   "manifest_sha256": "e32ea24b934d2b2e556b19429e09f14b5afe64d6cb1e110b7e6e8a5eebb3c577",
   "ref": null,
   "repository_url": null,

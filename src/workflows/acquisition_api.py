@@ -25,6 +25,7 @@ from src.project_intel.api_documents import MAX_DOCUMENT_BYTES, parse_document
 from src.project_intel.foundation import scoped_version
 from src.project_intel.github import GitHubError, parse_repository_url, validate_ref
 from src.project_intel.models import ProjectAnalysis, RepositorySnapshot
+from src.project_intel.service import static_payload_limit
 
 from .acquisition import github_client, package_document
 from .project_intel_api import _analysis_view, _artifact_json, _error, _run_view, _snapshot_view, _start, _upload_retry
@@ -58,6 +59,7 @@ def capabilities(project: Project = Depends(get_authorized_project)):
             "snapshot_bytes": settings.pi_max_snapshot_bytes,
             "api_document_bytes": min(MAX_DOCUMENT_BYTES, settings.pi_max_file_bytes),
             "public_metadata_bytes": min(MAX_DOCUMENT_BYTES, settings.pi_max_file_bytes),
+            "static_payload_bytes": static_payload_limit(),
         },
         "private_repository_access": (
             "project-scoped managed repository secret; external credential verification outstanding"

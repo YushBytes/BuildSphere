@@ -3,11 +3,12 @@
 import io
 import json
 import zipfile
+from types import SimpleNamespace
 
 import pytest
 
 from src.boom.engine import TaskCancelled
-from src.project_intel import analyzers, architecture, javascript, module_resolution
+from src.project_intel import analyzers, architecture, javascript, module_resolution, service
 from src.project_intel.api_documents import parse_document
 from src.project_intel.archive import ArchiveError, ArchiveLimits, read_archive
 
@@ -32,6 +33,19 @@ def test_multiline_typescript_has_real_unicode_ranges_and_no_comment_symbols():
     assert symbols["Reader"]["kind"] == "interface"
     assert symbols["View"]["kind"] == "function"
     assert {item["name"] for item in result["exports"]} == {"Reader", "State", "café", "View"}
+
+
+def test_mutable_declarations_are_variables_and_only_const_bindings_are_constants():
+    result = js("bindings.ts", "var first = 1;\nlet second = 2;\nconst\nthird = 3;\nconst run = () => first;\n")
+    assert {symbol["name"]: symbol["kind"] for symbol in result["symbols"]} == {
+        "first": "variable",
+        "second": "variable",
+        "third": "constant",
+        "run": "function",
+    }
+    assert all(
+        " = " not in symbol["signature"] for symbol in result["symbols"] if symbol["kind"] in {"constant", "variable"}
+    )
 
 
 def test_imported_calls_resolve_only_unique_explicit_exports_and_ignore_shadowed_parameters():
@@ -90,6 +104,29 @@ def test_tsconfig_aliases_are_local_and_ambiguous_paths_stay_unresolved():
     assert module_resolution.aliases({"tsconfig.json": "{/* JSONC unsupported */}"}, file["path"]) == {}
     file["module_aliases"] = {"@/*": ["../../*"]}
     assert module_resolution.resolve(imp, file, {"../../util.ts"})[0] is None
+
+
+def test_alias_patterns_and_replacements_have_source_path_budgets():
+    config = {"compilerOptions": {"paths": {"@/*": ["src/*", "x" * 501], "x" * 201: ["src/*"]}}}
+    assert module_resolution.aliases({"tsconfig.json": json.dumps(config)}, "main.ts") == {"@/*": ["src/*"]}
+
+
+def test_derived_static_facts_cannot_amplify_beyond_the_intermediate_budget(tmp_path, monkeypatch):
+    blobs = service.BlobStore(
+        "0f0f0f0f-0000-4000-8000-000000000001", "0f0f0f0f-0000-4000-8000-000000000002", root=tmp_path
+    )
+    source = b"export function source() {}\n"
+    files = service.ingest(
+        [("source.ts", source, len(source))],
+        blobs,
+        service.Limits(max_files=10, max_file_bytes=10000, max_snapshot_bytes=10000),
+    ).files
+    monkeypatch.setattr(
+        service, "get_settings", lambda: SimpleNamespace(pi_max_report_bytes=64, pi_max_file_bytes=10000)
+    )
+    with pytest.raises(service.ImportFailure) as error:
+        service.static_analysis(files, blobs)
+    assert error.value.code == "ANALYSIS_LIMIT_EXCEEDED"
 
 
 SPEC = """openapi: 3.1.0

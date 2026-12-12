@@ -6,7 +6,7 @@
  */
 import type { GraphEdge, GraphNode } from "./api/types";
 
-export const KIND_ORDER = ["repository", "directory", "component", "file", "module", "class", "interface", "enum", "type", "function", "constant", "endpoint", "table", "dependency"];
+export const KIND_ORDER = ["repository", "directory", "component", "file", "module", "class", "interface", "enum", "type", "function", "constant", "variable", "endpoint", "table", "dependency"];
 
 export interface Positioned {
   node: GraphNode;

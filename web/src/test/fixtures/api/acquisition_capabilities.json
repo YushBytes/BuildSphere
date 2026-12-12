@@ -1,5 +1,5 @@
 {
-  "analyzer_version": "pi-2.1",
+  "analyzer_version": "pi-2.2",
   "execution": false,
   "languages": {
     "html": "static markup observations",
@@ -15,6 +15,7 @@
     "files": 5000,
     "public_metadata_bytes": 524288,
     "snapshot_bytes": 52428800,
+    "static_payload_bytes": 5242880,
     "uncompressed_bytes": 104857600
   },
   "model_required": false,

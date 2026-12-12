@@ -38,6 +38,7 @@ NODE_KINDS = (
     "interface",
     "enum",
     "constant",
+    "variable",
     "type",
 )
 EDGE_KINDS = (
@@ -67,6 +68,7 @@ _PRIORITY = {
     "interface": 8,
     "enum": 8,
     "constant": 9,
+    "variable": 9,
     "type": 9,
 }
 

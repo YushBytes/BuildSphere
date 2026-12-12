@@ -49,7 +49,7 @@ function shape(kind: string): Shape {
   if (kind === "endpoint") return "endpoint";
   if (kind === "table") return "data";
   if (kind === "dependency") return "dependency";
-  if (kind === "class" || kind === "function") return "symbol";
+  if (["class", "function", "interface", "enum", "type", "constant", "variable"].includes(kind)) return "symbol";
   return "structure";
 }
 

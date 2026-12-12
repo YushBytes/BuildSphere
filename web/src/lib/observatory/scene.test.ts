@@ -17,6 +17,13 @@ const data = {
 };
 
 describe("semantic observatory", () => {
+  it("represents structured language declarations as symbols while preserving their actual kind", () => {
+    const kinds=["interface","enum","type","constant","variable"];
+    const declarations=kinds.map(kind=>({id:kind,name:kind,kind,path:"source.ts",line:1}));
+    const scene=sceneFromGraph({...data,entities:declarations,relationships:[]},scope)!;
+    expect(scene.nodes.map(node=>({kind:node.kind,shape:node.shape}))).toEqual(kinds.map(kind=>({kind,shape:"symbol"})));
+  });
+
   it("rejects stale scope, duplicate identities, oversize inputs, and dangling relationships", () => {
     expect(sceneFromGraph({ ...data, version_id: "other" }, scope)).toBeNull();
     expect(sceneFromGraph({ ...data, entities: [...entities, entities[0]] }, scope)).toBeNull();

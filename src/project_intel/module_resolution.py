@@ -17,15 +17,23 @@ def aliases(configs: dict[str, str], source: str) -> dict[str, list[str]]:
     try:
         data = json.loads(configs[path])
         options = data.get("compilerOptions", {})
-        base = posixpath.normpath(posixpath.join(posixpath.dirname(path), options.get("baseUrl", ".")))
+        base_url = options.get("baseUrl", ".")
+        if not isinstance(base_url, str) or len(base_url) > 500:
+            return {}
+        base = posixpath.normpath(posixpath.join(posixpath.dirname(path), base_url))
         output = {}
         for pattern, replacements in list(options.get("paths", {}).items())[:32]:
-            if not isinstance(pattern, str) or pattern.count("*") > 1 or not isinstance(replacements, list):
+            if (
+                not isinstance(pattern, str)
+                or len(pattern) > 200
+                or pattern.count("*") > 1
+                or not isinstance(replacements, list)
+            ):
                 continue
             output[pattern] = [
                 posixpath.normpath(posixpath.join(base, value))
                 for value in replacements[:8]
-                if isinstance(value, str) and value.count("*") <= 1
+                if isinstance(value, str) and len(value) <= 500 and value.count("*") <= 1
             ]
         return output
     except (ValueError, AttributeError, TypeError):

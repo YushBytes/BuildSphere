@@ -253,6 +253,11 @@ def import_archive(
 # ── analysis steps (pure functions of stored content) ───────────────────────
 
 
+def static_payload_limit() -> int:
+    """Bound intermediate fact/configuration amplification before accumulating a whole project."""
+    return min(get_settings().pi_max_report_bytes, 32 * 1024 * 1024)
+
+
 def _text(blobs: BlobStore, f: dict[str, Any]) -> str | None:
     if f["content_status"] != "stored" or not f["sha256"]:
         return None
@@ -263,6 +268,8 @@ def static_analysis(
     files: list[dict[str, Any]], blobs: BlobStore, check: Callable[[], None] | None = None
 ) -> list[dict[str, Any]]:
     out = []
+    payload_bytes = 2
+    payload_limit = static_payload_limit()
     configs = {
         file["path"]: _text(blobs, file) or ""
         for file in files
@@ -290,6 +297,12 @@ def static_analysis(
         parsed = analyzers.analyze_file(f["path"], f["language"], text)
         if f["language"] in {"javascript", "typescript"}:
             parsed["module_aliases"] = aliases(configs, f["path"])
+        payload_bytes += len(canonical_bytes(parsed)) + 1
+        if payload_bytes > payload_limit:
+            raise ImportFailure(
+                "ANALYSIS_LIMIT_EXCEEDED",
+                f"Structured source facts exceed the {payload_limit}-byte intermediate analysis limit.",
+            )
         out.append(parsed)
     return out
 

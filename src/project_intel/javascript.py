@@ -139,6 +139,10 @@ def analyze(path: str, language: str, text: str, out: dict[str, Any]) -> dict[st
                     "function"
                     if value and value.type in {"arrow_function", "function_expression", "generator_function"}
                     else "constant"
+                    if node.parent
+                    and node.parent.type == "lexical_declaration"
+                    and node.parent.children[0].type == "const"
+                    else "variable"
                 )
         if not kind or not name:
             continue
@@ -161,7 +165,7 @@ def analyze(path: str, language: str, text: str, out: dict[str, Any]) -> dict[st
         body = implementation.child_by_field_name("body")
         signature = (
             f"declaration {name}"
-            if kind == "constant"
+            if kind in {"constant", "variable"}
             else redact(
                 source_bytes[node.start_byte : (body.start_byte if body else node.end_byte)].decode(errors="replace")
             )[:300]
