@@ -275,7 +275,7 @@ function Breadcrumbs() {
             {i === crumbs.length - 1 ? (
               <span aria-current="page" className="truncate text-fg">{c.label}</span>
             ) : (
-              <Link href={c.href} className="truncate hover:text-fg">{c.label}</Link>
+              <Link href={c.href} className="inline-flex min-h-6 min-w-6 items-center truncate hover:text-fg">{c.label}</Link>
             )}
           </li>
         ))}

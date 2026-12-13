@@ -1,3 +1,4 @@
+import type { CodeContext } from "./code";
 import { request } from "./client";
 import type { TeachingContext } from "./understanding";
 
@@ -52,6 +53,7 @@ export interface Job {
     evidence: Evidence[];
     uncertainty: string;
     model: string | null;
+    teaching?:{concept_definition:string;concept_origin?:string;next_action?:string;study_question?:string|null;next_reading:{text:string;evidence_ids:string[]}}|null;
   } | null;
 }
 
@@ -67,10 +69,10 @@ export const sharedIntelligence = {
     request<Evidence>(`${analysis(p, v, a)}/evidence/${s}${line ? `?${new URLSearchParams({ start_line: String(line) })}` : ""}`, { signal }),
   availability: (p: string, signal: AbortSignal) =>
     request<{ available: boolean; model: string }>(`${root(p)}/local-ai`, { signal }),
-  submit: (p: string, v: string, a: string, s: string, question: string, teaching?: TeachingContext, regenerate = false, cachedOnly = false, relationshipId?: string) =>
+  submit: (p: string, v: string, a: string, s: string, question: string, teaching?: TeachingContext, regenerate = false, cachedOnly = false, relationshipId?: string, codeContext?: CodeContext) =>
     request<Job>(`${root(p)}/explanations`, {
       method: "POST", body: { version_id: v, analysis_id: a, symbol_id: s, question,
-        ...(teaching ? { purpose: teaching.purpose, level: teaching.level, topic_id: teaching.topicId, step_id: teaching.stepId } : {}), relationship_id: relationshipId, regenerate, cached_only: cachedOnly },
+        ...(teaching ? { purpose: teaching.purpose, level: teaching.level, topic_id: teaching.topicId, step_id: teaching.stepId } : {}), relationship_id: relationshipId, regenerate, cached_only: cachedOnly, ...codeContext },
     }),
   job: (p: string, id: string, signal: AbortSignal) =>
     request<Job>(`${root(p)}/explanations/${id}`, { signal }),

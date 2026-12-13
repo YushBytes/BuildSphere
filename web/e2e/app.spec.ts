@@ -87,10 +87,23 @@ function xrayRoutes():Record<string,Route>{
   return routes;
 }
 
+function codeRoutes():Record<string,Route>{
+  const analysis=fx("repo_analyses").items[0],graph=fx("graph");
+  const root=`${v1}/repository/snapshots/${analysis.snapshot_id}/analyses/${analysis.id}/code`;
+  const file=graph.nodes.find((n:{kind:string;path:string})=>n.kind==='file'&&n.path==='README.md');
+  return {
+    [`GET ${root}/directory`]:{prefix:'',items:[{name:'README.md',path:'README.md',kind:'file',files:1}],total:1,offset:0,limit:60},
+    [`GET ${root}/source`]:{path:'README.md',sha256:'a'.repeat(64),language:'markdown',category:'documentation',size_bytes:38,start_line:1,end_line:1,total_lines:1,lines:['# Isolated source-view contract fixture'],clipped_lines:[],complete:true},
+    [`GET ${root}/outline`]:{items:[file],total:1,coverage:'Authored source-view contract fixture; not a production repository.'},
+    [`GET ${root}/search`]:{items:[{path:'README.md',line:1,excerpt:'# Isolated source-view contract fixture'}],total:1,next_cursor:null,scanned_files:1,semantics:'Authored contract response'},
+  };
+}
+
 function base(): Record<string, Route> {
   return {
     ...understandingRoutes(),
     ...xrayRoutes(),
+    ...codeRoutes(),
     "GET platform/organizations": fx("platform_organizations"),
     "GET platform/users/me": fx("platform_me"),
     [`GET platform/organizations/${org()}/workspace`]: {...fx("workspace_portfolio"),items:fx("workspace_portfolio").items.map((entry:Record<string,unknown>)=>({...entry,project:project()}))},
@@ -808,8 +821,8 @@ test("code workspace opens immutable source and symbol locations", async ({ page
     [`GET ${v1}/copilot/turns`]: [],
   });
   await page.goto(`/projects/${P}/code`);
-  const scopedSymbols=page.waitForRequest(request => new URL(request.url()).searchParams.get("path_prefix") === "README.md");
-  await page.getByRole("button", { name: "README.md", exact: true }).click();
+  const scopedSymbols=page.waitForRequest(request => new URL(request.url()).pathname.endsWith("/code/outline") && new URL(request.url()).searchParams.get("path") === "README.md");
+  await page.getByRole("treeitem", { name: "README.md", exact: true }).click();
   await scopedSymbols;
   await expect(page.getByLabel("Source of README.md")).toContainText("Isolated source-view contract fixture");
   const source = page.getByLabel("Source of README.md");
@@ -958,5 +971,33 @@ test("understanding rejects an unavailable explicit source without substituting 
   await expect(page.getByRole("alert").filter({hasText:"another version has not been substituted"})).toBeVisible();
   await expect(page.getByTestId("observatory-canvas")).toHaveCount(0);
   expect(posted.some(call=>call.path.includes("/explanations"))).toBe(false);
+  await expectAccessible(page);
+});
+
+
+test("Code Explorer never substitutes an unavailable explicit analysis",async({page})=>{
+  const posted=await api(page,base());
+  const reads:string[]=[];
+  page.on('request',r=>{if(new URL(r.url()).pathname.endsWith('/code/source'))reads.push(r.url());});
+  await page.goto(`/projects/${P}/code?analysis=00000000-0000-4000-8000-000000000000&file=README.md`);
+  await expect(page.getByRole('heading',{name:'This source analysis is unavailable',exact:true})).toBeVisible();
+  await expect(page.locator('.cm-editor')).toHaveCount(0);
+  expect(reads).toEqual([]);
+  expect(posted.filter(r=>r.path.endsWith('/explanations'))).toEqual([]);
+});
+
+test("Code Explorer focus preserves immutable source and does not trigger inference",async({page})=>{
+  const posted=await api(page,base()),a=fx('repo_analyses').items[0];
+  await page.goto(`/projects/${P}/code?${new URLSearchParams({analysis:a.id,version:a.snapshot_id,file:'README.md'})}`);
+  await expect(page.getByLabel('Source of README.md')).toContainText('Isolated source-view contract fixture');
+  await page.getByRole('button',{name:'Focus reading',exact:true}).click();
+  await expect(page.getByRole('button',{name:'Focus reading',exact:true})).toHaveAttribute('aria-pressed','true');
+  await expect(page.getByRole('tree',{name:'Repository file tree'})).toHaveCount(0);
+  await expect(page.getByRole('complementary',{name:'Contextual source intelligence'})).toHaveCount(0);
+  await expect(page.locator('.cm-editor')).toHaveCount(1);
+  const url=new URL(page.url());
+  expect(url.searchParams.get('analysis')).toBe(a.id);
+  expect(url.searchParams.get('version')).toBe(a.snapshot_id);
+  expect(posted.filter(r=>r.path.endsWith('/explanations'))).toEqual([]);
   await expectAccessible(page);
 });

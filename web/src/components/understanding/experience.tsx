@@ -1,9 +1,10 @@
 "use client";
+import type { CodeContext } from "@/lib/api/code";
 
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { ArrowDownRight, GitBranch, ScanLine } from "lucide-react";
 import Link from "next/link";
-import { useParams, useRouter, useSearchParams } from "next/navigation";
+import { useParams, useRouter, useSearchParams, usePathname } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Observatory } from "@/components/observatory/observatory";
 import { Button } from "@/components/ui/primitives";
@@ -187,20 +188,25 @@ function Inspector({ project, context, analysis, focusId = "", teaching }: {
   );
 }
 
-export function SourceInspector({ project, version, analysis, entity, available, checking, refresh, teaching, relationshipId }: {
+export function SourceInspector({ project, version, analysis, entity, available, checking, refresh, teaching, relationshipId, codeContext, onEvidence, initialQuestion }: {
   project: string; version: string; analysis: string; entity: Entity; available: boolean; checking: boolean; refresh: () => void;
-  teaching?: TeachingContext; relationshipId?: string;
+  teaching?: TeachingContext; relationshipId?: string; codeContext?: CodeContext; onEvidence?: (evidence:Evidence) => void; initialQuestion?:string;
 }) {
-  const [question, setQuestion] = useState(teaching?.prompt ?? "");
-  const [cached, setCached] = useState(false);
+  const pathname=usePathname();
+  const sourceParams=useSearchParams();
+  const sourceMode=["Product","Journey","Architecture"].includes(sourceParams.get("mode")??"")?sourceParams.get("mode"):null;
+  const client = useQueryClient();
+  const selectionSlot=["shared-explanation-selection",project,version,analysis,entity.id,teaching??null,relationshipId??null,codeContext??null];
+  const remembered=client.getQueryData<{id:string;question:string;cached:boolean}>(selectionSlot);
+  const [question, setQuestion] = useState(remembered?.question??teaching?.prompt ?? initialQuestion ?? "");
+  const [cached, setCached] = useState(remembered?.cached??false);
   const [regenerate, setRegenerate] = useState(false);
-  const [jobId, setJobId] = useState("");
+  const [jobId, setJobId] = useState(remembered?.id??"");
   const [citation, setCitation] = useState<Evidence>();
   const sourcePanel = useRef<HTMLDivElement>(null);
-  const client = useQueryClient();
   const source = useQuery({
-    queryKey: ["shared-evidence", project, version, analysis, entity.id, teaching?.lineHint],
-    queryFn: ({ signal }) => api.evidence(project, version, analysis, entity.id, signal, teaching?.lineHint),
+    queryKey: ["shared-evidence", project, version, analysis, entity.id, codeContext?.source_start ?? teaching?.lineHint],
+    queryFn: ({ signal }) => api.evidence(project, version, analysis, entity.id, signal, codeContext?.source_start ?? teaching?.lineHint),
     enabled: Boolean(entity.path),
     retry: false,
   });
@@ -212,12 +218,13 @@ export function SourceInspector({ project, version, analysis, entity, available,
     refetchInterval: query => !query.state.data || active(query.state.data) ? 1400 : false,
   });
   const submit = useMutation({
-    mutationFn: () => api.submit(project, version, analysis, entity.id, question.trim(), teaching, regenerate && available, !available, relationshipId),
+    mutationFn: () => api.submit(project, version, analysis, entity.id, question.trim(), teaching, regenerate && available, !available, relationshipId, codeContext),
     onSuccess: value => {
       setCitation(undefined);
       client.setQueryData(["shared-job", project, version, analysis, value.id], value);
       setJobId(value.id);
       setCached(value.cached === true);
+      client.setQueryData(selectionSlot,{id:value.id,question:question.trim(),cached:value.cached===true});
     },
   });
   const cancel = useMutation({
@@ -230,6 +237,7 @@ export function SourceInspector({ project, version, analysis, entity, available,
     <section className={styles.inspector} aria-labelledby="inspection-title">
       <header><ScanLine size={20} aria-hidden /><h2 id="inspection-title">Evidence inspector</h2></header>
       <p className={styles.path}>{entity.path ?? entity.name}</p>
+      {entity.path&&<Link className="text-sm text-accent underline" href={`/projects/${project}/code?${new URLSearchParams({analysis,version,file:entity.path,node:entity.id,line:String(source.data?.start_line??teaching?.lineHint??1),end:String(source.data?.end_line??teaching?.lineHint??1),origin:pathname.endsWith('/xray')?'xray':pathname.endsWith('/learn')?'learn':'understand',...(teaching?.topicId?{topic:teaching.topicId}:sourceParams.get("topic")?{topic:sourceParams.get("topic")!}:{}),...(sourceMode?{xray_mode:sourceMode}:{}),...(relationshipId?{relationship:relationshipId}:{})})}`}>Open in Code Explorer</Link>}
       {excerpt ? (
         <div className={styles.source} aria-label="Source excerpt" role="region" ref={sourcePanel} tabIndex={0}>
           <p>Source evidence · {excerpt.path} · {excerpt.start_line}–{excerpt.end_line}</p>
@@ -243,13 +251,13 @@ export function SourceInspector({ project, version, analysis, entity, available,
         <Button type="submit" disabled={!source.data || checking || question.trim().length < 4 || Boolean(active(job.data)) || submit.isPending}>
           {available ? "Explain with local AI" : "Find saved explanation"}
         </Button>
-        {teaching && <label className="flex min-h-11 items-center gap-2"><input type="checkbox" disabled={!available} checked={regenerate} onChange={event => setRegenerate(event.target.checked)} />Regenerate instead of reusing a compatible explanation</label>}
+        {(teaching || codeContext) && <label className="flex min-h-11 items-center gap-2"><input type="checkbox" disabled={!available} checked={regenerate} onChange={event => setRegenerate(event.target.checked)} />Regenerate instead of reusing a compatible explanation</label>}
       </form>
       {!available && <p role="status">{checking ? "Checking local AI…" : "Local AI is unavailable. Source inspection is still available."}
         {!checking && <> <button onClick={refresh}>Check again</button></>}</p>}
       {active(job.data) && <div className={styles.job}>
-        <p role="status">{job.data?.status === "pending" ? "Queued" : job.data?.status === "cancelling" ? "Cancelling…" : "Local AI is interpreting source…"}</p>
-        <Button disabled={cancel.isPending || job.data?.status === "cancelling"} onClick={() => cancel.mutate()}>Cancel</Button>
+        <p role="status">{cancel.isPending ? "Requesting cancellation…" : job.data?.status === "pending" ? "Queued" : job.data?.status === "cancelling" ? "Cancellation requested. Waiting for the terminal state…" : "Local AI is interpreting source…"}</p>
+        <Button disabled={cancel.isPending || job.data?.status === "cancelling"} onClick={() => cancel.mutate()}>{cancel.isPending?"Requesting cancellation…":job.data?.status==="cancelling"?"Cancellation requested":"Cancel"}</Button>
       </div>}
       {job.data?.status === "cancelled" && <p role="status">Explanation cancelled.</p>}
       {(submit.isError || cancel.isError || job.isError || job.data?.status === "failed") && <p role="alert">
@@ -257,19 +265,21 @@ export function SourceInspector({ project, version, analysis, entity, available,
       </p>}
       {result && <div className={styles.answer}>
         {cached && <p role="status">Reused a compatible, previously generated explanation for this source and context.</p>}
-        <h3>{result.model === null ? (result.claims.length ? "Source-confirmed answer" : "Source answer unavailable") : "AI interpretation"}</h3>
+        <h3>{codeContext?.code_kind === "walkthrough" ? "Source reading steps" : result.model === null ? (result.claims.length ? "Source-confirmed answer" : "Source answer unavailable") : "AI interpretation"}</h3>
         {result.claims.map(claim => <div key={claim.id}>
           <p>{claim.text}</p>
           {claim.evidence_ids.map(id => {
             const evidence = result.evidence.find(item => item.id === id);
             return evidence && <button key={id} aria-pressed={citation?.id === id} onClick={() => {
               setCitation(evidence);
+              onEvidence?.(evidence);
               sourcePanel.current?.focus();
             }}>
               {evidence.path}:{evidence.start_line}–{evidence.end_line}
             </button>;
           })}
         </div>)}
+        {result.teaching&&<section aria-label="Source study guidance">{result.teaching.study_question&&<><h4>Interview study question</h4><p>{result.teaching.study_question}</p></>}<h4>General concept · reference</h4><p>{result.teaching.concept_definition}</p><h4>Read next · {result.teaching.next_action??"inspect"}</h4><p>{result.teaching.next_reading.text}</p>{result.teaching.next_reading.evidence_ids.map(id=>{const evidence=result.evidence.find(item=>item.id===id);return evidence&&<button key={id} onClick={()=>{setCitation(evidence);onEvidence?.(evidence);}}>{evidence.path}:{evidence.start_line}–{evidence.end_line}</button>;})}</section>}
         <p>{result.uncertainty}</p>
       </div>}
     </section>
