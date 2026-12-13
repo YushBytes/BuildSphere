@@ -294,9 +294,9 @@ async def transcribe(request: Request, project: Project = Depends(get_authorized
         raise HTTPException(415, "Send the bounded PCM WAV recording produced by the guide.")
     data = bytearray()
     async for chunk in request.stream():
-        data.extend(chunk)
-        if len(data) > MAX_AUDIO_BYTES:
+        if len(chunk) > MAX_AUDIO_BYTES - len(data):
             raise HTTPException(413, "The recording exceeds its audio budget.")
+        data.extend(chunk)
     try:
         result = await run_in_threadpool(speech_runtime().transcribe, bytes(data))
     except InvalidAudio as error:
@@ -318,6 +318,78 @@ def checked_job(db: Session, project: Project, user: User, run_id: str):
     return run, view
 
 
+def _cue_for(db, project, run, view, proof, segment_id):
+    page = run.input.get("guide_page", "code")
+    mode = run.input.get("guide_xray_mode", "architecture")
+    if mode not in {"product", "journey", "architecture"}:
+        raise HTTPException(409, "Invalid stored guide mode.")
+    event_type = "focus_entity" if page == "xray" else "open_source"
+    params = {
+        "analysis": view.analysis_id,
+        "version": view.version_id,
+        "node": proof.symbol_id,
+        "guide_cue": segment_id,
+    }
+    if page == "xray":
+        params["mode"] = mode.title()
+        relationship = run.input.get("relationship_id")
+        if relationship:
+            edge = db.get(GraphEdge, (view.analysis_id, relationship))
+            if edge is None:
+                raise HTTPException(409, "The selected relationship is unavailable.")
+            params["relationship"] = relationship
+            params["node"] = edge.source_id
+            event_type = "highlight_relationship"
+    else:
+        params.update(file=proof.path, line=str(proof.start_line), end=str(proof.end_line))
+        if page in {"understand", "learn"}:
+            params["origin"] = page
+    destination = "xray" if page == "xray" else "code"
+    topic_id = run.input.get("topic_id")
+    if page in {"understand", "learn"} and topic_id:
+        analysis = db.get(ProjectAnalysis, view.analysis_id)
+        if analysis is None:
+            raise HTTPException(409, "The selected source analysis is unavailable.")
+        topic = selected_topic(build(db, project, analysis), topic_id)
+        step_id = run.input.get("step_id")
+        matching = [
+            item
+            for item in topic.steps
+            if any(
+                ref.symbol_id == proof.symbol_id
+                and ref.path == proof.path
+                and (ref.line is None or proof.start_line <= ref.line <= proof.end_line)
+                for ref in item.evidence
+            )
+        ]
+        step = next((item for item in matching if item.id == step_id), matching[0] if matching else None)
+        references = step.evidence if step else topic.evidence
+        if any(ref.symbol_id == proof.symbol_id and ref.path == proof.path for ref in references):
+            destination = page
+            params["topic"] = topic.id
+            event_type = "select_topic"
+            if step:
+                params["step"] = step.id
+                event_type = "walkthrough_step"
+    target = f"/projects/{project.id}/{destination}?{urlencode(params)}"
+    identity = hashlib.sha256(json.dumps([run.id, segment_id, proof.id, target]).encode()).hexdigest()[:24]
+    cue = {
+        "id": identity,
+        "type": event_type,
+        "url": target,
+        "project_id": project.id,
+        "version_id": view.version_id,
+        "analysis_id": view.analysis_id,
+        "path": proof.path,
+        "node_id": params["node"],
+        "start_line": proof.start_line,
+        "end_line": proof.end_line,
+        **({"topic_id": params["topic"]} if "topic" in params else {}),
+        **({"step_id": params["step"]} if "step" in params else {}),
+    }
+    return cue
+
+
 def segments_for(db: Session, project: Project, user: User, run_id: str):
     run, view = checked_job(db, project, user, run_id)
     result = view.result
@@ -327,64 +399,7 @@ def segments_for(db: Session, project: Project, user: User, run_id: str):
         if not claim.evidence_ids or not set(claim.evidence_ids) <= proofs.keys():
             raise HTTPException(409, "The spoken segment has no verifiable source.")
         proof = proofs[claim.evidence_ids[0]]
-        page = run.input.get("guide_page", "code")
-        mode = run.input.get("guide_xray_mode", "architecture")
-        if mode not in {"product", "journey", "architecture"}:
-            raise HTTPException(409, "Invalid stored guide mode.")
-        event_type = "focus_entity" if page == "xray" else "open_source"
-        params = {
-            "analysis": view.analysis_id,
-            "version": view.version_id,
-            "node": proof.symbol_id,
-            "guide_cue": claim.id,
-        }
-        if page == "xray":
-            params["mode"] = mode.title()
-            relationship = run.input.get("relationship_id")
-            if relationship:
-                edge = db.get(GraphEdge, (view.analysis_id, relationship))
-                if edge is None:
-                    raise HTTPException(409, "The selected relationship is unavailable.")
-                params["relationship"] = relationship
-                params["node"] = edge.source_id
-                event_type = "highlight_relationship"
-        else:
-            params.update(file=proof.path, line=str(proof.start_line), end=str(proof.end_line))
-            if page in {"understand", "learn"}:
-                params["origin"] = page
-        destination = "xray" if page == "xray" else "code"
-        topic_id = run.input.get("topic_id")
-        if page in {"understand", "learn"} and topic_id:
-            analysis = db.get(ProjectAnalysis, view.analysis_id)
-            if analysis is None:
-                raise HTTPException(409, "The selected source analysis is unavailable.")
-            topic = selected_topic(build(db, project, analysis), topic_id)
-            step_id = run.input.get("step_id")
-            step = next((item for item in topic.steps if item.id == step_id), None)
-            references = step.evidence if step else topic.evidence
-            if any(ref.symbol_id == proof.symbol_id and ref.path == proof.path for ref in references):
-                destination = page
-                params["topic"] = topic.id
-                event_type = "select_topic"
-                if step:
-                    params["step"] = step.id
-                    event_type = "walkthrough_step"
-        target = f"/projects/{project.id}/{destination}?{urlencode(params)}"
-        identity = hashlib.sha256(json.dumps([run.id, claim.id, proof.id, target]).encode()).hexdigest()[:24]
-        cue = {
-            "id": identity,
-            "type": event_type,
-            "url": target,
-            "project_id": project.id,
-            "version_id": view.version_id,
-            "analysis_id": view.analysis_id,
-            "path": proof.path,
-            "node_id": params["node"],
-            "start_line": proof.start_line,
-            "end_line": proof.end_line,
-            **({"topic_id": params["topic"]} if "topic" in params else {}),
-            **({"step_id": params["step"]} if "step" in params else {}),
-        }
+        cue = _cue_for(db, project, run, view, proof, claim.id)
         segments.append(
             {"id": claim.id, "kind": "claim", "text": claim.text, "evidence_ids": claim.evidence_ids, "cue": cue}
         )
@@ -421,7 +436,9 @@ def segments_for(db: Session, project: Project, user: User, run_id: str):
                 "kind": "reading_action",
                 "text": reading.text,
                 "evidence_ids": reading.evidence_ids,
-                "cue": None,
+                "cue": _cue_for(db, project, run, view, proofs[reading.evidence_ids[0]], "next")
+                if reading.evidence_ids
+                else None,
             }
         )
     return {

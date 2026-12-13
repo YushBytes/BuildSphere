@@ -17,7 +17,7 @@ from src.platform.services.authorization import require_project_access
 from src.platform.services.errors import ForbiddenError, NotFoundError
 from src.project_intel import graph
 from src.project_intel.explanation import explain, retrieve
-from src.project_intel.foundation import scoped_analysis, source_evidence
+from src.project_intel.foundation import SourceEvidence, scoped_analysis, source_evidence
 from src.project_intel.models import Finding, GraphEdge, GraphNode
 from src.project_intel.source import SourceUnavailable, read_source
 from src.project_intel.understanding import Level, Purpose, build, retrieve_topic, selected_topic
@@ -312,7 +312,16 @@ def _selected_evidence(db, project, analysis, request):
         if edge is None or request.symbol_id not in {edge.source_id, edge.target_id}:
             raise NotFoundError("Relationship not found for this entity in the selected analysis.")
         proof = edge.evidence or {}
-        records = []
+        records: list[SourceEvidence] = []
+        # The selected callable's declaration/body must precede a call-site
+        # window, which may begin mid-function and look like the next callable.
+        for node_id in dict.fromkeys([request.symbol_id, edge.source_id, edge.target_id]):
+            try:
+                record = source_evidence(db, project, analysis, node_id)
+            except (NotFoundError, SourceUnavailable):
+                continue
+            if record.id not in {item.id for item in records}:
+                records.append(record)
         if proof.get("path") and isinstance(proof.get("line"), int):
             file = db.scalar(
                 select(GraphNode).where(
@@ -323,13 +332,6 @@ def _selected_evidence(db, project, analysis, request):
             )
             if file:
                 records.append(source_evidence(db, project, analysis, file.node_id, proof["line"]))
-        for node_id in dict.fromkeys([request.symbol_id, edge.source_id, edge.target_id]):
-            try:
-                record = source_evidence(db, project, analysis, node_id)
-            except (NotFoundError, SourceUnavailable):
-                continue
-            if record.id not in {item.id for item in records}:
-                records.append(record)
         if not records:
             raise NotFoundError("This stored relationship has no resolvable source evidence.")
         return records[:3]
@@ -412,11 +414,27 @@ class GenerateExplanation:
                 edge = ctx.db.get(GraphEdge, (analysis.id, request.relationship_id))
                 if edge is None:
                     raise NotFoundError("Relationship is no longer available.")
+                endpoints = {
+                    node.node_id: node
+                    for node in ctx.db.scalars(
+                        select(GraphNode).where(
+                            GraphNode.analysis_id == analysis.id,
+                            GraphNode.node_id.in_([edge.source_id, edge.target_id]),
+                        )
+                    )
+                }
+                readable = {record.symbol_id for record in evidence}
                 graph_context = {
                     "id": edge.edge_id,
                     "kind": edge.kind,
                     "source": edge.source_id,
                     "target": edge.target_id,
+                    "source_name": endpoints[edge.source_id].name
+                    if edge.source_id in endpoints and edge.source_id in readable
+                    else None,
+                    "target_name": endpoints[edge.target_id].name
+                    if edge.target_id in endpoints and edge.target_id in readable
+                    else None,
                     "evidence": edge.evidence,
                     "semantics": "Stored static relationship; not a runtime observation or guaranteed effect.",
                 }

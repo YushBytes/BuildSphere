@@ -15,7 +15,7 @@ from src.llm.errors import LLMResponseError
 from src.llm.ollama_provider import DEFAULT_DIGEST, DEFAULT_MODEL, OllamaClient
 from src.llm.speech import InvalidAudio, SpeechRuntime, SpokenAudio, read_pcm
 from src.platform.database import get_session_factory
-from src.project_intel.explanation import explain
+from src.project_intel.explanation import _validate_call_direction, explain
 from src.project_intel.models import GraphNode, SnapshotFile
 from tests.workflow_support import run_until_settled
 
@@ -41,6 +41,15 @@ def test_pcm_rejects_codecs_channels_oversize_and_incomplete_input():
     runtime = SpeechRuntime(None)
     assert runtime.capabilities()["stt"]["available"] is False
     assert runtime.capabilities()["raw_audio_retained"] is False
+
+
+def test_cited_neighbor_cannot_replace_selected_calls_edge_caller():
+    context = {"kind": "CALLS", "source_name": "create_order", "target_name": "persist_order"}
+    _validate_call_direction("create_order calls persist_order(order).", context)
+    _validate_call_direction("persist_order is called by create_order.", context)
+    for text in ["persist_order is called by read_orders in study.py.", "persist_order calls create_order."]:
+        with pytest.raises(LLMResponseError, match="direction or endpoints"):
+            _validate_call_direction(text, context)
 
 
 class GuideModel(LLMClient):

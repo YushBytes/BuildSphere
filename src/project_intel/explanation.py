@@ -22,7 +22,7 @@ from .foundation import SourceEvidence, source_evidence
 from .models import GraphEdge, GraphNode, ProjectAnalysis
 from .source import SourceUnavailable, excerpt
 
-PROMPT_VERSION = 17
+PROMPT_VERSION = 18
 INDEX_VERSION = 1
 # Positive grammar for a few operational assertions the static workflow cannot establish.
 # This guard complements the provenance boundary and is not a general semantic classifier.
@@ -260,6 +260,43 @@ def retrieve(
     return evidence
 
 
+def _validate_call_direction(text: str, context: dict | None) -> None:
+    """Reject explicit named CALLS pairs that contradict the selected stored edge.
+
+    This is a narrow directional check, not a general semantic classifier.
+    """
+    if not context or context.get("kind") != "CALLS":
+        return
+    source, target = context.get("source_name"), context.get("target_name")
+    if not isinstance(source, str) or not isinstance(target, str):
+        return
+    identifier = r"[A-Za-z_][A-Za-z_0-9]*(?:\.[A-Za-z_][A-Za-z_0-9]*)*"
+    plain = text.replace("`", "")
+    pairs = [
+        (match[0], match[1])
+        for match in re.findall(
+            rf"({identifier})(?:\(\))?\s+(?:directly\s+)?calls?\s+({identifier})",
+            plain,
+        )
+    ]
+    pairs.extend(
+        (match[1], match[0])
+        for match in re.findall(
+            rf"({identifier})(?:\(\))?\s+(?:(?:is|was|gets)\s+)?(?:directly\s+)?(?:called|invoked)\s+by\s+({identifier})",
+            plain,
+        )
+    )
+    generic = {"function", "method", "code", "source", "it", "this", "that", "the", "a", "caller"}
+    for caller, callee in pairs:
+        if caller.lower() in generic or callee.lower() in generic:
+            continue
+        if (caller.rsplit(".", 1)[-1], callee.rsplit(".", 1)[-1]) != (
+            source.rsplit(".", 1)[-1],
+            target.rsplit(".", 1)[-1],
+        ):
+            raise LLMResponseError("The description changed the selected CALLS relationship direction or endpoints.")
+
+
 def _validate_code_paths(text: str, records: list[SourceEvidence]) -> None:
     paths = re.findall(
         r"[\w./-]+\.(?:py|tsx?|jsx?|java|go|rs|json|sql|ya?ml|md|html|css|toml|ini|cfg|sh|cpp|c|h|cs|php|rb|kt)\b(?!\s*\()",
@@ -445,6 +482,11 @@ def explain(
             " Explain the supplied directed static relationship using its actual source evidence. "
             "Distinguish stored relationship methods from runtime behavior. Do not invent unresolved targets."
         )
+        if graph_context.get("kind") == "CALLS":
+            instruction += (
+                " The selected edge's source_name is the caller and target_name is the callee. "
+                "Explain only that recorded direct pair; do not substitute a nearby function from a call-site window."
+            )
     prompt_data = {"question": question, "evidence": snippets, "relationship": graph_context}
     if voice:
         prompt_data["source_identifiers"] = voice_anchors[:16]
@@ -504,6 +546,7 @@ def explain(
             raise LLMResponseError("The model produced an unsafe or unsupported study question.")
 
     for index, item in enumerate(draft_claims, start=1):
+        _validate_call_direction(item.text, graph_context)
         if not set(item.citations) <= supplied.keys():
             raise LLMResponseError("The local model cited evidence outside the retrieved source.")
         if _OBSERVATION_ASSERTION.search(item.text):
