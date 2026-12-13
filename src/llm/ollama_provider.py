@@ -118,7 +118,11 @@ class OllamaClient(LLMClient):
             "stream": False,
             "think": False,
             "keep_alive": "30s",
-            "options": {"num_ctx": 4096, "num_predict": min(request.max_output_tokens or 256, 256), "temperature": 0},
+            "options": {
+                "num_ctx": 4096,
+                "num_predict": max(1, min(request.max_output_tokens or 256, 640)),
+                "temperature": 0,
+            },
         }
         if request.json_schema is not None:
             payload["format"] = request.json_schema

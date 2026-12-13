@@ -525,9 +525,11 @@ def _explanation_view(run: WorkflowRun, *, cached: bool = False) -> ExplanationJ
             invalid = not parsed.evidence or any(
                 (record.project_id, record.version_id, record.analysis_id) != scope for record in parsed.evidence
             )
+            invalid = invalid or bool(run.input.get("code_kind") and parsed.teaching is None)
             citations = {record.id for record in parsed.evidence}
             invalid = invalid or any(
-                not claim.evidence_ids or not set(claim.evidence_ids) <= citations for claim in parsed.claims
+                not claim.evidence_ids or not set(claim.evidence_ids) <= citations
+                for claim in [*parsed.claims, *([parsed.teaching.next_reading] if parsed.teaching else [])]
             )
         except ValidationError:
             invalid = True
@@ -596,7 +598,9 @@ def submit_explanation(
             "This version has static source only. Ask what the source declares or does.",
         )
     with _EXPLANATION_ADMISSION:
-        if not payload.regenerate and (payload.purpose != "source" or payload.cached_only):
+        if not payload.regenerate and (
+            payload.purpose != "source" or payload.code_kind is not None or payload.cached_only
+        ):
             completed = db.scalars(
                 select(WorkflowRun)
                 .where(
@@ -626,7 +630,10 @@ def submit_explanation(
                         or view.result.index_version != INDEX_VERSION
                         or any(
                             not claim.evidence_ids or not set(claim.evidence_ids) <= cited
-                            for claim in view.result.claims
+                            for claim in [
+                                *view.result.claims,
+                                *([view.result.teaching.next_reading] if view.result.teaching else []),
+                            ]
                         )
                     ):
                         continue

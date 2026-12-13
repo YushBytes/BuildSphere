@@ -172,7 +172,7 @@ def test_relationship_explanation_rejects_foreign_context_and_prefers_source_sit
         edge = next(
             item
             for item in db.query(GraphEdge).filter(GraphEdge.analysis_id == analysis.id).all()
-            if item.evidence.get("path") and item.evidence.get("line")
+            if item.evidence.get("path") == "app/main.py" and item.evidence.get("line")
         )
         request = ExplanationRequest(
             version_id=analysis.snapshot_id,

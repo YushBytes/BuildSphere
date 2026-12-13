@@ -21,7 +21,7 @@ from .foundation import SourceEvidence, source_evidence
 from .models import GraphEdge, GraphNode, ProjectAnalysis
 from .source import SourceUnavailable, excerpt
 
-PROMPT_VERSION = 5
+PROMPT_VERSION = 8
 INDEX_VERSION = 1
 # Positive grammar for a few operational assertions the static workflow cannot establish.
 # This guard complements the provenance boundary and is not a general semantic classifier.
@@ -66,12 +66,23 @@ class Draft(BaseModel):
     uncertainty: str = Field(max_length=300)
 
 
+class CodeDraft(Draft):
+    claims: list[DraftClaim] = Field(min_length=2, max_length=4)
+    concept_definition: str = Field(min_length=12, max_length=240)
+    next_reading: DraftClaim
+
+
 class Claim(BaseModel):
     id: str
     category: Literal["ai_inferred", "source_confirmed"] = "ai_inferred"
     text: str
     evidence_ids: list[str]
     support_check: str = "scope_validated"
+
+
+class CodeTeaching(BaseModel):
+    concept_definition: str
+    next_reading: Claim
 
 
 class Explanation(BaseModel):
@@ -84,6 +95,7 @@ class Explanation(BaseModel):
     index_version: int = INDEX_VERSION
     generation_ms: int | None
     generation_metrics: dict[str, int | None] = Field(default_factory=dict)
+    teaching: CodeTeaching | None = None
 
 
 def requires_observation(question: str) -> bool:
@@ -209,6 +221,7 @@ def explain(
     purpose: str = "source",
     level: str = "developer",
     graph_context: dict | None = None,
+    code_kind: str | None = None,
 ) -> Explanation:
     if not evidence:
         raise LLMResponseError("No verified source evidence is available.")
@@ -227,7 +240,7 @@ def explain(
         ""
         if requires_observation(question)
         else direct_answer(question, selected_facts)
-        if purpose == "source" and graph_context is None
+        if purpose == "source" and graph_context is None and code_kind is None
         else None
     )
     if direct is not None:
@@ -270,14 +283,34 @@ def explain(
             snippets.append(snippet)
     if not supplied or supplied.get("1") is not evidence[0]:
         raise LLMResponseError("The selected source is too large for the local explanation budget.")
-    schema = Draft.model_json_schema()
+    schema = (CodeDraft if code_kind else Draft).model_json_schema()
     schema["$defs"]["DraftClaim"]["properties"]["citations"]["items"]["enum"] = list(supplied)
+    if code_kind:
+        schema["$defs"]["DraftClaim"]["properties"]["text"]["description"] = (
+            "Name at least one exact visible source identifier or path. Put general limitations in uncertainty."
+        )
     depth = {
         "beginner": "Explain the responsibility simply; define one essential term and suggest source to inspect.",
         "developer": "Explain interfaces and actual symbols; distinguish declarations from resolved relationships.",
         "advanced": "Discuss source constraints and a tradeoff; identify a missing runtime fact. Never invent motives.",
     }
     instruction = SYSTEM
+    if code_kind:
+        instruction += (
+            f" Explain this {code_kind} source context. {depth.get(level, depth['developer'])} "
+            "Return concept_definition as one concise general definition of an essential programming term, "
+            "kept separate from project facts. Return next_reading as a concrete reading action naming a visible "
+            "source identifier and citing its source location. Never omit these fields. "
+            "Describe dictionary entries as actual keys and values; do not invent boolean flags. "
+            "Every claim must name an exact visible source identifier or path, not just 'this function'. "
+            "Put generic limitations in uncertainty instead of an unsupported factual claim. "
+            "Give 2 to 4 concise source-cited claims covering purpose and important visible logic, "
+            "inputs/outputs or explicit error behavior where present, and a useful next source-reading action. "
+            "Do not invent caller behavior, developer motives or absent implementation. "
+            "For a walkthrough explain static educational order, never observed execution. "
+            "For interview study give a source-specific question and supported answer, never personal ownership. "
+            "If source is insufficient, say precisely what is missing."
+        )
     if purpose != "source":
         instruction += (
             f" This is a {purpose} learning explanation. {depth.get(level, depth['developer'])} "
@@ -298,21 +331,26 @@ def explain(
             system_instruction=instruction,
             prompt=prompt_text,
             json_schema=schema,
-            max_output_tokens=256,
+            max_output_tokens=640 if code_kind else 256,
         )
     )
     try:
-        draft = Draft.model_validate_json(answer.text)
+        draft = (CodeDraft if code_kind else Draft).model_validate_json(answer.text)
     except ValidationError:
         raise LLMResponseError("The local model's explanation did not match the required schema.") from None
     claims: list[Claim] = []
-    for index, item in enumerate(draft.claims, start=1):
+    draft_claims = [*draft.claims, *([draft.next_reading] if isinstance(draft, CodeDraft) else [])]
+    if isinstance(draft, CodeDraft) and (
+        instruction_like(draft.concept_definition) or _OBSERVATION_ASSERTION.search(draft.concept_definition)
+    ):
+        raise LLMResponseError("The model inserted an unsafe assertion into the concept definition.")
+    for index, item in enumerate(draft_claims, start=1):
         if not set(item.citations) <= supplied.keys():
             raise LLMResponseError("The local model cited evidence outside the retrieved source.")
         if _OBSERVATION_ASSERTION.search(item.text):
             raise LLMResponseError("The model asserted an observation this static analysis cannot verify.")
         support_check = "scope_validated"
-        if purpose != "source":
+        if purpose != "source" or code_kind:
             if _UNTRUSTED_INSTRUCTION.search(item.text):
                 raise LLMResponseError(
                     "The interpretation repeated an untrusted instruction instead of explaining source."
@@ -351,7 +389,11 @@ def explain(
                 support_check=support_check,
             )
         )
+    teaching = None
+    if isinstance(draft, CodeDraft):
+        teaching = CodeTeaching(concept_definition=redact(draft.concept_definition), next_reading=claims.pop())
     return Explanation(
+        teaching=teaching,
         claims=claims,
         uncertainty=redact(draft.uncertainty)
         or (

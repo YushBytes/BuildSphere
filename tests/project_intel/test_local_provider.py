@@ -44,3 +44,24 @@ def test_local_provider_closes_inflight_request_on_cancellation():
     with pytest.raises(Cancelled):
         OllamaClient(check=check, transport=httpx.MockTransport(transport)).complete(LLMRequest("Explain this."))
     assert closed
+
+
+def test_explicit_structured_teaching_budget_is_bounded_without_changing_default():
+    import json
+
+    observed = []
+
+    def transport(request):
+        if request.url.path == "/api/tags":
+            return httpx.Response(
+                200, json={"models": [{"name": DEFAULT_MODEL, "digest": DEFAULT_DIGEST, "size": 100}]}
+            )
+        payload = json.loads(request.content)
+        observed.append(payload["options"]["num_predict"])
+        assert payload["think"] is False and payload["options"]["num_ctx"] == 4096
+        return httpx.Response(200, json={"done": True, "done_reason": "stop", "model": DEFAULT_MODEL, "response": "{}"})
+
+    client = OllamaClient(transport=httpx.MockTransport(transport))
+    for budget in [None, 640, 100000, -1]:
+        client.complete(LLMRequest("Explain selected code.", max_output_tokens=budget))
+    assert observed == [256, 640, 640, 1]

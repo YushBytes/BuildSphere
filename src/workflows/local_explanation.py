@@ -1,9 +1,11 @@
 """Durable version-bound explanations executed by the existing Boom worker."""
 
+import hashlib
+import json
 from threading import BoundedSemaphore
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 from sqlalchemy import select
 
 from src.boom.engine.registry import Registry, TaskContext, TaskFailure, TaskOutcome, TaskSpec, WorkflowDefinition
@@ -15,7 +17,7 @@ from src.platform.services.errors import ForbiddenError, NotFoundError
 from src.project_intel.explanation import explain, retrieve
 from src.project_intel.foundation import scoped_analysis, source_evidence
 from src.project_intel.models import GraphEdge, GraphNode
-from src.project_intel.source import SourceUnavailable
+from src.project_intel.source import SourceUnavailable, read_source
 from src.project_intel.understanding import Level, Purpose, build, retrieve_topic, selected_topic
 
 WORKFLOW = "local_source_explanation"
@@ -35,6 +37,26 @@ class ExplanationRequest(BaseModel):
     regenerate: bool = False
     cached_only: bool = False
     relationship_id: str | None = Field(default=None, pattern=r"^[a-f0-9]{24}$")
+    code_kind: Literal["file", "function", "class", "selection", "walkthrough", "interview"] | None = None
+    source_start: int | None = Field(default=None, ge=1, le=1000000)
+    source_end: int | None = Field(default=None, ge=1, le=1000000)
+
+    @model_validator(mode="after")
+    def coherent_range(self):
+        if (self.source_start is None) != (self.source_end is None):
+            raise ValueError("Provide both source range endpoints.")
+        if self.source_start is not None and self.source_end is not None:
+            if (
+                self.code_kind is None
+                or self.source_end < self.source_start
+                or self.source_end - self.source_start >= 80
+            ):
+                raise ValueError("Select an ordered source range of at most 80 lines.")
+        if self.code_kind == "selection" and self.source_start is None:
+            raise ValueError("Select a source range before explaining a selection.")
+        if self.code_kind is not None and (self.purpose != "source" or self.relationship_id):
+            raise ValueError("Code explanations use one explicit source context.")
+        return self
 
 
 class ExplanationInput(ExplanationRequest):
@@ -42,6 +64,44 @@ class ExplanationInput(ExplanationRequest):
 
 
 def selected_evidence(db, project, analysis, request):
+    if request.code_kind:
+        node = db.get(GraphNode, (analysis.id, request.symbol_id))
+        if node is None or not node.path:
+            raise NotFoundError("Selected code entity is not in this analysis.")
+        allowed = {"file": {"file", "module"}, "function": {"function", "endpoint"}, "class": {"class"}}
+        if request.code_kind in allowed and node.kind not in allowed[request.code_kind]:
+            raise SourceUnavailable(422, "invalid_source_entity", "Select the corresponding stored source entity.")
+        base = source_evidence(db, project, analysis, node.node_id)
+        source_record, content = read_source(db, project, analysis.snapshot_id, node.path)
+        lines = content.splitlines()
+        start = request.source_start or node.line_start or 1
+        end = request.source_end or min(node.line_end or start + 39, start + 39, len(lines))
+        if (
+            start > len(lines)
+            or end > len(lines)
+            or (
+                node.kind not in {"file", "module"}
+                and not ((node.line_start or 1) <= start <= end <= (node.line_end or start))
+            )
+        ):
+            raise SourceUnavailable(422, "invalid_source_range", "The selection is outside the selected source entity.")
+        # Split contiguous selected source into independently resolvable evidence ranges.
+        result = []
+        for first in range(start, end + 1, 16):
+            last = min(first + 15, end)
+            identity = [project.id, analysis.snapshot_id, analysis.id, node.node_id, source_record.sha256, first, last]
+            result.append(
+                base.model_copy(
+                    update={
+                        "id": hashlib.sha256(json.dumps(identity).encode()).hexdigest(),
+                        "start_line": first,
+                        "end_line": last,
+                        "lines": lines[first - 1 : last],
+                    }
+                )
+            )
+        return result
+
     if request.relationship_id:
         edge = db.get(GraphEdge, (analysis.id, request.relationship_id))
         if edge is None or request.symbol_id not in {edge.source_id, edge.target_id}:
@@ -136,6 +196,7 @@ class GenerateExplanation:
                 purpose=request.purpose,
                 level=request.level,
                 graph_context=graph_context,
+                code_kind=request.code_kind,
             )
         except LLMError as error:
             raise TaskFailure("LOCAL_AI_ERROR", str(error)) from None

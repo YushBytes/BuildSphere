@@ -132,3 +132,39 @@ def test_cross_version_and_secret_evidence_never_reach_model():
     with pytest.raises(LLMResponseError, match="potentially sensitive"):
         explain(model, "How does this work?", [sensitive])
     assert model.requests == []
+
+
+def test_code_teaching_requires_definition_next_reading_and_valid_citations():
+    class TeachingModel(Model):
+        def __init__(self, next_citation="1", omit_definition=False):
+            super().__init__()
+            self.next_citation = next_citation
+            self.omit_definition = omit_definition
+
+        def complete(self, request):
+            self.requests.append(request)
+            body = {
+                "claims": [
+                    {"text": "create_order calls persist_order with order.", "citations": ["1"]},
+                    {"text": "create_order returns persist_order(order).", "citations": ["1"]},
+                ],
+                "uncertainty": "Static source does not prove runtime success.",
+                "concept_definition": "A function is a named reusable unit of code.",
+                "next_reading": {
+                    "text": "Read persist_order at its create_order call site.",
+                    "citations": [self.next_citation],
+                },
+            }
+            if self.omit_definition:
+                del body["concept_definition"]
+            return LLMResponse(json.dumps(body), "recording", "fixture", metadata={"digest": "fixture"})
+
+    evidence = excerpt("orders.py", "def create_order(order):\n    return persist_order(order)")
+    model = TeachingModel()
+    result = explain(model, "Explain create_order.", [evidence], code_kind="function", level="beginner")
+    assert result.teaching and result.teaching.next_reading.evidence_ids == ["server-proof"]
+    assert "function" in result.teaching.concept_definition
+    assert len(result.claims) == 2 and model.requests[0].max_output_tokens == 640
+    for invalid in [TeachingModel(next_citation="foreign"), TeachingModel(omit_definition=True)]:
+        with pytest.raises(LLMResponseError):
+            explain(invalid, "Explain create_order.", [evidence], code_kind="function", level="beginner")

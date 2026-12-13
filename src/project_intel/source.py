@@ -17,13 +17,19 @@ class SourceUnavailable(Exception):
         self.status, self.code, self.detail = status, code, detail
 
 
-def excerpt(db: Session, project: Project, snapshot_id: str, path: str, start_line: int) -> dict:
+def read_source(db: Session, project: Project, snapshot_id: str, path: str) -> tuple[SnapshotFile, str]:
+    """Single content verification/withholding boundary shared by source and search."""
     snapshot = db.get(RepositorySnapshot, snapshot_id)
-    if snapshot is None or snapshot.project_id != project.id:
+    if snapshot is None or (snapshot.project_id, snapshot.organization_id) != (project.id, project.organization_id):
         raise NotFoundError("Snapshot not found in this project.")
     record = db.scalar(select(SnapshotFile).where(SnapshotFile.snapshot_id == snapshot.id, SnapshotFile.path == path))
     if record is None:
         raise NotFoundError("File not found in this snapshot.")
+    return record, verified_content(project, record)
+
+
+def verified_content(project: Project, record: SnapshotFile) -> str:
+    """Verify an already scoped inventory row without per-file database queries."""
     if record.content_status != "stored" or not record.sha256:
         raise SourceUnavailable(409, "source_unavailable", "Source is unavailable for this inventory entry.")
     max_bytes = 256 * 1024
@@ -37,6 +43,11 @@ def excerpt(db: Session, project: Project, snapshot_id: str, path: str, start_li
         raise SourceUnavailable(
             409, "sensitive_source", "Preview is unavailable because the file may contain credentials."
         )
+    return source
+
+
+def excerpt(db: Session, project: Project, snapshot_id: str, path: str, start_line: int) -> dict:
+    record, source = read_source(db, project, snapshot_id, path)
     lines = source.splitlines()
     return {
         "path": record.path,
