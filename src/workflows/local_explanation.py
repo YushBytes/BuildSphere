@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+import time
 from threading import BoundedSemaphore
 from typing import Literal
 
@@ -17,12 +18,44 @@ from src.platform.services.errors import ForbiddenError, NotFoundError
 from src.project_intel import graph
 from src.project_intel.explanation import explain, retrieve
 from src.project_intel.foundation import scoped_analysis, source_evidence
-from src.project_intel.models import GraphEdge, GraphNode
+from src.project_intel.models import Finding, GraphEdge, GraphNode
 from src.project_intel.source import SourceUnavailable, read_source
 from src.project_intel.understanding import Level, Purpose, build, retrieve_topic, selected_topic
 
 WORKFLOW = "local_source_explanation"
 _LOCAL_SLOT = BoundedSemaphore(1)
+
+
+def streaming_stop_check(ctx):
+    """Observe persisted cancellation without waiting for the 20-second lease heartbeat.
+
+    Read at most three times a second on the owning thread and immediately release
+    the transaction. Lease/fencing and attempt-timeout handling remain with Boom.
+    """
+    from src.boom.engine.models import WorkflowRun
+
+    next_read = 0.0
+
+    def check():
+        nonlocal next_read
+        ctx.raise_if_cancelled()
+        now = time.monotonic()
+        if now < next_read:
+            return
+        next_read = now + 0.35
+        status = ctx.db.scalar(
+            select(WorkflowRun.status).where(
+                WorkflowRun.id == ctx.run_id,
+                WorkflowRun.project_id == ctx.project_id,
+                WorkflowRun.organization_id == ctx.organization_id,
+            )
+        )
+        ctx.db.rollback()
+        if status in {"cancelling", "cancelled"}:
+            ctx.cancelled.set()
+        ctx.raise_if_cancelled()
+
+    return check
 
 
 class ExplanationRequest(BaseModel):
@@ -41,9 +74,28 @@ class ExplanationRequest(BaseModel):
     code_kind: Literal["file", "function", "class", "selection", "walkthrough", "interview"] | None = None
     source_start: int | None = Field(default=None, ge=1, le=1000000)
     source_end: int | None = Field(default=None, ge=1, le=1000000)
+    guide_mode: bool = False
+    conversation_ids: list[str] = Field(default_factory=list, max_length=3)
+    context_explanation_id: str | None = Field(default=None, min_length=36, max_length=36)
+    guide_page: str = Field(default="code", pattern=r"^[a-z-]{1,40}$")
+    guide_xray_mode: Literal["product", "journey", "architecture"] = "architecture"
+    guide_graph_direction: Literal["in", "out", "both"] | None = None
+    finding_id: str | None = Field(default=None, min_length=1, max_length=40)
 
     @model_validator(mode="after")
     def coherent_range(self):
+        if (self.conversation_ids or self.context_explanation_id) and not self.guide_mode:
+            raise ValueError("Conversation references require the contextual guide.")
+        if self.finding_id and not self.guide_mode:
+            raise ValueError("Finding context requires the contextual guide.")
+        if self.guide_graph_direction and not self.guide_mode:
+            raise ValueError("Graph tutoring requires the contextual guide.")
+        if len(set(self.conversation_ids)) != len(self.conversation_ids):
+            raise ValueError("Conversation references must be distinct.")
+        from uuid import UUID
+
+        for value in [*self.conversation_ids, *([self.context_explanation_id] if self.context_explanation_id else [])]:
+            UUID(value)
         if (self.source_start is None) != (self.source_end is None):
             raise ValueError("Provide both source range endpoints.")
         if self.source_start is not None and self.source_end is not None:
@@ -64,7 +116,105 @@ class ExplanationInput(ExplanationRequest):
     cache_identity: str | None = Field(default=None, pattern=r"^[a-f0-9]{64}$")
 
 
-def selected_evidence(db, project, analysis, request):
+def guide_history(db, project, analysis, request, actor_id):
+    """Only owned, same-version answers with currently readable proof enter a follow-up."""
+    from src.boom.engine.models import WorkflowRun
+
+    from .project_intel_api import _current_explanation
+
+    turns = []
+    proofs = []
+    identifiers = list(
+        dict.fromkeys(
+            [*([request.context_explanation_id] if request.context_explanation_id else []), *request.conversation_ids]
+        )
+    )
+    for identifier in identifiers:
+        previous = db.get(WorkflowRun, identifier)
+        if (
+            previous is None
+            or (
+                previous.project_id,
+                previous.organization_id,
+                previous.created_by,
+                previous.workflow_type,
+                previous.status,
+            )
+            != (project.id, project.organization_id, actor_id, WORKFLOW, "completed")
+            or (previous.input.get("version_id"), previous.input.get("analysis_id"))
+            != (analysis.snapshot_id, analysis.id)
+            or (identifier != request.context_explanation_id and previous.input.get("guide_mode") is not True)
+        ):
+            raise NotFoundError("Guide history is unavailable in this account and immutable source context.")
+        view = _current_explanation(db, project, previous)
+        if view.result is None:
+            raise SourceUnavailable(
+                409, "history_source_unavailable", "Previous source is no longer readable. Clear the conversation."
+            )
+        proofs.extend(view.result.evidence)
+        turns.append(
+            {
+                "question": str(previous.input.get("question", ""))[:240],
+                "answer": " ".join(claim.text for claim in view.result.claims)[:360],
+                "evidence_ids": [proof.id for proof in view.result.evidence],
+            }
+        )
+    return turns, proofs
+
+
+def selected_evidence(db, project, analysis, request, actor_id=None):
+    if request.finding_id:
+        finding = db.get(Finding, (analysis.id, request.finding_id))
+        node = db.get(GraphNode, (analysis.id, request.symbol_id))
+        paths = {record.get("path") for record in finding.evidence if isinstance(record, dict)} if finding else set()
+        if finding is None or node is None or node.path not in paths:
+            raise NotFoundError("The selected finding does not match this source context.")
+    result = _selected_evidence(db, project, analysis, request)
+    if request.guide_mode and (request.conversation_ids or request.context_explanation_id):
+        _, previous = guide_history(db, project, analysis, request, actor_id)
+        for proof in previous:
+            if proof.id not in {record.id for record in result}:
+                result.append(proof)
+        if len(result) > 8:
+            raise SourceUnavailable(
+                422, "guide_history_budget", "This conversation exceeds its source budget. Clear it to change scope."
+            )
+    return result
+
+
+def _selected_evidence(db, project, analysis, request):
+    if request.guide_graph_direction:
+        neighborhood = graph.traverse(
+            db,
+            analysis.id,
+            request.symbol_id,
+            depth=1,
+            edge_kinds=[
+                "CALLS",
+                "IMPORTS",
+                "DEPENDS_ON",
+                "REFERENCES",
+                "IMPLEMENTS",
+                "EXPOSES",
+                "READS_FROM",
+                "WRITES_TO",
+            ],
+            direction=request.guide_graph_direction,
+            max_nodes=12,
+        )
+        result = [source_evidence(db, project, analysis, request.symbol_id)]
+        for related in (neighborhood or {}).get("nodes", []):
+            if related["id"] == request.symbol_id or not related.get("path"):
+                continue
+            try:
+                neighbor_proof = source_evidence(db, project, analysis, related["id"])
+            except (NotFoundError, SourceUnavailable):
+                continue
+            if neighbor_proof.id not in {item.id for item in result}:
+                result.append(neighbor_proof)
+            if len(result) == 3:
+                break
+        return result
     if request.code_kind:
         node = db.get(GraphNode, (analysis.id, request.symbol_id))
         if node is None or not node.path:
@@ -222,8 +372,42 @@ class GenerateExplanation:
             if project.organization_id != ctx.organization_id:
                 raise NotFoundError("Project context changed.")
             analysis = scoped_analysis(ctx.db, project, request.version_id, request.analysis_id)
-            evidence = selected_evidence(ctx.db, project, analysis, request)
-            graph_context = None
+            evidence = selected_evidence(ctx.db, project, analysis, request, ctx.created_by)
+            conversation, _ = (
+                guide_history(ctx.db, project, analysis, request, ctx.created_by) if request.guide_mode else ([], [])
+            )
+            graph_context: dict | None = None
+            if request.guide_graph_direction:
+                ids = {record.symbol_id for record in evidence}
+                edges = ctx.db.scalars(
+                    select(GraphEdge)
+                    .where(
+                        GraphEdge.analysis_id == analysis.id,
+                        GraphEdge.source_id.in_(ids),
+                        GraphEdge.target_id.in_(ids),
+                    )
+                    .order_by(GraphEdge.edge_id)
+                    .limit(16)
+                )
+                graph_context = {
+                    "kind": "static_neighborhood",
+                    "direction": request.guide_graph_direction,
+                    "root": request.symbol_id,
+                    "edges": [
+                        {
+                            "id": edge.edge_id,
+                            "kind": edge.kind,
+                            "source_id": edge.source_id,
+                            "target_id": edge.target_id,
+                            "method": edge.evidence.get("method"),
+                        }
+                        for edge in edges
+                    ],
+                    "semantics": (
+                        "Bounded static excerpt among supplied source proofs; absence is not proof of no dependency. "
+                        "Not runtime communication or execution order."
+                    ),
+                }
             if request.relationship_id:
                 edge = ctx.db.get(GraphEdge, (analysis.id, request.relationship_id))
                 if edge is None:
@@ -236,6 +420,18 @@ class GenerateExplanation:
                     "evidence": edge.evidence,
                     "semantics": "Stored static relationship; not a runtime observation or guaranteed effect.",
                 }
+            elif request.finding_id:
+                finding = ctx.db.get(Finding, (analysis.id, request.finding_id))
+                if finding is None:
+                    raise NotFoundError("The selected static finding is unavailable.")
+                graph_context = {
+                    "kind": "static_finding",
+                    "rule": finding.rule,
+                    "title": finding.title,
+                    "description": finding.description[:600],
+                    "evidence": finding.evidence[:3],
+                    "semantics": "Recorded static indicator; no verified runtime failure or confirmed vulnerability.",
+                }
         except (NotFoundError, ForbiddenError, SourceUnavailable):
             raise TaskFailure("SOURCE_UNAVAILABLE", "The authorized source is no longer available.") from None
         # All model work uses detached values. Release DB reads before blocking on the local service.
@@ -245,13 +441,15 @@ class GenerateExplanation:
             raise TaskFailure("LOCAL_AI_BUSY", "The local model is already serving a request.", retryable=True)
         try:
             result = explain(
-                OllamaClient(check=ctx.raise_if_cancelled),
+                OllamaClient(check=streaming_stop_check(ctx) if request.guide_mode else ctx.raise_if_cancelled),
                 request.question,
                 evidence,
                 purpose=request.purpose,
                 level=request.level,
                 graph_context=graph_context,
                 code_kind=request.code_kind,
+                voice=request.guide_mode,
+                conversation=conversation,
             )
         except LLMError as error:
             raise TaskFailure("LOCAL_AI_ERROR", str(error)) from None

@@ -564,7 +564,7 @@ def submit_explanation(
 ):
     analysis = scoped_analysis(db, project, payload.version_id, payload.analysis_id)
     try:
-        evidence = selected_evidence(db, project, analysis, payload)
+        evidence = selected_evidence(db, project, analysis, payload, user.id)
     except SourceUnavailable as error:
         return _error(error.status, error.code, error.detail)
     from src.project_intel.explanation import INDEX_VERSION, PROMPT_VERSION
@@ -603,7 +603,7 @@ def submit_explanation(
         )
     with _EXPLANATION_ADMISSION:
         if not payload.regenerate and (
-            payload.purpose != "source" or payload.code_kind is not None or payload.cached_only
+            payload.purpose != "source" or payload.code_kind is not None or payload.cached_only or payload.guide_mode
         ):
             completed = db.scalars(
                 select(WorkflowRun)
