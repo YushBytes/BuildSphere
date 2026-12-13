@@ -1,0 +1,26 @@
+{
+  "foreign_user": "661a317d-896b-46b7-a0c8-e5c2d4fdb0f4",
+  "foreign_organization": "fb275ed0-003c-4c20-9468-a4a2b672659e",
+  "checks": [
+    {
+      "action": "directory",
+      "status": 404,
+      "same_unknown_response": true
+    },
+    {
+      "action": "source",
+      "status": 404,
+      "same_unknown_response": true
+    },
+    {
+      "action": "outline",
+      "status": 404,
+      "same_unknown_response": true
+    },
+    {
+      "action": "search",
+      "status": 404,
+      "same_unknown_response": true
+    }
+  ]
+}

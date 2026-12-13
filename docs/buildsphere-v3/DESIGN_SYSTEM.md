@@ -1,3 +1,5 @@
+> Phase 8 source workspace uses the existing teal/graphite tokens, an explicit light source palette, read-only CodeMirror, retractable context and source-linked selection. [Actual design/research](phases/phase-08/DESIGN_AND_RESEARCH.md) and [frontend acceptance checklist](phases/phase-08/FRONTEND_QUALITY_ACCEPTANCE.md) supplement the permanent [frontend quality standard](FRONTEND_QUALITY_STANDARD.md). Final visual approval belongs to the owner.
+
 # Approved graphical direction and proposed design system
 
 ## Phase 7 implementation record — 13 December 2026

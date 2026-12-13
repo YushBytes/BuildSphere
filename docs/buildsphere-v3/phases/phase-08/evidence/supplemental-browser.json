@@ -1,0 +1,3 @@
+{
+  "error": "Error: expect(locator).toBeVisible() failed\n\nLocator: getByRole('button', { name: 'Copy coding-agent review prompt', exact: true })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toBeVisible\" getByRole('button', { name: 'Copy coding-agent review prompt', exact: true }) with timeout 5000ms\n  - waiting for getByRole('button', { name: 'Copy coding-agent review prompt', exact: true })\n"
+}

@@ -1,0 +1,9 @@
+{
+  "transition": [
+    "Production build using the UNVERIFIED development identity (explicit override). This is not authentication.",
+    "",
+    "Requesting cancellation…"
+  ],
+  "cancelled": true,
+  "source_still_visible": true
+}

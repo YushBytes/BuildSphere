@@ -1,0 +1,68 @@
+{
+  "journeys": [
+    {
+      "id": "A",
+      "name": "Source navigation",
+      "status": "passed",
+      "actual_snapshot": "deb80d38-a90d-4b2a-ab42-b24a98856173"
+    },
+    {
+      "id": "B",
+      "name": "Symbol navigation",
+      "status": "passed",
+      "function_line": 17,
+      "class_line": 4
+    },
+    {
+      "id": "C",
+      "name": "Definitions and directed references",
+      "status": "passed",
+      "resolved_definition": "study.py:17"
+    },
+    {
+      "id": "D",
+      "name": "Source selection and read-only behavior",
+      "status": "passed",
+      "read_only": true,
+      "range": [
+        17,
+        19
+      ]
+    },
+    {
+      "id": "E",
+      "name": "Project search and large-file navigation",
+      "status": "passed",
+      "large_file_lines": 1202,
+      "pagination": "line 41 on second literal page"
+    },
+    {
+      "id": "H",
+      "name": "X-Ray round trip",
+      "status": "passed",
+      "analysis_preserved": "f0a8d179-0107-4424-94b2-76d6afa4ea0a"
+    },
+    {
+      "id": "I",
+      "name": "Understand Source round trip",
+      "status": "passed",
+      "analysis_preserved": "f0a8d179-0107-4424-94b2-76d6afa4ea0a"
+    },
+    {
+      "id": "J",
+      "name": "Immutable source versions",
+      "status": "passed",
+      "original": "deb80d38-a90d-4b2a-ab42-b24a98856173",
+      "changed": "48a8ec2c-d1da-4e1b-ac0b-b4bdf593726c"
+    },
+    {
+      "id": "L",
+      "name": "Inert and withheld source",
+      "status": "passed",
+      "inert": true,
+      "withheld": true,
+      "mixed_pair_status": 404
+    }
+  ],
+  "errors": []
+}

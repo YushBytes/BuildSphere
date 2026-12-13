@@ -1,3 +1,5 @@
+> Phase 8 adds local source-navigation and evidence-grounded study verification only. It does not satisfy deferred Auth0, GitHub/Google OAuth, passwordless email, recovery, abuse protection, private-repository authorization, erasure or production deployment requirements. [Phase 8 limits](phases/phase-08/REMAINING_LIMITATIONS.md). Owner visual/functional approval and exact-delivery CI remain separate review gates.
+
 # V3 pre-production authentication and release gate
 
 Product-owner decision recorded 11 December 2026: Phase 3 is conditionally accepted for local development progression. External provider configuration is deferred until pre-production deployment and release readiness. These requirements remain mandatory and unverified. Do not configure providers during the current local-development stage.

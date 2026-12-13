@@ -1,0 +1,50 @@
+[
+  {
+    "kind": "file",
+    "level": "developer",
+    "status": "passed",
+    "job": "817313e8-eab1-4e08-a767-df7c26ccf210"
+  },
+  {
+    "kind": "function",
+    "level": "beginner",
+    "status": "passed",
+    "job": "d29a0388-104e-4877-a944-d900bec6d4c3"
+  },
+  {
+    "kind": "function",
+    "level": "developer",
+    "status": "passed",
+    "job": "04aeb603-b6f7-4354-93d7-1d54bf445b21"
+  },
+  {
+    "kind": "function",
+    "level": "advanced",
+    "status": "passed",
+    "job": "3949dda6-422b-4e59-9c8b-2ab8b8b53205"
+  },
+  {
+    "kind": "class",
+    "level": "developer",
+    "status": "passed",
+    "job": "6532dbe8-4ec8-47ec-9050-92347b2b6bff"
+  },
+  {
+    "kind": "selection",
+    "level": "developer",
+    "status": "passed",
+    "job": "fec12812-7c8f-4716-b0cf-ce52a2de2da4"
+  },
+  {
+    "kind": "walkthrough",
+    "level": "beginner",
+    "status": "passed",
+    "job": "e4d10763-144f-404d-9f7d-ba39d60aff86"
+  },
+  {
+    "kind": "interview",
+    "level": "developer",
+    "status": "passed",
+    "job": "e6d327ff-1b99-4b86-b384-2b834bd26882"
+  }
+]

@@ -1,0 +1,1310 @@
+{
+  "elapsed_ms": 899715,
+  "errors": [],
+  "rows": [
+    {
+      "iteration": 0,
+      "file": "study.py",
+      "ready_ms": 2484,
+      "heap": 12047042,
+      "editors": 1,
+      "dom": 693
+    },
+    {
+      "iteration": 1,
+      "file": "web/checkout.tsx",
+      "ready_ms": 921,
+      "heap": 21129729,
+      "editors": 1,
+      "dom": 591
+    },
+    {
+      "iteration": 2,
+      "file": "large.py",
+      "ready_ms": 1228,
+      "heap": 27834805,
+      "editors": 1,
+      "dom": 683
+    },
+    {
+      "iteration": 3,
+      "file": "settings.json",
+      "ready_ms": 736,
+      "heap": 12744094,
+      "editors": 1,
+      "dom": 566
+    },
+    {
+      "iteration": 4,
+      "file": "query.sql",
+      "ready_ms": 661,
+      "heap": 26341434,
+      "editors": 1,
+      "dom": 569
+    },
+    {
+      "iteration": 5,
+      "file": "study.py",
+      "ready_ms": 1290,
+      "heap": 14367763,
+      "editors": 1,
+      "dom": 689
+    },
+    {
+      "iteration": 6,
+      "file": "web/checkout.tsx",
+      "ready_ms": 717,
+      "heap": 23874191,
+      "editors": 1,
+      "dom": 597
+    },
+    {
+      "iteration": 7,
+      "file": "large.py",
+      "ready_ms": 626,
+      "heap": 27210692,
+      "editors": 1,
+      "dom": 639
+    },
+    {
+      "iteration": 8,
+      "file": "settings.json",
+      "ready_ms": 588,
+      "heap": 22788318,
+      "editors": 1,
+      "dom": 522
+    },
+    {
+      "iteration": 9,
+      "file": "query.sql",
+      "ready_ms": 1183,
+      "heap": 16796040,
+      "editors": 1,
+      "dom": 569
+    },
+    {
+      "iteration": 10,
+      "file": "study.py",
+      "ready_ms": 664,
+      "heap": 20957282,
+      "editors": 1,
+      "dom": 691
+    },
+    {
+      "iteration": 11,
+      "file": "web/checkout.tsx",
+      "ready_ms": 608,
+      "heap": 17915405,
+      "editors": 1,
+      "dom": 553
+    },
+    {
+      "iteration": 12,
+      "file": "large.py",
+      "ready_ms": 625,
+      "heap": 25033926,
+      "editors": 1,
+      "dom": 639
+    },
+    {
+      "iteration": 13,
+      "file": "settings.json",
+      "ready_ms": 1310,
+      "heap": 24572638,
+      "editors": 1,
+      "dom": 566
+    },
+    {
+      "iteration": 14,
+      "file": "query.sql",
+      "ready_ms": 1311,
+      "heap": 26896609,
+      "editors": 1,
+      "dom": 569
+    },
+    {
+      "iteration": 15,
+      "file": "study.py",
+      "ready_ms": 1256,
+      "heap": 21429483,
+      "editors": 1,
+      "dom": 693
+    },
+    {
+      "iteration": 16,
+      "file": "web/checkout.tsx",
+      "ready_ms": 1213,
+      "heap": 26610460,
+      "editors": 1,
+      "dom": 597
+    },
+    {
+      "iteration": 17,
+      "file": "large.py",
+      "ready_ms": 1282,
+      "heap": 22339172,
+      "editors": 1,
+      "dom": 626
+    },
+    {
+      "iteration": 18,
+      "file": "settings.json",
+      "ready_ms": 612,
+      "heap": 26877140,
+      "editors": 1,
+      "dom": 566
+    },
+    {
+      "iteration": 19,
+      "file": "query.sql",
+      "ready_ms": 693,
+      "heap": 27054530,
+      "editors": 1,
+      "dom": 517
+    },
+    {
+      "iteration": 20,
+      "file": "study.py",
+      "ready_ms": 658,
+      "heap": 23531053,
+      "editors": 1,
+      "dom": 693
+    },
+    {
+      "iteration": 21,
+      "file": "web/checkout.tsx",
+      "ready_ms": 515,
+      "heap": 30557560,
+      "editors": 1,
+      "dom": 591
+    },
+    {
+      "iteration": 22,
+      "file": "large.py",
+      "ready_ms": 705,
+      "heap": 27719510,
+      "editors": 1,
+      "dom": 683
+    },
+    {
+      "iteration": 23,
+      "file": "settings.json",
+      "ready_ms": 696,
+      "heap": 40247022,
+      "editors": 1,
+      "dom": 562
+    },
+    {
+      "iteration": 24,
+      "file": "query.sql",
+      "ready_ms": 516,
+      "heap": 26604591,
+      "editors": 1,
+      "dom": 569
+    },
+    {
+      "iteration": 25,
+      "file": "study.py",
+      "ready_ms": 545,
+      "heap": 28301220,
+      "editors": 1,
+      "dom": 644
+    },
+    {
+      "iteration": 26,
+      "file": "web/checkout.tsx",
+      "ready_ms": 550,
+      "heap": 32786441,
+      "editors": 1,
+      "dom": 553
+    },
+    {
+      "iteration": 27,
+      "file": "large.py",
+      "ready_ms": 506,
+      "heap": 31914987,
+      "editors": 1,
+      "dom": 683
+    },
+    {
+      "iteration": 28,
+      "file": "settings.json",
+      "ready_ms": 1182,
+      "heap": 30869873,
+      "editors": 1,
+      "dom": 558
+    },
+    {
+      "iteration": 29,
+      "file": "query.sql",
+      "ready_ms": 1264,
+      "heap": 34430865,
+      "editors": 1,
+      "dom": 569
+    },
+    {
+      "iteration": 30,
+      "file": "study.py",
+      "ready_ms": 1261,
+      "heap": 32292837,
+      "editors": 1,
+      "dom": 693
+    },
+    {
+      "iteration": 31,
+      "file": "web/checkout.tsx",
+      "ready_ms": 623,
+      "heap": 33056842,
+      "editors": 1,
+      "dom": 549
+    },
+    {
+      "iteration": 32,
+      "file": "large.py",
+      "ready_ms": 701,
+      "heap": 38213730,
+      "editors": 1,
+      "dom": 639
+    },
+    {
+      "iteration": 33,
+      "file": "settings.json",
+      "ready_ms": 592,
+      "heap": 33753794,
+      "editors": 1,
+      "dom": 514
+    },
+    {
+      "iteration": 34,
+      "file": "query.sql",
+      "ready_ms": 361,
+      "heap": 46535141,
+      "editors": 1,
+      "dom": 524
+    },
+    {
+      "iteration": 35,
+      "file": "study.py",
+      "ready_ms": 378,
+      "heap": 36580180,
+      "editors": 1,
+      "dom": 685
+    },
+    {
+      "iteration": 36,
+      "file": "web/checkout.tsx",
+      "ready_ms": 361,
+      "heap": 39215686,
+      "editors": 1,
+      "dom": 593
+    },
+    {
+      "iteration": 37,
+      "file": "large.py",
+      "ready_ms": 477,
+      "heap": 35001457,
+      "editors": 1,
+      "dom": 683
+    },
+    {
+      "iteration": 38,
+      "file": "settings.json",
+      "ready_ms": 670,
+      "heap": 35430900,
+      "editors": 1,
+      "dom": 514
+    },
+    {
+      "iteration": 39,
+      "file": "query.sql",
+      "ready_ms": 490,
+      "heap": 39379477,
+      "editors": 1,
+      "dom": 567
+    },
+    {
+      "iteration": 40,
+      "file": "study.py",
+      "ready_ms": 1186,
+      "heap": 37804708,
+      "editors": 1,
+      "dom": 693
+    },
+    {
+      "iteration": 41,
+      "file": "web/checkout.tsx",
+      "ready_ms": 355,
+      "heap": 37903779,
+      "editors": 1,
+      "dom": 589
+    },
+    {
+      "iteration": 42,
+      "file": "large.py",
+      "ready_ms": 459,
+      "heap": 33989378,
+      "editors": 1,
+      "dom": 683
+    },
+    {
+      "iteration": 43,
+      "file": "settings.json",
+      "ready_ms": 315,
+      "heap": 45948194,
+      "editors": 1,
+      "dom": 565
+    },
+    {
+      "iteration": 44,
+      "file": "query.sql",
+      "ready_ms": 487,
+      "heap": 32673665,
+      "editors": 1,
+      "dom": 569
+    },
+    {
+      "iteration": 45,
+      "file": "study.py",
+      "ready_ms": 426,
+      "heap": 32243967,
+      "editors": 1,
+      "dom": 693
+    },
+    {
+      "iteration": 46,
+      "file": "web/checkout.tsx",
+      "ready_ms": 505,
+      "heap": 39835255,
+      "editors": 1,
+      "dom": 597
+    },
+    {
+      "iteration": 47,
+      "file": "large.py",
+      "ready_ms": 485,
+      "heap": 37231156,
+      "editors": 1,
+      "dom": 683
+    },
+    {
+      "iteration": 48,
+      "file": "settings.json",
+      "ready_ms": 476,
+      "heap": 39217901,
+      "editors": 1,
+      "dom": 566
+    },
+    {
+      "iteration": 49,
+      "file": "query.sql",
+      "ready_ms": 338,
+      "heap": 51158850,
+      "editors": 1,
+      "dom": 569
+    },
+    {
+      "iteration": 50,
+      "file": "study.py",
+      "ready_ms": 336,
+      "heap": 44384436,
+      "editors": 1,
+      "dom": 690
+    },
+    {
+      "iteration": 51,
+      "file": "web/checkout.tsx",
+      "ready_ms": 438,
+      "heap": 40559829,
+      "editors": 1,
+      "dom": 597
+    },
+    {
+      "iteration": 52,
+      "file": "large.py",
+      "ready_ms": 468,
+      "heap": 37146763,
+      "editors": 1,
+      "dom": 680
+    },
+    {
+      "iteration": 53,
+      "file": "settings.json",
+      "ready_ms": 360,
+      "heap": 37541251,
+      "editors": 1,
+      "dom": 561
+    },
+    {
+      "iteration": 54,
+      "file": "query.sql",
+      "ready_ms": 364,
+      "heap": 45249838,
+      "editors": 1,
+      "dom": 567
+    },
+    {
+      "iteration": 55,
+      "file": "study.py",
+      "ready_ms": 334,
+      "heap": 36454239,
+      "editors": 1,
+      "dom": 687
+    },
+    {
+      "iteration": 56,
+      "file": "web/checkout.tsx",
+      "ready_ms": 306,
+      "heap": 39240611,
+      "editors": 1,
+      "dom": 593
+    },
+    {
+      "iteration": 57,
+      "file": "large.py",
+      "ready_ms": 325,
+      "heap": 45837836,
+      "editors": 1,
+      "dom": 638
+    },
+    {
+      "iteration": 58,
+      "file": "settings.json",
+      "ready_ms": 377,
+      "heap": 33410536,
+      "editors": 1,
+      "dom": 562
+    },
+    {
+      "iteration": 59,
+      "file": "query.sql",
+      "ready_ms": 1049,
+      "heap": 49021777,
+      "editors": 1,
+      "dom": 569
+    },
+    {
+      "iteration": 60,
+      "file": "study.py",
+      "ready_ms": 298,
+      "heap": 35598397,
+      "editors": 1,
+      "dom": 641
+    },
+    {
+      "iteration": 61,
+      "file": "web/checkout.tsx",
+      "ready_ms": 407,
+      "heap": 37295343,
+      "editors": 1,
+      "dom": 597
+    },
+    {
+      "iteration": 62,
+      "file": "large.py",
+      "ready_ms": 318,
+      "heap": 40822522,
+      "editors": 1,
+      "dom": 639
+    },
+    {
+      "iteration": 63,
+      "file": "settings.json",
+      "ready_ms": 302,
+      "heap": 35083462,
+      "editors": 1,
+      "dom": 564
+    },
+    {
+      "iteration": 64,
+      "file": "query.sql",
+      "ready_ms": 317,
+      "heap": 47083242,
+      "editors": 1,
+      "dom": 523
+    },
+    {
+      "iteration": 65,
+      "file": "study.py",
+      "ready_ms": 1048,
+      "heap": 39957156,
+      "editors": 1,
+      "dom": 694
+    },
+    {
+      "iteration": 66,
+      "file": "web/checkout.tsx",
+      "ready_ms": 378,
+      "heap": 41398549,
+      "editors": 1,
+      "dom": 598
+    },
+    {
+      "iteration": 67,
+      "file": "large.py",
+      "ready_ms": 563,
+      "heap": 35157730,
+      "editors": 1,
+      "dom": 640
+    },
+    {
+      "iteration": 68,
+      "file": "settings.json",
+      "ready_ms": 459,
+      "heap": 39333003,
+      "editors": 1,
+      "dom": 567
+    },
+    {
+      "iteration": 69,
+      "file": "query.sql",
+      "ready_ms": 327,
+      "heap": 36741841,
+      "editors": 1,
+      "dom": 567
+    },
+    {
+      "iteration": 70,
+      "file": "study.py",
+      "ready_ms": 303,
+      "heap": 42840692,
+      "editors": 1,
+      "dom": 642
+    },
+    {
+      "iteration": 71,
+      "file": "web/checkout.tsx",
+      "ready_ms": 440,
+      "heap": 38951496,
+      "editors": 1,
+      "dom": 598
+    },
+    {
+      "iteration": 72,
+      "file": "large.py",
+      "ready_ms": 429,
+      "heap": 40044501,
+      "editors": 1,
+      "dom": 684
+    },
+    {
+      "iteration": 73,
+      "file": "settings.json",
+      "ready_ms": 439,
+      "heap": 33280576,
+      "editors": 1,
+      "dom": 567
+    },
+    {
+      "iteration": 74,
+      "file": "query.sql",
+      "ready_ms": 313,
+      "heap": 40523570,
+      "editors": 1,
+      "dom": 562
+    },
+    {
+      "iteration": 75,
+      "file": "study.py",
+      "ready_ms": 320,
+      "heap": 38096261,
+      "editors": 1,
+      "dom": 646
+    },
+    {
+      "iteration": 76,
+      "file": "web/checkout.tsx",
+      "ready_ms": 425,
+      "heap": 34600341,
+      "editors": 1,
+      "dom": 598
+    },
+    {
+      "iteration": 77,
+      "file": "large.py",
+      "ready_ms": 414,
+      "heap": 39740133,
+      "editors": 1,
+      "dom": 684
+    },
+    {
+      "iteration": 78,
+      "file": "settings.json",
+      "ready_ms": 337,
+      "heap": 45679054,
+      "editors": 1,
+      "dom": 562
+    },
+    {
+      "iteration": 79,
+      "file": "query.sql",
+      "ready_ms": 393,
+      "heap": 37491675,
+      "editors": 1,
+      "dom": 570
+    },
+    {
+      "iteration": 80,
+      "file": "study.py",
+      "ready_ms": 451,
+      "heap": 40318688,
+      "editors": 1,
+      "dom": 694
+    },
+    {
+      "iteration": 81,
+      "file": "web/checkout.tsx",
+      "ready_ms": 306,
+      "heap": 52886802,
+      "editors": 1,
+      "dom": 594
+    },
+    {
+      "iteration": 82,
+      "file": "large.py",
+      "ready_ms": 378,
+      "heap": 46733708,
+      "editors": 1,
+      "dom": 684
+    },
+    {
+      "iteration": 83,
+      "file": "settings.json",
+      "ready_ms": 421,
+      "heap": 33528149,
+      "editors": 1,
+      "dom": 567
+    },
+    {
+      "iteration": 84,
+      "file": "query.sql",
+      "ready_ms": 320,
+      "heap": 44823785,
+      "editors": 1,
+      "dom": 567
+    },
+    {
+      "iteration": 85,
+      "file": "study.py",
+      "ready_ms": 388,
+      "heap": 34001755,
+      "editors": 1,
+      "dom": 694
+    },
+    {
+      "iteration": 86,
+      "file": "web/checkout.tsx",
+      "ready_ms": 297,
+      "heap": 41490788,
+      "editors": 1,
+      "dom": 546
+    },
+    {
+      "iteration": 87,
+      "file": "large.py",
+      "ready_ms": 376,
+      "heap": 41781895,
+      "editors": 1,
+      "dom": 684
+    },
+    {
+      "iteration": 88,
+      "file": "settings.json",
+      "ready_ms": 392,
+      "heap": 37768128,
+      "editors": 1,
+      "dom": 567
+    },
+    {
+      "iteration": 89,
+      "file": "query.sql",
+      "ready_ms": 523,
+      "heap": 39568693,
+      "editors": 1,
+      "dom": 570
+    },
+    {
+      "iteration": 90,
+      "file": "study.py",
+      "ready_ms": 307,
+      "heap": 51323457,
+      "editors": 1,
+      "dom": 688
+    },
+    {
+      "iteration": 91,
+      "file": "web/checkout.tsx",
+      "ready_ms": 337,
+      "heap": 45021126,
+      "editors": 1,
+      "dom": 550
+    },
+    {
+      "iteration": 92,
+      "file": "large.py",
+      "ready_ms": 357,
+      "heap": 33539856,
+      "editors": 1,
+      "dom": 684
+    },
+    {
+      "iteration": 93,
+      "file": "settings.json",
+      "ready_ms": 334,
+      "heap": 41328416,
+      "editors": 1,
+      "dom": 566
+    },
+    {
+      "iteration": 94,
+      "file": "query.sql",
+      "ready_ms": 406,
+      "heap": 40221347,
+      "editors": 1,
+      "dom": 570
+    },
+    {
+      "iteration": 95,
+      "file": "study.py",
+      "ready_ms": 474,
+      "heap": 37146325,
+      "editors": 1,
+      "dom": 686
+    },
+    {
+      "iteration": 96,
+      "file": "web/checkout.tsx",
+      "ready_ms": 528,
+      "heap": 45624299,
+      "editors": 1,
+      "dom": 549
+    },
+    {
+      "iteration": 97,
+      "file": "large.py",
+      "ready_ms": 581,
+      "heap": 39671908,
+      "editors": 1,
+      "dom": 684
+    },
+    {
+      "iteration": 98,
+      "file": "settings.json",
+      "ready_ms": 461,
+      "heap": 41707503,
+      "editors": 1,
+      "dom": 567
+    },
+    {
+      "iteration": 99,
+      "file": "query.sql",
+      "ready_ms": 510,
+      "heap": 37805668,
+      "editors": 1,
+      "dom": 570
+    },
+    {
+      "iteration": 100,
+      "file": "study.py",
+      "ready_ms": 477,
+      "heap": 46695609,
+      "editors": 1,
+      "dom": 690
+    },
+    {
+      "iteration": 101,
+      "file": "web/checkout.tsx",
+      "ready_ms": 430,
+      "heap": 40753682,
+      "editors": 1,
+      "dom": 598
+    },
+    {
+      "iteration": 102,
+      "file": "large.py",
+      "ready_ms": 503,
+      "heap": 38168084,
+      "editors": 1,
+      "dom": 684
+    },
+    {
+      "iteration": 103,
+      "file": "settings.json",
+      "ready_ms": 320,
+      "heap": 49473487,
+      "editors": 1,
+      "dom": 562
+    },
+    {
+      "iteration": 104,
+      "file": "query.sql",
+      "ready_ms": 451,
+      "heap": 52189238,
+      "editors": 1,
+      "dom": 570
+    },
+    {
+      "iteration": 105,
+      "file": "study.py",
+      "ready_ms": 605,
+      "heap": 45765248,
+      "editors": 1,
+      "dom": 650
+    },
+    {
+      "iteration": 106,
+      "file": "web/checkout.tsx",
+      "ready_ms": 538,
+      "heap": 35573016,
+      "editors": 1,
+      "dom": 598
+    },
+    {
+      "iteration": 107,
+      "file": "large.py",
+      "ready_ms": 598,
+      "heap": 38348623,
+      "editors": 1,
+      "dom": 684
+    },
+    {
+      "iteration": 108,
+      "file": "settings.json",
+      "ready_ms": 567,
+      "heap": 40361643,
+      "editors": 1,
+      "dom": 567
+    },
+    {
+      "iteration": 109,
+      "file": "query.sql",
+      "ready_ms": 474,
+      "heap": 36476623,
+      "editors": 1,
+      "dom": 570
+    },
+    {
+      "iteration": 110,
+      "file": "study.py",
+      "ready_ms": 305,
+      "heap": 41949090,
+      "editors": 1,
+      "dom": 690
+    },
+    {
+      "iteration": 111,
+      "file": "web/checkout.tsx",
+      "ready_ms": 375,
+      "heap": 44462320,
+      "editors": 1,
+      "dom": 598
+    },
+    {
+      "iteration": 112,
+      "file": "large.py",
+      "ready_ms": 423,
+      "heap": 38579750,
+      "editors": 1,
+      "dom": 684
+    },
+    {
+      "iteration": 113,
+      "file": "settings.json",
+      "ready_ms": 406,
+      "heap": 45932832,
+      "editors": 1,
+      "dom": 567
+    },
+    {
+      "iteration": 114,
+      "file": "query.sql",
+      "ready_ms": 386,
+      "heap": 46980717,
+      "editors": 1,
+      "dom": 569
+    },
+    {
+      "iteration": 115,
+      "file": "study.py",
+      "ready_ms": 315,
+      "heap": 45634785,
+      "editors": 1,
+      "dom": 692
+    },
+    {
+      "iteration": 116,
+      "file": "web/checkout.tsx",
+      "ready_ms": 412,
+      "heap": 34347549,
+      "editors": 1,
+      "dom": 598
+    },
+    {
+      "iteration": 117,
+      "file": "large.py",
+      "ready_ms": 470,
+      "heap": 41254380,
+      "editors": 1,
+      "dom": 684
+    },
+    {
+      "iteration": 118,
+      "file": "settings.json",
+      "ready_ms": 499,
+      "heap": 36166909,
+      "editors": 1,
+      "dom": 567
+    },
+    {
+      "iteration": 119,
+      "file": "query.sql",
+      "ready_ms": 325,
+      "heap": 41859451,
+      "editors": 1,
+      "dom": 570
+    },
+    {
+      "iteration": 120,
+      "file": "study.py",
+      "ready_ms": 452,
+      "heap": 33426094,
+      "editors": 1,
+      "dom": 694
+    },
+    {
+      "iteration": 121,
+      "file": "web/checkout.tsx",
+      "ready_ms": 455,
+      "heap": 47012530,
+      "editors": 1,
+      "dom": 598
+    },
+    {
+      "iteration": 122,
+      "file": "large.py",
+      "ready_ms": 387,
+      "heap": 37392769,
+      "editors": 1,
+      "dom": 684
+    },
+    {
+      "iteration": 123,
+      "file": "settings.json",
+      "ready_ms": 435,
+      "heap": 42584220,
+      "editors": 1,
+      "dom": 567
+    },
+    {
+      "iteration": 124,
+      "file": "query.sql",
+      "ready_ms": 317,
+      "heap": 36340029,
+      "editors": 1,
+      "dom": 565
+    },
+    {
+      "iteration": 125,
+      "file": "study.py",
+      "ready_ms": 393,
+      "heap": 39615062,
+      "editors": 1,
+      "dom": 694
+    },
+    {
+      "iteration": 126,
+      "file": "web/checkout.tsx",
+      "ready_ms": 415,
+      "heap": 42984837,
+      "editors": 1,
+      "dom": 598
+    },
+    {
+      "iteration": 127,
+      "file": "large.py",
+      "ready_ms": 459,
+      "heap": 34340798,
+      "editors": 1,
+      "dom": 684
+    },
+    {
+      "iteration": 128,
+      "file": "settings.json",
+      "ready_ms": 319,
+      "heap": 46119440,
+      "editors": 1,
+      "dom": 565
+    },
+    {
+      "iteration": 129,
+      "file": "query.sql",
+      "ready_ms": 460,
+      "heap": 33699598,
+      "editors": 1,
+      "dom": 570
+    },
+    {
+      "iteration": 130,
+      "file": "study.py",
+      "ready_ms": 418,
+      "heap": 33537448,
+      "editors": 1,
+      "dom": 694
+    },
+    {
+      "iteration": 131,
+      "file": "web/checkout.tsx",
+      "ready_ms": 473,
+      "heap": 42259450,
+      "editors": 1,
+      "dom": 598
+    },
+    {
+      "iteration": 132,
+      "file": "large.py",
+      "ready_ms": 469,
+      "heap": 39156256,
+      "editors": 1,
+      "dom": 684
+    },
+    {
+      "iteration": 133,
+      "file": "settings.json",
+      "ready_ms": 457,
+      "heap": 46511877,
+      "editors": 1,
+      "dom": 567
+    },
+    {
+      "iteration": 134,
+      "file": "query.sql",
+      "ready_ms": 487,
+      "heap": 45006128,
+      "editors": 1,
+      "dom": 570
+    },
+    {
+      "iteration": 135,
+      "file": "study.py",
+      "ready_ms": 369,
+      "heap": 57282753,
+      "editors": 1,
+      "dom": 686
+    },
+    {
+      "iteration": 136,
+      "file": "web/checkout.tsx",
+      "ready_ms": 343,
+      "heap": 36382540,
+      "editors": 1,
+      "dom": 592
+    },
+    {
+      "iteration": 137,
+      "file": "large.py",
+      "ready_ms": 418,
+      "heap": 33555397,
+      "editors": 1,
+      "dom": 684
+    },
+    {
+      "iteration": 138,
+      "file": "settings.json",
+      "ready_ms": 405,
+      "heap": 40641887,
+      "editors": 1,
+      "dom": 567
+    },
+    {
+      "iteration": 139,
+      "file": "query.sql",
+      "ready_ms": 646,
+      "heap": 37329651,
+      "editors": 1,
+      "dom": 518
+    },
+    {
+      "iteration": 140,
+      "file": "study.py",
+      "ready_ms": 386,
+      "heap": 46662337,
+      "editors": 1,
+      "dom": 688
+    },
+    {
+      "iteration": 141,
+      "file": "web/checkout.tsx",
+      "ready_ms": 354,
+      "heap": 47513760,
+      "editors": 1,
+      "dom": 592
+    },
+    {
+      "iteration": 142,
+      "file": "large.py",
+      "ready_ms": 393,
+      "heap": 37970882,
+      "editors": 1,
+      "dom": 684
+    },
+    {
+      "iteration": 143,
+      "file": "settings.json",
+      "ready_ms": 422,
+      "heap": 45373888,
+      "editors": 1,
+      "dom": 567
+    },
+    {
+      "iteration": 144,
+      "file": "query.sql",
+      "ready_ms": 452,
+      "heap": 44075375,
+      "editors": 1,
+      "dom": 570
+    },
+    {
+      "iteration": 145,
+      "file": "study.py",
+      "ready_ms": 613,
+      "heap": 47714341,
+      "editors": 1,
+      "dom": 694
+    },
+    {
+      "iteration": 146,
+      "file": "web/checkout.tsx",
+      "ready_ms": 346,
+      "heap": 48488613,
+      "editors": 1,
+      "dom": 554
+    },
+    {
+      "iteration": 147,
+      "file": "large.py",
+      "ready_ms": 1076,
+      "heap": 55389408,
+      "editors": 1,
+      "dom": 684
+    },
+    {
+      "iteration": 148,
+      "file": "settings.json",
+      "ready_ms": 1106,
+      "heap": 35990940,
+      "editors": 1,
+      "dom": 567
+    },
+    {
+      "iteration": 149,
+      "file": "query.sql",
+      "ready_ms": 301,
+      "heap": 36525159,
+      "editors": 1,
+      "dom": 565
+    },
+    {
+      "iteration": 150,
+      "file": "study.py",
+      "ready_ms": 378,
+      "heap": 40783841,
+      "editors": 1,
+      "dom": 694
+    },
+    {
+      "iteration": 151,
+      "file": "web/checkout.tsx",
+      "ready_ms": 335,
+      "heap": 37997037,
+      "editors": 1,
+      "dom": 593
+    },
+    {
+      "iteration": 152,
+      "file": "large.py",
+      "ready_ms": 466,
+      "heap": 47780145,
+      "editors": 1,
+      "dom": 684
+    },
+    {
+      "iteration": 153,
+      "file": "settings.json",
+      "ready_ms": 311,
+      "heap": 42803836,
+      "editors": 1,
+      "dom": 564
+    },
+    {
+      "iteration": 154,
+      "file": "query.sql",
+      "ready_ms": 298,
+      "heap": 55112864,
+      "editors": 1,
+      "dom": 570
+    },
+    {
+      "iteration": 155,
+      "file": "study.py",
+      "ready_ms": 333,
+      "heap": 36583408,
+      "editors": 1,
+      "dom": 691
+    },
+    {
+      "iteration": 156,
+      "file": "web/checkout.tsx",
+      "ready_ms": 394,
+      "heap": 40876992,
+      "editors": 1,
+      "dom": 598
+    },
+    {
+      "iteration": 157,
+      "file": "large.py",
+      "ready_ms": 334,
+      "heap": 37356735,
+      "editors": 1,
+      "dom": 640
+    },
+    {
+      "iteration": 158,
+      "file": "settings.json",
+      "ready_ms": 348,
+      "heap": 42352533,
+      "editors": 1,
+      "dom": 559
+    },
+    {
+      "iteration": 159,
+      "file": "query.sql",
+      "ready_ms": 375,
+      "heap": 40272586,
+      "editors": 1,
+      "dom": 570
+    },
+    {
+      "iteration": 160,
+      "file": "study.py",
+      "ready_ms": 330,
+      "heap": 36544017,
+      "editors": 1,
+      "dom": 650
+    },
+    {
+      "iteration": 161,
+      "file": "web/checkout.tsx",
+      "ready_ms": 459,
+      "heap": 40905813,
+      "editors": 1,
+      "dom": 598
+    },
+    {
+      "iteration": 162,
+      "file": "large.py",
+      "ready_ms": 453,
+      "heap": 34117502,
+      "editors": 1,
+      "dom": 684
+    }
+  ]
+}

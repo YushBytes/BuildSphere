@@ -1,0 +1,69 @@
+[
+  {
+    "file": "empty.txt",
+    "status": "passed"
+  },
+  {
+    "file": "long.txt",
+    "status": "passed"
+  },
+  {
+    "file": "Unsupported.java",
+    "status": "passed"
+  },
+  {
+    "file": "query.sql",
+    "status": "passed"
+  },
+  {
+    "file": "settings.json",
+    "status": "passed"
+  },
+  {
+    "file": "binary.bin",
+    "status": "passed"
+  },
+  {
+    "file": "oversize.txt",
+    "status": "passed"
+  },
+  {
+    "file": "deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/deep/naïve.py",
+    "status": "passed"
+  },
+  {
+    "file": "symbol_rich.py",
+    "status": "passed"
+  },
+  {
+    "symbol_total": 302,
+    "outline_returned": 200,
+    "search": {
+      "items": [
+        {
+          "id": "7b01d77a210a7429faee271b",
+          "kind": "function",
+          "name": "symbol_299",
+          "path": "symbol_rich.py",
+          "line_start": 898,
+          "line_end": 899,
+          "attrs": {
+            "symbol_kind": "function",
+            "signature": "()",
+            "decorators": [],
+            "support": "full"
+          },
+          "line": 898,
+          "excerpt": "symbol_299"
+        }
+      ],
+      "total": null,
+      "next_cursor": null,
+      "scanned_files": 1,
+      "scanned_bytes": 10089,
+      "semantics": "Stored parser symbols in verified available files; bounded page, not a complete reference index.",
+      "version_id": "cb3febd2-e433-46fb-a983-e4512c938084",
+      "analysis_id": "8c90b1e0-1383-454f-9974-941b962d23f5"
+    }
+  }
+]
