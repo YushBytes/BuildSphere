@@ -1,0 +1,3 @@
+
+> buildsphere-web@0.10.0 typecheck
+> tsc --noEmit

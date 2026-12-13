@@ -1,0 +1,74 @@
+
+> buildsphere-web@0.10.0 build
+> next build
+
+▲ Next.js 16.5.0 (Turbopack)
+- Environments: .env.local
+✓ Running next.config.ts took 114ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 5.3s
+  Running TypeScript ...
+  Finished TypeScript in 13.0s ...
+  Collecting page data using 11 workers ...
+  Generating static pages using 11 workers (0/15) ...
+  Generating static pages using 11 workers (3/15)
+  Generating static pages using 11 workers (7/15)
+  Generating static pages using 11 workers (11/15)
+✓ Generating static pages using 11 workers (15/15) in 2.2s
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ○ /activity
+├ ƒ /api/auth/callback
+├ ƒ /api/auth/login
+├ ƒ /api/auth/logout
+├ ƒ /api/auth/onboarding
+├ ƒ /api/auth/options
+├ ƒ /api/bs/[...path]
+├ ƒ /api/session
+├ ○ /approvals
+├ ○ /onboarding
+├ ○ /overview
+├ ○ /projects
+├ ƒ /projects/[projectId]
+├ ƒ /projects/[projectId]/activity
+├ ƒ /projects/[projectId]/agents
+├ ƒ /projects/[projectId]/agents/[executionId]
+├ ƒ /projects/[projectId]/artifacts
+├ ƒ /projects/[projectId]/bench
+├ ƒ /projects/[projectId]/bench/[runId]
+├ ƒ /projects/[projectId]/bench/compare
+├ ƒ /projects/[projectId]/code
+├ ƒ /projects/[projectId]/delivery
+├ ƒ /projects/[projectId]/delivery/[caseId]
+├ ƒ /projects/[projectId]/deployments
+├ ƒ /projects/[projectId]/intelligence
+├ ƒ /projects/[projectId]/learn
+├ ƒ /projects/[projectId]/quality
+├ ƒ /projects/[projectId]/quality/[runId]
+├ ƒ /projects/[projectId]/recovery
+├ ƒ /projects/[projectId]/recovery/[caseId]
+├ ƒ /projects/[projectId]/releases
+├ ƒ /projects/[projectId]/repository
+├ ƒ /projects/[projectId]/sandbox
+├ ƒ /projects/[projectId]/sandbox/[jobId]
+├ ƒ /projects/[projectId]/secrets
+├ ƒ /projects/[projectId]/understand
+├ ƒ /projects/[projectId]/workflows
+├ ƒ /projects/[projectId]/workflows/[runId]
+├ ƒ /projects/[projectId]/xray
+├ ○ /projects/new
+├ ○ /readiness
+├ ○ /register
+├ ○ /settings
+├ ○ /sign-in
+└ ○ /welcome
+
+
+ƒ Proxy (Middleware)
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand

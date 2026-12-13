@@ -1,0 +1,16 @@
+
+> buildsphere-web@0.10.0 test
+> vitest run --run
+
+
+ RUN  v5.1.2 C:/Users/ayush/OneDrive/Desktop/Projects/launchpad-ml/web
+
+
+ Test Files  17 passed (17)
+      Tests  131 passed (131)
+   Start at  17:23:50
+   Duration  38.01s (environment 58%, setup 15%, import 12%, tests 10%, transform 4%)
+
+Environment  jsdom was created 17 times · 198.30s total, 58% of tracked time
+             create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
+             learn more: https://vitest.dev/guide/improving-performance#test-environments
