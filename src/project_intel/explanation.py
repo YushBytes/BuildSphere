@@ -21,7 +21,7 @@ from .foundation import SourceEvidence, source_evidence
 from .models import GraphEdge, GraphNode, ProjectAnalysis
 from .source import SourceUnavailable, excerpt
 
-PROMPT_VERSION = 10
+PROMPT_VERSION = 11
 INDEX_VERSION = 1
 # Positive grammar for a few operational assertions the static workflow cannot establish.
 # This guard complements the provenance boundary and is not a general semantic classifier.
@@ -357,6 +357,8 @@ def explain(
             "Next-reading actions may inspect a visible import or call; never invent a dependency file. "
             "Do not describe a function as saving to storage merely because its name says persist or save. "
             "Distinguish a returned dictionary from an actual database or filesystem write. "
+            "Do not infer an input's declared type from arithmetic, a parameter name or a caller example. "
+            "Only describe parameter types when an explicit annotation or validation establishes them. "
             "If source is insufficient, say precisely what is missing."
         )
     if purpose != "source":

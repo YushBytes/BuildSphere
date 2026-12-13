@@ -270,7 +270,7 @@ function Breadcrumbs() {
     <nav aria-label="Breadcrumb" className="min-w-0">
       <ol className="flex min-w-0 items-center gap-1 text-xs text-muted">
         {crumbs.map((c, i) => (
-          <li key={c.href} className="flex min-w-0 items-center gap-1">
+          <li key={c.href} className={`${i < crumbs.length - 2 ? "hidden sm:flex" : "flex"} min-w-0 items-center gap-1`}>
             {i > 0 && <ChevronRight className="size-3 shrink-0 text-subtle" aria-hidden />}
             {i === crumbs.length - 1 ? (
               <span aria-current="page" className="truncate text-fg">{c.label}</span>
