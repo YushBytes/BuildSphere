@@ -1,3 +1,5 @@
+> Current owner decision — Phase 8 authorized (13 December 2026). Phase 7 is accepted for development progression at `1752e6f1a4bb60c7f2f0d96bf86cb2048c302463`; remaining visual refinement carries to Phase 16. [Acceptance](phases/phase-07/DEVELOPMENT_ACCEPTANCE.md). Phase 8 Code Explorer implementation is in progress under its separate brief; [scope reconciliation](phases/phase-08/ARCHITECTURE_AND_SCOPE.md). Phase 9 is not authorized or begun. All deferred authentication, private authorization, erasure and production release requirements remain mandatory and unverified. Earlier status entries below are historical. The [permanent frontend standard](FRONTEND_QUALITY_STANDARD.md) continues to apply.
+
 # Approved implementation roadmap and permanent phase gate
 
 ## Phase 7 implementation delivery — 13 December 2026
