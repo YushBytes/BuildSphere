@@ -81,4 +81,9 @@ Native Edge captures of the isolated functioning local application. No concept/g
 - [Source study controls and genuine local answers](walkthroughs/source-study.mp4).
 - [Actual mobile touch navigation and intelligence inspection](walkthroughs/mobile-source.mp4).
 
-The videos are compressed native-browser recordings. Source-navigation and source-study were captured before the final breadcrumb-only refinement; the final source/study assertions and screenshots were rerun. Actual readiness checks precede completed-state captures. Generation/cancellation images intentionally show those transient states.
+The videos are compressed native-browser recordings. Source-navigation was captured before the final breadcrumb-only refinement; its assertions were rerun. Source-study is the verified final answer-visible recording after citation spacing correction; see the provenance record. Actual readiness checks precede completed-state captures. Generation/cancellation images intentionally show those transient states.
+
+- [Actual answered mobile ai-mobile-file-developer](screenshots/ai-mobile-file-developer.png).
+- [Actual answered mobile ai-mobile-interview-developer](screenshots/ai-mobile-interview-developer.png).
+
+[Final study-media provenance and export hash](evidence/study-media-provenance.json). The earlier failed-selector export was replaced during the evidence audit; it is not offered as final successful AI proof.

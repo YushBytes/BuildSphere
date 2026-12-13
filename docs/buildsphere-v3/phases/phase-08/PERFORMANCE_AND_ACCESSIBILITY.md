@@ -49,3 +49,7 @@ Six native viewports (1920/1440/1024/768/390/360) were checked with reduced moti
 [Six final layouts](evidence/responsive-final.json): zero axe WCAG A/AA violations, zero overflow and zero page errors across all six widths after narrow ancestor breadcrumbs were collapsed. Source remains available without WebGL and with reduced motion. [Light palette and reading controls](evidence/reading-controls.json) had zero axe violations; personal sequence and Focus reading passed. [Actual touch navigation](evidence/mobile-journey.json) passed.
 
 [15-minute navigation run](evidence/stability.json): 163 samples, final sample at 899,715 ms before the final five-second wait/termination; zero page errors, one editor per page. Median source readiness 440 ms. Used heap first/last 12,047,042/34,117,502 bytes; observed minimum/maximum 12,047,042/57,282,753 bytes. This is one run with GC variability, not a proof of zero leaks. No forced-GC or pure GPU benchmark is claimed.
+
+## Answer-visible accessibility correction
+
+The final media audit exposed crowded citation buttons. Shared source citations now have spacing and minimum 32 px targets. [Eight actual desktop answered states](evidence/ai-answer-accessibility.json) and [two actual mobile answered states](evidence/ai-answer-mobile-accessibility.json) passed axe WCAG A/AA with zero violations. Each answer heading was also asserted inside the viewport before capture. The [final production build](evidence/build-evidence-correction.log) passed.

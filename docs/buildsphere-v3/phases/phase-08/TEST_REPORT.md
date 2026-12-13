@@ -26,3 +26,7 @@ Native runtime checks use real local source/API/model. Browser contracts use det
 ## Final corrections and verification
 
 The rebuilt browser suite passed **68 tests with two existing skips**, [log](evidence/contracts-delivery.log). The unavailable-analysis heading defect is corrected without weakening assertions. Final native layout checks also passed after a further narrow breadcrumb correction; all seven hosted jobs must still verify the final published commit. The frontend unit rerun passed **131 tests across 17 files**, [log](evidence/unit-delivery.log). The final production build passed, [log](evidence/build-closure.log). Focused shared/source regression passed **48**, [log](evidence/final-shared-tests.log).
+
+## Hosted checkpoint and final evidence refinement
+
+All seven jobs passed on checkpoint c590c1e7f8bb8c42910d19cd7693c4f15268ba15 ([run](https://github.com/YushBytes/BuildSphere/actions/runs/49107199077)): PostgreSQL 1211 passed/24 skipped, SQLite 1205 passed/27 skipped. This is a checkpoint, not certification of a later commit. The final citation-spacing/media correction has a passing production build plus eight desktop/two mobile answered-state accessibility checks; all seven jobs must also pass its exact final SHA in the delivery receipt. No tests or skips were weakened.

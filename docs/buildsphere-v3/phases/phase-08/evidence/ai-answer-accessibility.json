@@ -1,0 +1,42 @@
+[
+  {
+    "kind": "file",
+    "level": "developer",
+    "violations": []
+  },
+  {
+    "kind": "function",
+    "level": "beginner",
+    "violations": []
+  },
+  {
+    "kind": "function",
+    "level": "developer",
+    "violations": []
+  },
+  {
+    "kind": "function",
+    "level": "advanced",
+    "violations": []
+  },
+  {
+    "kind": "class",
+    "level": "developer",
+    "violations": []
+  },
+  {
+    "kind": "selection",
+    "level": "developer",
+    "violations": []
+  },
+  {
+    "kind": "walkthrough",
+    "level": "beginner",
+    "violations": []
+  },
+  {
+    "kind": "interview",
+    "level": "developer",
+    "violations": []
+  }
+]
