@@ -149,14 +149,15 @@ def test_code_teaching_requires_definition_next_reading_and_valid_citations():
                     {"text": "create_order returns persist_order(order).", "citations": ["1"]},
                 ],
                 "uncertainty": "Static source does not prove runtime success.",
-                "concept_definition": "A function is a named reusable unit of code.",
+                "concept": "function",
                 "next_reading": {
+                    "action": "inspect",
                     "text": "Read persist_order at its create_order call site.",
                     "citations": [self.next_citation],
                 },
             }
             if self.omit_definition:
-                del body["concept_definition"]
+                del body["concept"]
             return LLMResponse(json.dumps(body), "recording", "fixture", metadata={"digest": "fixture"})
 
     evidence = excerpt("orders.py", "def create_order(order):\n    return persist_order(order)")

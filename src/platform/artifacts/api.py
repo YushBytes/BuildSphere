@@ -76,6 +76,15 @@ def get_artifact_content(
     artifact_id: str, project: Project = Depends(get_authorized_project), db: Session = Depends(get_db)
 ):
     artifact = _artifact(db, project, artifact_id)
+    if artifact.artifact_type == "repository_archive":
+        return JSONResponse(
+            status_code=409,
+            content={
+                "code": "source_archive_restricted",
+                "detail": "Raw source archives are internal acquisition inputs. Use authorized source browsing.",
+            },
+            headers={"Cache-Control": "private, no-store"},
+        )
     try:
         content = service.read(db, artifact)
     except service.ArtifactIntegrityError:

@@ -3,13 +3,17 @@
 from typing import Literal
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Response
+from fastapi.responses import JSONResponse
 from sqlalchemy.orm import Session
 
 from src.auth import require_api_key
-from src.platform.api.deps import get_authorized_project, get_db
-from src.platform.models import Project
+from src.platform.api.deps import get_authorized_project, get_current_user, get_db
+from src.platform.models import User
+from src.platform.services.errors import ForbiddenError, NotFoundError
 from src.project_intel import explorer
 from src.project_intel.foundation import scoped_analysis
+from src.project_intel.graph import node_view
+from src.project_intel.models import GraphNode
 from src.project_intel.source import SourceUnavailable
 
 router = APIRouter(
@@ -23,11 +27,17 @@ def context(
     version_id: str,
     analysis_id: str,
     response: Response,
-    project: Project = Depends(get_authorized_project),
+    project_id: str,
+    user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ):
     response.headers["Cache-Control"] = "private, no-store"
-    return db, project, scoped_analysis(db, project, version_id, analysis_id)
+    try:
+        project = get_authorized_project(project_id, db, user)
+        analysis = scoped_analysis(db, project, version_id, analysis_id)
+    except (ForbiddenError, NotFoundError):
+        raise NotFoundError("Source context unavailable.") from None
+    return db, project, analysis
 
 
 @router.get("/directory")
@@ -64,7 +74,11 @@ def source(
             "analysis_id": analysis.id,
         }
     except SourceUnavailable as error:
-        raise HTTPException(error.status, {"code": error.code, "detail": error.detail}) from None
+        return JSONResponse(
+            status_code=error.status,
+            content={"code": error.code, "detail": error.detail},
+            headers={"Cache-Control": "private, no-store"},
+        )
 
 
 @router.get("/outline")
@@ -78,7 +92,11 @@ def outline(
     try:
         explorer.read_source(db, project, analysis.snapshot_id, path)
     except SourceUnavailable as error:
-        raise HTTPException(error.status, {"code": error.code, "detail": error.detail}) from None
+        return JSONResponse(
+            status_code=error.status,
+            content={"code": error.code, "detail": error.detail},
+            headers={"Cache-Control": "private, no-store"},
+        )
     return {
         **explorer.outline(db, analysis, path, limit, offset),
         "version_id": analysis.snapshot_id,
@@ -94,6 +112,7 @@ def search(
     category: str = Query("", max_length=30),
     language: str = Query("", max_length=30),
     case_sensitive: bool = False,
+    file: str = Query("", max_length=500),
     cursor: int = Query(0, ge=0, le=1000000000000),
     limit: int = Query(40, ge=1, le=100),
     ctx=Depends(context),
@@ -106,6 +125,7 @@ def search(
                 project,
                 analysis,
                 query=query,
+                file_path=file,
                 mode=mode,
                 prefix=prefix,
                 category=category,
@@ -119,3 +139,22 @@ def search(
         }
     except ValueError:
         raise HTTPException(422, "Select a valid relative search directory.") from None
+
+
+@router.get("/entity")
+def entity(
+    node: str = Query(pattern=r"^[a-f0-9]{24}$"), path: str = Query(min_length=1, max_length=500), ctx=Depends(context)
+):
+    db, project, analysis = ctx
+    selected = db.get(GraphNode, (analysis.id, node))
+    if selected is None or selected.path != path:
+        raise NotFoundError("Source entity unavailable in this file/version.")
+    try:
+        explorer.read_source(db, project, analysis.snapshot_id, path)
+    except SourceUnavailable as error:
+        return JSONResponse(
+            status_code=error.status,
+            content={"code": error.code, "detail": error.detail},
+            headers={"Cache-Control": "private, no-store"},
+        )
+    return {"node": node_view(selected), "version_id": analysis.snapshot_id, "analysis_id": analysis.id}

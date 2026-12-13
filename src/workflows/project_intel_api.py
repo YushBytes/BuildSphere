@@ -47,7 +47,7 @@ from src.project_intel.foundation import (
     source_evidence,
 )
 from src.project_intel.github import GitHubError, parse_repository_url, validate_ref
-from src.project_intel.models import Finding, ProjectAnalysis, RepositorySnapshot, SnapshotFile
+from src.project_intel.models import Finding, GraphNode, ProjectAnalysis, RepositorySnapshot, SnapshotFile
 from src.project_intel.source import SourceUnavailable, excerpt
 from src.quality.secrets import redact
 
@@ -526,6 +526,10 @@ def _explanation_view(run: WorkflowRun, *, cached: bool = False) -> ExplanationJ
                 (record.project_id, record.version_id, record.analysis_id) != scope for record in parsed.evidence
             )
             invalid = invalid or bool(run.input.get("code_kind") and parsed.teaching is None)
+            invalid = invalid or bool(
+                run.input.get("code_kind") == "interview"
+                and (parsed.teaching is None or not parsed.teaching.study_question)
+            )
             citations = {record.id for record in parsed.evidence}
             invalid = invalid or any(
                 not claim.evidence_ids or not set(claim.evidence_ids) <= citations
@@ -685,6 +689,65 @@ def _find_explanation(db: Session, project: Project, run_id: str) -> WorkflowRun
     return run
 
 
+def _current_explanation(db: Session, project: Project, run: WorkflowRun) -> ExplanationJob:
+    """Saved source never bypasses present withholding or content-integrity checks."""
+    from src.project_intel.source import verified_content
+
+    view = _explanation_view(run)
+    if view.result is None:
+        return view
+    try:
+        analysis = scoped_analysis(db, project, view.version_id, view.analysis_id)
+        proofs = view.result.evidence
+        paths = {proof.path for proof in proofs}
+        if len(proofs) > 8 or len(paths) > 8:
+            raise SourceUnavailable(409, "explanation_integrity", "Stored explanation exceeds evidence limits.")
+        files = {
+            file.path: file
+            for file in db.scalars(
+                select(SnapshotFile).where(
+                    SnapshotFile.snapshot_id == analysis.snapshot_id,
+                    SnapshotFile.path.in_(paths),
+                )
+            )
+        }
+        nodes = {
+            node.node_id: node
+            for node in db.scalars(
+                select(GraphNode).where(
+                    GraphNode.analysis_id == analysis.id,
+                    GraphNode.node_id.in_({proof.symbol_id for proof in proofs}),
+                )
+            )
+        }
+        contents = {path: verified_content(project, file).splitlines() for path, file in files.items()}
+        for proof in proofs:
+            file = files.get(proof.path)
+            node = nodes.get(proof.symbol_id)
+            if (
+                file is None
+                or node is None
+                or node.path != proof.path
+                or file.id != proof.file_id
+                or file.sha256 != proof.sha256
+                or proof.producer_version != analysis.analyzer_version
+                or proof.start_line < 1
+                or proof.end_line < proof.start_line
+                or contents[proof.path][proof.start_line - 1 : proof.end_line] != proof.lines
+            ):
+                raise SourceUnavailable(409, "explanation_integrity", "Stored source evidence is no longer verifiable.")
+    except (SourceUnavailable, NotFoundError):
+        return view.model_copy(
+            update={
+                "status": "failed",
+                "error_code": "SOURCE_UNAVAILABLE",
+                "error_message": "The saved explanation's source is unavailable or no longer verifiable.",
+                "result": None,
+            }
+        )
+    return view
+
+
 @router.get("/explanations/{run_id}", response_model=ExplanationJob)
 def get_explanation(
     run_id: str,
@@ -693,7 +756,7 @@ def get_explanation(
     db: Session = Depends(get_db),
 ):
     response.headers["Cache-Control"] = "private, no-store"
-    return _explanation_view(_find_explanation(db, project, run_id))
+    return _current_explanation(db, project, _find_explanation(db, project, run_id))
 
 
 @router.post("/explanations/{run_id}/cancel", response_model=ExplanationJob)
@@ -711,7 +774,7 @@ def cancel_explanation(
     except engine.InvalidRunState as error:
         return _error(409, "invalid_run_state", str(error))
     db.expire_all()
-    return _explanation_view(_find_explanation(db, project, run_id))
+    return _current_explanation(db, project, _find_explanation(db, project, run_id))
 
 
 @router.get("/snapshots/{snapshot_id}/analyses")

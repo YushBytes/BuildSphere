@@ -1,8 +1,9 @@
 """Read-only, bounded projections of immutable inventory and verified source."""
 
+import re
 from time import monotonic
 
-from sqlalchemy import case, func, literal, or_, select
+from sqlalchemy import case, func, literal, select
 from sqlalchemy.orm import Session
 from sqlalchemy.sql.elements import ColumnElement
 
@@ -22,14 +23,26 @@ def directory(db: Session, analysis: ProjectAnalysis, prefix: str, limit: int, o
     child = case((slash > 0, func.substr(relative, 1, slash - 1)), else_=relative)
     kind = case((slash > 0, literal("directory")), else_=literal("file"))
     grouped = (
-        select(child.label("name"), kind.label("kind"), func.count().label("files"))
+        select(
+            child.label("name"),
+            kind.label("kind"),
+            func.count().label("files"),
+            func.min(SnapshotFile.language).label("language"),
+            func.min(SnapshotFile.category).label("category"),
+            func.min(SnapshotFile.content_status).label("content_status"),
+            func.sum(SnapshotFile.size_bytes).label("size_bytes"),
+        )
         .where(SnapshotFile.snapshot_id == analysis.snapshot_id, SnapshotFile.path.startswith(prefix, autoescape=True))
         .group_by(child, kind)
         .subquery()
     )
     total = db.scalar(select(func.count()).select_from(grouped)) or 0
     items = [
-        dict(row, path=prefix + row["name"])
+        {
+            **dict(row),
+            "path": prefix + row["name"],
+            **({"language": None, "category": None, "content_status": None} if row["kind"] == "directory" else {}),
+        }
         for row in db.execute(
             select(grouped)
             .order_by(
@@ -77,7 +90,11 @@ def outline(db: Session, analysis: ProjectAnalysis, path: str, limit: int, offse
         raise NotFoundError("File not found in this immutable version.")
     query = select(GraphNode).where(GraphNode.analysis_id == analysis.id, GraphNode.path == path)
     total = db.scalar(select(func.count()).select_from(query.subquery())) or 0
-    rows = db.scalars(query.order_by(GraphNode.line_start, GraphNode.node_id).offset(offset).limit(limit))
+    rows = db.scalars(
+        query.order_by((GraphNode.kind == "file").desc(), GraphNode.line_start, GraphNode.node_id)
+        .offset(offset)
+        .limit(limit)
+    )
     return {
         "items": [node_view(row) for row in rows],
         "total": total,
@@ -107,9 +124,12 @@ def search(
     case_sensitive: bool,
     cursor: int,
     limit: int,
+    file_path: str = "",
 ) -> dict:
     prefix = normalized_prefix(prefix)
     filters = [SnapshotFile.snapshot_id == analysis.snapshot_id, SnapshotFile.path.startswith(prefix, autoescape=True)]
+    if file_path:
+        filters.append(SnapshotFile.path == file_path)
     if category:
         filters.append(SnapshotFile.category == category)
     if language:
@@ -162,16 +182,119 @@ def search(
                 "Stored parser symbols in verified available files; bounded page, not a complete reference index."
             ),
         }
-    if mode in {"path", "discovery"}:
-        terms = list(dict.fromkeys(query.split()))[:8] if mode == "discovery" else [query]
-        terms = [term for term in terms if len(term) > 1] or [query]
-        matches = [_matches(db, SnapshotFile.path, term, case_sensitive) for term in terms]
-        file_statement = select(SnapshotFile).where(*filters, or_(*matches))
+    if mode == "discovery":
+        stopwords = {
+            "where",
+            "what",
+            "which",
+            "how",
+            "does",
+            "the",
+            "this",
+            "that",
+            "file",
+            "files",
+            "code",
+            "implemented",
+            "implement",
+            "find",
+            "show",
+            "me",
+            "is",
+            "are",
+            "for",
+            "with",
+            "project",
+            "in",
+            "of",
+            "and",
+            "from",
+            "can",
+            "you",
+            "please",
+        }
+        terms = [
+            term
+            for term in dict.fromkeys(re.findall(r"[\w]{2,40}", query if case_sensitive else query.casefold()))
+            if term.casefold() not in stopwords
+        ][:8]
+        concepts = {
+            "authentication": ["auth", "login", "session", "oauth", "sign_in"],
+            "authorization": ["auth", "permission", "access", "role"],
+            "database": ["database", "model", "table", "sql", "db"],
+            "persistence": ["database", "model", "table", "sql", "db"],
+            "api": ["api", "route", "endpoint", "handler", "router"],
+            "frontend": ["client", "fetch", "request", "api"],
+            "backend": ["server", "route", "handler", "api"],
+        }
+        expanded = list(
+            dict.fromkeys([*terms, *(value for term in terms for value in concepts.get(term.casefold(), []))])
+        )[:20]
+        if not expanded:
+            return {
+                "items": [],
+                "total": 0,
+                "next_cursor": None,
+                "scanned_files": 0,
+                "terms": [],
+                "semantics": "Enter a source concept, filename or symbol.",
+            }
+        path_rank: ColumnElement[int] = literal(0)
+        symbol_rank: ColumnElement[int] = literal(0)
+        for term in expanded:
+            path_rank = path_rank + case((_matches(db, SnapshotFile.path, term, case_sensitive), 3), else_=0)
+            symbol_rank = symbol_rank + case((_matches(db, GraphNode.name, term, case_sensitive), 2), else_=0)
+        if "api" in expanded:
+            symbol_rank = symbol_rank + case((GraphNode.kind == "endpoint", 3), else_=0)
+        if "database" in expanded:
+            symbol_rank = symbol_rank + case((GraphNode.kind == "table", 3), else_=0)
+        matches = (
+            select(GraphNode.path.label("path"), func.max(symbol_rank).label("score"))
+            .where(
+                GraphNode.analysis_id == analysis.id,
+                GraphNode.path.is_not(None),
+                symbol_rank > 0,
+            )
+            .group_by(GraphNode.path)
+            .subquery()
+        )
+        relevance = path_rank + func.coalesce(matches.c.score, 0)
+        ranked = (
+            select(SnapshotFile, relevance.label("rank"))
+            .outerjoin(matches, matches.c.path == SnapshotFile.path)
+            .where(
+                *filters,
+                relevance > 0,
+            )
+        )
+        total = db.scalar(select(func.count()).select_from(ranked.subquery())) or 0
+        file_results = db.execute(ranked.order_by(relevance.desc(), SnapshotFile.path).offset(cursor).limit(limit))
+        return {
+            "items": [
+                {
+                    "path": file.path,
+                    "line": 1,
+                    "excerpt": file.path,
+                    "category": file.category,
+                    "content_status": file.content_status,
+                    "relevance": score,
+                }
+                for file, score in file_results
+            ],
+            "total": total,
+            "next_cursor": cursor + limit if cursor + limit < total else None,
+            "scanned_files": 0,
+            "terms": expanded,
+            "semantics": (
+                "Deterministic concept-term expansion over actual paths and declarations; "
+                "not embeddings or proof of feature implementation."
+            ),
+        }
+    if mode == "path":
+        match = _matches(db, SnapshotFile.path, query, case_sensitive)
+        file_statement = select(SnapshotFile).where(*filters, match)
         total = db.scalar(select(func.count()).select_from(file_statement.subquery())) or 0
-        rank: ColumnElement[int] = literal(0)
-        for condition in matches:
-            rank = rank + case((condition, 1), else_=0)
-        file_rows = db.scalars(file_statement.order_by(rank.desc(), SnapshotFile.path).offset(cursor).limit(limit))
+        file_rows = db.scalars(file_statement.order_by(SnapshotFile.path).offset(cursor).limit(limit))
         return {
             "items": [
                 {
@@ -186,7 +309,7 @@ def search(
             "total": total,
             "next_cursor": cursor + limit if cursor + limit < total else None,
             "scanned_files": 0,
-            "semantics": "Deterministic path-term ranking; not embedding semantic search.",
+            "semantics": "Literal filename/path matching in the selected immutable inventory.",
         }
     # A cursor is a file index, never a client path or regex. Return every matching line
     # from each scanned file up to the explicit response cap; resume that file/line exactly.

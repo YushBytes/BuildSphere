@@ -14,6 +14,7 @@ from src.llm.ollama_provider import OllamaClient
 from src.platform.models import User, UserStatus
 from src.platform.services.authorization import require_project_access
 from src.platform.services.errors import ForbiddenError, NotFoundError
+from src.project_intel import graph
 from src.project_intel.explanation import explain, retrieve
 from src.project_intel.foundation import scoped_analysis, source_evidence
 from src.project_intel.models import GraphEdge, GraphNode
@@ -100,6 +101,60 @@ def selected_evidence(db, project, analysis, request):
                     }
                 )
             )
+        if request.code_kind in {"function", "interview"} and start > 1:
+            file_entity = db.scalar(
+                select(GraphNode).where(
+                    GraphNode.analysis_id == analysis.id, GraphNode.kind == "file", GraphNode.path == node.path
+                )
+            )
+            if file_entity is not None:
+                context_end = min(12, start - 1, len(lines))
+                identity = [
+                    project.id,
+                    analysis.snapshot_id,
+                    analysis.id,
+                    file_entity.node_id,
+                    source_record.sha256,
+                    1,
+                    context_end,
+                ]
+                result.append(
+                    base.model_copy(
+                        update={
+                            "id": hashlib.sha256(json.dumps(identity).encode()).hexdigest(),
+                            "symbol_id": file_entity.node_id,
+                            "declared_route": None,
+                            "start_line": 1,
+                            "end_line": context_end,
+                            "lines": lines[:context_end],
+                        }
+                    )
+                )
+        if request.code_kind in {"function", "class", "interview"}:
+            neighborhood = graph.traverse(
+                db,
+                analysis.id,
+                node.node_id,
+                depth=1,
+                edge_kinds=["CALLS", "IMPORTS", "REFERENCES", "IMPLEMENTS"],
+                direction="out",
+                max_nodes=12,
+            )
+            for related in (neighborhood or {}).get("nodes", []):
+                if related["id"] == node.node_id or not related.get("path"):
+                    continue
+                try:
+                    related_proof = source_evidence(db, project, analysis, related["id"])
+                except (NotFoundError, SourceUnavailable):
+                    continue
+                if not any(
+                    item.file_id == related_proof.file_id
+                    and item.start_line <= related_proof.start_line <= item.end_line
+                    for item in result
+                ):
+                    result.append(related_proof)
+                if len(result) >= 4:
+                    break
         return result
 
     if request.relationship_id:

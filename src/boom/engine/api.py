@@ -205,7 +205,11 @@ def get_run(
 
 @router.get("/{run_id}/tasks/{task_id}", response_model=TaskDetail)
 def get_task(
-    run_id: str, task_id: str, project: Project = Depends(get_authorized_project), db: Session = Depends(get_db)
+    run_id: str,
+    task_id: str,
+    project: Project = Depends(get_authorized_project),
+    db: Session = Depends(get_db),
+    registry: Registry = Depends(get_registry),
 ):
     run = _run(db, project, run_id)
     task = db.get(Task, task_id)
@@ -223,7 +227,11 @@ def get_task(
         {
             **TaskSummary.model_validate(task).model_dump(),
             "input": task.input,
-            "result": task.result,
+            # Source explanations must pass the domain's current withholding/integrity checks.
+            "result": None
+            if run.workflow_type == "local_source_explanation"
+            or registry.workflow_owner(run.workflow_type) == "local-explanation"
+            else task.result,
             "depends_on": [{"task": k, "condition": c} for k, c in deps],
             "attempts": [AttemptRead.model_validate(a) for a in attempts],
         }

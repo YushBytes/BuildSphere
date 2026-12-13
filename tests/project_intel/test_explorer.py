@@ -24,7 +24,7 @@ def test_directory_source_outline_and_scope(client, analyzed, project, user, oth
     names = root.json()["items"]
     assert names and all("/" not in item["name"] for item in names)
     assert client.get(url + "/directory", params={"prefix": "../"}, headers=headers).status_code == 422
-    assert client.get(url + "/directory", headers=auth(other_user.id)).status_code == 403
+    assert client.get(url + "/directory", headers=auth(other_user.id)).status_code == 404
     assert client.get(url.replace(analyzed["snapshot_id"], "0" * 36) + "/directory", headers=headers).status_code == 404
     with get_session_factory()() as db:
         file = db.scalar(
@@ -193,3 +193,148 @@ def test_long_unicode_and_untrusted_source_remain_bounded(client, wired, project
     assert empty["total_lines"] == 0 and empty["lines"] == [] and empty["complete"]
     directory = client.get(url + "/directory", headers=headers).json()
     assert any(item["name"] == "深い" and item["kind"] == "directory" for item in directory["items"])
+
+
+def test_foreign_and_unknown_source_context_have_the_same_response(client, analyzed, project, other_user):
+    url = base(project, analyzed)
+    for action, params in [
+        ("directory", {}),
+        ("source", {"path": "app/main.py"}),
+        ("outline", {"path": "app/main.py"}),
+        ("search", {"query": "main"}),
+    ]:
+        denied = client.get(url + "/" + action, params=params, headers=auth(other_user.id))
+        absent = client.get(
+            url.replace(project.id, "00000000-0000-4000-8000-000000000000") + "/" + action,
+            params=params,
+            headers=auth(other_user.id),
+        )
+        assert denied.status_code == absent.status_code == 404
+        assert denied.json() == absent.json()
+
+
+def test_natural_language_discovery_ranks_actual_paths_and_declarations(client, analyzed, project, user):
+    url = base(project, analyzed)
+    for question in ["Where is authentication implemented?", "Where is get_current_user implemented?"]:
+        response = client.get(url + "/search", params={"mode": "discovery", "query": question}, headers=auth(user.id))
+        assert response.status_code == 200, response.text
+        results = response.json()
+        assert any(item["path"] == "app/auth.py" for item in results["items"])
+        assert results["terms"] and "not embeddings" in results["semantics"]
+
+
+def test_exact_entity_rejects_unknown_and_wrong_file_context(client, analyzed, project, user):
+    from src.project_intel.models import GraphNode
+
+    with get_session_factory()() as db:
+        node = db.scalar(
+            select(GraphNode).where(
+                GraphNode.analysis_id == analyzed["analysis_id"],
+                GraphNode.path == "app/main.py",
+                GraphNode.kind == "file",
+            )
+        )
+        identifier = node.node_id
+    url = base(project, analyzed) + "/entity"
+    headers = auth(user.id)
+    result = client.get(url, params={"node": identifier, "path": "app/main.py"}, headers=headers)
+    assert result.status_code == 200 and result.json()["node"]["id"] == identifier
+    mismatch = client.get(url, params={"node": identifier, "path": "app/auth.py"}, headers=headers)
+    absent = client.get(url, params={"node": "f" * 24, "path": "app/auth.py"}, headers=headers)
+    assert mismatch.status_code == absent.status_code == 404 and mismatch.json() == absent.json()
+
+
+def test_literal_search_can_cover_a_single_complete_file(client, analyzed, project, user):
+    result = client.get(
+        base(project, analyzed) + "/search",
+        params={"query": "def ", "mode": "literal", "file": "app/auth.py"},
+        headers=auth(user.id),
+    )
+    assert result.status_code == 200
+    assert result.json()["items"] and all(item["path"] == "app/auth.py" for item in result.json()["items"])
+
+
+def test_saved_explanation_cannot_bypass_later_source_withholding(client, analyzed, project, user):
+    import api as api_module
+    from src.project_intel.models import GraphNode
+    from tests.workflow_support import run_until_settled
+
+    with get_session_factory()() as db:
+        node = db.scalar(
+            select(GraphNode).where(
+                GraphNode.analysis_id == analyzed["analysis_id"],
+                GraphNode.kind == "file",
+                GraphNode.path == "pyproject.toml",
+            )
+        )
+        identifier = node.node_id
+    root = f"/v1/projects/{project.id}/repository"
+    headers = auth(user.id)
+    created = client.post(
+        root + "/explanations",
+        headers=headers,
+        json={
+            "version_id": analyzed["snapshot_id"],
+            "analysis_id": analyzed["analysis_id"],
+            "symbol_id": identifier,
+            "question": "What is the declared project name?",
+        },
+    )
+    assert created.status_code == 202, created.text
+    job = created.json()["id"]
+    assert run_until_settled(api_module.app.state.boom_registry, job) == "completed"
+    assert client.get(root + "/explanations/" + job, headers=headers).json()["result"]
+    with get_session_factory()() as db:
+        record = db.scalar(
+            select(SnapshotFile).where(
+                SnapshotFile.snapshot_id == analyzed["snapshot_id"], SnapshotFile.path == "pyproject.toml"
+            )
+        )
+        record.content_status = "secret_excluded"
+        db.commit()
+    protected = client.get(root + "/explanations/" + job, headers=headers)
+    assert protected.status_code == 200 and protected.json()["status"] == "failed"
+    assert protected.json()["result"] is None and protected.json()["error_code"] == "SOURCE_UNAVAILABLE"
+
+
+def test_raw_archive_and_generic_task_views_do_not_bypass_source_protection(client, analyzed, project, user):
+    import api as api_module
+    from src.boom.engine.models import WorkflowRun
+    from src.project_intel.models import GraphNode
+    from tests.workflow_support import run_until_settled
+
+    headers = auth(user.id)
+    archive_id = analyzed["acquisition"]["archive_artifact_id"]
+    archive = client.get(f"/v1/projects/{project.id}/artifacts/{archive_id}/content", headers=headers)
+    assert archive.status_code == 409 and archive.json()["code"] == "source_archive_restricted"
+    assert "AKIAABCDEFGHIJKLMNOP" not in archive.text
+    with get_session_factory()() as db:
+        file = db.scalar(
+            select(GraphNode).where(
+                GraphNode.analysis_id == analyzed["analysis_id"],
+                GraphNode.kind == "file",
+                GraphNode.path == "pyproject.toml",
+            )
+        )
+        node = file.node_id
+    root = f"/v1/projects/{project.id}/repository"
+    created = client.post(
+        root + "/explanations",
+        headers=headers,
+        json={
+            "version_id": analyzed["snapshot_id"],
+            "analysis_id": analyzed["analysis_id"],
+            "symbol_id": node,
+            "question": "What is the declared project name?",
+        },
+    )
+    assert created.status_code == 202, created.text
+    identifier = created.json()["id"]
+    assert run_until_settled(api_module.app.state.boom_registry, identifier) == "completed"
+    with get_session_factory()() as db:
+        run = db.get(WorkflowRun, identifier)
+        task = run.tasks[0].id
+    generic = client.get(f"/v1/projects/{project.id}/runs/{identifier}/tasks/{task}", headers=headers)
+    assert generic.status_code == 200, generic.text
+    assert generic.json()["result"] is None
+    assert client.get(root + "/explanations/" + identifier, headers=headers).json()["result"]

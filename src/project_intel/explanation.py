@@ -21,7 +21,7 @@ from .foundation import SourceEvidence, source_evidence
 from .models import GraphEdge, GraphNode, ProjectAnalysis
 from .source import SourceUnavailable, excerpt
 
-PROMPT_VERSION = 8
+PROMPT_VERSION = 10
 INDEX_VERSION = 1
 # Positive grammar for a few operational assertions the static workflow cannot establish.
 # This guard complements the provenance boundary and is not a general semantic classifier.
@@ -66,10 +66,35 @@ class Draft(BaseModel):
     uncertainty: str = Field(max_length=300)
 
 
+class CodeReadingAction(DraftClaim):
+    text: str = Field(min_length=20, max_length=240)
+    action: Literal["read", "inspect", "trace", "compare"]
+
+
 class CodeDraft(Draft):
     claims: list[DraftClaim] = Field(min_length=2, max_length=4)
-    concept_definition: str = Field(min_length=12, max_length=240)
-    next_reading: DraftClaim
+    concept: Literal["function", "class", "parameter", "variable", "return", "condition", "call", "static_analysis"]
+    next_reading: CodeReadingAction
+
+
+class InterviewDraft(CodeDraft):
+    study_question: str = Field(min_length=12, max_length=240)
+
+
+CONCEPTS = {
+    "function": "A function is a named unit of reusable code that can accept inputs and return a value.",
+    "class": "A class groups related behavior and can define how instances hold and use data.",
+    "parameter": "A parameter is a name in a function declaration that receives a value from a caller.",
+    "variable": "A variable is a name bound to a value; an assignment establishes or changes that binding.",
+    "return": "A return statement ends the current function call and supplies its result to the caller.",
+    "condition": "A condition is an expression checked to choose between possible branches of code.",
+    "call": (
+        "A call requests a function's behavior with arguments. Static source alone does not prove a successful run."
+    ),
+    "static_analysis": (
+        "Static analysis inspects source without executing it; runtime-dependent behavior may remain unresolved."
+    ),
+}
 
 
 class Claim(BaseModel):
@@ -82,7 +107,10 @@ class Claim(BaseModel):
 
 class CodeTeaching(BaseModel):
     concept_definition: str
+    concept_origin: Literal["reference_glossary"]
+    study_question: str | None = None
     next_reading: Claim
+    next_action: Literal["read", "inspect", "trace", "compare"]
 
 
 class Explanation(BaseModel):
@@ -213,6 +241,17 @@ def retrieve(
     return evidence
 
 
+def _validate_code_paths(text: str, records: list[SourceEvidence]) -> None:
+    paths = re.findall(
+        r"[\w./-]+\.(?:py|tsx?|jsx?|java|go|rs|json|sql|ya?ml|md|html|css|toml|ini|cfg|sh|cpp|c|h|cs|php|rb|kt)\b(?!\s*\()",
+        text,
+    )
+    for path in paths:
+        matches = {record.path for record in records if record.path == path or record.path.endswith("/" + path)}
+        if len(matches) != 1:
+            raise LLMResponseError("The model named a source file outside its supplied evidence.")
+
+
 def explain(
     client: LLMClient,
     question: str,
@@ -283,8 +322,11 @@ def explain(
             snippets.append(snippet)
     if not supplied or supplied.get("1") is not evidence[0]:
         raise LLMResponseError("The selected source is too large for the local explanation budget.")
-    schema = (CodeDraft if code_kind else Draft).model_json_schema()
-    schema["$defs"]["DraftClaim"]["properties"]["citations"]["items"]["enum"] = list(supplied)
+    draft_type = InterviewDraft if code_kind == "interview" else CodeDraft if code_kind else Draft
+    schema = draft_type.model_json_schema()
+    for definition in schema.get("$defs", {}).values():
+        if "citations" in definition.get("properties", {}):
+            definition["properties"]["citations"]["items"]["enum"] = list(supplied)
     if code_kind:
         schema["$defs"]["DraftClaim"]["properties"]["text"]["description"] = (
             "Name at least one exact visible source identifier or path. Put general limitations in uncertainty."
@@ -298,17 +340,23 @@ def explain(
     if code_kind:
         instruction += (
             f" Explain this {code_kind} source context. {depth.get(level, depth['developer'])} "
-            "Return concept_definition as one concise general definition of an essential programming term, "
-            "kept separate from project facts. Return next_reading as a concrete reading action naming a visible "
+            "Choose concept as the most useful general programming term from the schema. "
+            "Return next_reading with an explicit action and a useful instruction of at least 20 characters "
+            "naming a visible "
             "source identifier and citing its source location. Never omit these fields. "
             "Describe dictionary entries as actual keys and values; do not invent boolean flags. "
             "Every claim must name an exact visible source identifier or path, not just 'this function'. "
             "Put generic limitations in uncertainty instead of an unsupported factual claim. "
-            "Give 2 to 4 concise source-cited claims covering purpose and important visible logic, "
+            "Give 2 to 4 concise, nonrepetitive source-cited claims covering purpose and important visible logic, "
             "inputs/outputs or explicit error behavior where present, and a useful next source-reading action. "
             "Do not invent caller behavior, developer motives or absent implementation. "
             "For a walkthrough explain static educational order, never observed execution. "
-            "For interview study give a source-specific question and supported answer, never personal ownership. "
+            "For interview study provide study_question as a question naming a visible source identifier; "
+            "answer it in claims, never invent personal ownership. "
+            "Never derive filenames from variable names. Only name source paths supplied in the evidence. "
+            "Next-reading actions may inspect a visible import or call; never invent a dependency file. "
+            "Do not describe a function as saving to storage merely because its name says persist or save. "
+            "Distinguish a returned dictionary from an actual database or filesystem write. "
             "If source is insufficient, say precisely what is missing."
         )
     if purpose != "source":
@@ -335,20 +383,36 @@ def explain(
         )
     )
     try:
-        draft = (CodeDraft if code_kind else Draft).model_validate_json(answer.text)
+        draft = draft_type.model_validate_json(answer.text)
     except ValidationError:
         raise LLMResponseError("The local model's explanation did not match the required schema.") from None
     claims: list[Claim] = []
     draft_claims = [*draft.claims, *([draft.next_reading] if isinstance(draft, CodeDraft) else [])]
-    if isinstance(draft, CodeDraft) and (
-        instruction_like(draft.concept_definition) or _OBSERVATION_ASSERTION.search(draft.concept_definition)
-    ):
-        raise LLMResponseError("The model inserted an unsafe assertion into the concept definition.")
+    if isinstance(draft, InterviewDraft):
+        _validate_code_paths(draft.study_question, list(supplied.values()))
+        if instruction_like(draft.study_question) or _OBSERVATION_ASSERTION.search(draft.study_question):
+            raise LLMResponseError("The model produced an unsafe or unsupported study question.")
+
     for index, item in enumerate(draft_claims, start=1):
         if not set(item.citations) <= supplied.keys():
             raise LLMResponseError("The local model cited evidence outside the retrieved source.")
         if _OBSERVATION_ASSERTION.search(item.text):
             raise LLMResponseError("The model asserted an observation this static analysis cannot verify.")
+        if code_kind:
+            cited_records = [supplied[key] for key in item.citations]
+            _validate_code_paths(item.text, list(supplied.values()))
+            for number in re.findall(r"\blines?\s+(\d+)\b", item.text, re.IGNORECASE):
+                line = int(number)
+                if not any(record.start_line <= line <= record.end_line for record in cited_records):
+                    raise LLMResponseError("The model named a line outside its cited source ranges.")
+                if re.search(r"(?:signature|definition).{0,80}\bline\s+" + number, item.text, re.IGNORECASE):
+                    actual = [
+                        record.lines[line - record.start_line]
+                        for record in cited_records
+                        if record.start_line <= line <= record.end_line
+                    ]
+                    if not any(re.search(r"\b(?:def|class|function|interface|type)\b", text) for text in actual):
+                        raise LLMResponseError("The claimed declaration line does not contain a supported declaration.")
         support_check = "scope_validated"
         if purpose != "source" or code_kind:
             if _UNTRUSTED_INSTRUCTION.search(item.text):
@@ -391,7 +455,13 @@ def explain(
         )
     teaching = None
     if isinstance(draft, CodeDraft):
-        teaching = CodeTeaching(concept_definition=redact(draft.concept_definition), next_reading=claims.pop())
+        teaching = CodeTeaching(
+            concept_origin="reference_glossary",
+            next_action=draft.next_reading.action,
+            concept_definition=CONCEPTS[draft.concept],
+            next_reading=claims.pop(),
+            study_question=redact(draft.study_question) if isinstance(draft, InterviewDraft) else None,
+        )
     return Explanation(
         teaching=teaching,
         claims=claims,
