@@ -1,0 +1,116 @@
+{
+  "capture": "Timestamped actual browser frames plus a digital tap of the SAME playback graph after its mute control. No physical speaker/acoustic-quality claim.",
+  "frames": [
+    {
+      "file": "frame-00000.jpg",
+      "at": 1797222632981.055
+    },
+    {
+      "file": "frame-00001.jpg",
+      "at": 1797222633130.864
+    },
+    {
+      "file": "frame-00002.jpg",
+      "at": 1797222633730.7998
+    },
+    {
+      "file": "frame-00003.jpg",
+      "at": 1797222633880.83
+    },
+    {
+      "file": "frame-00004.jpg",
+      "at": 1797222634014.119
+    },
+    {
+      "file": "frame-00005.jpg",
+      "at": 1797222634147.5078
+    },
+    {
+      "file": "frame-00006.jpg",
+      "at": 1797222634730.711
+    },
+    {
+      "file": "frame-00007.jpg",
+      "at": 1797222635330.6638
+    },
+    {
+      "file": "frame-00008.jpg",
+      "at": 1797222635613.952
+    },
+    {
+      "file": "frame-00009.jpg",
+      "at": 1797222635863.916
+    },
+    {
+      "file": "frame-00010.jpg",
+      "at": 1797222636115.205
+    },
+    {
+      "file": "frame-00011.jpg",
+      "at": 1797222636680.5688
+    },
+    {
+      "file": "frame-00012.jpg",
+      "at": 1797222636830.523
+    }
+  ],
+  "events": [],
+  "errors": [],
+  "api": [
+    {
+      "route": "context",
+      "status": 200,
+      "body": {
+        "selection": {
+          "version_id": "deb80d38-a90d-4b2a-ab42-b24a98856173",
+          "analysis_id": "f0a8d179-0107-4424-94b2-76d6afa4ea0a",
+          "node_id": "137aed908e6cfbadf7f4fb45",
+          "path": "study.py",
+          "start_line": null,
+          "end_line": null,
+          "page": "xray",
+          "mode": "journey",
+          "relationship_id": "0603af7f926201a5d85c569b",
+          "topic_id": null,
+          "step_id": null,
+          "finding_id": null,
+          "explanation_id": null,
+          "project_id": "3a03f877-3e87-41dc-8295-d255e88b32d7",
+          "node_name": "create_order",
+          "node_kind": "function"
+        },
+        "speech": {
+          "stt": {
+            "available": true,
+            "reason": null
+          },
+          "tts": {
+            "available": true,
+            "reason": null
+          },
+          "language": "en",
+          "voice": "af_heart",
+          "max_recording_seconds": 20,
+          "raw_audio_retained": false,
+          "turn_boundary": "explicit-half-duplex",
+          "native_speech_preemption": false
+        }
+      }
+    },
+    {
+      "route": "turns",
+      "status": 202,
+      "body": {
+        "id": "a2211b3c-9a86-4271-a96b-c2a0f1f113d9",
+        "version_id": "deb80d38-a90d-4b2a-ab42-b24a98856173",
+        "analysis_id": "f0a8d179-0107-4424-94b2-76d6afa4ea0a",
+        "status": "pending",
+        "error_code": null,
+        "error_message": null,
+        "result": null,
+        "cached": false
+      }
+    }
+  ],
+  "failure": "Error: PROJECT GUIDE · LOCAL\nNeeds attention\n\nstudy.py · create_order\n\nNo unvalidated answer will be spoken. You can still inspect the source.\n\nThe spoken claim did not name its exact cited source identifier.\n\nRecord question\nStop\nYour question\nReview the transcript before sending\nExplanation depth\nBeginner\nDeveloper\nAdvanced\nAsk guide\nSpeak answers\nMute playback\nFollow source cues\nAnimate guide visuals\nInclude recent turns\nConversation & privacy\nMeasured response timings"
+}

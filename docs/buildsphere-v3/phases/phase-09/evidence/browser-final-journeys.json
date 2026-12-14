@@ -1,0 +1,264 @@
+{
+  "input": "Injected synthetic speech, NOT physical microphone verification",
+  "checks": [
+    {
+      "name": "actual-injected-capture-STT-reviewed-submit-Qwen-TTS-playback",
+      "status": "passed"
+    },
+    {
+      "name": "real-narration-advances-authorized-learning-step",
+      "status": "passed",
+      "topic": "feature:3b01326f10a56854548e1ed7",
+      "step": "bc502ee7066c706327cef61f"
+    }
+  ],
+  "events": [
+    {
+      "kind": "metric",
+      "transcriptionMs": 1500,
+      "measuredAt": 8272.60000000894
+    },
+    {
+      "kind": "metric",
+      "answerMs": 46636.10000000894,
+      "firstTokenMs": 21906,
+      "measuredAt": 55295.70000000298
+    },
+    {
+      "kind": "metric",
+      "ttsMs": 4437,
+      "measuredAt": 59826.79999999702
+    },
+    {
+      "kind": "metric",
+      "firstAudioMs": 51312.10000000894,
+      "measuredAt": 59971.40000000596
+    },
+    {
+      "kind": "segment",
+      "runId": "92297d66-d5ee-40ca-8820-2441ebf9cfa7",
+      "segmentId": "1",
+      "boundary": 59971.60000000894,
+      "position": 0
+    },
+    {
+      "kind": "metric",
+      "cueMs": 5.699999988079071,
+      "measuredAt": 59977.40000000596
+    },
+    {
+      "kind": "navigation",
+      "id": "25b72fe8e29bee94aeca8fbe",
+      "type": "open_source",
+      "url": "/projects/3a03f877-3e87-41dc-8295-d255e88b32d7/code?analysis=f0a8d179-0107-4424-94b2-76d6afa4ea0a&version=deb80d38-a90d-4b2a-ab42-b24a98856173&node=137aed908e6cfbadf7f4fb45&guide_cue=1&file=study.py&line=17&end=19",
+      "project_id": "3a03f877-3e87-41dc-8295-d255e88b32d7",
+      "version_id": "deb80d38-a90d-4b2a-ab42-b24a98856173",
+      "analysis_id": "f0a8d179-0107-4424-94b2-76d6afa4ea0a",
+      "path": "study.py",
+      "node_id": "137aed908e6cfbadf7f4fb45",
+      "start_line": 17,
+      "end_line": 19,
+      "boundary": 59971.60000000894
+    },
+    {
+      "kind": "metric",
+      "ttsMs": 5360,
+      "measuredAt": 65260.90000000596
+    },
+    {
+      "kind": "segment",
+      "runId": "92297d66-d5ee-40ca-8820-2441ebf9cfa7",
+      "segmentId": "2",
+      "boundary": 65320.70000000298,
+      "position": 0
+    },
+    {
+      "kind": "metric",
+      "cueMs": 2.5999999940395355,
+      "measuredAt": 65323.5
+    },
+    {
+      "kind": "navigation",
+      "id": "3960790cfb2a297cbcd7c25e",
+      "type": "open_source",
+      "url": "/projects/3a03f877-3e87-41dc-8295-d255e88b32d7/code?analysis=f0a8d179-0107-4424-94b2-76d6afa4ea0a&version=deb80d38-a90d-4b2a-ab42-b24a98856173&node=82b0cefb6e04aa56d52a1a06&guide_cue=2&file=study.py&line=1&end=12",
+      "project_id": "3a03f877-3e87-41dc-8295-d255e88b32d7",
+      "version_id": "deb80d38-a90d-4b2a-ab42-b24a98856173",
+      "analysis_id": "f0a8d179-0107-4424-94b2-76d6afa4ea0a",
+      "path": "study.py",
+      "node_id": "82b0cefb6e04aa56d52a1a06",
+      "start_line": 1,
+      "end_line": 12,
+      "boundary": 65320.70000000298
+    },
+    {
+      "kind": "metric",
+      "ttsMs": 3610,
+      "measuredAt": 72047.40000000596
+    },
+    {
+      "kind": "segment",
+      "runId": "92297d66-d5ee-40ca-8820-2441ebf9cfa7",
+      "segmentId": "3",
+      "boundary": 72124,
+      "position": 0
+    },
+    {
+      "kind": "metric",
+      "cueMs": 1.2000000029802322,
+      "measuredAt": 72125.29999999702
+    },
+    {
+      "kind": "navigation",
+      "id": "1564e125ab342eff2dc6251f",
+      "type": "open_source",
+      "url": "/projects/3a03f877-3e87-41dc-8295-d255e88b32d7/code?analysis=f0a8d179-0107-4424-94b2-76d6afa4ea0a&version=deb80d38-a90d-4b2a-ab42-b24a98856173&node=a23f98ab28ec7736d163015e&guide_cue=3&file=study.py&line=14&end=15",
+      "project_id": "3a03f877-3e87-41dc-8295-d255e88b32d7",
+      "version_id": "deb80d38-a90d-4b2a-ab42-b24a98856173",
+      "analysis_id": "f0a8d179-0107-4424-94b2-76d6afa4ea0a",
+      "path": "study.py",
+      "node_id": "a23f98ab28ec7736d163015e",
+      "start_line": 14,
+      "end_line": 15,
+      "boundary": 72124
+    },
+    {
+      "kind": "metric",
+      "ttsMs": 4781,
+      "measuredAt": 77119.29999999702
+    },
+    {
+      "kind": "segment",
+      "runId": "92297d66-d5ee-40ca-8820-2441ebf9cfa7",
+      "segmentId": "next",
+      "boundary": 77170.90000000596,
+      "position": 0
+    },
+    {
+      "kind": "metric",
+      "cueMs": 1.0999999940395355,
+      "measuredAt": 77172
+    },
+    {
+      "kind": "navigation",
+      "id": "82988c29bc7454e00672d029",
+      "type": "open_source",
+      "url": "/projects/3a03f877-3e87-41dc-8295-d255e88b32d7/code?analysis=f0a8d179-0107-4424-94b2-76d6afa4ea0a&version=deb80d38-a90d-4b2a-ab42-b24a98856173&node=82b0cefb6e04aa56d52a1a06&guide_cue=next&file=study.py&line=1&end=12",
+      "project_id": "3a03f877-3e87-41dc-8295-d255e88b32d7",
+      "version_id": "deb80d38-a90d-4b2a-ab42-b24a98856173",
+      "analysis_id": "f0a8d179-0107-4424-94b2-76d6afa4ea0a",
+      "path": "study.py",
+      "node_id": "82b0cefb6e04aa56d52a1a06",
+      "start_line": 1,
+      "end_line": 12,
+      "boundary": 77170.90000000596
+    },
+    {
+      "kind": "metric",
+      "answerMs": 570.7999999970198,
+      "firstTokenMs": null,
+      "measuredAt": 1534.2999999970198
+    },
+    {
+      "kind": "metric",
+      "ttsMs": 4594,
+      "measuredAt": 7033.29999999702
+    },
+    {
+      "kind": "metric",
+      "firstAudioMs": 6140.20000000298,
+      "measuredAt": 7103.70000000298
+    },
+    {
+      "kind": "segment",
+      "runId": "c22f54b6-1683-444a-ac9b-2123eee2b034",
+      "segmentId": "1",
+      "boundary": 7103.79999999702,
+      "position": 0
+    },
+    {
+      "kind": "metric",
+      "cueMs": 0.9000000059604645,
+      "measuredAt": 7104.70000000298
+    },
+    {
+      "kind": "navigation",
+      "id": "af5100e0ff65633072c45a9c",
+      "type": "walkthrough_step",
+      "url": "/projects/3a03f877-3e87-41dc-8295-d255e88b32d7/learn?analysis=f0a8d179-0107-4424-94b2-76d6afa4ea0a&version=deb80d38-a90d-4b2a-ab42-b24a98856173&node=3b01326f10a56854548e1ed7&guide_cue=1&file=study.py&line=21&end=23&origin=learn&topic=feature%3A3b01326f10a56854548e1ed7&step=3b01326f10a56854548e1ed7",
+      "project_id": "3a03f877-3e87-41dc-8295-d255e88b32d7",
+      "version_id": "deb80d38-a90d-4b2a-ab42-b24a98856173",
+      "analysis_id": "f0a8d179-0107-4424-94b2-76d6afa4ea0a",
+      "path": "study.py",
+      "node_id": "3b01326f10a56854548e1ed7",
+      "start_line": 21,
+      "end_line": 23,
+      "topic_id": "feature:3b01326f10a56854548e1ed7",
+      "step_id": "3b01326f10a56854548e1ed7",
+      "boundary": 7103.79999999702
+    },
+    {
+      "kind": "focus-applied",
+      "topic": "feature:3b01326f10a56854548e1ed7",
+      "step": "3b01326f10a56854548e1ed7",
+      "cue": "1",
+      "at": 7195.79999999702
+    },
+    {
+      "kind": "metric",
+      "ttsMs": 4985,
+      "measuredAt": 13031.40000000596
+    },
+    {
+      "kind": "segment",
+      "runId": "c22f54b6-1683-444a-ac9b-2123eee2b034",
+      "segmentId": "concept",
+      "boundary": 13082,
+      "position": 0
+    },
+    {
+      "kind": "metric",
+      "ttsMs": 4281,
+      "measuredAt": 20023
+    },
+    {
+      "kind": "segment",
+      "runId": "c22f54b6-1683-444a-ac9b-2123eee2b034",
+      "segmentId": "next",
+      "boundary": 20089,
+      "position": 0
+    },
+    {
+      "kind": "metric",
+      "cueMs": 1.2000000029802322,
+      "measuredAt": 20090.20000000298
+    },
+    {
+      "kind": "navigation",
+      "id": "45516f9f0453ec9d73ca2fbe",
+      "type": "walkthrough_step",
+      "url": "/projects/3a03f877-3e87-41dc-8295-d255e88b32d7/learn?analysis=f0a8d179-0107-4424-94b2-76d6afa4ea0a&version=deb80d38-a90d-4b2a-ab42-b24a98856173&node=82b0cefb6e04aa56d52a1a06&guide_cue=next&file=study.py&line=1&end=12&origin=learn&topic=feature%3A3b01326f10a56854548e1ed7&step=bc502ee7066c706327cef61f",
+      "project_id": "3a03f877-3e87-41dc-8295-d255e88b32d7",
+      "version_id": "deb80d38-a90d-4b2a-ab42-b24a98856173",
+      "analysis_id": "f0a8d179-0107-4424-94b2-76d6afa4ea0a",
+      "path": "study.py",
+      "node_id": "82b0cefb6e04aa56d52a1a06",
+      "start_line": 1,
+      "end_line": 12,
+      "topic_id": "feature:3b01326f10a56854548e1ed7",
+      "step_id": "bc502ee7066c706327cef61f",
+      "boundary": 20089
+    },
+    {
+      "kind": "focus-applied",
+      "topic": "feature:3b01326f10a56854548e1ed7",
+      "step": "bc502ee7066c706327cef61f",
+      "cue": "next",
+      "at": 20175.79999999702
+    }
+  ],
+  "errors": [],
+  "recognized": "Explain Create Order using the selected source.",
+  "voiceText": "PROJECT GUIDE · LOCAL\nReady when you are\n\nstudy.py · study.py\n\nAnswer finished. Ask a follow-up or replay it.\n\nRecord question\nStop\nReplay\nYour question\nReview the transcript before sending\nExplanation depth\nBeginner\nDeveloper\nAdvanced\nAsk guide\nSpeak answers\nMute playback\nFollow source cues\nAnimate guide visuals\nInclude recent turns\nAI interpretation · cited source\n\nstudy.py:17 shows create_order calls service.build and persist_order.\n\nstudy.py:17–19\n\nstudy.py:5-9 defines OrderService.build to validate quantity and return a dictionary.\n\nstudy.py:1–12\n\nstudy.py:14 shows persist_order returns a dictionary with the order data.\n\nstudy.py:14–15\nSuggested reading\n\nstudy.py: inspect service.build to see how it constructs the order dictionary before persist_order is called.\n\nstudy.py:1–12\n\nThese explanations are interpretations of static source.\n\nConversation & privacy\nMeasured response timings",
+  "learningUrl": "https://localhost:3455/projects/3a03f877-3e87-41dc-8295-d255e88b32d7/learn?analysis=f0a8d179-0107-4424-94b2-76d6afa4ea0a&version=deb80d38-a90d-4b2a-ab42-b24a98856173&node=82b0cefb6e04aa56d52a1a06&guide_cue=next&file=study.py&line=1&end=12&origin=learn&topic=feature%3A3b01326f10a56854548e1ed7&step=bc502ee7066c706327cef61f&guide_motion=animate"
+}

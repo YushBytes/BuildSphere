@@ -1,0 +1,500 @@
+{
+  "capture": "Timestamped actual browser frames plus a digital tap of the SAME playback graph after its mute control. No physical speaker/acoustic-quality claim.",
+  "events": [
+    {
+      "name": "metric",
+      "answerMs": 607.2999999970198,
+      "firstTokenMs": null,
+      "measuredAt": 6647.29999999702,
+      "received": 1797223205931
+    },
+    {
+      "name": "metric",
+      "ttsMs": 8062,
+      "measuredAt": 14925.29999999702,
+      "received": 1797223214204
+    },
+    {
+      "name": "metric",
+      "firstAudioMs": 9048,
+      "measuredAt": 15087.90000000596,
+      "received": 1797223214368
+    },
+    {
+      "name": "segment",
+      "runId": "ca96ce5f-6fa4-4adb-9393-8950de38bf78",
+      "segmentId": "1",
+      "boundary": 15088.5,
+      "position": 0,
+      "received": 1797223214368
+    },
+    {
+      "name": "metric",
+      "cueMs": 5,
+      "measuredAt": 15093.5,
+      "received": 1797223214412
+    },
+    {
+      "name": "navigation",
+      "id": "da4eeed7fc3e6241e20c8547",
+      "type": "highlight_relationship",
+      "url": "/projects/3a03f877-3e87-41dc-8295-d255e88b32d7/xray?analysis=f0a8d179-0107-4424-94b2-76d6afa4ea0a&version=deb80d38-a90d-4b2a-ab42-b24a98856173&node=137aed908e6cfbadf7f4fb45&guide_cue=1&mode=Journey&relationship=0603af7f926201a5d85c569b",
+      "project_id": "3a03f877-3e87-41dc-8295-d255e88b32d7",
+      "version_id": "deb80d38-a90d-4b2a-ab42-b24a98856173",
+      "analysis_id": "f0a8d179-0107-4424-94b2-76d6afa4ea0a",
+      "path": "study.py",
+      "node_id": "137aed908e6cfbadf7f4fb45",
+      "start_line": 17,
+      "end_line": 19,
+      "boundary": 15088.5,
+      "received": 1797223214420
+    },
+    {
+      "name": "focus-applied",
+      "node": "137aed908e6cfbadf7f4fb45",
+      "cue": "1",
+      "at": 15552,
+      "received": 1797223215033
+    },
+    {
+      "name": "camera-settled",
+      "node": "137aed908e6cfbadf7f4fb45",
+      "cue": "1",
+      "at": 16120.5,
+      "received": 1797223215460
+    },
+    {
+      "name": "metric",
+      "ttsMs": 6313,
+      "measuredAt": 21515.40000000596,
+      "received": 1797223220806
+    },
+    {
+      "name": "segment",
+      "runId": "ca96ce5f-6fa4-4adb-9393-8950de38bf78",
+      "segmentId": "next",
+      "boundary": 21642.70000000298,
+      "position": 0.01093,
+      "received": 1797223220948
+    },
+    {
+      "name": "metric",
+      "cueMs": 2.2999999970197678,
+      "measuredAt": 21645.09999999404,
+      "received": 1797223220974
+    },
+    {
+      "name": "navigation",
+      "id": "58dcccfc74334004ea010665",
+      "type": "highlight_relationship",
+      "url": "/projects/3a03f877-3e87-41dc-8295-d255e88b32d7/xray?analysis=f0a8d179-0107-4424-94b2-76d6afa4ea0a&version=deb80d38-a90d-4b2a-ab42-b24a98856173&node=137aed908e6cfbadf7f4fb45&guide_cue=next&mode=Journey&relationship=0603af7f926201a5d85c569b",
+      "project_id": "3a03f877-3e87-41dc-8295-d255e88b32d7",
+      "version_id": "deb80d38-a90d-4b2a-ab42-b24a98856173",
+      "analysis_id": "f0a8d179-0107-4424-94b2-76d6afa4ea0a",
+      "path": "study.py",
+      "node_id": "137aed908e6cfbadf7f4fb45",
+      "start_line": 14,
+      "end_line": 15,
+      "boundary": 21642.70000000298,
+      "received": 1797223220974
+    },
+    {
+      "name": "focus-applied",
+      "node": "137aed908e6cfbadf7f4fb45",
+      "cue": "next",
+      "at": 21794.70000000298,
+      "received": 1797223221081
+    },
+    {
+      "name": "camera-settled",
+      "node": "137aed908e6cfbadf7f4fb45",
+      "cue": "next",
+      "at": 21799,
+      "received": 1797223221084
+    }
+  ],
+  "errors": [],
+  "api": [
+    {
+      "route": "context",
+      "status": 200,
+      "body": {
+        "selection": {
+          "version_id": "deb80d38-a90d-4b2a-ab42-b24a98856173",
+          "analysis_id": "f0a8d179-0107-4424-94b2-76d6afa4ea0a",
+          "node_id": "137aed908e6cfbadf7f4fb45",
+          "path": "study.py",
+          "start_line": null,
+          "end_line": null,
+          "page": "xray",
+          "mode": "journey",
+          "relationship_id": "0603af7f926201a5d85c569b",
+          "topic_id": null,
+          "step_id": null,
+          "finding_id": null,
+          "explanation_id": null,
+          "project_id": "3a03f877-3e87-41dc-8295-d255e88b32d7",
+          "node_name": "create_order",
+          "node_kind": "function"
+        },
+        "speech": {
+          "stt": {
+            "available": true,
+            "reason": null
+          },
+          "tts": {
+            "available": true,
+            "reason": null
+          },
+          "language": "en",
+          "voice": "af_heart",
+          "max_recording_seconds": 20,
+          "raw_audio_retained": false,
+          "turn_boundary": "explicit-half-duplex",
+          "native_speech_preemption": false
+        }
+      }
+    },
+    {
+      "route": "turns",
+      "status": 200,
+      "body": {
+        "id": "ca96ce5f-6fa4-4adb-9393-8950de38bf78",
+        "version_id": "deb80d38-a90d-4b2a-ab42-b24a98856173",
+        "analysis_id": "f0a8d179-0107-4424-94b2-76d6afa4ea0a",
+        "status": "completed",
+        "error_code": null,
+        "error_message": null,
+        "result": {
+          "claims": [
+            {
+              "id": "1",
+              "category": "ai_inferred",
+              "text": "create_order calls persist_order in study.py.",
+              "evidence_ids": [
+                "59129aef83e868a3ef79f868ffb94ccbb4b759247f45a53bec406fbb4683fc77"
+              ],
+              "support_check": "identifier_anchor_validated_not_semantically_proven"
+            }
+          ],
+          "uncertainty": "These explanations are interpretations of static source.",
+          "evidence": [
+            {
+              "category": "source_confirmed",
+              "id": "59129aef83e868a3ef79f868ffb94ccbb4b759247f45a53bec406fbb4683fc77",
+              "project_id": "3a03f877-3e87-41dc-8295-d255e88b32d7",
+              "version_id": "deb80d38-a90d-4b2a-ab42-b24a98856173",
+              "analysis_id": "f0a8d179-0107-4424-94b2-76d6afa4ea0a",
+              "producer_version": "pi-2.3",
+              "symbol_id": "137aed908e6cfbadf7f4fb45",
+              "declared_route": null,
+              "file_id": "30f7db4b-b43c-40fe-98c0-96d0f50364f1",
+              "path": "study.py",
+              "sha256": "b4ab393e5325e6b013d44504ae14459162512de409da040f863cf25302d5976c",
+              "start_line": 17,
+              "end_line": 19,
+              "lines": [
+                "def create_order(quantity):",
+                "    order = service.build(quantity)",
+                "    return persist_order(order)"
+              ]
+            },
+            {
+              "category": "source_confirmed",
+              "id": "4413e20746602563ed60a0fe00a3de44ab5a1ca03bfe0454d3b36e5b61d72efb",
+              "project_id": "3a03f877-3e87-41dc-8295-d255e88b32d7",
+              "version_id": "deb80d38-a90d-4b2a-ab42-b24a98856173",
+              "analysis_id": "f0a8d179-0107-4424-94b2-76d6afa4ea0a",
+              "producer_version": "pi-2.3",
+              "symbol_id": "a23f98ab28ec7736d163015e",
+              "declared_route": null,
+              "file_id": "30f7db4b-b43c-40fe-98c0-96d0f50364f1",
+              "path": "study.py",
+              "sha256": "b4ab393e5325e6b013d44504ae14459162512de409da040f863cf25302d5976c",
+              "start_line": 14,
+              "end_line": 15,
+              "lines": [
+                "def persist_order(order):",
+                "    return {\"saved\": order}"
+              ]
+            },
+            {
+              "category": "source_confirmed",
+              "id": "b229aa1ce3626a9a3511840aca7d3f362d1ac526bc4fa2ba447178ca9f85719f",
+              "project_id": "3a03f877-3e87-41dc-8295-d255e88b32d7",
+              "version_id": "deb80d38-a90d-4b2a-ab42-b24a98856173",
+              "analysis_id": "f0a8d179-0107-4424-94b2-76d6afa4ea0a",
+              "producer_version": "pi-2.3",
+              "symbol_id": "82b0cefb6e04aa56d52a1a06",
+              "declared_route": null,
+              "file_id": "30f7db4b-b43c-40fe-98c0-96d0f50364f1",
+              "path": "study.py",
+              "sha256": "b4ab393e5325e6b013d44504ae14459162512de409da040f863cf25302d5976c",
+              "start_line": 19,
+              "end_line": 26,
+              "lines": [
+                "    return persist_order(order)",
+                "",
+                "@app.get(\"/orders\")",
+                "def read_orders():",
+                "    return create_order(3)",
+                "",
+                "def unresolved(registry, name):",
+                "    return registry[name]()"
+              ]
+            }
+          ],
+          "model": "qwen3.5:4b",
+          "model_digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+          "prompt_version": 19,
+          "index_version": 1,
+          "generation_ms": 17000,
+          "generation_metrics": {
+            "prompt_bytes": 1467,
+            "system_bytes": 2622,
+            "response_bytes": 392,
+            "prompt_tokens": 949,
+            "completion_tokens": 132,
+            "time_to_first_token_ms": 4188
+          },
+          "teaching": {
+            "concept_definition": "Static analysis inspects source without executing it; runtime-dependent behavior may remain unresolved.",
+            "concept_origin": "reference_glossary",
+            "study_question": null,
+            "next_reading": {
+              "id": "2",
+              "category": "ai_inferred",
+              "text": "study.py: inspect persist_order definition.",
+              "evidence_ids": [
+                "4413e20746602563ed60a0fe00a3de44ab5a1ca03bfe0454d3b36e5b61d72efb"
+              ],
+              "support_check": "identifier_anchor_validated_not_semantically_proven"
+            },
+            "next_action": "inspect"
+          }
+        },
+        "cached": true
+      }
+    },
+    {
+      "route": "turns/ca96ce5f-6fa4-4adb-9393-8950de38bf78/segments",
+      "status": 200,
+      "body": {
+        "run_id": "ca96ce5f-6fa4-4adb-9393-8950de38bf78",
+        "version_id": "deb80d38-a90d-4b2a-ab42-b24a98856173",
+        "analysis_id": "f0a8d179-0107-4424-94b2-76d6afa4ea0a",
+        "segments": [
+          {
+            "id": "1",
+            "kind": "claim",
+            "text": "create_order calls persist_order in study.py.",
+            "evidence_ids": [
+              "59129aef83e868a3ef79f868ffb94ccbb4b759247f45a53bec406fbb4683fc77"
+            ],
+            "cue": {
+              "id": "da4eeed7fc3e6241e20c8547",
+              "type": "highlight_relationship",
+              "url": "/projects/3a03f877-3e87-41dc-8295-d255e88b32d7/xray?analysis=f0a8d179-0107-4424-94b2-76d6afa4ea0a&version=deb80d38-a90d-4b2a-ab42-b24a98856173&node=137aed908e6cfbadf7f4fb45&guide_cue=1&mode=Journey&relationship=0603af7f926201a5d85c569b",
+              "project_id": "3a03f877-3e87-41dc-8295-d255e88b32d7",
+              "version_id": "deb80d38-a90d-4b2a-ab42-b24a98856173",
+              "analysis_id": "f0a8d179-0107-4424-94b2-76d6afa4ea0a",
+              "path": "study.py",
+              "node_id": "137aed908e6cfbadf7f4fb45",
+              "start_line": 17,
+              "end_line": 19
+            }
+          },
+          {
+            "id": "next",
+            "kind": "reading_action",
+            "text": "study.py: inspect persist_order definition.",
+            "evidence_ids": [
+              "4413e20746602563ed60a0fe00a3de44ab5a1ca03bfe0454d3b36e5b61d72efb"
+            ],
+            "cue": {
+              "id": "58dcccfc74334004ea010665",
+              "type": "highlight_relationship",
+              "url": "/projects/3a03f877-3e87-41dc-8295-d255e88b32d7/xray?analysis=f0a8d179-0107-4424-94b2-76d6afa4ea0a&version=deb80d38-a90d-4b2a-ab42-b24a98856173&node=137aed908e6cfbadf7f4fb45&guide_cue=next&mode=Journey&relationship=0603af7f926201a5d85c569b",
+              "project_id": "3a03f877-3e87-41dc-8295-d255e88b32d7",
+              "version_id": "deb80d38-a90d-4b2a-ab42-b24a98856173",
+              "analysis_id": "f0a8d179-0107-4424-94b2-76d6afa4ea0a",
+              "path": "study.py",
+              "node_id": "137aed908e6cfbadf7f4fb45",
+              "start_line": 14,
+              "end_line": 15
+            }
+          }
+        ],
+        "result": {
+          "claims": [
+            {
+              "id": "1",
+              "category": "ai_inferred",
+              "text": "create_order calls persist_order in study.py.",
+              "evidence_ids": [
+                "59129aef83e868a3ef79f868ffb94ccbb4b759247f45a53bec406fbb4683fc77"
+              ],
+              "support_check": "identifier_anchor_validated_not_semantically_proven"
+            }
+          ],
+          "uncertainty": "These explanations are interpretations of static source.",
+          "evidence": [
+            {
+              "category": "source_confirmed",
+              "id": "59129aef83e868a3ef79f868ffb94ccbb4b759247f45a53bec406fbb4683fc77",
+              "project_id": "3a03f877-3e87-41dc-8295-d255e88b32d7",
+              "version_id": "deb80d38-a90d-4b2a-ab42-b24a98856173",
+              "analysis_id": "f0a8d179-0107-4424-94b2-76d6afa4ea0a",
+              "producer_version": "pi-2.3",
+              "symbol_id": "137aed908e6cfbadf7f4fb45",
+              "declared_route": null,
+              "file_id": "30f7db4b-b43c-40fe-98c0-96d0f50364f1",
+              "path": "study.py",
+              "sha256": "b4ab393e5325e6b013d44504ae14459162512de409da040f863cf25302d5976c",
+              "start_line": 17,
+              "end_line": 19,
+              "lines": [
+                "def create_order(quantity):",
+                "    order = service.build(quantity)",
+                "    return persist_order(order)"
+              ]
+            },
+            {
+              "category": "source_confirmed",
+              "id": "4413e20746602563ed60a0fe00a3de44ab5a1ca03bfe0454d3b36e5b61d72efb",
+              "project_id": "3a03f877-3e87-41dc-8295-d255e88b32d7",
+              "version_id": "deb80d38-a90d-4b2a-ab42-b24a98856173",
+              "analysis_id": "f0a8d179-0107-4424-94b2-76d6afa4ea0a",
+              "producer_version": "pi-2.3",
+              "symbol_id": "a23f98ab28ec7736d163015e",
+              "declared_route": null,
+              "file_id": "30f7db4b-b43c-40fe-98c0-96d0f50364f1",
+              "path": "study.py",
+              "sha256": "b4ab393e5325e6b013d44504ae14459162512de409da040f863cf25302d5976c",
+              "start_line": 14,
+              "end_line": 15,
+              "lines": [
+                "def persist_order(order):",
+                "    return {\"saved\": order}"
+              ]
+            },
+            {
+              "category": "source_confirmed",
+              "id": "b229aa1ce3626a9a3511840aca7d3f362d1ac526bc4fa2ba447178ca9f85719f",
+              "project_id": "3a03f877-3e87-41dc-8295-d255e88b32d7",
+              "version_id": "deb80d38-a90d-4b2a-ab42-b24a98856173",
+              "analysis_id": "f0a8d179-0107-4424-94b2-76d6afa4ea0a",
+              "producer_version": "pi-2.3",
+              "symbol_id": "82b0cefb6e04aa56d52a1a06",
+              "declared_route": null,
+              "file_id": "30f7db4b-b43c-40fe-98c0-96d0f50364f1",
+              "path": "study.py",
+              "sha256": "b4ab393e5325e6b013d44504ae14459162512de409da040f863cf25302d5976c",
+              "start_line": 19,
+              "end_line": 26,
+              "lines": [
+                "    return persist_order(order)",
+                "",
+                "@app.get(\"/orders\")",
+                "def read_orders():",
+                "    return create_order(3)",
+                "",
+                "def unresolved(registry, name):",
+                "    return registry[name]()"
+              ]
+            }
+          ],
+          "model": "qwen3.5:4b",
+          "model_digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+          "prompt_version": 19,
+          "index_version": 1,
+          "generation_ms": 17000,
+          "generation_metrics": {
+            "prompt_bytes": 1467,
+            "system_bytes": 2622,
+            "response_bytes": 392,
+            "prompt_tokens": 949,
+            "completion_tokens": 132,
+            "time_to_first_token_ms": 4188
+          },
+          "teaching": {
+            "concept_definition": "Static analysis inspects source without executing it; runtime-dependent behavior may remain unresolved.",
+            "concept_origin": "reference_glossary",
+            "study_question": null,
+            "next_reading": {
+              "id": "2",
+              "category": "ai_inferred",
+              "text": "study.py: inspect persist_order definition.",
+              "evidence_ids": [
+                "4413e20746602563ed60a0fe00a3de44ab5a1ca03bfe0454d3b36e5b61d72efb"
+              ],
+              "support_check": "identifier_anchor_validated_not_semantically_proven"
+            },
+            "next_action": "inspect"
+          }
+        },
+        "synchronization": "validated-segment-boundary"
+      }
+    },
+    {
+      "route": "speech",
+      "status": 200
+    },
+    {
+      "route": "navigation",
+      "status": 200,
+      "body": {
+        "id": "da4eeed7fc3e6241e20c8547",
+        "type": "highlight_relationship",
+        "url": "/projects/3a03f877-3e87-41dc-8295-d255e88b32d7/xray?analysis=f0a8d179-0107-4424-94b2-76d6afa4ea0a&version=deb80d38-a90d-4b2a-ab42-b24a98856173&node=137aed908e6cfbadf7f4fb45&guide_cue=1&mode=Journey&relationship=0603af7f926201a5d85c569b",
+        "project_id": "3a03f877-3e87-41dc-8295-d255e88b32d7",
+        "version_id": "deb80d38-a90d-4b2a-ab42-b24a98856173",
+        "analysis_id": "f0a8d179-0107-4424-94b2-76d6afa4ea0a",
+        "path": "study.py",
+        "node_id": "137aed908e6cfbadf7f4fb45",
+        "start_line": 17,
+        "end_line": 19
+      }
+    },
+    {
+      "route": "speech",
+      "status": 200
+    },
+    {
+      "route": "navigation",
+      "status": 200,
+      "body": {
+        "id": "58dcccfc74334004ea010665",
+        "type": "highlight_relationship",
+        "url": "/projects/3a03f877-3e87-41dc-8295-d255e88b32d7/xray?analysis=f0a8d179-0107-4424-94b2-76d6afa4ea0a&version=deb80d38-a90d-4b2a-ab42-b24a98856173&node=137aed908e6cfbadf7f4fb45&guide_cue=next&mode=Journey&relationship=0603af7f926201a5d85c569b",
+        "project_id": "3a03f877-3e87-41dc-8295-d255e88b32d7",
+        "version_id": "deb80d38-a90d-4b2a-ab42-b24a98856173",
+        "analysis_id": "f0a8d179-0107-4424-94b2-76d6afa4ea0a",
+        "path": "study.py",
+        "node_id": "137aed908e6cfbadf7f4fb45",
+        "start_line": 14,
+        "end_line": 15
+      }
+    }
+  ],
+  "finalText": "PROJECT GUIDE \u00b7 LOCAL\nReady when you are\n\nstudy.py \u00b7 create_order\n\nAnswer finished. Ask a follow-up or replay it.\n\nRecord question\nStop\nReplay\nYour question\nReview the transcript before sending\nExplanation depth\nBeginner\nDeveloper\nAdvanced\nAsk guide\nSpeak answers\nMute playback\nFollow source cues\nAnimate guide visuals\nInclude recent turns\nAI interpretation \u00b7 cited source\n\ncreate_order calls persist_order in study.py.\n\nstudy.py:17\u201319\nSuggested reading\n\nstudy.py: inspect persist_order definition.\n\nstudy.py:14\u201315\n\nThese explanations are interpretations of static source.\n\nConversation & privacy\nMeasured response timings",
+  "finalUrl": "https://localhost:3455/projects/3a03f877-3e87-41dc-8295-d255e88b32d7/xray?analysis=f0a8d179-0107-4424-94b2-76d6afa4ea0a&version=deb80d38-a90d-4b2a-ab42-b24a98856173&node=137aed908e6cfbadf7f4fb45&guide_cue=next&mode=Journey&relationship=0603af7f926201a5d85c569b&guide_motion=animate",
+  "finalRenderer": {
+    "testid": "observatory-canvas",
+    "selectedNode": "137aed908e6cfbadf7f4fb45",
+    "selectedRelationship": "0603af7f926201a5d85c569b",
+    "drawCalls": "9",
+    "cpuRenderMs": "0.7999999970197678",
+    "drawnNodes": "4",
+    "frustumNodes": "1",
+    "triangles": "426",
+    "pixelRatio": "1",
+    "geometries": "8",
+    "textures": "1"
+  },
+  "audioStart": 1797223205584,
+  "ended": 1797223227307,
+  "frame_count": 67,
+  "frame_start": 1797223199103.536,
+  "frame_end": 1797223226943.5461
+}

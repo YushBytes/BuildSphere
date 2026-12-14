@@ -1,0 +1,224 @@
+﻿{
+    "method":  "30 sampled points of visible owned API/worker/web/TLS process family; excludes unrelated apps and separately hosted Ollama process RSS. CPU normalized by visible logical processors.",
+    "ollama_reported_residency":  [
+                                      {
+                                          "context_length":  4096,
+                                          "name":  "qwen3.5:4b",
+                                          "size_vram":  2007037376,
+                                          "size":  3228256511
+                                      }
+                                  ],
+    "logical_processors":  12,
+    "rows":  [
+                 {
+                     "owned_working_set_bytes":  438169600,
+                     "owned_process_count":  10,
+                     "owned_cpu_percent_of_all_logical_processors":  null,
+                     "host_available_memory_bytes":  1871642624,
+                     "at":  1797194293869
+                 },
+                 {
+                     "owned_working_set_bytes":  438161408,
+                     "owned_process_count":  10,
+                     "owned_cpu_percent_of_all_logical_processors":  0,
+                     "host_available_memory_bytes":  1874661376,
+                     "at":  1797194295582
+                 },
+                 {
+                     "owned_working_set_bytes":  438128640,
+                     "owned_process_count":  10,
+                     "owned_cpu_percent_of_all_logical_processors":  1,
+                     "host_available_memory_bytes":  1877106688,
+                     "at":  1797194297216
+                 },
+                 {
+                     "owned_working_set_bytes":  438075392,
+                     "owned_process_count":  10,
+                     "owned_cpu_percent_of_all_logical_processors":  5,
+                     "host_available_memory_bytes":  1854345216,
+                     "at":  1797194298687
+                 },
+                 {
+                     "owned_working_set_bytes":  438161408,
+                     "owned_process_count":  10,
+                     "owned_cpu_percent_of_all_logical_processors":  5,
+                     "host_available_memory_bytes":  1897746432,
+                     "at":  1797194300183
+                 },
+                 {
+                     "owned_working_set_bytes":  438362112,
+                     "owned_process_count":  10,
+                     "owned_cpu_percent_of_all_logical_processors":  0,
+                     "host_available_memory_bytes":  1795379200,
+                     "at":  1797194301670
+                 },
+                 {
+                     "owned_working_set_bytes":  438362112,
+                     "owned_process_count":  10,
+                     "owned_cpu_percent_of_all_logical_processors":  0,
+                     "host_available_memory_bytes":  1772257280,
+                     "at":  1797194303235
+                 },
+                 {
+                     "owned_working_set_bytes":  438579200,
+                     "owned_process_count":  10,
+                     "owned_cpu_percent_of_all_logical_processors":  0,
+                     "host_available_memory_bytes":  1761136640,
+                     "at":  1797194304885
+                 },
+                 {
+                     "owned_working_set_bytes":  438640640,
+                     "owned_process_count":  10,
+                     "owned_cpu_percent_of_all_logical_processors":  0,
+                     "host_available_memory_bytes":  1761734656,
+                     "at":  1797194306494
+                 },
+                 {
+                     "owned_working_set_bytes":  438636544,
+                     "owned_process_count":  10,
+                     "owned_cpu_percent_of_all_logical_processors":  0,
+                     "host_available_memory_bytes":  1769259008,
+                     "at":  1797194308126
+                 },
+                 {
+                     "owned_working_set_bytes":  438636544,
+                     "owned_process_count":  10,
+                     "owned_cpu_percent_of_all_logical_processors":  0,
+                     "host_available_memory_bytes":  1763209216,
+                     "at":  1797194309810
+                 },
+                 {
+                     "owned_working_set_bytes":  438636544,
+                     "owned_process_count":  10,
+                     "owned_cpu_percent_of_all_logical_processors":  0,
+                     "host_available_memory_bytes":  1762168832,
+                     "at":  1797194311482
+                 },
+                 {
+                     "owned_working_set_bytes":  438636544,
+                     "owned_process_count":  10,
+                     "owned_cpu_percent_of_all_logical_processors":  0,
+                     "host_available_memory_bytes":  1760546816,
+                     "at":  1797194313091
+                 },
+                 {
+                     "owned_working_set_bytes":  438636544,
+                     "owned_process_count":  10,
+                     "owned_cpu_percent_of_all_logical_processors":  1,
+                     "host_available_memory_bytes":  1758547968,
+                     "at":  1797194314715
+                 },
+                 {
+                     "owned_working_set_bytes":  438628352,
+                     "owned_process_count":  10,
+                     "owned_cpu_percent_of_all_logical_processors":  1,
+                     "host_available_memory_bytes":  1763471360,
+                     "at":  1797194316322
+                 },
+                 {
+                     "owned_working_set_bytes":  439336960,
+                     "owned_process_count":  10,
+                     "owned_cpu_percent_of_all_logical_processors":  6,
+                     "host_available_memory_bytes":  1711894528,
+                     "at":  1797194317821
+                 },
+                 {
+                     "owned_working_set_bytes":  439353344,
+                     "owned_process_count":  10,
+                     "owned_cpu_percent_of_all_logical_processors":  5,
+                     "host_available_memory_bytes":  1745756160,
+                     "at":  1797194319347
+                 },
+                 {
+                     "owned_working_set_bytes":  439357440,
+                     "owned_process_count":  10,
+                     "owned_cpu_percent_of_all_logical_processors":  0,
+                     "host_available_memory_bytes":  1693749248,
+                     "at":  1797194320881
+                 },
+                 {
+                     "owned_working_set_bytes":  439177216,
+                     "owned_process_count":  10,
+                     "owned_cpu_percent_of_all_logical_processors":  0,
+                     "host_available_memory_bytes":  1719898112,
+                     "at":  1797194322544
+                 },
+                 {
+                     "owned_working_set_bytes":  439156736,
+                     "owned_process_count":  10,
+                     "owned_cpu_percent_of_all_logical_processors":  0,
+                     "host_available_memory_bytes":  1701433344,
+                     "at":  1797194324189
+                 },
+                 {
+                     "owned_working_set_bytes":  439132160,
+                     "owned_process_count":  10,
+                     "owned_cpu_percent_of_all_logical_processors":  0,
+                     "host_available_memory_bytes":  1677750272,
+                     "at":  1797194325838
+                 },
+                 {
+                     "owned_working_set_bytes":  438976512,
+                     "owned_process_count":  10,
+                     "owned_cpu_percent_of_all_logical_processors":  0,
+                     "host_available_memory_bytes":  1712128000,
+                     "at":  1797194327502
+                 },
+                 {
+                     "owned_working_set_bytes":  438931456,
+                     "owned_process_count":  10,
+                     "owned_cpu_percent_of_all_logical_processors":  0,
+                     "host_available_memory_bytes":  1699758080,
+                     "at":  1797194329143
+                 },
+                 {
+                     "owned_working_set_bytes":  438931456,
+                     "owned_process_count":  10,
+                     "owned_cpu_percent_of_all_logical_processors":  0,
+                     "host_available_memory_bytes":  1687519232,
+                     "at":  1797194330727
+                 },
+                 {
+                     "owned_working_set_bytes":  438931456,
+                     "owned_process_count":  10,
+                     "owned_cpu_percent_of_all_logical_processors":  0,
+                     "host_available_memory_bytes":  1701392384,
+                     "at":  1797194332350
+                 },
+                 {
+                     "owned_working_set_bytes":  438878208,
+                     "owned_process_count":  10,
+                     "owned_cpu_percent_of_all_logical_processors":  2,
+                     "host_available_memory_bytes":  1662496768,
+                     "at":  1797194333864
+                 },
+                 {
+                     "owned_working_set_bytes":  436772864,
+                     "owned_process_count":  10,
+                     "owned_cpu_percent_of_all_logical_processors":  5,
+                     "host_available_memory_bytes":  1672179712,
+                     "at":  1797194335371
+                 },
+                 {
+                     "owned_working_set_bytes":  436736000,
+                     "owned_process_count":  10,
+                     "owned_cpu_percent_of_all_logical_processors":  4,
+                     "host_available_memory_bytes":  1734348800,
+                     "at":  1797194336870
+                 },
+                 {
+                     "owned_working_set_bytes":  436736000,
+                     "owned_process_count":  10,
+                     "owned_cpu_percent_of_all_logical_processors":  0,
+                     "host_available_memory_bytes":  1743822848,
+                     "at":  1797194338338
+                 },
+                 {
+                     "owned_working_set_bytes":  436736000,
+                     "owned_process_count":  10,
+                     "owned_cpu_percent_of_all_logical_processors":  0,
+                     "host_available_memory_bytes":  1686368256,
+                     "at":  1797194339867
+                 }
+             ]
+}

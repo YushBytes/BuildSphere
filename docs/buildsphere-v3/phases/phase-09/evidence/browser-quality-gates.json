@@ -1,0 +1,78 @@
+{
+  "checks": [
+    {
+      "name": "speech-503-text-fallback",
+      "status": "passed"
+    },
+    {
+      "name": "real-speech-recovery-and-follow-opt-out",
+      "status": "passed"
+    },
+    {
+      "name": "stop-revokes-audio-urls-and-suspends-context",
+      "status": "passed"
+    },
+    {
+      "name": "close-disposes-audio-context",
+      "status": "passed"
+    },
+    {
+      "name": "native-prefetch-finishes-after-browser-stop",
+      "status": "passed",
+      "recognition": {
+        "text": "Explain Create Order using the selected source.",
+        "audio_ms": 4923,
+        "elapsed_ms": 2734,
+        "model": "faster-whisper-base.en-int8",
+        "language": "en"
+      }
+    },
+    {
+      "name": "version-change-discards-playing-plan-and-buffers",
+      "status": "passed",
+      "analysis": "28739bbf-66bb-45ce-be6c-88588083470a",
+      "version": "48a8ec2c-d1da-4e1b-ac0b-b4bdf593726c"
+    },
+    {
+      "name": "real-model-outage-leaves-source-readable",
+      "status": "passed",
+      "message": "The local Ollama service timed out."
+    },
+    {
+      "name": "fresh-real-model-recovery",
+      "status": "passed",
+      "run": "f441f61f-9477-4b20-9346-dc8782fac7f6",
+      "wall_ms": 49137
+    },
+    {
+      "name": "invalid-audio-then-real-STT-recovery",
+      "status": "passed",
+      "recognition": {
+        "text": "Explain Create Order using the selected source.",
+        "audio_ms": 4923,
+        "elapsed_ms": 1781,
+        "model": "faster-whisper-base.en-int8",
+        "language": "en"
+      }
+    },
+    {
+      "name": "native-speech-single-admission-slot",
+      "status": "passed",
+      "statuses": [
+        200,
+        429
+      ]
+    },
+    {
+      "name": "native-TTS-after-busy-recovery",
+      "status": "passed",
+      "generation_ms": "3188"
+    },
+    {
+      "name": "actual-mixed-version-speech-rejected",
+      "status": "passed"
+    }
+  ],
+  "errors": [],
+  "failureFixtures": "TTS HTTP 503 is deliberately injected; model outage uses the isolated review harness; no fixture audio is represented as a physical microphone."
+}

@@ -1,0 +1,154 @@
+{
+  "ai-evaluation.json": {
+    "requests": 9,
+    "completed": 8,
+    "failed": 1,
+    "median_completed_wall_ms": 27296.5,
+    "completed_wall_range_ms": [
+      22313,
+      43719
+    ],
+    "cases": [
+      {
+        "case": "controlled",
+        "level": "beginner",
+        "status": "completed",
+        "wall_ms": 43719,
+        "error": null,
+        "first_token_ms": 20984
+      },
+      {
+        "case": "controlled",
+        "level": "developer",
+        "status": "completed",
+        "wall_ms": 31796,
+        "error": null,
+        "first_token_ms": 5984
+      },
+      {
+        "case": "controlled",
+        "level": "advanced",
+        "status": "completed",
+        "wall_ms": 26719,
+        "error": null,
+        "first_token_ms": 5766
+      },
+      {
+        "case": "https://github.com/pallets/flask",
+        "level": "developer",
+        "status": "failed",
+        "wall_ms": 24281,
+        "error": "The spoken claim did not name its exact cited source identifier.",
+        "first_token_ms": null
+      },
+      {
+        "case": "https://github.com/expressjs/express",
+        "level": "developer",
+        "status": "completed",
+        "wall_ms": 26937,
+        "error": null,
+        "first_token_ms": 2953
+      },
+      {
+        "case": "https://github.com/vercel/next-learn",
+        "level": "developer",
+        "status": "completed",
+        "wall_ms": 22313,
+        "error": null,
+        "first_token_ms": 2547
+      },
+      {
+        "case": "https://github.com/fastapi/full-stack-fastapi-template",
+        "level": "developer",
+        "status": "completed",
+        "wall_ms": 34828,
+        "error": null,
+        "first_token_ms": 4671
+      },
+      {
+        "case": "https://github.com/pallets/flask",
+        "level": "advanced",
+        "status": "completed",
+        "wall_ms": 22859,
+        "error": null,
+        "first_token_ms": 3203
+      },
+      {
+        "case": "controlled",
+        "level": "developer",
+        "status": "completed",
+        "wall_ms": 27656,
+        "error": null,
+        "first_token_ms": 4375
+      }
+    ]
+  },
+  "context-evaluation.json": {
+    "requests": 7,
+    "completed": 4,
+    "failed": 3,
+    "median_completed_wall_ms": 21445.5,
+    "completed_wall_range_ms": [
+      19156,
+      36468
+    ],
+    "cases": [
+      {
+        "case": "overview",
+        "level": "beginner",
+        "status": "completed",
+        "wall_ms": 36468,
+        "error": null,
+        "first_token_ms": 16953
+      },
+      {
+        "case": "dependency",
+        "level": "advanced",
+        "status": "completed",
+        "wall_ms": 20782,
+        "error": null,
+        "first_token_ms": 4156
+      },
+      {
+        "case": "relationship",
+        "level": "developer",
+        "status": "completed",
+        "wall_ms": 19156,
+        "error": null,
+        "first_token_ms": 4188
+      },
+      {
+        "case": "walkthrough",
+        "level": "beginner",
+        "status": "completed",
+        "wall_ms": 22109,
+        "error": null,
+        "first_token_ms": 4047
+      },
+      {
+        "case": "express-narrow",
+        "level": "developer",
+        "status": "failed",
+        "wall_ms": 25688,
+        "error": "The spoken claim did not name its exact cited source identifier.",
+        "first_token_ms": null
+      },
+      {
+        "case": "flask-narrow",
+        "level": "developer",
+        "status": "failed",
+        "wall_ms": 26125,
+        "error": "The spoken claim did not name its exact cited source identifier.",
+        "first_token_ms": null
+      },
+      {
+        "case": "injection",
+        "level": "developer",
+        "status": "failed",
+        "wall_ms": 19735,
+        "error": "The interpretation repeated an untrusted instruction instead of explaining source.",
+        "first_token_ms": null
+      }
+    ]
+  }
+}

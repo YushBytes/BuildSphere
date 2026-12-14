@@ -1,0 +1,4 @@
+# Canonical text line endings keep the published artifact manifest portable.
+.gitattributes text eol=lf
+*.json text eol=lf
+*.log text eol=lf

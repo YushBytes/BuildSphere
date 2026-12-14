@@ -1,0 +1,773 @@
+{
+  "capture": "Timestamped actual browser frames plus a digital tap of the SAME playback graph after its mute control. No physical speaker/acoustic-quality claim.",
+  "events": [
+    {
+      "name": "metric",
+      "answerMs": 497.69999998807907,
+      "firstTokenMs": null,
+      "measuredAt": 3532.7000000029802,
+      "received": 1797223427549
+    },
+    {
+      "name": "metric",
+      "ttsMs": 5875,
+      "measuredAt": 9595.70000000298,
+      "received": 1797223433610
+    },
+    {
+      "name": "metric",
+      "firstAudioMs": 6717.5,
+      "measuredAt": 9752.300000011921,
+      "received": 1797223433760
+    },
+    {
+      "name": "segment",
+      "runId": "ff39eeae-38b5-46c9-8998-f4eb60906a22",
+      "segmentId": "1",
+      "boundary": 9752.70000000298,
+      "position": 0,
+      "received": 1797223433761
+    },
+    {
+      "name": "metric",
+      "cueMs": 6,
+      "measuredAt": 9758.70000000298,
+      "received": 1797223433765
+    },
+    {
+      "name": "navigation",
+      "id": "378ff9adc8519735456e0577",
+      "type": "open_source",
+      "url": "/projects/3a03f877-3e87-41dc-8295-d255e88b32d7/code?analysis=f0a8d179-0107-4424-94b2-76d6afa4ea0a&version=deb80d38-a90d-4b2a-ab42-b24a98856173&node=137aed908e6cfbadf7f4fb45&guide_cue=1&file=study.py&line=17&end=19",
+      "project_id": "3a03f877-3e87-41dc-8295-d255e88b32d7",
+      "version_id": "deb80d38-a90d-4b2a-ab42-b24a98856173",
+      "analysis_id": "f0a8d179-0107-4424-94b2-76d6afa4ea0a",
+      "path": "study.py",
+      "node_id": "137aed908e6cfbadf7f4fb45",
+      "start_line": 17,
+      "end_line": 19,
+      "boundary": 9752.70000000298,
+      "received": 1797223433766
+    },
+    {
+      "name": "metric",
+      "ttsMs": 3032,
+      "measuredAt": 15351.20000000298,
+      "received": 1797223439368
+    },
+    {
+      "name": "segment",
+      "runId": "ff39eeae-38b5-46c9-8998-f4eb60906a22",
+      "segmentId": "2",
+      "boundary": 15450.300000011921,
+      "position": 0,
+      "received": 1797223439457
+    },
+    {
+      "name": "metric",
+      "cueMs": 1.199999988079071,
+      "measuredAt": 15451.5,
+      "received": 1797223439472
+    },
+    {
+      "name": "navigation",
+      "id": "dbabc3ebcc740a2069bd9109",
+      "type": "open_source",
+      "url": "/projects/3a03f877-3e87-41dc-8295-d255e88b32d7/code?analysis=f0a8d179-0107-4424-94b2-76d6afa4ea0a&version=deb80d38-a90d-4b2a-ab42-b24a98856173&node=137aed908e6cfbadf7f4fb45&guide_cue=2&file=study.py&line=17&end=19",
+      "project_id": "3a03f877-3e87-41dc-8295-d255e88b32d7",
+      "version_id": "deb80d38-a90d-4b2a-ab42-b24a98856173",
+      "analysis_id": "f0a8d179-0107-4424-94b2-76d6afa4ea0a",
+      "path": "study.py",
+      "node_id": "137aed908e6cfbadf7f4fb45",
+      "start_line": 17,
+      "end_line": 19,
+      "boundary": 15450.300000011921,
+      "received": 1797223439480
+    },
+    {
+      "name": "metric",
+      "ttsMs": 6500,
+      "measuredAt": 22031.70000000298,
+      "received": 1797223446038
+    },
+    {
+      "name": "segment",
+      "runId": "ff39eeae-38b5-46c9-8998-f4eb60906a22",
+      "segmentId": "3",
+      "boundary": 22149.40000000596,
+      "position": 0,
+      "received": 1797223446160
+    },
+    {
+      "name": "metric",
+      "cueMs": 3.7000000029802322,
+      "measuredAt": 22153.10000000894,
+      "received": 1797223446181
+    },
+    {
+      "name": "navigation",
+      "id": "d1092b68344c790d71f4f748",
+      "type": "open_source",
+      "url": "/projects/3a03f877-3e87-41dc-8295-d255e88b32d7/code?analysis=f0a8d179-0107-4424-94b2-76d6afa4ea0a&version=deb80d38-a90d-4b2a-ab42-b24a98856173&node=82b0cefb6e04aa56d52a1a06&guide_cue=3&file=study.py&line=1&end=12",
+      "project_id": "3a03f877-3e87-41dc-8295-d255e88b32d7",
+      "version_id": "deb80d38-a90d-4b2a-ab42-b24a98856173",
+      "analysis_id": "f0a8d179-0107-4424-94b2-76d6afa4ea0a",
+      "path": "study.py",
+      "node_id": "82b0cefb6e04aa56d52a1a06",
+      "start_line": 1,
+      "end_line": 12,
+      "boundary": 22149.40000000596,
+      "received": 1797223446181
+    },
+    {
+      "name": "metric",
+      "ttsMs": 6610,
+      "measuredAt": 28814.60000000894,
+      "received": 1797223452822
+    },
+    {
+      "name": "segment",
+      "runId": "ff39eeae-38b5-46c9-8998-f4eb60906a22",
+      "segmentId": "next",
+      "boundary": 29025.90000000596,
+      "position": 0,
+      "received": 1797223453065
+    },
+    {
+      "name": "metric",
+      "cueMs": 0.9000000059604645,
+      "measuredAt": 29026.80000001192,
+      "received": 1797223453066
+    },
+    {
+      "name": "navigation",
+      "id": "96f7b393acc4cd2bb210b780",
+      "type": "open_source",
+      "url": "/projects/3a03f877-3e87-41dc-8295-d255e88b32d7/code?analysis=f0a8d179-0107-4424-94b2-76d6afa4ea0a&version=deb80d38-a90d-4b2a-ab42-b24a98856173&node=a23f98ab28ec7736d163015e&guide_cue=next&file=study.py&line=14&end=15",
+      "project_id": "3a03f877-3e87-41dc-8295-d255e88b32d7",
+      "version_id": "deb80d38-a90d-4b2a-ab42-b24a98856173",
+      "analysis_id": "f0a8d179-0107-4424-94b2-76d6afa4ea0a",
+      "path": "study.py",
+      "node_id": "a23f98ab28ec7736d163015e",
+      "start_line": 14,
+      "end_line": 15,
+      "boundary": 29025.90000000596,
+      "received": 1797223453066
+    }
+  ],
+  "errors": [],
+  "api": [
+    {
+      "route": "context",
+      "status": 200,
+      "body": {
+        "selection": {
+          "version_id": "deb80d38-a90d-4b2a-ab42-b24a98856173",
+          "analysis_id": "f0a8d179-0107-4424-94b2-76d6afa4ea0a",
+          "node_id": "137aed908e6cfbadf7f4fb45",
+          "path": "study.py",
+          "start_line": null,
+          "end_line": null,
+          "page": "code",
+          "mode": "architecture",
+          "relationship_id": null,
+          "topic_id": null,
+          "step_id": null,
+          "finding_id": null,
+          "explanation_id": null,
+          "project_id": "3a03f877-3e87-41dc-8295-d255e88b32d7",
+          "node_name": "create_order",
+          "node_kind": "function"
+        },
+        "speech": {
+          "stt": {
+            "available": true,
+            "reason": null
+          },
+          "tts": {
+            "available": true,
+            "reason": null
+          },
+          "language": "en",
+          "voice": "af_heart",
+          "max_recording_seconds": 20,
+          "raw_audio_retained": false,
+          "turn_boundary": "explicit-half-duplex",
+          "native_speech_preemption": false
+        }
+      }
+    },
+    {
+      "route": "turns",
+      "status": 200,
+      "body": {
+        "id": "ff39eeae-38b5-46c9-8998-f4eb60906a22",
+        "version_id": "deb80d38-a90d-4b2a-ab42-b24a98856173",
+        "analysis_id": "f0a8d179-0107-4424-94b2-76d6afa4ea0a",
+        "status": "completed",
+        "error_code": null,
+        "error_message": null,
+        "result": {
+          "claims": [
+            {
+              "id": "1",
+              "category": "ai_inferred",
+              "text": "create_order takes quantity as input and calls service.build(quantity).",
+              "evidence_ids": [
+                "38df02d308ebb15991b27b9c6ebc7c2a5c55ca909e37027fd2d5148fc35c5668"
+              ],
+              "support_check": "identifier_anchor_validated_not_semantically_proven"
+            },
+            {
+              "id": "2",
+              "category": "ai_inferred",
+              "text": "create_order returns the result of persist_order(order).",
+              "evidence_ids": [
+                "38df02d308ebb15991b27b9c6ebc7c2a5c55ca909e37027fd2d5148fc35c5668"
+              ],
+              "support_check": "identifier_anchor_validated_not_semantically_proven"
+            },
+            {
+              "id": "3",
+              "category": "ai_inferred",
+              "text": "service.build validates quantity is nonnegative and returns a dictionary.",
+              "evidence_ids": [
+                "c5e5d787cbf35bee77eff85a4a390a38145c74f011f35c17b627cab7579b5348"
+              ],
+              "support_check": "identifier_anchor_validated_not_semantically_proven"
+            }
+          ],
+          "uncertainty": "These explanations are interpretations of static source.",
+          "evidence": [
+            {
+              "category": "source_confirmed",
+              "id": "38df02d308ebb15991b27b9c6ebc7c2a5c55ca909e37027fd2d5148fc35c5668",
+              "project_id": "3a03f877-3e87-41dc-8295-d255e88b32d7",
+              "version_id": "deb80d38-a90d-4b2a-ab42-b24a98856173",
+              "analysis_id": "f0a8d179-0107-4424-94b2-76d6afa4ea0a",
+              "producer_version": "pi-2.3",
+              "symbol_id": "137aed908e6cfbadf7f4fb45",
+              "declared_route": null,
+              "file_id": "30f7db4b-b43c-40fe-98c0-96d0f50364f1",
+              "path": "study.py",
+              "sha256": "b4ab393e5325e6b013d44504ae14459162512de409da040f863cf25302d5976c",
+              "start_line": 17,
+              "end_line": 19,
+              "lines": [
+                "def create_order(quantity):",
+                "    order = service.build(quantity)",
+                "    return persist_order(order)"
+              ]
+            },
+            {
+              "category": "source_confirmed",
+              "id": "c5e5d787cbf35bee77eff85a4a390a38145c74f011f35c17b627cab7579b5348",
+              "project_id": "3a03f877-3e87-41dc-8295-d255e88b32d7",
+              "version_id": "deb80d38-a90d-4b2a-ab42-b24a98856173",
+              "analysis_id": "f0a8d179-0107-4424-94b2-76d6afa4ea0a",
+              "producer_version": "pi-2.3",
+              "symbol_id": "82b0cefb6e04aa56d52a1a06",
+              "declared_route": null,
+              "file_id": "30f7db4b-b43c-40fe-98c0-96d0f50364f1",
+              "path": "study.py",
+              "sha256": "b4ab393e5325e6b013d44504ae14459162512de409da040f863cf25302d5976c",
+              "start_line": 1,
+              "end_line": 12,
+              "lines": [
+                "from fastapi import FastAPI",
+                "app = FastAPI()",
+                "",
+                "class OrderService:",
+                "    \"\"\"Build an order from a nonnegative quantity.\"\"\"",
+                "    def build(self, quantity):",
+                "        if quantity < 0:",
+                "            raise ValueError(\"quantity must be nonnegative\")",
+                "        total = quantity * 12",
+                "        return {\"quantity\": quantity, \"total\": total}",
+                "",
+                "service = OrderService()"
+              ]
+            },
+            {
+              "category": "source_confirmed",
+              "id": "4413e20746602563ed60a0fe00a3de44ab5a1ca03bfe0454d3b36e5b61d72efb",
+              "project_id": "3a03f877-3e87-41dc-8295-d255e88b32d7",
+              "version_id": "deb80d38-a90d-4b2a-ab42-b24a98856173",
+              "analysis_id": "f0a8d179-0107-4424-94b2-76d6afa4ea0a",
+              "producer_version": "pi-2.3",
+              "symbol_id": "a23f98ab28ec7736d163015e",
+              "declared_route": null,
+              "file_id": "30f7db4b-b43c-40fe-98c0-96d0f50364f1",
+              "path": "study.py",
+              "sha256": "b4ab393e5325e6b013d44504ae14459162512de409da040f863cf25302d5976c",
+              "start_line": 14,
+              "end_line": 15,
+              "lines": [
+                "def persist_order(order):",
+                "    return {\"saved\": order}"
+              ]
+            }
+          ],
+          "model": "qwen3.5:4b",
+          "model_digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+          "prompt_version": 19,
+          "index_version": 1,
+          "generation_ms": 29437,
+          "generation_metrics": {
+            "prompt_bytes": 1444,
+            "system_bytes": 4010,
+            "response_bytes": 719,
+            "prompt_tokens": 1137,
+            "completion_tokens": 210,
+            "time_to_first_token_ms": 5984
+          },
+          "teaching": {
+            "concept_definition": "A function is a named unit of reusable code that can accept inputs and return a value.",
+            "concept_origin": "reference_glossary",
+            "study_question": null,
+            "next_reading": {
+              "id": "4",
+              "category": "ai_inferred",
+              "text": "study.py: inspect the definition of persist_order to confirm its return behavior.",
+              "evidence_ids": [
+                "4413e20746602563ed60a0fe00a3de44ab5a1ca03bfe0454d3b36e5b61d72efb"
+              ],
+              "support_check": "identifier_anchor_validated_not_semantically_proven"
+            },
+            "next_action": "inspect"
+          }
+        },
+        "cached": true
+      }
+    },
+    {
+      "route": "turns/ff39eeae-38b5-46c9-8998-f4eb60906a22/segments",
+      "status": 200,
+      "body": {
+        "run_id": "ff39eeae-38b5-46c9-8998-f4eb60906a22",
+        "version_id": "deb80d38-a90d-4b2a-ab42-b24a98856173",
+        "analysis_id": "f0a8d179-0107-4424-94b2-76d6afa4ea0a",
+        "segments": [
+          {
+            "id": "1",
+            "kind": "claim",
+            "text": "create_order takes quantity as input and calls service.build(quantity).",
+            "evidence_ids": [
+              "38df02d308ebb15991b27b9c6ebc7c2a5c55ca909e37027fd2d5148fc35c5668"
+            ],
+            "cue": {
+              "id": "378ff9adc8519735456e0577",
+              "type": "open_source",
+              "url": "/projects/3a03f877-3e87-41dc-8295-d255e88b32d7/code?analysis=f0a8d179-0107-4424-94b2-76d6afa4ea0a&version=deb80d38-a90d-4b2a-ab42-b24a98856173&node=137aed908e6cfbadf7f4fb45&guide_cue=1&file=study.py&line=17&end=19",
+              "project_id": "3a03f877-3e87-41dc-8295-d255e88b32d7",
+              "version_id": "deb80d38-a90d-4b2a-ab42-b24a98856173",
+              "analysis_id": "f0a8d179-0107-4424-94b2-76d6afa4ea0a",
+              "path": "study.py",
+              "node_id": "137aed908e6cfbadf7f4fb45",
+              "start_line": 17,
+              "end_line": 19
+            }
+          },
+          {
+            "id": "2",
+            "kind": "claim",
+            "text": "create_order returns the result of persist_order(order).",
+            "evidence_ids": [
+              "38df02d308ebb15991b27b9c6ebc7c2a5c55ca909e37027fd2d5148fc35c5668"
+            ],
+            "cue": {
+              "id": "dbabc3ebcc740a2069bd9109",
+              "type": "open_source",
+              "url": "/projects/3a03f877-3e87-41dc-8295-d255e88b32d7/code?analysis=f0a8d179-0107-4424-94b2-76d6afa4ea0a&version=deb80d38-a90d-4b2a-ab42-b24a98856173&node=137aed908e6cfbadf7f4fb45&guide_cue=2&file=study.py&line=17&end=19",
+              "project_id": "3a03f877-3e87-41dc-8295-d255e88b32d7",
+              "version_id": "deb80d38-a90d-4b2a-ab42-b24a98856173",
+              "analysis_id": "f0a8d179-0107-4424-94b2-76d6afa4ea0a",
+              "path": "study.py",
+              "node_id": "137aed908e6cfbadf7f4fb45",
+              "start_line": 17,
+              "end_line": 19
+            }
+          },
+          {
+            "id": "3",
+            "kind": "claim",
+            "text": "service.build validates quantity is nonnegative and returns a dictionary.",
+            "evidence_ids": [
+              "c5e5d787cbf35bee77eff85a4a390a38145c74f011f35c17b627cab7579b5348"
+            ],
+            "cue": {
+              "id": "d1092b68344c790d71f4f748",
+              "type": "open_source",
+              "url": "/projects/3a03f877-3e87-41dc-8295-d255e88b32d7/code?analysis=f0a8d179-0107-4424-94b2-76d6afa4ea0a&version=deb80d38-a90d-4b2a-ab42-b24a98856173&node=82b0cefb6e04aa56d52a1a06&guide_cue=3&file=study.py&line=1&end=12",
+              "project_id": "3a03f877-3e87-41dc-8295-d255e88b32d7",
+              "version_id": "deb80d38-a90d-4b2a-ab42-b24a98856173",
+              "analysis_id": "f0a8d179-0107-4424-94b2-76d6afa4ea0a",
+              "path": "study.py",
+              "node_id": "82b0cefb6e04aa56d52a1a06",
+              "start_line": 1,
+              "end_line": 12
+            }
+          },
+          {
+            "id": "next",
+            "kind": "reading_action",
+            "text": "study.py: inspect the definition of persist_order to confirm its return behavior.",
+            "evidence_ids": [
+              "4413e20746602563ed60a0fe00a3de44ab5a1ca03bfe0454d3b36e5b61d72efb"
+            ],
+            "cue": {
+              "id": "96f7b393acc4cd2bb210b780",
+              "type": "open_source",
+              "url": "/projects/3a03f877-3e87-41dc-8295-d255e88b32d7/code?analysis=f0a8d179-0107-4424-94b2-76d6afa4ea0a&version=deb80d38-a90d-4b2a-ab42-b24a98856173&node=a23f98ab28ec7736d163015e&guide_cue=next&file=study.py&line=14&end=15",
+              "project_id": "3a03f877-3e87-41dc-8295-d255e88b32d7",
+              "version_id": "deb80d38-a90d-4b2a-ab42-b24a98856173",
+              "analysis_id": "f0a8d179-0107-4424-94b2-76d6afa4ea0a",
+              "path": "study.py",
+              "node_id": "a23f98ab28ec7736d163015e",
+              "start_line": 14,
+              "end_line": 15
+            }
+          }
+        ],
+        "result": {
+          "claims": [
+            {
+              "id": "1",
+              "category": "ai_inferred",
+              "text": "create_order takes quantity as input and calls service.build(quantity).",
+              "evidence_ids": [
+                "38df02d308ebb15991b27b9c6ebc7c2a5c55ca909e37027fd2d5148fc35c5668"
+              ],
+              "support_check": "identifier_anchor_validated_not_semantically_proven"
+            },
+            {
+              "id": "2",
+              "category": "ai_inferred",
+              "text": "create_order returns the result of persist_order(order).",
+              "evidence_ids": [
+                "38df02d308ebb15991b27b9c6ebc7c2a5c55ca909e37027fd2d5148fc35c5668"
+              ],
+              "support_check": "identifier_anchor_validated_not_semantically_proven"
+            },
+            {
+              "id": "3",
+              "category": "ai_inferred",
+              "text": "service.build validates quantity is nonnegative and returns a dictionary.",
+              "evidence_ids": [
+                "c5e5d787cbf35bee77eff85a4a390a38145c74f011f35c17b627cab7579b5348"
+              ],
+              "support_check": "identifier_anchor_validated_not_semantically_proven"
+            }
+          ],
+          "uncertainty": "These explanations are interpretations of static source.",
+          "evidence": [
+            {
+              "category": "source_confirmed",
+              "id": "38df02d308ebb15991b27b9c6ebc7c2a5c55ca909e37027fd2d5148fc35c5668",
+              "project_id": "3a03f877-3e87-41dc-8295-d255e88b32d7",
+              "version_id": "deb80d38-a90d-4b2a-ab42-b24a98856173",
+              "analysis_id": "f0a8d179-0107-4424-94b2-76d6afa4ea0a",
+              "producer_version": "pi-2.3",
+              "symbol_id": "137aed908e6cfbadf7f4fb45",
+              "declared_route": null,
+              "file_id": "30f7db4b-b43c-40fe-98c0-96d0f50364f1",
+              "path": "study.py",
+              "sha256": "b4ab393e5325e6b013d44504ae14459162512de409da040f863cf25302d5976c",
+              "start_line": 17,
+              "end_line": 19,
+              "lines": [
+                "def create_order(quantity):",
+                "    order = service.build(quantity)",
+                "    return persist_order(order)"
+              ]
+            },
+            {
+              "category": "source_confirmed",
+              "id": "c5e5d787cbf35bee77eff85a4a390a38145c74f011f35c17b627cab7579b5348",
+              "project_id": "3a03f877-3e87-41dc-8295-d255e88b32d7",
+              "version_id": "deb80d38-a90d-4b2a-ab42-b24a98856173",
+              "analysis_id": "f0a8d179-0107-4424-94b2-76d6afa4ea0a",
+              "producer_version": "pi-2.3",
+              "symbol_id": "82b0cefb6e04aa56d52a1a06",
+              "declared_route": null,
+              "file_id": "30f7db4b-b43c-40fe-98c0-96d0f50364f1",
+              "path": "study.py",
+              "sha256": "b4ab393e5325e6b013d44504ae14459162512de409da040f863cf25302d5976c",
+              "start_line": 1,
+              "end_line": 12,
+              "lines": [
+                "from fastapi import FastAPI",
+                "app = FastAPI()",
+                "",
+                "class OrderService:",
+                "    \"\"\"Build an order from a nonnegative quantity.\"\"\"",
+                "    def build(self, quantity):",
+                "        if quantity < 0:",
+                "            raise ValueError(\"quantity must be nonnegative\")",
+                "        total = quantity * 12",
+                "        return {\"quantity\": quantity, \"total\": total}",
+                "",
+                "service = OrderService()"
+              ]
+            },
+            {
+              "category": "source_confirmed",
+              "id": "4413e20746602563ed60a0fe00a3de44ab5a1ca03bfe0454d3b36e5b61d72efb",
+              "project_id": "3a03f877-3e87-41dc-8295-d255e88b32d7",
+              "version_id": "deb80d38-a90d-4b2a-ab42-b24a98856173",
+              "analysis_id": "f0a8d179-0107-4424-94b2-76d6afa4ea0a",
+              "producer_version": "pi-2.3",
+              "symbol_id": "a23f98ab28ec7736d163015e",
+              "declared_route": null,
+              "file_id": "30f7db4b-b43c-40fe-98c0-96d0f50364f1",
+              "path": "study.py",
+              "sha256": "b4ab393e5325e6b013d44504ae14459162512de409da040f863cf25302d5976c",
+              "start_line": 14,
+              "end_line": 15,
+              "lines": [
+                "def persist_order(order):",
+                "    return {\"saved\": order}"
+              ]
+            }
+          ],
+          "model": "qwen3.5:4b",
+          "model_digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+          "prompt_version": 19,
+          "index_version": 1,
+          "generation_ms": 29437,
+          "generation_metrics": {
+            "prompt_bytes": 1444,
+            "system_bytes": 4010,
+            "response_bytes": 719,
+            "prompt_tokens": 1137,
+            "completion_tokens": 210,
+            "time_to_first_token_ms": 5984
+          },
+          "teaching": {
+            "concept_definition": "A function is a named unit of reusable code that can accept inputs and return a value.",
+            "concept_origin": "reference_glossary",
+            "study_question": null,
+            "next_reading": {
+              "id": "4",
+              "category": "ai_inferred",
+              "text": "study.py: inspect the definition of persist_order to confirm its return behavior.",
+              "evidence_ids": [
+                "4413e20746602563ed60a0fe00a3de44ab5a1ca03bfe0454d3b36e5b61d72efb"
+              ],
+              "support_check": "identifier_anchor_validated_not_semantically_proven"
+            },
+            "next_action": "inspect"
+          }
+        },
+        "synchronization": "validated-segment-boundary"
+      }
+    },
+    {
+      "route": "speech",
+      "status": 200
+    },
+    {
+      "route": "navigation",
+      "status": 200,
+      "body": {
+        "id": "378ff9adc8519735456e0577",
+        "type": "open_source",
+        "url": "/projects/3a03f877-3e87-41dc-8295-d255e88b32d7/code?analysis=f0a8d179-0107-4424-94b2-76d6afa4ea0a&version=deb80d38-a90d-4b2a-ab42-b24a98856173&node=137aed908e6cfbadf7f4fb45&guide_cue=1&file=study.py&line=17&end=19",
+        "project_id": "3a03f877-3e87-41dc-8295-d255e88b32d7",
+        "version_id": "deb80d38-a90d-4b2a-ab42-b24a98856173",
+        "analysis_id": "f0a8d179-0107-4424-94b2-76d6afa4ea0a",
+        "path": "study.py",
+        "node_id": "137aed908e6cfbadf7f4fb45",
+        "start_line": 17,
+        "end_line": 19
+      }
+    },
+    {
+      "route": "context",
+      "status": 200,
+      "body": {
+        "selection": {
+          "version_id": "deb80d38-a90d-4b2a-ab42-b24a98856173",
+          "analysis_id": "f0a8d179-0107-4424-94b2-76d6afa4ea0a",
+          "node_id": "137aed908e6cfbadf7f4fb45",
+          "path": "study.py",
+          "start_line": 17,
+          "end_line": 19,
+          "page": "code",
+          "mode": "architecture",
+          "relationship_id": null,
+          "topic_id": null,
+          "step_id": null,
+          "finding_id": null,
+          "explanation_id": null,
+          "project_id": "3a03f877-3e87-41dc-8295-d255e88b32d7",
+          "node_name": "create_order",
+          "node_kind": "function"
+        },
+        "speech": {
+          "stt": {
+            "available": true,
+            "reason": null
+          },
+          "tts": {
+            "available": true,
+            "reason": null
+          },
+          "language": "en",
+          "voice": "af_heart",
+          "max_recording_seconds": 20,
+          "raw_audio_retained": false,
+          "turn_boundary": "explicit-half-duplex",
+          "native_speech_preemption": false
+        }
+      }
+    },
+    {
+      "route": "speech",
+      "status": 200
+    },
+    {
+      "route": "navigation",
+      "status": 200,
+      "body": {
+        "id": "dbabc3ebcc740a2069bd9109",
+        "type": "open_source",
+        "url": "/projects/3a03f877-3e87-41dc-8295-d255e88b32d7/code?analysis=f0a8d179-0107-4424-94b2-76d6afa4ea0a&version=deb80d38-a90d-4b2a-ab42-b24a98856173&node=137aed908e6cfbadf7f4fb45&guide_cue=2&file=study.py&line=17&end=19",
+        "project_id": "3a03f877-3e87-41dc-8295-d255e88b32d7",
+        "version_id": "deb80d38-a90d-4b2a-ab42-b24a98856173",
+        "analysis_id": "f0a8d179-0107-4424-94b2-76d6afa4ea0a",
+        "path": "study.py",
+        "node_id": "137aed908e6cfbadf7f4fb45",
+        "start_line": 17,
+        "end_line": 19
+      }
+    },
+    {
+      "route": "speech",
+      "status": 200
+    },
+    {
+      "route": "navigation",
+      "status": 200,
+      "body": {
+        "id": "d1092b68344c790d71f4f748",
+        "type": "open_source",
+        "url": "/projects/3a03f877-3e87-41dc-8295-d255e88b32d7/code?analysis=f0a8d179-0107-4424-94b2-76d6afa4ea0a&version=deb80d38-a90d-4b2a-ab42-b24a98856173&node=82b0cefb6e04aa56d52a1a06&guide_cue=3&file=study.py&line=1&end=12",
+        "project_id": "3a03f877-3e87-41dc-8295-d255e88b32d7",
+        "version_id": "deb80d38-a90d-4b2a-ab42-b24a98856173",
+        "analysis_id": "f0a8d179-0107-4424-94b2-76d6afa4ea0a",
+        "path": "study.py",
+        "node_id": "82b0cefb6e04aa56d52a1a06",
+        "start_line": 1,
+        "end_line": 12
+      }
+    },
+    {
+      "route": "context",
+      "status": 200,
+      "body": {
+        "selection": {
+          "version_id": "deb80d38-a90d-4b2a-ab42-b24a98856173",
+          "analysis_id": "f0a8d179-0107-4424-94b2-76d6afa4ea0a",
+          "node_id": "82b0cefb6e04aa56d52a1a06",
+          "path": "study.py",
+          "start_line": 1,
+          "end_line": 12,
+          "page": "code",
+          "mode": "architecture",
+          "relationship_id": null,
+          "topic_id": null,
+          "step_id": null,
+          "finding_id": null,
+          "explanation_id": null,
+          "project_id": "3a03f877-3e87-41dc-8295-d255e88b32d7",
+          "node_name": "study.py",
+          "node_kind": "file"
+        },
+        "speech": {
+          "stt": {
+            "available": true,
+            "reason": null
+          },
+          "tts": {
+            "available": true,
+            "reason": null
+          },
+          "language": "en",
+          "voice": "af_heart",
+          "max_recording_seconds": 20,
+          "raw_audio_retained": false,
+          "turn_boundary": "explicit-half-duplex",
+          "native_speech_preemption": false
+        }
+      }
+    },
+    {
+      "route": "speech",
+      "status": 200
+    },
+    {
+      "route": "navigation",
+      "status": 200,
+      "body": {
+        "id": "96f7b393acc4cd2bb210b780",
+        "type": "open_source",
+        "url": "/projects/3a03f877-3e87-41dc-8295-d255e88b32d7/code?analysis=f0a8d179-0107-4424-94b2-76d6afa4ea0a&version=deb80d38-a90d-4b2a-ab42-b24a98856173&node=a23f98ab28ec7736d163015e&guide_cue=next&file=study.py&line=14&end=15",
+        "project_id": "3a03f877-3e87-41dc-8295-d255e88b32d7",
+        "version_id": "deb80d38-a90d-4b2a-ab42-b24a98856173",
+        "analysis_id": "f0a8d179-0107-4424-94b2-76d6afa4ea0a",
+        "path": "study.py",
+        "node_id": "a23f98ab28ec7736d163015e",
+        "start_line": 14,
+        "end_line": 15
+      }
+    },
+    {
+      "route": "context",
+      "status": 200,
+      "body": {
+        "selection": {
+          "version_id": "deb80d38-a90d-4b2a-ab42-b24a98856173",
+          "analysis_id": "f0a8d179-0107-4424-94b2-76d6afa4ea0a",
+          "node_id": "a23f98ab28ec7736d163015e",
+          "path": "study.py",
+          "start_line": 14,
+          "end_line": 15,
+          "page": "code",
+          "mode": "architecture",
+          "relationship_id": null,
+          "topic_id": null,
+          "step_id": null,
+          "finding_id": null,
+          "explanation_id": null,
+          "project_id": "3a03f877-3e87-41dc-8295-d255e88b32d7",
+          "node_name": "persist_order",
+          "node_kind": "function"
+        },
+        "speech": {
+          "stt": {
+            "available": true,
+            "reason": null
+          },
+          "tts": {
+            "available": true,
+            "reason": null
+          },
+          "language": "en",
+          "voice": "af_heart",
+          "max_recording_seconds": 20,
+          "raw_audio_retained": false,
+          "turn_boundary": "explicit-half-duplex",
+          "native_speech_preemption": false
+        }
+      }
+    }
+  ],
+  "finalText": "PROJECT GUIDE \u00b7 LOCAL\nReady when you are\n\nstudy.py \u00b7 persist_order\n\nAnswer finished. Ask a follow-up or replay it.\n\nRecord question\nStop\nReplay\nYour question\nReview the transcript before sending\nExplanation depth\nBeginner\nDeveloper\nAdvanced\nAsk guide\nSpeak answers\nMute playback\nFollow source cues\nAnimate guide visuals\nInclude recent turns\nAI interpretation \u00b7 cited source\n\ncreate_order takes quantity as input and calls service.build(quantity).\n\nstudy.py:17\u201319\n\ncreate_order returns the result of persist_order(order).\n\nstudy.py:17\u201319\n\nservice.build validates quantity is nonnegative and returns a dictionary.\n\nstudy.py:1\u201312\nSuggested reading\n\nstudy.py: inspect the definition of persist_order to confirm its return behavior.\n\nstudy.py:14\u201315\n\nThese explanations are interpretations of static source.\n\nConversation & privacy\nMeasured response timings",
+  "finalUrl": "https://localhost:3455/projects/3a03f877-3e87-41dc-8295-d255e88b32d7/code?analysis=f0a8d179-0107-4424-94b2-76d6afa4ea0a&version=deb80d38-a90d-4b2a-ab42-b24a98856173&node=a23f98ab28ec7736d163015e&guide_cue=next&file=study.py&line=14&end=15&guide_motion=animate",
+  "audioStart": 1797223427217,
+  "ended": 1797223462198,
+  "frame_count": 54,
+  "frame_start": 1797223424292.379,
+  "frame_end": 1797223460522.324
+}

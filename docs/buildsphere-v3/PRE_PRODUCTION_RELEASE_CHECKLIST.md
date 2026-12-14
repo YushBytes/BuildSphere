@@ -2,6 +2,16 @@
 
 # V3 pre-production authentication and release gate
 
+## Phase 9 voice release gates
+
+- [ ] Product-owner visual and voice acceptance, including physical microphone capture, human listening/intelligibility, relevant English accents, real speaker stop timing and supported browser/device combinations. Injected fixtures and ASR readback do not satisfy these gates.
+- [ ] Re-evaluate guarded-answer completion and semantic correctness on representative projects; preserve failed/rejected attempts and do not treat citation anchors as semantic proof.
+- [ ] Verify sustained inference/visualization behavior and deployment-specific CPU/RAM/GPU budgets. Native speech preemption is unavailable; review admission and abuse limits for production capacity.
+- [ ] Review distribution-specific GPL-3.0 phonemizer/eSpeak NG, FFmpeg configuration, native/model/voice notices and source obligations before packaging optional speech binaries or weights.
+- [ ] Validate production transcript/task/cache retention and erasure, production network isolation and the existing external authentication/recovery/abuse-protection requirements. Local Phase 9 evidence does not waive them.
+
+[Phase 9 security and privacy](phases/phase-09/SECURITY_AND_PRIVACY.md).
+
 Product-owner decision recorded 11 December 2026: Phase 3 is conditionally accepted for local development progression. External provider configuration is deferred until pre-production deployment and release readiness. These requirements remain mandatory and unverified. Do not configure providers during the current local-development stage.
 
 Use this checklist during the pre-production deployment/release-readiness stage, carry it into Phase 15 release readiness and Phase 17 final validation, and close it before any pre-production, production or externally accessible shared deployment. A later phase number or a green CI run does not waive the gate. Local isolated development/testing may continue under [Phase 3's conditional acceptance](phases/phase-03/DEVELOPMENT_ACCEPTANCE.md). Phase 4 was separately authorized for local implementation; that authorization does not waive this release gate.

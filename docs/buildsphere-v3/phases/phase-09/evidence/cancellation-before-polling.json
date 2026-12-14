@@ -1,0 +1,16 @@
+{
+  "run_id": "ef99d2f0-7354-456f-bd6a-daf7dd680c23",
+  "before": "running",
+  "after": "cancelled",
+  "ack_ms": 20078,
+  "job": {
+    "id": "ef99d2f0-7354-456f-bd6a-daf7dd680c23",
+    "version_id": "deb80d38-a90d-4b2a-ab42-b24a98856173",
+    "analysis_id": "f0a8d179-0107-4424-94b2-76d6afa4ea0a",
+    "status": "cancelled",
+    "error_code": "CANCELLED",
+    "error_message": null,
+    "result": null,
+    "cached": false
+  }
+}

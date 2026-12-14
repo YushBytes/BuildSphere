@@ -1,0 +1,22 @@
+{
+  "errors": [],
+  "selection": {
+    "version_id": "deb80d38-a90d-4b2a-ab42-b24a98856173",
+    "analysis_id": "f0a8d179-0107-4424-94b2-76d6afa4ea0a",
+    "node_id": "137aed908e6cfbadf7f4fb45",
+    "path": "study.py",
+    "start_line": null,
+    "end_line": null,
+    "page": "understand",
+    "mode": "architecture",
+    "relationship_id": null,
+    "topic_id": "feature:137aed908e6cfbadf7f4fb45",
+    "step_id": "137aed908e6cfbadf7f4fb45",
+    "finding_id": null,
+    "explanation_id": null,
+    "project_id": "3a03f877-3e87-41dc-8295-d255e88b32d7",
+    "node_name": "create_order",
+    "node_kind": "function"
+  },
+  "status": "passed"
+}

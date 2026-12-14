@@ -1,0 +1,277 @@
+[
+  {
+    "file": ".gitattributes",
+    "bytes": 141,
+    "sha256": "48031c37dd7752f0733efa689ff6c2647a00c7fb45f43b9c4b74e2f2bed50fdb"
+  },
+  {
+    "file": "ai-evaluation-prompt17.json",
+    "bytes": 115565,
+    "sha256": "1d01e9111cc61a1cc3f2a282b0e8987db8639f35f3d9ce4edc4cf30111626407"
+  },
+  {
+    "file": "ai-evaluation.json",
+    "bytes": 128237,
+    "sha256": "2d0fa339aa8df0c881b62baa25ef3ad56b97c2d067d782579600d22b68d723d0"
+  },
+  {
+    "file": "backend-regression.log",
+    "bytes": 7729,
+    "sha256": "90e8f0ef91f48dd48271c3f6282bee86580e88fada8dca26477f42eba78765d8"
+  },
+  {
+    "file": "browser-accessibility.json",
+    "bytes": 1646,
+    "sha256": "e8fbe2a4b1d1ee78d3a7d3dc7f4875d79942e776c2059795f5451d362f4c5d14"
+  },
+  {
+    "file": "browser-final-journeys.json",
+    "bytes": 9725,
+    "sha256": "181e9983d8a6f7971883f6f51eb09aa1776c3bbdef88db6a07778d6dc570947c"
+  },
+  {
+    "file": "browser-performance.json",
+    "bytes": 135061,
+    "sha256": "70a5a192412a240e38940f46498958ac0f61c09428b153ad63fd51330121c006"
+  },
+  {
+    "file": "browser-quality-gates.json",
+    "bytes": 2089,
+    "sha256": "2cad067cbfffc4043dfb0597ce5e5d12980af3876f1831d1150cd2ede35ab3cb"
+  },
+  {
+    "file": "browser-understand.json",
+    "bytes": 641,
+    "sha256": "afeed805edf7100b3da30491abd08a982015333e41f8a64fd70a8dd2849e9d0e"
+  },
+  {
+    "file": "bundle-scan.log",
+    "bytes": 170,
+    "sha256": "374915d051909d049251675b78a8887b58b9cb66cc232777f78b834f6af2dcbc"
+  },
+  {
+    "file": "cancellation-before-polling.json",
+    "bytes": 428,
+    "sha256": "e27c86e29d5806e47a36005c0e3b57df07300c200f1929852500e687e0925bf9"
+  },
+  {
+    "file": "cancellation-prompt17.json",
+    "bytes": 426,
+    "sha256": "f873c1dccfda2d68bcabaa0398e9a06d3aa8bca2f3bb685850bd1d17f5abbc4a"
+  },
+  {
+    "file": "cancellation.json",
+    "bytes": 426,
+    "sha256": "007d935fbf35a27553a0518a3f9a53f07d4ab740010b3ee9fb6f5240eb277b76"
+  },
+  {
+    "file": "concurrent-inference-window.json",
+    "bytes": 571,
+    "sha256": "a71b3b533b702c852e7f90b28207ae33b3f87ab791effcfea3cf7bcd1675ef6f"
+  },
+  {
+    "file": "context-evaluation-prompt17.json",
+    "bytes": 52590,
+    "sha256": "41f11331e3ea8c9aa579eb6573062212490d922c2ef52ef7b695ddc986e20cb5"
+  },
+  {
+    "file": "context-evaluation.json",
+    "bytes": 47529,
+    "sha256": "8f63a175f2d749b92b0b0c0bcd154175755874a7f587e868822cc6af94655f69"
+  },
+  {
+    "file": "evaluation-summary.json",
+    "bytes": 3837,
+    "sha256": "c6a89ebc885d305a87981d9b0348e67b1b20eb66cdd93d1e81e6fc585fef612a"
+  },
+  {
+    "file": "filesystem-regression.log",
+    "bytes": 642,
+    "sha256": "5ab12d49a15f4d77f4d358ff4e97271f18d7075f19ae290487a17ad931fa9dbc"
+  },
+  {
+    "file": "format-check.log",
+    "bytes": 27,
+    "sha256": "d41ae50829b47e318b0787bc39d2a2ea2d52b518cfc7900d2efd569e6d26ab88"
+  },
+  {
+    "file": "frontend-unit-final.log",
+    "bytes": 3733,
+    "sha256": "dd611c514c142c5bf8d2a4cd2bb9dd52671106c620f177a4030731a364352dfd"
+  },
+  {
+    "file": "frontend-unit-serial.log",
+    "bytes": 896,
+    "sha256": "b93f12b8913f0b539e4b38af01a098e21c91f487c7bad8caaf5fda8987df2f17"
+  },
+  {
+    "file": "guide-answer-desktop.png",
+    "bytes": 211592,
+    "sha256": "ad598f57c154cc6ef32120772d30a3d0a150a0f45e1a93c456f8e0d3c7c63f3c"
+  },
+  {
+    "file": "guide-learning-step.png",
+    "bytes": 238028,
+    "sha256": "c15da7778acd755a57b36eb414db58b63a2193eb68938d572e49e451111b06d1"
+  },
+  {
+    "file": "guide-light-desktop.png",
+    "bytes": 237972,
+    "sha256": "1fc6b595f416088ad115d3f12a62adf1ce6c26cf8ee53c3e11049265d8266aaa"
+  },
+  {
+    "file": "guide-listening-fixture.png",
+    "bytes": 241998,
+    "sha256": "b1091f3b991186a03b2f7e8950f71cd5a031ce6e88f994bc0636ea73b617c58a"
+  },
+  {
+    "file": "guide-paused-desktop.png",
+    "bytes": 247351,
+    "sha256": "195311cc63e28d56df308b2a97dd0c6988bf459e8e3e89491d8eb9692e379b68"
+  },
+  {
+    "file": "guide-permission-denied.png",
+    "bytes": 245938,
+    "sha256": "227c35060b9464cf37e215377f7039f4fdb6b87e767981c98449915ec55b3c1c"
+  },
+  {
+    "file": "guide-playback-desktop.png",
+    "bytes": 246807,
+    "sha256": "c0014e65e054e54ff10b342fe1660aaa8566f40053f0e5c97c06427d5c39c2d0"
+  },
+  {
+    "file": "guide-ready-desktop.png",
+    "bytes": 243755,
+    "sha256": "c30e95afe8309e91af476659e92f5ad16227cae0db96610ae1fc471958110328"
+  },
+  {
+    "file": "guide-ready-mobile.png",
+    "bytes": 80924,
+    "sha256": "6bb8ba4009e6da977695eaec15471a0e1dcfee96dd15a0c712179d08484d6c71"
+  },
+  {
+    "file": "guide-ready-tablet.png",
+    "bytes": 148192,
+    "sha256": "a627d9b8a67f1d8bb92a822ef5692e525e0202d45059ffe87b454f31054e344d"
+  },
+  {
+    "file": "guide-transcript-review.png",
+    "bytes": 243132,
+    "sha256": "40a14bf48aa60d6be18077d9bee7bae925f4f3e588efb3d40435d8cf2bda285a"
+  },
+  {
+    "file": "guide-understand-source.png",
+    "bytes": 251892,
+    "sha256": "30a936b6581f960224945458f727ce1dd7489aa2964c7ff0563abcb2ce6ffa14"
+  },
+  {
+    "file": "guide-voice-end-to-end.png",
+    "bytes": 218147,
+    "sha256": "4b909e19915c9d60d6affe650fc9f87956c28209fdf113f18ee237f1fd677760"
+  },
+  {
+    "file": "guide-xray-answer.png",
+    "bytes": 247581,
+    "sha256": "1fb75a2d69907abbc2656f6900acea13fe64508c8580c53677f9b7776fcf8227"
+  },
+  {
+    "file": "guide-xray-playback.png",
+    "bytes": 255149,
+    "sha256": "9c6755d94d0949f47f2a5a68cc6302f11ed78807add64b3a7a2040cfdf1249db"
+  },
+  {
+    "file": "mypy-full.log",
+    "bytes": 45,
+    "sha256": "2faee1062981db259f127e3425ae0dcb051f751b2e2fd86444eaf03489f08d98"
+  },
+  {
+    "file": "provider-smoke.json",
+    "bytes": 227,
+    "sha256": "bdcc8f445a08e00464910fba5ee64633bb93b782d0880f37a46ebec45b5d1bee"
+  },
+  {
+    "file": "resource-observations.json",
+    "bytes": 10495,
+    "sha256": "3a47a8f0192f3b8a1837f63ae1b9a2ecafc9d75d0e745c08db0b7edc33953b84"
+  },
+  {
+    "file": "speech-dependency-audit.json",
+    "bytes": 1707,
+    "sha256": "3c1cda3dea5dabe5f4a376554a9220c62931ddd9cccfba1e1f3f1aee512e4aae"
+  },
+  {
+    "file": "speech-dependency-audit.log",
+    "bytes": 31,
+    "sha256": "15950a68a7ed99c59779717acefdceb3f69cfd31bde67d2c954f2a3cea4d7955"
+  },
+  {
+    "file": "strict-lint.log",
+    "bytes": 19,
+    "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+  },
+  {
+    "file": "typecheck.log",
+    "bytes": 52,
+    "sha256": "ed6eff6cdb8974a88dfe863f8ee8e20b25af51f74ec34343891bebca019e8f00"
+  },
+  {
+    "file": "voice-cue-regression.log",
+    "bytes": 632,
+    "sha256": "7c18af4a9aa591caee9244be2a7faaf9e69108c3cc2c21da83d5c18186e121dd"
+  },
+  {
+    "file": "voice-guide-walkthrough.mp4",
+    "bytes": 1102213,
+    "sha256": "0b1542eaa4e1fd94867622a68736765ba55cd3bd48f6bd496659231b9388c337"
+  },
+  {
+    "file": "voice-guide-xray.mp4",
+    "bytes": 775120,
+    "sha256": "25af6e10a20e60ed421c3242c244e86acb963d19843676b7b87d4c414bef0db6"
+  },
+  {
+    "file": "voice-prompt19-regression.log",
+    "bytes": 633,
+    "sha256": "c5da7f24807a1db35379ff947fff9fcf593db19ceffa520d878ebbc273566038"
+  },
+  {
+    "file": "walkthrough-encoding.json",
+    "bytes": 674,
+    "sha256": "c68ed2b0730e6a3f4938e657d0370479d8b36680024bf0d0dd39e3b7967ce14f"
+  },
+  {
+    "file": "walkthrough-events.json",
+    "bytes": 30842,
+    "sha256": "d49fae6207c5aed4175412db664f60b51d5022cadb90887dd2f21cc059c6c826"
+  },
+  {
+    "file": "web-build.log",
+    "bytes": 2237,
+    "sha256": "c89c8edfc6ac9fc068edf707f16eb5e700253cee6f364fee4f04c71e79703359"
+  },
+  {
+    "file": "worker-voice-regression.log",
+    "bytes": 643,
+    "sha256": "53648012fbb708c98a5cdbe274c896ac0a78dbbc6a816e2260a9c51f8b28d84b"
+  },
+  {
+    "file": "xray-semantic-review-rejected.json",
+    "bytes": 23913,
+    "sha256": "1df22bbef1b4df75c357ec478049201ade50ff2abd9bec8ce88fa0c64b688966"
+  },
+  {
+    "file": "xray-walkthrough-encoding.json",
+    "bytes": 677,
+    "sha256": "069be5dbb6f38ddbb65ae95694481551d8b24c06a1777cc14a06844af6081d7f"
+  },
+  {
+    "file": "xray-walkthrough-events.json",
+    "bytes": 20110,
+    "sha256": "d5410f34b01d4b6b76ac40ba17331b2dfac80552ee2acea7d57df68225a38614"
+  },
+  {
+    "file": "xray-walkthrough-prompt18-withheld.json",
+    "bytes": 3332,
+    "sha256": "95a62ee5e22bbc520542bec092fa84a68c6f1ba1a1011f59519f911a5e512b38"
+  }
+]

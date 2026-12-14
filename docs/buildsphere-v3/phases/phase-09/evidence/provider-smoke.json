@@ -1,0 +1,7 @@
+{
+  "text": "Build sphere uses static source evidence. You can inspect the selected function and its exact source lines.",
+  "audio_ms": 6443,
+  "elapsed_ms": 2235,
+  "model": "faster-whisper-base.en-int8",
+  "language": "en"
+}

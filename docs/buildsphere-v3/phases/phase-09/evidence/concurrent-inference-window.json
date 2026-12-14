@@ -1,0 +1,14 @@
+{
+  "method": "Read-only isolated review database timestamps correlated with actual browser measurement epoch. The initial UI run-list sampler returned no source jobs; it is not evidence of overlap.",
+  "browser_started_ms": 1797194234939,
+  "browser_ended_ms": 1797194246617,
+  "overlapping_inference_runs": [
+    {
+      "run_id": "994954b2-d443-4dcb-a915-5d573a231723",
+      "project": "3a03f877-3e87-41dc-8295-d255e88b32d7",
+      "status": "completed",
+      "started_at": "2026-12-13 20:37:06.209469",
+      "completed_at": "2026-12-13 20:37:28.419545"
+    }
+  ]
+}

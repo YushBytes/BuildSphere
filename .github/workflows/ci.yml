@@ -49,6 +49,7 @@ jobs:
           print("\n".join(project["dependencies"] + project["optional-dependencies"]["dev"]))
           PY
           pip-audit -r requirements-audit.txt --progress-spinner off
+          pip-audit -r requirements-speech.txt --progress-spinner off
 
   test:
     name: Tests (Python 3.12, PostgreSQL 16 + SQLite)
