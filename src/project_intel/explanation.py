@@ -22,7 +22,7 @@ from .foundation import SourceEvidence, source_evidence
 from .models import GraphEdge, GraphNode, ProjectAnalysis
 from .source import SourceUnavailable, excerpt
 
-PROMPT_VERSION = 18
+PROMPT_VERSION = 19
 INDEX_VERSION = 1
 # Positive grammar for a few operational assertions the static workflow cannot establish.
 # This guard complements the provenance boundary and is not a general semantic classifier.
@@ -492,9 +492,12 @@ def explain(
         prompt_data["source_identifiers"] = voice_anchors[:16]
         instruction += (
             f" This is a spoken project guide. {depth.get(level, depth['developer'])} "
-            "Give two brief claims using at most about 55 spoken words in total, then a short next-reading action. "
+            "Give one or two concrete source facts using at most about 55 spoken words in total, "
+            "then a short next-reading action. Put all general limitations, static/runtime distinctions "
+            "and missing facts ONLY in uncertainty, never in claims. "
             "Start EVERY claim and next_reading text with an exact identifier from source_identifiers. "
-            "For next_reading use 'identifier: inspect ...'. Set anchor to that same identifier. "
+            "For next_reading begin with the actual selected source name followed by ': inspect '. "
+            "Never write the literal placeholder word identifier. Set anchor to the actual source name. "
             "Its cited snippet must contain that identifier verbatim. "
             "Before returning JSON, check that text contains the exact anchor including underscores and case. "
             "Choose the identifier you actually name in the sentence, not another identifier in the same file. "
