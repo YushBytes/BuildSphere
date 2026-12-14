@@ -1,0 +1,73 @@
+
+> buildsphere-web@0.10.0 test
+> vitest run --reporter=dot --maxWorkers=2
+
+
+ RUN  v5.1.2 C:/Users/ayush/OneDrive/Desktop/Projects/launchpad-ml/web
+
+····················xxxx··············································································································
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/test/integration/pages.test.tsx > Delivery > represents deployment capabilities honestly and labels fake deployments
+TestTimeoutError: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ src/test/integration/pages.test.tsx:302:3
+    300|   });
+    301|
+    302|   it("represents deployment capabilities honestly and labels fake depl…
+       |   ^
+    303|     mockApi({
+    304|       ...baseRoutes(),
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  src/test/integration/pages.test.tsx > Approval Center > discloses unavailable systems instead of presenting an empty approval queue as complete
+TestTimeoutError: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ src/test/integration/pages.test.tsx:321:3
+    319|
+    320| describe("Approval Center", () => {
+    321|   it("discloses unavailable systems instead of presenting an empty app…
+       |   ^
+    322|     const projects = fixture<Record<string, unknown>[]>("platform_proj…
+    323|     mockApi({...baseRoutes(), [`GET platform/organizations/${orgId()}/…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  src/test/integration/pages.test.tsx > Approval Center > collects pending decisions from each system with their exact hashes
+TestTimeoutError: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ src/test/integration/pages.test.tsx:331:3
+    329|   });
+    330|
+    331|   it("collects pending decisions from each system with their exact has…
+       |   ^
+    332|     const projects = fixture<{ id: string }[]>("platform_projects");
+    333|     const pid = projects[0]?.id ?? "";
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  src/test/integration/pages.test.tsx > BuildSphere Bench (Phase 12) > shows a run's real results, provenance and the scripted-mode label
+TestTimeoutError: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ src/test/integration/pages.test.tsx:368:3
+    366|
+    367| describe("BuildSphere Bench (Phase 12)", () => {
+    368|   it("shows a run's real results, provenance and the scripted-mode lab…
+       |   ^
+    369|     const run = fixture<{ id: string; label: string }>("bench_run");
+    370|     navigation.params = { projectId: P, runId: run.id };
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed | 17 passed (18)
+      Tests  4 failed | 130 passed (134)
+   Start at  09:49:05
+   Duration  84.61s (environment 39%, tests 28%, transform 13%, setup 11%, import 9%)
+
+Environment  jsdom was created 18 times · 61.54s total, 39% of tracked time
+             create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
+             learn more: https://vitest.dev/guide/improving-performance#test-environments
+

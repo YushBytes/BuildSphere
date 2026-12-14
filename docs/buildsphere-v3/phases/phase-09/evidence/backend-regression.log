@@ -1,0 +1,120 @@
+........................................................................ [  5%]
+........................................................................ [ 11%]
+......................................................ss................ [ 17%]
+..........................ssssssss...................................... [ 23%]
+........................................................................ [ 28%]
+.......................................................................s [ 34%]
+.............................................................ss......... [ 40%]
+........................................................................ [ 46%]
+........................................................................ [ 51%]
+........................................................................ [ 57%]
+........................................................................ [ 63%]
+......................................................sss............... [ 69%]
+............ss.......................................................... [ 74%]
+..............F.................................................ssssssss [ 80%]
+s....................................................................... [ 86%]
+........................................................................ [ 92%]
+..........................................F.......sF.................... [ 97%]
+............................                                             [100%]
+================================== FAILURES ===================================
+______________ test_harness_refuses_symlink_and_hardlink_escapes ______________
+
+tmp_path = WindowsPath('C:/Users/ayush/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{fc1a852f-a1a1-403d-b3eb-89bb75853b11}/Temp/pytest-of-ayush/pytest-0/test_harness_refuses_symlink_a0')
+
+    def test_harness_refuses_symlink_and_hardlink_escapes(tmp_path):
+        """The harness's path guards (BuildSphere code, loaded only for this check) against real links."""
+        import os
+    
+        tree = ast.parse(harness._PROGRAM)
+        funcs = [n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name in ("target", "read_regular")]
+        root = tmp_path / "work"
+        (root / "app").mkdir(parents=True)
+        (root / "app" / "ok.py").write_bytes(b"x\n")
+        outside = tmp_path / "secret.txt"
+        outside.write_text("s\n")
+        namespace: dict = {"os": os, "stat": __import__("stat"), "ROOT": os.path.realpath(root)}
+        exec(compile(ast.Module(body=funcs, type_ignores=[]), "harness", "exec"), namespace)  # noqa: S102
+        target, read_regular = namespace["target"], namespace["read_regular"]
+        assert read_regular(target("app/ok.py")) == b"x\n"
+        for bad in ("../secret.txt", "/etc/passwd", "app/../../secret.txt", "a\\b", "a\x00b"):
+            with pytest.raises(ValueError):
+                target(bad)
+>       os.link(outside, root / "app" / "hard.py")
+E       PermissionError: [WinError 5] Access is denied: 'C:\\Users\\ayush\\AppData\\Local\\Packages\\OpenAI.Codex_2p2nqsd0c76g0\\AC\\#!sandbox.{fc1a852f-a1a1-403d-b3eb-89bb75853b11}\\Temp\\pytest-of-ayush\\pytest-0\\test_harness_refuses_symlink_a0\\secret.txt' -> 'C:\\Users\\ayush\\AppData\\Local\\Packages\\OpenAI.Codex_2p2nqsd0c76g0\\AC\\#!sandbox.{fc1a852f-a1a1-403d-b3eb-89bb75853b11}\\Temp\\pytest-of-ayush\\pytest-0\\test_harness_refuses_symlink_a0\\work\\app\\hard.py'
+
+tests\recovery\test_units.py:607: PermissionError
+___________ test_contained_path_rejects_symlinked_directory_escape ____________
+
+tmp_path = WindowsPath('C:/Users/ayush/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{fc1a852f-a1a1-403d-b3eb-89bb75853b11}/Temp/pytest-of-ayush/pytest-0/test_contained_path_rejects_sy0')
+
+    def test_contained_path_rejects_symlinked_directory_escape(tmp_path):
+        root = tmp_path / "project"
+        outside = tmp_path / "outside"
+        root.mkdir()
+        outside.mkdir()
+>       _make_dir_link(root / "src", outside)
+
+tests\test_path_containment.py:76: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+link = WindowsPath('C:/Users/ayush/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{fc1a852f-a1a1-403d-b3eb-89bb75853b11}/Temp/pytest-of-ayush/pytest-0/test_contained_path_rejects_sy0/project/src')
+target = WindowsPath('C:/Users/ayush/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{fc1a852f-a1a1-403d-b3eb-89bb75853b11}/Temp/pytest-of-ayush/pytest-0/test_contained_path_rejects_sy0/outside')
+
+    def _make_dir_link(link: Path, target: Path) -> None:
+        """Directory symlink, or a junction on Windows when symlinks need privileges."""
+        try:
+            os.symlink(target, link, target_is_directory=True)
+            return
+        except (OSError, NotImplementedError):
+            pass
+        if os.name == "nt":
+            import _winapi
+    
+>           _winapi.CreateJunction(str(target), str(link))
+E           PermissionError: [WinError 5] Access is denied
+
+tests\test_path_containment.py:43: PermissionError
+___________ test_atomic_write_and_read_refuse_symlinked_directories ___________
+
+tmp_path = WindowsPath('C:/Users/ayush/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{fc1a852f-a1a1-403d-b3eb-89bb75853b11}/Temp/pytest-of-ayush/pytest-0/test_atomic_write_and_read_ref0')
+
+    def test_atomic_write_and_read_refuse_symlinked_directories(tmp_path):
+        from src.platform.workspace import read_file_contained, write_file_atomic
+    
+        base, outside = tmp_path / "ws", tmp_path / "outside"
+        base.mkdir()
+        outside.mkdir()
+        (outside / "f.txt").write_bytes(b"x")
+>       _make_dir_link(base / "sub", outside)
+
+tests\test_path_containment.py:148: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+link = WindowsPath('C:/Users/ayush/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{fc1a852f-a1a1-403d-b3eb-89bb75853b11}/Temp/pytest-of-ayush/pytest-0/test_atomic_write_and_read_ref0/ws/sub')
+target = WindowsPath('C:/Users/ayush/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{fc1a852f-a1a1-403d-b3eb-89bb75853b11}/Temp/pytest-of-ayush/pytest-0/test_atomic_write_and_read_ref0/outside')
+
+    def _make_dir_link(link: Path, target: Path) -> None:
+        """Directory symlink, or a junction on Windows when symlinks need privileges."""
+        try:
+            os.symlink(target, link, target_is_directory=True)
+            return
+        except (OSError, NotImplementedError):
+            pass
+        if os.name == "nt":
+            import _winapi
+    
+>           _winapi.CreateJunction(str(target), str(link))
+E           PermissionError: [WinError 5] Access is denied
+
+tests\test_path_containment.py:43: PermissionError
+============================== warnings summary ===============================
+.venv312\Lib\site-packages\starlette\testclient.py:53
+  C:\Users\ayush\OneDrive\Desktop\Projects\launchpad-ml\.venv312\Lib\site-packages\starlette\testclient.py:53: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = Callable[[], AbstractContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/recovery/test_units.py::test_harness_refuses_symlink_and_hardlink_escapes
+FAILED tests/test_path_containment.py::test_contained_path_rejects_symlinked_directory_escape
+FAILED tests/test_path_containment.py::test_atomic_write_and_read_refuse_symlinked_directories
+3 failed, 1221 passed, 28 skipped, 1 warning in 2162.05s (0:36:02)

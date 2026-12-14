@@ -1,0 +1,5 @@
+
+> buildsphere-web@0.10.0 scan:bundle
+> node scripts/scan-bundle.mjs
+
+Client bundle secret scan passed: 93 client assets, no server-only code, key values or credentials.
