@@ -14,6 +14,26 @@ import { QueryState } from "@/components/ui/states";
 import { copilot, runs } from "@/lib/api/endpoints";
 import type { CopilotTurn } from "@/lib/api/types";
 import { mergeCopilotHistory, subscribeCopilotTurn } from "@/lib/api/copilot-stream";
+import { ProjectGuide } from "./voice/project-guide";
+import type { GuideSelection } from "@/lib/api/guide";
+
+type CopilotProps = {
+  projectId: string; page: string; analysisId?: string; nodeId?: string; suggestions?: string[]; initialQuestion?: string;
+  initialMode?: "conversation" | "guide"; selection?: GuideSelection; locationKey?: string;
+};
+
+export function Copilot(props: CopilotProps) {
+  const { session } = useSession();
+  const [mode, setMode] = useState(props.initialMode ?? "conversation");
+  return <div>
+    <div className="mb-3 flex gap-2" role="group" aria-label="Copilot interaction">
+      <Button size="sm" aria-pressed={mode === "conversation"} onClick={() => setMode("conversation")}>Conversation</Button>
+      <Button size="sm" aria-pressed={mode === "guide"} onClick={() => setMode("guide")}>Voice guide</Button>
+    </div>
+    {mode === "guide" ? <ProjectGuide key={`${session?.userId}/${props.projectId}`} projectId={props.projectId} selection={props.selection ?? {page:props.page, analysis_id:props.analysisId, node_id:props.nodeId}} locationKey={props.locationKey ?? props.page} />
+      : <ProjectConversation {...props} />}
+  </div>;
+}
 
 function failureGuidance(code?:string|null) {
   if(code === "NO_BUDGET_CONFIGURED") return "Ask a workspace administrator to configure an AI usage budget, then retry.";
@@ -23,9 +43,7 @@ function failureGuidance(code?:string|null) {
   return "This request failed. Inspect the background task for recorded details.";
 }
 
-export function Copilot({ projectId, page, analysisId, nodeId, suggestions = [], initialQuestion = "" }: {
-  projectId: string; page: string; analysisId?: string; nodeId?: string; suggestions?: string[]; initialQuestion?: string;
-}) {
+function ProjectConversation({ projectId, page, analysisId, nodeId, suggestions = [], initialQuestion = "" }: CopilotProps) {
   const { session } = useSession();
   const client = useQueryClient();
   const [question, setQuestion] = useState(initialQuestion);

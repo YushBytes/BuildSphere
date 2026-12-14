@@ -10,7 +10,7 @@ from uuid import UUID
 
 from fastapi import APIRouter, Depends, HTTPException, Request, Response
 from pydantic import BaseModel, ConfigDict, Field, model_validator
-from sqlalchemy import select
+from sqlalchemy import or_, select
 from sqlalchemy.orm import Session
 
 from src.auth import require_api_key
@@ -133,16 +133,33 @@ def resolve_selection(db: Session, project: Project, selection: Selection, quest
         )
         if matches["items"]:
             candidate = matches["items"][0]
-            discovered = db.scalar(
-                select(GraphNode)
-                .where(
-                    GraphNode.analysis_id == analysis.id,
-                    GraphNode.path == candidate["path"],
-                    GraphNode.kind.in_(["file", "module"]),
+            terms = matches.get("terms", [])[:20]
+            discovered = (
+                db.scalar(
+                    select(GraphNode)
+                    .where(
+                        GraphNode.analysis_id == analysis.id,
+                        GraphNode.path == candidate["path"],
+                        GraphNode.kind.in_(["function", "endpoint", "class"]),
+                        or_(*(GraphNode.name.icontains(term, autoescape=True) for term in terms)),
+                    )
+                    .order_by(GraphNode.line_start, GraphNode.node_id)
+                    .limit(1)
                 )
-                .order_by(GraphNode.node_id)
-                .limit(1)
+                if terms
+                else None
             )
+            if discovered is None:
+                discovered = db.scalar(
+                    select(GraphNode)
+                    .where(
+                        GraphNode.analysis_id == analysis.id,
+                        GraphNode.path == candidate["path"],
+                        GraphNode.kind.in_(["file", "module"]),
+                    )
+                    .order_by(GraphNode.node_id)
+                    .limit(1)
+                )
             if discovered is not None:
                 node, topic = discovered, None
     if node is None and not path and not selection.node_id:
@@ -184,7 +201,7 @@ def resolve_selection(db: Session, project: Project, selection: Selection, quest
         "node_kind": node.kind,
         "topic_id": topic.id if topic else None,
     }
-    if discovery and (node.node_id != selection.node_id or node.path != selection.path):
+    if discovery and (node.node_id != selection.node_id or node.path != selection.path or selection.topic_id):
         canonical.update(start_line=None, end_line=None, step_id=None)
     return analysis, node, topic, canonical
 
@@ -346,7 +363,7 @@ def _cue_for(db, project, run, view, proof, segment_id):
             params["origin"] = page
     destination = "xray" if page == "xray" else "code"
     topic_id = run.input.get("topic_id")
-    if page in {"understand", "learn"} and topic_id:
+    if page in {"understand", "learn", "xray"} and topic_id:
         analysis = db.get(ProjectAnalysis, view.analysis_id)
         if analysis is None:
             raise HTTPException(409, "The selected source analysis is unavailable.")
@@ -365,12 +382,13 @@ def _cue_for(db, project, run, view, proof, segment_id):
         step = next((item for item in matching if item.id == step_id), matching[0] if matching else None)
         references = step.evidence if step else topic.evidence
         if any(ref.symbol_id == proof.symbol_id and ref.path == proof.path for ref in references):
-            destination = page
             params["topic"] = topic.id
-            event_type = "select_topic"
-            if step:
-                params["step"] = step.id
-                event_type = "walkthrough_step"
+            if page != "xray":
+                destination = page
+                event_type = "select_topic"
+                if step:
+                    params["step"] = step.id
+                    event_type = "walkthrough_step"
     target = f"/projects/{project.id}/{destination}?{urlencode(params)}"
     identity = hashlib.sha256(json.dumps([run.id, segment_id, proof.id, target]).encode()).hexdigest()[:24]
     cue = {

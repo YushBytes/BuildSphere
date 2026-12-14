@@ -1,5 +1,6 @@
 "use client";
 import type { CodeContext } from "@/lib/api/code";
+import { fromCodeContext } from "@/lib/api/guide";
 
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { ArrowDownRight, GitBranch, ScanLine } from "lucide-react";
@@ -237,6 +238,14 @@ export function SourceInspector({ project, version, analysis, entity, available,
     <section className={styles.inspector} aria-labelledby="inspection-title">
       <header><ScanLine size={20} aria-hidden /><h2 id="inspection-title">Evidence inspector</h2></header>
       <p className={styles.path}>{entity.path ?? entity.name}</p>
+      {entity.path && <Button size="sm" className="h-auto min-h-11 whitespace-normal text-left" onClick={() => {
+        const start = codeContext?.source_start, end = codeContext?.source_end;
+        const selection = fromCodeContext({projectId:project,versionId:version,analysisId:analysis,path:entity.path,
+          symbolId:entity.id,range:start && end ? {start,end} : null,explanationId:result ? jobId : null,
+          walkthroughStepId:teaching?.stepId ?? null},pathname.split("/")[3] || "code");
+        window.dispatchEvent(new CustomEvent("buildsphere:open-guide",{detail:{projectId:project,selection:{...selection,
+          topic_id:teaching?.topicId,relationship_id:relationshipId,mode:sourceMode?.toLowerCase()}}}));
+      }}>Discuss selected source with voice guide</Button>}
       {entity.path&&<Link className="text-sm text-accent underline" href={`/projects/${project}/code?${new URLSearchParams({analysis,version,file:entity.path,node:entity.id,line:String(source.data?.start_line??teaching?.lineHint??1),end:String(source.data?.end_line??teaching?.lineHint??1),origin:pathname.endsWith('/xray')?'xray':pathname.endsWith('/learn')?'learn':'understand',...(teaching?.topicId?{topic:teaching.topicId}:sourceParams.get("topic")?{topic:sourceParams.get("topic")!}:{}),...(sourceMode?{xray_mode:sourceMode}:{}),...(relationshipId?{relationship:relationshipId}:{})})}`}>Open in Code Explorer</Link>}
       {excerpt ? (
         <div className={styles.source} aria-label="Source excerpt" role="region" ref={sourcePanel} tabIndex={0}>

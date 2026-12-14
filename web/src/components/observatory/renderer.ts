@@ -8,8 +8,8 @@ import { frameDistance, relationshipStyle, type Layout, type PositionedNode, pro
 export interface SceneMetrics { frameMs: number; calls: number; triangles: number; pixelRatio: number }
 export interface ObservatoryRenderer {
   replace(layout: Layout, selected: string): void;
-  select(id: string): void;
-  frame(id?: string): void;
+  select(id: string, relationshipId?: string): void;
+  frame(id?: string, onSettled?: () => void, immediate?: boolean): void;
   zoom(factor: number): void;
   dispose(): void;
 }
@@ -94,6 +94,7 @@ export function mountObservatory(
   let down: { x: number; y: number; id: number } | undefined;
   let size: Layout | undefined;
   let drawn = "";
+  let drawnRelationship = "";
   let disposed = false;
   let lost = false;
   let requested = 0;
@@ -171,7 +172,7 @@ export function mountObservatory(
     transition = 0;
   }
 
-  function move(to: THREE.Vector3, target: THREE.Vector3) {
+  function move(to: THREE.Vector3, target: THREE.Vector3, onSettled?: () => void) {
     stopMotion();
     const priorPose = [...camera.position.toArray(), ...controls.target.toArray()];
     if (reduce.matches || quality === "compatibility" || document.hidden || !priorPose.every(Number.isFinite)) {
@@ -179,6 +180,7 @@ export function mountObservatory(
       controls.target.copy(target);
       controls.update();
       redraw();
+      if (onSettled) requestAnimationFrame(onSettled);
       return;
     }
     const start = performance.now();
@@ -191,11 +193,13 @@ export function mountObservatory(
       controls.update();
       redraw();
       transition = t < 1 ? requestAnimationFrame(tick) : 0;
+      if (t === 1 && onSettled) requestAnimationFrame(onSettled);
     }
     transition = requestAnimationFrame(tick);
   }
 
-  function frame(id?: string, immediate = false) {
+  function frame(id?: string, immediate = false, onSettled?: () => void) {
+    stopMotion();
     const node = id ? positions.get(id) : undefined;
     const target = node ? position(node) : new THREE.Vector3();
     const bounds = new THREE.Box3();
@@ -224,17 +228,19 @@ export function mountObservatory(
       radius = Math.max(6,radius*1.12);
     }
     const to = target.clone().add(new THREE.Vector3(.42, .7, .8).normalize().multiplyScalar(radius));
-    if (immediate) {
+    if (immediate || (camera.position.distanceToSquared(to) < 1e-8 && controls.target.distanceToSquared(target) < 1e-8)) {
       camera.position.copy(to);
       controls.target.copy(target);
       controls.update();
       redraw();
-    } else move(to, target);
+      if (onSettled) requestAnimationFrame(onSettled);
+    } else move(to, target, onSettled);
   }
 
-  function edgePoints(only?: string, kind?: string) {
+  function edgePoints(only?: string, kind?: string, relationshipId?: string) {
     const points: THREE.Vector3[] = [];
     for (const edge of size?.edges ?? []) {
+      if (relationshipId && edge.id !== relationshipId) continue;
       if (kind && edge.kind !== kind) continue;
       if (only && edge.from !== only && edge.to !== only) continue;
       const a = positions.get(edge.from), b = positions.get(edge.to);
@@ -255,10 +261,13 @@ export function mountObservatory(
     return points;
   }
 
-  function select(id: string) {
-    if (drawn === id) return;
+  function select(id: string, relationshipId = "") {
+    if (drawn === id && drawnRelationship === relationshipId) return;
     const previous = drawn;
     drawn = id;
+    drawnRelationship = relationshipId;
+    host.dataset.selectedNode = positions.has(id) ? id : "";
+    host.dataset.selectedRelationship = size?.edges.some(edge => edge.id === relationshipId) ? relationshipId : "";
     selectionLabel.textContent = positions.get(id)?.label ?? "";
     selectionLabel.dataset.selected = "true";
     for (const { mesh, nodes } of instances) {
@@ -271,13 +280,14 @@ export function mountObservatory(
     }
     if (highlight) {
       highlight.geometry.dispose();
-      highlight.geometry = new THREE.BufferGeometry().setFromPoints(edgePoints(id));
+      highlight.geometry = new THREE.BufferGeometry().setFromPoints(edgePoints(id, undefined, relationshipId || undefined));
       highlight.visible = !!id;
     }
     if (selectedPaths) {
       selectedPaths.geometry.dispose();
       const tubes: THREE.BufferGeometry[] = [];
       for (const edge of size?.edges ?? []) {
+        if (relationshipId && edge.id !== relationshipId) continue;
         if (tubes.length === 12) break;
         if ((edge.from !== id && edge.to !== id) || edge.provenance === "heuristic") continue;
         const source = positions.get(edge.from), target = positions.get(edge.to);
@@ -470,7 +480,7 @@ export function mountObservatory(
   controls.addEventListener("start", stopMotion);
   document.addEventListener("visibilitychange", visibility);
   return {
-    replace, select, frame,
+    replace, select, frame: (id, onSettled, immediate = false) => frame(id, immediate, onSettled),
     zoom: factor => {
       const direction = camera.position.clone().sub(controls.target);
       const distance = THREE.MathUtils.clamp(direction.length() * factor, controls.minDistance, controls.maxDistance);

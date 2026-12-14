@@ -26,11 +26,40 @@ const FORWARD_RESPONSE_HEADERS = [
   "x-report-artifact-id",
   "x-artifact-sha256",
   "x-content-type-options",
+  "x-speech-generation-ms",
+  "x-audio-duration-ms",
+  "x-speech-model",
+  "x-speech-voice",
+  "x-segment-id",
 ];
 const TIMEOUT_MS = 30_000;
 
 function problem(status: number, code: string, detail: string) {
   return NextResponse.json({ code, detail }, { status });
+}
+
+class BodyTooLarge extends Error {}
+
+async function guideBody(request: NextRequest, maximum: number): Promise<ArrayBuffer> {
+  const declared = Number(request.headers.get("content-length"));
+  if (Number.isFinite(declared) && declared > maximum) throw new BodyTooLarge();
+  const reader = request.body?.getReader();
+  if (!reader) return new ArrayBuffer(0);
+  const blocks: Uint8Array[] = [];
+  let count = 0;
+  try {
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      count += value.byteLength;
+      if (count > maximum) { await reader.cancel(); throw new BodyTooLarge(); }
+      blocks.push(value);
+    }
+  } finally { reader.releaseLock(); }
+  const body = new Uint8Array(count);
+  let offset = 0;
+  for (const block of blocks) { body.set(block, offset); offset += block.byteLength; }
+  return body.buffer;
 }
 
 async function forward(request: NextRequest, context: { params: Promise<{ path: string[] }> }) {
@@ -65,8 +94,9 @@ async function forward(request: NextRequest, context: { params: Promise<{ path: 
     if (value) headers.set(name, value);
   }
   const streaming = (request.headers.get("accept") ?? "").includes("text/event-stream");
+  const guide = joined.includes("/copilot/guide/");
   const controller = new AbortController();
-  const timer = streaming ? null : setTimeout(() => controller.abort(), TIMEOUT_MS);
+  const timer = streaming ? null : setTimeout(() => controller.abort(), guide ? 60_000 : TIMEOUT_MS);
   request.signal.addEventListener("abort", () => controller.abort());
   const target = `${base.replace(/\/$/, "")}/${joined}${request.nextUrl.search}`;
   let upstream: Response;
@@ -74,12 +104,15 @@ async function forward(request: NextRequest, context: { params: Promise<{ path: 
     upstream = await fetch(target, {
       method: request.method,
       headers,
-      body: ["GET", "HEAD"].includes(request.method) ? undefined : await request.arrayBuffer(),
+      body: ["GET", "HEAD"].includes(request.method) ? undefined : guide
+        ? await guideBody(request, joined.endsWith("/transcribe") ? 700_000 : 32_768)
+        : await request.arrayBuffer(),
       signal: controller.signal,
       cache: "no-store",
       redirect: "manual",
     });
   } catch (error) {
+    if (error instanceof BodyTooLarge) return problem(413, "payload_too_large", "The guide request exceeded its size budget.");
     const aborted = error instanceof Error && error.name === "AbortError";
     return problem(aborted ? 504 : 502, aborted ? "upstream_timeout" : "upstream_unreachable",
       aborted ? "The BuildSphere API did not respond in time." : "The BuildSphere API could not be reached.");

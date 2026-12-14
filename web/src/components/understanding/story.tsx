@@ -4,7 +4,7 @@ import { useMutation, useQuery } from "@tanstack/react-query";
 import { ArrowLeft, ArrowRight, BookOpen, Check, Compass } from "lucide-react";
 import Link from "next/link";
 import {useSearchParams} from "next/navigation";
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { useSession } from "@/components/providers";
 import { Button } from "@/components/ui/primitives";
 import { understandingApi, type Level, type Reference, type TeachingContext, type Topic, type Understanding } from "@/lib/api/understanding";
@@ -29,10 +29,11 @@ export function UnderstandingStory({ project, version, analysis, learning, rende
 }) {
   const query = useQuery({ queryKey: ["understanding", project, version, analysis],
     queryFn: ({ signal }) => understandingApi.context(project, version, analysis, signal) });
+  const incoming = useSearchParams();
   if (query.isPending) return <p role="status">Reading the selected source analysis...</p>;
   if (query.isError) return <p role="alert">The selected understanding context could not be verified. Source inspection remains available from the repository.</p>;
   if (query.data.version_id !== version || query.data.analysis_id !== analysis) return <p role="alert">The understanding response belongs to another source version.</p>;
-  return <Story key={`${version}:${analysis}`} project={project} version={version} analysis={analysis}
+  return <Story key={`${version}:${analysis}:${incoming.get("guide_cue") ? `${incoming.get("guide_cue")}:${incoming.get("topic")}:${incoming.get("step")}` : "manual"}`} project={project} version={version} analysis={analysis}
     view={query.data} learning={learning} renderWorkspace={renderWorkspace} />;
 }
 
@@ -49,6 +50,13 @@ function Story({ project, version, analysis, view, learning, renderWorkspace }: 
   const [stepId, setStep] = useState(incoming.get("step")??"");
   const [referenceFocus, setReferenceFocus] = useState<Reference>();
   const [present, setPresent] = useState(false);
+  const cueTopic = incoming.get("topic"), cueStep = incoming.get("step"), guideCue = incoming.get("guide_cue");
+  useEffect(() => {
+    if (!guideCue) return;
+    const next = view.topics.find(item => item.id === cueTopic);
+    if (!next || (cueStep && !next.steps.some(item => item.id === cueStep))) return;
+    window.dispatchEvent(new CustomEvent("buildsphere:guide-focus-applied", {detail:{topic:next.id,step:cueStep,cue:guideCue,at:performance.now()}}));
+  }, [view, cueTopic, cueStep, guideCue]);
   const topic = view.topics.find(item => item.id === chosen || !chosen && item.id === resume) ?? view.topics[0];
   if (!topic) return <p>No supported understanding topics are available in this analysis.</p>;
   const completed = new Set((reviewed ?? "").split("\n").filter(Boolean));
@@ -61,8 +69,18 @@ function Story({ project, version, analysis, view, learning, renderWorkspace }: 
     : `Explain ${topic.title}${step ? `, focusing on ${step.title}` : ""} at ${level} depth. Name the supporting source and distinguish documentation, declarations and unknown runtime behavior.`;
   const teaching: TeachingContext = { topicId: topic.id, stepId: step?.evidence.length ? step.id : undefined,
     purpose, level, prompt: prompt.slice(0, 500), lineHint: focusedReference?.line ?? undefined };
-  function choose(next: Topic) { setChosen(next.id); setResume(next.id); setStep(""); setReferenceFocus(undefined); setPresent(false); }
-  function chooseStep(id: string) { setStep(id); setReferenceFocus(undefined); }
+  function publishSelection(next: Topic, stepId = "") {
+    const url = new URL(window.location.href);
+    url.searchParams.set("version", version); url.searchParams.set("analysis", analysis); url.searchParams.set("topic", next.id);
+    const selected = next.steps.find(item => item.id === stepId);
+    if (stepId) url.searchParams.set("step", stepId); else url.searchParams.delete("step");
+    const node = selected?.entity_id ?? next.evidence[0]?.symbol_id;
+    if (node) url.searchParams.set("node", node); else url.searchParams.delete("node");
+    for (const key of ["guide_cue", "file", "line", "end", "relationship"]) url.searchParams.delete(key);
+    window.history.replaceState(null, "", url);
+  }
+  function choose(next: Topic) { setChosen(next.id); setResume(next.id); setStep(""); setReferenceFocus(undefined); setPresent(false); publishSelection(next); }
+  function chooseStep(id: string) { if (!topic) return; setStep(id); setReferenceFocus(undefined); publishSelection(topic, id); }
   const stepIndex = topic.steps.findIndex(item => item.id === step?.id);
   return <div className={styles.experience}>
     {view.analysis_current === false && <p role="status">This stored analysis predates the current parser. Reanalyze this source version from the repository to apply extraction corrections.</p>}

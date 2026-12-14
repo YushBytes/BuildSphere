@@ -1,7 +1,7 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
-import { ChevronRight, ChevronsLeft, ChevronsRight, Command, Hexagon, Menu, Moon, Sun, TriangleAlert, X } from "lucide-react";
+import { ChevronRight, ChevronsLeft, ChevronsRight, Command, Hexagon, Menu, Mic, Moon, Sun, TriangleAlert, X } from "lucide-react";
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import { useParams, usePathname, useRouter, useSearchParams } from "next/navigation";
@@ -15,6 +15,7 @@ import { shortId } from "@/lib/format";
 import { useProjects } from "@/lib/hooks";
 import { usePreference } from "@/lib/storage";
 import { cn } from "@/lib/utils";
+import type { GuideSelection } from "@/lib/api/guide";
 
 import { CommandMenu } from "./command-menu";
 import { GLOBAL_NAV, type NavItem, PROJECT_NAV, SECTION_LABELS } from "./nav";
@@ -292,6 +293,9 @@ function Topbar({ onOpenMenu, navigationOpen }: { onOpenMenu: () => void; naviga
   const analysisId = ["xray", "repository", "code"].includes(page) ? params.get("analysis") ?? undefined : undefined;
   const nodeId = analysisId ? params.get("node") ?? undefined : undefined;
   const [copilotOpen, setCopilotOpen] = useState(false);
+  const [voiceOpen, setVoiceOpen] = useState(false);
+  const [sourceContext, setSourceContext] = useState<{location: string; selection: GuideSelection} | null>(null);
+  const guideButton = useRef<HTMLButtonElement>(null);
   const [guideNotice, setGuideNotice] = useState("");
   const contextual = page === "understand" || page === "learn" || page === "xray";
   const { memberships, current, setCurrent } = useWorkspace();
@@ -299,6 +303,30 @@ function Topbar({ onOpenMenu, navigationOpen }: { onOpenMenu: () => void; naviga
   const projects = useProjects();
   const selectedProject = useProjectContext();
   const router = useRouter();
+  const locationKey = `${pathname}?${params.toString()}`;
+  useEffect(() => {
+    const open = (event: Event) => {
+      const detail = (event as CustomEvent<{projectId:string;selection:GuideSelection}>).detail;
+      if (!detail || detail.projectId !== projectId) return;
+      setSourceContext({location:locationKey,selection:detail.selection}); setVoiceOpen(true); setCopilotOpen(false);
+    };
+    window.addEventListener("buildsphere:open-guide",open);
+    return () => window.removeEventListener("buildsphere:open-guide",open);
+  },[projectId,locationKey]);
+  const closeGuide = () => {setVoiceOpen(false); setCopilotOpen(false); guideButton.current?.focus();};
+  useEffect(() => {
+    if (!voiceOpen && !copilotOpen) return;
+    const escape = (event: KeyboardEvent) => { if(event.key === "Escape") {setVoiceOpen(false);setCopilotOpen(false);guideButton.current?.focus();} };
+    window.addEventListener("keydown", escape);
+    return () => window.removeEventListener("keydown", escape);
+  }, [voiceOpen,copilotOpen]);
+  const first = Number(params.get("line")), last = Number(params.get("end") ?? params.get("line"));
+  const range = Number.isSafeInteger(first) && Number.isSafeInteger(last) && first > 0 && last >= first && last-first < 80 ? {start_line:first,end_line:last} : {};
+  const requestedMode = params.get("mode")?.toLowerCase();
+  const selection: GuideSelection = {page, analysis_id:params.get("analysis"), version_id:params.get("version"),
+    node_id:params.get("node"),path:params.get("file"),...range,
+    mode:requestedMode === "product" || requestedMode === "journey" ? requestedMode : "architecture",
+    relationship_id:page === "code" ? null : params.get("relationship"),topic_id:page === "code" ? null : params.get("topic"),step_id:page === "code" ? null : params.get("step"),finding_id:params.get("finding")};
   return (
     <header style={{ top: pathname === "/" || pathname === "/projects" ? undefined : "var(--bs-dev-banner-height, 0px)" }} className={cn("z-20 flex h-[60px] items-center gap-3 border-b border-border bg-bg/95 px-3 backdrop-blur-xl md:px-7 lg:px-9",pathname === "/" || pathname === "/projects" ? "relative" : "sticky top-0")}>
       <button type="button" className="flex size-10 min-h-[44px] min-w-[44px] items-center justify-center rounded-lg text-muted hover:bg-surface-2 hover:text-fg md:hidden" onClick={onOpenMenu} aria-label="Open navigation" aria-expanded={navigationOpen} aria-controls="primary-navigation">
@@ -306,7 +334,10 @@ function Topbar({ onOpenMenu, navigationOpen }: { onOpenMenu: () => void; naviga
       </button>
       <Breadcrumbs />
       <div className="ml-auto flex items-center gap-2">
-        {projectId && <div>
+        {projectId && <div className="flex shrink-0 items-center gap-1">
+          <button ref={guideButton} type="button" aria-label="Open voice project guide" aria-expanded={voiceOpen} aria-controls="project-copilot-panel"
+            className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-border bg-surface text-fg hover:border-accent"
+            onClick={() => {setVoiceOpen(!voiceOpen);setCopilotOpen(false);}}><Mic className="size-4" aria-hidden /></button>
           <Button size="sm" aria-expanded={contextual ? undefined : copilotOpen} title={contextual ? "Jump to the selected source question" : undefined} onClick={() => {
             if (!contextual) { setCopilotOpen(!copilotOpen); return; }
             const target = document.getElementById("source-question");
@@ -316,8 +347,9 @@ function Topbar({ onOpenMenu, navigationOpen }: { onOpenMenu: () => void; naviga
             } else setGuideNotice("Select a verified source in this workspace to ask a contextual question.");
           }}>Copilot</Button>
           {contextual && guideNotice && <p role="status" className="absolute right-3 top-full z-30 max-w-sm rounded border border-border bg-surface p-3 text-sm">{guideNotice}</p>}
-          {copilotOpen && !contextual && <aside aria-label="Project assistance" className="absolute right-2 top-full z-30 mt-1 max-h-[80vh] w-[min(94vw,440px)] overflow-auto rounded-xl border border-border bg-surface p-4 shadow-lg">
-            <Copilot key={`${projectId}/${page}/${analysisId}/${nodeId}`} projectId={projectId} page={page} analysisId={analysisId} nodeId={nodeId} />
+          {(voiceOpen || (copilotOpen && !contextual)) && <aside id="project-copilot-panel" aria-label="Project assistance" className="absolute right-2 top-full z-30 mt-1 max-h-[calc(100dvh-120px)] w-[min(94vw,480px)] overflow-auto rounded-xl border border-border bg-surface p-4 shadow-lg">
+            <div className="mb-2 flex items-center justify-between"><span className="text-xs text-muted">BuildSphere Copilot</span><Button variant="ghost" onClick={closeGuide} aria-label="Close project assistance"><X size={16} aria-hidden /></Button></div>
+            <Copilot key={`${projectId}/${voiceOpen ? "guide" : "conversation"}`} initialMode={voiceOpen ? "guide" : "conversation"} projectId={projectId} page={page} analysisId={analysisId} nodeId={nodeId} selection={sourceContext?.location === locationKey ? sourceContext.selection : selection} locationKey={locationKey} />
           </aside>}
         </div>}
         {memberships.length > 0 && (

@@ -53,6 +53,9 @@ export interface Job {
     evidence: Evidence[];
     uncertainty: string;
     model: string | null;
+    model_digest?: string | null;
+    generation_ms?: number | null;
+    generation_metrics?: Record<string, number | null>;
     teaching?:{concept_definition:string;concept_origin?:string;next_action?:string;study_question?:string|null;next_reading:{text:string;evidence_ids:string[]}}|null;
   } | null;
 }

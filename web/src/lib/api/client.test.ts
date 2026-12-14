@@ -46,6 +46,14 @@ describe("parseErrorBody", () => {
 });
 
 describe("request", () => {
+  it("returns binary speech with measurement headers through the authenticated shared proxy", async () => {
+    const response = new Response(new Uint8Array([82,73,70,70]), {headers:{"Content-Type":"audio/wav","X-Speech-Generation-Ms":"12"}});
+    const fetchFn = stubFetch(response);
+    const result = await request<Response>("v1/projects/p/copilot/guide/speech", {method:"POST",body:{run_id:"run"},accept:"response"});
+    expect(result).toBe(response);
+    expect(result.headers.get("X-Speech-Generation-Ms")).toBe("12");
+    expect(fetchFn).toHaveBeenCalledTimes(1);
+  });
   it("calls the proxy, never the backend directly, and sends JSON", async () => {
     const fetchFn = stubFetch(Response.json({ id: "p1" }, { status: 201 }));
     const data = await request<{ id: string }>("platform/organizations/o1/projects", { method: "POST", body: { name: "A" } });

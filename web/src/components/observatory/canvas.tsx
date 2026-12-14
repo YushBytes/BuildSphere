@@ -8,8 +8,8 @@ import type { Layout, Quality } from "@/lib/observatory/scene";
 import { mountObservatory, type ObservatoryRenderer, type SceneMetrics } from "./renderer";
 import styles from "./observatory.module.css";
 
-export default function ObservatoryCanvas({ layout, selected, quality, pick, hover, fault, measure, overviewOnResize = false }: {
-  layout: Layout; selected: string; quality: Quality; overviewOnResize?: boolean;
+export default function ObservatoryCanvas({ layout, selected, quality, pick, hover, fault, measure, overviewOnResize = false, focusCue, focusMotion = true, relationshipId }: {
+  layout: Layout; selected: string; quality: Quality; overviewOnResize?: boolean; focusCue?: string | null; focusMotion?: boolean; relationshipId?: string;
   pick(id: string): void; hover(id: string): void; fault(): void; measure(metrics: SceneMetrics): void;
 }) {
   const host = useRef<HTMLDivElement>(null);
@@ -22,6 +22,7 @@ export default function ObservatoryCanvas({ layout, selected, quality, pick, hov
     layout.edges.map(edge => [edge.id, edge.from, edge.to, edge.provenance]),
   ]);
   const geometry = useRef({ key: "", renderer: null as ObservatoryRenderer | null });
+  const focusNodePresent = layout.nodes.some(node => node.id === selected);
 
   useEffect(() => {
     callbacks.current = { pick, hover, fault, measure };
@@ -62,8 +63,16 @@ export default function ObservatoryCanvas({ layout, selected, quality, pick, hov
     }
   }, [layout, geometryKey, quality, overviewOnResize]);
   useEffect(() => {
-    renderer.current?.select(selected);
-  }, [selected, quality, overviewOnResize]);
+    renderer.current?.select(selected, relationshipId);
+  }, [selected, relationshipId, geometryKey, quality, overviewOnResize]);
+  useEffect(() => {
+    if (!focusCue || !focusNodePresent) return;
+    let active = true;
+    renderer.current?.frame(selected, () => {
+      if (active) window.dispatchEvent(new CustomEvent("buildsphere:guide-camera-settled", {detail:{node:selected,cue:focusCue,at:performance.now()}}));
+    }, !focusMotion);
+    return () => {active = false;};
+  }, [focusCue, focusMotion, selected, geometryKey, focusNodePresent, quality, overviewOnResize]);
 
   return (
     <div className={styles.stage}>

@@ -96,7 +96,7 @@ export interface RequestOptions<T> {
   signal?: AbortSignal;
   timeoutMs?: number;
   schema?: ZodType<T>;
-  accept?: "json" | "text";
+  accept?: "json" | "text" | "response";
   headers?: Record<string, string>;
   retries?: number;
   /** Small navigation metadata writes may finish after a document is left. */
@@ -149,6 +149,7 @@ async function once<T>(path: string, method: string, options: RequestOptions<T>)
     throw parseErrorBody(response.status, parsed);
   }
   if (response.status === 204) return undefined as T;
+  if (options.accept === "response") return response as T;
   if (options.accept === "text") return (await response.text()) as T;
   const data: unknown = await response.json().catch(() => {
     throw new ApiError(response.status, "invalid_response", "The server returned an unreadable response.");

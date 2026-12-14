@@ -3,7 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useParams, useSearchParams } from "next/navigation";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { itemsOf, request } from "@/lib/api/client";
 import { repository } from "@/lib/api/endpoints";
 import { sharedIntelligence } from "@/lib/api/shared-intelligence";
@@ -30,7 +30,7 @@ export default function XRayPage() {
         return <p role="alert">Permission denied or source analyses unavailable. <button onClick={() => void analyses.refetch()}>Retry</button></p>;
     if (!analysis)
         return <p role="status">{analyses.isPending ? "Loading source analyses…" : "Select a ready repository analysis to open X-Ray."} <Link href={`/projects/${projectId}/repository`}>Repository</Link></p>;
-    return <Xray key={`${projectId}:${analysis.id}`} project={projectId} version={analysis.snapshot_id} analysis={analysis.id} versions={itemsOf(analyses.data).filter(a => a.status === "ready")}/>;
+    return <Xray key={`${projectId}:${analysis.id}:${search.get("guide_cue") ? `${search.get("node")}:${search.get("relationship") ?? ""}` : "manual"}`} project={projectId} version={analysis.snapshot_id} analysis={analysis.id} versions={itemsOf(analyses.data).filter(a => a.status === "ready")}/>;
 }
 function Xray({ project, version, analysis, versions }: {
     project: string;
@@ -62,18 +62,19 @@ function Xray({ project, version, analysis, versions }: {
     const [direction, setDirection] = useState("both");
     const [edgeKind, setEdgeKind] = useState(relationships);
     const [confidence, setConfidence] = useState("all");
-    const [origin, setOrigin] = useState(mode === "Product" ? params.get("node") ?? "" : "");
+    const [origin, setOrigin] = useState(mode === "Product" || params.get("guide_cue") ? params.get("node") ?? "" : "");
     const [target, setTarget] = useState("");
     const [aggregate, setAggregate] = useState<Aggregate | null>(null);
     const [metrics, setMetrics] = useState({ frameMs: 0, calls: 0, triangles: 0, pixelRatio: 0 });
     const [history, setHistory] = useState<string[]>([]);
-    const [relationshipId, setRelationshipId] = useState("");
+    const [relationshipId, setRelationshipId] = useState(params.get("relationship") ?? "");
     const [topic, setTopic] = useState(params.get("topic") ?? "");
     const [inspectEntities, setInspectEntities] = useState(false);
     const root = xrayRoot(project, version, analysis);
     const scope = { prefix, category: allCategories ? "all" : coreCategories, include_examples: examples };
     function navigate(changes: Record<string, string>) {
         const url = new URL(window.location.href);
+        url.searchParams.delete("guide_cue");
         url.searchParams.set("analysis", analysis);
         for (const [k, v] of Object.entries(changes)) {
             if (v)
@@ -94,14 +95,22 @@ function Xray({ project, version, analysis, versions }: {
         }
         setImmersive(false);
         setHistory(h => [...h.filter(n => n !== id), id].slice(-20));
-        navigate({ node: id });
+        navigate({ node: id, relationship: "" });
     }
-    function drill(next: string) { setInspectEntities(false); setOrigin(""); setTarget(""); setAggregate(null); navigate({ scope: next, node: "" }); }
+    function drill(next: string) { setInspectEntities(false); setOrigin(""); setTarget(""); setAggregate(null); navigate({ scope: next, node: "", relationship: "" }); }
     const snapshot=useQuery({queryKey:["xray-source-version",project,version],queryFn:({signal})=>repository.snapshot(project,version,signal)});
     const hierarchy = useQuery({ queryKey: ["xray-hierarchy", project, version, analysis, scope], queryFn: ({ signal }) => xrayQuery<Hierarchy>(root, "hierarchy", scope, signal) });
     const kinds = entityKind || (lens === "api" ? "endpoint,function,class" : lens === "persistence" ? "table,class" : lens === "dependencies" ? "dependency,file" : "file,module,class,function,endpoint,table,dependency,component");
     const entities = useQuery({ queryKey: ["xray-entities", project, version, analysis, scope, kinds, query, quality], queryFn: ({ signal }) => xrayQuery<Exploration>(root, "entities", { ...scope, kinds, search: query, limit: quality === "cinematic" ? 200 : quality === "compatibility" ? 80 : 140 }, signal) });
     const detail = useQuery({ queryKey: ["xray-detail", project, version, analysis, selected], queryFn: ({ signal }) => repository.graphNode(project, analysis, selected, signal), enabled: !!selected });
+    const guideCue = params.get("guide_cue"), requestedRelationship = params.get("relationship");
+    const animateGuide = params.get("guide_motion") !== "reduce";
+    useEffect(() => {
+        if (!guideCue || detail.data?.node.id !== selected) return;
+        document.querySelector('[data-testid="observatory-canvas"]')?.scrollIntoView({block:"center",
+            behavior:animateGuide && !matchMedia("(prefers-reduced-motion: reduce)").matches ? "smooth" : "instant"});
+        window.dispatchEvent(new CustomEvent("buildsphere:guide-focus-applied", {detail:{node:selected,cue:guideCue,at:performance.now()}}));
+    }, [guideCue,selected,requestedRelationship,detail.data,animateGuide]);
     const explore = useQuery({ queryKey: ["xray-neighborhood", project, version, analysis, origin, lens, depth, direction, edgeKind], queryFn: ({ signal }) => xrayQuery<Exploration>(root, "neighborhood", { node: origin, depth, direction: lens === "impact" ? "in" : direction, kinds: edgeKind, max_nodes: 200 }, signal), enabled: !!origin });
     const path = useQuery({ queryKey: ["xray-path", project, version, analysis, origin, target, depth], queryFn: ({ signal }) => request<Exploration>(`/v1/projects/${project}/repository/analyses/${analysis}/graph/path?${new URLSearchParams({ source: origin, target, depth: String(depth), direction: "out", edge_kinds: relationships, max_nodes: "200" })}`, { signal }), enabled: mode === "Journey" && !!origin && !!target });
     const story = useQuery({ queryKey: ["xray-understanding", project, version, analysis], queryFn: ({ signal }) => understandingApi.context(project, version, analysis, signal), enabled: mode === "Product" || mode === "Journey" });
@@ -131,7 +140,7 @@ function Xray({ project, version, analysis, versions }: {
     const pending = entities.isFetching || explore.isFetching || path.isFetching || hierarchy.isFetching;
     const error = entities.error ?? explore.error ?? path.error ?? hierarchy.error;
     return <section className={`${styles.experience} ${immersive?styles.focused:""}`} aria-label="Project X-Ray">
-    <header className={styles.header}><div><p>{snapshot.data?.repository_url?.replace(/^https:\/\/github\.com\//, "").replace(/\/$/, "") ?? "Project X-Ray"}</p><h1>Software, opened up.</h1></div><div className={styles.identity}><label>Source version <select aria-label="Source version" value={analysis} onChange={e => navigate({ analysis: e.target.value, node: "", scope: "" })}>{versions.map(a => <option key={a.id} value={a.id}>{a.snapshot_id.slice(0, 8)} · {a.analyzer_version}</option>)}</select></label><code>{version.slice(0, 12)}</code><Link href={`/projects/${project}/understand?version=${version}&analysis=${analysis}${topic ? `&topic=${encodeURIComponent(topic)}` : ""}${selected ? `&node=${selected}` : ""}`}>Understand this source</Link></div></header>
+    <header className={styles.header}><div><p>{snapshot.data?.repository_url?.replace(/^https:\/\/github\.com\//, "").replace(/\/$/, "") ?? "Project X-Ray"}</p><h1>Software, opened up.</h1></div><div className={styles.identity}><label>Source version <select aria-label="Source version" value={analysis} onChange={e => navigate({ analysis: e.target.value, version: versions.find(item=>item.id===e.target.value)?.snapshot_id ?? "", node: "", scope: "", relationship:"", topic:"", step:"", guide_motion:"" })}>{versions.map(a => <option key={a.id} value={a.id}>{a.snapshot_id.slice(0, 8)} · {a.analyzer_version}</option>)}</select></label><code>{version.slice(0, 12)}</code><Link href={`/projects/${project}/understand?version=${version}&analysis=${analysis}${topic ? `&topic=${encodeURIComponent(topic)}` : ""}${selected ? `&node=${selected}` : ""}`}>Understand this source</Link></div></header>
     <nav className={styles.modes} aria-label="Primary X-Ray modes">{modes.map(m => <button key={m} aria-pressed={mode === m} onClick={() => { setOrigin(""); setTarget(""); navigate({ mode: m }); }}>{m}<small>{m === "Product" ? "What the source supports" : m === "Journey" ? "Follow a directed pathway" : "Reveal source anatomy"}</small></button>)}</nav>
     <div className={styles.toolbar}>
       <label>Explore <select aria-label="Explore" value={lens} onChange={e => { setLens(e.target.value); setEntityKind(""); setOrigin(""); }}><option value="structure">Source anatomy</option><option value="dependencies">Dependencies</option><option value="api">API relationships</option><option value="persistence">Persistence</option><option value="impact">Potential static impact</option></select></label>
@@ -164,7 +173,7 @@ function Xray({ project, version, analysis, versions }: {
       <section className={styles.scene} aria-label="Source anatomy scene">
         <div className={styles.sceneHeading}><h2>{mode === "Journey" ? "Trace the source" : mode === "Product" ? "Product constellations" : "Anatomy of this version"}</h2><span>{pending ? "Updating source scope…" : boundaryOverview ? `${hierarchy.data?.loaded_files ?? 0} files grouped into ${hierarchy.data?.total_groups ?? 0} boundaries; ${layout.districts.length} displayed` : `${layout.nodes.length} displayed / ${data?.total_nodes ?? nodes.length} matching entities`}</span></div>
         {error && <p role="alert">{error.message} <button onClick={() => { void entities.refetch(); void hierarchy.refetch(); }}>Retry source scope</button></p>}
-        {!list && !fault && <div className={styles.stage}><Canvas key={generation} layout={layout} selected={selected} quality={quality} pick={pick} hover={() => { }} fault={() => setFault(true)} measure={setMetrics} overviewOnResize/></div>}
+        {!list && !fault && <div className={styles.stage}><Canvas key={generation} layout={layout} selected={selected} quality={quality} pick={pick} hover={() => { }} fault={() => setFault(true)} measure={setMetrics} overviewOnResize focusCue={guideCue} focusMotion={params.get("guide_motion") !== "reduce"} relationshipId={detail.data?.edges.some(edge=>edge.id===relationshipId) ? relationshipId : undefined}/></div>}
         {(list || fault) && <div className={styles.entityList}>{fault && <p role="status">The graphics context is unavailable. All loaded source entities remain accessible. <button onClick={() => { setFault(false); setGeneration(n => n + 1); }}>Restore spatial view</button></p>}{(boundaryOverview ? layout.nodes.map(n => ({ id: n.id, name: n.label, kind: n.kind, path: null })) : nodes).map(n => <button key={n.id} aria-pressed={selected === n.id} onClick={() => pick(n.id)}><strong>{n.name}</strong><span>{n.kind} · {n.path ?? "No source path recorded"}{"attrs" in n && typeof n.attrs.findings_count === "number" && n.attrs.findings_count > 0 ? ` · ${n.attrs.findings_count} path findings in loaded page` : ""}</span></button>)}</div>}
         {!pending && !nodes.length && <p className={styles.empty}>No stored entities match this scope. Broaden the source categories or choose another boundary.</p>}
         <footer className={styles.legend}><span>◈ API boundary</span><span>▥ Source file</span><span>⬡ Symbol</span><span>▰ Data model</span><span>◎ Dependency</span><p>{boundaryOverview ? "Derived directory boundaries; one glyph per stored entity kind, not per entity. Select a boundary to drill into actual source." : "Spatial bands encode entity kinds. Height does not indicate importance, health or runtime deployment."}</p></footer>
@@ -184,7 +193,7 @@ function Xray({ project, version, analysis, versions }: {
         {lens === "impact" && <p>Incoming static reachability identifies potential review candidates. It does not predict runtime effects or a guaranteed blast radius.</p>}
         {explore.data?.cycle_witnesses?.length ? <details><summary>Directed cycle witnesses ({explore.data.cycle_witnesses.length})</summary><p>{explore.data.cycle_scope}</p>{explore.data.cycle_witnesses.map((cycle, i) => <div key={i}>{cycle.edges.map(edge => <Relationship key={edge.id} edge={edge} nodes={explore.data!.nodes} pick={pick}/>)}</div>)}</details> : origin && explore.data ? <p>No directed cycle witness found in this bounded neighborhood. This does not establish an acyclic repository.</p> : null}
         {lens === "impact" && findings.data && <details><summary>Stored findings for this source path ({selectedFindings.length})</summary>{selectedFindings.length ? selectedFindings.map(f=><article key={f.id}><h3>{f.title}</h3><p>{f.severity} · {f.confidence} · static indicator</p><p>{f.description}</p><p>{f.recommendation}</p></article>) : <p>No matching finding in the loaded report page; this is not a complete absence-of-findings claim.</p>}</details>}
-        <label>AI relationship context <select value={relationshipId} onChange={e => setRelationshipId(e.target.value)}><option value="">Selected entity</option>{detail.data?.edges.map(e => <option key={e.id} value={e.id}>{e.kind} · {e.id.slice(0, 8)}</option>)}</select></label>
+        <label>AI relationship context <select value={relationshipId} onChange={e => {setRelationshipId(e.target.value);navigate({relationship:e.target.value});}}><option value="">Selected entity</option>{detail.data?.edges.map(e => <option key={e.id} value={e.id}>{e.kind} · {e.id.slice(0, 8)}</option>)}</select></label>
         <details open><summary>Stored relationships</summary>{detail.data?.edges.map(e => <Relationship key={e.id} edge={e} nodes={[current, ...detail.data.neighbors]} pick={pick}/>)}{detail.data?.truncated && <p>Additional relationships are omitted. Use bounded neighborhood exploration.</p>}</details>
         {current.path && <SourceInspector key={`${analysis}:${current.id}:${relationshipId}`} relationshipId={relationshipId || undefined} project={project} version={version} analysis={analysis} entity={current} available={availability.data?.available === true} checking={availability.isFetching} refresh={() => void availability.refetch()}/>}
       </>}{detail.isError && <p role="alert">{detail.error.message}</p>}

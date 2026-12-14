@@ -278,6 +278,11 @@ def test_discovery_resolves_actual_file_and_drops_previous_line_range(client, an
         )
         assert node.path == "pyproject.toml"
         assert canonical["start_line"] is None and canonical["end_line"] is None
+        original = db.get(GraphNode, (analyzed["analysis_id"], selection["node_id"]))
+        _, found, _, _ = resolve_selection(
+            db, actual_project, Selection(**selection), f"Where is {original.name} implemented?"
+        )
+        assert found.node_id == original.node_id and found.kind == "function"
 
 
 def test_dependency_question_uses_bounded_current_graph_and_verified_source(
