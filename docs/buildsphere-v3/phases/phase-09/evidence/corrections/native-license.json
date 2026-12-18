@@ -1,0 +1,13 @@
+{
+  "av_version": "19.1.0",
+  "codec_license": "LGPL version 3 or later",
+  "codec_build_configuration": "--disable-static --enable-shared --libdir=/c/cibw/vendor/lib --prefix=/c/cibw/vendor --disable-programs --disable-doc --disable-libxml2 --disable-lzma --disable-libtheora --disable-libfreetype --disable-libfontconfig --disable-libbluray --disable-libopenjpeg --enable-mediafoundation --enable-version3 --disable-alsa --disable-gnutls --enable-libass --enable-libdav1d --enable-libmp3lame --enable-libopus --enable-libsvtav1 --enable-libvmaf --enable-libvpx --enable-libwebp --disable-libxcb --enable-zlib --enable-libx265 --enable-libx264 --enable-nvenc --enable-nvdec --enable-amf --enable-libvpl --disable-encoder='avui,dca,mlp,opus,s302m,truehd' --disable-libjack --disable-indev=jack --disable-filter=gfxcapture",
+  "espeak_engine": "1.52.0",
+  "espeak_binary_sha256": "646d387acbc7ac2aa45e3625aa00a6835ae5d446ff8b0748298c3900b4dde258",
+  "espeak_loader": "0.2.4",
+  "phonemizer": "3.6.0",
+  "phonemizer_license_classifiers": [
+    "License :: OSI Approved :: GNU General Public License v3 or later (GPLv3+)"
+  ],
+  "disposition": "BLOCKED: exact native source/build correspondence and full distribution license review outstanding"
+}

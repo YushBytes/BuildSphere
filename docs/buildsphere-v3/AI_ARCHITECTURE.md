@@ -1,3 +1,5 @@
+Phase9.1 correction: scoped function proofs, subject-first factual generation, separately validated/labeled structured reading actions, bounded per-account generated-audio reuse and abortable native-busy recovery extend the same existing intelligence/provider path. Native inference preemption remains unavailable. See [current evaluation](phases/phase-09/EVALUATION.md) and [retention/licensing limits](phases/phase-09/SECURITY_AND_PRIVACY.md).
+
 # AI architecture and evaluation plan
 
 Phase 9 implementation: the source Copilot now uses true bounded Ollama streaming, with complete response validation before speech. Optional offline CPU faster-whisper/Kokoro adapters, owned source-scoped conversation history, playback-bound trusted navigation, explicit recording and audio-resource cleanup extend existing infrastructure. Native speech is not forcibly preemptible. See [implementation](phases/phase-09/IMPLEMENTATION.md) and [privacy/licensing boundaries](phases/phase-09/SECURITY_AND_PRIVACY.md). Historical candidate/audit sections below are not current release acceptance.

@@ -1,0 +1,194 @@
+[
+  {
+    "threads": 2,
+    "repeat": 0,
+    "text": "create_order takes quantity as input and calls service.build(quantity).",
+    "initialization_ms": 867,
+    "wall_ms": 2395.36,
+    "audio_ms": 4245
+  },
+  {
+    "threads": 2,
+    "repeat": 0,
+    "text": "create_order calls persist_order in study.py.",
+    "initialization_ms": 867,
+    "wall_ms": 1671.73,
+    "audio_ms": 3008
+  },
+  {
+    "threads": 2,
+    "repeat": 1,
+    "text": "create_order takes quantity as input and calls service.build(quantity).",
+    "initialization_ms": 867,
+    "wall_ms": 2148.64,
+    "audio_ms": 4245
+  },
+  {
+    "threads": 2,
+    "repeat": 1,
+    "text": "create_order calls persist_order in study.py.",
+    "initialization_ms": 867,
+    "wall_ms": 1571.84,
+    "audio_ms": 3008
+  },
+  {
+    "threads": 2,
+    "repeat": 2,
+    "text": "create_order takes quantity as input and calls service.build(quantity).",
+    "initialization_ms": 867,
+    "wall_ms": 2089.17,
+    "audio_ms": 4245
+  },
+  {
+    "threads": 2,
+    "repeat": 2,
+    "text": "create_order calls persist_order in study.py.",
+    "initialization_ms": 867,
+    "wall_ms": 1590.73,
+    "audio_ms": 3008
+  },
+  {
+    "threads": 4,
+    "repeat": 0,
+    "text": "create_order takes quantity as input and calls service.build(quantity).",
+    "initialization_ms": 740,
+    "wall_ms": 1827.41,
+    "audio_ms": 4245
+  },
+  {
+    "threads": 4,
+    "repeat": 0,
+    "text": "create_order calls persist_order in study.py.",
+    "initialization_ms": 740,
+    "wall_ms": 1268.64,
+    "audio_ms": 3008
+  },
+  {
+    "threads": 4,
+    "repeat": 1,
+    "text": "create_order takes quantity as input and calls service.build(quantity).",
+    "initialization_ms": 740,
+    "wall_ms": 1800.2,
+    "audio_ms": 4245
+  },
+  {
+    "threads": 4,
+    "repeat": 1,
+    "text": "create_order calls persist_order in study.py.",
+    "initialization_ms": 740,
+    "wall_ms": 1243.6,
+    "audio_ms": 3008
+  },
+  {
+    "threads": 4,
+    "repeat": 2,
+    "text": "create_order takes quantity as input and calls service.build(quantity).",
+    "initialization_ms": 740,
+    "wall_ms": 1790.79,
+    "audio_ms": 4245
+  },
+  {
+    "threads": 4,
+    "repeat": 2,
+    "text": "create_order calls persist_order in study.py.",
+    "initialization_ms": 740,
+    "wall_ms": 1291.31,
+    "audio_ms": 3008
+  },
+  {
+    "threads": 2,
+    "repeat": 0,
+    "text": "create_order takes quantity as input and calls service.build(quantity).",
+    "initialization_ms": 730,
+    "wall_ms": 2215.0,
+    "audio_ms": 4245
+  },
+  {
+    "threads": 2,
+    "repeat": 0,
+    "text": "create_order calls persist_order in study.py.",
+    "initialization_ms": 730,
+    "wall_ms": 1633.09,
+    "audio_ms": 3008
+  },
+  {
+    "threads": 2,
+    "repeat": 1,
+    "text": "create_order takes quantity as input and calls service.build(quantity).",
+    "initialization_ms": 730,
+    "wall_ms": 2334.07,
+    "audio_ms": 4245
+  },
+  {
+    "threads": 2,
+    "repeat": 1,
+    "text": "create_order calls persist_order in study.py.",
+    "initialization_ms": 730,
+    "wall_ms": 1886.07,
+    "audio_ms": 3008
+  },
+  {
+    "threads": 2,
+    "repeat": 2,
+    "text": "create_order takes quantity as input and calls service.build(quantity).",
+    "initialization_ms": 730,
+    "wall_ms": 2244.85,
+    "audio_ms": 4245
+  },
+  {
+    "threads": 2,
+    "repeat": 2,
+    "text": "create_order calls persist_order in study.py.",
+    "initialization_ms": 730,
+    "wall_ms": 1581.44,
+    "audio_ms": 3008
+  },
+  {
+    "threads": 4,
+    "repeat": 0,
+    "text": "create_order takes quantity as input and calls service.build(quantity).",
+    "initialization_ms": 721,
+    "wall_ms": 1712.23,
+    "audio_ms": 4245
+  },
+  {
+    "threads": 4,
+    "repeat": 0,
+    "text": "create_order calls persist_order in study.py.",
+    "initialization_ms": 721,
+    "wall_ms": 1238.14,
+    "audio_ms": 3008
+  },
+  {
+    "threads": 4,
+    "repeat": 1,
+    "text": "create_order takes quantity as input and calls service.build(quantity).",
+    "initialization_ms": 721,
+    "wall_ms": 1740.06,
+    "audio_ms": 4245
+  },
+  {
+    "threads": 4,
+    "repeat": 1,
+    "text": "create_order calls persist_order in study.py.",
+    "initialization_ms": 721,
+    "wall_ms": 1222.57,
+    "audio_ms": 3008
+  },
+  {
+    "threads": 4,
+    "repeat": 2,
+    "text": "create_order takes quantity as input and calls service.build(quantity).",
+    "initialization_ms": 721,
+    "wall_ms": 1805.25,
+    "audio_ms": 4245
+  },
+  {
+    "threads": 4,
+    "repeat": 2,
+    "text": "create_order calls persist_order in study.py.",
+    "initialization_ms": 721,
+    "wall_ms": 1267.98,
+    "audio_ms": 3008
+  }
+]

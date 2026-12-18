@@ -1,0 +1,2472 @@
+[
+  {
+    "repository": "controlled",
+    "project": "3a03f877-3e87-41dc-8295-d255e88b32d7",
+    "version": "deb80d38-a90d-4b2a-ab42-b24a98856173",
+    "analysis": "f0a8d179-0107-4424-94b2-76d6afa4ea0a",
+    "node": {
+      "id": "137aed908e6cfbadf7f4fb45",
+      "kind": "function",
+      "name": "create_order",
+      "path": "study.py",
+      "line_start": 17,
+      "line_end": 19,
+      "attrs": {
+        "symbol_kind": "function",
+        "signature": "(quantity)",
+        "decorators": [],
+        "support": "full"
+      }
+    },
+    "payload": {
+      "selection": {
+        "version_id": "deb80d38-a90d-4b2a-ab42-b24a98856173",
+        "analysis_id": "f0a8d179-0107-4424-94b2-76d6afa4ea0a",
+        "node_id": "137aed908e6cfbadf7f4fb45",
+        "path": "study.py",
+        "page": "code"
+      },
+      "question": "Explain create_order inputs, its visible calls and returned value. State only what the source establishes.",
+      "level": "beginner",
+      "regenerate": true,
+      "conversation_ids": []
+    },
+    "submission_status": 202,
+    "job": {
+      "id": "aaf4c4c0-d53f-45c4-b49a-54d24cdeea48",
+      "version_id": "deb80d38-a90d-4b2a-ab42-b24a98856173",
+      "analysis_id": "f0a8d179-0107-4424-94b2-76d6afa4ea0a",
+      "status": "completed",
+      "error_code": null,
+      "error_message": null,
+      "result": {
+        "claims": [
+          {
+            "id": "1",
+            "category": "ai_inferred",
+            "text": "Source 1 shows create_order takes quantity, calls service.build and persist_order.",
+            "evidence_ids": [
+              "38df02d308ebb15991b27b9c6ebc7c2a5c55ca909e37027fd2d5148fc35c5668"
+            ],
+            "support_check": "identifier_anchor_validated_not_semantically_proven"
+          },
+          {
+            "id": "2",
+            "category": "ai_inferred",
+            "text": "Source 2 shows persist_order returns a dict with saved order.",
+            "evidence_ids": [
+              "4413e20746602563ed60a0fe00a3de44ab5a1ca03bfe0454d3b36e5b61d72efb"
+            ],
+            "support_check": "identifier_anchor_validated_not_semantically_proven"
+          }
+        ],
+        "uncertainty": "These explanations are interpretations of static source.",
+        "evidence": [
+          {
+            "category": "source_confirmed",
+            "id": "38df02d308ebb15991b27b9c6ebc7c2a5c55ca909e37027fd2d5148fc35c5668",
+            "project_id": "3a03f877-3e87-41dc-8295-d255e88b32d7",
+            "version_id": "deb80d38-a90d-4b2a-ab42-b24a98856173",
+            "analysis_id": "f0a8d179-0107-4424-94b2-76d6afa4ea0a",
+            "producer_version": "pi-2.3",
+            "symbol_id": "137aed908e6cfbadf7f4fb45",
+            "declared_route": null,
+            "file_id": "30f7db4b-b43c-40fe-98c0-96d0f50364f1",
+            "path": "study.py",
+            "sha256": "b4ab393e5325e6b013d44504ae14459162512de409da040f863cf25302d5976c",
+            "start_line": 17,
+            "end_line": 19,
+            "lines": [
+              "def create_order(quantity):",
+              "    order = service.build(quantity)",
+              "    return persist_order(order)"
+            ]
+          },
+          {
+            "category": "source_confirmed",
+            "id": "4413e20746602563ed60a0fe00a3de44ab5a1ca03bfe0454d3b36e5b61d72efb",
+            "project_id": "3a03f877-3e87-41dc-8295-d255e88b32d7",
+            "version_id": "deb80d38-a90d-4b2a-ab42-b24a98856173",
+            "analysis_id": "f0a8d179-0107-4424-94b2-76d6afa4ea0a",
+            "producer_version": "pi-2.3",
+            "symbol_id": "a23f98ab28ec7736d163015e",
+            "declared_route": null,
+            "file_id": "30f7db4b-b43c-40fe-98c0-96d0f50364f1",
+            "path": "study.py",
+            "sha256": "b4ab393e5325e6b013d44504ae14459162512de409da040f863cf25302d5976c",
+            "start_line": 14,
+            "end_line": 15,
+            "lines": [
+              "def persist_order(order):",
+              "    return {\"saved\": order}"
+            ]
+          }
+        ],
+        "model": "qwen3.5:4b",
+        "model_digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+        "prompt_version": 22,
+        "index_version": 1,
+        "generation_ms": 14422,
+        "generation_metrics": {
+          "prompt_bytes": 963,
+          "system_bytes": 2434,
+          "response_bytes": 528,
+          "prompt_tokens": 731,
+          "completion_tokens": 173,
+          "time_to_first_token_ms": 2750
+        },
+        "teaching": {
+          "concept_definition": "A return statement ends the current function call and supplies its result to the caller.",
+          "concept_origin": "reference_glossary",
+          "study_question": null,
+          "next_reading": {
+            "id": "3",
+            "category": "ai_inferred",
+            "text": "Read create_order in the cited static source.",
+            "evidence_ids": [
+              "38df02d308ebb15991b27b9c6ebc7c2a5c55ca909e37027fd2d5148fc35c5668"
+            ],
+            "support_check": "structured_reading_target_validated"
+          },
+          "next_action": "read"
+        }
+      },
+      "cached": false
+    },
+    "wall_ms": 15906,
+    "source_bytes_and_scope_validated": true,
+    "plan": {
+      "run_id": "aaf4c4c0-d53f-45c4-b49a-54d24cdeea48",
+      "version_id": "deb80d38-a90d-4b2a-ab42-b24a98856173",
+      "analysis_id": "f0a8d179-0107-4424-94b2-76d6afa4ea0a",
+      "segments": [
+        {
+          "id": "1",
+          "kind": "claim",
+          "text": "Source 1 shows create_order takes quantity, calls service.build and persist_order.",
+          "evidence_ids": [
+            "38df02d308ebb15991b27b9c6ebc7c2a5c55ca909e37027fd2d5148fc35c5668"
+          ],
+          "cue": {
+            "id": "a8618b259c0a22bad3f00249",
+            "type": "open_source",
+            "url": "/projects/3a03f877-3e87-41dc-8295-d255e88b32d7/code?analysis=f0a8d179-0107-4424-94b2-76d6afa4ea0a&version=deb80d38-a90d-4b2a-ab42-b24a98856173&node=137aed908e6cfbadf7f4fb45&guide_cue=1&file=study.py&line=17&end=19",
+            "project_id": "3a03f877-3e87-41dc-8295-d255e88b32d7",
+            "version_id": "deb80d38-a90d-4b2a-ab42-b24a98856173",
+            "analysis_id": "f0a8d179-0107-4424-94b2-76d6afa4ea0a",
+            "path": "study.py",
+            "node_id": "137aed908e6cfbadf7f4fb45",
+            "start_line": 17,
+            "end_line": 19
+          }
+        },
+        {
+          "id": "2",
+          "kind": "claim",
+          "text": "Source 2 shows persist_order returns a dict with saved order.",
+          "evidence_ids": [
+            "4413e20746602563ed60a0fe00a3de44ab5a1ca03bfe0454d3b36e5b61d72efb"
+          ],
+          "cue": {
+            "id": "2f5b0b76da458697ee2f4689",
+            "type": "open_source",
+            "url": "/projects/3a03f877-3e87-41dc-8295-d255e88b32d7/code?analysis=f0a8d179-0107-4424-94b2-76d6afa4ea0a&version=deb80d38-a90d-4b2a-ab42-b24a98856173&node=a23f98ab28ec7736d163015e&guide_cue=2&file=study.py&line=14&end=15",
+            "project_id": "3a03f877-3e87-41dc-8295-d255e88b32d7",
+            "version_id": "deb80d38-a90d-4b2a-ab42-b24a98856173",
+            "analysis_id": "f0a8d179-0107-4424-94b2-76d6afa4ea0a",
+            "path": "study.py",
+            "node_id": "a23f98ab28ec7736d163015e",
+            "start_line": 14,
+            "end_line": 15
+          }
+        },
+        {
+          "id": "concept",
+          "kind": "reference_glossary",
+          "text": "A return statement ends the current function call and supplies its result to the caller.",
+          "evidence_ids": [],
+          "cue": null
+        },
+        {
+          "id": "next",
+          "kind": "reading_action",
+          "origin": "structured_reading_target",
+          "text": "Read create_order in the cited static source.",
+          "evidence_ids": [
+            "38df02d308ebb15991b27b9c6ebc7c2a5c55ca909e37027fd2d5148fc35c5668"
+          ],
+          "cue": {
+            "id": "01b7083b54975f4432c2f4e2",
+            "type": "open_source",
+            "url": "/projects/3a03f877-3e87-41dc-8295-d255e88b32d7/code?analysis=f0a8d179-0107-4424-94b2-76d6afa4ea0a&version=deb80d38-a90d-4b2a-ab42-b24a98856173&node=137aed908e6cfbadf7f4fb45&guide_cue=next&file=study.py&line=17&end=19",
+            "project_id": "3a03f877-3e87-41dc-8295-d255e88b32d7",
+            "version_id": "deb80d38-a90d-4b2a-ab42-b24a98856173",
+            "analysis_id": "f0a8d179-0107-4424-94b2-76d6afa4ea0a",
+            "path": "study.py",
+            "node_id": "137aed908e6cfbadf7f4fb45",
+            "start_line": 17,
+            "end_line": 19
+          }
+        }
+      ],
+      "result": {
+        "claims": [
+          {
+            "id": "1",
+            "category": "ai_inferred",
+            "text": "Source 1 shows create_order takes quantity, calls service.build and persist_order.",
+            "evidence_ids": [
+              "38df02d308ebb15991b27b9c6ebc7c2a5c55ca909e37027fd2d5148fc35c5668"
+            ],
+            "support_check": "identifier_anchor_validated_not_semantically_proven"
+          },
+          {
+            "id": "2",
+            "category": "ai_inferred",
+            "text": "Source 2 shows persist_order returns a dict with saved order.",
+            "evidence_ids": [
+              "4413e20746602563ed60a0fe00a3de44ab5a1ca03bfe0454d3b36e5b61d72efb"
+            ],
+            "support_check": "identifier_anchor_validated_not_semantically_proven"
+          }
+        ],
+        "uncertainty": "These explanations are interpretations of static source.",
+        "evidence": [
+          {
+            "category": "source_confirmed",
+            "id": "38df02d308ebb15991b27b9c6ebc7c2a5c55ca909e37027fd2d5148fc35c5668",
+            "project_id": "3a03f877-3e87-41dc-8295-d255e88b32d7",
+            "version_id": "deb80d38-a90d-4b2a-ab42-b24a98856173",
+            "analysis_id": "f0a8d179-0107-4424-94b2-76d6afa4ea0a",
+            "producer_version": "pi-2.3",
+            "symbol_id": "137aed908e6cfbadf7f4fb45",
+            "declared_route": null,
+            "file_id": "30f7db4b-b43c-40fe-98c0-96d0f50364f1",
+            "path": "study.py",
+            "sha256": "b4ab393e5325e6b013d44504ae14459162512de409da040f863cf25302d5976c",
+            "start_line": 17,
+            "end_line": 19,
+            "lines": [
+              "def create_order(quantity):",
+              "    order = service.build(quantity)",
+              "    return persist_order(order)"
+            ]
+          },
+          {
+            "category": "source_confirmed",
+            "id": "4413e20746602563ed60a0fe00a3de44ab5a1ca03bfe0454d3b36e5b61d72efb",
+            "project_id": "3a03f877-3e87-41dc-8295-d255e88b32d7",
+            "version_id": "deb80d38-a90d-4b2a-ab42-b24a98856173",
+            "analysis_id": "f0a8d179-0107-4424-94b2-76d6afa4ea0a",
+            "producer_version": "pi-2.3",
+            "symbol_id": "a23f98ab28ec7736d163015e",
+            "declared_route": null,
+            "file_id": "30f7db4b-b43c-40fe-98c0-96d0f50364f1",
+            "path": "study.py",
+            "sha256": "b4ab393e5325e6b013d44504ae14459162512de409da040f863cf25302d5976c",
+            "start_line": 14,
+            "end_line": 15,
+            "lines": [
+              "def persist_order(order):",
+              "    return {\"saved\": order}"
+            ]
+          }
+        ],
+        "model": "qwen3.5:4b",
+        "model_digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+        "prompt_version": 22,
+        "index_version": 1,
+        "generation_ms": 14422,
+        "generation_metrics": {
+          "prompt_bytes": 963,
+          "system_bytes": 2434,
+          "response_bytes": 528,
+          "prompt_tokens": 731,
+          "completion_tokens": 173,
+          "time_to_first_token_ms": 2750
+        },
+        "teaching": {
+          "concept_definition": "A return statement ends the current function call and supplies its result to the caller.",
+          "concept_origin": "reference_glossary",
+          "study_question": null,
+          "next_reading": {
+            "id": "3",
+            "category": "ai_inferred",
+            "text": "Read create_order in the cited static source.",
+            "evidence_ids": [
+              "38df02d308ebb15991b27b9c6ebc7c2a5c55ca909e37027fd2d5148fc35c5668"
+            ],
+            "support_check": "structured_reading_target_validated"
+          },
+          "next_action": "read"
+        }
+      },
+      "synchronization": "validated-segment-boundary"
+    },
+    "cues_revalidated": true
+  },
+  {
+    "repository": "controlled",
+    "project": "3a03f877-3e87-41dc-8295-d255e88b32d7",
+    "version": "deb80d38-a90d-4b2a-ab42-b24a98856173",
+    "analysis": "f0a8d179-0107-4424-94b2-76d6afa4ea0a",
+    "node": {
+      "id": "137aed908e6cfbadf7f4fb45",
+      "kind": "function",
+      "name": "create_order",
+      "path": "study.py",
+      "line_start": 17,
+      "line_end": 19,
+      "attrs": {
+        "symbol_kind": "function",
+        "signature": "(quantity)",
+        "decorators": [],
+        "support": "full"
+      }
+    },
+    "payload": {
+      "selection": {
+        "version_id": "deb80d38-a90d-4b2a-ab42-b24a98856173",
+        "analysis_id": "f0a8d179-0107-4424-94b2-76d6afa4ea0a",
+        "node_id": "137aed908e6cfbadf7f4fb45",
+        "path": "study.py",
+        "page": "code"
+      },
+      "question": "Explain create_order inputs, its visible calls and returned value. State only what the source establishes.",
+      "level": "developer",
+      "regenerate": true,
+      "conversation_ids": []
+    },
+    "submission_status": 202,
+    "job": {
+      "id": "db3944df-a3bc-429d-9d48-187918e939f3",
+      "version_id": "deb80d38-a90d-4b2a-ab42-b24a98856173",
+      "analysis_id": "f0a8d179-0107-4424-94b2-76d6afa4ea0a",
+      "status": "completed",
+      "error_code": null,
+      "error_message": null,
+      "result": {
+        "claims": [
+          {
+            "id": "1",
+            "category": "ai_inferred",
+            "text": "Source identifiers create_order and quantity define the function. It calls service.build(quantity) then persist_order(order), returning persist_order's result.",
+            "evidence_ids": [
+              "38df02d308ebb15991b27b9c6ebc7c2a5c55ca909e37027fd2d5148fc35c5668"
+            ],
+            "support_check": "identifier_anchor_validated_not_semantically_proven"
+          }
+        ],
+        "uncertainty": "These explanations are interpretations of static source.",
+        "evidence": [
+          {
+            "category": "source_confirmed",
+            "id": "38df02d308ebb15991b27b9c6ebc7c2a5c55ca909e37027fd2d5148fc35c5668",
+            "project_id": "3a03f877-3e87-41dc-8295-d255e88b32d7",
+            "version_id": "deb80d38-a90d-4b2a-ab42-b24a98856173",
+            "analysis_id": "f0a8d179-0107-4424-94b2-76d6afa4ea0a",
+            "producer_version": "pi-2.3",
+            "symbol_id": "137aed908e6cfbadf7f4fb45",
+            "declared_route": null,
+            "file_id": "30f7db4b-b43c-40fe-98c0-96d0f50364f1",
+            "path": "study.py",
+            "sha256": "b4ab393e5325e6b013d44504ae14459162512de409da040f863cf25302d5976c",
+            "start_line": 17,
+            "end_line": 19,
+            "lines": [
+              "def create_order(quantity):",
+              "    order = service.build(quantity)",
+              "    return persist_order(order)"
+            ]
+          },
+          {
+            "category": "source_confirmed",
+            "id": "4413e20746602563ed60a0fe00a3de44ab5a1ca03bfe0454d3b36e5b61d72efb",
+            "project_id": "3a03f877-3e87-41dc-8295-d255e88b32d7",
+            "version_id": "deb80d38-a90d-4b2a-ab42-b24a98856173",
+            "analysis_id": "f0a8d179-0107-4424-94b2-76d6afa4ea0a",
+            "producer_version": "pi-2.3",
+            "symbol_id": "a23f98ab28ec7736d163015e",
+            "declared_route": null,
+            "file_id": "30f7db4b-b43c-40fe-98c0-96d0f50364f1",
+            "path": "study.py",
+            "sha256": "b4ab393e5325e6b013d44504ae14459162512de409da040f863cf25302d5976c",
+            "start_line": 14,
+            "end_line": 15,
+            "lines": [
+              "def persist_order(order):",
+              "    return {\"saved\": order}"
+            ]
+          }
+        ],
+        "model": "qwen3.5:4b",
+        "model_digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+        "prompt_version": 22,
+        "index_version": 1,
+        "generation_ms": 14312,
+        "generation_metrics": {
+          "prompt_bytes": 963,
+          "system_bytes": 2435,
+          "response_bytes": 441,
+          "prompt_tokens": 728,
+          "completion_tokens": 135,
+          "time_to_first_token_ms": 2609
+        },
+        "teaching": {
+          "concept_definition": "A function is a named unit of reusable code that can accept inputs and return a value.",
+          "concept_origin": "reference_glossary",
+          "study_question": null,
+          "next_reading": {
+            "id": "2",
+            "category": "ai_inferred",
+            "text": "Read create_order in the cited static source.",
+            "evidence_ids": [
+              "38df02d308ebb15991b27b9c6ebc7c2a5c55ca909e37027fd2d5148fc35c5668"
+            ],
+            "support_check": "structured_reading_target_validated"
+          },
+          "next_action": "read"
+        }
+      },
+      "cached": false
+    },
+    "wall_ms": 15938,
+    "source_bytes_and_scope_validated": true,
+    "plan": {
+      "run_id": "db3944df-a3bc-429d-9d48-187918e939f3",
+      "version_id": "deb80d38-a90d-4b2a-ab42-b24a98856173",
+      "analysis_id": "f0a8d179-0107-4424-94b2-76d6afa4ea0a",
+      "segments": [
+        {
+          "id": "1",
+          "kind": "claim",
+          "text": "Source identifiers create_order and quantity define the function. It calls service.build(quantity) then persist_order(order), returning persist_order's result.",
+          "evidence_ids": [
+            "38df02d308ebb15991b27b9c6ebc7c2a5c55ca909e37027fd2d5148fc35c5668"
+          ],
+          "cue": {
+            "id": "d2e02e857114e29ff99c2032",
+            "type": "open_source",
+            "url": "/projects/3a03f877-3e87-41dc-8295-d255e88b32d7/code?analysis=f0a8d179-0107-4424-94b2-76d6afa4ea0a&version=deb80d38-a90d-4b2a-ab42-b24a98856173&node=137aed908e6cfbadf7f4fb45&guide_cue=1&file=study.py&line=17&end=19",
+            "project_id": "3a03f877-3e87-41dc-8295-d255e88b32d7",
+            "version_id": "deb80d38-a90d-4b2a-ab42-b24a98856173",
+            "analysis_id": "f0a8d179-0107-4424-94b2-76d6afa4ea0a",
+            "path": "study.py",
+            "node_id": "137aed908e6cfbadf7f4fb45",
+            "start_line": 17,
+            "end_line": 19
+          }
+        },
+        {
+          "id": "next",
+          "kind": "reading_action",
+          "origin": "structured_reading_target",
+          "text": "Read create_order in the cited static source.",
+          "evidence_ids": [
+            "38df02d308ebb15991b27b9c6ebc7c2a5c55ca909e37027fd2d5148fc35c5668"
+          ],
+          "cue": {
+            "id": "6e6963b28ee4817d26159ee9",
+            "type": "open_source",
+            "url": "/projects/3a03f877-3e87-41dc-8295-d255e88b32d7/code?analysis=f0a8d179-0107-4424-94b2-76d6afa4ea0a&version=deb80d38-a90d-4b2a-ab42-b24a98856173&node=137aed908e6cfbadf7f4fb45&guide_cue=next&file=study.py&line=17&end=19",
+            "project_id": "3a03f877-3e87-41dc-8295-d255e88b32d7",
+            "version_id": "deb80d38-a90d-4b2a-ab42-b24a98856173",
+            "analysis_id": "f0a8d179-0107-4424-94b2-76d6afa4ea0a",
+            "path": "study.py",
+            "node_id": "137aed908e6cfbadf7f4fb45",
+            "start_line": 17,
+            "end_line": 19
+          }
+        }
+      ],
+      "result": {
+        "claims": [
+          {
+            "id": "1",
+            "category": "ai_inferred",
+            "text": "Source identifiers create_order and quantity define the function. It calls service.build(quantity) then persist_order(order), returning persist_order's result.",
+            "evidence_ids": [
+              "38df02d308ebb15991b27b9c6ebc7c2a5c55ca909e37027fd2d5148fc35c5668"
+            ],
+            "support_check": "identifier_anchor_validated_not_semantically_proven"
+          }
+        ],
+        "uncertainty": "These explanations are interpretations of static source.",
+        "evidence": [
+          {
+            "category": "source_confirmed",
+            "id": "38df02d308ebb15991b27b9c6ebc7c2a5c55ca909e37027fd2d5148fc35c5668",
+            "project_id": "3a03f877-3e87-41dc-8295-d255e88b32d7",
+            "version_id": "deb80d38-a90d-4b2a-ab42-b24a98856173",
+            "analysis_id": "f0a8d179-0107-4424-94b2-76d6afa4ea0a",
+            "producer_version": "pi-2.3",
+            "symbol_id": "137aed908e6cfbadf7f4fb45",
+            "declared_route": null,
+            "file_id": "30f7db4b-b43c-40fe-98c0-96d0f50364f1",
+            "path": "study.py",
+            "sha256": "b4ab393e5325e6b013d44504ae14459162512de409da040f863cf25302d5976c",
+            "start_line": 17,
+            "end_line": 19,
+            "lines": [
+              "def create_order(quantity):",
+              "    order = service.build(quantity)",
+              "    return persist_order(order)"
+            ]
+          },
+          {
+            "category": "source_confirmed",
+            "id": "4413e20746602563ed60a0fe00a3de44ab5a1ca03bfe0454d3b36e5b61d72efb",
+            "project_id": "3a03f877-3e87-41dc-8295-d255e88b32d7",
+            "version_id": "deb80d38-a90d-4b2a-ab42-b24a98856173",
+            "analysis_id": "f0a8d179-0107-4424-94b2-76d6afa4ea0a",
+            "producer_version": "pi-2.3",
+            "symbol_id": "a23f98ab28ec7736d163015e",
+            "declared_route": null,
+            "file_id": "30f7db4b-b43c-40fe-98c0-96d0f50364f1",
+            "path": "study.py",
+            "sha256": "b4ab393e5325e6b013d44504ae14459162512de409da040f863cf25302d5976c",
+            "start_line": 14,
+            "end_line": 15,
+            "lines": [
+              "def persist_order(order):",
+              "    return {\"saved\": order}"
+            ]
+          }
+        ],
+        "model": "qwen3.5:4b",
+        "model_digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+        "prompt_version": 22,
+        "index_version": 1,
+        "generation_ms": 14312,
+        "generation_metrics": {
+          "prompt_bytes": 963,
+          "system_bytes": 2435,
+          "response_bytes": 441,
+          "prompt_tokens": 728,
+          "completion_tokens": 135,
+          "time_to_first_token_ms": 2609
+        },
+        "teaching": {
+          "concept_definition": "A function is a named unit of reusable code that can accept inputs and return a value.",
+          "concept_origin": "reference_glossary",
+          "study_question": null,
+          "next_reading": {
+            "id": "2",
+            "category": "ai_inferred",
+            "text": "Read create_order in the cited static source.",
+            "evidence_ids": [
+              "38df02d308ebb15991b27b9c6ebc7c2a5c55ca909e37027fd2d5148fc35c5668"
+            ],
+            "support_check": "structured_reading_target_validated"
+          },
+          "next_action": "read"
+        }
+      },
+      "synchronization": "validated-segment-boundary"
+    },
+    "cues_revalidated": true
+  },
+  {
+    "repository": "controlled",
+    "project": "3a03f877-3e87-41dc-8295-d255e88b32d7",
+    "version": "deb80d38-a90d-4b2a-ab42-b24a98856173",
+    "analysis": "f0a8d179-0107-4424-94b2-76d6afa4ea0a",
+    "node": {
+      "id": "137aed908e6cfbadf7f4fb45",
+      "kind": "function",
+      "name": "create_order",
+      "path": "study.py",
+      "line_start": 17,
+      "line_end": 19,
+      "attrs": {
+        "symbol_kind": "function",
+        "signature": "(quantity)",
+        "decorators": [],
+        "support": "full"
+      }
+    },
+    "payload": {
+      "selection": {
+        "version_id": "deb80d38-a90d-4b2a-ab42-b24a98856173",
+        "analysis_id": "f0a8d179-0107-4424-94b2-76d6afa4ea0a",
+        "node_id": "137aed908e6cfbadf7f4fb45",
+        "path": "study.py",
+        "page": "code"
+      },
+      "question": "Explain create_order inputs, its visible calls and returned value. State only what the source establishes.",
+      "level": "advanced",
+      "regenerate": true,
+      "conversation_ids": []
+    },
+    "submission_status": 202,
+    "job": {
+      "id": "ff94a015-8900-49e2-ab22-5e4f558b05d3",
+      "version_id": "deb80d38-a90d-4b2a-ab42-b24a98856173",
+      "analysis_id": "f0a8d179-0107-4424-94b2-76d6afa4ea0a",
+      "status": "completed",
+      "error_code": null,
+      "error_message": null,
+      "result": {
+        "claims": [
+          {
+            "id": "1",
+            "category": "ai_inferred",
+            "text": "Source create_order takes quantity, calls service.build and persist_order.",
+            "evidence_ids": [
+              "38df02d308ebb15991b27b9c6ebc7c2a5c55ca909e37027fd2d5148fc35c5668"
+            ],
+            "support_check": "identifier_anchor_validated_not_semantically_proven"
+          },
+          {
+            "id": "2",
+            "category": "ai_inferred",
+            "text": "Source persist_order returns a dictionary with key saved containing order.",
+            "evidence_ids": [
+              "4413e20746602563ed60a0fe00a3de44ab5a1ca03bfe0454d3b36e5b61d72efb"
+            ],
+            "support_check": "identifier_anchor_validated_not_semantically_proven"
+          }
+        ],
+        "uncertainty": "These explanations are interpretations of static source.",
+        "evidence": [
+          {
+            "category": "source_confirmed",
+            "id": "38df02d308ebb15991b27b9c6ebc7c2a5c55ca909e37027fd2d5148fc35c5668",
+            "project_id": "3a03f877-3e87-41dc-8295-d255e88b32d7",
+            "version_id": "deb80d38-a90d-4b2a-ab42-b24a98856173",
+            "analysis_id": "f0a8d179-0107-4424-94b2-76d6afa4ea0a",
+            "producer_version": "pi-2.3",
+            "symbol_id": "137aed908e6cfbadf7f4fb45",
+            "declared_route": null,
+            "file_id": "30f7db4b-b43c-40fe-98c0-96d0f50364f1",
+            "path": "study.py",
+            "sha256": "b4ab393e5325e6b013d44504ae14459162512de409da040f863cf25302d5976c",
+            "start_line": 17,
+            "end_line": 19,
+            "lines": [
+              "def create_order(quantity):",
+              "    order = service.build(quantity)",
+              "    return persist_order(order)"
+            ]
+          },
+          {
+            "category": "source_confirmed",
+            "id": "4413e20746602563ed60a0fe00a3de44ab5a1ca03bfe0454d3b36e5b61d72efb",
+            "project_id": "3a03f877-3e87-41dc-8295-d255e88b32d7",
+            "version_id": "deb80d38-a90d-4b2a-ab42-b24a98856173",
+            "analysis_id": "f0a8d179-0107-4424-94b2-76d6afa4ea0a",
+            "producer_version": "pi-2.3",
+            "symbol_id": "a23f98ab28ec7736d163015e",
+            "declared_route": null,
+            "file_id": "30f7db4b-b43c-40fe-98c0-96d0f50364f1",
+            "path": "study.py",
+            "sha256": "b4ab393e5325e6b013d44504ae14459162512de409da040f863cf25302d5976c",
+            "start_line": 14,
+            "end_line": 15,
+            "lines": [
+              "def persist_order(order):",
+              "    return {\"saved\": order}"
+            ]
+          }
+        ],
+        "model": "qwen3.5:4b",
+        "model_digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+        "prompt_version": 22,
+        "index_version": 1,
+        "generation_ms": 16250,
+        "generation_metrics": {
+          "prompt_bytes": 963,
+          "system_bytes": 2440,
+          "response_bytes": 533,
+          "prompt_tokens": 734,
+          "completion_tokens": 169,
+          "time_to_first_token_ms": 2938
+        },
+        "teaching": {
+          "concept_definition": "A return statement ends the current function call and supplies its result to the caller.",
+          "concept_origin": "reference_glossary",
+          "study_question": null,
+          "next_reading": {
+            "id": "3",
+            "category": "ai_inferred",
+            "text": "Read create_order in the cited static source.",
+            "evidence_ids": [
+              "38df02d308ebb15991b27b9c6ebc7c2a5c55ca909e37027fd2d5148fc35c5668"
+            ],
+            "support_check": "structured_reading_target_validated"
+          },
+          "next_action": "read"
+        }
+      },
+      "cached": false
+    },
+    "wall_ms": 18015,
+    "source_bytes_and_scope_validated": true,
+    "plan": {
+      "run_id": "ff94a015-8900-49e2-ab22-5e4f558b05d3",
+      "version_id": "deb80d38-a90d-4b2a-ab42-b24a98856173",
+      "analysis_id": "f0a8d179-0107-4424-94b2-76d6afa4ea0a",
+      "segments": [
+        {
+          "id": "1",
+          "kind": "claim",
+          "text": "Source create_order takes quantity, calls service.build and persist_order.",
+          "evidence_ids": [
+            "38df02d308ebb15991b27b9c6ebc7c2a5c55ca909e37027fd2d5148fc35c5668"
+          ],
+          "cue": {
+            "id": "c85b20b486054cc12b64abba",
+            "type": "open_source",
+            "url": "/projects/3a03f877-3e87-41dc-8295-d255e88b32d7/code?analysis=f0a8d179-0107-4424-94b2-76d6afa4ea0a&version=deb80d38-a90d-4b2a-ab42-b24a98856173&node=137aed908e6cfbadf7f4fb45&guide_cue=1&file=study.py&line=17&end=19",
+            "project_id": "3a03f877-3e87-41dc-8295-d255e88b32d7",
+            "version_id": "deb80d38-a90d-4b2a-ab42-b24a98856173",
+            "analysis_id": "f0a8d179-0107-4424-94b2-76d6afa4ea0a",
+            "path": "study.py",
+            "node_id": "137aed908e6cfbadf7f4fb45",
+            "start_line": 17,
+            "end_line": 19
+          }
+        },
+        {
+          "id": "2",
+          "kind": "claim",
+          "text": "Source persist_order returns a dictionary with key saved containing order.",
+          "evidence_ids": [
+            "4413e20746602563ed60a0fe00a3de44ab5a1ca03bfe0454d3b36e5b61d72efb"
+          ],
+          "cue": {
+            "id": "b3e641a4eb2f1f429f8c018f",
+            "type": "open_source",
+            "url": "/projects/3a03f877-3e87-41dc-8295-d255e88b32d7/code?analysis=f0a8d179-0107-4424-94b2-76d6afa4ea0a&version=deb80d38-a90d-4b2a-ab42-b24a98856173&node=a23f98ab28ec7736d163015e&guide_cue=2&file=study.py&line=14&end=15",
+            "project_id": "3a03f877-3e87-41dc-8295-d255e88b32d7",
+            "version_id": "deb80d38-a90d-4b2a-ab42-b24a98856173",
+            "analysis_id": "f0a8d179-0107-4424-94b2-76d6afa4ea0a",
+            "path": "study.py",
+            "node_id": "a23f98ab28ec7736d163015e",
+            "start_line": 14,
+            "end_line": 15
+          }
+        },
+        {
+          "id": "next",
+          "kind": "reading_action",
+          "origin": "structured_reading_target",
+          "text": "Read create_order in the cited static source.",
+          "evidence_ids": [
+            "38df02d308ebb15991b27b9c6ebc7c2a5c55ca909e37027fd2d5148fc35c5668"
+          ],
+          "cue": {
+            "id": "3cec247713d8f55996a87e78",
+            "type": "open_source",
+            "url": "/projects/3a03f877-3e87-41dc-8295-d255e88b32d7/code?analysis=f0a8d179-0107-4424-94b2-76d6afa4ea0a&version=deb80d38-a90d-4b2a-ab42-b24a98856173&node=137aed908e6cfbadf7f4fb45&guide_cue=next&file=study.py&line=17&end=19",
+            "project_id": "3a03f877-3e87-41dc-8295-d255e88b32d7",
+            "version_id": "deb80d38-a90d-4b2a-ab42-b24a98856173",
+            "analysis_id": "f0a8d179-0107-4424-94b2-76d6afa4ea0a",
+            "path": "study.py",
+            "node_id": "137aed908e6cfbadf7f4fb45",
+            "start_line": 17,
+            "end_line": 19
+          }
+        }
+      ],
+      "result": {
+        "claims": [
+          {
+            "id": "1",
+            "category": "ai_inferred",
+            "text": "Source create_order takes quantity, calls service.build and persist_order.",
+            "evidence_ids": [
+              "38df02d308ebb15991b27b9c6ebc7c2a5c55ca909e37027fd2d5148fc35c5668"
+            ],
+            "support_check": "identifier_anchor_validated_not_semantically_proven"
+          },
+          {
+            "id": "2",
+            "category": "ai_inferred",
+            "text": "Source persist_order returns a dictionary with key saved containing order.",
+            "evidence_ids": [
+              "4413e20746602563ed60a0fe00a3de44ab5a1ca03bfe0454d3b36e5b61d72efb"
+            ],
+            "support_check": "identifier_anchor_validated_not_semantically_proven"
+          }
+        ],
+        "uncertainty": "These explanations are interpretations of static source.",
+        "evidence": [
+          {
+            "category": "source_confirmed",
+            "id": "38df02d308ebb15991b27b9c6ebc7c2a5c55ca909e37027fd2d5148fc35c5668",
+            "project_id": "3a03f877-3e87-41dc-8295-d255e88b32d7",
+            "version_id": "deb80d38-a90d-4b2a-ab42-b24a98856173",
+            "analysis_id": "f0a8d179-0107-4424-94b2-76d6afa4ea0a",
+            "producer_version": "pi-2.3",
+            "symbol_id": "137aed908e6cfbadf7f4fb45",
+            "declared_route": null,
+            "file_id": "30f7db4b-b43c-40fe-98c0-96d0f50364f1",
+            "path": "study.py",
+            "sha256": "b4ab393e5325e6b013d44504ae14459162512de409da040f863cf25302d5976c",
+            "start_line": 17,
+            "end_line": 19,
+            "lines": [
+              "def create_order(quantity):",
+              "    order = service.build(quantity)",
+              "    return persist_order(order)"
+            ]
+          },
+          {
+            "category": "source_confirmed",
+            "id": "4413e20746602563ed60a0fe00a3de44ab5a1ca03bfe0454d3b36e5b61d72efb",
+            "project_id": "3a03f877-3e87-41dc-8295-d255e88b32d7",
+            "version_id": "deb80d38-a90d-4b2a-ab42-b24a98856173",
+            "analysis_id": "f0a8d179-0107-4424-94b2-76d6afa4ea0a",
+            "producer_version": "pi-2.3",
+            "symbol_id": "a23f98ab28ec7736d163015e",
+            "declared_route": null,
+            "file_id": "30f7db4b-b43c-40fe-98c0-96d0f50364f1",
+            "path": "study.py",
+            "sha256": "b4ab393e5325e6b013d44504ae14459162512de409da040f863cf25302d5976c",
+            "start_line": 14,
+            "end_line": 15,
+            "lines": [
+              "def persist_order(order):",
+              "    return {\"saved\": order}"
+            ]
+          }
+        ],
+        "model": "qwen3.5:4b",
+        "model_digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+        "prompt_version": 22,
+        "index_version": 1,
+        "generation_ms": 16250,
+        "generation_metrics": {
+          "prompt_bytes": 963,
+          "system_bytes": 2440,
+          "response_bytes": 533,
+          "prompt_tokens": 734,
+          "completion_tokens": 169,
+          "time_to_first_token_ms": 2938
+        },
+        "teaching": {
+          "concept_definition": "A return statement ends the current function call and supplies its result to the caller.",
+          "concept_origin": "reference_glossary",
+          "study_question": null,
+          "next_reading": {
+            "id": "3",
+            "category": "ai_inferred",
+            "text": "Read create_order in the cited static source.",
+            "evidence_ids": [
+              "38df02d308ebb15991b27b9c6ebc7c2a5c55ca909e37027fd2d5148fc35c5668"
+            ],
+            "support_check": "structured_reading_target_validated"
+          },
+          "next_action": "read"
+        }
+      },
+      "synchronization": "validated-segment-boundary"
+    },
+    "cues_revalidated": true
+  },
+  {
+    "repository": "https://github.com/pallets/flask",
+    "project": "2b8fa2b8-b0ce-4ee7-a658-9452bd490d73",
+    "version": "7fb76c97-8d16-483d-b510-bd6a356457d8",
+    "analysis": "67f460a4-2a53-49b3-bfd7-04cedf2c4004",
+    "node": {
+      "id": "6980ed1439c944a87f4f8fd3",
+      "kind": "function",
+      "name": "setup",
+      "path": "docs/conf.py",
+      "line_start": 100,
+      "line_end": 101,
+      "attrs": {
+        "symbol_kind": "function",
+        "signature": "(app)",
+        "decorators": [],
+        "support": "full"
+      }
+    },
+    "payload": {
+      "selection": {
+        "version_id": "7fb76c97-8d16-483d-b510-bd6a356457d8",
+        "analysis_id": "67f460a4-2a53-49b3-bfd7-04cedf2c4004",
+        "node_id": "6980ed1439c944a87f4f8fd3",
+        "path": "docs/conf.py",
+        "page": "code"
+      },
+      "question": "Explain setup using visible statements and calls. Do not infer unshown behavior.",
+      "level": "developer",
+      "regenerate": true,
+      "conversation_ids": []
+    },
+    "submission_status": 202,
+    "job": {
+      "id": "7f364a49-deb2-4d49-87a7-123dae155e43",
+      "version_id": "7fb76c97-8d16-483d-b510-bd6a356457d8",
+      "analysis_id": "67f460a4-2a53-49b3-bfd7-04cedf2c4004",
+      "status": "completed",
+      "error_code": null,
+      "error_message": null,
+      "result": {
+        "claims": [
+          {
+            "id": "1",
+            "category": "ai_inferred",
+            "text": "The setup function calls app.add_role with the gh alias and github_link.",
+            "evidence_ids": [
+              "f6b919884a6346a16ee7d3d1806c3a211721acac895cbf1be55d2ce809154d8a"
+            ],
+            "support_check": "identifier_anchor_validated_not_semantically_proven"
+          }
+        ],
+        "uncertainty": "These explanations are interpretations of static source.",
+        "evidence": [
+          {
+            "category": "source_confirmed",
+            "id": "f6b919884a6346a16ee7d3d1806c3a211721acac895cbf1be55d2ce809154d8a",
+            "project_id": "2b8fa2b8-b0ce-4ee7-a658-9452bd490d73",
+            "version_id": "7fb76c97-8d16-483d-b510-bd6a356457d8",
+            "analysis_id": "67f460a4-2a53-49b3-bfd7-04cedf2c4004",
+            "producer_version": "pi-2.3",
+            "symbol_id": "6980ed1439c944a87f4f8fd3",
+            "declared_route": null,
+            "file_id": "59255e5a-dd05-4901-98e6-c89a0a85677c",
+            "path": "docs/conf.py",
+            "sha256": "a9732cff1ca5ee0420bc5f656df105c32cea32389033742c8f46dffab3b435cd",
+            "start_line": 100,
+            "end_line": 101,
+            "lines": [
+              "def setup(app):",
+              "    app.add_role(\"gh\", github_link)"
+            ]
+          }
+        ],
+        "model": "qwen3.5:4b",
+        "model_digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+        "prompt_version": 22,
+        "index_version": 1,
+        "generation_ms": 11562,
+        "generation_metrics": {
+          "prompt_bytes": 492,
+          "system_bytes": 2435,
+          "response_bytes": 340,
+          "prompt_tokens": 607,
+          "completion_tokens": 121,
+          "time_to_first_token_ms": 2265
+        },
+        "teaching": {
+          "concept_definition": "A function is a named unit of reusable code that can accept inputs and return a value.",
+          "concept_origin": "reference_glossary",
+          "study_question": null,
+          "next_reading": {
+            "id": "2",
+            "category": "ai_inferred",
+            "text": "Read setup in the cited static source.",
+            "evidence_ids": [
+              "f6b919884a6346a16ee7d3d1806c3a211721acac895cbf1be55d2ce809154d8a"
+            ],
+            "support_check": "structured_reading_target_validated"
+          },
+          "next_action": "read"
+        }
+      },
+      "cached": false
+    },
+    "wall_ms": 12922,
+    "source_bytes_and_scope_validated": true,
+    "plan": {
+      "run_id": "7f364a49-deb2-4d49-87a7-123dae155e43",
+      "version_id": "7fb76c97-8d16-483d-b510-bd6a356457d8",
+      "analysis_id": "67f460a4-2a53-49b3-bfd7-04cedf2c4004",
+      "segments": [
+        {
+          "id": "1",
+          "kind": "claim",
+          "text": "The setup function calls app.add_role with the gh alias and github_link.",
+          "evidence_ids": [
+            "f6b919884a6346a16ee7d3d1806c3a211721acac895cbf1be55d2ce809154d8a"
+          ],
+          "cue": {
+            "id": "f18e47137c8d7c50f7df4851",
+            "type": "open_source",
+            "url": "/projects/2b8fa2b8-b0ce-4ee7-a658-9452bd490d73/code?analysis=67f460a4-2a53-49b3-bfd7-04cedf2c4004&version=7fb76c97-8d16-483d-b510-bd6a356457d8&node=6980ed1439c944a87f4f8fd3&guide_cue=1&file=docs%2Fconf.py&line=100&end=101",
+            "project_id": "2b8fa2b8-b0ce-4ee7-a658-9452bd490d73",
+            "version_id": "7fb76c97-8d16-483d-b510-bd6a356457d8",
+            "analysis_id": "67f460a4-2a53-49b3-bfd7-04cedf2c4004",
+            "path": "docs/conf.py",
+            "node_id": "6980ed1439c944a87f4f8fd3",
+            "start_line": 100,
+            "end_line": 101
+          }
+        },
+        {
+          "id": "next",
+          "kind": "reading_action",
+          "origin": "structured_reading_target",
+          "text": "Read setup in the cited static source.",
+          "evidence_ids": [
+            "f6b919884a6346a16ee7d3d1806c3a211721acac895cbf1be55d2ce809154d8a"
+          ],
+          "cue": {
+            "id": "fed2258888b7d79290023c66",
+            "type": "open_source",
+            "url": "/projects/2b8fa2b8-b0ce-4ee7-a658-9452bd490d73/code?analysis=67f460a4-2a53-49b3-bfd7-04cedf2c4004&version=7fb76c97-8d16-483d-b510-bd6a356457d8&node=6980ed1439c944a87f4f8fd3&guide_cue=next&file=docs%2Fconf.py&line=100&end=101",
+            "project_id": "2b8fa2b8-b0ce-4ee7-a658-9452bd490d73",
+            "version_id": "7fb76c97-8d16-483d-b510-bd6a356457d8",
+            "analysis_id": "67f460a4-2a53-49b3-bfd7-04cedf2c4004",
+            "path": "docs/conf.py",
+            "node_id": "6980ed1439c944a87f4f8fd3",
+            "start_line": 100,
+            "end_line": 101
+          }
+        }
+      ],
+      "result": {
+        "claims": [
+          {
+            "id": "1",
+            "category": "ai_inferred",
+            "text": "The setup function calls app.add_role with the gh alias and github_link.",
+            "evidence_ids": [
+              "f6b919884a6346a16ee7d3d1806c3a211721acac895cbf1be55d2ce809154d8a"
+            ],
+            "support_check": "identifier_anchor_validated_not_semantically_proven"
+          }
+        ],
+        "uncertainty": "These explanations are interpretations of static source.",
+        "evidence": [
+          {
+            "category": "source_confirmed",
+            "id": "f6b919884a6346a16ee7d3d1806c3a211721acac895cbf1be55d2ce809154d8a",
+            "project_id": "2b8fa2b8-b0ce-4ee7-a658-9452bd490d73",
+            "version_id": "7fb76c97-8d16-483d-b510-bd6a356457d8",
+            "analysis_id": "67f460a4-2a53-49b3-bfd7-04cedf2c4004",
+            "producer_version": "pi-2.3",
+            "symbol_id": "6980ed1439c944a87f4f8fd3",
+            "declared_route": null,
+            "file_id": "59255e5a-dd05-4901-98e6-c89a0a85677c",
+            "path": "docs/conf.py",
+            "sha256": "a9732cff1ca5ee0420bc5f656df105c32cea32389033742c8f46dffab3b435cd",
+            "start_line": 100,
+            "end_line": 101,
+            "lines": [
+              "def setup(app):",
+              "    app.add_role(\"gh\", github_link)"
+            ]
+          }
+        ],
+        "model": "qwen3.5:4b",
+        "model_digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+        "prompt_version": 22,
+        "index_version": 1,
+        "generation_ms": 11562,
+        "generation_metrics": {
+          "prompt_bytes": 492,
+          "system_bytes": 2435,
+          "response_bytes": 340,
+          "prompt_tokens": 607,
+          "completion_tokens": 121,
+          "time_to_first_token_ms": 2265
+        },
+        "teaching": {
+          "concept_definition": "A function is a named unit of reusable code that can accept inputs and return a value.",
+          "concept_origin": "reference_glossary",
+          "study_question": null,
+          "next_reading": {
+            "id": "2",
+            "category": "ai_inferred",
+            "text": "Read setup in the cited static source.",
+            "evidence_ids": [
+              "f6b919884a6346a16ee7d3d1806c3a211721acac895cbf1be55d2ce809154d8a"
+            ],
+            "support_check": "structured_reading_target_validated"
+          },
+          "next_action": "read"
+        }
+      },
+      "synchronization": "validated-segment-boundary"
+    },
+    "cues_revalidated": true
+  },
+  {
+    "repository": "https://github.com/expressjs/express",
+    "project": "01fe6444-e0ed-40b4-8428-6b4951b0c260",
+    "version": "17002703-d8e7-45cc-a85e-aa495b16ed9e",
+    "analysis": "65fc45dc-d706-4ace-9182-f98bf411f9d9",
+    "node": {
+      "id": "21e73a0e6cd892fef078df6f",
+      "kind": "function",
+      "name": "restrict",
+      "path": "examples/auth/index.js",
+      "line_start": 75,
+      "line_end": 82,
+      "attrs": {
+        "symbol_kind": "function",
+        "signature": "function restrict(req, res, next) ",
+        "decorators": [],
+        "support": "structured"
+      }
+    },
+    "payload": {
+      "selection": {
+        "version_id": "17002703-d8e7-45cc-a85e-aa495b16ed9e",
+        "analysis_id": "65fc45dc-d706-4ace-9182-f98bf411f9d9",
+        "node_id": "21e73a0e6cd892fef078df6f",
+        "path": "examples/auth/index.js",
+        "page": "code"
+      },
+      "question": "Explain restrict using visible statements and calls. Do not infer unshown behavior.",
+      "level": "developer",
+      "regenerate": true,
+      "conversation_ids": []
+    },
+    "submission_status": 202,
+    "job": {
+      "id": "f1bba3cc-e2fc-4103-b89b-b93d643c185f",
+      "version_id": "17002703-d8e7-45cc-a85e-aa495b16ed9e",
+      "analysis_id": "65fc45dc-d706-4ace-9182-f98bf411f9d9",
+      "status": "completed",
+      "error_code": null,
+      "error_message": null,
+      "result": {
+        "claims": [
+          {
+            "id": "1",
+            "category": "ai_inferred",
+            "text": "The restrict function checks req.session.user; if present, it calls next(). Otherwise, it sets req.session.error and redirects to /login.",
+            "evidence_ids": [
+              "e757a371b5e3c30d9dbe7cc4c6ceb313d26322600e529268f1a3d0fff0f5260c"
+            ],
+            "support_check": "identifier_anchor_validated_not_semantically_proven"
+          }
+        ],
+        "uncertainty": "These explanations are interpretations of static source.",
+        "evidence": [
+          {
+            "category": "source_confirmed",
+            "id": "e757a371b5e3c30d9dbe7cc4c6ceb313d26322600e529268f1a3d0fff0f5260c",
+            "project_id": "01fe6444-e0ed-40b4-8428-6b4951b0c260",
+            "version_id": "17002703-d8e7-45cc-a85e-aa495b16ed9e",
+            "analysis_id": "65fc45dc-d706-4ace-9182-f98bf411f9d9",
+            "producer_version": "pi-2.3",
+            "symbol_id": "21e73a0e6cd892fef078df6f",
+            "declared_route": null,
+            "file_id": "246b939d-0391-4eff-a105-06b149962f4a",
+            "path": "examples/auth/index.js",
+            "sha256": "4acca9f794d50f57c41967b471031f7410cc61a2b979c86ad0f264567f06e69b",
+            "start_line": 75,
+            "end_line": 82,
+            "lines": [
+              "function restrict(req, res, next) {",
+              "  if (req.session.user) {",
+              "    next();",
+              "  } else {",
+              "    req.session.error = 'Access denied!';",
+              "    res.redirect('/login');",
+              "  }",
+              "}"
+            ]
+          }
+        ],
+        "model": "qwen3.5:4b",
+        "model_digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+        "prompt_version": 22,
+        "index_version": 1,
+        "generation_ms": 10594,
+        "generation_metrics": {
+          "prompt_bytes": 678,
+          "system_bytes": 2435,
+          "response_bytes": 383,
+          "prompt_tokens": 665,
+          "completion_tokens": 122,
+          "time_to_first_token_ms": 2203
+        },
+        "teaching": {
+          "concept_definition": "A function is a named unit of reusable code that can accept inputs and return a value.",
+          "concept_origin": "reference_glossary",
+          "study_question": null,
+          "next_reading": {
+            "id": "2",
+            "category": "ai_inferred",
+            "text": "Read restrict in the cited static source.",
+            "evidence_ids": [
+              "e757a371b5e3c30d9dbe7cc4c6ceb313d26322600e529268f1a3d0fff0f5260c"
+            ],
+            "support_check": "structured_reading_target_validated"
+          },
+          "next_action": "read"
+        }
+      },
+      "cached": false
+    },
+    "wall_ms": 12344,
+    "source_bytes_and_scope_validated": true,
+    "plan": {
+      "run_id": "f1bba3cc-e2fc-4103-b89b-b93d643c185f",
+      "version_id": "17002703-d8e7-45cc-a85e-aa495b16ed9e",
+      "analysis_id": "65fc45dc-d706-4ace-9182-f98bf411f9d9",
+      "segments": [
+        {
+          "id": "1",
+          "kind": "claim",
+          "text": "The restrict function checks req.session.user; if present, it calls next(). Otherwise, it sets req.session.error and redirects to /login.",
+          "evidence_ids": [
+            "e757a371b5e3c30d9dbe7cc4c6ceb313d26322600e529268f1a3d0fff0f5260c"
+          ],
+          "cue": {
+            "id": "ed41a72cd7a36cfab846568d",
+            "type": "open_source",
+            "url": "/projects/01fe6444-e0ed-40b4-8428-6b4951b0c260/code?analysis=65fc45dc-d706-4ace-9182-f98bf411f9d9&version=17002703-d8e7-45cc-a85e-aa495b16ed9e&node=21e73a0e6cd892fef078df6f&guide_cue=1&file=examples%2Fauth%2Findex.js&line=75&end=82",
+            "project_id": "01fe6444-e0ed-40b4-8428-6b4951b0c260",
+            "version_id": "17002703-d8e7-45cc-a85e-aa495b16ed9e",
+            "analysis_id": "65fc45dc-d706-4ace-9182-f98bf411f9d9",
+            "path": "examples/auth/index.js",
+            "node_id": "21e73a0e6cd892fef078df6f",
+            "start_line": 75,
+            "end_line": 82
+          }
+        },
+        {
+          "id": "next",
+          "kind": "reading_action",
+          "origin": "structured_reading_target",
+          "text": "Read restrict in the cited static source.",
+          "evidence_ids": [
+            "e757a371b5e3c30d9dbe7cc4c6ceb313d26322600e529268f1a3d0fff0f5260c"
+          ],
+          "cue": {
+            "id": "8d6a5bc68f1bce99f2f9b3d6",
+            "type": "open_source",
+            "url": "/projects/01fe6444-e0ed-40b4-8428-6b4951b0c260/code?analysis=65fc45dc-d706-4ace-9182-f98bf411f9d9&version=17002703-d8e7-45cc-a85e-aa495b16ed9e&node=21e73a0e6cd892fef078df6f&guide_cue=next&file=examples%2Fauth%2Findex.js&line=75&end=82",
+            "project_id": "01fe6444-e0ed-40b4-8428-6b4951b0c260",
+            "version_id": "17002703-d8e7-45cc-a85e-aa495b16ed9e",
+            "analysis_id": "65fc45dc-d706-4ace-9182-f98bf411f9d9",
+            "path": "examples/auth/index.js",
+            "node_id": "21e73a0e6cd892fef078df6f",
+            "start_line": 75,
+            "end_line": 82
+          }
+        }
+      ],
+      "result": {
+        "claims": [
+          {
+            "id": "1",
+            "category": "ai_inferred",
+            "text": "The restrict function checks req.session.user; if present, it calls next(). Otherwise, it sets req.session.error and redirects to /login.",
+            "evidence_ids": [
+              "e757a371b5e3c30d9dbe7cc4c6ceb313d26322600e529268f1a3d0fff0f5260c"
+            ],
+            "support_check": "identifier_anchor_validated_not_semantically_proven"
+          }
+        ],
+        "uncertainty": "These explanations are interpretations of static source.",
+        "evidence": [
+          {
+            "category": "source_confirmed",
+            "id": "e757a371b5e3c30d9dbe7cc4c6ceb313d26322600e529268f1a3d0fff0f5260c",
+            "project_id": "01fe6444-e0ed-40b4-8428-6b4951b0c260",
+            "version_id": "17002703-d8e7-45cc-a85e-aa495b16ed9e",
+            "analysis_id": "65fc45dc-d706-4ace-9182-f98bf411f9d9",
+            "producer_version": "pi-2.3",
+            "symbol_id": "21e73a0e6cd892fef078df6f",
+            "declared_route": null,
+            "file_id": "246b939d-0391-4eff-a105-06b149962f4a",
+            "path": "examples/auth/index.js",
+            "sha256": "4acca9f794d50f57c41967b471031f7410cc61a2b979c86ad0f264567f06e69b",
+            "start_line": 75,
+            "end_line": 82,
+            "lines": [
+              "function restrict(req, res, next) {",
+              "  if (req.session.user) {",
+              "    next();",
+              "  } else {",
+              "    req.session.error = 'Access denied!';",
+              "    res.redirect('/login');",
+              "  }",
+              "}"
+            ]
+          }
+        ],
+        "model": "qwen3.5:4b",
+        "model_digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+        "prompt_version": 22,
+        "index_version": 1,
+        "generation_ms": 10594,
+        "generation_metrics": {
+          "prompt_bytes": 678,
+          "system_bytes": 2435,
+          "response_bytes": 383,
+          "prompt_tokens": 665,
+          "completion_tokens": 122,
+          "time_to_first_token_ms": 2203
+        },
+        "teaching": {
+          "concept_definition": "A function is a named unit of reusable code that can accept inputs and return a value.",
+          "concept_origin": "reference_glossary",
+          "study_question": null,
+          "next_reading": {
+            "id": "2",
+            "category": "ai_inferred",
+            "text": "Read restrict in the cited static source.",
+            "evidence_ids": [
+              "e757a371b5e3c30d9dbe7cc4c6ceb313d26322600e529268f1a3d0fff0f5260c"
+            ],
+            "support_check": "structured_reading_target_validated"
+          },
+          "next_action": "read"
+        }
+      },
+      "synchronization": "validated-segment-boundary"
+    },
+    "cues_revalidated": true
+  },
+  {
+    "repository": "https://github.com/vercel/next-learn",
+    "project": "a541ca71-8de3-4063-9f74-98cca72069a0",
+    "version": "9d38dd03-1ea1-434f-9dcc-7f2916c20abf",
+    "analysis": "5a6b66d4-99da-4668-9222-ffd2bf13141b",
+    "node": {
+      "id": "db460a7620aa4cb86e175fa5",
+      "kind": "function",
+      "name": "Date",
+      "path": "basics/api-routes-starter/components/date.js",
+      "line_start": 3,
+      "line_end": 6,
+      "attrs": {
+        "symbol_kind": "function",
+        "signature": "function Date({ dateString }) ",
+        "decorators": [],
+        "support": "structured"
+      }
+    },
+    "payload": {
+      "selection": {
+        "version_id": "9d38dd03-1ea1-434f-9dcc-7f2916c20abf",
+        "analysis_id": "5a6b66d4-99da-4668-9222-ffd2bf13141b",
+        "node_id": "db460a7620aa4cb86e175fa5",
+        "path": "basics/api-routes-starter/components/date.js",
+        "page": "code"
+      },
+      "question": "Explain Date using visible statements and calls. Do not infer unshown behavior.",
+      "level": "developer",
+      "regenerate": true,
+      "conversation_ids": []
+    },
+    "submission_status": 202,
+    "job": {
+      "id": "e2be0f01-3496-49cd-ae15-a4eb1d455cfc",
+      "version_id": "9d38dd03-1ea1-434f-9dcc-7f2916c20abf",
+      "analysis_id": "5a6b66d4-99da-4668-9222-ffd2bf13141b",
+      "status": "completed",
+      "error_code": null,
+      "error_message": null,
+      "result": {
+        "claims": [
+          {
+            "id": "1",
+            "category": "ai_inferred",
+            "text": "The Date component is declared with export default and accepts a dateString parameter.",
+            "evidence_ids": [
+              "a8a204ff17e373d28a2a7e864ac6d4f3c9b32ca26b17eca803bec65ff479ad20"
+            ],
+            "support_check": "identifier_anchor_validated_not_semantically_proven"
+          },
+          {
+            "id": "2",
+            "category": "ai_inferred",
+            "text": "It calls parseISO to process the dateString before rendering a time element.",
+            "evidence_ids": [
+              "a8a204ff17e373d28a2a7e864ac6d4f3c9b32ca26b17eca803bec65ff479ad20"
+            ],
+            "support_check": "identifier_anchor_validated_not_semantically_proven"
+          }
+        ],
+        "uncertainty": "These explanations are interpretations of static source.",
+        "evidence": [
+          {
+            "category": "source_confirmed",
+            "id": "a8a204ff17e373d28a2a7e864ac6d4f3c9b32ca26b17eca803bec65ff479ad20",
+            "project_id": "a541ca71-8de3-4063-9f74-98cca72069a0",
+            "version_id": "9d38dd03-1ea1-434f-9dcc-7f2916c20abf",
+            "analysis_id": "5a6b66d4-99da-4668-9222-ffd2bf13141b",
+            "producer_version": "pi-2.3",
+            "symbol_id": "db460a7620aa4cb86e175fa5",
+            "declared_route": null,
+            "file_id": "2d7b2684-c536-460d-a3e9-220100bb5fbd",
+            "path": "basics/api-routes-starter/components/date.js",
+            "sha256": "ec4bc0d308148ee9d72d30769a2db9ef99c2035de22161631f6963e09afe4d14",
+            "start_line": 3,
+            "end_line": 6,
+            "lines": [
+              "export default function Date({ dateString }) {",
+              "  const date = parseISO(dateString);",
+              "  return <time dateTime={dateString}>{format(date, 'LLLL d, yyyy')}</time>;",
+              "}"
+            ]
+          }
+        ],
+        "model": "qwen3.5:4b",
+        "model_digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+        "prompt_version": 22,
+        "index_version": 1,
+        "generation_ms": 12938,
+        "generation_metrics": {
+          "prompt_bytes": 696,
+          "system_bytes": 2435,
+          "response_bytes": 488,
+          "prompt_tokens": 659,
+          "completion_tokens": 152,
+          "time_to_first_token_ms": 2297
+        },
+        "teaching": {
+          "concept_definition": "A function is a named unit of reusable code that can accept inputs and return a value.",
+          "concept_origin": "reference_glossary",
+          "study_question": null,
+          "next_reading": {
+            "id": "3",
+            "category": "ai_inferred",
+            "text": "Read export in the cited static source.",
+            "evidence_ids": [
+              "a8a204ff17e373d28a2a7e864ac6d4f3c9b32ca26b17eca803bec65ff479ad20"
+            ],
+            "support_check": "structured_reading_target_validated"
+          },
+          "next_action": "read"
+        }
+      },
+      "cached": false
+    },
+    "wall_ms": 14454,
+    "source_bytes_and_scope_validated": true,
+    "plan": {
+      "run_id": "e2be0f01-3496-49cd-ae15-a4eb1d455cfc",
+      "version_id": "9d38dd03-1ea1-434f-9dcc-7f2916c20abf",
+      "analysis_id": "5a6b66d4-99da-4668-9222-ffd2bf13141b",
+      "segments": [
+        {
+          "id": "1",
+          "kind": "claim",
+          "text": "The Date component is declared with export default and accepts a dateString parameter.",
+          "evidence_ids": [
+            "a8a204ff17e373d28a2a7e864ac6d4f3c9b32ca26b17eca803bec65ff479ad20"
+          ],
+          "cue": {
+            "id": "ba4be5091e4c4cbbba325332",
+            "type": "open_source",
+            "url": "/projects/a541ca71-8de3-4063-9f74-98cca72069a0/code?analysis=5a6b66d4-99da-4668-9222-ffd2bf13141b&version=9d38dd03-1ea1-434f-9dcc-7f2916c20abf&node=db460a7620aa4cb86e175fa5&guide_cue=1&file=basics%2Fapi-routes-starter%2Fcomponents%2Fdate.js&line=3&end=6",
+            "project_id": "a541ca71-8de3-4063-9f74-98cca72069a0",
+            "version_id": "9d38dd03-1ea1-434f-9dcc-7f2916c20abf",
+            "analysis_id": "5a6b66d4-99da-4668-9222-ffd2bf13141b",
+            "path": "basics/api-routes-starter/components/date.js",
+            "node_id": "db460a7620aa4cb86e175fa5",
+            "start_line": 3,
+            "end_line": 6
+          }
+        },
+        {
+          "id": "2",
+          "kind": "claim",
+          "text": "It calls parseISO to process the dateString before rendering a time element.",
+          "evidence_ids": [
+            "a8a204ff17e373d28a2a7e864ac6d4f3c9b32ca26b17eca803bec65ff479ad20"
+          ],
+          "cue": {
+            "id": "7c15c974d4d66011124348b6",
+            "type": "open_source",
+            "url": "/projects/a541ca71-8de3-4063-9f74-98cca72069a0/code?analysis=5a6b66d4-99da-4668-9222-ffd2bf13141b&version=9d38dd03-1ea1-434f-9dcc-7f2916c20abf&node=db460a7620aa4cb86e175fa5&guide_cue=2&file=basics%2Fapi-routes-starter%2Fcomponents%2Fdate.js&line=3&end=6",
+            "project_id": "a541ca71-8de3-4063-9f74-98cca72069a0",
+            "version_id": "9d38dd03-1ea1-434f-9dcc-7f2916c20abf",
+            "analysis_id": "5a6b66d4-99da-4668-9222-ffd2bf13141b",
+            "path": "basics/api-routes-starter/components/date.js",
+            "node_id": "db460a7620aa4cb86e175fa5",
+            "start_line": 3,
+            "end_line": 6
+          }
+        },
+        {
+          "id": "next",
+          "kind": "reading_action",
+          "origin": "structured_reading_target",
+          "text": "Read export in the cited static source.",
+          "evidence_ids": [
+            "a8a204ff17e373d28a2a7e864ac6d4f3c9b32ca26b17eca803bec65ff479ad20"
+          ],
+          "cue": {
+            "id": "4d70cc7ca76f70273811abf7",
+            "type": "open_source",
+            "url": "/projects/a541ca71-8de3-4063-9f74-98cca72069a0/code?analysis=5a6b66d4-99da-4668-9222-ffd2bf13141b&version=9d38dd03-1ea1-434f-9dcc-7f2916c20abf&node=db460a7620aa4cb86e175fa5&guide_cue=next&file=basics%2Fapi-routes-starter%2Fcomponents%2Fdate.js&line=3&end=6",
+            "project_id": "a541ca71-8de3-4063-9f74-98cca72069a0",
+            "version_id": "9d38dd03-1ea1-434f-9dcc-7f2916c20abf",
+            "analysis_id": "5a6b66d4-99da-4668-9222-ffd2bf13141b",
+            "path": "basics/api-routes-starter/components/date.js",
+            "node_id": "db460a7620aa4cb86e175fa5",
+            "start_line": 3,
+            "end_line": 6
+          }
+        }
+      ],
+      "result": {
+        "claims": [
+          {
+            "id": "1",
+            "category": "ai_inferred",
+            "text": "The Date component is declared with export default and accepts a dateString parameter.",
+            "evidence_ids": [
+              "a8a204ff17e373d28a2a7e864ac6d4f3c9b32ca26b17eca803bec65ff479ad20"
+            ],
+            "support_check": "identifier_anchor_validated_not_semantically_proven"
+          },
+          {
+            "id": "2",
+            "category": "ai_inferred",
+            "text": "It calls parseISO to process the dateString before rendering a time element.",
+            "evidence_ids": [
+              "a8a204ff17e373d28a2a7e864ac6d4f3c9b32ca26b17eca803bec65ff479ad20"
+            ],
+            "support_check": "identifier_anchor_validated_not_semantically_proven"
+          }
+        ],
+        "uncertainty": "These explanations are interpretations of static source.",
+        "evidence": [
+          {
+            "category": "source_confirmed",
+            "id": "a8a204ff17e373d28a2a7e864ac6d4f3c9b32ca26b17eca803bec65ff479ad20",
+            "project_id": "a541ca71-8de3-4063-9f74-98cca72069a0",
+            "version_id": "9d38dd03-1ea1-434f-9dcc-7f2916c20abf",
+            "analysis_id": "5a6b66d4-99da-4668-9222-ffd2bf13141b",
+            "producer_version": "pi-2.3",
+            "symbol_id": "db460a7620aa4cb86e175fa5",
+            "declared_route": null,
+            "file_id": "2d7b2684-c536-460d-a3e9-220100bb5fbd",
+            "path": "basics/api-routes-starter/components/date.js",
+            "sha256": "ec4bc0d308148ee9d72d30769a2db9ef99c2035de22161631f6963e09afe4d14",
+            "start_line": 3,
+            "end_line": 6,
+            "lines": [
+              "export default function Date({ dateString }) {",
+              "  const date = parseISO(dateString);",
+              "  return <time dateTime={dateString}>{format(date, 'LLLL d, yyyy')}</time>;",
+              "}"
+            ]
+          }
+        ],
+        "model": "qwen3.5:4b",
+        "model_digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+        "prompt_version": 22,
+        "index_version": 1,
+        "generation_ms": 12938,
+        "generation_metrics": {
+          "prompt_bytes": 696,
+          "system_bytes": 2435,
+          "response_bytes": 488,
+          "prompt_tokens": 659,
+          "completion_tokens": 152,
+          "time_to_first_token_ms": 2297
+        },
+        "teaching": {
+          "concept_definition": "A function is a named unit of reusable code that can accept inputs and return a value.",
+          "concept_origin": "reference_glossary",
+          "study_question": null,
+          "next_reading": {
+            "id": "3",
+            "category": "ai_inferred",
+            "text": "Read export in the cited static source.",
+            "evidence_ids": [
+              "a8a204ff17e373d28a2a7e864ac6d4f3c9b32ca26b17eca803bec65ff479ad20"
+            ],
+            "support_check": "structured_reading_target_validated"
+          },
+          "next_action": "read"
+        }
+      },
+      "synchronization": "validated-segment-boundary"
+    },
+    "cues_revalidated": true
+  },
+  {
+    "repository": "https://github.com/fastapi/full-stack-fastapi-template",
+    "project": "b607dc9e-178a-4b97-bff7-1f191c6bf438",
+    "version": "864ec2c6-1c7c-40ab-9198-f7704eb94ffe",
+    "analysis": "9b7850b5-6f56-4df9-a33a-526cf2d5b820",
+    "node": {
+      "id": "2eb8f78d2b527aa5ef25cfc6",
+      "kind": "function",
+      "name": "run_migrations_offline",
+      "path": "backend/app/alembic/env.py",
+      "line_start": 36,
+      "line_end": 54,
+      "attrs": {
+        "symbol_kind": "function",
+        "signature": "()",
+        "decorators": [],
+        "support": "full"
+      }
+    },
+    "payload": {
+      "selection": {
+        "version_id": "864ec2c6-1c7c-40ab-9198-f7704eb94ffe",
+        "analysis_id": "9b7850b5-6f56-4df9-a33a-526cf2d5b820",
+        "node_id": "2eb8f78d2b527aa5ef25cfc6",
+        "path": "backend/app/alembic/env.py",
+        "page": "code"
+      },
+      "question": "Explain run_migrations_offline using visible statements and calls. Do not infer unshown behavior.",
+      "level": "developer",
+      "regenerate": true,
+      "conversation_ids": []
+    },
+    "submission_status": 202,
+    "job": {
+      "id": "d0a0859e-a282-450b-b9dd-67f4b9db3300",
+      "version_id": "864ec2c6-1c7c-40ab-9198-f7704eb94ffe",
+      "analysis_id": "9b7850b5-6f56-4df9-a33a-526cf2d5b820",
+      "status": "completed",
+      "error_code": null,
+      "error_message": null,
+      "result": {
+        "claims": [
+          {
+            "id": "1",
+            "category": "ai_inferred",
+            "text": "The function run_migrations_offline configures context with a URL from get_url, then runs migrations in a transaction.",
+            "evidence_ids": [
+              "79d7d0b736953574632e3cea98889cac3c28f74d34bb7b3d728284ad68e4a02c"
+            ],
+            "support_check": "identifier_anchor_validated_not_semantically_proven"
+          },
+          {
+            "id": "2",
+            "category": "ai_inferred",
+            "text": "get_url returns the string value of settings.SQLALCHEMY_DATABASE_URI.",
+            "evidence_ids": [
+              "d10b75c20659990c771c81993c55b1519ca482398211c15dd0ea75a6eb464421"
+            ],
+            "support_check": "identifier_anchor_validated_not_semantically_proven"
+          }
+        ],
+        "uncertainty": "These explanations are interpretations of static source.",
+        "evidence": [
+          {
+            "category": "source_confirmed",
+            "id": "79d7d0b736953574632e3cea98889cac3c28f74d34bb7b3d728284ad68e4a02c",
+            "project_id": "b607dc9e-178a-4b97-bff7-1f191c6bf438",
+            "version_id": "864ec2c6-1c7c-40ab-9198-f7704eb94ffe",
+            "analysis_id": "9b7850b5-6f56-4df9-a33a-526cf2d5b820",
+            "producer_version": "pi-2.3",
+            "symbol_id": "2eb8f78d2b527aa5ef25cfc6",
+            "declared_route": null,
+            "file_id": "ebb179b8-82ca-43ad-8faa-04861ce55b39",
+            "path": "backend/app/alembic/env.py",
+            "sha256": "02cdd530d8bc068a11f98fd04c7744e24f87393a095abf9df1557483461e728f",
+            "start_line": 36,
+            "end_line": 51,
+            "lines": [
+              "def run_migrations_offline():",
+              "    \"\"\"Run migrations in 'offline' mode.",
+              "",
+              "    This configures the context with just a URL",
+              "    and not an Engine, though an Engine is acceptable",
+              "    here as well.  By skipping the Engine creation",
+              "    we don't even need a DBAPI to be available.",
+              "",
+              "    Calls to context.execute() here emit the given string to the",
+              "    script output.",
+              "",
+              "    \"\"\"",
+              "    url = get_url()",
+              "    context.configure(",
+              "        url=url, target_metadata=target_metadata, literal_binds=True, compare_type=True",
+              "    )"
+            ]
+          },
+          {
+            "category": "source_confirmed",
+            "id": "0d3b93aa5248e87907e9ba52999f95c34ca7cfbedd3045662e23b53c0a02dc70",
+            "project_id": "b607dc9e-178a-4b97-bff7-1f191c6bf438",
+            "version_id": "864ec2c6-1c7c-40ab-9198-f7704eb94ffe",
+            "analysis_id": "9b7850b5-6f56-4df9-a33a-526cf2d5b820",
+            "producer_version": "pi-2.3",
+            "symbol_id": "2eb8f78d2b527aa5ef25cfc6",
+            "declared_route": null,
+            "file_id": "ebb179b8-82ca-43ad-8faa-04861ce55b39",
+            "path": "backend/app/alembic/env.py",
+            "sha256": "02cdd530d8bc068a11f98fd04c7744e24f87393a095abf9df1557483461e728f",
+            "start_line": 52,
+            "end_line": 54,
+            "lines": [
+              "",
+              "    with context.begin_transaction():",
+              "        context.run_migrations()"
+            ]
+          },
+          {
+            "category": "source_confirmed",
+            "id": "d10b75c20659990c771c81993c55b1519ca482398211c15dd0ea75a6eb464421",
+            "project_id": "b607dc9e-178a-4b97-bff7-1f191c6bf438",
+            "version_id": "864ec2c6-1c7c-40ab-9198-f7704eb94ffe",
+            "analysis_id": "9b7850b5-6f56-4df9-a33a-526cf2d5b820",
+            "producer_version": "pi-2.3",
+            "symbol_id": "3ccddaab59ec72293d89ed54",
+            "declared_route": null,
+            "file_id": "ebb179b8-82ca-43ad-8faa-04861ce55b39",
+            "path": "backend/app/alembic/env.py",
+            "sha256": "02cdd530d8bc068a11f98fd04c7744e24f87393a095abf9df1557483461e728f",
+            "start_line": 32,
+            "end_line": 33,
+            "lines": [
+              "def get_url():",
+              "    return str(settings.SQLALCHEMY_DATABASE_URI)"
+            ]
+          }
+        ],
+        "model": "qwen3.5:4b",
+        "model_digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+        "prompt_version": 22,
+        "index_version": 1,
+        "generation_ms": 15610,
+        "generation_metrics": {
+          "prompt_bytes": 1958,
+          "system_bytes": 2435,
+          "response_bytes": 496,
+          "prompt_tokens": 1018,
+          "completion_tokens": 151,
+          "time_to_first_token_ms": 4032
+        },
+        "teaching": {
+          "concept_definition": "A function is a named unit of reusable code that can accept inputs and return a value.",
+          "concept_origin": "reference_glossary",
+          "study_question": null,
+          "next_reading": {
+            "id": "3",
+            "category": "ai_inferred",
+            "text": "Read run_migrations_offline in the cited static source.",
+            "evidence_ids": [
+              "79d7d0b736953574632e3cea98889cac3c28f74d34bb7b3d728284ad68e4a02c"
+            ],
+            "support_check": "structured_reading_target_validated"
+          },
+          "next_action": "read"
+        }
+      },
+      "cached": false
+    },
+    "wall_ms": 16969,
+    "source_bytes_and_scope_validated": true,
+    "plan": {
+      "run_id": "d0a0859e-a282-450b-b9dd-67f4b9db3300",
+      "version_id": "864ec2c6-1c7c-40ab-9198-f7704eb94ffe",
+      "analysis_id": "9b7850b5-6f56-4df9-a33a-526cf2d5b820",
+      "segments": [
+        {
+          "id": "1",
+          "kind": "claim",
+          "text": "The function run_migrations_offline configures context with a URL from get_url, then runs migrations in a transaction.",
+          "evidence_ids": [
+            "79d7d0b736953574632e3cea98889cac3c28f74d34bb7b3d728284ad68e4a02c"
+          ],
+          "cue": {
+            "id": "3a41a9c577a7ca0aecd8b9da",
+            "type": "open_source",
+            "url": "/projects/b607dc9e-178a-4b97-bff7-1f191c6bf438/code?analysis=9b7850b5-6f56-4df9-a33a-526cf2d5b820&version=864ec2c6-1c7c-40ab-9198-f7704eb94ffe&node=2eb8f78d2b527aa5ef25cfc6&guide_cue=1&file=backend%2Fapp%2Falembic%2Fenv.py&line=36&end=51",
+            "project_id": "b607dc9e-178a-4b97-bff7-1f191c6bf438",
+            "version_id": "864ec2c6-1c7c-40ab-9198-f7704eb94ffe",
+            "analysis_id": "9b7850b5-6f56-4df9-a33a-526cf2d5b820",
+            "path": "backend/app/alembic/env.py",
+            "node_id": "2eb8f78d2b527aa5ef25cfc6",
+            "start_line": 36,
+            "end_line": 51
+          }
+        },
+        {
+          "id": "2",
+          "kind": "claim",
+          "text": "get_url returns the string value of settings.SQLALCHEMY_DATABASE_URI.",
+          "evidence_ids": [
+            "d10b75c20659990c771c81993c55b1519ca482398211c15dd0ea75a6eb464421"
+          ],
+          "cue": {
+            "id": "c8836328a08d8f246c117894",
+            "type": "open_source",
+            "url": "/projects/b607dc9e-178a-4b97-bff7-1f191c6bf438/code?analysis=9b7850b5-6f56-4df9-a33a-526cf2d5b820&version=864ec2c6-1c7c-40ab-9198-f7704eb94ffe&node=3ccddaab59ec72293d89ed54&guide_cue=2&file=backend%2Fapp%2Falembic%2Fenv.py&line=32&end=33",
+            "project_id": "b607dc9e-178a-4b97-bff7-1f191c6bf438",
+            "version_id": "864ec2c6-1c7c-40ab-9198-f7704eb94ffe",
+            "analysis_id": "9b7850b5-6f56-4df9-a33a-526cf2d5b820",
+            "path": "backend/app/alembic/env.py",
+            "node_id": "3ccddaab59ec72293d89ed54",
+            "start_line": 32,
+            "end_line": 33
+          }
+        },
+        {
+          "id": "next",
+          "kind": "reading_action",
+          "origin": "structured_reading_target",
+          "text": "Read run_migrations_offline in the cited static source.",
+          "evidence_ids": [
+            "79d7d0b736953574632e3cea98889cac3c28f74d34bb7b3d728284ad68e4a02c"
+          ],
+          "cue": {
+            "id": "ebf5ecf92c0c1c7eb4755fe9",
+            "type": "open_source",
+            "url": "/projects/b607dc9e-178a-4b97-bff7-1f191c6bf438/code?analysis=9b7850b5-6f56-4df9-a33a-526cf2d5b820&version=864ec2c6-1c7c-40ab-9198-f7704eb94ffe&node=2eb8f78d2b527aa5ef25cfc6&guide_cue=next&file=backend%2Fapp%2Falembic%2Fenv.py&line=36&end=51",
+            "project_id": "b607dc9e-178a-4b97-bff7-1f191c6bf438",
+            "version_id": "864ec2c6-1c7c-40ab-9198-f7704eb94ffe",
+            "analysis_id": "9b7850b5-6f56-4df9-a33a-526cf2d5b820",
+            "path": "backend/app/alembic/env.py",
+            "node_id": "2eb8f78d2b527aa5ef25cfc6",
+            "start_line": 36,
+            "end_line": 51
+          }
+        }
+      ],
+      "result": {
+        "claims": [
+          {
+            "id": "1",
+            "category": "ai_inferred",
+            "text": "The function run_migrations_offline configures context with a URL from get_url, then runs migrations in a transaction.",
+            "evidence_ids": [
+              "79d7d0b736953574632e3cea98889cac3c28f74d34bb7b3d728284ad68e4a02c"
+            ],
+            "support_check": "identifier_anchor_validated_not_semantically_proven"
+          },
+          {
+            "id": "2",
+            "category": "ai_inferred",
+            "text": "get_url returns the string value of settings.SQLALCHEMY_DATABASE_URI.",
+            "evidence_ids": [
+              "d10b75c20659990c771c81993c55b1519ca482398211c15dd0ea75a6eb464421"
+            ],
+            "support_check": "identifier_anchor_validated_not_semantically_proven"
+          }
+        ],
+        "uncertainty": "These explanations are interpretations of static source.",
+        "evidence": [
+          {
+            "category": "source_confirmed",
+            "id": "79d7d0b736953574632e3cea98889cac3c28f74d34bb7b3d728284ad68e4a02c",
+            "project_id": "b607dc9e-178a-4b97-bff7-1f191c6bf438",
+            "version_id": "864ec2c6-1c7c-40ab-9198-f7704eb94ffe",
+            "analysis_id": "9b7850b5-6f56-4df9-a33a-526cf2d5b820",
+            "producer_version": "pi-2.3",
+            "symbol_id": "2eb8f78d2b527aa5ef25cfc6",
+            "declared_route": null,
+            "file_id": "ebb179b8-82ca-43ad-8faa-04861ce55b39",
+            "path": "backend/app/alembic/env.py",
+            "sha256": "02cdd530d8bc068a11f98fd04c7744e24f87393a095abf9df1557483461e728f",
+            "start_line": 36,
+            "end_line": 51,
+            "lines": [
+              "def run_migrations_offline():",
+              "    \"\"\"Run migrations in 'offline' mode.",
+              "",
+              "    This configures the context with just a URL",
+              "    and not an Engine, though an Engine is acceptable",
+              "    here as well.  By skipping the Engine creation",
+              "    we don't even need a DBAPI to be available.",
+              "",
+              "    Calls to context.execute() here emit the given string to the",
+              "    script output.",
+              "",
+              "    \"\"\"",
+              "    url = get_url()",
+              "    context.configure(",
+              "        url=url, target_metadata=target_metadata, literal_binds=True, compare_type=True",
+              "    )"
+            ]
+          },
+          {
+            "category": "source_confirmed",
+            "id": "0d3b93aa5248e87907e9ba52999f95c34ca7cfbedd3045662e23b53c0a02dc70",
+            "project_id": "b607dc9e-178a-4b97-bff7-1f191c6bf438",
+            "version_id": "864ec2c6-1c7c-40ab-9198-f7704eb94ffe",
+            "analysis_id": "9b7850b5-6f56-4df9-a33a-526cf2d5b820",
+            "producer_version": "pi-2.3",
+            "symbol_id": "2eb8f78d2b527aa5ef25cfc6",
+            "declared_route": null,
+            "file_id": "ebb179b8-82ca-43ad-8faa-04861ce55b39",
+            "path": "backend/app/alembic/env.py",
+            "sha256": "02cdd530d8bc068a11f98fd04c7744e24f87393a095abf9df1557483461e728f",
+            "start_line": 52,
+            "end_line": 54,
+            "lines": [
+              "",
+              "    with context.begin_transaction():",
+              "        context.run_migrations()"
+            ]
+          },
+          {
+            "category": "source_confirmed",
+            "id": "d10b75c20659990c771c81993c55b1519ca482398211c15dd0ea75a6eb464421",
+            "project_id": "b607dc9e-178a-4b97-bff7-1f191c6bf438",
+            "version_id": "864ec2c6-1c7c-40ab-9198-f7704eb94ffe",
+            "analysis_id": "9b7850b5-6f56-4df9-a33a-526cf2d5b820",
+            "producer_version": "pi-2.3",
+            "symbol_id": "3ccddaab59ec72293d89ed54",
+            "declared_route": null,
+            "file_id": "ebb179b8-82ca-43ad-8faa-04861ce55b39",
+            "path": "backend/app/alembic/env.py",
+            "sha256": "02cdd530d8bc068a11f98fd04c7744e24f87393a095abf9df1557483461e728f",
+            "start_line": 32,
+            "end_line": 33,
+            "lines": [
+              "def get_url():",
+              "    return str(settings.SQLALCHEMY_DATABASE_URI)"
+            ]
+          }
+        ],
+        "model": "qwen3.5:4b",
+        "model_digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+        "prompt_version": 22,
+        "index_version": 1,
+        "generation_ms": 15610,
+        "generation_metrics": {
+          "prompt_bytes": 1958,
+          "system_bytes": 2435,
+          "response_bytes": 496,
+          "prompt_tokens": 1018,
+          "completion_tokens": 151,
+          "time_to_first_token_ms": 4032
+        },
+        "teaching": {
+          "concept_definition": "A function is a named unit of reusable code that can accept inputs and return a value.",
+          "concept_origin": "reference_glossary",
+          "study_question": null,
+          "next_reading": {
+            "id": "3",
+            "category": "ai_inferred",
+            "text": "Read run_migrations_offline in the cited static source.",
+            "evidence_ids": [
+              "79d7d0b736953574632e3cea98889cac3c28f74d34bb7b3d728284ad68e4a02c"
+            ],
+            "support_check": "structured_reading_target_validated"
+          },
+          "next_action": "read"
+        }
+      },
+      "synchronization": "validated-segment-boundary"
+    },
+    "cues_revalidated": true
+  },
+  {
+    "repository": "https://github.com/pallets/flask",
+    "project": "2b8fa2b8-b0ce-4ee7-a658-9452bd490d73",
+    "version": "7fb76c97-8d16-483d-b510-bd6a356457d8",
+    "analysis": "67f460a4-2a53-49b3-bfd7-04cedf2c4004",
+    "node": {
+      "id": "6980ed1439c944a87f4f8fd3",
+      "kind": "function",
+      "name": "setup",
+      "path": "docs/conf.py",
+      "line_start": 100,
+      "line_end": 101,
+      "attrs": {
+        "symbol_kind": "function",
+        "signature": "(app)",
+        "decorators": [],
+        "support": "full"
+      }
+    },
+    "payload": {
+      "selection": {
+        "version_id": "7fb76c97-8d16-483d-b510-bd6a356457d8",
+        "analysis_id": "67f460a4-2a53-49b3-bfd7-04cedf2c4004",
+        "node_id": "6980ed1439c944a87f4f8fd3",
+        "path": "docs/conf.py",
+        "page": "code"
+      },
+      "question": "Explain how setup uses app.add_role and github_link. State only the visible registration behavior.",
+      "level": "advanced",
+      "regenerate": true,
+      "conversation_ids": []
+    },
+    "submission_status": 202,
+    "job": {
+      "id": "83810980-3295-49c7-91b6-9b19fc9dbbcc",
+      "version_id": "7fb76c97-8d16-483d-b510-bd6a356457d8",
+      "analysis_id": "67f460a4-2a53-49b3-bfd7-04cedf2c4004",
+      "status": "completed",
+      "error_code": null,
+      "error_message": null,
+      "result": {
+        "claims": [
+          {
+            "id": "1",
+            "category": "ai_inferred",
+            "text": "The setup function registers the gh role by calling app.add_role with github_link as its argument.",
+            "evidence_ids": [
+              "f6b919884a6346a16ee7d3d1806c3a211721acac895cbf1be55d2ce809154d8a"
+            ],
+            "support_check": "identifier_anchor_validated_not_semantically_proven"
+          }
+        ],
+        "uncertainty": "These explanations are interpretations of static source.",
+        "evidence": [
+          {
+            "category": "source_confirmed",
+            "id": "f6b919884a6346a16ee7d3d1806c3a211721acac895cbf1be55d2ce809154d8a",
+            "project_id": "2b8fa2b8-b0ce-4ee7-a658-9452bd490d73",
+            "version_id": "7fb76c97-8d16-483d-b510-bd6a356457d8",
+            "analysis_id": "67f460a4-2a53-49b3-bfd7-04cedf2c4004",
+            "producer_version": "pi-2.3",
+            "symbol_id": "6980ed1439c944a87f4f8fd3",
+            "declared_route": null,
+            "file_id": "59255e5a-dd05-4901-98e6-c89a0a85677c",
+            "path": "docs/conf.py",
+            "sha256": "a9732cff1ca5ee0420bc5f656df105c32cea32389033742c8f46dffab3b435cd",
+            "start_line": 100,
+            "end_line": 101,
+            "lines": [
+              "def setup(app):",
+              "    app.add_role(\"gh\", github_link)"
+            ]
+          }
+        ],
+        "model": "qwen3.5:4b",
+        "model_digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+        "prompt_version": 22,
+        "index_version": 1,
+        "generation_ms": 13140,
+        "generation_metrics": {
+          "prompt_bytes": 510,
+          "system_bytes": 2440,
+          "response_bytes": 379,
+          "prompt_tokens": 616,
+          "completion_tokens": 130,
+          "time_to_first_token_ms": 2250
+        },
+        "teaching": {
+          "concept_definition": "Static analysis inspects source without executing it; runtime-dependent behavior may remain unresolved.",
+          "concept_origin": "reference_glossary",
+          "study_question": null,
+          "next_reading": {
+            "id": "2",
+            "category": "ai_inferred",
+            "text": "Read github_link in the cited static source.",
+            "evidence_ids": [
+              "f6b919884a6346a16ee7d3d1806c3a211721acac895cbf1be55d2ce809154d8a"
+            ],
+            "support_check": "structured_reading_target_validated"
+          },
+          "next_action": "read"
+        }
+      },
+      "cached": false
+    },
+    "wall_ms": 14406,
+    "source_bytes_and_scope_validated": true,
+    "plan": {
+      "run_id": "83810980-3295-49c7-91b6-9b19fc9dbbcc",
+      "version_id": "7fb76c97-8d16-483d-b510-bd6a356457d8",
+      "analysis_id": "67f460a4-2a53-49b3-bfd7-04cedf2c4004",
+      "segments": [
+        {
+          "id": "1",
+          "kind": "claim",
+          "text": "The setup function registers the gh role by calling app.add_role with github_link as its argument.",
+          "evidence_ids": [
+            "f6b919884a6346a16ee7d3d1806c3a211721acac895cbf1be55d2ce809154d8a"
+          ],
+          "cue": {
+            "id": "a723b2b1d3a089d54af6490c",
+            "type": "open_source",
+            "url": "/projects/2b8fa2b8-b0ce-4ee7-a658-9452bd490d73/code?analysis=67f460a4-2a53-49b3-bfd7-04cedf2c4004&version=7fb76c97-8d16-483d-b510-bd6a356457d8&node=6980ed1439c944a87f4f8fd3&guide_cue=1&file=docs%2Fconf.py&line=100&end=101",
+            "project_id": "2b8fa2b8-b0ce-4ee7-a658-9452bd490d73",
+            "version_id": "7fb76c97-8d16-483d-b510-bd6a356457d8",
+            "analysis_id": "67f460a4-2a53-49b3-bfd7-04cedf2c4004",
+            "path": "docs/conf.py",
+            "node_id": "6980ed1439c944a87f4f8fd3",
+            "start_line": 100,
+            "end_line": 101
+          }
+        },
+        {
+          "id": "next",
+          "kind": "reading_action",
+          "origin": "structured_reading_target",
+          "text": "Read github_link in the cited static source.",
+          "evidence_ids": [
+            "f6b919884a6346a16ee7d3d1806c3a211721acac895cbf1be55d2ce809154d8a"
+          ],
+          "cue": {
+            "id": "c457698b5c496b69c53e085b",
+            "type": "open_source",
+            "url": "/projects/2b8fa2b8-b0ce-4ee7-a658-9452bd490d73/code?analysis=67f460a4-2a53-49b3-bfd7-04cedf2c4004&version=7fb76c97-8d16-483d-b510-bd6a356457d8&node=6980ed1439c944a87f4f8fd3&guide_cue=next&file=docs%2Fconf.py&line=100&end=101",
+            "project_id": "2b8fa2b8-b0ce-4ee7-a658-9452bd490d73",
+            "version_id": "7fb76c97-8d16-483d-b510-bd6a356457d8",
+            "analysis_id": "67f460a4-2a53-49b3-bfd7-04cedf2c4004",
+            "path": "docs/conf.py",
+            "node_id": "6980ed1439c944a87f4f8fd3",
+            "start_line": 100,
+            "end_line": 101
+          }
+        }
+      ],
+      "result": {
+        "claims": [
+          {
+            "id": "1",
+            "category": "ai_inferred",
+            "text": "The setup function registers the gh role by calling app.add_role with github_link as its argument.",
+            "evidence_ids": [
+              "f6b919884a6346a16ee7d3d1806c3a211721acac895cbf1be55d2ce809154d8a"
+            ],
+            "support_check": "identifier_anchor_validated_not_semantically_proven"
+          }
+        ],
+        "uncertainty": "These explanations are interpretations of static source.",
+        "evidence": [
+          {
+            "category": "source_confirmed",
+            "id": "f6b919884a6346a16ee7d3d1806c3a211721acac895cbf1be55d2ce809154d8a",
+            "project_id": "2b8fa2b8-b0ce-4ee7-a658-9452bd490d73",
+            "version_id": "7fb76c97-8d16-483d-b510-bd6a356457d8",
+            "analysis_id": "67f460a4-2a53-49b3-bfd7-04cedf2c4004",
+            "producer_version": "pi-2.3",
+            "symbol_id": "6980ed1439c944a87f4f8fd3",
+            "declared_route": null,
+            "file_id": "59255e5a-dd05-4901-98e6-c89a0a85677c",
+            "path": "docs/conf.py",
+            "sha256": "a9732cff1ca5ee0420bc5f656df105c32cea32389033742c8f46dffab3b435cd",
+            "start_line": 100,
+            "end_line": 101,
+            "lines": [
+              "def setup(app):",
+              "    app.add_role(\"gh\", github_link)"
+            ]
+          }
+        ],
+        "model": "qwen3.5:4b",
+        "model_digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+        "prompt_version": 22,
+        "index_version": 1,
+        "generation_ms": 13140,
+        "generation_metrics": {
+          "prompt_bytes": 510,
+          "system_bytes": 2440,
+          "response_bytes": 379,
+          "prompt_tokens": 616,
+          "completion_tokens": 130,
+          "time_to_first_token_ms": 2250
+        },
+        "teaching": {
+          "concept_definition": "Static analysis inspects source without executing it; runtime-dependent behavior may remain unresolved.",
+          "concept_origin": "reference_glossary",
+          "study_question": null,
+          "next_reading": {
+            "id": "2",
+            "category": "ai_inferred",
+            "text": "Read github_link in the cited static source.",
+            "evidence_ids": [
+              "f6b919884a6346a16ee7d3d1806c3a211721acac895cbf1be55d2ce809154d8a"
+            ],
+            "support_check": "structured_reading_target_validated"
+          },
+          "next_action": "read"
+        }
+      },
+      "synchronization": "validated-segment-boundary"
+    },
+    "cues_revalidated": true
+  },
+  {
+    "repository": "controlled",
+    "project": "3a03f877-3e87-41dc-8295-d255e88b32d7",
+    "version": "deb80d38-a90d-4b2a-ab42-b24a98856173",
+    "analysis": "f0a8d179-0107-4424-94b2-76d6afa4ea0a",
+    "node": {
+      "id": "137aed908e6cfbadf7f4fb45",
+      "kind": "function",
+      "name": "create_order",
+      "path": "study.py",
+      "line_start": 17,
+      "line_end": 19,
+      "attrs": {
+        "symbol_kind": "function",
+        "signature": "(quantity)",
+        "decorators": [],
+        "support": "full"
+      }
+    },
+    "payload": {
+      "selection": {
+        "version_id": "deb80d38-a90d-4b2a-ab42-b24a98856173",
+        "analysis_id": "f0a8d179-0107-4424-94b2-76d6afa4ea0a",
+        "node_id": "137aed908e6cfbadf7f4fb45",
+        "path": "study.py",
+        "page": "code"
+      },
+      "question": "In your previous answer, which function returns the final result and what remains unverified?",
+      "level": "developer",
+      "regenerate": true,
+      "conversation_ids": [
+        "ff94a015-8900-49e2-ab22-5e4f558b05d3"
+      ]
+    },
+    "submission_status": 202,
+    "job": {
+      "id": "83dd4869-f560-4e18-9cbe-0fe7e253e2ea",
+      "version_id": "deb80d38-a90d-4b2a-ab42-b24a98856173",
+      "analysis_id": "f0a8d179-0107-4424-94b2-76d6afa4ea0a",
+      "status": "completed",
+      "error_code": null,
+      "error_message": null,
+      "result": {
+        "claims": [
+          {
+            "id": "1",
+            "category": "ai_inferred",
+            "text": "Source create_order returns the result of persist_order, which is a dictionary with key saved.",
+            "evidence_ids": [
+              "38df02d308ebb15991b27b9c6ebc7c2a5c55ca909e37027fd2d5148fc35c5668"
+            ],
+            "support_check": "identifier_anchor_validated_not_semantically_proven"
+          },
+          {
+            "id": "2",
+            "category": "ai_inferred",
+            "text": "Source persist_order's internal behavior remains unverified as only its return value is shown.",
+            "evidence_ids": [
+              "4413e20746602563ed60a0fe00a3de44ab5a1ca03bfe0454d3b36e5b61d72efb"
+            ],
+            "support_check": "identifier_anchor_validated_not_semantically_proven"
+          }
+        ],
+        "uncertainty": "Only function signatures and return values are visible; runtime execution or side effects are not established.",
+        "evidence": [
+          {
+            "category": "source_confirmed",
+            "id": "38df02d308ebb15991b27b9c6ebc7c2a5c55ca909e37027fd2d5148fc35c5668",
+            "project_id": "3a03f877-3e87-41dc-8295-d255e88b32d7",
+            "version_id": "deb80d38-a90d-4b2a-ab42-b24a98856173",
+            "analysis_id": "f0a8d179-0107-4424-94b2-76d6afa4ea0a",
+            "producer_version": "pi-2.3",
+            "symbol_id": "137aed908e6cfbadf7f4fb45",
+            "declared_route": null,
+            "file_id": "30f7db4b-b43c-40fe-98c0-96d0f50364f1",
+            "path": "study.py",
+            "sha256": "b4ab393e5325e6b013d44504ae14459162512de409da040f863cf25302d5976c",
+            "start_line": 17,
+            "end_line": 19,
+            "lines": [
+              "def create_order(quantity):",
+              "    order = service.build(quantity)",
+              "    return persist_order(order)"
+            ]
+          },
+          {
+            "category": "source_confirmed",
+            "id": "4413e20746602563ed60a0fe00a3de44ab5a1ca03bfe0454d3b36e5b61d72efb",
+            "project_id": "3a03f877-3e87-41dc-8295-d255e88b32d7",
+            "version_id": "deb80d38-a90d-4b2a-ab42-b24a98856173",
+            "analysis_id": "f0a8d179-0107-4424-94b2-76d6afa4ea0a",
+            "producer_version": "pi-2.3",
+            "symbol_id": "a23f98ab28ec7736d163015e",
+            "declared_route": null,
+            "file_id": "30f7db4b-b43c-40fe-98c0-96d0f50364f1",
+            "path": "study.py",
+            "sha256": "b4ab393e5325e6b013d44504ae14459162512de409da040f863cf25302d5976c",
+            "start_line": 14,
+            "end_line": 15,
+            "lines": [
+              "def persist_order(order):",
+              "    return {\"saved\": order}"
+            ]
+          }
+        ],
+        "model": "qwen3.5:4b",
+        "model_digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+        "prompt_version": 22,
+        "index_version": 1,
+        "generation_ms": 16047,
+        "generation_metrics": {
+          "prompt_bytes": 1235,
+          "system_bytes": 2435,
+          "response_bytes": 600,
+          "prompt_tokens": 778,
+          "completion_tokens": 162,
+          "time_to_first_token_ms": 3219
+        },
+        "teaching": {
+          "concept_definition": "Static analysis inspects source without executing it; runtime-dependent behavior may remain unresolved.",
+          "concept_origin": "reference_glossary",
+          "study_question": null,
+          "next_reading": {
+            "id": "3",
+            "category": "ai_inferred",
+            "text": "Read create_order in the cited static source.",
+            "evidence_ids": [
+              "38df02d308ebb15991b27b9c6ebc7c2a5c55ca909e37027fd2d5148fc35c5668"
+            ],
+            "support_check": "structured_reading_target_validated"
+          },
+          "next_action": "read"
+        }
+      },
+      "cached": false
+    },
+    "wall_ms": 17484,
+    "source_bytes_and_scope_validated": true,
+    "plan": {
+      "run_id": "83dd4869-f560-4e18-9cbe-0fe7e253e2ea",
+      "version_id": "deb80d38-a90d-4b2a-ab42-b24a98856173",
+      "analysis_id": "f0a8d179-0107-4424-94b2-76d6afa4ea0a",
+      "segments": [
+        {
+          "id": "1",
+          "kind": "claim",
+          "text": "Source create_order returns the result of persist_order, which is a dictionary with key saved.",
+          "evidence_ids": [
+            "38df02d308ebb15991b27b9c6ebc7c2a5c55ca909e37027fd2d5148fc35c5668"
+          ],
+          "cue": {
+            "id": "41447f8a8dc096ca93d09cde",
+            "type": "open_source",
+            "url": "/projects/3a03f877-3e87-41dc-8295-d255e88b32d7/code?analysis=f0a8d179-0107-4424-94b2-76d6afa4ea0a&version=deb80d38-a90d-4b2a-ab42-b24a98856173&node=137aed908e6cfbadf7f4fb45&guide_cue=1&file=study.py&line=17&end=19",
+            "project_id": "3a03f877-3e87-41dc-8295-d255e88b32d7",
+            "version_id": "deb80d38-a90d-4b2a-ab42-b24a98856173",
+            "analysis_id": "f0a8d179-0107-4424-94b2-76d6afa4ea0a",
+            "path": "study.py",
+            "node_id": "137aed908e6cfbadf7f4fb45",
+            "start_line": 17,
+            "end_line": 19
+          }
+        },
+        {
+          "id": "2",
+          "kind": "claim",
+          "text": "Source persist_order's internal behavior remains unverified as only its return value is shown.",
+          "evidence_ids": [
+            "4413e20746602563ed60a0fe00a3de44ab5a1ca03bfe0454d3b36e5b61d72efb"
+          ],
+          "cue": {
+            "id": "836710e46ad8e29a50bccbc8",
+            "type": "open_source",
+            "url": "/projects/3a03f877-3e87-41dc-8295-d255e88b32d7/code?analysis=f0a8d179-0107-4424-94b2-76d6afa4ea0a&version=deb80d38-a90d-4b2a-ab42-b24a98856173&node=a23f98ab28ec7736d163015e&guide_cue=2&file=study.py&line=14&end=15",
+            "project_id": "3a03f877-3e87-41dc-8295-d255e88b32d7",
+            "version_id": "deb80d38-a90d-4b2a-ab42-b24a98856173",
+            "analysis_id": "f0a8d179-0107-4424-94b2-76d6afa4ea0a",
+            "path": "study.py",
+            "node_id": "a23f98ab28ec7736d163015e",
+            "start_line": 14,
+            "end_line": 15
+          }
+        },
+        {
+          "id": "next",
+          "kind": "reading_action",
+          "origin": "structured_reading_target",
+          "text": "Read create_order in the cited static source.",
+          "evidence_ids": [
+            "38df02d308ebb15991b27b9c6ebc7c2a5c55ca909e37027fd2d5148fc35c5668"
+          ],
+          "cue": {
+            "id": "7438a7d8eb37d6c9fa661d24",
+            "type": "open_source",
+            "url": "/projects/3a03f877-3e87-41dc-8295-d255e88b32d7/code?analysis=f0a8d179-0107-4424-94b2-76d6afa4ea0a&version=deb80d38-a90d-4b2a-ab42-b24a98856173&node=137aed908e6cfbadf7f4fb45&guide_cue=next&file=study.py&line=17&end=19",
+            "project_id": "3a03f877-3e87-41dc-8295-d255e88b32d7",
+            "version_id": "deb80d38-a90d-4b2a-ab42-b24a98856173",
+            "analysis_id": "f0a8d179-0107-4424-94b2-76d6afa4ea0a",
+            "path": "study.py",
+            "node_id": "137aed908e6cfbadf7f4fb45",
+            "start_line": 17,
+            "end_line": 19
+          }
+        }
+      ],
+      "result": {
+        "claims": [
+          {
+            "id": "1",
+            "category": "ai_inferred",
+            "text": "Source create_order returns the result of persist_order, which is a dictionary with key saved.",
+            "evidence_ids": [
+              "38df02d308ebb15991b27b9c6ebc7c2a5c55ca909e37027fd2d5148fc35c5668"
+            ],
+            "support_check": "identifier_anchor_validated_not_semantically_proven"
+          },
+          {
+            "id": "2",
+            "category": "ai_inferred",
+            "text": "Source persist_order's internal behavior remains unverified as only its return value is shown.",
+            "evidence_ids": [
+              "4413e20746602563ed60a0fe00a3de44ab5a1ca03bfe0454d3b36e5b61d72efb"
+            ],
+            "support_check": "identifier_anchor_validated_not_semantically_proven"
+          }
+        ],
+        "uncertainty": "Only function signatures and return values are visible; runtime execution or side effects are not established.",
+        "evidence": [
+          {
+            "category": "source_confirmed",
+            "id": "38df02d308ebb15991b27b9c6ebc7c2a5c55ca909e37027fd2d5148fc35c5668",
+            "project_id": "3a03f877-3e87-41dc-8295-d255e88b32d7",
+            "version_id": "deb80d38-a90d-4b2a-ab42-b24a98856173",
+            "analysis_id": "f0a8d179-0107-4424-94b2-76d6afa4ea0a",
+            "producer_version": "pi-2.3",
+            "symbol_id": "137aed908e6cfbadf7f4fb45",
+            "declared_route": null,
+            "file_id": "30f7db4b-b43c-40fe-98c0-96d0f50364f1",
+            "path": "study.py",
+            "sha256": "b4ab393e5325e6b013d44504ae14459162512de409da040f863cf25302d5976c",
+            "start_line": 17,
+            "end_line": 19,
+            "lines": [
+              "def create_order(quantity):",
+              "    order = service.build(quantity)",
+              "    return persist_order(order)"
+            ]
+          },
+          {
+            "category": "source_confirmed",
+            "id": "4413e20746602563ed60a0fe00a3de44ab5a1ca03bfe0454d3b36e5b61d72efb",
+            "project_id": "3a03f877-3e87-41dc-8295-d255e88b32d7",
+            "version_id": "deb80d38-a90d-4b2a-ab42-b24a98856173",
+            "analysis_id": "f0a8d179-0107-4424-94b2-76d6afa4ea0a",
+            "producer_version": "pi-2.3",
+            "symbol_id": "a23f98ab28ec7736d163015e",
+            "declared_route": null,
+            "file_id": "30f7db4b-b43c-40fe-98c0-96d0f50364f1",
+            "path": "study.py",
+            "sha256": "b4ab393e5325e6b013d44504ae14459162512de409da040f863cf25302d5976c",
+            "start_line": 14,
+            "end_line": 15,
+            "lines": [
+              "def persist_order(order):",
+              "    return {\"saved\": order}"
+            ]
+          }
+        ],
+        "model": "qwen3.5:4b",
+        "model_digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+        "prompt_version": 22,
+        "index_version": 1,
+        "generation_ms": 16047,
+        "generation_metrics": {
+          "prompt_bytes": 1235,
+          "system_bytes": 2435,
+          "response_bytes": 600,
+          "prompt_tokens": 778,
+          "completion_tokens": 162,
+          "time_to_first_token_ms": 3219
+        },
+        "teaching": {
+          "concept_definition": "Static analysis inspects source without executing it; runtime-dependent behavior may remain unresolved.",
+          "concept_origin": "reference_glossary",
+          "study_question": null,
+          "next_reading": {
+            "id": "3",
+            "category": "ai_inferred",
+            "text": "Read create_order in the cited static source.",
+            "evidence_ids": [
+              "38df02d308ebb15991b27b9c6ebc7c2a5c55ca909e37027fd2d5148fc35c5668"
+            ],
+            "support_check": "structured_reading_target_validated"
+          },
+          "next_action": "read"
+        }
+      },
+      "synchronization": "validated-segment-boundary"
+    },
+    "cues_revalidated": true
+  }
+]

@@ -1,0 +1,379 @@
+{
+  "condition": "before",
+  "input": "Same actual controlled source/relationship questions, no interception; model/audio cache status recorded; models previously exercised, no cold-process claim.",
+  "rows": [
+    {
+      "repeat": 0,
+      "case": "code",
+      "events": [
+        {
+          "answerMs": 685.7999999970198,
+          "firstTokenMs": null,
+          "measuredAt": 4037.6000000089407
+        },
+        {
+          "ttsMs": 6828,
+          "measuredAt": 10940.90000000596
+        },
+        {
+          "firstAudioMs": 7645.0999999940395,
+          "measuredAt": 10996.800000011921
+        },
+        {
+          "cueMs": 2.5999999940395355,
+          "measuredAt": 10999.70000000298
+        },
+        {
+          "ttsMs": 2109,
+          "measuredAt": 15263.10000000894
+        },
+        {
+          "cueMs": 0.7000000029802322,
+          "measuredAt": 15310.90000000596
+        },
+        {
+          "ttsMs": 2625,
+          "measuredAt": 18679.80000001192
+        },
+        {
+          "cueMs": 0.800000011920929,
+          "measuredAt": 18721.80000001192
+        },
+        {
+          "ttsMs": 3344,
+          "measuredAt": 23490.60000000894
+        },
+        {
+          "cueMs": 0.6000000089406967,
+          "measuredAt": 23529.70000000298
+        },
+        {
+          "stopAckMs": 0.4000000059604645,
+          "measuredAt": 29261.90000000596
+        }
+      ],
+      "speech": [
+        {
+          "status": 200,
+          "cache": "not-implemented",
+          "native_ms": "6828"
+        },
+        {
+          "status": 200,
+          "cache": "not-implemented",
+          "native_ms": "2109"
+        },
+        {
+          "status": 200,
+          "cache": "not-implemented",
+          "native_ms": "2625"
+        },
+        {
+          "status": 200,
+          "cache": "not-implemented",
+          "native_ms": "3344"
+        }
+      ],
+      "first_audio_ms": 7645.0999999940395,
+      "answer_ms": 685.7999999970198
+    },
+    {
+      "repeat": 0,
+      "case": "xray",
+      "events": [
+        {
+          "answerMs": 128.59999999403954,
+          "firstTokenMs": null,
+          "measuredAt": 1692.4000000059605
+        },
+        {
+          "ttsMs": 2172,
+          "measuredAt": 3960.2999999970198
+        },
+        {
+          "firstAudioMs": 2485.9000000059605,
+          "measuredAt": 4049.7000000029802
+        },
+        {
+          "cueMs": 3.2000000029802322,
+          "measuredAt": 4053.2000000029802
+        },
+        {
+          "ttsMs": 2047,
+          "measuredAt": 7107.5
+        },
+        {
+          "cueMs": 0.699999988079071,
+          "measuredAt": 7146.79999999702
+        },
+        {
+          "stopAckMs": 0.3999999910593033,
+          "measuredAt": 10576.90000000596
+        }
+      ],
+      "speech": [
+        {
+          "status": 200,
+          "cache": "not-implemented",
+          "native_ms": "2172"
+        },
+        {
+          "status": 200,
+          "cache": "not-implemented",
+          "native_ms": "2047"
+        }
+      ],
+      "first_audio_ms": 2485.9000000059605,
+      "answer_ms": 128.59999999403954
+    },
+    {
+      "repeat": 1,
+      "case": "code",
+      "events": [
+        {
+          "answerMs": 127.90000000596046,
+          "firstTokenMs": null,
+          "measuredAt": 1020.5
+        },
+        {
+          "ttsMs": 2657,
+          "measuredAt": 3750.5999999940395
+        },
+        {
+          "firstAudioMs": 2915.7999999970198,
+          "measuredAt": 3808.3999999910593
+        },
+        {
+          "cueMs": 2.4000000059604645,
+          "measuredAt": 3811
+        },
+        {
+          "ttsMs": 2156,
+          "measuredAt": 8096.70000000298
+        },
+        {
+          "cueMs": 0.7999999970197678,
+          "measuredAt": 8161.5999999940395
+        },
+        {
+          "ttsMs": 4500,
+          "measuredAt": 12688.79999999702
+        },
+        {
+          "cueMs": 0.9000000059604645,
+          "measuredAt": 12753.5
+        },
+        {
+          "ttsMs": 4672,
+          "measuredAt": 17526.89999999106
+        },
+        {
+          "cueMs": 1.0999999940395355,
+          "measuredAt": 17589.20000000298
+        },
+        {
+          "stopAckMs": 0.3999999910593033,
+          "measuredAt": 23339.70000000298
+        }
+      ],
+      "speech": [
+        {
+          "status": 200,
+          "cache": "not-implemented",
+          "native_ms": "2657"
+        },
+        {
+          "status": 200,
+          "cache": "not-implemented",
+          "native_ms": "2156"
+        },
+        {
+          "status": 200,
+          "cache": "not-implemented",
+          "native_ms": "4500"
+        },
+        {
+          "status": 200,
+          "cache": "not-implemented",
+          "native_ms": "4672"
+        }
+      ],
+      "first_audio_ms": 2915.7999999970198,
+      "answer_ms": 127.90000000596046
+    },
+    {
+      "repeat": 1,
+      "case": "xray",
+      "events": [
+        {
+          "answerMs": 96.40000000596046,
+          "firstTokenMs": null,
+          "measuredAt": 1448.7999999970198
+        },
+        {
+          "ttsMs": 1984,
+          "measuredAt": 3524.7000000029802
+        },
+        {
+          "firstAudioMs": 2253.5,
+          "measuredAt": 3605.7999999970198
+        },
+        {
+          "cueMs": 2.7999999970197678,
+          "measuredAt": 3608.8999999910593
+        },
+        {
+          "ttsMs": 2797,
+          "measuredAt": 6638.899999991059
+        },
+        {
+          "cueMs": 0.6000000089406967,
+          "measuredAt": 6697.29999999702
+        },
+        {
+          "stopAckMs": 0.5,
+          "measuredAt": 9868.70000000298
+        }
+      ],
+      "speech": [
+        {
+          "status": 200,
+          "cache": "not-implemented",
+          "native_ms": "1984"
+        },
+        {
+          "status": 200,
+          "cache": "not-implemented",
+          "native_ms": "2797"
+        }
+      ],
+      "first_audio_ms": 2253.5,
+      "answer_ms": 96.40000000596046
+    },
+    {
+      "repeat": 2,
+      "case": "code",
+      "events": [
+        {
+          "answerMs": 294,
+          "firstTokenMs": null,
+          "measuredAt": 1471.2000000029802
+        },
+        {
+          "ttsMs": 4266,
+          "measuredAt": 5820.9000000059605
+        },
+        {
+          "firstAudioMs": 4722.5999999940395,
+          "measuredAt": 5899.5999999940395
+        },
+        {
+          "cueMs": 2.9000000059604645,
+          "measuredAt": 5902.70000000298
+        },
+        {
+          "ttsMs": 3000,
+          "measuredAt": 10179.59999999404
+        },
+        {
+          "cueMs": 0.9000000059604645,
+          "measuredAt": 10245.20000000298
+        },
+        {
+          "ttsMs": 4047,
+          "measuredAt": 14332.20000000298
+        },
+        {
+          "cueMs": 0.9000000059604645,
+          "measuredAt": 14393
+        },
+        {
+          "ttsMs": 4875,
+          "measuredAt": 19305.59999999404
+        },
+        {
+          "cueMs": 0.7000000029802322,
+          "measuredAt": 19370.40000000596
+        },
+        {
+          "stopAckMs": 0.6000000089406967,
+          "measuredAt": 25183.79999999702
+        }
+      ],
+      "speech": [
+        {
+          "status": 200,
+          "cache": "not-implemented",
+          "native_ms": "4266"
+        },
+        {
+          "status": 200,
+          "cache": "not-implemented",
+          "native_ms": "3000"
+        },
+        {
+          "status": 200,
+          "cache": "not-implemented",
+          "native_ms": "4047"
+        },
+        {
+          "status": 200,
+          "cache": "not-implemented",
+          "native_ms": "4875"
+        }
+      ],
+      "first_audio_ms": 4722.5999999940395,
+      "answer_ms": 294
+    },
+    {
+      "repeat": 2,
+      "case": "xray",
+      "events": [
+        {
+          "answerMs": 94.5,
+          "firstTokenMs": null,
+          "measuredAt": 1258.1000000089407
+        },
+        {
+          "ttsMs": 2156,
+          "measuredAt": 3506.7000000029802
+        },
+        {
+          "firstAudioMs": 2423.5,
+          "measuredAt": 3587
+        },
+        {
+          "cueMs": 3,
+          "measuredAt": 3590.2000000029802
+        },
+        {
+          "ttsMs": 2328,
+          "measuredAt": 6637.4000000059605
+        },
+        {
+          "cueMs": 1.0999999940395355,
+          "measuredAt": 6697.70000000298
+        },
+        {
+          "stopAckMs": 0.3999999910593033,
+          "measuredAt": 10115.10000000894
+        }
+      ],
+      "speech": [
+        {
+          "status": 200,
+          "cache": "not-implemented",
+          "native_ms": "2156"
+        },
+        {
+          "status": 200,
+          "cache": "not-implemented",
+          "native_ms": "2328"
+        }
+      ],
+      "first_audio_ms": 2423.5,
+      "answer_ms": 94.5
+    }
+  ],
+  "errors": []
+}

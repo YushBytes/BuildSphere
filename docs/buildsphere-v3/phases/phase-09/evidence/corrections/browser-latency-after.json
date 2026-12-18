@@ -1,0 +1,313 @@
+{
+  "condition": "after",
+  "input": "Same actual controlled source/relationship questions, no interception; model/audio cache status recorded; models previously exercised, no cold-process claim.",
+  "rows": [
+    {
+      "repeat": 0,
+      "case": "code",
+      "events": [
+        {
+          "answerMs": 698.7999999970198,
+          "firstTokenMs": null,
+          "measuredAt": 3327.2000000029802
+        },
+        {
+          "ttsMs": 6578,
+          "measuredAt": 9989.5
+        },
+        {
+          "firstAudioMs": 7421.0999999940395,
+          "measuredAt": 10049.39999999106
+        },
+        {
+          "cueMs": 2.6000000089406967,
+          "measuredAt": 10052.29999999702
+        },
+        {
+          "ttsMs": 1297,
+          "measuredAt": 20403.59999999404
+        },
+        {
+          "cueMs": 0.6000000089406967,
+          "measuredAt": 20441.20000000298
+        },
+        {
+          "stopAckMs": 0.30000001192092896,
+          "measuredAt": 23461.29999999702
+        }
+      ],
+      "speech": [
+        {
+          "status": 200,
+          "cache": "miss",
+          "native_ms": "6578",
+          "preparation_ms": "6610"
+        },
+        {
+          "status": 200,
+          "cache": "miss",
+          "native_ms": "1297",
+          "preparation_ms": "1328"
+        }
+      ],
+      "first_audio_ms": 7421.0999999940395,
+      "answer_ms": 698.7999999970198
+    },
+    {
+      "repeat": 0,
+      "case": "xray",
+      "events": [
+        {
+          "answerMs": 107.40000000596046,
+          "firstTokenMs": null,
+          "measuredAt": 1417.5
+        },
+        {
+          "ttsMs": 2813,
+          "measuredAt": 4307
+        },
+        {
+          "firstAudioMs": 3071.800000011921,
+          "measuredAt": 4381.800000011921
+        },
+        {
+          "cueMs": 2.800000011920929,
+          "measuredAt": 4384.800000011921
+        },
+        {
+          "ttsMs": 1562,
+          "measuredAt": 10325.300000011921
+        },
+        {
+          "cueMs": 0.9000000059604645,
+          "measuredAt": 10383.90000000596
+        },
+        {
+          "stopAckMs": 0.29999999701976776,
+          "measuredAt": 13406.300000011921
+        }
+      ],
+      "speech": [
+        {
+          "status": 200,
+          "cache": "miss",
+          "native_ms": "2813",
+          "preparation_ms": "2813"
+        },
+        {
+          "status": 200,
+          "cache": "miss",
+          "native_ms": "1562",
+          "preparation_ms": "1578"
+        }
+      ],
+      "first_audio_ms": 3071.800000011921,
+      "answer_ms": 107.40000000596046
+    },
+    {
+      "repeat": 1,
+      "case": "code",
+      "events": [
+        {
+          "answerMs": 90.90000000596046,
+          "firstTokenMs": null,
+          "measuredAt": 1044.7999999970198
+        },
+        {
+          "ttsMs": 0,
+          "measuredAt": 1116.5999999940395
+        },
+        {
+          "firstAudioMs": 212.30000001192093,
+          "measuredAt": 1166
+        },
+        {
+          "cueMs": 2.4000000059604645,
+          "measuredAt": 1168.699999988079
+        },
+        {
+          "ttsMs": 0,
+          "measuredAt": 11521.79999999702
+        },
+        {
+          "cueMs": 0.7999999970197678,
+          "measuredAt": 11572.699999988079
+        },
+        {
+          "stopAckMs": 0.29999999701976776,
+          "measuredAt": 14432.79999999702
+        }
+      ],
+      "speech": [
+        {
+          "status": 200,
+          "cache": "hit",
+          "native_ms": "0",
+          "preparation_ms": "32"
+        },
+        {
+          "status": 200,
+          "cache": "hit",
+          "native_ms": "0",
+          "preparation_ms": "31"
+        }
+      ],
+      "first_audio_ms": 212.30000001192093,
+      "answer_ms": 90.90000000596046
+    },
+    {
+      "repeat": 1,
+      "case": "xray",
+      "events": [
+        {
+          "answerMs": 123.40000000596046,
+          "firstTokenMs": null,
+          "measuredAt": 1229.2000000029802
+        },
+        {
+          "ttsMs": 0,
+          "measuredAt": 1315.4000000059605
+        },
+        {
+          "firstAudioMs": 268.90000000596046,
+          "measuredAt": 1374.7000000029802
+        },
+        {
+          "cueMs": 2.7999999970197678,
+          "measuredAt": 1377.7000000029802
+        },
+        {
+          "ttsMs": 0,
+          "measuredAt": 7314.20000000298
+        },
+        {
+          "cueMs": 0.7999999970197678,
+          "measuredAt": 7374.20000000298
+        },
+        {
+          "stopAckMs": 0.29999999701976776,
+          "measuredAt": 10141.79999999702
+        }
+      ],
+      "speech": [
+        {
+          "status": 200,
+          "cache": "hit",
+          "native_ms": "0",
+          "preparation_ms": "32"
+        },
+        {
+          "status": 200,
+          "cache": "hit",
+          "native_ms": "0",
+          "preparation_ms": "31"
+        }
+      ],
+      "first_audio_ms": 268.90000000596046,
+      "answer_ms": 123.40000000596046
+    },
+    {
+      "repeat": 2,
+      "case": "code",
+      "events": [
+        {
+          "answerMs": 90.3999999910593,
+          "firstTokenMs": null,
+          "measuredAt": 1531.1000000089407
+        },
+        {
+          "ttsMs": 0,
+          "measuredAt": 1597.7000000029802
+        },
+        {
+          "firstAudioMs": 194.79999999701977,
+          "measuredAt": 1635.5
+        },
+        {
+          "cueMs": 2.7000000029802322,
+          "measuredAt": 1638.5
+        },
+        {
+          "ttsMs": 0,
+          "measuredAt": 11987.70000000298
+        },
+        {
+          "cueMs": 0.5999999940395355,
+          "measuredAt": 12023.70000000298
+        },
+        {
+          "stopAckMs": 0.30000001192092896,
+          "measuredAt": 14923.20000000298
+        }
+      ],
+      "speech": [
+        {
+          "status": 200,
+          "cache": "hit",
+          "native_ms": "0",
+          "preparation_ms": "16"
+        },
+        {
+          "status": 200,
+          "cache": "hit",
+          "native_ms": "0",
+          "preparation_ms": "31"
+        }
+      ],
+      "first_audio_ms": 194.79999999701977,
+      "answer_ms": 90.3999999910593
+    },
+    {
+      "repeat": 2,
+      "case": "xray",
+      "events": [
+        {
+          "answerMs": 95.5,
+          "firstTokenMs": null,
+          "measuredAt": 1160.4000000059605
+        },
+        {
+          "ttsMs": 0,
+          "measuredAt": 1225.300000011921
+        },
+        {
+          "firstAudioMs": 197.5,
+          "measuredAt": 1262.4000000059605
+        },
+        {
+          "cueMs": 2.7000000029802322,
+          "measuredAt": 1265.2000000029802
+        },
+        {
+          "ttsMs": 0,
+          "measuredAt": 7192.600000008941
+        },
+        {
+          "cueMs": 0.7000000029802322,
+          "measuredAt": 7230.70000000298
+        },
+        {
+          "stopAckMs": 0.29999999701976776,
+          "measuredAt": 9982.800000011921
+        }
+      ],
+      "speech": [
+        {
+          "status": 200,
+          "cache": "hit",
+          "native_ms": "0",
+          "preparation_ms": "31"
+        },
+        {
+          "status": 200,
+          "cache": "hit",
+          "native_ms": "0",
+          "preparation_ms": "16"
+        }
+      ],
+      "first_audio_ms": 197.5,
+      "answer_ms": 95.5
+    }
+  ],
+  "errors": []
+}

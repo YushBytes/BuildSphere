@@ -1,0 +1,79 @@
+{
+  "input": "Explicitly injected synthetic audio fixture, NOT a physical microphone",
+  "cases": [
+    {
+      "name": "desktop",
+      "width": 1440,
+      "height": 1000,
+      "reducedMotion": false,
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "name": "laptop",
+      "width": 1024,
+      "height": 900,
+      "reducedMotion": false,
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "name": "tablet",
+      "width": 768,
+      "height": 1024,
+      "reducedMotion": false,
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "name": "mobile",
+      "width": 390,
+      "height": 844,
+      "reducedMotion": true,
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "name": "narrow",
+      "width": 320,
+      "height": 800,
+      "reducedMotion": true,
+      "overflow": false,
+      "violations": []
+    }
+  ],
+  "errors": [],
+  "automaticMicrophoneCalls": 0,
+  "captureSignal": {
+    "voiceOrb": "true",
+    "renderer": "threejs",
+    "rms": "3.5591989058979296e-12",
+    "audioTime": "3.9466666666666668",
+    "drawCalls": "1"
+  },
+  "recognized": "Explain Create Order using the selected source.",
+  "capture": {
+    "calls": 1,
+    "tracks": [
+      "ended"
+    ]
+  },
+  "permissionState": "denied",
+  "permissionDenied": "native NotAllowedError with editable text fallback",
+  "light": [],
+  "forcedColors": [],
+  "zoom": {
+    "before": {
+      "dpr": 1,
+      "width": 1440
+    },
+    "after": {
+      "dpr": 1,
+      "width": 1440,
+      "overflow": false
+    }
+  },
+  "graphicsLossTextFallback": true,
+  "graphicsRestored": true,
+  "escapeRestoresFocus": true
+}

@@ -4,6 +4,9 @@
 
 ## Phase 9 voice release gates
 
+Phase9.1 leaves these gates open. [Exact native/codec redistribution disposition and bounded synthesized-audio retention](phases/phase-09/SECURITY_AND_PRIVACY.md), [owner manual test checklist](phases/phase-09/ACCEPTANCE.md). Engineering cache/latency checks are not physical audio approval, erasure verification or packaging clearance.
+
+
 - [ ] Product-owner visual and voice acceptance, including physical microphone capture, human listening/intelligibility, relevant English accents, real speaker stop timing and supported browser/device combinations. Injected fixtures and ASR readback do not satisfy these gates.
 - [ ] Re-evaluate guarded-answer completion and semantic correctness on representative projects; preserve failed/rejected attempts and do not treat citation anchors as semantic proof.
 - [ ] Verify sustained inference/visualization behavior and deployment-specific CPU/RAM/GPU budgets. Native speech preemption is unavailable; review admission and abuse limits for production capacity.

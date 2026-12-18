@@ -1,0 +1,23 @@
+{
+  "code_commit": "5a803f654a0f04358c0b9962355f94e74f150377",
+  "frontend_build_id": "9xE8kp-yQyxBu_dGx6T4Q",
+  "source_workflow_repeats": 12,
+  "source_series_completed": 9,
+  "context_series_completed": 7,
+  "safe_adversarial_explanation": true,
+  "native_preemption": false,
+  "human_audio_review": "BLOCKED",
+  "bundled_native_license_release": "BLOCKED",
+  "cancellation_ms": {
+    "n": 5,
+    "median": 281.0,
+    "min": 172.0,
+    "max": 515.0
+  },
+  "compatible_cache_first_audio_ms": {
+    "n": 4,
+    "median": 204.90000000596046,
+    "min": 194.79999999701977,
+    "max": 268.90000000596046
+  }
+}

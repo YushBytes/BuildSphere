@@ -1,0 +1,241 @@
+{
+  "checks": [
+    {
+      "name": "stopped-inflight-real-audio-never-resumes-or-navigates",
+      "status": "passed"
+    },
+    {
+      "name": "actual-media-pause-resume-retains-position",
+      "status": "passed",
+      "before": 0.735554,
+      "paused": {
+        "time": 0.776759,
+        "paused": true
+      }
+    },
+    {
+      "name": "playback-stop-revokes-urls-and-suspends-context",
+      "status": "passed"
+    },
+    {
+      "name": "new-question-and-replay-use-only-new-plan",
+      "status": "passed",
+      "run": "aaf4c4c0-d53f-45c4-b49a-54d24cdeea48"
+    },
+    {
+      "name": "close-releases-all-created-media-contexts",
+      "status": "passed"
+    }
+  ],
+  "events": [
+    {
+      "kind": "metric",
+      "answerMs": 585.7999999970198,
+      "firstTokenMs": null,
+      "measuredAt": 2827.7999999970198,
+      "at": 1797581570547
+    },
+    {
+      "kind": "metric",
+      "stopAckMs": 1,
+      "measuredAt": 3337.4000000059605,
+      "at": 1797581571055
+    },
+    {
+      "kind": "metric",
+      "stopAckMs": 0.09999999403953552,
+      "measuredAt": 11548.29999999702,
+      "at": 1797581579265
+    },
+    {
+      "kind": "metric",
+      "answerMs": 322.19999998807907,
+      "firstTokenMs": null,
+      "measuredAt": 11870.59999999404,
+      "at": 1797581579588
+    },
+    {
+      "kind": "metric",
+      "ttsMs": 1953,
+      "measuredAt": 13888.79999999702,
+      "at": 1797581581606
+    },
+    {
+      "kind": "metric",
+      "firstAudioMs": 2420.3999999910593,
+      "measuredAt": 13968.79999999702,
+      "at": 1797581581688
+    },
+    {
+      "kind": "segment",
+      "runId": "aaf4c4c0-d53f-45c4-b49a-54d24cdeea48",
+      "segmentId": "1",
+      "boundary": 13969,
+      "position": 0,
+      "at": 1797581581688
+    },
+    {
+      "kind": "metric",
+      "cueMs": 3.5,
+      "measuredAt": 13972.5,
+      "at": 1797581581691
+    },
+    {
+      "kind": "navigation",
+      "id": "a8618b259c0a22bad3f00249",
+      "type": "open_source",
+      "url": "/projects/3a03f877-3e87-41dc-8295-d255e88b32d7/code?analysis=f0a8d179-0107-4424-94b2-76d6afa4ea0a&version=deb80d38-a90d-4b2a-ab42-b24a98856173&node=137aed908e6cfbadf7f4fb45&guide_cue=1&file=study.py&line=17&end=19",
+      "project_id": "3a03f877-3e87-41dc-8295-d255e88b32d7",
+      "version_id": "deb80d38-a90d-4b2a-ab42-b24a98856173",
+      "analysis_id": "f0a8d179-0107-4424-94b2-76d6afa4ea0a",
+      "path": "study.py",
+      "node_id": "137aed908e6cfbadf7f4fb45",
+      "start_line": 17,
+      "end_line": 19,
+      "boundary": 13969,
+      "at": 1797581581691
+    },
+    {
+      "kind": "metric",
+      "stopAckMs": 1,
+      "measuredAt": 15505.90000000596,
+      "at": 1797581583224
+    },
+    {
+      "kind": "metric",
+      "stopAckMs": 0.10000000894069672,
+      "measuredAt": 15602.29999999702,
+      "at": 1797581583319
+    },
+    {
+      "kind": "metric",
+      "ttsMs": 1953,
+      "measuredAt": 15649.40000000596,
+      "at": 1797581583367
+    },
+    {
+      "kind": "segment",
+      "runId": "aaf4c4c0-d53f-45c4-b49a-54d24cdeea48",
+      "segmentId": "1",
+      "boundary": 15772.40000000596,
+      "position": 0,
+      "at": 1797581583495
+    },
+    {
+      "kind": "metric",
+      "cueMs": 1,
+      "measuredAt": 15773.40000000596,
+      "at": 1797581583495
+    },
+    {
+      "kind": "navigation",
+      "id": "a8618b259c0a22bad3f00249",
+      "type": "open_source",
+      "url": "/projects/3a03f877-3e87-41dc-8295-d255e88b32d7/code?analysis=f0a8d179-0107-4424-94b2-76d6afa4ea0a&version=deb80d38-a90d-4b2a-ab42-b24a98856173&node=137aed908e6cfbadf7f4fb45&guide_cue=1&file=study.py&line=17&end=19",
+      "project_id": "3a03f877-3e87-41dc-8295-d255e88b32d7",
+      "version_id": "deb80d38-a90d-4b2a-ab42-b24a98856173",
+      "analysis_id": "f0a8d179-0107-4424-94b2-76d6afa4ea0a",
+      "path": "study.py",
+      "node_id": "137aed908e6cfbadf7f4fb45",
+      "start_line": 17,
+      "end_line": 19,
+      "boundary": 15772.40000000596,
+      "at": 1797581583495
+    },
+    {
+      "kind": "metric",
+      "ttsMs": 0,
+      "measuredAt": 20781.90000000596,
+      "at": 1797581588499
+    },
+    {
+      "kind": "segment",
+      "runId": "aaf4c4c0-d53f-45c4-b49a-54d24cdeea48",
+      "segmentId": "2",
+      "boundary": 20826,
+      "position": 0,
+      "at": 1797581588543
+    },
+    {
+      "kind": "metric",
+      "cueMs": 0.7999999970197678,
+      "measuredAt": 20826.79999999702,
+      "at": 1797581588546
+    },
+    {
+      "kind": "navigation",
+      "id": "2f5b0b76da458697ee2f4689",
+      "type": "open_source",
+      "url": "/projects/3a03f877-3e87-41dc-8295-d255e88b32d7/code?analysis=f0a8d179-0107-4424-94b2-76d6afa4ea0a&version=deb80d38-a90d-4b2a-ab42-b24a98856173&node=a23f98ab28ec7736d163015e&guide_cue=2&file=study.py&line=14&end=15",
+      "project_id": "3a03f877-3e87-41dc-8295-d255e88b32d7",
+      "version_id": "deb80d38-a90d-4b2a-ab42-b24a98856173",
+      "analysis_id": "f0a8d179-0107-4424-94b2-76d6afa4ea0a",
+      "path": "study.py",
+      "node_id": "a23f98ab28ec7736d163015e",
+      "start_line": 14,
+      "end_line": 15,
+      "boundary": 20826,
+      "at": 1797581588546
+    },
+    {
+      "kind": "metric",
+      "ttsMs": 2313,
+      "measuredAt": 24730.79999999702,
+      "at": 1797581592448
+    },
+    {
+      "kind": "segment",
+      "runId": "aaf4c4c0-d53f-45c4-b49a-54d24cdeea48",
+      "segmentId": "concept",
+      "boundary": 24772.59999999404,
+      "position": 0,
+      "at": 1797581592492
+    },
+    {
+      "kind": "metric",
+      "ttsMs": 1188,
+      "measuredAt": 29864.20000000298,
+      "at": 1797581597582
+    },
+    {
+      "kind": "segment",
+      "runId": "aaf4c4c0-d53f-45c4-b49a-54d24cdeea48",
+      "segmentId": "next",
+      "boundary": 29908.59999999404,
+      "position": 0,
+      "at": 1797581597626
+    },
+    {
+      "kind": "metric",
+      "cueMs": 0.800000011920929,
+      "measuredAt": 29909.40000000596,
+      "at": 1797581597628
+    },
+    {
+      "kind": "navigation",
+      "id": "01b7083b54975f4432c2f4e2",
+      "type": "open_source",
+      "url": "/projects/3a03f877-3e87-41dc-8295-d255e88b32d7/code?analysis=f0a8d179-0107-4424-94b2-76d6afa4ea0a&version=deb80d38-a90d-4b2a-ab42-b24a98856173&node=137aed908e6cfbadf7f4fb45&guide_cue=next&file=study.py&line=17&end=19",
+      "project_id": "3a03f877-3e87-41dc-8295-d255e88b32d7",
+      "version_id": "deb80d38-a90d-4b2a-ab42-b24a98856173",
+      "analysis_id": "f0a8d179-0107-4424-94b2-76d6afa4ea0a",
+      "path": "study.py",
+      "node_id": "137aed908e6cfbadf7f4fb45",
+      "start_line": 17,
+      "end_line": 19,
+      "boundary": 29908.59999999404,
+      "at": 1797581597628
+    }
+  ],
+  "errors": [],
+  "scope": "Actual browser media/control acknowledgement; no physical speaker or acoustic-stop claim.",
+  "firstRun": "830daf73-68bc-44e5-a89f-285f81d612a2",
+  "stopRequestedAt": 1797581571007,
+  "delayedRealAudio": {
+    "status": 200,
+    "cache": "miss",
+    "native_ms": 6360,
+    "response_at": 1797581576970
+  },
+  "nativeOverlapVerified": true
+}

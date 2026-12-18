@@ -1,0 +1,145 @@
+{
+  "condition": "after-network",
+  "input": "Same actual controlled source/relationship questions, no interception; model/audio cache status recorded; models previously exercised, no cold-process claim.",
+  "rows": [
+    {
+      "repeat": 0,
+      "case": "code",
+      "events": [
+        {
+          "answerMs": 455.59999999403954,
+          "firstTokenMs": null,
+          "measuredAt": 1917
+        },
+        {
+          "ttsMs": 0,
+          "measuredAt": 1986.9000000059605
+        },
+        {
+          "firstAudioMs": 674.1999999880791,
+          "measuredAt": 2135.5999999940395
+        },
+        {
+          "cueMs": 2.7000000029802322,
+          "measuredAt": 2138.5
+        },
+        {
+          "ttsMs": 1531,
+          "measuredAt": 12888.90000000596
+        },
+        {
+          "cueMs": 0.9000000059604645,
+          "measuredAt": 12926.40000000596
+        },
+        {
+          "stopAckMs": 0.4000000059604645,
+          "measuredAt": 15930.79999999702
+        }
+      ],
+      "speech": [
+        {
+          "status": 200,
+          "cache": "hit",
+          "native_ms": "0",
+          "preparation_ms": "15"
+        },
+        {
+          "status": 200,
+          "cache": "miss",
+          "native_ms": "1531",
+          "preparation_ms": "1531"
+        }
+      ],
+      "first_audio_ms": 674.1999999880791,
+      "answer_ms": 455.59999999403954,
+      "network": [
+        {
+          "start": 1918.0999999940395,
+          "requestStart": 1918.7000000029802,
+          "responseStart": 1961.5,
+          "responseEnd": 1963.7999999970198,
+          "bodyBytes": 495660,
+          "transferBytes": 495960
+        },
+        {
+          "start": 1986.7000000029802,
+          "requestStart": 1987.5,
+          "responseStart": 3545,
+          "responseEnd": 3545.7000000029802,
+          "bodyBytes": 127020,
+          "transferBytes": 127320
+        }
+      ]
+    },
+    {
+      "repeat": 0,
+      "case": "xray",
+      "events": [
+        {
+          "answerMs": 90.59999999403954,
+          "firstTokenMs": null,
+          "measuredAt": 1520.1000000089407
+        },
+        {
+          "ttsMs": 0,
+          "measuredAt": 1588.7000000029802
+        },
+        {
+          "firstAudioMs": 197.40000000596046,
+          "measuredAt": 1626.800000011921
+        },
+        {
+          "cueMs": 2,
+          "measuredAt": 1629.2000000029802
+        },
+        {
+          "ttsMs": 0,
+          "measuredAt": 7558.70000000298
+        },
+        {
+          "cueMs": 0.7000000029802322,
+          "measuredAt": 7597.70000000298
+        },
+        {
+          "stopAckMs": 0.29999999701976776,
+          "measuredAt": 10312.70000000298
+        }
+      ],
+      "speech": [
+        {
+          "status": 200,
+          "cache": "hit",
+          "native_ms": "0",
+          "preparation_ms": "15"
+        },
+        {
+          "status": 200,
+          "cache": "hit",
+          "native_ms": "0",
+          "preparation_ms": "16"
+        }
+      ],
+      "first_audio_ms": 197.40000000596046,
+      "answer_ms": 90.59999999403954,
+      "network": [
+        {
+          "start": 1521.800000011921,
+          "requestStart": 1522.5,
+          "responseStart": 1564.7000000029802,
+          "responseEnd": 1565.9000000059605,
+          "bodyBytes": 283692,
+          "transferBytes": 283992
+        },
+        {
+          "start": 1588.5,
+          "requestStart": 1589.300000011921,
+          "responseStart": 1634.300000011921,
+          "responseEnd": 1635.1000000089407,
+          "bodyBytes": 127020,
+          "transferBytes": 127320
+        }
+      ]
+    }
+  ],
+  "errors": []
+}

@@ -1,6 +1,20 @@
 # Phase 9 — implementation and decisions
 
-Status: implemented engineering candidate; additional Phase 9 quality corrections and human review remain required. No Phase 10 implementation. Accepted baseline: `12335cee0230ecff866c854e144f7ab071896795`, local and remote verified. Main and V2 retain their recorded hashes. Protected `.taste-skill/`, `tests/test_parser.py`, `web/AGENTS.md` remain untouched.
+Status: Phase 9.1 engineering corrections verified for owner review; Phase 9 remains unaccepted pending human verification and owner approval. No Phase 10 implementation. Accepted baseline: `12335cee0230ecff866c854e144f7ab071896795`, local and remote verified. Main and V2 retain their recorded hashes. Protected `.taste-skill/`, `tests/test_parser.py`, `web/AGENTS.md` remain untouched.
+
+## Phase 9.1 corrections to the verified candidate
+
+Baseline `031039eee00e34532ae0162c155d6306e43cff42` and its seven-job CI remain the historical candidate, not the correction receipt. Source corrections are implemented in focused commits; final publication/CI is resolved separately after the final documentation commit.
+
+Focused voice function retrieval now omits the unrelated generic import-header excerpt while retaining bounded actual graph neighbors and exact source spans. Legacy code study retains its previous context. Per-citation identifier hints prevent treating snippets from the same file as interchangeable. Voice generation no longer inherits conflicting legacy CodeDraft requirements for prose reading actions and 2–4 claims.
+
+The model selects a structured reading action, source identifier and citations. The server verifies that the identifier occurs in its actual cited source and renders a labeled application instruction. This is navigation guidance, not model-authored factual prose or repair of a rejected answer. Arbitrary prose/action fields are rejected. Independent factual claim, scope, path, observation, source withholding, injection and directed-CALLS checks remain in place. Final prompt/schema **22** places the selected subject and citations before generated claim text; their presence does not authorize otherwise unsupported prose. Original saved explanations keep their previous origin label.
+
+The speech adapter retains one lazy native STT and TTS model per process. A counterbalanced exact-text experiment justified a TTS cap of four threads, scaled down on smaller hosts; STT remains two and the combined inference slot remains one. A private memory-only generated-audio cache has fixed 120-second retention, 16 entries and an 8 MiB total cap, with account/project/run/version/analysis/segment identity. Every hit still checks current owned source and pinned runtime, and checks source again before delivery. Raw microphone audio remains unretained. See the updated [security and distribution record](SECURITY_AND_PRIVACY.md).
+
+The observed quick-Replay failure came from a new prefetch racing old native work after Stop. Only the specifically typed native-busy response is retried: up to six abortable waits totaling 7.75 seconds. Supersession/closure removes retry listeners and timers; general rate limits, source conflicts and authorization failures are not retried. Provider failure still leaves verified text readable. Native inference preemption remains unimplemented and unadvertised. Playback generation tokens, cleanup and server-derived navigation contracts are preserved.
+
+Additional installed debugging/error-recovery and performance-optimization instructions were applied to preserve failed attempts, isolate context/schema/interpretation failures, profile before optimization and retain measured counterexamples. Existing frontend, security, accessibility, Next route-handler and browser-verification guidance was reused; no new skill, provider, model, asset or paid service was installed. [Evaluation](EVALUATION.md), [current acceptance/manual checklist](ACCEPTANCE.md) and [new evidence](EVIDENCE.md) record the bounded results.
 
 ## Authoritative scope
 

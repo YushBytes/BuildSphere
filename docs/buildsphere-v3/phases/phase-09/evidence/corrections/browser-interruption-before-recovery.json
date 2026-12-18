@@ -1,0 +1,149 @@
+{
+  "checks": [
+    {
+      "name": "stopped-inflight-real-audio-never-resumes-or-navigates",
+      "status": "passed"
+    },
+    {
+      "name": "actual-media-pause-resume-retains-position",
+      "status": "passed",
+      "before": 0.342815,
+      "paused": {
+        "time": 0.378667,
+        "paused": true
+      }
+    },
+    {
+      "name": "playback-stop-revokes-urls-and-suspends-context",
+      "status": "passed"
+    }
+  ],
+  "events": [
+    {
+      "kind": "metric",
+      "answerMs": 504.5,
+      "firstTokenMs": null,
+      "measuredAt": 2504.0999999940395,
+      "at": 1797581109899
+    },
+    {
+      "kind": "metric",
+      "stopAckMs": 0.7999999970197678,
+      "measuredAt": 3016.3999999910593,
+      "at": 1797581110410
+    },
+    {
+      "kind": "metric",
+      "stopAckMs": 0.10000000894069672,
+      "measuredAt": 9346.79999999702,
+      "at": 1797581116740
+    },
+    {
+      "kind": "metric",
+      "answerMs": 305.70000000298023,
+      "firstTokenMs": null,
+      "measuredAt": 9652.5,
+      "at": 1797581117046
+    },
+    {
+      "kind": "metric",
+      "ttsMs": 1891,
+      "measuredAt": 11600.699999988079,
+      "at": 1797581118994
+    },
+    {
+      "kind": "metric",
+      "firstAudioMs": 2331.2000000029802,
+      "measuredAt": 11678,
+      "at": 1797581119073
+    },
+    {
+      "kind": "segment",
+      "runId": "aaf4c4c0-d53f-45c4-b49a-54d24cdeea48",
+      "segmentId": "1",
+      "boundary": 11678.199999988079,
+      "position": 0,
+      "at": 1797581119074
+    },
+    {
+      "kind": "metric",
+      "cueMs": 3.2000000029802322,
+      "measuredAt": 11681.39999999106,
+      "at": 1797581119075
+    },
+    {
+      "kind": "navigation",
+      "id": "a8618b259c0a22bad3f00249",
+      "type": "open_source",
+      "url": "/projects/3a03f877-3e87-41dc-8295-d255e88b32d7/code?analysis=f0a8d179-0107-4424-94b2-76d6afa4ea0a&version=deb80d38-a90d-4b2a-ab42-b24a98856173&node=137aed908e6cfbadf7f4fb45&guide_cue=1&file=study.py&line=17&end=19",
+      "project_id": "3a03f877-3e87-41dc-8295-d255e88b32d7",
+      "version_id": "deb80d38-a90d-4b2a-ab42-b24a98856173",
+      "analysis_id": "f0a8d179-0107-4424-94b2-76d6afa4ea0a",
+      "path": "study.py",
+      "node_id": "137aed908e6cfbadf7f4fb45",
+      "start_line": 17,
+      "end_line": 19,
+      "boundary": 11678.199999988079,
+      "at": 1797581119076
+    },
+    {
+      "kind": "metric",
+      "stopAckMs": 1.300000011920929,
+      "measuredAt": 12738,
+      "at": 1797581120134
+    },
+    {
+      "kind": "metric",
+      "stopAckMs": 0.09999999403953552,
+      "measuredAt": 12831.699999988079,
+      "at": 1797581120225
+    },
+    {
+      "kind": "metric",
+      "ttsMs": 1891,
+      "measuredAt": 12871.699999988079,
+      "at": 1797581120267
+    },
+    {
+      "kind": "segment",
+      "runId": "aaf4c4c0-d53f-45c4-b49a-54d24cdeea48",
+      "segmentId": "1",
+      "boundary": 12930.09999999404,
+      "position": 0,
+      "at": 1797581120326
+    },
+    {
+      "kind": "metric",
+      "cueMs": 2.7999999970197678,
+      "measuredAt": 12933,
+      "at": 1797581120332
+    },
+    {
+      "kind": "navigation",
+      "id": "a8618b259c0a22bad3f00249",
+      "type": "open_source",
+      "url": "/projects/3a03f877-3e87-41dc-8295-d255e88b32d7/code?analysis=f0a8d179-0107-4424-94b2-76d6afa4ea0a&version=deb80d38-a90d-4b2a-ab42-b24a98856173&node=137aed908e6cfbadf7f4fb45&guide_cue=1&file=study.py&line=17&end=19",
+      "project_id": "3a03f877-3e87-41dc-8295-d255e88b32d7",
+      "version_id": "deb80d38-a90d-4b2a-ab42-b24a98856173",
+      "analysis_id": "f0a8d179-0107-4424-94b2-76d6afa4ea0a",
+      "path": "study.py",
+      "node_id": "137aed908e6cfbadf7f4fb45",
+      "start_line": 17,
+      "end_line": 19,
+      "boundary": 12930.09999999404,
+      "at": 1797581120333
+    }
+  ],
+  "errors": [],
+  "scope": "Actual browser media/control acknowledgement; no physical speaker or acoustic-stop claim.",
+  "firstRun": "d00bd430-1129-4984-bf58-5c755aec59fa",
+  "stopRequestedAt": 1797581110364,
+  "delayedRealAudio": {
+    "status": 200,
+    "cache": "miss",
+    "native_ms": 4532,
+    "response_at": 1797581114463
+  },
+  "nativeOverlapVerified": true,
+  "failure": "Error: expect(locator).toHaveAttribute(expected) failed\n\nLocator:  getByRole('region', { name: 'Voice project guide' })\nExpected: \"ready\"\nReceived: \"unavailable\"\nTimeout:  90000ms\n\nCall log:\n  - Expect \"toHaveAttribute\" getByRole('region', { name: 'Voice project guide' }) with timeout 90000ms\n  - waiting for getByRole('region', { name: 'Voice project guide' })\n    13 × locator resolved to <section class=\"gMmbza_guide\" data-guide-phase=\"speaking\" aria-label=\"Voice project guide\">…</section>\n       - unexpected value \"speaking\"\n    165 × locator resolved to <section class=\"gMmbza_guide\" data-guide-phase=\"unavailable\" aria-label=\"Voice project guide\">…</section>\n        - unexpected value \"unavailable\"\n"
+}

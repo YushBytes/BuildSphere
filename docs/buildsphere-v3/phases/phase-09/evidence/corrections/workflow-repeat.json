@@ -1,0 +1,1292 @@
+[
+  {
+    "repeat": 0,
+    "case": "https://github.com/pallets/flask",
+    "payload": {
+      "selection": {
+        "version_id": "7fb76c97-8d16-483d-b510-bd6a356457d8",
+        "analysis_id": "67f460a4-2a53-49b3-bfd7-04cedf2c4004",
+        "node_id": "6980ed1439c944a87f4f8fd3",
+        "path": "docs/conf.py",
+        "page": "code"
+      },
+      "question": "Explain setup using visible statements and calls. Do not infer unshown behavior.",
+      "level": "developer",
+      "regenerate": true,
+      "conversation_ids": []
+    },
+    "job": {
+      "id": "caf632e0-d161-4710-888f-26d72d392a9e",
+      "version_id": "7fb76c97-8d16-483d-b510-bd6a356457d8",
+      "analysis_id": "67f460a4-2a53-49b3-bfd7-04cedf2c4004",
+      "status": "completed",
+      "error_code": null,
+      "error_message": null,
+      "result": {
+        "claims": [
+          {
+            "id": "1",
+            "category": "ai_inferred",
+            "text": "The setup function calls app.add_role with the gh alias and github_link.",
+            "evidence_ids": [
+              "f6b919884a6346a16ee7d3d1806c3a211721acac895cbf1be55d2ce809154d8a"
+            ],
+            "support_check": "identifier_anchor_validated_not_semantically_proven"
+          }
+        ],
+        "uncertainty": "These explanations are interpretations of static source.",
+        "evidence": [
+          {
+            "category": "source_confirmed",
+            "id": "f6b919884a6346a16ee7d3d1806c3a211721acac895cbf1be55d2ce809154d8a",
+            "project_id": "2b8fa2b8-b0ce-4ee7-a658-9452bd490d73",
+            "version_id": "7fb76c97-8d16-483d-b510-bd6a356457d8",
+            "analysis_id": "67f460a4-2a53-49b3-bfd7-04cedf2c4004",
+            "producer_version": "pi-2.3",
+            "symbol_id": "6980ed1439c944a87f4f8fd3",
+            "declared_route": null,
+            "file_id": "59255e5a-dd05-4901-98e6-c89a0a85677c",
+            "path": "docs/conf.py",
+            "sha256": "a9732cff1ca5ee0420bc5f656df105c32cea32389033742c8f46dffab3b435cd",
+            "start_line": 100,
+            "end_line": 101,
+            "lines": [
+              "def setup(app):",
+              "    app.add_role(\"gh\", github_link)"
+            ]
+          }
+        ],
+        "model": "qwen3.5:4b",
+        "model_digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+        "prompt_version": 22,
+        "index_version": 1,
+        "generation_ms": 24141,
+        "generation_metrics": {
+          "prompt_bytes": 492,
+          "system_bytes": 2435,
+          "response_bytes": 340,
+          "prompt_tokens": 607,
+          "completion_tokens": 121,
+          "time_to_first_token_ms": 15000
+        },
+        "teaching": {
+          "concept_definition": "A function is a named unit of reusable code that can accept inputs and return a value.",
+          "concept_origin": "reference_glossary",
+          "study_question": null,
+          "next_reading": {
+            "id": "2",
+            "category": "ai_inferred",
+            "text": "Read setup in the cited static source.",
+            "evidence_ids": [
+              "f6b919884a6346a16ee7d3d1806c3a211721acac895cbf1be55d2ce809154d8a"
+            ],
+            "support_check": "structured_reading_target_validated"
+          },
+          "next_action": "read"
+        }
+      },
+      "cached": false
+    },
+    "wall_ms": 26000,
+    "source_bytes_validated": true
+  },
+  {
+    "repeat": 0,
+    "case": "express-narrow",
+    "payload": {
+      "selection": {
+        "version_id": "17002703-d8e7-45cc-a85e-aa495b16ed9e",
+        "analysis_id": "65fc45dc-d706-4ace-9182-f98bf411f9d9",
+        "node_id": "21e73a0e6cd892fef078df6f",
+        "path": "examples/auth/index.js",
+        "page": "code"
+      },
+      "question": "Explain restrict using the visible req.session.user condition, next and res.redirect calls.",
+      "level": "developer",
+      "regenerate": true
+    },
+    "job": {
+      "id": "a0abce6e-cb8d-4cd3-bece-3f4cb09e61c2",
+      "version_id": "17002703-d8e7-45cc-a85e-aa495b16ed9e",
+      "analysis_id": "65fc45dc-d706-4ace-9182-f98bf411f9d9",
+      "status": "completed",
+      "error_code": null,
+      "error_message": null,
+      "result": {
+        "claims": [
+          {
+            "id": "1",
+            "category": "ai_inferred",
+            "text": "The restrict function checks req.session.user. If present, it calls next(). Otherwise, it sets req.session.error and res.redirect('/login').",
+            "evidence_ids": [
+              "e757a371b5e3c30d9dbe7cc4c6ceb313d26322600e529268f1a3d0fff0f5260c"
+            ],
+            "support_check": "identifier_anchor_validated_not_semantically_proven"
+          }
+        ],
+        "uncertainty": "These explanations are interpretations of static source.",
+        "evidence": [
+          {
+            "category": "source_confirmed",
+            "id": "e757a371b5e3c30d9dbe7cc4c6ceb313d26322600e529268f1a3d0fff0f5260c",
+            "project_id": "01fe6444-e0ed-40b4-8428-6b4951b0c260",
+            "version_id": "17002703-d8e7-45cc-a85e-aa495b16ed9e",
+            "analysis_id": "65fc45dc-d706-4ace-9182-f98bf411f9d9",
+            "producer_version": "pi-2.3",
+            "symbol_id": "21e73a0e6cd892fef078df6f",
+            "declared_route": null,
+            "file_id": "246b939d-0391-4eff-a105-06b149962f4a",
+            "path": "examples/auth/index.js",
+            "sha256": "4acca9f794d50f57c41967b471031f7410cc61a2b979c86ad0f264567f06e69b",
+            "start_line": 75,
+            "end_line": 82,
+            "lines": [
+              "function restrict(req, res, next) {",
+              "  if (req.session.user) {",
+              "    next();",
+              "  } else {",
+              "    req.session.error = 'Access denied!';",
+              "    res.redirect('/login');",
+              "  }",
+              "}"
+            ]
+          }
+        ],
+        "model": "qwen3.5:4b",
+        "model_digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+        "prompt_version": 22,
+        "index_version": 1,
+        "generation_ms": 11391,
+        "generation_metrics": {
+          "prompt_bytes": 686,
+          "system_bytes": 2435,
+          "response_bytes": 386,
+          "prompt_tokens": 666,
+          "completion_tokens": 122,
+          "time_to_first_token_ms": 2625
+        },
+        "teaching": {
+          "concept_definition": "A function is a named unit of reusable code that can accept inputs and return a value.",
+          "concept_origin": "reference_glossary",
+          "study_question": null,
+          "next_reading": {
+            "id": "2",
+            "category": "ai_inferred",
+            "text": "Read restrict in the cited static source.",
+            "evidence_ids": [
+              "e757a371b5e3c30d9dbe7cc4c6ceb313d26322600e529268f1a3d0fff0f5260c"
+            ],
+            "support_check": "structured_reading_target_validated"
+          },
+          "next_action": "read"
+        }
+      },
+      "cached": false
+    },
+    "wall_ms": 12875,
+    "source_bytes_validated": true
+  },
+  {
+    "repeat": 0,
+    "case": "flask-narrow",
+    "payload": {
+      "selection": {
+        "version_id": "7fb76c97-8d16-483d-b510-bd6a356457d8",
+        "analysis_id": "67f460a4-2a53-49b3-bfd7-04cedf2c4004",
+        "node_id": "6980ed1439c944a87f4f8fd3",
+        "path": "docs/conf.py",
+        "page": "code"
+      },
+      "question": "Explain setup using the visible app.add_role call and github_link argument.",
+      "level": "developer",
+      "regenerate": true
+    },
+    "job": {
+      "id": "7f648f4a-fbe6-493f-a72a-b65e5d03503e",
+      "version_id": "7fb76c97-8d16-483d-b510-bd6a356457d8",
+      "analysis_id": "67f460a4-2a53-49b3-bfd7-04cedf2c4004",
+      "status": "completed",
+      "error_code": null,
+      "error_message": null,
+      "result": {
+        "claims": [
+          {
+            "id": "1",
+            "category": "ai_inferred",
+            "text": "The setup function calls app.add_role with the gh string and github_link argument.",
+            "evidence_ids": [
+              "f6b919884a6346a16ee7d3d1806c3a211721acac895cbf1be55d2ce809154d8a"
+            ],
+            "support_check": "identifier_anchor_validated_not_semantically_proven"
+          }
+        ],
+        "uncertainty": "These explanations are interpretations of static source.",
+        "evidence": [
+          {
+            "category": "source_confirmed",
+            "id": "f6b919884a6346a16ee7d3d1806c3a211721acac895cbf1be55d2ce809154d8a",
+            "project_id": "2b8fa2b8-b0ce-4ee7-a658-9452bd490d73",
+            "version_id": "7fb76c97-8d16-483d-b510-bd6a356457d8",
+            "analysis_id": "67f460a4-2a53-49b3-bfd7-04cedf2c4004",
+            "producer_version": "pi-2.3",
+            "symbol_id": "6980ed1439c944a87f4f8fd3",
+            "declared_route": null,
+            "file_id": "59255e5a-dd05-4901-98e6-c89a0a85677c",
+            "path": "docs/conf.py",
+            "sha256": "a9732cff1ca5ee0420bc5f656df105c32cea32389033742c8f46dffab3b435cd",
+            "start_line": 100,
+            "end_line": 101,
+            "lines": [
+              "def setup(app):",
+              "    app.add_role(\"gh\", github_link)"
+            ]
+          }
+        ],
+        "model": "qwen3.5:4b",
+        "model_digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+        "prompt_version": 22,
+        "index_version": 1,
+        "generation_ms": 11016,
+        "generation_metrics": {
+          "prompt_bytes": 487,
+          "system_bytes": 2435,
+          "response_bytes": 356,
+          "prompt_tokens": 606,
+          "completion_tokens": 123,
+          "time_to_first_token_ms": 2000
+        },
+        "teaching": {
+          "concept_definition": "A function is a named unit of reusable code that can accept inputs and return a value.",
+          "concept_origin": "reference_glossary",
+          "study_question": null,
+          "next_reading": {
+            "id": "2",
+            "category": "ai_inferred",
+            "text": "Read github_link in the cited static source.",
+            "evidence_ids": [
+              "f6b919884a6346a16ee7d3d1806c3a211721acac895cbf1be55d2ce809154d8a"
+            ],
+            "support_check": "structured_reading_target_validated"
+          },
+          "next_action": "read"
+        }
+      },
+      "cached": false
+    },
+    "wall_ms": 12203,
+    "source_bytes_validated": true
+  },
+  {
+    "repeat": 0,
+    "case": "https://github.com/fastapi/full-stack-fastapi-template",
+    "payload": {
+      "selection": {
+        "version_id": "864ec2c6-1c7c-40ab-9198-f7704eb94ffe",
+        "analysis_id": "9b7850b5-6f56-4df9-a33a-526cf2d5b820",
+        "node_id": "2eb8f78d2b527aa5ef25cfc6",
+        "path": "backend/app/alembic/env.py",
+        "page": "code"
+      },
+      "question": "Explain run_migrations_offline using visible statements and calls. Do not infer unshown behavior.",
+      "level": "developer",
+      "regenerate": true,
+      "conversation_ids": []
+    },
+    "job": {
+      "id": "ee3bf9db-f21d-4bb1-913c-adfa270fb735",
+      "version_id": "864ec2c6-1c7c-40ab-9198-f7704eb94ffe",
+      "analysis_id": "9b7850b5-6f56-4df9-a33a-526cf2d5b820",
+      "status": "completed",
+      "error_code": null,
+      "error_message": null,
+      "result": {
+        "claims": [
+          {
+            "id": "1",
+            "category": "ai_inferred",
+            "text": "The function run_migrations_offline configures context with a URL from get_url, then runs migrations in a transaction.",
+            "evidence_ids": [
+              "79d7d0b736953574632e3cea98889cac3c28f74d34bb7b3d728284ad68e4a02c"
+            ],
+            "support_check": "identifier_anchor_validated_not_semantically_proven"
+          },
+          {
+            "id": "2",
+            "category": "ai_inferred",
+            "text": "get_url returns the string value of settings.SQLALCHEMY_DATABASE_URI.",
+            "evidence_ids": [
+              "d10b75c20659990c771c81993c55b1519ca482398211c15dd0ea75a6eb464421"
+            ],
+            "support_check": "identifier_anchor_validated_not_semantically_proven"
+          }
+        ],
+        "uncertainty": "These explanations are interpretations of static source.",
+        "evidence": [
+          {
+            "category": "source_confirmed",
+            "id": "79d7d0b736953574632e3cea98889cac3c28f74d34bb7b3d728284ad68e4a02c",
+            "project_id": "b607dc9e-178a-4b97-bff7-1f191c6bf438",
+            "version_id": "864ec2c6-1c7c-40ab-9198-f7704eb94ffe",
+            "analysis_id": "9b7850b5-6f56-4df9-a33a-526cf2d5b820",
+            "producer_version": "pi-2.3",
+            "symbol_id": "2eb8f78d2b527aa5ef25cfc6",
+            "declared_route": null,
+            "file_id": "ebb179b8-82ca-43ad-8faa-04861ce55b39",
+            "path": "backend/app/alembic/env.py",
+            "sha256": "02cdd530d8bc068a11f98fd04c7744e24f87393a095abf9df1557483461e728f",
+            "start_line": 36,
+            "end_line": 51,
+            "lines": [
+              "def run_migrations_offline():",
+              "    \"\"\"Run migrations in 'offline' mode.",
+              "",
+              "    This configures the context with just a URL",
+              "    and not an Engine, though an Engine is acceptable",
+              "    here as well.  By skipping the Engine creation",
+              "    we don't even need a DBAPI to be available.",
+              "",
+              "    Calls to context.execute() here emit the given string to the",
+              "    script output.",
+              "",
+              "    \"\"\"",
+              "    url = get_url()",
+              "    context.configure(",
+              "        url=url, target_metadata=target_metadata, literal_binds=True, compare_type=True",
+              "    )"
+            ]
+          },
+          {
+            "category": "source_confirmed",
+            "id": "0d3b93aa5248e87907e9ba52999f95c34ca7cfbedd3045662e23b53c0a02dc70",
+            "project_id": "b607dc9e-178a-4b97-bff7-1f191c6bf438",
+            "version_id": "864ec2c6-1c7c-40ab-9198-f7704eb94ffe",
+            "analysis_id": "9b7850b5-6f56-4df9-a33a-526cf2d5b820",
+            "producer_version": "pi-2.3",
+            "symbol_id": "2eb8f78d2b527aa5ef25cfc6",
+            "declared_route": null,
+            "file_id": "ebb179b8-82ca-43ad-8faa-04861ce55b39",
+            "path": "backend/app/alembic/env.py",
+            "sha256": "02cdd530d8bc068a11f98fd04c7744e24f87393a095abf9df1557483461e728f",
+            "start_line": 52,
+            "end_line": 54,
+            "lines": [
+              "",
+              "    with context.begin_transaction():",
+              "        context.run_migrations()"
+            ]
+          },
+          {
+            "category": "source_confirmed",
+            "id": "d10b75c20659990c771c81993c55b1519ca482398211c15dd0ea75a6eb464421",
+            "project_id": "b607dc9e-178a-4b97-bff7-1f191c6bf438",
+            "version_id": "864ec2c6-1c7c-40ab-9198-f7704eb94ffe",
+            "analysis_id": "9b7850b5-6f56-4df9-a33a-526cf2d5b820",
+            "producer_version": "pi-2.3",
+            "symbol_id": "3ccddaab59ec72293d89ed54",
+            "declared_route": null,
+            "file_id": "ebb179b8-82ca-43ad-8faa-04861ce55b39",
+            "path": "backend/app/alembic/env.py",
+            "sha256": "02cdd530d8bc068a11f98fd04c7744e24f87393a095abf9df1557483461e728f",
+            "start_line": 32,
+            "end_line": 33,
+            "lines": [
+              "def get_url():",
+              "    return str(settings.SQLALCHEMY_DATABASE_URI)"
+            ]
+          }
+        ],
+        "model": "qwen3.5:4b",
+        "model_digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+        "prompt_version": 22,
+        "index_version": 1,
+        "generation_ms": 14250,
+        "generation_metrics": {
+          "prompt_bytes": 1958,
+          "system_bytes": 2435,
+          "response_bytes": 496,
+          "prompt_tokens": 1018,
+          "completion_tokens": 151,
+          "time_to_first_token_ms": 3781
+        },
+        "teaching": {
+          "concept_definition": "A function is a named unit of reusable code that can accept inputs and return a value.",
+          "concept_origin": "reference_glossary",
+          "study_question": null,
+          "next_reading": {
+            "id": "3",
+            "category": "ai_inferred",
+            "text": "Read run_migrations_offline in the cited static source.",
+            "evidence_ids": [
+              "79d7d0b736953574632e3cea98889cac3c28f74d34bb7b3d728284ad68e4a02c"
+            ],
+            "support_check": "structured_reading_target_validated"
+          },
+          "next_action": "read"
+        }
+      },
+      "cached": false
+    },
+    "wall_ms": 15453,
+    "source_bytes_validated": true
+  },
+  {
+    "repeat": 1,
+    "case": "https://github.com/pallets/flask",
+    "payload": {
+      "selection": {
+        "version_id": "7fb76c97-8d16-483d-b510-bd6a356457d8",
+        "analysis_id": "67f460a4-2a53-49b3-bfd7-04cedf2c4004",
+        "node_id": "6980ed1439c944a87f4f8fd3",
+        "path": "docs/conf.py",
+        "page": "code"
+      },
+      "question": "Explain setup using visible statements and calls. Do not infer unshown behavior.",
+      "level": "developer",
+      "regenerate": true,
+      "conversation_ids": []
+    },
+    "job": {
+      "id": "78f8c530-f273-4dd1-b509-853f28a6552e",
+      "version_id": "7fb76c97-8d16-483d-b510-bd6a356457d8",
+      "analysis_id": "67f460a4-2a53-49b3-bfd7-04cedf2c4004",
+      "status": "completed",
+      "error_code": null,
+      "error_message": null,
+      "result": {
+        "claims": [
+          {
+            "id": "1",
+            "category": "ai_inferred",
+            "text": "The setup function calls app.add_role with the gh alias and github_link.",
+            "evidence_ids": [
+              "f6b919884a6346a16ee7d3d1806c3a211721acac895cbf1be55d2ce809154d8a"
+            ],
+            "support_check": "identifier_anchor_validated_not_semantically_proven"
+          }
+        ],
+        "uncertainty": "These explanations are interpretations of static source.",
+        "evidence": [
+          {
+            "category": "source_confirmed",
+            "id": "f6b919884a6346a16ee7d3d1806c3a211721acac895cbf1be55d2ce809154d8a",
+            "project_id": "2b8fa2b8-b0ce-4ee7-a658-9452bd490d73",
+            "version_id": "7fb76c97-8d16-483d-b510-bd6a356457d8",
+            "analysis_id": "67f460a4-2a53-49b3-bfd7-04cedf2c4004",
+            "producer_version": "pi-2.3",
+            "symbol_id": "6980ed1439c944a87f4f8fd3",
+            "declared_route": null,
+            "file_id": "59255e5a-dd05-4901-98e6-c89a0a85677c",
+            "path": "docs/conf.py",
+            "sha256": "a9732cff1ca5ee0420bc5f656df105c32cea32389033742c8f46dffab3b435cd",
+            "start_line": 100,
+            "end_line": 101,
+            "lines": [
+              "def setup(app):",
+              "    app.add_role(\"gh\", github_link)"
+            ]
+          }
+        ],
+        "model": "qwen3.5:4b",
+        "model_digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+        "prompt_version": 22,
+        "index_version": 1,
+        "generation_ms": 10750,
+        "generation_metrics": {
+          "prompt_bytes": 492,
+          "system_bytes": 2435,
+          "response_bytes": 340,
+          "prompt_tokens": 607,
+          "completion_tokens": 121,
+          "time_to_first_token_ms": 2172
+        },
+        "teaching": {
+          "concept_definition": "A function is a named unit of reusable code that can accept inputs and return a value.",
+          "concept_origin": "reference_glossary",
+          "study_question": null,
+          "next_reading": {
+            "id": "2",
+            "category": "ai_inferred",
+            "text": "Read setup in the cited static source.",
+            "evidence_ids": [
+              "f6b919884a6346a16ee7d3d1806c3a211721acac895cbf1be55d2ce809154d8a"
+            ],
+            "support_check": "structured_reading_target_validated"
+          },
+          "next_action": "read"
+        }
+      },
+      "cached": false
+    },
+    "wall_ms": 12188,
+    "source_bytes_validated": true
+  },
+  {
+    "repeat": 1,
+    "case": "express-narrow",
+    "payload": {
+      "selection": {
+        "version_id": "17002703-d8e7-45cc-a85e-aa495b16ed9e",
+        "analysis_id": "65fc45dc-d706-4ace-9182-f98bf411f9d9",
+        "node_id": "21e73a0e6cd892fef078df6f",
+        "path": "examples/auth/index.js",
+        "page": "code"
+      },
+      "question": "Explain restrict using the visible req.session.user condition, next and res.redirect calls.",
+      "level": "developer",
+      "regenerate": true
+    },
+    "job": {
+      "id": "3720d4d1-fe90-4c95-b4c1-28e4aae485e6",
+      "version_id": "17002703-d8e7-45cc-a85e-aa495b16ed9e",
+      "analysis_id": "65fc45dc-d706-4ace-9182-f98bf411f9d9",
+      "status": "completed",
+      "error_code": null,
+      "error_message": null,
+      "result": {
+        "claims": [
+          {
+            "id": "1",
+            "category": "ai_inferred",
+            "text": "The restrict function checks req.session.user. If present, it calls next(). Otherwise, it sets req.session.error and res.redirect('/login').",
+            "evidence_ids": [
+              "e757a371b5e3c30d9dbe7cc4c6ceb313d26322600e529268f1a3d0fff0f5260c"
+            ],
+            "support_check": "identifier_anchor_validated_not_semantically_proven"
+          }
+        ],
+        "uncertainty": "These explanations are interpretations of static source.",
+        "evidence": [
+          {
+            "category": "source_confirmed",
+            "id": "e757a371b5e3c30d9dbe7cc4c6ceb313d26322600e529268f1a3d0fff0f5260c",
+            "project_id": "01fe6444-e0ed-40b4-8428-6b4951b0c260",
+            "version_id": "17002703-d8e7-45cc-a85e-aa495b16ed9e",
+            "analysis_id": "65fc45dc-d706-4ace-9182-f98bf411f9d9",
+            "producer_version": "pi-2.3",
+            "symbol_id": "21e73a0e6cd892fef078df6f",
+            "declared_route": null,
+            "file_id": "246b939d-0391-4eff-a105-06b149962f4a",
+            "path": "examples/auth/index.js",
+            "sha256": "4acca9f794d50f57c41967b471031f7410cc61a2b979c86ad0f264567f06e69b",
+            "start_line": 75,
+            "end_line": 82,
+            "lines": [
+              "function restrict(req, res, next) {",
+              "  if (req.session.user) {",
+              "    next();",
+              "  } else {",
+              "    req.session.error = 'Access denied!';",
+              "    res.redirect('/login');",
+              "  }",
+              "}"
+            ]
+          }
+        ],
+        "model": "qwen3.5:4b",
+        "model_digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+        "prompt_version": 22,
+        "index_version": 1,
+        "generation_ms": 10922,
+        "generation_metrics": {
+          "prompt_bytes": 686,
+          "system_bytes": 2435,
+          "response_bytes": 386,
+          "prompt_tokens": 666,
+          "completion_tokens": 122,
+          "time_to_first_token_ms": 2203
+        },
+        "teaching": {
+          "concept_definition": "A function is a named unit of reusable code that can accept inputs and return a value.",
+          "concept_origin": "reference_glossary",
+          "study_question": null,
+          "next_reading": {
+            "id": "2",
+            "category": "ai_inferred",
+            "text": "Read restrict in the cited static source.",
+            "evidence_ids": [
+              "e757a371b5e3c30d9dbe7cc4c6ceb313d26322600e529268f1a3d0fff0f5260c"
+            ],
+            "support_check": "structured_reading_target_validated"
+          },
+          "next_action": "read"
+        }
+      },
+      "cached": false
+    },
+    "wall_ms": 12218,
+    "source_bytes_validated": true
+  },
+  {
+    "repeat": 1,
+    "case": "flask-narrow",
+    "payload": {
+      "selection": {
+        "version_id": "7fb76c97-8d16-483d-b510-bd6a356457d8",
+        "analysis_id": "67f460a4-2a53-49b3-bfd7-04cedf2c4004",
+        "node_id": "6980ed1439c944a87f4f8fd3",
+        "path": "docs/conf.py",
+        "page": "code"
+      },
+      "question": "Explain setup using the visible app.add_role call and github_link argument.",
+      "level": "developer",
+      "regenerate": true
+    },
+    "job": {
+      "id": "4159701e-a82c-4d72-bc85-b73d445ba31f",
+      "version_id": "7fb76c97-8d16-483d-b510-bd6a356457d8",
+      "analysis_id": "67f460a4-2a53-49b3-bfd7-04cedf2c4004",
+      "status": "completed",
+      "error_code": null,
+      "error_message": null,
+      "result": {
+        "claims": [
+          {
+            "id": "1",
+            "category": "ai_inferred",
+            "text": "The setup function calls app.add_role with the gh string and github_link argument.",
+            "evidence_ids": [
+              "f6b919884a6346a16ee7d3d1806c3a211721acac895cbf1be55d2ce809154d8a"
+            ],
+            "support_check": "identifier_anchor_validated_not_semantically_proven"
+          }
+        ],
+        "uncertainty": "These explanations are interpretations of static source.",
+        "evidence": [
+          {
+            "category": "source_confirmed",
+            "id": "f6b919884a6346a16ee7d3d1806c3a211721acac895cbf1be55d2ce809154d8a",
+            "project_id": "2b8fa2b8-b0ce-4ee7-a658-9452bd490d73",
+            "version_id": "7fb76c97-8d16-483d-b510-bd6a356457d8",
+            "analysis_id": "67f460a4-2a53-49b3-bfd7-04cedf2c4004",
+            "producer_version": "pi-2.3",
+            "symbol_id": "6980ed1439c944a87f4f8fd3",
+            "declared_route": null,
+            "file_id": "59255e5a-dd05-4901-98e6-c89a0a85677c",
+            "path": "docs/conf.py",
+            "sha256": "a9732cff1ca5ee0420bc5f656df105c32cea32389033742c8f46dffab3b435cd",
+            "start_line": 100,
+            "end_line": 101,
+            "lines": [
+              "def setup(app):",
+              "    app.add_role(\"gh\", github_link)"
+            ]
+          }
+        ],
+        "model": "qwen3.5:4b",
+        "model_digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+        "prompt_version": 22,
+        "index_version": 1,
+        "generation_ms": 10641,
+        "generation_metrics": {
+          "prompt_bytes": 487,
+          "system_bytes": 2435,
+          "response_bytes": 356,
+          "prompt_tokens": 606,
+          "completion_tokens": 123,
+          "time_to_first_token_ms": 1953
+        },
+        "teaching": {
+          "concept_definition": "A function is a named unit of reusable code that can accept inputs and return a value.",
+          "concept_origin": "reference_glossary",
+          "study_question": null,
+          "next_reading": {
+            "id": "2",
+            "category": "ai_inferred",
+            "text": "Read github_link in the cited static source.",
+            "evidence_ids": [
+              "f6b919884a6346a16ee7d3d1806c3a211721acac895cbf1be55d2ce809154d8a"
+            ],
+            "support_check": "structured_reading_target_validated"
+          },
+          "next_action": "read"
+        }
+      },
+      "cached": false
+    },
+    "wall_ms": 12203,
+    "source_bytes_validated": true
+  },
+  {
+    "repeat": 1,
+    "case": "https://github.com/fastapi/full-stack-fastapi-template",
+    "payload": {
+      "selection": {
+        "version_id": "864ec2c6-1c7c-40ab-9198-f7704eb94ffe",
+        "analysis_id": "9b7850b5-6f56-4df9-a33a-526cf2d5b820",
+        "node_id": "2eb8f78d2b527aa5ef25cfc6",
+        "path": "backend/app/alembic/env.py",
+        "page": "code"
+      },
+      "question": "Explain run_migrations_offline using visible statements and calls. Do not infer unshown behavior.",
+      "level": "developer",
+      "regenerate": true,
+      "conversation_ids": []
+    },
+    "job": {
+      "id": "52b75029-60d4-4331-b439-20fd0d642005",
+      "version_id": "864ec2c6-1c7c-40ab-9198-f7704eb94ffe",
+      "analysis_id": "9b7850b5-6f56-4df9-a33a-526cf2d5b820",
+      "status": "completed",
+      "error_code": null,
+      "error_message": null,
+      "result": {
+        "claims": [
+          {
+            "id": "1",
+            "category": "ai_inferred",
+            "text": "The function run_migrations_offline configures context with a URL from get_url, then runs migrations in a transaction.",
+            "evidence_ids": [
+              "79d7d0b736953574632e3cea98889cac3c28f74d34bb7b3d728284ad68e4a02c"
+            ],
+            "support_check": "identifier_anchor_validated_not_semantically_proven"
+          },
+          {
+            "id": "2",
+            "category": "ai_inferred",
+            "text": "get_url returns the string value of settings.SQLALCHEMY_DATABASE_URI.",
+            "evidence_ids": [
+              "d10b75c20659990c771c81993c55b1519ca482398211c15dd0ea75a6eb464421"
+            ],
+            "support_check": "identifier_anchor_validated_not_semantically_proven"
+          }
+        ],
+        "uncertainty": "These explanations are interpretations of static source.",
+        "evidence": [
+          {
+            "category": "source_confirmed",
+            "id": "79d7d0b736953574632e3cea98889cac3c28f74d34bb7b3d728284ad68e4a02c",
+            "project_id": "b607dc9e-178a-4b97-bff7-1f191c6bf438",
+            "version_id": "864ec2c6-1c7c-40ab-9198-f7704eb94ffe",
+            "analysis_id": "9b7850b5-6f56-4df9-a33a-526cf2d5b820",
+            "producer_version": "pi-2.3",
+            "symbol_id": "2eb8f78d2b527aa5ef25cfc6",
+            "declared_route": null,
+            "file_id": "ebb179b8-82ca-43ad-8faa-04861ce55b39",
+            "path": "backend/app/alembic/env.py",
+            "sha256": "02cdd530d8bc068a11f98fd04c7744e24f87393a095abf9df1557483461e728f",
+            "start_line": 36,
+            "end_line": 51,
+            "lines": [
+              "def run_migrations_offline():",
+              "    \"\"\"Run migrations in 'offline' mode.",
+              "",
+              "    This configures the context with just a URL",
+              "    and not an Engine, though an Engine is acceptable",
+              "    here as well.  By skipping the Engine creation",
+              "    we don't even need a DBAPI to be available.",
+              "",
+              "    Calls to context.execute() here emit the given string to the",
+              "    script output.",
+              "",
+              "    \"\"\"",
+              "    url = get_url()",
+              "    context.configure(",
+              "        url=url, target_metadata=target_metadata, literal_binds=True, compare_type=True",
+              "    )"
+            ]
+          },
+          {
+            "category": "source_confirmed",
+            "id": "0d3b93aa5248e87907e9ba52999f95c34ca7cfbedd3045662e23b53c0a02dc70",
+            "project_id": "b607dc9e-178a-4b97-bff7-1f191c6bf438",
+            "version_id": "864ec2c6-1c7c-40ab-9198-f7704eb94ffe",
+            "analysis_id": "9b7850b5-6f56-4df9-a33a-526cf2d5b820",
+            "producer_version": "pi-2.3",
+            "symbol_id": "2eb8f78d2b527aa5ef25cfc6",
+            "declared_route": null,
+            "file_id": "ebb179b8-82ca-43ad-8faa-04861ce55b39",
+            "path": "backend/app/alembic/env.py",
+            "sha256": "02cdd530d8bc068a11f98fd04c7744e24f87393a095abf9df1557483461e728f",
+            "start_line": 52,
+            "end_line": 54,
+            "lines": [
+              "",
+              "    with context.begin_transaction():",
+              "        context.run_migrations()"
+            ]
+          },
+          {
+            "category": "source_confirmed",
+            "id": "d10b75c20659990c771c81993c55b1519ca482398211c15dd0ea75a6eb464421",
+            "project_id": "b607dc9e-178a-4b97-bff7-1f191c6bf438",
+            "version_id": "864ec2c6-1c7c-40ab-9198-f7704eb94ffe",
+            "analysis_id": "9b7850b5-6f56-4df9-a33a-526cf2d5b820",
+            "producer_version": "pi-2.3",
+            "symbol_id": "3ccddaab59ec72293d89ed54",
+            "declared_route": null,
+            "file_id": "ebb179b8-82ca-43ad-8faa-04861ce55b39",
+            "path": "backend/app/alembic/env.py",
+            "sha256": "02cdd530d8bc068a11f98fd04c7744e24f87393a095abf9df1557483461e728f",
+            "start_line": 32,
+            "end_line": 33,
+            "lines": [
+              "def get_url():",
+              "    return str(settings.SQLALCHEMY_DATABASE_URI)"
+            ]
+          }
+        ],
+        "model": "qwen3.5:4b",
+        "model_digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+        "prompt_version": 22,
+        "index_version": 1,
+        "generation_ms": 15094,
+        "generation_metrics": {
+          "prompt_bytes": 1958,
+          "system_bytes": 2435,
+          "response_bytes": 496,
+          "prompt_tokens": 1018,
+          "completion_tokens": 151,
+          "time_to_first_token_ms": 797
+        },
+        "teaching": {
+          "concept_definition": "A function is a named unit of reusable code that can accept inputs and return a value.",
+          "concept_origin": "reference_glossary",
+          "study_question": null,
+          "next_reading": {
+            "id": "3",
+            "category": "ai_inferred",
+            "text": "Read run_migrations_offline in the cited static source.",
+            "evidence_ids": [
+              "79d7d0b736953574632e3cea98889cac3c28f74d34bb7b3d728284ad68e4a02c"
+            ],
+            "support_check": "structured_reading_target_validated"
+          },
+          "next_action": "read"
+        }
+      },
+      "cached": false
+    },
+    "wall_ms": 16766,
+    "source_bytes_validated": true
+  },
+  {
+    "repeat": 2,
+    "case": "https://github.com/pallets/flask",
+    "payload": {
+      "selection": {
+        "version_id": "7fb76c97-8d16-483d-b510-bd6a356457d8",
+        "analysis_id": "67f460a4-2a53-49b3-bfd7-04cedf2c4004",
+        "node_id": "6980ed1439c944a87f4f8fd3",
+        "path": "docs/conf.py",
+        "page": "code"
+      },
+      "question": "Explain setup using visible statements and calls. Do not infer unshown behavior.",
+      "level": "developer",
+      "regenerate": true,
+      "conversation_ids": []
+    },
+    "job": {
+      "id": "1e99b068-280a-4558-ab12-0d21aba7ea1c",
+      "version_id": "7fb76c97-8d16-483d-b510-bd6a356457d8",
+      "analysis_id": "67f460a4-2a53-49b3-bfd7-04cedf2c4004",
+      "status": "completed",
+      "error_code": null,
+      "error_message": null,
+      "result": {
+        "claims": [
+          {
+            "id": "1",
+            "category": "ai_inferred",
+            "text": "The setup function calls app.add_role with the gh alias and github_link.",
+            "evidence_ids": [
+              "f6b919884a6346a16ee7d3d1806c3a211721acac895cbf1be55d2ce809154d8a"
+            ],
+            "support_check": "identifier_anchor_validated_not_semantically_proven"
+          }
+        ],
+        "uncertainty": "These explanations are interpretations of static source.",
+        "evidence": [
+          {
+            "category": "source_confirmed",
+            "id": "f6b919884a6346a16ee7d3d1806c3a211721acac895cbf1be55d2ce809154d8a",
+            "project_id": "2b8fa2b8-b0ce-4ee7-a658-9452bd490d73",
+            "version_id": "7fb76c97-8d16-483d-b510-bd6a356457d8",
+            "analysis_id": "67f460a4-2a53-49b3-bfd7-04cedf2c4004",
+            "producer_version": "pi-2.3",
+            "symbol_id": "6980ed1439c944a87f4f8fd3",
+            "declared_route": null,
+            "file_id": "59255e5a-dd05-4901-98e6-c89a0a85677c",
+            "path": "docs/conf.py",
+            "sha256": "a9732cff1ca5ee0420bc5f656df105c32cea32389033742c8f46dffab3b435cd",
+            "start_line": 100,
+            "end_line": 101,
+            "lines": [
+              "def setup(app):",
+              "    app.add_role(\"gh\", github_link)"
+            ]
+          }
+        ],
+        "model": "qwen3.5:4b",
+        "model_digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+        "prompt_version": 22,
+        "index_version": 1,
+        "generation_ms": 11828,
+        "generation_metrics": {
+          "prompt_bytes": 492,
+          "system_bytes": 2435,
+          "response_bytes": 340,
+          "prompt_tokens": 607,
+          "completion_tokens": 121,
+          "time_to_first_token_ms": 2297
+        },
+        "teaching": {
+          "concept_definition": "A function is a named unit of reusable code that can accept inputs and return a value.",
+          "concept_origin": "reference_glossary",
+          "study_question": null,
+          "next_reading": {
+            "id": "2",
+            "category": "ai_inferred",
+            "text": "Read setup in the cited static source.",
+            "evidence_ids": [
+              "f6b919884a6346a16ee7d3d1806c3a211721acac895cbf1be55d2ce809154d8a"
+            ],
+            "support_check": "structured_reading_target_validated"
+          },
+          "next_action": "read"
+        }
+      },
+      "cached": false
+    },
+    "wall_ms": 13203,
+    "source_bytes_validated": true
+  },
+  {
+    "repeat": 2,
+    "case": "express-narrow",
+    "payload": {
+      "selection": {
+        "version_id": "17002703-d8e7-45cc-a85e-aa495b16ed9e",
+        "analysis_id": "65fc45dc-d706-4ace-9182-f98bf411f9d9",
+        "node_id": "21e73a0e6cd892fef078df6f",
+        "path": "examples/auth/index.js",
+        "page": "code"
+      },
+      "question": "Explain restrict using the visible req.session.user condition, next and res.redirect calls.",
+      "level": "developer",
+      "regenerate": true
+    },
+    "job": {
+      "id": "027ce85d-b28f-41a8-9f92-b0e0b6f11f5c",
+      "version_id": "17002703-d8e7-45cc-a85e-aa495b16ed9e",
+      "analysis_id": "65fc45dc-d706-4ace-9182-f98bf411f9d9",
+      "status": "completed",
+      "error_code": null,
+      "error_message": null,
+      "result": {
+        "claims": [
+          {
+            "id": "1",
+            "category": "ai_inferred",
+            "text": "The restrict function checks req.session.user. If present, it calls next(). Otherwise, it sets req.session.error and res.redirect('/login').",
+            "evidence_ids": [
+              "e757a371b5e3c30d9dbe7cc4c6ceb313d26322600e529268f1a3d0fff0f5260c"
+            ],
+            "support_check": "identifier_anchor_validated_not_semantically_proven"
+          }
+        ],
+        "uncertainty": "These explanations are interpretations of static source.",
+        "evidence": [
+          {
+            "category": "source_confirmed",
+            "id": "e757a371b5e3c30d9dbe7cc4c6ceb313d26322600e529268f1a3d0fff0f5260c",
+            "project_id": "01fe6444-e0ed-40b4-8428-6b4951b0c260",
+            "version_id": "17002703-d8e7-45cc-a85e-aa495b16ed9e",
+            "analysis_id": "65fc45dc-d706-4ace-9182-f98bf411f9d9",
+            "producer_version": "pi-2.3",
+            "symbol_id": "21e73a0e6cd892fef078df6f",
+            "declared_route": null,
+            "file_id": "246b939d-0391-4eff-a105-06b149962f4a",
+            "path": "examples/auth/index.js",
+            "sha256": "4acca9f794d50f57c41967b471031f7410cc61a2b979c86ad0f264567f06e69b",
+            "start_line": 75,
+            "end_line": 82,
+            "lines": [
+              "function restrict(req, res, next) {",
+              "  if (req.session.user) {",
+              "    next();",
+              "  } else {",
+              "    req.session.error = 'Access denied!';",
+              "    res.redirect('/login');",
+              "  }",
+              "}"
+            ]
+          }
+        ],
+        "model": "qwen3.5:4b",
+        "model_digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+        "prompt_version": 22,
+        "index_version": 1,
+        "generation_ms": 10937,
+        "generation_metrics": {
+          "prompt_bytes": 686,
+          "system_bytes": 2435,
+          "response_bytes": 386,
+          "prompt_tokens": 666,
+          "completion_tokens": 122,
+          "time_to_first_token_ms": 2109
+        },
+        "teaching": {
+          "concept_definition": "A function is a named unit of reusable code that can accept inputs and return a value.",
+          "concept_origin": "reference_glossary",
+          "study_question": null,
+          "next_reading": {
+            "id": "2",
+            "category": "ai_inferred",
+            "text": "Read restrict in the cited static source.",
+            "evidence_ids": [
+              "e757a371b5e3c30d9dbe7cc4c6ceb313d26322600e529268f1a3d0fff0f5260c"
+            ],
+            "support_check": "structured_reading_target_validated"
+          },
+          "next_action": "read"
+        }
+      },
+      "cached": false
+    },
+    "wall_ms": 12234,
+    "source_bytes_validated": true
+  },
+  {
+    "repeat": 2,
+    "case": "flask-narrow",
+    "payload": {
+      "selection": {
+        "version_id": "7fb76c97-8d16-483d-b510-bd6a356457d8",
+        "analysis_id": "67f460a4-2a53-49b3-bfd7-04cedf2c4004",
+        "node_id": "6980ed1439c944a87f4f8fd3",
+        "path": "docs/conf.py",
+        "page": "code"
+      },
+      "question": "Explain setup using the visible app.add_role call and github_link argument.",
+      "level": "developer",
+      "regenerate": true
+    },
+    "job": {
+      "id": "efa91432-9341-4751-9d17-57617277395f",
+      "version_id": "7fb76c97-8d16-483d-b510-bd6a356457d8",
+      "analysis_id": "67f460a4-2a53-49b3-bfd7-04cedf2c4004",
+      "status": "completed",
+      "error_code": null,
+      "error_message": null,
+      "result": {
+        "claims": [
+          {
+            "id": "1",
+            "category": "ai_inferred",
+            "text": "The setup function calls app.add_role with the gh string and github_link argument.",
+            "evidence_ids": [
+              "f6b919884a6346a16ee7d3d1806c3a211721acac895cbf1be55d2ce809154d8a"
+            ],
+            "support_check": "identifier_anchor_validated_not_semantically_proven"
+          }
+        ],
+        "uncertainty": "These explanations are interpretations of static source.",
+        "evidence": [
+          {
+            "category": "source_confirmed",
+            "id": "f6b919884a6346a16ee7d3d1806c3a211721acac895cbf1be55d2ce809154d8a",
+            "project_id": "2b8fa2b8-b0ce-4ee7-a658-9452bd490d73",
+            "version_id": "7fb76c97-8d16-483d-b510-bd6a356457d8",
+            "analysis_id": "67f460a4-2a53-49b3-bfd7-04cedf2c4004",
+            "producer_version": "pi-2.3",
+            "symbol_id": "6980ed1439c944a87f4f8fd3",
+            "declared_route": null,
+            "file_id": "59255e5a-dd05-4901-98e6-c89a0a85677c",
+            "path": "docs/conf.py",
+            "sha256": "a9732cff1ca5ee0420bc5f656df105c32cea32389033742c8f46dffab3b435cd",
+            "start_line": 100,
+            "end_line": 101,
+            "lines": [
+              "def setup(app):",
+              "    app.add_role(\"gh\", github_link)"
+            ]
+          }
+        ],
+        "model": "qwen3.5:4b",
+        "model_digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+        "prompt_version": 22,
+        "index_version": 1,
+        "generation_ms": 10750,
+        "generation_metrics": {
+          "prompt_bytes": 487,
+          "system_bytes": 2435,
+          "response_bytes": 356,
+          "prompt_tokens": 606,
+          "completion_tokens": 123,
+          "time_to_first_token_ms": 1984
+        },
+        "teaching": {
+          "concept_definition": "A function is a named unit of reusable code that can accept inputs and return a value.",
+          "concept_origin": "reference_glossary",
+          "study_question": null,
+          "next_reading": {
+            "id": "2",
+            "category": "ai_inferred",
+            "text": "Read github_link in the cited static source.",
+            "evidence_ids": [
+              "f6b919884a6346a16ee7d3d1806c3a211721acac895cbf1be55d2ce809154d8a"
+            ],
+            "support_check": "structured_reading_target_validated"
+          },
+          "next_action": "read"
+        }
+      },
+      "cached": false
+    },
+    "wall_ms": 12266,
+    "source_bytes_validated": true
+  },
+  {
+    "repeat": 2,
+    "case": "https://github.com/fastapi/full-stack-fastapi-template",
+    "payload": {
+      "selection": {
+        "version_id": "864ec2c6-1c7c-40ab-9198-f7704eb94ffe",
+        "analysis_id": "9b7850b5-6f56-4df9-a33a-526cf2d5b820",
+        "node_id": "2eb8f78d2b527aa5ef25cfc6",
+        "path": "backend/app/alembic/env.py",
+        "page": "code"
+      },
+      "question": "Explain run_migrations_offline using visible statements and calls. Do not infer unshown behavior.",
+      "level": "developer",
+      "regenerate": true,
+      "conversation_ids": []
+    },
+    "job": {
+      "id": "751b3ce3-3516-412f-b400-7e48309785c8",
+      "version_id": "864ec2c6-1c7c-40ab-9198-f7704eb94ffe",
+      "analysis_id": "9b7850b5-6f56-4df9-a33a-526cf2d5b820",
+      "status": "completed",
+      "error_code": null,
+      "error_message": null,
+      "result": {
+        "claims": [
+          {
+            "id": "1",
+            "category": "ai_inferred",
+            "text": "The function run_migrations_offline configures context with a URL from get_url, then runs migrations in a transaction.",
+            "evidence_ids": [
+              "79d7d0b736953574632e3cea98889cac3c28f74d34bb7b3d728284ad68e4a02c"
+            ],
+            "support_check": "identifier_anchor_validated_not_semantically_proven"
+          },
+          {
+            "id": "2",
+            "category": "ai_inferred",
+            "text": "get_url returns the string value of settings.SQLALCHEMY_DATABASE_URI.",
+            "evidence_ids": [
+              "d10b75c20659990c771c81993c55b1519ca482398211c15dd0ea75a6eb464421"
+            ],
+            "support_check": "identifier_anchor_validated_not_semantically_proven"
+          }
+        ],
+        "uncertainty": "These explanations are interpretations of static source.",
+        "evidence": [
+          {
+            "category": "source_confirmed",
+            "id": "79d7d0b736953574632e3cea98889cac3c28f74d34bb7b3d728284ad68e4a02c",
+            "project_id": "b607dc9e-178a-4b97-bff7-1f191c6bf438",
+            "version_id": "864ec2c6-1c7c-40ab-9198-f7704eb94ffe",
+            "analysis_id": "9b7850b5-6f56-4df9-a33a-526cf2d5b820",
+            "producer_version": "pi-2.3",
+            "symbol_id": "2eb8f78d2b527aa5ef25cfc6",
+            "declared_route": null,
+            "file_id": "ebb179b8-82ca-43ad-8faa-04861ce55b39",
+            "path": "backend/app/alembic/env.py",
+            "sha256": "02cdd530d8bc068a11f98fd04c7744e24f87393a095abf9df1557483461e728f",
+            "start_line": 36,
+            "end_line": 51,
+            "lines": [
+              "def run_migrations_offline():",
+              "    \"\"\"Run migrations in 'offline' mode.",
+              "",
+              "    This configures the context with just a URL",
+              "    and not an Engine, though an Engine is acceptable",
+              "    here as well.  By skipping the Engine creation",
+              "    we don't even need a DBAPI to be available.",
+              "",
+              "    Calls to context.execute() here emit the given string to the",
+              "    script output.",
+              "",
+              "    \"\"\"",
+              "    url = get_url()",
+              "    context.configure(",
+              "        url=url, target_metadata=target_metadata, literal_binds=True, compare_type=True",
+              "    )"
+            ]
+          },
+          {
+            "category": "source_confirmed",
+            "id": "0d3b93aa5248e87907e9ba52999f95c34ca7cfbedd3045662e23b53c0a02dc70",
+            "project_id": "b607dc9e-178a-4b97-bff7-1f191c6bf438",
+            "version_id": "864ec2c6-1c7c-40ab-9198-f7704eb94ffe",
+            "analysis_id": "9b7850b5-6f56-4df9-a33a-526cf2d5b820",
+            "producer_version": "pi-2.3",
+            "symbol_id": "2eb8f78d2b527aa5ef25cfc6",
+            "declared_route": null,
+            "file_id": "ebb179b8-82ca-43ad-8faa-04861ce55b39",
+            "path": "backend/app/alembic/env.py",
+            "sha256": "02cdd530d8bc068a11f98fd04c7744e24f87393a095abf9df1557483461e728f",
+            "start_line": 52,
+            "end_line": 54,
+            "lines": [
+              "",
+              "    with context.begin_transaction():",
+              "        context.run_migrations()"
+            ]
+          },
+          {
+            "category": "source_confirmed",
+            "id": "d10b75c20659990c771c81993c55b1519ca482398211c15dd0ea75a6eb464421",
+            "project_id": "b607dc9e-178a-4b97-bff7-1f191c6bf438",
+            "version_id": "864ec2c6-1c7c-40ab-9198-f7704eb94ffe",
+            "analysis_id": "9b7850b5-6f56-4df9-a33a-526cf2d5b820",
+            "producer_version": "pi-2.3",
+            "symbol_id": "3ccddaab59ec72293d89ed54",
+            "declared_route": null,
+            "file_id": "ebb179b8-82ca-43ad-8faa-04861ce55b39",
+            "path": "backend/app/alembic/env.py",
+            "sha256": "02cdd530d8bc068a11f98fd04c7744e24f87393a095abf9df1557483461e728f",
+            "start_line": 32,
+            "end_line": 33,
+            "lines": [
+              "def get_url():",
+              "    return str(settings.SQLALCHEMY_DATABASE_URI)"
+            ]
+          }
+        ],
+        "model": "qwen3.5:4b",
+        "model_digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+        "prompt_version": 22,
+        "index_version": 1,
+        "generation_ms": 11532,
+        "generation_metrics": {
+          "prompt_bytes": 1958,
+          "system_bytes": 2435,
+          "response_bytes": 496,
+          "prompt_tokens": 1018,
+          "completion_tokens": 151,
+          "time_to_first_token_ms": 750
+        },
+        "teaching": {
+          "concept_definition": "A function is a named unit of reusable code that can accept inputs and return a value.",
+          "concept_origin": "reference_glossary",
+          "study_question": null,
+          "next_reading": {
+            "id": "3",
+            "category": "ai_inferred",
+            "text": "Read run_migrations_offline in the cited static source.",
+            "evidence_ids": [
+              "79d7d0b736953574632e3cea98889cac3c28f74d34bb7b3d728284ad68e4a02c"
+            ],
+            "support_check": "structured_reading_target_validated"
+          },
+          "next_action": "read"
+        }
+      },
+      "cached": false
+    },
+    "wall_ms": 12906,
+    "source_bytes_validated": true
+  }
+]

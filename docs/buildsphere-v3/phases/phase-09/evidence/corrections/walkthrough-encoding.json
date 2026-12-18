@@ -1,0 +1,26 @@
+{
+  "method": "Timestamped actual browser frames plus a digital tap of the SAME playback graph after its mute control. No physical speaker/acoustic-quality claim.",
+  "audio_offset_seconds": 1.957168212890625,
+  "output_bytes": 860161,
+  "streams": [
+    {
+      "codec_type": "video",
+      "codec_name": "h264",
+      "width": 1440,
+      "height": 1000,
+      "sample_rate": null,
+      "channels": null,
+      "duration": "20.200000"
+    },
+    {
+      "codec_type": "audio",
+      "codec_name": "aac",
+      "width": null,
+      "height": null,
+      "sample_rate": "48000",
+      "channels": 2,
+      "duration": "18.268333"
+    }
+  ],
+  "duration_seconds": "20.204000"
+}

@@ -1,0 +1,47 @@
+[
+  {
+    "repeat": 0,
+    "run": "316041ac-5292-49f8-b645-2fc8cea9508d",
+    "before": "running",
+    "running_delay_ms": 1000,
+    "after": "cancelled",
+    "ack_ms": 344.0,
+    "scope": "Application/worker acknowledgement and HTTP stream cancellation; not GPU or acoustic kernel preemption."
+  },
+  {
+    "repeat": 1,
+    "run": "dcf40ebd-21da-4ae8-80d4-fffa17201d19",
+    "before": "running",
+    "running_delay_ms": 1000,
+    "after": "cancelled",
+    "ack_ms": 515.0,
+    "scope": "Application/worker acknowledgement and HTTP stream cancellation; not GPU or acoustic kernel preemption."
+  },
+  {
+    "repeat": 2,
+    "run": "3d98c5d5-a335-416c-ad05-605040f1621a",
+    "before": "running",
+    "running_delay_ms": 1000,
+    "after": "cancelled",
+    "ack_ms": 172.0,
+    "scope": "Application/worker acknowledgement and HTTP stream cancellation; not GPU or acoustic kernel preemption."
+  },
+  {
+    "repeat": 3,
+    "run": "b66b5d75-4961-4142-8649-ebc549cc0679",
+    "before": "running",
+    "running_delay_ms": 1000,
+    "after": "cancelled",
+    "ack_ms": 219.0,
+    "scope": "Application/worker acknowledgement and HTTP stream cancellation; not GPU or acoustic kernel preemption."
+  },
+  {
+    "repeat": 4,
+    "run": "523fd77b-248d-415e-a71d-7a93ce4a37c5",
+    "before": "running",
+    "running_delay_ms": 1000,
+    "after": "cancelled",
+    "ack_ms": 281.0,
+    "scope": "Application/worker acknowledgement and HTTP stream cancellation; not GPU or acoustic kernel preemption."
+  }
+]
