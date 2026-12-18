@@ -13,4 +13,5 @@ RUN npm ci --ignore-scripts --no-audit --no-fund \
     && mv /root/.cache/ms-playwright /opt/browsers
 ENV PLAYWRIGHT_BROWSERS_PATH=/opt/browsers
 COPY docker/preview/browser.cjs /opt/buildsphere/browser.cjs
+COPY docker/preview/testing.cjs /opt/buildsphere/testing.cjs
 USER 65534:65534

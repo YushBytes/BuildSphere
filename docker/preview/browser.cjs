@@ -5,6 +5,17 @@ const {chromium} = require('playwright');
 // boundary. Neither its screenshots nor application responses are trusted code.
 (async () => {
   const browser = await chromium.launch({headless: true, args: ['--disable-dev-shm-usage', '--disable-gpu']});
+  const testing = require('./testing.cjs')(browser);
+  http.createServer(async (req, res) => {
+    try {
+      let body = '';
+      for await (const chunk of req) {body += chunk; if (body.length > 1600000) throw new Error('Request limit');}
+      if (req.method !== 'POST') throw new Error('Invalid method');
+      const result = await testing.command(JSON.parse(body));
+      res.setHeader('Content-Type','application/json');
+      res.end(JSON.stringify(result));
+    } catch {res.writeHead(422).end('{}');}
+  }).listen(8082,'127.0.0.1');
   const context = await browser.newContext({acceptDownloads: false, serviceWorkers: 'block'});
   await context.route('**/*', route => {
     const url = new URL(route.request().url());

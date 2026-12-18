@@ -1,0 +1,57 @@
+import { readFile, writeFile } from "node:fs/promises";
+import { expect, test } from "@playwright/test";
+import AxeBuilder from "@axe-core/playwright";
+
+test("reviews an actual AI plan and measures private application journeys", async ({page}) => {
+  test.setTimeout(420_000);
+  const fixture = JSON.parse(await readFile("test-results-preview/modern-fixture.json", "utf8"));
+  await page.request.post("/api/session", {data:{userId:fixture.user}});
+  const preview = `/api/bs/v1/projects/${fixture.project}/preview`;
+  const lab = `/api/bs/v1/projects/${fixture.project}/user-testing`;
+  const started = await page.request.post(`${preview}/runs`, {data:{version_id:fixture.version}});
+  expect(started.status()).toBe(202);
+  const run = await started.json();
+  try {
+    await expect.poll(async()=> (await (await page.request.get(`${preview}/runs/current`)).json()).stage,
+      {timeout:60_000}).toBe("running");
+    await page.setViewportSize({width:1440,height:1000});
+    await page.goto(`/projects/${fixture.project}/user-testing`);
+    await page.getByLabel("What should the simulated user accomplish?").fill("A simulated gardener visits the greenhouse using the Visit greenhouse link.");
+    await page.getByLabel("I own this target").check();
+    await page.getByLabel("Allow interactions using disposable preview data.").check();
+    await page.getByRole("button",{name:"Generate persona and task",exact:true}).click();
+    await expect(page.getByRole("button",{name:"Edit plan",exact:true})).toBeVisible({timeout:150_000});
+    await page.screenshot({path:"test-results-preview/running-testing-review.png",fullPage:true});
+    await page.getByRole("button",{name:"Edit plan",exact:true}).click();
+    while(await page.getByRole("button",{name:"Remove step",exact:true}).count()>1)
+      await page.getByRole("button",{name:"Remove step",exact:true}).last().click();
+    await page.getByLabel("Step title",{exact:true}).fill("Visit greenhouse");
+    await page.getByLabel("Action",{exact:true}).selectOption("click");
+    await page.getByLabel("Control role",{exact:true}).selectOption("link");
+    await page.getByLabel("Exact accessible name",{exact:true}).fill("Visit greenhouse");
+    await page.getByLabel("Deterministic assertion",{exact:true}).selectOption("path_equals");
+    await page.getByLabel("Expected result",{exact:true}).fill("/next");
+    await page.getByRole("button",{name:"Save reviewed plan",exact:true}).click();
+    await expect(page.getByRole("button",{name:"Approve and run",exact:true})).toBeEnabled();
+    await page.getByRole("button",{name:"Approve and run",exact:true}).click();
+    await expect(page.getByText("Assertion passed",{exact:false})).toBeVisible({timeout:60_000});
+    await page.screenshot({path:"test-results-preview/running-testing-desktop.png",fullPage:true});
+    await page.getByRole("button",{name:"Generate recommendations",exact:true}).click();
+    await expect(page.getByRole("button",{name:"Generate recommendations",exact:true})).toBeEnabled({timeout:120_000});
+    await page.getByRole("button",{name:"recommendations",exact:true}).click();
+    await expect(page.getByRole("heading",{name:"AI interpretations",exact:true})).toBeVisible();
+    await page.setViewportSize({width:390,height:844});
+    await page.screenshot({path:"test-results-preview/running-testing-mobile.png",fullPage:true});
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth)).toBe(false);
+    const accessibility = await new AxeBuilder({page}).include('section[aria-labelledby="user-testing-title"]').analyze();
+    expect(accessibility.violations).toEqual([]);
+    const sessions = await (await page.request.get(`${lab}/sessions`)).json();
+    const measured = await (await page.request.get(`${lab}/sessions/${sessions.items[0].id}`)).json();
+    expect(measured.status).toBe("passed");
+    expect(measured.proposal.provider).toBe("ollama");
+    expect(measured.interpretation.findings.length).toBeGreaterThan(0);
+    await writeFile("test-results-preview/testing-evidence.json",JSON.stringify(measured,null,2));
+  } finally {
+    await page.request.post(`${preview}/runs/${run.id}/stop`,{data:{version_id:fixture.version}});
+  }
+});

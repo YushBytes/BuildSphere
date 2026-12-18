@@ -24,11 +24,13 @@ set -eu
 while [ ! -f /input/.bs-ready ]; do sleep 1; done
 cd /input
 case "$1" in
-  vite|express|flask)
+  vite|express|flask|lab)
     /usr/local/bin/node /opt/buildsphere/browser.cjs &
     ;;
 esac
 case "$1" in
+  lab)
+    exec /usr/local/bin/python -I -m http.server 8080 --bind 127.0.0.1 --directory /input ;;
   vite)
     ln -s /opt/buildsphere/node_modules /input/node_modules
     /usr/local/bin/node /opt/buildsphere/node_modules/vite/bin/vite.js build --configLoader runner
@@ -91,7 +93,7 @@ print(json.dumps([r.status, (r.getheader("Content-Type") or "").split(";", 1)[0]
 
 class PreviewRuntime(DockerBackend):
     def image_for(self, stack: str) -> str:
-        key = "preview-modern" if stack in {"vite", "express", "flask"} else "python-3.12"
+        key = "preview-modern" if stack in {"vite", "express", "flask", "lab"} else "python-3.12"
         image = get_settings().sandbox_images.get(key)
         if not image:
             raise RuntimeUnavailable("PREVIEW_IMAGE", "The digest-pinned offline preview image is unavailable.")
@@ -113,7 +115,7 @@ class PreviewRuntime(DockerBackend):
 
     def launch(self, job: PreparedJob, stack: str, progress: Callable[[str], bool]) -> None:
         self.verify()
-        modern = stack in {"vite", "express", "flask"}
+        modern = stack in {"vite", "express", "flask", "lab"}
         if modern:
             job = replace(
                 job, image_ref=self.image_for(stack), memory_mib=1024, max_processes=256, disk_mib=256, tmp_mib=256
@@ -262,6 +264,73 @@ sys.stdout.buffer.write(body)
                 "latency_ms": round((time.monotonic() - started) * 1000),
             }
         except (KeyError, ValueError, TypeError):
+            return None
+
+    def testing_command(self, run_id: str, command: dict) -> dict | None:
+        script = """
+import http.client,json,sys
+c=http.client.HTTPConnection('127.0.0.1',8082,timeout=25)
+c.request('POST','/',body=sys.argv[1].encode(),headers={'Content-Type':'application/json'})
+r=c.getresponse()
+body=r.read(1600001)
+if r.status != 200 or len(body)>1600000: sys.exit(65)
+sys.stdout.buffer.write(body)
+"""
+        result = self._cli(
+            [
+                "exec",
+                self.name_for(run_id),
+                "/usr/local/bin/python",
+                "-I",
+                "-c",
+                script,
+                json.dumps(command, ensure_ascii=False),
+            ],
+            timeout=28,
+        )
+        if result.returncode or len(result.stdout) > 1600000:
+            return None
+        try:
+            data = json.loads(result.stdout)
+            if not isinstance(data, dict):
+                return None
+            return data
+        except (ValueError, TypeError):
+            return None
+
+    def testing_http(self, run_id: str, path: str, request: dict) -> dict | None:
+        if not re.fullmatch(r"/[A-Za-z0-9_./~?=&%+,-]{0,511}", path) or path.startswith("//"):
+            return None
+        script = """
+import base64,http.client,json,sys
+options=json.loads(sys.argv[2])
+if options['method'] not in ['GET','HEAD','POST','PUT','PATCH','DELETE']: sys.exit(65)
+body=base64.b64decode(options.get('body',''),validate=True)
+if len(body)>8192: sys.exit(65)
+headers={'Connection':'close'}
+for key,name,limit in [('cookie','Cookie',2048),('content_type','Content-Type',128),('user_agent','User-Agent',300)]:
+ value=options.get(key,'')
+ if len(value)>limit or '\\r' in value or '\\n' in value: sys.exit(65)
+ if value: headers[name]=value
+c=http.client.HTTPConnection('127.0.0.1',8080,timeout=3)
+c.request(options['method'],sys.argv[1],body=body,headers=headers)
+r=c.getresponse()
+data=r.read(524289)
+if len(data)>524288: sys.exit(65)
+allowed={'content-type','content-encoding','content-security-policy','x-content-type-options','location','set-cookie'}
+result={key.lower():value for key,value in r.getheaders() if key.lower() in allowed and len(value)<=2048}
+print(json.dumps({'status':r.status,'headers':result,'body':base64.b64encode(data).decode()}))
+"""
+        result = self._cli(
+            ["exec", self.name_for(run_id), "/usr/local/bin/python", "-I", "-c", script, path, json.dumps(request)],
+            timeout=6,
+        )
+        if result.returncode or len(result.stdout) > 800000:
+            return None
+        try:
+            value = json.loads(result.stdout)
+            return value if isinstance(value, dict) else None
+        except ValueError:
             return None
 
     def running(self, run_id: str) -> bool:

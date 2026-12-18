@@ -290,6 +290,10 @@ jobs:
           for i in $(seq 1 30); do curl -sf http://127.0.0.1:11434/api/tags && break; sleep 2; done
           docker exec bs-preview-ai ollama pull qwen3.5:4b
           pytest -q -rs tests/project_intel/test_modern_preview.py -k flask
+      - name: AI user testing lab on real gVisor and the approved local model
+        env:
+          BUILDSPHERE_USER_TEST_REAL: '1'
+        run: pytest -q -rs tests/project_intel/test_user_testing.py
       - name: Quality Guardian end to end in the hardened sandbox (base image + tool image)
         env:
           BUILDSPHERE_SANDBOX_REAL: "1"
@@ -345,6 +349,7 @@ jobs:
           name: phase-10-real-preview
           path: |
             web/test-results-preview/running-*.png
+            web/test-results-preview/testing-evidence.json
             web/test-results-preview/traces/
             outputs/phase101/*.json
             ${{ runner.temp }}/phase10-api.log

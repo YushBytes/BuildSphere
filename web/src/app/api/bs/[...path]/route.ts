@@ -97,8 +97,10 @@ async function forward(request: NextRequest, context: { params: Promise<{ path: 
   }
   const streaming = (request.headers.get("accept") ?? "").includes("text/event-stream");
   const guide = joined.includes("/copilot/guide/");
+  const testing = joined.includes("/user-testing/");
+  const testingAI = testing && (joined.endsWith("/plans") || joined.endsWith("/interpret"));
   const controller = new AbortController();
-  const timer = streaming ? null : setTimeout(() => controller.abort(), guide ? 60_000 : TIMEOUT_MS);
+  const timer = streaming ? null : setTimeout(() => controller.abort(), testingAI ? 180_000 : guide ? 60_000 : TIMEOUT_MS);
   request.signal.addEventListener("abort", () => controller.abort());
   const target = `${base.replace(/\/$/, "")}/${joined}${request.nextUrl.search}`;
   let upstream: Response;
@@ -106,8 +108,8 @@ async function forward(request: NextRequest, context: { params: Promise<{ path: 
     upstream = await fetch(target, {
       method: request.method,
       headers,
-      body: ["GET", "HEAD"].includes(request.method) ? undefined : guide
-        ? await guideBody(request, joined.endsWith("/transcribe") ? 700_000 : 32_768)
+      body: ["GET", "HEAD"].includes(request.method) ? undefined : guide || testing
+        ? await guideBody(request, testing ? 16_384 : joined.endsWith("/transcribe") ? 700_000 : 32_768)
         : await request.arrayBuffer(),
       signal: controller.signal,
       cache: "no-store",

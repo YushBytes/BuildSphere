@@ -52,6 +52,7 @@ export const PROJECT_NAV: NavItem[] = [
   { label: "Sandbox", icon: SquareTerminal, group: "Build", projectPath: "sandbox", description: "Isolated executions" },
   { label: "Deployment Preview", icon: Rocket, group: "Build", projectPath: "preview", description: "Run a private preview of an imported source version" },
   { label: "Quality", icon: ShieldCheck, group: "Verify", projectPath: "quality", description: "Quality Guardian runs" },
+  { label: "AI User Testing", icon: Bot, group: "Verify", projectPath: "user-testing", description: "Simulated personas and measured browser journeys" },
   { label: "Recovery", icon: Wrench, group: "Verify", projectPath: "recovery", description: "Recovery cases" },
   { label: "Delivery", icon: GitPullRequestArrow, group: "Deliver", projectPath: "delivery", description: "Delivery cases" },
   { label: "Secrets", icon: ShieldCheck, group: "Deliver", projectPath: "secrets", description: "Write-only project secret lifecycle" },
