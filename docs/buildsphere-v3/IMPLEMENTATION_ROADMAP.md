@@ -1,3 +1,5 @@
+> Phase 10 engineering candidate. The owner conditionally accepted Phase 9 at `b79f6cb3911f933b08be014c4629efe7f092dffc` for development progression. Phase 10 adds the private preview workspace, hardened execution recipes and restricted observation contract. See the [Phase 10 delivery report](phases/phase-10/DELIVERY.md) for verification and open items. Phase 10 owner approval and all inherited release gates remain open. Earlier phase-state notices are historical.
+
 > Phase9.1 engineering corrections — current candidate for owner review. Source grounding now passes12 repeated worker checks plus9 source and7 contextual/adversarial requests; bounded private speech reuse and typed interruption recovery are verified. [Current acceptance/manual checklist](phases/phase-09/ACCEPTANCE.md), [before/after evaluation](phases/phase-09/EVALUATION.md), [corrected runtime evidence](phases/phase-09/EVIDENCE.md). Phase9 remains **unaccepted by the product owner**. Physical/human audio and assistive checks and GPL/native redistribution clearance remain blocked, and all existing external authentication/private-repository/erasure/deployment gates remain mandatory. **Phase10 is not authorized or started.** Exact final remote/CI receipt follows publication; earlier status entries below are historical.
 
 > Phase 9 engineering candidate — 14 December 2026: local AI Voice Project Guide implemented with real optional speech, source-scoped follow-up and playback-bound Code Explorer/X-Ray/learning cues. See [implementation](phases/phase-09/IMPLEMENTATION.md), [evaluation](phases/phase-09/EVALUATION.md), [acceptance matrix](phases/phase-09/ACCEPTANCE.md), [runtime screenshots and audible walkthroughs](phases/phase-09/EVIDENCE.md). Readiness: **REQUIRES ADDITIONAL PHASE 9 CORRECTIONS**: legitimate Flask/Express grounding failures and human/physical verification remain open; no phase acceptance is implied. Final published SHA and seven hosted CI conclusions are independently reported after publication. Phase 8 is accepted for development progression at `12335cee0230ecff866c854e144f7ab071896795`. **Phase 10 is not authorized or begun.** The permanent frontend standard and all external authentication, private authorization, erasure, native-license redistribution and pre-production gates remain mandatory. Earlier status entries are historical.
@@ -81,7 +83,7 @@ Phase 9: AI Voice Project Guide.
 
 ## Milestone 4 — Execution and Validation
 
-Phase 10: Private Deployment Preview.
+Phase 10: Private Deployment Preview. The owner conditionally accepted Phase 9 at `b79f6cb3911f933b08be014c4629efe7f092dffc` for development progression. See the [Phase 10 delivery report](phases/phase-10/DELIVERY.md) for the engineering candidate and remaining verification. Phase 11 awaits separate authorization.
 
 Phase 11: AI User Testing Lab.
 

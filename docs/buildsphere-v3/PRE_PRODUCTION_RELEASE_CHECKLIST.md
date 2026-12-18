@@ -2,6 +2,15 @@
 
 # V3 pre-production authentication and release gate
 
+## Phase 10 private preview release gates
+
+- [ ] Prove gVisor runtime, effective resource limits, cleanup and owner/version isolation on the actual release host and configuration.
+- [ ] Review dedicated runtime-host operation, concurrent capacity, daemon access, temporary preview data and bounded log retention and erasure.
+- [ ] Verify the production private access path and evaluate any proposed active browser capability as a separate isolation boundary before enabling it.
+- [ ] Verify supported stack build provenance and any proposed offline dependency profile before enabling it.
+
+See the [Phase 10 delivery report](phases/phase-10/DELIVERY.md). Phase 9 was conditionally accepted for development progression only. Its human audio, accessibility and native licensing gates remain open.
+
 ## Phase 9 voice release gates
 
 Phase9.1 leaves these gates open. [Exact native/codec redistribution disposition and bounded synthesized-audio retention](phases/phase-09/SECURITY_AND_PRIVACY.md), [owner manual test checklist](phases/phase-09/ACCEPTANCE.md). Engineering cache/latency checks are not physical audio approval, erasure verification or packaging clearance.

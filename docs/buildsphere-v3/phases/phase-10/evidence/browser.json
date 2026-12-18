@@ -1,0 +1,33 @@
+{
+  "mode": "Real local application/API. Docker engine did not register runsc.",
+  "samples": [
+    {
+      "name": "desktop",
+      "width": 1440,
+      "height": 1000,
+      "version": "dac20ae5-a4d5-45e1-bef7-544f654a85ff",
+      "measured_ms": 3172,
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "name": "tablet",
+      "width": 820,
+      "height": 1050,
+      "version": "4ba92e06-b2f6-431d-a8ae-64626a9a0107",
+      "measured_ms": 2201,
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "name": "mobile",
+      "width": 390,
+      "height": 844,
+      "version": "dac20ae5-a4d5-45e1-bef7-544f654a85ff",
+      "measured_ms": 1894,
+      "overflow": false,
+      "violations": []
+    }
+  ],
+  "errors": []
+}
