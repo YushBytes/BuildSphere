@@ -12,7 +12,7 @@ def main() -> None:
     client = Client("http://127.0.0.1:18000")
     wait_for(lambda: client.call("GET", "/health/ready")[0] == 200, "preview API readiness", timeout=45)
     client.user_id = client.json(
-        "POST", "/platform/users", {"name": "Preview reviewer", "email": "preview@example.test"}, (201,)
+        "POST", "/platform/users", {"name": "Preview reviewer", "email": "preview@example.com"}, (201,)
     )["id"]
     organization = client.json("POST", "/platform/organizations", {"name": "Preview verification"}, (201,))
     project = client.json(
