@@ -345,6 +345,7 @@ jobs:
           path: |
             web/test-results-preview/running-*.png
             web/test-results-preview/traces/
+            outputs/phase101/*.json
             ${{ runner.temp }}/phase10-api.log
             ${{ runner.temp }}/phase10-worker.log
           if-no-files-found: ignore

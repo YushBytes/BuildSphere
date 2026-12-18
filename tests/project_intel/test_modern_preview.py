@@ -3,12 +3,16 @@
 
 import json
 import os
+import time
 from dataclasses import replace
+from pathlib import Path
 from uuid import uuid4
 
 import pytest
 
 from src.config import get_settings
+from src.platform.models import MembershipRole
+from src.platform.repositories import organizations
 from src.project_intel.preview import modern_recipe
 from src.sandbox.preview import PreviewRuntime
 
@@ -64,8 +68,17 @@ def next_page():
 }
 VITE = {
     "package.json": json.dumps(
-        {"type": "module", "dependencies": {"vite": "7.3.8", "react": "19.3.1", "react-dom": "19.3.1"}}
+        {
+            "type": "module",
+            "dependencies": {"vite": "7.3.8", "react": "19.3.1", "react-dom": "19.3.1"},
+            "devDependencies": {"@vitejs/plugin-react": "5.2.0", "typescript": "7.1.2"},
+        }
     ),
+    "vite.config.ts": """
+import {defineConfig} from 'vite';
+import react from '@vitejs/plugin-react';
+export default defineConfig({plugins: [react()]});
+""",
     "index.html": '<div id="root"></div><script type="module" src="/main.jsx"></script>',
     "main.jsx": """
 import React from 'react';
@@ -93,7 +106,7 @@ def test_curated_detection(files, stack):
     not os.environ.get("BUILDSPHERE_PREVIEW_MODERN_IMAGE"), reason="requires curated image and real runsc"
 )
 @pytest.mark.parametrize("files,stack", [(EXPRESS, "express"), (FLASK, "flask"), (VITE, "vite")])
-def test_actual_modern_application_browser(client, wired, project, user, other_user, monkeypatch, files, stack):
+def test_actual_modern_application_browser(client, wired, project, user, other_user, db, monkeypatch, files, stack):
     original_remove = PreviewRuntime.remove_preview
 
     def report_and_remove(adapter, run_id):
@@ -109,11 +122,16 @@ def test_actual_modern_application_browser(client, wired, project, user, other_u
     monkeypatch.setattr("src.sandbox.preview.get_settings", lambda: configured)
     monkeypatch.setattr(PreviewRuntime, "configured", classmethod(lambda cls: cls()))
     version = imported(client, project, user, files)
+    organizations.add_member(
+        db, organization_id=project.organization_id, user_id=other_user.id, role=MembershipRole.MEMBER
+    )
+    db.commit()
     root = f"/v1/projects/{project.id}/preview"
     headers = auth(user.id)
     data = {"version_id": version}
     plan = client.get(f"{root}/versions/{version}", headers=headers).json()
     assert plan["stack"] == stack and plan["runtime"]["available"] and not plan["blockers"], plan
+    began = time.monotonic()
     started = client.post(f"{root}/runs", json=data, headers=headers)
     assert started.status_code == 202, started.text
     run = started.json()["id"]
@@ -126,6 +144,10 @@ def test_actual_modern_application_browser(client, wired, project, user, other_u
 
     try:
         assert client.get(f"{root}/runs/current", headers=headers).json()["stage"] == "running"
+        limits = json.loads(PreviewRuntime()._cli(["inspect", PreviewRuntime.name_for(run)]).stdout)[0]["HostConfig"]
+        assert limits["Runtime"] == "runsc" and limits["NetworkMode"] == "none"
+        assert limits["Memory"] == limits["MemorySwap"] == 1024 * 1024**2 and limits["PidsLimit"] == 256
+        assert limits["ReadonlyRootfs"] and not limits["Binds"] and not limits["PortBindings"]
         assert client.post(route, json=data, headers=auth(other_user.id)).status_code in {403, 404}
         assert client.post(route, json={"version_id": str(uuid4())}, headers=headers).status_code == 404
         assert client.post(route, json={**data, "path": "//169.254.169.254"}, headers=headers).status_code in {422, 502}
@@ -134,6 +156,20 @@ def test_actual_modern_application_browser(client, wired, project, user, other_u
         assert clicked["image"] != initial["image"]
         assert ("Count 0" if stack == "vite" else "Run JavaScript") in initial["text"]
         assert ("Count 1" if stack == "vite" else "JavaScript works") in clicked["text"]
+        evidence = Path("outputs/phase101")
+        evidence.mkdir(parents=True, exist_ok=True)
+        (evidence / f"runtime-{stack}.json").write_text(
+            json.dumps(
+                {
+                    "stack": stack,
+                    "run_id": run,
+                    "version_id": version,
+                    "start_to_interaction_ms": round((time.monotonic() - began) * 1000),
+                    "navigation_ms": initial["latency_ms"],
+                    "click_ms": clicked["latency_ms"],
+                }
+            )
+        )
         if stack != "vite":
             act(action="click", x=40, y=115)
             act(action="type", text="orchid")
@@ -143,6 +179,16 @@ def test_actual_modern_application_browser(client, wired, project, user, other_u
             ).json()
             assert "orchid" in observed["document"], observed
             act(action="navigate", path="/next")
+            probe = f"{root}/runs/{run}/probe"
+            command = {
+                **data,
+                "path": "/save",
+                "method": "POST",
+                "body": "name=basil",
+                "content_type": "application/x-www-form-urlencoded",
+            }
+            assert client.post(probe, json=command, headers=auth(other_user.id)).status_code == 404
+            assert "basil" in client.post(probe, json=command, headers=headers).json()["body"]
         if os.environ.get("BUILDSPHERE_PREVIEW_AI") and stack == "flask":
             diagnosis = client.post(f"{root}/runs/{run}/diagnose", json=data, headers=headers)
             assert diagnosis.status_code == 200, diagnosis.text
@@ -152,3 +198,13 @@ def test_actual_modern_application_browser(client, wired, project, user, other_u
         stopped = client.post(f"{root}/runs/{run}/stop", json=data, headers=headers)
         assert stopped.json()["stage"] == "stopped"
         assert not PreviewRuntime().running(run)
+    restart = client.post(f"{root}/runs", json=data, headers=headers)
+    assert restart.status_code == 202, restart.text
+    restarted = restart.json()["id"]
+    assert restarted != run
+    try:
+        if stack != "vite":
+            reset = client.post(f"{root}/runs/{restarted}/observe", json={**data, "path": "/state"}, headers=headers)
+            assert reset.status_code == 200 and "orchid" not in reset.json()["document"]
+    finally:
+        assert client.post(f"{root}/runs/{restarted}/stop", json=data, headers=headers).json()["stage"] == "stopped"

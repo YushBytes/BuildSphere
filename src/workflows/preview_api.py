@@ -49,6 +49,12 @@ class ObservationRequest(VersionRequest):
     path: str = Field(default="/", pattern=r"^/[A-Za-z0-9_./~-]{0,255}$")
 
 
+class RuntimeRequest(ObservationRequest):
+    method: Literal["GET", "POST", "PUT", "PATCH", "DELETE"] = "GET"
+    body: str = Field(default="", max_length=4096)
+    content_type: Literal["application/json", "application/x-www-form-urlencoded"] = "application/json"
+
+
 class Diagnostic(BaseModel):
     model_config = ConfigDict(extra="forbid")
     hypothesis: str = Field(min_length=8, max_length=320)
@@ -372,7 +378,12 @@ def _observation(db: Session, row: PreviewSession, payload: ObservationRequest):
     if not _REQUESTS.acquire(blocking=False):
         raise HTTPException(429, "The preview service is busy.")
     try:
-        outcome = PreviewRuntime.configured().fetch(run_id, payload.path)
+        options = (
+            {"method": payload.method, "body": payload.body, "content_type": payload.content_type}
+            if isinstance(payload, RuntimeRequest)
+            else {}
+        )
+        outcome = PreviewRuntime.configured().fetch(run_id, payload.path, **options)
     except RuntimeUnavailable as error:
         raise HTTPException(503, error.message) from None
     finally:
@@ -404,6 +415,29 @@ def observe(
         "media_type": media,
         "bytes": len(body),
         "document": redact(passive_document(media, body)),
+    }
+
+
+@router.post("/runs/{run_id}/probe")
+def runtime_probe(
+    run_id: UUID,
+    payload: RuntimeRequest,
+    response: Response,
+    project: Project = Depends(get_authorized_project),
+    user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    response.headers["Cache-Control"] = "private, no-store"
+    row = _owned(db, project, user, run_id)
+    status, media, body = _observation(db, row, payload)
+    require_project_access(db, project_id=project.id, user=user)
+    return {
+        "contract": "private-preview-runtime/v1",
+        "run_id": str(run_id),
+        "version_id": row.version_id,
+        "status": status,
+        "media_type": media,
+        "body": redact(body.decode("utf-8", errors="replace")),
     }
 
 

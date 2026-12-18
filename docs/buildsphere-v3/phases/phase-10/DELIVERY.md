@@ -6,7 +6,7 @@ The existing workspace now offers an isolated interactive browser for curated Re
 
 ## Supported execution and provisioning
 
-- React 19.3.1 and React DOM 19.3.1 with Vite 7.3.8 build offline and run the built application on sandbox loopback.
+- React 19.3.1 and React DOM 19.3.1 with Vite 7.3.8, React plugin 5.2.0 and TypeScript 7.1.2 build offline and run the built application on sandbox loopback.
 - Express 5.3.0 supports a root `index.js`, `server.js` or `app.js` entry and application-owned disposable memory or files.
 - Flask 3.1.2 supports `app.py` exporting `app`, with optional SQLite on disposable tmpfs.
 - Existing dependency-free HTML and standard-library WSGI recipes retain their previous runtime and passive viewer.
@@ -17,11 +17,11 @@ The modern profile shares a maximum 1 GiB memory/swap, one CPU, 256 processes an
 
 ## Integration contracts
 
-`POST /v1/projects/{project}/preview/runs/{run}/browser` uses `private-preview-browser/v1`. Requests contain the immutable `version_id`, viewport width and one bounded action. Actions are view, navigate, click, type, key and reload. The response binds PNG pixels to the exact run and version. Authorization and lifecycle are checked before and after execution. State-changing actions require the initiating account. Browser state belongs to the run and disappears when the container is removed. The read-only `private-preview-http/v1` contract remains the runtime observation contract. These contracts establish integration boundaries for later phases, which require their own implementation authorization.
+`POST /v1/projects/{project}/preview/runs/{run}/browser` uses `private-preview-browser/v1`. Requests contain the immutable `version_id`, viewport width and one bounded action. Actions are view, navigate, click, type, key and reload. The response binds PNG pixels to the exact run and version. Authorization and lifecycle are checked before and after execution. State-changing actions require the initiating account. Browser state belongs to the run and disappears when the container is removed. The read-only `private-preview-http/v1` observation contract remains available. `POST /v1/projects/{project}/preview/runs/{run}/probe` establishes `private-preview-runtime/v1` for owner-authorized disposable HTTP tests. It accepts bounded GET/POST/PUT/PATCH/DELETE requests, an origin-relative path, a 4096-character body and JSON or form media type. It forwards no platform headers or cookies, follows no redirects and always targets port 8080 within the exact sandbox. Results are bounded text inside a JSON envelope. These contracts establish integration boundaries for later phases, which require their own implementation authorization.
 
 ## Verification record
 
-Verification is in progress. The final delivery receipt must establish the exact remote SHA, all seven CI results, actual framework execution, form submission, JavaScript effects, tenant/version rejection, cleanup, browser screenshots and real Ollama diagnosis. Unit detection and existing passive contract checks passed locally. Local Docker has no registered gVisor runtime, so imported applications are verified on the hosted hardened runner. A passing compile alone does not establish acceptance.
+Verification is in progress. The final delivery receipt must establish the exact remote SHA, all seven CI results, actual framework execution, form submission, JavaScript effects, tenant/version rejection, cleanup, browser screenshots and real Ollama diagnosis. Unit detection and existing passive contract checks passed locally. The intermediate hosted candidate passed actual Express, Flask and React/Vite browser execution checks. Final plugin, restart, resource and integration-contract checks are pending the final run. Local Docker has no registered gVisor runtime, so imported applications are verified on the hosted hardened runner. A passing compile alone does not establish acceptance.
 
 The curated Node dependency audit returned zero vulnerabilities after patching Vite, Express and esbuild. Linux Python dependencies and Chromium are installed in the trusted image build. Image licensing, native redistribution and all production readiness requirements remain release gates.
 

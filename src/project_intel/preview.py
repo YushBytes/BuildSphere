@@ -25,7 +25,14 @@ _JS_ENV = re.compile(r"\bprocess\.env\.([A-Z][A-Z0-9_]{0,63})")
 _DEPENDENCY = re.compile(r"[A-Za-z_@][A-Za-z0-9_.@/-]{0,99}\Z")
 SOURCE_LIMIT = 4 * 1024 * 1024
 MODERN_STACKS = {"vite", "express", "flask"}
-NODE_PACKAGES = {"express": "5.3.0", "react": "19.3.1", "react-dom": "19.3.1", "vite": "7.3.8"}
+NODE_PACKAGES = {
+    "express": "5.3.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "vite": "7.3.8",
+    "@vitejs/plugin-react": "5.2.0",
+    "typescript": "7.1.2",
+}
 
 
 def modern_recipe(sources: dict[str, str]) -> tuple[str | None, str | None, list[str]]:

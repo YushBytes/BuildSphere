@@ -4,6 +4,8 @@ import base64
 import json
 import logging
 import re
+import struct
+import time
 from collections.abc import Callable
 from dataclasses import replace
 from uuid import UUID
@@ -29,7 +31,7 @@ esac
 case "$1" in
   vite)
     ln -s /opt/buildsphere/node_modules /input/node_modules
-    /usr/local/bin/node /opt/buildsphere/node_modules/vite/bin/vite.js build
+    /usr/local/bin/node /opt/buildsphere/node_modules/vite/bin/vite.js build --configLoader runner
     exec /usr/local/bin/python -I -m http.server 8080 --bind 127.0.0.1 --directory /input/dist ;;
   express)
     ln -s /opt/buildsphere/node_modules /input/node_modules
@@ -75,7 +77,9 @@ esac
 _FETCH = """
 import base64, http.client, json, sys
 c = http.client.HTTPConnection("127.0.0.1", 8080, timeout=2)
-c.request("GET", sys.argv[1], headers={"Connection": "close"})
+options = json.loads(sys.argv[2]) if len(sys.argv) > 2 else {}
+c.request(options.get("method", "GET"), sys.argv[1], body=options.get("body", "").encode(),
+          headers={"Connection": "close", "Content-Type": options.get("content_type", "application/json")})
 r = c.getresponse()
 body = r.read(524289)
 if len(body) > 524288:
@@ -193,7 +197,9 @@ class PreviewRuntime(DockerBackend):
         if self._cli(["exec", name, "/usr/bin/touch", "/input/.bs-ready"], timeout=5).returncode:
             raise RuntimeUnavailable("PREVIEW_START", "The isolated application could not be started.")
 
-    def fetch(self, run_id: str, path: str) -> tuple[int, str, bytes] | None:
+    def fetch(
+        self, run_id: str, path: str, *, method: str = "GET", body: str = "", content_type: str = "application/json"
+    ) -> tuple[int, str, bytes] | None:
         if not re.fullmatch(r"/[a-zA-Z0-9_./~-]{0,255}", path) or "//" in path or ".." in path.split("/"):
             return None
         result = self._cli(
@@ -205,6 +211,7 @@ class PreviewRuntime(DockerBackend):
                 "-c",
                 _FETCH,
                 path,
+                json.dumps({"method": method, "body": body, "content_type": content_type}),
             ],
             timeout=5,
         )
@@ -212,14 +219,15 @@ class PreviewRuntime(DockerBackend):
             return None
         try:
             status, mime, data = json.loads(result.stdout)
-            body = base64.b64decode(data, validate=True)
-            if type(status) is int and 200 <= status <= 599 and len(body) <= MAX_RESPONSE:
-                return status, mime, body
+            response_body = base64.b64decode(data, validate=True)
+            if type(status) is int and 200 <= status <= 599 and len(response_body) <= MAX_RESPONSE:
+                return status, mime, response_body
         except (ValueError, TypeError):
             pass
         return None
 
     def interact(self, run_id: str, command: dict) -> dict | None:
+        started = time.monotonic()
         script = """
 import http.client,json,sys
 c=http.client.HTTPConnection('127.0.0.1',8081,timeout=10)
@@ -240,11 +248,18 @@ sys.stdout.buffer.write(body)
             image = base64.b64decode(data["image"], validate=True)
             if not image.startswith(b"\x89PNG\r\n\x1a\n") or len(image) > 1048576:
                 return None
+            if (
+                len(image) < 33
+                or image[12:16] != b"IHDR"
+                or struct.unpack(">II", image[16:24]) != (command["width"], 720)
+            ):
+                return None
             return {
                 "image": base64.b64encode(image).decode(),
                 "width": command["width"],
                 "height": 720,
                 "text": redact(str(data.get("text", ""))[:4096]),
+                "latency_ms": round((time.monotonic() - started) * 1000),
             }
         except (KeyError, ValueError, TypeError):
             return None
