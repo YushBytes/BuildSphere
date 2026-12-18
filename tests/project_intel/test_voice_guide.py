@@ -13,7 +13,7 @@ from sqlalchemy import select
 from src.llm.base import LLMClient, LLMResponse
 from src.llm.errors import LLMResponseError
 from src.llm.ollama_provider import DEFAULT_DIGEST, DEFAULT_MODEL, OllamaClient
-from src.llm.speech import InvalidAudio, SpeechRuntime, SpokenAudio, read_pcm
+from src.llm.speech import InvalidAudio, SpeechBusy, SpeechRuntime, SpokenAudio, read_pcm
 from src.platform.database import get_session_factory
 from src.project_intel.explanation import _validate_call_direction, explain
 from src.project_intel.models import GraphNode, SnapshotFile
@@ -293,6 +293,16 @@ def test_guide_jobs_reuse_worker_revalidate_navigation_and_enforce_audio_context
     assert first_audio.headers["x-speech-cache"] == "miss"
     assert second_audio.headers["x-speech-cache"] == "hit" and len(syntheses) == 1
     assert client.post(root + "/speech", json=selected, headers=auth(other_user.id)).status_code == 404
+
+    def busy_speech(text):
+        raise SpeechBusy("Local speech is finishing another turn.")
+
+    monkeypatch.setattr(
+        voice_api, "speech_runtime", lambda: SimpleNamespace(verify=lambda kind: None, synthesize=busy_speech)
+    )
+    busy = client.post(root + "/speech", json={**selected, "segment_id": "next"}, headers=auth(user.id))
+    assert busy.status_code == 429 and busy.json()["code"] == "local_speech_busy"
+    assert busy.headers["cache-control"] == "private, no-store"
 
     def withhold_during_generation(text):
         with get_session_factory()() as db:

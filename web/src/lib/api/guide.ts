@@ -1,4 +1,4 @@
-import { request } from "./client";
+import { ApiError, request } from "./client";
 import type { CodeNavigationContext } from "./code";
 import type { Job } from "./shared-intelligence";
 
@@ -105,9 +105,24 @@ export const guideApi = {
       method: "POST", rawBody: data, contentType: "audio/wav", timeoutMs: 60_000, signal,
     }),
   audio: async (project: string, plan: GuidePlan, segment: GuideSegment, signal: AbortSignal) => {
-    const response = await request<Response>(`${root(project)}/speech`, {
-      method: "POST", body: segmentBody(plan, segment), accept: "response", timeoutMs: 60_000, signal,
-    });
+    const backoff = [250, 500, 1000, 1500, 2000, 2500];
+    let response: Response;
+    for (let attempt = 0; ; attempt++) {
+      try {
+        response = await request<Response>(`${root(project)}/speech`, {
+          method: "POST", body: segmentBody(plan, segment), accept: "response", timeoutMs: 60_000, signal,
+        });
+        break;
+      } catch (error) {
+        if (!(error instanceof ApiError) || error.status !== 429 || error.code !== "local_speech_busy" || attempt >= backoff.length) throw error;
+        await new Promise<void>((resolve, reject) => {
+          if (signal.aborted) { reject(new DOMException("Superseded", "AbortError")); return; }
+          const abort = () => { clearTimeout(timer); signal.removeEventListener("abort", abort); reject(new DOMException("Superseded", "AbortError")); };
+          const timer = setTimeout(() => { signal.removeEventListener("abort", abort); resolve(); }, backoff[attempt]);
+          signal.addEventListener("abort", abort, {once:true});
+        });
+      }
+    }
     if (!response.headers.get("content-type")?.startsWith("audio/wav")) throw new Error("Local speech returned unsupported audio.");
     const blob = await response.blob();
     if (blob.size > 2_200_000) throw new Error("Local speech exceeded its playback budget.");

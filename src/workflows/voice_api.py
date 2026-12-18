@@ -10,6 +10,7 @@ from urllib.parse import urlencode
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, HTTPException, Request, Response
+from fastapi.responses import JSONResponse
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 from sqlalchemy import or_, select
 from sqlalchemy.orm import Session
@@ -533,8 +534,14 @@ def speech(
         cache_hit = audio is not None
         if audio is None:
             audio = runtime.synthesize(text)
-    except (SpeechUnavailable, SpeechBusy) as error:
-        raise HTTPException(429 if isinstance(error, SpeechBusy) else 503, str(error)) from None
+    except SpeechBusy as error:
+        return JSONResponse(
+            {"code": "local_speech_busy", "detail": str(error), "retry_after_ms": 250},
+            status_code=429,
+            headers=PRIVATE,
+        )
+    except SpeechUnavailable as error:
+        raise HTTPException(503, str(error)) from None
     except ValueError:
         raise HTTPException(409, "The verified segment cannot be spoken safely.") from None
     # Model generation is slow enough that authorization/withholding can change meanwhile.
