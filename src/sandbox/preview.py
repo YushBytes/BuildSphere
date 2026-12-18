@@ -2,17 +2,20 @@
 
 import base64
 import json
+import logging
 import re
 from collections.abc import Callable
 from uuid import UUID
 
 from src.config import get_settings
+from src.quality.secrets import redact
 
 from .docker_backend import DockerBackend
 from .runtime import PreparedJob, RuntimeUnavailable
 
 TTL_SECONDS = 900
 MAX_RESPONSE = 512 * 1024
+logger = logging.getLogger(__name__)
 _BOOT = r"""
 set -eu
 while [ ! -f /input/.bs-ready ]; do sleep 1; done
@@ -86,6 +89,8 @@ class PreviewRuntime(DockerBackend):
                 "max-size=64k",
                 "--log-opt",
                 "max-file=1",
+                "--log-opt",
+                "compress=false",
                 "--user",
                 "65534:65534",
                 "--tmpfs",
@@ -115,6 +120,8 @@ class PreviewRuntime(DockerBackend):
             timeout=20,
         )
         if result.returncode:
+            detail = redact(result.stderr[:800].decode("utf-8", errors="replace")).strip()
+            logger.warning("Hardened preview container failed before source staging: %s", detail)
             raise RuntimeUnavailable("PREVIEW_CONTAINER", "The pinned image could not start under runsc.")
         if not progress("materializing"):
             self.remove_preview(job.job_id)

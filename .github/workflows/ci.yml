@@ -289,6 +289,49 @@ jobs:
           BUILDSPHERE_SANDBOX_REAL: "1"
           BUILDSPHERE_SANDBOX_PROFILE: hardened
         run: pytest -q -rs tests/delivery/test_docker_real.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - name: Build the browser application for private preview verification
+        working-directory: web
+        run: |
+          npm ci
+          npm run build
+          npx playwright install --with-deps chromium
+      - name: Live browser through the authenticated private gVisor preview
+        env:
+          API_KEY: smoke-test-api-key
+          ENVIRONMENT: development
+          AUTH_MODE: dev_header
+          ALLOW_DEV_IDENTITY_HEADER: "true"
+          LLM_PROVIDER: fake
+          SANDBOX_BACKEND: docker
+          SANDBOX_ISOLATION: hardened
+          SANDBOX_OCI_RUNTIME: runsc
+        run: |
+          export DATABASE_URL="sqlite:///$RUNNER_TEMP/phase10-preview.db"
+          export WORKSPACE_ROOT="$RUNNER_TEMP/phase10-workspace"
+          alembic upgrade head
+          uvicorn api:app --host 127.0.0.1 --port 18000 > "$RUNNER_TEMP/phase10-api.log" 2>&1 &
+          preview_api_pid=$!
+          python -m src.workflows.worker --poll-interval 0.25 > "$RUNNER_TEMP/phase10-worker.log" 2>&1 &
+          preview_worker_pid=$!
+          trap 'kill "$preview_api_pid" "$preview_worker_pid" 2>/dev/null || true' EXIT
+          python scripts/preview_browser_seed.py
+          cd web
+          npx playwright test -c playwright.preview.config.ts
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phase-10-real-preview
+          path: |
+            web/test-results-preview/running-*.png
+            web/test-results-preview/traces/
+            ${{ runner.temp }}/phase10-api.log
+            ${{ runner.temp }}/phase10-worker.log
+          if-no-files-found: ignore
 
   docker:
     name: Docker image build + compose integration (agents, project intelligence, sandbox, quality, recovery, delivery; fake LLM + fake runtime + fake delivery providers)
