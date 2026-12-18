@@ -297,7 +297,7 @@ def _evidence(
     )
     payload = {
         key: result.get(key)
-        for key in ("dom", "accessibility", "console", "network", "assertion", "error", "duration_ms", "path")
+        for key in ("dom", "accessibility", "console", "network", "assertion", "error", "duration_ms", "path", "limits")
     }
     safe = json.loads(redact(json.dumps(payload)))
     record = {
@@ -321,9 +321,29 @@ def _close(runtime: PreviewRuntime | None, run_id: str, session_id: str) -> bool
         return True
     try:
         runtime.testing_command(run_id, {"session": session_id, "action": "close"})
+    except RuntimeUnavailable:
+        pass
+    try:
         return runtime.remove_preview(run_id)
     except RuntimeUnavailable:
         return False
+
+
+def _cancel_before_start(db: Session, row: UserTestingSession) -> None:
+    try:
+        removed = PreviewRuntime.configured().remove_preview(row.id)
+    except RuntimeUnavailable:
+        removed = False
+    db.execute(
+        update(UserTestingSession)
+        .where(UserTestingSession.id == row.id, UserTestingSession.status == "cancelling")
+        .values(
+            status="cancelled" if removed else "cleanup_pending",
+            slot=None if removed else row.slot,
+            active_project=None if removed else row.active_project,
+        )
+    )
+    db.commit()
 
 
 @router.post("/plans", status_code=202)
@@ -362,6 +382,9 @@ def create_plan(
 def _plan(session_id: str) -> None:
     with get_session_factory()() as db:
         row = db.get(UserTestingSession, session_id)
+        if row and row.status == "cancelling":
+            _cancel_before_start(db, row)
+            return
         if not row or row.status != "planning":
             return
         target = Target.model_validate(row.target)
@@ -487,6 +510,9 @@ def _execute(session_id: str) -> None:
     run_id = session_id
     with get_session_factory()() as db:
         row = db.get(UserTestingSession, session_id)
+        if row and row.status == "cancelling":
+            _cancel_before_start(db, row)
+            return
         if not row or row.status != "running":
             return
         try:

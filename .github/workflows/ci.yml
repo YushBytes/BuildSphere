@@ -352,6 +352,7 @@ jobs:
             web/test-results-preview/testing-evidence.json
             web/test-results-preview/traces/
             outputs/phase101/*.json
+            outputs/phase11/*.json
             ${{ runner.temp }}/phase10-api.log
             ${{ runner.temp }}/phase10-worker.log
           if-no-files-found: ignore

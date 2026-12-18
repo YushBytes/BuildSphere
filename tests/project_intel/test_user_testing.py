@@ -1,9 +1,13 @@
 # ruff: noqa: F811
 """Authorization and target-policy tests, plus opt-in actual isolated AI journeys."""
 
+import json
 import os
+import time
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import replace
 from datetime import UTC, datetime, timedelta
+from pathlib import Path
 from uuid import uuid4
 
 import pytest
@@ -164,6 +168,7 @@ def test_real_ai_private_journey_success_failure_and_grounding(
         "allow_disposable_mutations": True,
         "viewport": "mobile",
     }
+    started_at = time.monotonic()
     try:
         created = client.post(
             f"{root}/plans",
@@ -246,5 +251,46 @@ def test_real_ai_private_journey_success_failure_and_grounding(
         measured = client.get(f"{root}/sessions/{failure_id}", headers=headers).json()
         assert measured["status"] == "failed" and measured["evidence"][-1]["assertion"] is False, measured
         assert measured["evidence"][-1]["error"] and not PreviewRuntime().running(failure_id)
+        with ThreadPoolExecutor(max_workers=1) as executor:
+            pending = executor.submit(
+                client.post,
+                f"{root}/plans",
+                headers=headers,
+                json={"target": target, "goal": "Inspect this application before cancellation."},
+            )
+            cancellation_id = None
+            deadline = time.monotonic() + 45
+            while time.monotonic() < deadline:
+                rows = client.get(f"{root}/sessions", headers=headers).json()["items"]
+                candidate = next((item for item in rows if item["id"] not in {session_id, failure_id}), None)
+                if candidate and PreviewRuntime().running(candidate["id"]):
+                    cancellation_id = candidate["id"]
+                    break
+                time.sleep(0.2)
+            assert cancellation_id, "The real cancellation browser never started"
+            cancelled = client.post(f"{root}/sessions/{cancellation_id}/cancel", headers=headers)
+            assert cancelled.status_code == 200
+            assert pending.result(timeout=40).status_code == 202
+        cancelled = client.get(f"{root}/sessions/{cancellation_id}", headers=headers).json()
+        assert cancelled["status"] == "cancelled", cancelled
+        assert not PreviewRuntime().running(cancellation_id)
+        destination = Path("outputs/phase11")
+        destination.mkdir(parents=True, exist_ok=True)
+        (destination / "runtime.json").write_text(
+            json.dumps(
+                {
+                    "successful_session": session_id,
+                    "failed_session": failure_id,
+                    "cancelled_session": cancellation_id,
+                    "elapsed_seconds": round(time.monotonic() - started_at, 2),
+                    "mobile_evidence": session["evidence"][0],
+                    "failed_evidence": measured["evidence"][-1],
+                    "ai_interpretation": interpreted.json()["interpretation"],
+                    "cleanup_confirmed": True,
+                },
+                indent=2,
+            ),
+            encoding="utf-8",
+        )
     finally:
         client.post(f"{preview}/runs/{run_id}/stop", headers=headers, json={"version_id": version})

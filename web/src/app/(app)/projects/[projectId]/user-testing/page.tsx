@@ -11,7 +11,7 @@ import styles from "./testing.module.css";
 import { PlanEditor, type EditablePlan, type LabStep as Step } from "./plan-editor";
 
 type Evidence = {id:string;title:string;artifact_id:string;sha256:string;assertion:boolean|null;error:string|null;
-  phase:string;attempted_step?:Step;
+  phase:string;attempted_step?:Step;limits?:{aria_truncated:boolean;console_dropped:number;network_dropped:number};
   duration_ms:number;dom:string;path:string;console:{type:string;text:string}[];
   network:{url:string;method:string;status?:number;error?:string;blocked_reason?:string}[];
   accessibility:{status:string;reason?:string;violations?:{id:string;impact:string;description:string}[];incomplete?:number}};
@@ -68,10 +68,9 @@ export default function UserTestingLab() {
   const frames = showPlanning ? planningFrames : measuredFrames.length ? measuredFrames : current?.evidence ?? [];
   const frameIndex = frame===null ? Math.max(0,frames.length-1) : Math.min(frame,Math.max(0,frames.length-1));
   const observation = frames[frameIndex];
-  useEffect(()=>{if(!replay || frames.length<2)return;const timer=setInterval(()=>setFrame(value=>{
-    const position=value??0;
-    if(position>=frames.length-1){setReplay(false);return position;}return position+1;
-  }),1400);return()=>clearInterval(timer);},[replay,frames.length]);
+  useEffect(()=>{if(!replay || frames.length<2)return;const timer=setTimeout(()=>{
+    if(frameIndex>=frames.length-1)setReplay(false);else setFrame(frameIndex+1);
+  },1400);return()=>clearTimeout(timer);},[replay,frames.length,frameIndex]);
   const busy = create.isPending || action.isPending;
   const error = create.error ?? action.error ?? detail.error ?? sessions.error;
   const passed = frames.filter(item=>item.assertion===true).length;
@@ -143,6 +142,7 @@ export default function UserTestingLab() {
               <span>{frames.reduce((sum,item)=>sum+(item.duration_ms||0),0)} ms measured browser work</span></div>
             <div className={styles.tabs} role="group" aria-label="Evidence view">{["observations","console","network","accessibility","recommendations"].map(item=><button key={item} aria-pressed={tab===item} onClick={()=>setTab(item)}>{item}</button>)}</div>
             <div className={styles.inspector}>
+              {observation.limits && <p>Bounded evidence: {observation.limits.aria_truncated?"ARIA excerpt truncated":"ARIA excerpt within limit"}; {observation.limits.console_dropped} console events and {observation.limits.network_dropped} network events omitted by retention limits.</p>}
               {tab==="observations" && <><h3>Observed browser state</h3>{observation.error && <p role="status">{observation.error}</p>}<pre>{observation.dom}</pre>
                 <p>Step replay shows captured states. Human emotions, continuous video and heatmaps are unavailable.</p>
                 {current.target.version_id && <p className={styles.links}><Link href={`/projects/${projectId}/code?version=${current.target.version_id}`}>Open Code Explorer</Link>

@@ -36,7 +36,7 @@ module.exports = browser => {
       const mobile = input.viewport === 'mobile';
       const context = await browser.newContext({...(mobile ? devices['Pixel 7'] : {}),viewport: {width: mobile ? 390 : 1280, height: mobile ? 844 : 800},
         isMobile: mobile, hasTouch: mobile, acceptDownloads: false, serviceWorkers: 'block'});
-      session = {context, console: [], network: [], busy: false, origin, mobile, blocked: new WeakMap()};
+      session = {context, console: [], network: [], droppedConsole:0, droppedNetwork:0, busy: false, origin, mobile, blocked: new WeakMap()};
       sessions.set(input.session, session);
       await context.route('**/*', async route => {
         const request = route.request();
@@ -64,10 +64,14 @@ module.exports = browser => {
       const page = await context.newPage();
       context.on('page', extra => {if (extra !== page) void extra.close();});
       page.on('dialog', dialog => dialog.dismiss());
-      page.on('console', message => {if (session.console.length < 40) session.console.push({type:message.type(),text:message.text().slice(0, 500)});});
-      page.on('pageerror', error => {if (session.console.length < 40) session.console.push({type:'pageerror',text:String(error).slice(0,500)});});
-      page.on('response', response => {if (session.network.length < 64) session.network.push({url:response.url().slice(0,512),method:response.request().method(),status:response.status()});});
-      page.on('requestfailed', request => {if (session.network.length < 64) session.network.push({url:request.url().slice(0,512),method:request.method(),error:request.failure()?.errorText,blocked_reason:session.blocked.get(request)});});
+      const retain = (kind, item, limit) => {
+        if(session[kind].length<limit)session[kind].push(item);
+        else session[kind==='console'?'droppedConsole':'droppedNetwork']++;
+      };
+      page.on('console', message => retain('console',{type:message.type(),text:message.text().slice(0,500)},40));
+      page.on('pageerror', error => retain('console',{type:'pageerror',text:String(error).slice(0,500)},40));
+      page.on('response', response => retain('network',{url:response.url().slice(0,512),method:response.request().method(),status:response.status()},64));
+      page.on('requestfailed', request => retain('network',{url:request.url().slice(0,512),method:request.method(),error:request.failure()?.errorText,blocked_reason:session.blocked.get(request)},64));
       page.setDefaultTimeout(3000);
       session.page = page;
       try { await page.goto(input.url, {waitUntil:'domcontentloaded',timeout:20000}); }
@@ -107,13 +111,18 @@ module.exports = browser => {
       } else if (input.action !== 'open' && input.action !== 'observe') throw new Error('Invalid action');
       const image = await page.screenshot({type:'png',scale:'css',timeout:4000});
       if (image.length > 1048576) throw new Error('Screenshot limit');
-      const dom = (await page.locator('body').ariaSnapshot({timeout:3000})).slice(0,6000);
+      const aria = await page.locator('body').ariaSnapshot({timeout:3000});
+      const dom = aria.slice(0,6000);
       let accessibility;
       try {
-        const scan = await new AxeBuilder({page}).analyze();
-        accessibility = {status:'collected',violations:scan.violations.slice(0,20).map(item => ({id:item.id,impact:item.impact,description:item.description,nodes:item.nodes.slice(0,5).map(node=>({target:node.target,summary:node.failureSummary}))})),incomplete:scan.incomplete.length};
-      } catch { accessibility = {status:'unavailable',reason:'The accessibility scan did not complete'}; }
-      return {contract:'private-testing-browser/v1',session:input.session,image:image.toString('base64'),
+        // Scan this authorized page without axe's extra aggregation tab. All
+        // application-created extra tabs remain blocked by the context policy.
+        const scan = await new AxeBuilder({page}).setLegacyMode().analyze();
+        accessibility = {status:'collected',total_violations:scan.violations.length,violations:scan.violations.slice(0,20).map(item => ({id:item.id,impact:item.impact,description:item.description,total_nodes:item.nodes.length,nodes:item.nodes.slice(0,5).map(node=>({target:node.target,summary:node.failureSummary}))})),incomplete:scan.incomplete.length};
+      } catch (failure) { accessibility = {status:'unavailable',reason:String(failure).slice(0,500)}; }
+      const limits = {aria_truncated:aria.length>6000,console_dropped:session.droppedConsole,network_dropped:session.droppedNetwork};
+      session.droppedConsole=0;session.droppedNetwork=0;
+      return {contract:'private-testing-browser/v1',session:input.session,image:image.toString('base64'),limits,
         width:page.viewportSize().width,height:page.viewportSize().height,dom,accessibility,
         console:session.console.splice(0),network:session.network.splice(0),assertion,error,duration_ms:Math.round(performance.now()-started),
         path:new URL(page.url()).pathname};
