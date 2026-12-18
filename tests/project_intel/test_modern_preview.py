@@ -200,6 +200,8 @@ def test_actual_modern_application_browser(client, wired, project, user, other_u
             diagnosis = client.post(f"{root}/runs/{run}/diagnose", json=data, headers=headers)
             assert diagnosis.status_code == 200, diagnosis.text
             assert "R1" in diagnosis.json()["citations"]
+            assert diagnosis.json()["hypothesis"].rstrip().endswith((".", "?", "!"))
+            assert diagnosis.json()["next_check"].rstrip().endswith((".", "?", "!"))
             (evidence / "runtime-diagnosis.json").write_text(json.dumps(diagnosis.json(), indent=2))
     finally:
         print("Isolated runtime output:", PreviewRuntime().logs(run))
