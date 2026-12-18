@@ -39,6 +39,12 @@ test("operates an isolated application browser through the real workspace", asyn
     expect(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)).toBe(false);
     const accessibility = await new AxeBuilder({page}).include('section[aria-labelledby="deployment-preview-heading"]').analyze();
     expect(accessibility.violations).toEqual([]);
+    await page.getByRole("button",{name:"Diagnose",exact:true}).click();
+    await page.getByRole("button",{name:"Diagnose this run",exact:true}).click();
+    await expect(page.getByRole("heading",{name:"AI hypothesis",exact:true})).toBeVisible({timeout:90_000});
+    await expect(page.getByRole("heading",{name:"Next check",exact:true})).toBeVisible();
+    await page.getByText("Runtime observation",{exact:true}).click();
+    await expect(page.getByText('"stage": "running"',{exact:false})).toBeVisible();
     await page.getByRole("button",{name:"Passive fallback",exact:true}).click();
     await expect(page.locator("iframe")).toBeVisible();
   } finally {
