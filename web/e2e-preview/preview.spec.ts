@@ -21,9 +21,22 @@ test("renders a real private gVisor application and removes it on stop", async (
     console.log(`Actual Start-to-render latency: ${Math.round(performance.now() - started)} ms`);
     await expect(frame).toHaveAttribute("sandbox", "");
     await frame.scrollIntoViewIfNeeded();
-    await page.frameLocator("iframe").getByText("Inventory", {exact: true}).click({timeout: 8_000});
-    await expect(page.frameLocator("iframe").getByText("Seasonal plants", {exact: true})).toBeVisible();
+    const details = frame.contentFrame().locator("details");
+    const inventory = details.getByText("Inventory", {exact: true});
+    const bounds = await frame.boundingBox();
+    if (!bounds) throw new Error("The running application viewport is not visible");
+    // Convert the iframe's logical coordinates to the displayed canvas scale.
+    const point = await inventory.evaluate(element => {
+      const rect = element.getBoundingClientRect();
+      return { x: rect.left + 20, y: rect.top + rect.height / 2, viewportWidth: window.innerWidth };
+    });
+    const scale = bounds.width / point.viewportWidth;
+    await page.mouse.click(bounds.x + point.x * scale, bounds.y + point.y * scale);
+    await expect(details).toHaveAttribute("open", "");
+    await expect(details).toContainText("Seasonal plants");
     await page.screenshot({path: "test-results-preview/running-desktop.png"});
+    await inventory.press("Enter");
+    await expect(details).not.toHaveAttribute("open");
     await page.getByRole("button", {name: "Tablet", exact: true}).click();
     await expect(frame).toHaveAttribute("width", "768");
     await page.getByRole("button", {name: "Mobile", exact: true}).click();
