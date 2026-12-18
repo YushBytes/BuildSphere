@@ -24,6 +24,46 @@ _SUPPORTED_ENV = {"PORT", "HOME", "DATABASE_URL", "BUILDSPHERE_SQLITE_PATH"}
 _JS_ENV = re.compile(r"\bprocess\.env\.([A-Z][A-Z0-9_]{0,63})")
 _DEPENDENCY = re.compile(r"[A-Za-z_@][A-Za-z0-9_.@/-]{0,99}\Z")
 SOURCE_LIMIT = 4 * 1024 * 1024
+MODERN_STACKS = {"vite", "express", "flask"}
+NODE_PACKAGES = {"express": "5.3.0", "react": "19.3.1", "react-dom": "19.3.1", "vite": "7.3.8"}
+
+
+def modern_recipe(sources: dict[str, str]) -> tuple[str | None, str | None, list[str]]:
+    if "package.json" in sources:
+        try:
+            manifest = json.loads(sources["package.json"])
+            packages = {**manifest.get("dependencies", {}), **manifest.get("devDependencies", {})}
+            if not isinstance(packages, dict):
+                raise ValueError
+            if "next" in packages:
+                return (
+                    None,
+                    None,
+                    [
+                        "Next.js server rendering, native dependencies and build workers need a separately verified offline profile."
+                    ],
+                )
+            if any(
+                name not in NODE_PACKAGES
+                or version not in {NODE_PACKAGES[name], "^" + NODE_PACKAGES[name], "~" + NODE_PACKAGES[name]}
+                for name, version in packages.items()
+            ):
+                return None, None, ["This dependency declaration is outside the curated offline package profile."]
+            if "vite" in packages and "index.html" in sources:
+                return "vite", "index.html", []
+            entry = manifest.get("main", "index.js")
+            if "express" in packages and entry in {"index.js", "server.js", "app.js"} and entry in sources:
+                return "express", entry, []
+        except (ValueError, TypeError, AttributeError):
+            return None, None, ["The package manifest could not be parsed."]
+    requirements = [
+        line.strip()
+        for line in sources.get("requirements.txt", "").splitlines()
+        if line.strip() and not line.lstrip().startswith("#")
+    ]
+    if "app.py" in sources and requirements and all(line.lower() == "flask==3.1.2" for line in requirements):
+        return "flask", "app.py", []
+    return None, None, []
 
 
 def scoped_snapshot(db: Session, project: Project, version: str) -> RepositorySnapshot:
@@ -111,9 +151,18 @@ def snapshot_plan(db: Session, project: Project, snapshot: RepositorySnapshot) -
             names.update(_ENV.findall(source))
         elif path.endswith((".js", ".ts", ".tsx", ".mjs")):
             names.update(_JS_ENV.findall(source))
+    modern, modern_entry, modern_reasons = modern_recipe(sources)
+    if modern:
+        stack, entry = modern, modern_entry
+        reasons = [
+            reason
+            for reason in reasons
+            if not reason.startswith(("Supported recipes", "Python dependencies", "The Python recipe"))
+        ]
+    reasons.extend(modern_reasons)
     if len(names) > 80:
         reasons.append("The snapshot references more environment names than the preview budget allows.")
-    if stack == "python" and names - _SUPPORTED_ENV:
+    if stack in {"python", *MODERN_STACKS} and names - _SUPPORTED_ENV:
         reasons.append("The source references environment variables without disposable defaults in this profile.")
     return {
         "stack": stack,
@@ -122,8 +171,17 @@ def snapshot_plan(db: Session, project: Project, snapshot: RepositorySnapshot) -
         "environment": [{"name": name, "disposable_default": name in _SUPPORTED_ENV} for name in sorted(names)[:80]],
         "ecosystem": ecosystem,
         "dependencies": sorted(dependencies)[:40],
-        "build": "Compile Python sources" if stack == "python" else "Stage imported HTML" if stack else None,
-        "database": "Disposable SQLite in sandbox memory" if stack == "python" else None,
+        "build": "Offline Vite build"
+        if stack == "vite"
+        else "Curated offline dependencies"
+        if stack in MODERN_STACKS
+        else "Compile Python sources"
+        if stack == "python"
+        else "Stage imported HTML"
+        if stack
+        else None,
+        "database": "Disposable SQLite in sandbox memory" if stack in {"python", "flask"} else None,
+        "interactive": stack in MODERN_STACKS,
     }, sources
 
 

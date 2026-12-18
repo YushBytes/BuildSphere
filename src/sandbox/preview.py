@@ -4,6 +4,7 @@ import base64
 import json
 import logging
 import re
+from dataclasses import replace
 from collections.abc import Callable
 from uuid import UUID
 
@@ -21,6 +22,33 @@ set -eu
 while [ ! -f /input/.bs-ready ]; do sleep 1; done
 cd /input
 case "$1" in
+  vite|express|flask)
+    /usr/local/bin/node /opt/buildsphere/browser.cjs &
+    ;;
+esac
+case "$1" in
+  vite)
+    ln -s /opt/buildsphere/node_modules /input/node_modules
+    /usr/local/bin/node /opt/buildsphere/node_modules/vite/bin/vite.js build
+    exec /usr/local/bin/python -I -m http.server 8080 --bind 127.0.0.1 --directory /input/dist ;;
+  express)
+    ln -s /opt/buildsphere/node_modules /input/node_modules
+    exec /usr/local/bin/node --input-type=module -e '
+import fs from "node:fs";
+import {pathToFileURL} from "node:url";
+const manifest = JSON.parse(fs.readFileSync("/input/package.json", "utf8"));
+const entry = manifest.main || "index.js";
+if (!["index.js", "server.js", "app.js"].includes(entry)) process.exit(64);
+await import(pathToFileURL("/input/" + entry).href);
+' ;;
+  flask)
+    exec /usr/local/bin/python -I -u -c '
+import sys
+from wsgiref.simple_server import make_server
+sys.path.insert(0, "/input")
+from app import app
+with make_server("127.0.0.1", 8080, app) as server: server.serve_forever()
+' ;;
   static)
     printf '%s\n' 'Serving verified static files'
     exec /usr/local/bin/python -I -m http.server 8080 --bind 127.0.0.1 --directory /input ;;
@@ -58,6 +86,16 @@ print(json.dumps([r.status, (r.getheader("Content-Type") or "").split(";", 1)[0]
 
 
 class PreviewRuntime(DockerBackend):
+    def image_for(self, stack: str) -> str:
+        key = "preview-modern" if stack in {"vite", "express", "flask"} else "python-3.12"
+        image = get_settings().sandbox_images.get(key)
+        if not image:
+            raise RuntimeUnavailable("PREVIEW_IMAGE", "The digest-pinned offline preview image is unavailable.")
+        result = self._cli(["image", "inspect", image], timeout=5)
+        if result.returncode:
+            raise RuntimeUnavailable("PREVIEW_IMAGE", "The offline preview image must be provisioned before execution.")
+        return image
+
     @classmethod
     def configured(cls) -> "PreviewRuntime":
         settings = get_settings()
@@ -71,6 +109,11 @@ class PreviewRuntime(DockerBackend):
 
     def launch(self, job: PreparedJob, stack: str, progress: Callable[[str], bool]) -> None:
         self.verify()
+        modern = stack in {"vite", "express", "flask"}
+        if modern:
+            job = replace(
+                job, image_ref=self.image_for(stack), memory_mib=1024, max_processes=256, disk_mib=256, tmp_mib=256
+            )
         name = self.name_for(job.job_id)
         if not progress("materializing"):
             return
@@ -94,9 +137,9 @@ class PreviewRuntime(DockerBackend):
                 "--user",
                 "65534:65534",
                 "--tmpfs",
-                "/input:rw,nosuid,nodev,noexec,size=64m,mode=1777",
+                f"/input:rw,nosuid,nodev,noexec,size={job.disk_mib}m,mode=1777",
                 "--tmpfs",
-                "/tmp:rw,nosuid,nodev,noexec,size=32m,mode=1777",
+                f"/tmp:rw,nosuid,nodev,noexec,size={job.tmp_mib}m,mode=1777",
                 "--env",
                 "HOME=/tmp",
                 "--env",
@@ -175,6 +218,31 @@ class PreviewRuntime(DockerBackend):
         except (ValueError, TypeError):
             pass
         return None
+
+    def interact(self, run_id: str, command: dict) -> dict | None:
+        script = """
+import http.client,json,sys
+c=http.client.HTTPConnection('127.0.0.1',8081,timeout=10)
+c.request('POST','/',body=sys.argv[1],headers={'Content-Type':'application/json'})
+r=c.getresponse()
+body=r.read(1500001)
+if r.status != 200 or len(body)>1500000: sys.exit(65)
+sys.stdout.buffer.write(body)
+"""
+        result = self._cli(
+            ["exec", self.name_for(run_id), "/usr/local/bin/python", "-I", "-c", script, json.dumps(command)],
+            timeout=13,
+        )
+        if result.returncode or len(result.stdout) > 1500000:
+            return None
+        try:
+            data = json.loads(result.stdout)
+            image = base64.b64decode(data["image"], validate=True)
+            if not image.startswith(b"\x89PNG\r\n\x1a\n") or len(image) > 1048576:
+                return None
+            return {"image": base64.b64encode(image).decode(), "width": command["width"], "height": 720}
+        except (KeyError, ValueError, TypeError):
+            return None
 
     def running(self, run_id: str) -> bool:
         result = self._cli(

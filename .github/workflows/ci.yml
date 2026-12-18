@@ -236,7 +236,7 @@ jobs:
   sandbox-real:
     name: Assembly Sandbox + Quality Guardian + Recovery Engine + Delivery builds on a real runtime (gVisor runsc, hardened profile)
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
         with:
@@ -274,6 +274,21 @@ jobs:
           docker build -t localhost:5000/bs-quality:ci docker/quality-tools
           docker push localhost:5000/bs-quality:ci
           echo "BUILDSPHERE_QUALITY_TOOL_IMAGE=$(docker image inspect localhost:5000/bs-quality:ci --format '{{index .RepoDigests 0}}')" >> "$GITHUB_ENV"
+      - name: Provision curated offline modern preview image
+        run: |
+          docker build -t localhost:5000/bs-preview:ci -f docker/preview/Dockerfile .
+          docker push localhost:5000/bs-preview:ci
+          echo "BUILDSPHERE_PREVIEW_MODERN_IMAGE=$(docker image inspect localhost:5000/bs-preview:ci --format '{{index .RepoDigests 0}}')" >> "$GITHUB_ENV"
+      - name: Modern application and isolated browser verification on real gVisor
+        run: pytest -q -rs tests/project_intel/test_modern_preview.py
+      - name: Evidence-grounded runtime diagnosis using the actual local model
+        env:
+          BUILDSPHERE_PREVIEW_AI: '1'
+        run: |
+          docker run -d --name bs-preview-ai -p 127.0.0.1:11434:11434 ollama/ollama:latest
+          for i in $(seq 1 30); do curl -sf http://127.0.0.1:11434/api/tags && break; sleep 2; done
+          docker exec bs-preview-ai ollama pull qwen3.5:4b
+          pytest -q -rs tests/project_intel/test_modern_preview.py -k flask
       - name: Quality Guardian end to end in the hardened sandbox (base image + tool image)
         env:
           BUILDSPHERE_SANDBOX_REAL: "1"
@@ -313,6 +328,7 @@ jobs:
         run: |
           export DATABASE_URL="sqlite:///$RUNNER_TEMP/phase10-preview.db"
           export WORKSPACE_ROOT="$RUNNER_TEMP/phase10-workspace"
+          export SANDBOX_IMAGES="$(python -c 'import json,os; from src.config import DEFAULT_SANDBOX_IMAGES; print(json.dumps({**DEFAULT_SANDBOX_IMAGES,"preview-modern":os.environ["BUILDSPHERE_PREVIEW_MODERN_IMAGE"]}))')"
           alembic upgrade head
           uvicorn api:app --host 127.0.0.1 --port 18000 > "$RUNNER_TEMP/phase10-api.log" 2>&1 &
           preview_api_pid=$!

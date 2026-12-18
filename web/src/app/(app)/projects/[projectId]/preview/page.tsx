@@ -8,8 +8,10 @@ import { useEffect, useRef, useState } from "react";
 import { ApiError, itemsOf, request } from "@/lib/api/client";
 import { repository } from "@/lib/api/endpoints";
 import styles from "./preview.module.css";
+import { PrivateBrowser } from "@/components/projects/private-browser";
 
 type Recipe = {
+  interactive?: boolean;
   entry?: string; stack: string | null; blockers: string[]; build?: string; database?: string; ecosystem?: string; dependencies?: string[];
   environment: {name: string; disposable_default: boolean}[];
   runtime: {available: boolean; reason: string | null}; ttl_seconds: number;
@@ -39,6 +41,7 @@ export default function PreviewPage() {
   const [path, setPath] = useState("/");
   const [route, setRoute] = useState("/");
   const [panel, setPanel] = useState<"services" | "logs" | "diagnostics">("services");
+  const [passive, setPassive] = useState(false);
   const canvas = useRef<HTMLDivElement>(null);
   const [canvasWidth, setCanvasWidth] = useState(0);
   useEffect(() => {
@@ -108,7 +111,7 @@ export default function PreviewPage() {
           </form>
         </div>
         <div className={styles.canvas} ref={canvas}>
-          {document ? <div className={styles.frameBody} style={{width: viewport.width * frameScale, height: frameHeight * frameScale}}>
+          {matching?.stage === "running" && recipe.data?.interactive && !passive ? <PrivateBrowser key={matching.id} base={base} run={matching.id} version={version} width={viewport.width} path={route}/> : document ? <div className={styles.frameBody} style={{width: viewport.width * frameScale, height: frameHeight * frameScale}}>
             <iframe title={`${viewport.name} private application preview`} width={viewport.width} height={frameHeight}
               style={{transform: `scale(${frameScale})`}} sandbox="" referrerPolicy="no-referrer" srcDoc={`${frameHead}${document.document}</body></html>`}/>
           </div> : <div className={styles.empty}>
@@ -116,7 +119,9 @@ export default function PreviewPage() {
             <p>{live.error?.message ?? matching?.reason ?? recipe.data?.runtime.reason ?? recipe.data?.blockers[0] ?? (version ? "Start the selected source version to view its actual HTTP response." : "Import a source version to check whether it can run here.")}</p>
           </div>}
         </div>
-        <footer className={styles.frameFooter}><span>{viewport.width} px viewport · restricted HTML viewer</span><span>{document ? `HTTP ${document.status} · ${document.bytes.toLocaleString()} bytes` : "Awaiting an application response"}</span></footer>
+        <footer className={styles.frameFooter}><span>{viewport.width} px viewport · {recipe.data?.interactive && !passive ? "Isolated interactive browser" : "Restricted HTML viewer"}</span>
+          {recipe.data?.interactive && <button onClick={() => setPassive(value => !value)}>{passive ? "Interactive browser" : "Passive fallback"}</button>}
+          <span>{document ? `HTTP ${document.status} · ${document.bytes.toLocaleString()} bytes` : "Awaiting an application response"}</span></footer>
       </section>
       <aside className={styles.inspector} aria-label="Runtime inspector">
         <div className={styles.tabs} role="group" aria-label="Runtime details">
@@ -127,7 +132,7 @@ export default function PreviewPage() {
         {panel==="services" && <div className={styles.detail}>
           <h2>Runtime status</h2><p role="status" className={styles.status} data-running={matching?.stage==="running"}>{matching ? stageNames[matching.stage] : "Inactive"}</p>
           <dl><dt>Isolation</dt><dd>{recipe.data?.runtime.available ? "gVisor · network disabled" : "Hardened runtime unavailable"}</dd>
-          <dt>Recipe</dt><dd>{recipe.data?.stack==="python" ? "Python WSGI" : recipe.data?.stack==="static" ? "Static HTML" : "No supported recipe detected"}</dd>
+          <dt>Recipe</dt><dd>{({python:"Python WSGI", static:"Static HTML", vite:"React / Vite", express:"Express", flask:"Flask"} as Record<string,string>)[recipe.data?.stack ?? ""] ?? "No supported recipe detected"}</dd>
           {recipe.data?.ecosystem && !recipe.data.stack && <><dt>Detected ecosystem</dt><dd>{recipe.data.ecosystem}</dd></>}
           {recipe.data?.build && <><dt>Build</dt><dd>{recipe.data.build}</dd></>}
           {recipe.data?.database && <><dt>Database</dt><dd>{recipe.data.database}</dd></>}

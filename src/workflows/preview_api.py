@@ -5,6 +5,7 @@ import re
 import time
 from datetime import UTC, datetime, timedelta
 from threading import BoundedSemaphore
+from typing import Literal
 from uuid import UUID, uuid4
 
 from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Response
@@ -36,6 +37,7 @@ ACTIVE = ("queued", "materializing", "starting", "running")
 SLOTS = range(1, 5)
 _REQUESTS = BoundedSemaphore(6)
 _DIAGNOSTICS = BoundedSemaphore(1)
+_BROWSER_REQUESTS = BoundedSemaphore(2)
 
 
 class VersionRequest(BaseModel):
@@ -54,6 +56,16 @@ class Diagnostic(BaseModel):
     citations: list[str] = Field(min_length=1, max_length=4)
 
 
+class BrowserRequest(VersionRequest):
+    action: Literal["view", "navigate", "click", "type", "key", "reload"] = "view"
+    width: Literal[390, 768, 1280] = 1280
+    path: str = Field(default="/", pattern=r"^/[A-Za-z0-9_./~?=&%-]{0,255}$")
+    x: float = Field(default=0, ge=0, lt=1280, allow_inf_nan=False)
+    y: float = Field(default=0, ge=0, lt=720, allow_inf_nan=False)
+    text: str = Field(default="", max_length=1000)
+    key: Literal["Tab", "Shift+Tab", "Enter", "Escape", "Backspace", "ArrowDown", "ArrowUp", "Space"] = "Tab"
+
+
 @router.get("/versions/{version_id}")
 def plan(
     version_id: UUID,
@@ -65,7 +77,10 @@ def plan(
     snapshot = scoped_snapshot(db, project, str(version_id))
     recipe, _ = snapshot_plan(db, project, snapshot)
     try:
-        PreviewRuntime.configured().verify()
+        engine = PreviewRuntime.configured()
+        engine.verify()
+        if recipe.get("interactive"):
+            engine.image_for(recipe["stack"])
         runtime = {"available": True, "profile": "gVisor", "reason": None}
     except RuntimeUnavailable as error:
         runtime = {"available": False, "profile": "gVisor", "reason": error.message}
@@ -220,6 +235,8 @@ def start(
     try:
         runtime = PreviewRuntime.configured()
         runtime.verify()
+        if recipe.get("interactive"):
+            runtime.image_for(recipe["stack"])
     except RuntimeUnavailable as error:
         raise HTTPException(503, error.message) from None
     # Reclaim expired slots even when their owners never return to the viewer.
@@ -395,6 +412,40 @@ def logs(
     return {"text": redact(re.sub(r"[\x00-\x08\x0b-\x1f\x7f]", "", data)), "stage": row.stage}
 
 
+@router.post("/runs/{run_id}/browser")
+def browser_action(
+    run_id: UUID,
+    payload: BrowserRequest,
+    response: Response,
+    project: Project = Depends(get_authorized_project),
+    user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    response.headers["Cache-Control"] = "private, no-store"
+    row = _owned(db, project, user, run_id)
+    if row.version_id != str(payload.version_id):
+        raise NotFoundError("Preview not found for this source version.")
+    if (
+        row.stack not in {"vite", "express", "flask"}
+        or row.stage != "running"
+        or row.expires_at.replace(tzinfo=UTC) <= datetime.now(UTC)
+    ):
+        raise HTTPException(409, "An interactive application is not running.")
+    if not _BROWSER_REQUESTS.acquire(blocking=False):
+        raise HTTPException(429, "The isolated browser is busy.")
+    try:
+        result = PreviewRuntime.configured().interact(row.run_id, payload.model_dump(exclude={"version_id"}))
+    except RuntimeUnavailable as error:
+        raise HTTPException(503, error.message) from None
+    finally:
+        _BROWSER_REQUESTS.release()
+    db.refresh(row)
+    require_project_access(db, project_id=project.id, user=user)
+    if not result or row.run_id != str(run_id) or row.version_id != str(payload.version_id) or row.stage != "running":
+        raise HTTPException(502, "The isolated browser could not complete this interaction.")
+    return {"contract": "private-preview-browser/v1", "run_id": str(run_id), "version_id": row.version_id, **result}
+
+
 @router.post("/runs/{run_id}/diagnose")
 def diagnose(
     run_id: UUID,
@@ -411,7 +462,13 @@ def diagnose(
     snapshot = scoped_snapshot(db, project, row.version_id)
     recipe, sources = snapshot_plan(db, project, snapshot)
     evidence = {
-        "R1": {"stage": row.stage, "health_status": row.health_status, "reason": row.reason},
+        "R1": {
+            "stage": row.stage,
+            "health_status": row.health_status,
+            "reason": row.reason,
+            "run_id": row.run_id,
+            "version_id": row.version_id,
+        },
         "S1": {"path": recipe.get("entry"), "excerpt": sources.get(recipe.get("entry", ""), "")[:1000]},
     }
     db.rollback()
