@@ -1,3 +1,44 @@
+# Phase 10.1 Private Deployment Preview corrections
+
+Implementation candidate extending baseline `821275a8d9a099f70080fad589d32113a7c1e70c`. Owner acceptance is pending. All inherited release gates apply. The Phase 10 baseline record follows this correction record.
+
+The existing workspace now offers an isolated interactive browser for curated React/Vite, Express and Flask recipes, alongside the passive fallback. Application scripts execute in disposable Chromium inside the run's gVisor boundary. The trusted workspace receives bounded PNG frames and sends explicit pointer, keyboard, navigation, text and reload commands through authenticated run/version-scoped APIs. No imported HTML, cookies, browser protocol endpoint or scripts enter the trusted origin. Native input uses the image's logical viewport coordinates. Dedicated Tab and Enter controls provide keyboard operation, and the passive viewer supplies a readable alternative. Pixel streaming does not expose the remote accessibility tree.
+
+## Supported execution and provisioning
+
+- React 19.3.1 and React DOM 19.3.1 with Vite 7.3.8 build offline and run the built application on sandbox loopback.
+- Express 5.3.0 supports a root `index.js`, `server.js` or `app.js` entry and application-owned disposable memory or files.
+- Flask 3.1.2 supports `app.py` exporting `app`, with optional SQLite on disposable tmpfs.
+- Existing dependency-free HTML and standard-library WSGI recipes retain their previous runtime and passive viewer.
+- Accepted Node declarations use the exact curated version or its caret/tilde spelling. Additional packages, arbitrary install scripts, URL dependencies and unresolved environment names fail closed. Imported package-manager commands never run. A trusted image build installs the reviewed, integrity-locked package graph before any imported source is present. Execution uses the resulting locally provisioned digest with `--pull never`, no network and no host mounts.
+- Next.js is detected and refused. Its rendering server, native modules, dependency profile and larger build process require a separately verified profile. React/Vite support does not establish Next.js compatibility.
+
+The modern profile shares a maximum 1 GiB memory/swap, one CPU, 256 processes and bounded 256 MiB source and temporary filesystems between the application and browser. The existing 15-minute lifetime, tenant admission, immutable source verification, read-only root, non-root execution, capability removal, no-new-privileges and confirmed cleanup apply. Chromium uses the outer gVisor boundary for hostile content isolation. Application and browser share a disposable trust boundary and carry no platform credentials. They must never be presented as mutually isolated services. HTTP and WebSocket browser routing permits only the exact application loopback origin. Kernel-level `--network none` also restricts non-HTTP connections. Browser downloads, service workers, popups and permission grants are disabled or blocked. Browser startup and first rendering must succeed before reporting Running.
+
+## Integration contracts
+
+`POST /v1/projects/{project}/preview/runs/{run}/browser` uses `private-preview-browser/v1`. Requests contain the immutable `version_id`, viewport width and one bounded action. Actions are view, navigate, click, type, key and reload. The response binds PNG pixels to the exact run and version. Authorization and lifecycle are checked before and after execution. State-changing actions require the initiating account. Browser state belongs to the run and disappears when the container is removed. The read-only `private-preview-http/v1` contract remains the runtime observation contract. These contracts establish integration boundaries for later phases, which require their own implementation authorization.
+
+## Verification record
+
+Verification is in progress. The final delivery receipt must establish the exact remote SHA, all seven CI results, actual framework execution, form submission, JavaScript effects, tenant/version rejection, cleanup, browser screenshots and real Ollama diagnosis. Unit detection and existing passive contract checks passed locally. Local Docker has no registered gVisor runtime, so imported applications are verified on the hosted hardened runner. A passing compile alone does not establish acceptance.
+
+The curated Node dependency audit returned zero vulnerabilities after patching Vite, Express and esbuild. Linux Python dependencies and Chromium are installed in the trusted image build. Image licensing, native redistribution and all production readiness requirements remain release gates.
+
+## Frontend acceptance
+
+- [ ] Hosted real application browser interactions and disposable form submission.
+- [ ] Desktop and mobile runtime screenshots inspected.
+- [ ] Responsive sizing, keyboard controls, focus exit and error states verified.
+- [ ] Application lifecycle, passive fallback and actual backend integration verified.
+- [ ] Runtime diagnostics verified against the real approved local model.
+- [ ] Seven hosted jobs passed on the final published commit.
+- [ ] Product-owner visual and functional acceptance.
+
+The installed frontend-design, frontend-ui-engineering, security-and-hardening and accessibility-engineering instructions were read and applied to composition, focus behavior and trust boundaries. Existing installed Playwright and browser automation provide verification. No unavailable skill is claimed. The baseline reference research remains applicable to this application-centered workspace. Additional implementation references include [Playwright container guidance](https://playwright.dev/docs/docker), [Vite builds](https://vite.dev/guide/build.html) and [Flask deployment](https://flask.palletsprojects.com/en/stable/deploying/). No graphics library or paid service was added.
+
+---
+
 # Phase 10 Private Deployment Preview
 
 Phase 9 is conditionally accepted for development progression at `b79f6cb3911f933b08be014c4629efe7f092dffc`. Human audio and accessibility review, native speech redistribution and existing production gates remain open. Phase 10 is an engineering candidate. Owner approval is outstanding. Phase 11 work is outside this delivery.

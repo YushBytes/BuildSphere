@@ -45,12 +45,27 @@ def main() -> None:
             "POST", f"/platform/organizations/{organization['id']}/projects", {"name": "Garden nursery"}, (201,)
         )
         archive = io.BytesIO()
-        page = '<html><body style="margin:24px;font:18px system-ui;background:#f5f4ed;color:#173e32"><h1>Garden nursery</h1><button onclick="this.textContent=\'JavaScript works\'">Check plant availability</button><form method="post" action="/save"><label>Plant name<input name="name"></label><button>Save plant</button></form><a href="/next">Visit greenhouse</a></body></html>'
-        server = (
-            "const express=require('express');const app=express();app.use(express.urlencoded({extended:false}));app.get('/',(q,r)=>r.send("
-            + json.dumps(page)
-            + "));app.post('/save',(q,r)=>r.send('<h1>Saved '+String(q.body.name).replace(/[^a-z]/gi,'')+'</h1>'));app.get('/next',(q,r)=>r.send('<h1>Greenhouse</h1>'));app.listen(8080,'127.0.0.1');"
-        )
+        page = """<html><body style="margin:24px;font:18px system-ui;background:#f5f4ed;color:#173e32">
+<h1>Garden nursery</h1>
+<button onclick="this.textContent='JavaScript works'">Check plant availability</button>
+<form method="post" action="/save">
+<label>Plant name<input name="name"></label><button>Save plant</button>
+</form><a href="/next">Visit greenhouse</a></body></html>"""
+        server = """
+const express = require('express');
+const app = express();
+let saved = '';
+app.use(express.urlencoded({extended: false}));
+app.get('/state', (request, response) => response.json({saved}));
+app.get('/', (request, response) => response.send(PAGE));
+app.post('/save', (request, response) => {
+    const plant = String(request.body.name).replace(/[^a-z]/gi, '');
+    saved = plant;
+    response.send('<h1>Saved ' + plant + '</h1>');
+});
+app.get('/next', (request, response) => response.send('<h1>Greenhouse</h1>'));
+app.listen(8080, '127.0.0.1');
+""".replace("PAGE", json.dumps(page))
         with zipfile.ZipFile(archive, "w") as files:
             files.writestr("package.json", json.dumps({"main": "server.js", "dependencies": {"express": "5.3.0"}}))
             files.writestr("server.js", server)

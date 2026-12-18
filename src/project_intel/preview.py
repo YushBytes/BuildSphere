@@ -40,7 +40,8 @@ def modern_recipe(sources: dict[str, str]) -> tuple[str | None, str | None, list
                     None,
                     None,
                     [
-                        "Next.js server rendering, native dependencies and build workers need a separately verified offline profile."
+                        "Next.js server rendering, native dependencies and build workers "
+                        "need a separately verified offline profile."
                     ],
                 )
             if any(

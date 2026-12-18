@@ -53,7 +53,10 @@ const {chromium} = require('playwright');
       const png = await page.screenshot({type: 'png', timeout: 3000});
       if (png.length > 1048576) throw new Error('Frame limit');
       res.end(JSON.stringify({image: png.toString('base64'), path: new URL(page.url()).pathname, width: page.viewportSize().width, height: 720}));
-    } catch { res.writeHead(422).end(JSON.stringify({error: 'Browser action failed or exceeded its budget'})); }
+    } catch (error) {
+      console.error('Isolated browser action:', String(error).slice(0, 400));
+      res.writeHead(422).end(JSON.stringify({error: 'Browser action failed or exceeded its budget'}));
+    }
     finally { busy = false; }
   }).listen(8081, '127.0.0.1');
-})().catch(() => process.exit(1));
+})().catch(error => { console.error('Isolated browser startup:', String(error).slice(0, 400)); process.exit(1); });

@@ -11,28 +11,72 @@ import pytest
 from src.config import get_settings
 from src.project_intel.preview import modern_recipe
 from src.sandbox.preview import PreviewRuntime
+
 from .test_private_preview import imported
 from .test_workflow_api import auth, wired  # noqa: F401
 
-PAGE = """<html><body style="margin:0"><button style="position:absolute;left:20px;top:20px;width:200px;height:60px" onclick="this.textContent='JavaScript works'">Run JavaScript</button><form method="post" action="/save"><input name="name" aria-label="Plant name" style="position:absolute;left:20px;top:100px;width:200px;height:40px"><button style="position:absolute;left:20px;top:160px;width:200px;height:50px">Save plant</button></form><a style="position:absolute;left:20px;top:240px" href="/next">Next page</a></body></html>"""
+PAGE = """<html><body style="margin:0">
+<button style="position:absolute;left:20px;top:20px;width:200px;height:60px"
+ onclick="this.textContent='JavaScript works'">Run JavaScript</button>
+<form method="post" action="/save">
+<input name="name" aria-label="Plant name"
+ style="position:absolute;left:20px;top:100px;width:200px;height:40px">
+<button style="position:absolute;left:20px;top:160px;width:200px;height:50px">Save plant</button>
+</form><a style="position:absolute;left:20px;top:240px" href="/next">Next page</a></body></html>"""
 EXPRESS = {
     "package.json": json.dumps({"main": "server.js", "dependencies": {"express": "5.3.0"}}),
-    "server.js": "const express=require('express'); const app=express(); let saved=''; app.use(express.urlencoded({extended:false})); app.get('/state',(q,r)=>r.json({saved})); app.post('/save',(q,r)=>{saved=q.body.name;r.send('Saved '+saved)}); app.get('/next',(q,r)=>r.send('Next page')); app.get('/',(q,r)=>r.send("
-    + json.dumps(PAGE)
-    + ")); app.listen(8080,'127.0.0.1');",
+    "server.js": """
+const express = require('express');
+const app = express();
+let saved = '';
+app.use(express.urlencoded({extended: false}));
+app.get('/state', (request, response) => response.json({saved}));
+app.post('/save', (request, response) => {
+    saved = request.body.name;
+    response.send('Saved ' + saved);
+});
+app.get('/next', (request, response) => response.send('Next page'));
+app.get('/', (request, response) => response.send(PAGE));
+app.listen(8080, '127.0.0.1');
+""".replace("PAGE", json.dumps(PAGE)),
 }
 FLASK = {
     "requirements.txt": "Flask==3.1.2\n",
-    "app.py": "from flask import Flask, request\napp=Flask(__name__)\nsaved=''\n@app.get('/')\ndef index(): return "
-    + repr(PAGE)
-    + "\n@app.get('/state')\ndef state(): return {'saved':saved}\n@app.post('/save')\ndef save():\n global saved\n saved=request.form['name']\n return 'Saved '+saved\n@app.get('/next')\ndef next_page(): return 'Next page'\n",
+    "app.py": """
+from flask import Flask, request
+app = Flask(__name__)
+saved = ''
+@app.get('/')
+def index():
+    return PAGE
+@app.get('/state')
+def state():
+    return {'saved': saved}
+@app.post('/save')
+def save():
+    global saved
+    saved = request.form['name']
+    return 'Saved ' + saved
+@app.get('/next')
+def next_page():
+    return 'Next page'
+""".replace("PAGE", repr(PAGE)),
 }
 VITE = {
     "package.json": json.dumps(
         {"type": "module", "dependencies": {"vite": "7.3.8", "react": "19.3.1", "react-dom": "19.3.1"}}
     ),
     "index.html": '<div id="root"></div><script type="module" src="/main.jsx"></script>',
-    "main.jsx": "import React from 'react';import{createRoot}from'react-dom/client';function App(){const[n,set]=React.useState(0);return <button style={{position:'absolute',left:20,top:20,width:200,height:60}} onClick={()=>set(n+1)}>Count {n}</button>}createRoot(document.getElementById('root')).render(<App/>);",
+    "main.jsx": """
+import React from 'react';
+import {createRoot} from 'react-dom/client';
+function App() {
+    const [count, setCount] = React.useState(0);
+    return <button style={{position:'absolute',left:20,top:20,width:200,height:60}}
+        onClick={() => setCount(count + 1)}>Count {count}</button>;
+}
+createRoot(document.getElementById('root')).render(<App/>);
+""",
 }
 
 
@@ -50,6 +94,13 @@ def test_curated_detection(files, stack):
 )
 @pytest.mark.parametrize("files,stack", [(EXPRESS, "express"), (FLASK, "flask"), (VITE, "vite")])
 def test_actual_modern_application_browser(client, wired, project, user, other_user, monkeypatch, files, stack):
+    original_remove = PreviewRuntime.remove_preview
+
+    def report_and_remove(adapter, run_id):
+        print("Runtime before cleanup:", adapter.logs(run_id))
+        return original_remove(adapter, run_id)
+
+    monkeypatch.setattr(PreviewRuntime, "remove_preview", report_and_remove)
     settings = get_settings()
     configured = replace(
         settings,
@@ -95,6 +146,7 @@ def test_actual_modern_application_browser(client, wired, project, user, other_u
             assert diagnosis.status_code == 200, diagnosis.text
             assert "R1" in diagnosis.json()["citations"]
     finally:
+        print("Isolated runtime output:", PreviewRuntime().logs(run))
         stopped = client.post(f"{root}/runs/{run}/stop", json=data, headers=headers)
         assert stopped.json()["stage"] == "stopped"
         assert not PreviewRuntime().running(run)

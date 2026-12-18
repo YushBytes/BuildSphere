@@ -147,8 +147,8 @@ def _launch(project_id: str, run_id: str, owner_id: str, version_id: str) -> Non
                 raise RuntimeUnavailable("PREVIEW_RECIPE", "The current source cannot use a supported preview recipe.")
             job = PreparedJob(
                 run_id,
-                project.id,
                 project.organization_id,
+                project.id,
                 get_settings().sandbox_images["python-3.12"],
                 (),
                 "",
@@ -174,6 +174,11 @@ def _launch(project_id: str, run_id: str, owner_id: str, version_id: str) -> Non
                 break
             result = runtime.fetch(run_id, "/")
             if result and 200 <= result[0] < 400:
+                if recipe.get("interactive") and not runtime.interact(
+                    run_id, {"action": "navigate", "path": "/", "width": 1280}
+                ):
+                    time.sleep(0.5)
+                    continue
                 if _update(project_id, run_id, ACTIVE, stage="running", health_status=result[0]):
                     return
                 break
