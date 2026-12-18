@@ -20,6 +20,7 @@ MAX_SECONDS = 20
 MAX_AUDIO_BYTES = 700_000
 SAMPLE_RATE = 16_000
 VOICE = "af_heart"
+TTS_THREADS = min(4, max(1, (os.cpu_count() or 1) // 2))
 STT_REVISION = "3d3d5dee26484f91867d81cb899cfcf72b96be6c"
 TTS_REVISION = "f3ff3571791e39611d31c381e3a41a3af07b4987"
 MODEL_FILES = {
@@ -216,7 +217,7 @@ class SpeechRuntime:
                     rt = importlib.import_module("onnxruntime")
                     rt.disable_telemetry_events()
                     options = rt.SessionOptions()
-                    options.intra_op_num_threads = 2
+                    options.intra_op_num_threads = TTS_THREADS
                     options.inter_op_num_threads = 1
                     session = rt.InferenceSession(
                         str(self.path("kokoro-v1.0.int8.onnx")),

@@ -27,6 +27,8 @@ const FORWARD_RESPONSE_HEADERS = [
   "x-artifact-sha256",
   "x-content-type-options",
   "x-speech-generation-ms",
+  "x-speech-cache",
+  "x-speech-preparation-ms",
   "x-audio-duration-ms",
   "x-speech-model",
   "x-speech-voice",

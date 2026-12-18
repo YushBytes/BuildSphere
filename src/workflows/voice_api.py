@@ -3,6 +3,7 @@
 import hashlib
 import json
 import re
+import time
 from dataclasses import asdict
 from typing import Literal
 from urllib.parse import urlencode
@@ -17,6 +18,7 @@ from src.auth import require_api_key
 from src.boom.engine import Registry
 from src.boom.engine.api import get_registry
 from src.llm.speech import MAX_AUDIO_BYTES, InvalidAudio, SpeechBusy, SpeechUnavailable, speech_runtime
+from src.llm.speech_cache import speech_cache
 from src.platform.api.deps import get_authorized_project, get_db
 from src.platform.models import Project, User
 from src.platform.services.auth import get_current_user
@@ -452,6 +454,9 @@ def segments_for(db: Session, project: Project, user: User, run_id: str):
             {
                 "id": "next",
                 "kind": "reading_action",
+                "origin": "structured_reading_target"
+                if reading.support_check == "structured_reading_target_validated"
+                else "ai_interpretation",
                 "text": reading.text,
                 "evidence_ids": reading.evidence_ids,
                 "cue": _cue_for(db, project, run, view, proofs[reading.evidence_ids[0]], "next")
@@ -501,15 +506,33 @@ def speech(
     user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ):
+    started = time.monotonic()
     view = segments_for(db, project, user, str(payload.run_id))
     require_current(view, payload)
     segment = next((item for item in view["segments"] if item["id"] == payload.segment_id), None)
     if segment is None:
         raise NotFoundError("The requested spoken segment is unavailable.")
     text = segment["text"]
+    # An audio cache is never authority: segments_for above rechecks current
+    # ownership, version, policy and source bytes, including on every hit.
+    cache_key = (
+        project.organization_id,
+        project.id,
+        user.id,
+        str(payload.run_id),
+        str(payload.version_id),
+        str(payload.analysis_id),
+        payload.segment_id,
+        hashlib.sha256(json.dumps(segment, sort_keys=True).encode()).hexdigest(),
+    )
     db.rollback()
     try:
-        audio = speech_runtime().synthesize(text)
+        runtime = speech_runtime()
+        runtime.verify("tts")
+        audio = speech_cache.get(cache_key)
+        cache_hit = audio is not None
+        if audio is None:
+            audio = runtime.synthesize(text)
     except (SpeechUnavailable, SpeechBusy) as error:
         raise HTTPException(429 if isinstance(error, SpeechBusy) else 503, str(error)) from None
     except ValueError:
@@ -520,12 +543,16 @@ def speech(
     require_current(current, payload)
     if not any(item["id"] == payload.segment_id and item["text"] == text for item in current["segments"]):
         raise HTTPException(409, "The spoken segment changed while audio was generated.")
+    if not cache_hit:
+        speech_cache.put(cache_key, audio)
     return Response(
         audio.wav,
         media_type="audio/wav",
         headers={
             **PRIVATE,
-            "X-Speech-Generation-Ms": str(audio.elapsed_ms),
+            "X-Speech-Generation-Ms": "0" if cache_hit else str(audio.elapsed_ms),
+            "X-Speech-Cache": "hit" if cache_hit else "miss",
+            "X-Speech-Preparation-Ms": str(round((time.monotonic() - started) * 1000)),
             "X-Audio-Duration-Ms": str(audio.audio_ms),
             "X-Speech-Model": audio.model,
             "X-Speech-Voice": audio.voice,

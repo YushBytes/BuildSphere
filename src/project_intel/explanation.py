@@ -22,7 +22,7 @@ from .foundation import SourceEvidence, source_evidence
 from .models import GraphEdge, GraphNode, ProjectAnalysis
 from .source import SourceUnavailable, excerpt
 
-PROMPT_VERSION = 19
+PROMPT_VERSION = 22
 INDEX_VERSION = 1
 # Positive grammar for a few operational assertions the static workflow cannot establish.
 # This guard complements the provenance boundary and is not a general semantic classifier.
@@ -82,13 +82,19 @@ class InterviewDraft(CodeDraft):
     study_question: str = Field(min_length=12, max_length=240)
 
 
-class VoiceClaim(DraftClaim):
-    text: str = Field(min_length=1, max_length=240)
+class VoiceClaim(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    # Plan the supported subject/citations before autoregressive prose. The
+    # text is still independently checked; this field is never proof authority.
     anchor: str = Field(min_length=3, max_length=64)
+    citations: list[str] = Field(min_length=1, max_length=4)
+    text: str = Field(min_length=1, max_length=240)
 
 
-class VoiceReadingAction(CodeReadingAction):
-    text: str = Field(min_length=20, max_length=160)
+class VoiceReadingAction(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    citations: list[str] = Field(min_length=1, max_length=4)
+    action: Literal["read", "inspect", "trace", "compare"]
     anchor: str = Field(min_length=3, max_length=64)
 
 
@@ -441,7 +447,7 @@ def explain(
         "advanced": "Discuss source constraints and a tradeoff; identify a missing runtime fact. Never invent motives.",
     }
     instruction = SYSTEM
-    if code_kind:
+    if code_kind and not voice:
         instruction += (
             f" Explain this {code_kind} source context. {depth.get(level, depth['developer'])} "
             "Choose concept as the most useful general programming term from the schema. "
@@ -490,15 +496,25 @@ def explain(
     prompt_data = {"question": question, "evidence": snippets, "relationship": graph_context}
     if voice:
         prompt_data["source_identifiers"] = voice_anchors[:16]
+        prompt_data["identifiers_by_citation"] = {
+            key: [
+                name
+                for name in voice_anchors
+                if re.search(r"(?<![A-Za-z_0-9])" + re.escape(name) + r"(?![A-Za-z_0-9])", "\n".join(record.lines))
+            ][:16]
+            for key, record in supplied.items()
+        }
         instruction += (
             f" This is a spoken project guide. {depth.get(level, depth['developer'])} "
             "Give one or two concrete source facts using at most about 55 spoken words in total, "
             "then a short next-reading action. Put all general limitations, static/runtime distinctions "
             "and missing facts ONLY in uncertainty, never in claims. "
-            "Start EVERY claim and next_reading text with an exact identifier from source_identifiers. "
-            "For next_reading begin with the actual selected source name followed by ': inspect '. "
-            "Never write the literal placeholder word identifier. Set anchor to the actual source name. "
+            "Start EVERY claim text with an exact identifier from source_identifiers. "
+            "For next_reading return ONLY action, anchor and citations, never prose or a text field. "
+            "Choose a visible source identifier as the reading target. The application labels this structured action. "
             "Its cited snippet must contain that identifier verbatim. "
+            "Use identifiers_by_citation to choose the supporting snippet key for EACH text, "
+            "including next_reading. A shared file path does not make different snippets interchangeable. "
             "Before returning JSON, check that text contains the exact anchor including underscores and case. "
             "Choose the identifier you actually name in the sentence, not another identifier in the same file. "
             "Keep source identifiers as written; do not replace their underscores with spaces. "
@@ -542,7 +558,22 @@ def explain(
     except ValidationError:
         raise LLMResponseError("The local model's explanation did not match the required schema.") from None
     claims: list[Claim] = []
-    draft_claims = [*draft.claims, *([draft.next_reading] if isinstance(draft, (CodeDraft, VoiceDraft)) else [])]
+    reading = draft.next_reading if isinstance(draft, (CodeDraft, VoiceDraft)) else None
+    if isinstance(reading, VoiceReadingAction):
+        if not set(reading.citations) <= supplied.keys() or reading.anchor not in voice_anchors:
+            raise LLMResponseError("The reading target is outside the retrieved source.")
+        pattern = r"(?<![A-Za-z_0-9])" + re.escape(reading.anchor) + r"(?![A-Za-z_0-9])"
+        if not any(re.search(pattern, "\n".join(supplied[key].lines)) for key in reading.citations):
+            raise LLMResponseError("The reading target is absent from its cited source.")
+        # This is a labeled application instruction, not model-authored factual
+        # prose or a repair of a rejected claim. The model selects a bounded
+        # action/target; both target and citations have just been validated.
+        reading = CodeReadingAction(
+            action=reading.action,
+            citations=reading.citations,
+            text=f"{reading.action.capitalize()} {reading.anchor} in the cited static source.",
+        )
+    draft_claims = [*draft.claims, *([reading] if reading is not None else [])]
     if isinstance(draft, InterviewDraft):
         _validate_code_paths(draft.study_question, list(supplied.values()))
         if instruction_like(draft.study_question) or _OBSERVATION_ASSERTION.search(draft.study_question):
@@ -630,11 +661,14 @@ def explain(
         )
     teaching = None
     if isinstance(draft, (CodeDraft, VoiceDraft)):
+        next_reading = claims.pop()
+        if isinstance(draft, VoiceDraft):
+            next_reading = next_reading.model_copy(update={"support_check": "structured_reading_target_validated"})
         teaching = CodeTeaching(
             concept_origin="reference_glossary",
             next_action=draft.next_reading.action,
             concept_definition=CONCEPTS[draft.concept],
-            next_reading=claims.pop(),
+            next_reading=next_reading,
             study_question=redact(draft.study_question) if isinstance(draft, InterviewDraft) else None,
         )
     return Explanation(

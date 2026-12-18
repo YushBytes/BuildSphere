@@ -69,7 +69,7 @@ export function ProjectGuide({ projectId, selection, locationKey }: {
     {guide.plan && <div className={styles.answer} aria-label="Verified answer">
       <h3>AI interpretation · cited source</h3>
       {guide.plan.segments.map(segment => <div key={segment.id} data-guide-segment={segment.id} data-active={guide.segmentId === segment.id}>
-        {segment.kind !== "claim" && <span className={styles.eyebrow}>{segment.kind === "reference_glossary" ? "Reference glossary" : segment.kind === "reading_action" ? "Suggested reading" : "Source limitation"}</span>}
+        {segment.kind !== "claim" && <span className={styles.eyebrow}>{segment.kind === "reference_glossary" ? "Reference glossary" : segment.kind === "reading_action" ? segment.origin === "structured_reading_target" ? "Reading action · validated target" : "Suggested reading" : "Source limitation"}</span>}
         <p>{segment.text}</p>{segment.cue && <Link href={segment.cue.url}>{segment.cue.path}:{segment.cue.start_line}–{segment.cue.end_line}</Link>}
       </div>)}
       {guide.plan.result.uncertainty && <p className={styles.status}>{guide.plan.result.uncertainty}</p>}

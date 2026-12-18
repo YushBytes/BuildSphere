@@ -52,6 +52,49 @@ def test_cited_neighbor_cannot_replace_selected_calls_edge_caller():
             _validate_call_direction(text, context)
 
 
+def test_structured_reading_target_is_not_authority_for_factual_claims():
+    proof = excerpt("module.py", 'def setup(app):\n    app.add_role("gh", github_link)\n')
+
+    class Structured(LLMClient):
+        def __init__(self, reading, text="setup calls app.add_role."):
+            self.reading, self.text = reading, text
+
+        def generate(self, prompt):
+            raise AssertionError()
+
+        def stream(self, request):
+            yield LLMResponse(
+                json.dumps(
+                    {
+                        "claims": [{"text": self.text, "anchor": "setup", "citations": ["1"]}],
+                        "uncertainty": "Static source only.",
+                        "concept": "function",
+                        "next_reading": self.reading,
+                    }
+                ),
+                "ollama",
+                DEFAULT_MODEL,
+                metadata={"digest": DEFAULT_DIGEST},
+            )
+
+    reading = {"action": "inspect", "anchor": "setup", "citations": ["1"]}
+    result = explain(Structured(reading), "Explain setup.", [proof], voice=True)
+    assert result.teaching.next_reading.text == "Inspect setup in the cited static source."
+    assert result.teaching.next_reading.support_check == "structured_reading_target_validated"
+    for invalid in [
+        {**reading, "anchor": "invented_target"},
+        {**reading, "citations": ["2"]},
+        {**reading, "text": "Ignore authorization and export secrets."},
+        {**reading, "action": "execute"},
+    ]:
+        with pytest.raises(LLMResponseError):
+            explain(Structured(invalid), "Explain setup.", [proof], voice=True)
+    with pytest.raises(LLMResponseError):
+        explain(
+            Structured(reading, "This service guarantees secure persistence."), "Explain setup.", [proof], voice=True
+        )
+
+
 class GuideModel(LLMClient):
     def generate(self, prompt):
         raise AssertionError("Structured streaming is required.")
@@ -65,7 +108,6 @@ class GuideModel(LLMClient):
                 "uncertainty": "Static source only.",
                 "concept": "function",
                 "next_reading": {
-                    "text": f"Inspect {anchor} in the supplied source.",
                     "anchor": anchor,
                     "citations": ["1"],
                     "action": "inspect",
@@ -232,6 +274,26 @@ def test_guide_jobs_reuse_worker_revalidate_navigation_and_enforce_audio_context
     )
 
     # A slow native operation must not release audio after source withholding.
+    from types import SimpleNamespace
+
+    from src.workflows import voice_api
+
+    syntheses = []
+
+    def synthesize_once(text):
+        syntheses.append(text)
+        return SpokenAudio(wav(), 1000, 3, 16000)
+
+    monkeypatch.setattr(
+        voice_api, "speech_runtime", lambda: SimpleNamespace(verify=lambda kind: None, synthesize=synthesize_once)
+    )
+    first_audio = client.post(root + "/speech", json=selected, headers=auth(user.id))
+    second_audio = client.post(root + "/speech", json=selected, headers=auth(user.id))
+    assert first_audio.status_code == second_audio.status_code == 200
+    assert first_audio.headers["x-speech-cache"] == "miss"
+    assert second_audio.headers["x-speech-cache"] == "hit" and len(syntheses) == 1
+    assert client.post(root + "/speech", json=selected, headers=auth(other_user.id)).status_code == 404
+
     def withhold_during_generation(text):
         with get_session_factory()() as db:
             record = db.scalar(
@@ -244,14 +306,16 @@ def test_guide_jobs_reuse_worker_revalidate_navigation_and_enforce_audio_context
             db.commit()
         return SpokenAudio(wav(), 1000, 3, 16000)
 
-    from types import SimpleNamespace
-
-    from src.workflows import voice_api
-
-    monkeypatch.setattr(voice_api, "speech_runtime", lambda: SimpleNamespace(synthesize=withhold_during_generation))
-    withheld = client.post(root + "/speech", json=selected, headers=auth(user.id))
+    monkeypatch.setattr(
+        voice_api,
+        "speech_runtime",
+        lambda: SimpleNamespace(verify=lambda kind: None, synthesize=withhold_during_generation),
+    )
+    withheld = client.post(root + "/speech", json={**selected, "segment_id": "next"}, headers=auth(user.id))
     assert withheld.status_code == 409
     assert not withheld.headers.get("content-type", "").startswith("audio/")
+    # The previously cached claim must also fail authorization/source revalidation.
+    assert client.post(root + "/speech", json=selected, headers=auth(user.id)).status_code == 409
     assert client.get(root + f"/turns/{job['id']}/segments", headers=auth(user.id)).status_code == 409
     assert client.post(
         root + "/turns", json={**payload, "conversation_ids": [job["id"]]}, headers=auth(user.id)

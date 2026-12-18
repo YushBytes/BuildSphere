@@ -251,7 +251,11 @@ def _selected_evidence(db, project, analysis, request):
                     }
                 )
             )
-        if request.code_kind in {"function", "interview"} and start > 1:
+        # A generic file header is useful for broad code study, but is not
+        # evidence for a selected voice question's callable. It caused reading
+        # suggestions to cite imports instead of the actual function body.
+        # Voice still receives the bounded, source-backed graph neighbors below.
+        if request.code_kind in {"function", "interview"} and start > 1 and not request.guide_mode:
             file_entity = db.scalar(
                 select(GraphNode).where(
                     GraphNode.analysis_id == analysis.id, GraphNode.kind == "file", GraphNode.path == node.path

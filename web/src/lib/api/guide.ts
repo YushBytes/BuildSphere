@@ -57,6 +57,7 @@ export interface GuideCue {
 export interface GuideSegment {
   id: string;
   kind: "claim" | "reference_glossary" | "reading_action" | "status";
+  origin?: "structured_reading_target" | "ai_interpretation";
   text: string;
   evidence_ids: string[];
   cue: GuideCue | null;
