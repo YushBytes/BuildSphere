@@ -51,7 +51,7 @@ app.listen(8080, '127.0.0.1');
 """.replace("PAGE", json.dumps(PAGE)),
 }
 FLASK = {
-    "requirements.txt": "Flask==3.1.2\n",
+    "requirements.txt": "Flask==3.1.3\n",
     "app.py": """
 from flask import Flask, request
 app = Flask(__name__)

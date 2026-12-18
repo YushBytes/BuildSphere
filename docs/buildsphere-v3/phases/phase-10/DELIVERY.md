@@ -8,7 +8,7 @@ The existing workspace now offers an isolated interactive browser for curated Re
 
 - React 19.3.1 and React DOM 19.3.1 with Vite 7.3.8, React plugin 5.2.0 and TypeScript 7.1.2 build offline and run the built application on sandbox loopback.
 - Express 5.3.0 supports a root `index.js`, `server.js` or `app.js` entry and application-owned disposable memory or files.
-- Flask 3.1.2 supports `app.py` exporting `app`, with optional SQLite on disposable tmpfs.
+- Flask 3.1.3 supports `app.py` exporting `app`, with optional SQLite on disposable tmpfs.
 - Existing dependency-free HTML and standard-library WSGI recipes retain their previous runtime and passive viewer.
 - Accepted Node declarations use the exact curated version or its caret/tilde spelling. Additional packages, arbitrary install scripts, URL dependencies and unresolved environment names fail closed. Imported package-manager commands never run. A trusted image build installs the reviewed, integrity-locked package graph before any imported source is present. Execution uses the resulting locally provisioned digest with `--pull never`, no network and no host mounts.
 - Next.js is detected and refused. Its rendering server, native modules, dependency profile and larger build process require a separately verified profile. React/Vite support does not establish Next.js compatibility.
@@ -27,7 +27,7 @@ The implementation candidate at `a22910dde78a535137afc84c6bc2381a0a4cfced` passe
 
 Focused local verification passed five tests with six expected runtime skips. Strict Ruff, format and mypy checks passed. The production frontend, Compose browser integration, PostgreSQL/SQLite tenant integration, dependency audit and benchmark jobs passed on the implementation candidate. The final answer must provide the exact published remote commit and all seven final CI conclusions. The canonical status is the GitHub Actions run attached to that exact commit.
 
-The curated Node dependency audit returned zero vulnerabilities after patching Vite, Express and esbuild. Linux Python dependencies and Chromium are installed in the trusted image build. Image licensing, native redistribution and all production readiness requirements remain release gates.
+The curated Node dependency audit returned zero vulnerabilities after patching Vite, Express and esbuild. The Flask dependency closure is pinned by version and Linux x86-64 CPython 3.12 wheel hashes, installed with hash enforcement and audited in the quality job. Flask 3.1.3 includes the fix for [the session-cache advisory](https://github.com/pallets/flask/security/advisories/GHSA-68rp-wp8r-4726). Chromium is installed in the trusted image build. Image licensing, native redistribution and all production readiness requirements remain release gates.
 
 ## Frontend acceptance
 

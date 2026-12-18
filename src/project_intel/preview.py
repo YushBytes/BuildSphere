@@ -69,7 +69,7 @@ def modern_recipe(sources: dict[str, str]) -> tuple[str | None, str | None, list
         for line in sources.get("requirements.txt", "").splitlines()
         if line.strip() and not line.lstrip().startswith("#")
     ]
-    if "app.py" in sources and requirements and all(line.lower() == "flask==3.1.2" for line in requirements):
+    if "app.py" in sources and requirements and all(line.lower() == "flask==3.1.3" for line in requirements):
         return "flask", "app.py", []
     return None, None, []
 

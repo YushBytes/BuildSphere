@@ -5,9 +5,10 @@ COPY --from=node /usr/local/lib/node_modules /usr/local/lib/node_modules
 RUN ln -s /usr/local/lib/node_modules/npm/bin/npm-cli.js /usr/local/bin/npm
 WORKDIR /opt/buildsphere
 COPY docker/preview/package.json docker/preview/package-lock.json ./
+COPY docker/preview/requirements.txt ./
 RUN npm ci --ignore-scripts --no-audit --no-fund \
     && node node_modules/playwright/cli.js install --with-deps chromium \
-    && pip install --no-cache-dir Flask==3.1.2 \
+    && pip install --no-cache-dir --require-hashes -r requirements.txt \
     && chmod -R a+rX /root/.cache/ms-playwright \
     && mv /root/.cache/ms-playwright /opt/browsers
 ENV PLAYWRIGHT_BROWSERS_PATH=/opt/browsers
