@@ -6,17 +6,23 @@ import { request } from "@/lib/api/client";
 
 type Frame = {image: string; width: number; height: number; text: string};
 
-export function PrivateBrowser({base, run, version, width, path}: {
-  base: string; run: string; version: string; width: number; path: string;
+export function PrivateBrowser({base, run, version, width, path, navigationKey}: {
+  base: string; run: string; version: string; width: number; path: string; navigationKey: number;
 }) {
   const [text, setText] = useState("");
   const [frame, setFrame] = useState<Frame | null>(null);
   const screen = useRef<HTMLImageElement>(null);
+  const previousPath = useRef<string | null>(null);
   const action = useMutation({mutationFn: (command: Record<string, unknown>) => request<Frame>(`${base}/runs/${run}/browser`, {
     method: "POST", body: {version_id: version, width, path, ...command}, timeoutMs: 20_000,
   }), onSuccess: setFrame});
   const execute = action.mutate;
-  useEffect(() => { execute({action: "navigate"}); }, [execute, width, path]);
+  useEffect(() => {
+    const signature = `${navigationKey}:${path}`;
+    const navigation = previousPath.current !== signature;
+    previousPath.current = signature;
+    execute({action: navigation ? "navigate" : "view"});
+  }, [execute, width, path, navigationKey]);
   return <div style={{width: "100%", maxWidth: width}}>
     <div style={{display: "flex", flexWrap: "wrap", gap: 6, paddingBottom: 10}}>
       <button disabled={action.isPending} onClick={() => execute({action: "view"})}>Refresh view</button>

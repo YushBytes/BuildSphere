@@ -1,5 +1,6 @@
 import { readFile } from "node:fs/promises";
 import { expect, test } from "@playwright/test";
+import AxeBuilder from "@axe-core/playwright";
 
 test("operates an isolated application browser through the real workspace", async ({page}) => {
   const fixture = JSON.parse(await readFile("test-results-preview/modern-fixture.json", "utf8"));
@@ -35,6 +36,9 @@ test("operates an isolated application browser through the real workspace", asyn
     await expect(screen).toBeVisible();
     await expect(page.getByRole("button",{name:"Refresh view",exact:true})).toBeEnabled();
     await page.screenshot({path:"test-results-preview/running-interactive-mobile.png",fullPage:true});
+    expect(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)).toBe(false);
+    const accessibility = await new AxeBuilder({page}).include('section[aria-labelledby="deployment-preview-heading"]').analyze();
+    expect(accessibility.violations).toEqual([]);
     await page.getByRole("button",{name:"Passive fallback",exact:true}).click();
     await expect(page.locator("iframe")).toBeVisible();
   } finally {

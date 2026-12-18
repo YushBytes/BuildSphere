@@ -2,7 +2,7 @@
 
 Implementation candidate extending baseline `821275a8d9a099f70080fad589d32113a7c1e70c`. Owner acceptance is pending. All inherited release gates apply. The Phase 10 baseline record follows this correction record.
 
-The existing workspace now offers an isolated interactive browser for curated React/Vite, Express and Flask recipes, alongside the passive fallback. Application scripts execute in disposable Chromium inside the run's gVisor boundary. The trusted workspace receives bounded PNG frames and sends explicit pointer, keyboard, navigation, text and reload commands through authenticated run/version-scoped APIs. No imported HTML, cookies, browser protocol endpoint or scripts enter the trusted origin. Native input uses the image's logical viewport coordinates. Dedicated Tab and Enter controls provide keyboard operation, and the passive viewer supplies a readable alternative. Pixel streaming does not expose the remote accessibility tree.
+The existing workspace now offers an isolated interactive browser for curated React/Vite, Express and Flask recipes, alongside the passive fallback. Application scripts execute in disposable Chromium inside the run's gVisor boundary. The trusted workspace receives bounded PNG frames and sends explicit pointer, keyboard, navigation, text and reload commands through authenticated run/version-scoped APIs. No imported HTML, cookies, browser protocol endpoint or scripts enter the trusted origin. Native input uses the image's logical viewport coordinates. Dedicated Tab and Enter controls provide keyboard operation, and the passive viewer supplies a readable alternative. The remote accessibility tree is unavailable. The workspace includes keyboard controls, a bounded application-text view and passive fallback.
 
 ## Supported execution and provisioning
 
@@ -21,18 +21,22 @@ The modern profile shares a maximum 1 GiB memory/swap, one CPU, 256 processes an
 
 ## Verification record
 
-Verification is in progress. The final delivery receipt must establish the exact remote SHA, all seven CI results, actual framework execution, form submission, JavaScript effects, tenant/version rejection, cleanup, browser screenshots and real Ollama diagnosis. Unit detection and existing passive contract checks passed locally. The intermediate hosted candidate passed actual Express, Flask and React/Vite browser execution checks. Final plugin, restart, resource and integration-contract checks are pending the final run. Local Docker has no registered gVisor runtime, so imported applications are verified on the hosted hardened runner. A passing compile alone does not establish acceptance.
+The implementation candidate at `a22910dde78a535137afc84c6bc2381a0a4cfced` passed all six framework/profile tests on real gVisor, including JavaScript text changes, disposable form submissions, authenticated HTTP mutations, source/version rejection, same-project peer rejection, inspected memory/PID/network/mount restrictions, restart reset and confirmed cleanup. Real approved Ollama inference against the running Flask application passed its schema and runtime/source citation checks. Two production-build browser walkthroughs passed against the actual API and gVisor, covering the original passive viewer and modern interactive workspace. The desktop, tablet and mobile screenshots were inspected. The final publication run repeats these checks with viewport-state preservation, explicit browser egress rejection, accessibility assertions and saved diagnostic evidence.
+
+[Runtime and browser evidence](https://github.com/YushBytes/BuildSphere/actions/runs/50358192193/artifacts/17254562053) contains five essential screenshots and per-stack measurements. The samples recorded 8,825 ms for Express, 11,808 ms for Flask and 8,220 ms for React/Vite from Start through the first interaction, including authorization/security assertions in the test. Individual navigation calls took 318–416 ms and clicks 249–259 ms. These are individual hosted-runner observations. They establish no percentile or rendering-frame-rate target. Local trusted blank-browser probes passed. Local Docker has no registered gVisor runtime, so imported applications were executed only on the hardened hosted runner.
+
+Focused local verification passed five tests with six expected runtime skips. Strict Ruff, format and mypy checks passed. The production frontend, Compose browser integration, PostgreSQL/SQLite tenant integration, dependency audit and benchmark jobs passed on the implementation candidate. The final answer must provide the exact published remote commit and all seven final CI conclusions. The canonical status is the GitHub Actions run attached to that exact commit.
 
 The curated Node dependency audit returned zero vulnerabilities after patching Vite, Express and esbuild. Linux Python dependencies and Chromium are installed in the trusted image build. Image licensing, native redistribution and all production readiness requirements remain release gates.
 
 ## Frontend acceptance
 
-- [ ] Hosted real application browser interactions and disposable form submission.
-- [ ] Desktop and mobile runtime screenshots inspected.
+- [x] Hosted real application browser interactions and disposable form submission.
+- [x] Desktop, tablet and mobile runtime screenshots inspected.
 - [ ] Responsive sizing, keyboard controls, focus exit and error states verified.
-- [ ] Application lifecycle, passive fallback and actual backend integration verified.
-- [ ] Runtime diagnostics verified against the real approved local model.
-- [ ] Seven hosted jobs passed on the final published commit.
+- [x] Application lifecycle, passive fallback and actual backend integration verified.
+- [x] Runtime diagnostics verified against the real approved local model.
+- Exact final publication requires all seven hosted checks. Consult the final commit’s GitHub Actions receipt.
 - [ ] Product-owner visual and functional acceptance.
 
 The installed frontend-design, frontend-ui-engineering, security-and-hardening and accessibility-engineering instructions were read and applied to composition, focus behavior and trust boundaries. Existing installed Playwright and browser automation provide verification. No unavailable skill is claimed. The baseline reference research remains applicable to this application-centered workspace. Additional implementation references include [Playwright container guidance](https://playwright.dev/docs/docker), [Vite builds](https://vite.dev/guide/build.html) and [Flask deployment](https://flask.palletsprojects.com/en/stable/deploying/). No graphics library or paid service was added.

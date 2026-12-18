@@ -40,6 +40,7 @@ export default function PreviewPage() {
   const [device, setDevice] = useState(0);
   const [path, setPath] = useState("/");
   const [route, setRoute] = useState("/");
+  const [navigationKey, setNavigationKey] = useState(0);
   const [panel, setPanel] = useState<"services" | "logs" | "diagnostics">("services");
   const [passive, setPassive] = useState(false);
   const canvas = useRef<HTMLDivElement>(null);
@@ -105,13 +106,13 @@ export default function PreviewPage() {
       <section className={styles.viewer} aria-label="Application viewport">
         <div className={styles.toolbar}>
           <div role="group" aria-label="Viewport size" className={styles.devices}>{devices.map((item,index) => <button key={item.name} aria-pressed={device===index} onClick={() => setDevice(index)}><item.icon size={17}/><span>{item.name}</span></button>)}</div>
-          <form className={styles.address} onSubmit={event => {event.preventDefault(); if (route===path) void live.refetch(); else setRoute(path);}}>
+          <form className={styles.address} onSubmit={event => {event.preventDefault(); setNavigationKey(value => value + 1); if (route===path) void live.refetch(); else setRoute(path);}}>
             <label htmlFor="preview-path">Path</label><input id="preview-path" value={path} onChange={event => setPath(event.target.value)} maxLength={256} required disabled={matching?.stage!=="running"}/>
             <button type="submit" disabled={matching?.stage!=="running"}>Open</button>
           </form>
         </div>
         <div className={styles.canvas} ref={canvas}>
-          {matching?.stage === "running" && recipe.data?.interactive && !passive ? <PrivateBrowser key={matching.id} base={base} run={matching.id} version={version} width={viewport.width} path={route}/> : document ? <div className={styles.frameBody} style={{width: viewport.width * frameScale, height: frameHeight * frameScale}}>
+          {matching?.stage === "running" && recipe.data?.interactive && !passive ? <PrivateBrowser key={matching.id} base={base} run={matching.id} version={version} width={viewport.width} path={route} navigationKey={navigationKey}/> : document ? <div className={styles.frameBody} style={{width: viewport.width * frameScale, height: frameHeight * frameScale}}>
             <iframe title={`${viewport.name} private application preview`} width={viewport.width} height={frameHeight}
               style={{transform: `scale(${frameScale})`}} sandbox="" referrerPolicy="no-referrer" srcDoc={`${frameHead}${document.document}</body></html>`}/>
           </div> : <div className={styles.empty}>

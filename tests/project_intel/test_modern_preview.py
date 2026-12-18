@@ -26,7 +26,13 @@ PAGE = """<html><body style="margin:0">
 <input name="name" aria-label="Plant name"
  style="position:absolute;left:20px;top:100px;width:200px;height:40px">
 <button style="position:absolute;left:20px;top:160px;width:200px;height:50px">Save plant</button>
-</form><a style="position:absolute;left:20px;top:240px" href="/next">Next page</a></body></html>"""
+</form><a style="position:absolute;left:20px;top:240px" href="/next">Next page</a>
+<p id="network" style="position:absolute;top:300px"></p>
+<script>
+fetch('http://169.254.169.254/latest/meta-data/').then(() => {
+    document.getElementById('network').textContent = 'Unexpected external access';
+}).catch(() => { document.getElementById('network').textContent = 'External network blocked'; });
+</script></body></html>"""
 EXPRESS = {
     "package.json": json.dumps({"main": "server.js", "dependencies": {"express": "5.3.0"}}),
     "server.js": """
@@ -171,6 +177,7 @@ def test_actual_modern_application_browser(client, wired, project, user, other_u
             )
         )
         if stack != "vite":
+            assert "External network blocked" in initial["text"]
             act(action="click", x=40, y=115)
             act(action="type", text="orchid")
             act(action="click", x=40, y=180)
@@ -193,18 +200,21 @@ def test_actual_modern_application_browser(client, wired, project, user, other_u
             diagnosis = client.post(f"{root}/runs/{run}/diagnose", json=data, headers=headers)
             assert diagnosis.status_code == 200, diagnosis.text
             assert "R1" in diagnosis.json()["citations"]
+            (evidence / "runtime-diagnosis.json").write_text(json.dumps(diagnosis.json(), indent=2))
     finally:
         print("Isolated runtime output:", PreviewRuntime().logs(run))
         stopped = client.post(f"{root}/runs/{run}/stop", json=data, headers=headers)
         assert stopped.json()["stage"] == "stopped"
         assert not PreviewRuntime().running(run)
+        assert client.post(route, json=data, headers=headers).status_code == 409
+        assert client.post(f"{root}/runs/{run}/probe", json=data, headers=headers).status_code == 409
     restart = client.post(f"{root}/runs", json=data, headers=headers)
     assert restart.status_code == 202, restart.text
     restarted = restart.json()["id"]
     assert restarted != run
     try:
         if stack != "vite":
-            reset = client.post(f"{root}/runs/{restarted}/observe", json={**data, "path": "/state"}, headers=headers)
-            assert reset.status_code == 200 and "orchid" not in reset.json()["document"]
+            reset = client.post(f"{root}/runs/{restarted}/probe", json={**data, "path": "/state"}, headers=headers)
+            assert reset.status_code == 200 and json.loads(reset.json()["body"]) == {"saved": ""}
     finally:
         assert client.post(f"{root}/runs/{restarted}/stop", json=data, headers=headers).json()["stage"] == "stopped"

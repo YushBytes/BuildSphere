@@ -1,4 +1,4 @@
-> Phase 10.1 corrections are under verification. See the [consolidated delivery report](phases/phase-10/DELIVERY.md). Phase 10 remains functionally unaccepted pending these corrections and owner review. All inherited release gates apply.
+> Phase 10.1 adds curated offline React/Vite, Express and Flask execution, isolated browser interaction and authorized runtime probes. See the [consolidated delivery report](phases/phase-10/DELIVERY.md). Hosted framework execution, browser walkthroughs and real-model diagnostics passed. The exact final publication receipt and owner acceptance remain required. All inherited release gates apply.
 
 > Phase 10 engineering candidate. The owner conditionally accepted Phase 9 at `b79f6cb3911f933b08be014c4629efe7f092dffc` for development progression. Phase 10 adds the private preview workspace, hardened execution recipes and restricted observation contract. See the [Phase 10 delivery report](phases/phase-10/DELIVERY.md) for verification and open items. Phase 10 owner approval and all inherited release gates remain open. Earlier phase-state notices are historical.
 
