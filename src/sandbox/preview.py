@@ -240,7 +240,12 @@ sys.stdout.buffer.write(body)
             image = base64.b64decode(data["image"], validate=True)
             if not image.startswith(b"\x89PNG\r\n\x1a\n") or len(image) > 1048576:
                 return None
-            return {"image": base64.b64encode(image).decode(), "width": command["width"], "height": 720}
+            return {
+                "image": base64.b64encode(image).decode(),
+                "width": command["width"],
+                "height": 720,
+                "text": redact(str(data.get("text", ""))[:4096]),
+            }
         except (KeyError, ValueError, TypeError):
             return None
 

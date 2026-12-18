@@ -122,7 +122,7 @@ def test_actual_modern_application_browser(client, wired, project, user, other_u
     def act(**command):
         response = client.post(route, json={**data, "width": 1280, **command}, headers=headers)
         assert response.status_code == 200, response.text
-        return response.json()["image"]
+        return response.json()
 
     try:
         assert client.get(f"{root}/runs/current", headers=headers).json()["stage"] == "running"
@@ -131,7 +131,9 @@ def test_actual_modern_application_browser(client, wired, project, user, other_u
         assert client.post(route, json={**data, "path": "//169.254.169.254"}, headers=headers).status_code in {422, 502}
         initial = act(action="navigate", path="/")
         clicked = act(action="click", x=40, y=40)
-        assert clicked != initial
+        assert clicked["image"] != initial["image"]
+        assert ("Count 0" if stack == "vite" else "Run JavaScript") in initial["text"]
+        assert ("Count 1" if stack == "vite" else "JavaScript works") in clicked["text"]
         if stack != "vite":
             act(action="click", x=40, y=115)
             act(action="type", text="orchid")

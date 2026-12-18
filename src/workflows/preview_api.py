@@ -9,7 +9,7 @@ from typing import Literal
 from uuid import UUID, uuid4
 
 from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Response
-from pydantic import BaseModel, ConfigDict, Field, ValidationError
+from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator
 from sqlalchemy import select, update
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
@@ -64,6 +64,13 @@ class BrowserRequest(VersionRequest):
     y: float = Field(default=0, ge=0, lt=720, allow_inf_nan=False)
     text: str = Field(default="", max_length=1000)
     key: Literal["Tab", "Shift+Tab", "Enter", "Escape", "Backspace", "ArrowDown", "ArrowUp", "Space"] = "Tab"
+
+    @field_validator("path")
+    @classmethod
+    def private_application_path(cls, value: str) -> str:
+        if value.startswith("//") or ".." in value.split("/"):
+            raise ValueError("Only application-relative paths are accepted")
+        return value
 
 
 @router.get("/versions/{version_id}")
