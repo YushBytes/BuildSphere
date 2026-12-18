@@ -16,8 +16,8 @@
 .address label,.frameFooter { font-size: .78rem; color: var(--muted-foreground); }
 .address input { width: clamp(90px, 12vw, 170px); font-family: monospace; }
 .canvas { display: flex; align-items: center; min-height: clamp(350px, 64vh, 780px); overflow: auto; padding: clamp(10px, 2vw, 28px); background-color: color-mix(in srgb,var(--background) 83%,var(--foreground)); background-image: radial-gradient(var(--edge) 1px,transparent 1px); background-size: 16px 16px; }
-.frameBody { flex: none; margin: auto; }
-.frameBody iframe { display: block; width: 100%; min-height: 510px; border: 0; border-radius: 8px; background: #f6f8f7; }
+.frameBody { flex: none; margin: auto; overflow: hidden; border-radius: 8px; }
+.frameBody iframe { display: block; border: 0; background: #f6f8f7; transform-origin: top left; }
 .empty { margin: auto; text-align: center; max-width: 31rem; padding: 28px; background: var(--background); border: 1px solid var(--edge); border-radius: 9px; }
 .empty svg { margin: auto auto 16px; }
 .empty h2,.detail h2 { font-weight: 650; font-size: 1.05rem; }

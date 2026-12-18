@@ -20,18 +20,24 @@ test("renders a real private gVisor application and removes it on stop", async (
     await expect(page.frameLocator("iframe").getByRole("heading", {name: "Garden catalog"})).toBeVisible({timeout: 50_000});
     console.log(`Actual Start-to-render latency: ${Math.round(performance.now() - started)} ms`);
     await expect(frame).toHaveAttribute("sandbox", "");
-    await page.frameLocator("iframe").getByText("Inventory", {exact: true}).click();
+    await frame.scrollIntoViewIfNeeded();
+    await page.frameLocator("iframe").getByText("Inventory", {exact: true}).click({timeout: 8_000});
     await expect(page.frameLocator("iframe").getByText("Seasonal plants", {exact: true})).toBeVisible();
     await page.screenshot({path: "test-results-preview/running-desktop.png"});
+    await page.getByRole("button", {name: "Tablet", exact: true}).click();
+    await expect(frame).toHaveAttribute("width", "768");
     await page.getByRole("button", {name: "Mobile", exact: true}).click();
     await expect(frame).toHaveAttribute("title", "Mobile private application preview");
+    await expect(frame).toHaveAttribute("width", "390");
     await page.setViewportSize({width: 390, height: 844});
     await page.screenshot({path: "test-results-preview/running-mobile.png", fullPage: true});
     await page.getByRole("button", {name: "Logs", exact: true}).click();
     await expect(page.getByText("Serving verified static files", {exact: false})).toBeVisible();
-  } finally {
-    if (await stop.isEnabled()) await stop.click();
+  } catch (error) {
+    if (!page.isClosed()) await stop.click({timeout: 3_000}).catch(() => {});
+    throw error;
   }
+  await stop.click();
   await expect(frame).toHaveCount(0);
   await expect(start).toBeEnabled({timeout: 15_000});
 });

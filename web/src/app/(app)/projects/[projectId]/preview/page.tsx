@@ -22,6 +22,7 @@ const devices = [
   {name: "Tablet", width: 768, icon: Tablet},
   {name: "Mobile", width: 390, icon: Smartphone},
 ];
+const frameHeight = 510;
 const stageNames: Record<string, string> = {
   queued: "Queued", materializing: "Staging source", starting: "Building and checking health", running: "Running",
   stopping: "Stopping", stopped: "Stopped", expired: "Expired", failed: "Failed", cleanup_pending: "Cleanup pending",
@@ -77,6 +78,8 @@ export default function PreviewPage() {
     {method:"POST", body:{version_id:activeRun.version_id}, timeoutMs:100_000})});
   const canStart = recipe.data?.runtime.available && recipe.data.stack && !recipe.data.blockers.length && !active.includes(run?.stage ?? "");
   const document = matching?.stage === "running" && live.data && live.data.run_id === matching.id && live.data.version_id === version ? live.data : null;
+  const viewport = devices[device]!;
+  const frameScale = canvasWidth ? Math.min(1, Math.max(.5, canvasWidth / viewport.width)) : 1;
   const error = change.error ?? current.error ?? recipe.error ?? snapshots.error;
 
   return <section className={styles.workspace} aria-labelledby="deployment-preview-heading">
@@ -105,14 +108,15 @@ export default function PreviewPage() {
           </form>
         </div>
         <div className={styles.canvas} ref={canvas}>
-          {document ? <div className={styles.frameBody} style={{width:devices[device]!.width, zoom:canvasWidth ? Math.min(1, Math.max(.5, canvasWidth / devices[device]!.width)) : 1}}>
-            <iframe title={`${devices[device]!.name} private application preview`} sandbox="" referrerPolicy="no-referrer" srcDoc={`${frameHead}${document.document}</body></html>`}/>
+          {document ? <div className={styles.frameBody} style={{width: viewport.width * frameScale, height: frameHeight * frameScale}}>
+            <iframe title={`${viewport.name} private application preview`} width={viewport.width} height={frameHeight}
+              style={{transform: `scale(${frameScale})`}} sandbox="" referrerPolicy="no-referrer" srcDoc={`${frameHead}${document.document}</body></html>`}/>
           </div> : <div className={styles.empty}>
             <Monitor size={38} strokeWidth={1.15}/><h2>{matching ? stageNames[matching.stage] ?? matching.stage : "No application running"}</h2>
             <p>{live.error?.message ?? matching?.reason ?? recipe.data?.runtime.reason ?? recipe.data?.blockers[0] ?? (version ? "Start the selected source version to view its actual HTTP response." : "Import a source version to check whether it can run here.")}</p>
           </div>}
         </div>
-        <footer className={styles.frameFooter}><span>{devices[device]!.width} px viewport · restricted HTML viewer</span><span>{document ? `HTTP ${document.status} · ${document.bytes.toLocaleString()} bytes` : "Awaiting an application response"}</span></footer>
+        <footer className={styles.frameFooter}><span>{viewport.width} px viewport · restricted HTML viewer</span><span>{document ? `HTTP ${document.status} · ${document.bytes.toLocaleString()} bytes` : "Awaiting an application response"}</span></footer>
       </section>
       <aside className={styles.inspector} aria-label="Runtime inspector">
         <div className={styles.tabs} role="group" aria-label="Runtime details">
