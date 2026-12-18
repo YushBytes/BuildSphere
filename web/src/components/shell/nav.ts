@@ -50,6 +50,7 @@ export const PROJECT_NAV: NavItem[] = [
   { label: "Workflows", icon: Workflow, group: "Build", projectPath: "workflows", description: "Boom runs and tasks" },
   { label: "Agents", icon: Bot, group: "Build", projectPath: "agents", description: "Agent executions" },
   { label: "Sandbox", icon: SquareTerminal, group: "Build", projectPath: "sandbox", description: "Isolated executions" },
+  { label: "Deployment Preview", icon: Rocket, group: "Build", projectPath: "preview", description: "Run a private preview of an imported source version" },
   { label: "Quality", icon: ShieldCheck, group: "Verify", projectPath: "quality", description: "Quality Guardian runs" },
   { label: "Recovery", icon: Wrench, group: "Verify", projectPath: "recovery", description: "Recovery cases" },
   { label: "Delivery", icon: GitPullRequestArrow, group: "Deliver", projectPath: "delivery", description: "Delivery cases" },

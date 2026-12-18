@@ -18,6 +18,7 @@ import src.platform.usage.models  # noqa: F401 — usage ledger and budgets (Pha
 import src.platform.artifacts.models  # noqa: F401 — artifact registry (Phase 3)
 import src.agents.models  # noqa: F401 — Agent Runtime (Phase 4)
 import src.project_intel.models  # noqa: F401 — Project Intelligence (Phase 5)
+import src.project_intel.preview_models  # noqa: F401 — Private preview
 import src.sandbox.models  # noqa: F401 — Assembly Sandbox (Phase 6)
 import src.quality.models  # noqa: F401 — Quality Guardian (Phase 7)
 import src.recovery.models  # noqa: F401 — Recovery Engine (Phase 8)

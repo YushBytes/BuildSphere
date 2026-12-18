@@ -264,6 +264,10 @@ jobs:
           BUILDSPHERE_SANDBOX_REAL: "1"
           BUILDSPHERE_SANDBOX_PROFILE: hardened
         run: pytest -q -rs tests/sandbox/test_docker_real.py
+      - name: Private preview imported applications on real gVisor
+        env:
+          BUILDSPHERE_PREVIEW_REAL: '1'
+        run: pytest -q -rs tests/project_intel/test_private_preview.py
       - name: Build the curated Quality Guardian tool image and pin it by digest (local registry)
         run: |
           docker run -d --name bsq-registry -p 127.0.0.1:5000:5000 registry:2

@@ -1,0 +1,39 @@
+.workspace { --foreground: var(--fg); --background: var(--bg); --muted-foreground: var(--muted); --accent-foreground: var(--accent-contrast); --edge: var(--border); display: grid; gap: 18px; padding: clamp(12px, 2vw, 30px); min-width: 0; }
+.hero { display: flex; justify-content: space-between; align-items: end; gap: 20px; flex-wrap: wrap; }
+.title { display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 7px; color: var(--muted-foreground); font-size: .82rem; }
+.title h1 { grid-column: 1 / -1; margin: 4px 0 0; font-size: clamp(1.65rem, 4vw, 3rem); font-weight: 620; color: var(--foreground); letter-spacing: -.05em; line-height: 1.06; }
+.controls,.devices,.tabs,.address { display: flex; flex-wrap: wrap; align-items: end; gap: 6px; }
+.controls label { display: grid; gap: 4px; color: var(--muted-foreground); font-size: .75rem; }
+.workspace button,.workspace select,.workspace input { min-height: 44px; padding: 0 10px; border: 1px solid var(--edge); border-radius: 6px; background: var(--background); color: var(--foreground); font: inherit; }
+.workspace button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; white-space: nowrap; }
+.workspace button:focus-visible,.workspace select:focus-visible,.workspace input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.workspace button:disabled { opacity: .55; cursor: not-allowed; }
+.workspace .primary,.workspace button[aria-pressed=true] { background: var(--accent); color: var(--accent-foreground); }
+.stage { display: grid; grid-template-columns: minmax(0, 1fr) minmax(256px, 308px); align-items: stretch; border: 1px solid var(--edge); border-radius: 14px; overflow: hidden; }
+.viewer,.inspector { min-width: 0; }
+.toolbar,.frameFooter { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 9px; padding: 9px 12px; }
+.address { flex-wrap: nowrap; align-items: center; }
+.address label,.frameFooter { font-size: .78rem; color: var(--muted-foreground); }
+.address input { width: clamp(90px, 12vw, 170px); font-family: monospace; }
+.canvas { display: flex; align-items: center; min-height: clamp(350px, 64vh, 780px); overflow: auto; padding: clamp(10px, 2vw, 28px); background-color: color-mix(in srgb,var(--background) 83%,var(--foreground)); background-image: radial-gradient(var(--edge) 1px,transparent 1px); background-size: 16px 16px; }
+.frameBody { flex: none; margin: auto; }
+.frameBody iframe { display: block; width: 100%; min-height: 510px; border: 0; border-radius: 8px; background: #f6f8f7; }
+.empty { margin: auto; text-align: center; max-width: 31rem; padding: 28px; background: var(--background); border: 1px solid var(--edge); border-radius: 9px; }
+.empty svg { margin: auto auto 16px; }
+.empty h2,.detail h2 { font-weight: 650; font-size: 1.05rem; }
+.empty p,.detail p { margin-top: 8px; color: var(--muted-foreground); }
+.inspector { border-inline-start: 1px solid var(--edge); }
+.tabs { padding: 9px; border-bottom: 1px solid var(--edge); }
+.tabs button { font-size: .78rem; padding: 0 7px; }
+.detail { padding: 16px; font-size: .88rem; }
+.detail h3 { margin-top: 15px; font-weight: 640; }
+.detail dl { margin: 14px 0; display: grid; gap: 5px; }
+.detail dt { color: var(--muted-foreground); font-size: .75rem; }
+.detail dd { margin: 0 0 7px; }
+.detail .status { color: var(--foreground); padding-block: 9px; border-block-end: 1px solid var(--edge); }
+.status::before { content: '○'; margin-right: 7px; }
+.status[data-running=true]::before { content: '●'; color: var(--accent); }
+.logs { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 45vh; overflow: auto; padding: 10px; border: 1px solid var(--edge); font-size: .78rem; }
+.alert { border-inline-start: 2px solid currentColor; padding: 8px 12px; font-size: .87rem; }
+@media (max-width: 950px) { .stage { grid-template-columns: minmax(0,1fr); } .inspector { border-inline-start: 0; border-top: 1px solid var(--edge); } }
+@media (max-width: 480px) { .controls,.toolbar { align-items: stretch; } .canvas { padding: 8px; } .devices button { padding-inline: 6px; font-size: .75rem; } }

@@ -150,7 +150,7 @@ class DockerBackend:
             f"{LABEL}.org={job.organization_id}",
         ]
 
-    def _hardening(self, job: PreparedJob) -> list[str]:
+    def _hardening(self, job: PreparedJob, *, log_driver: str = "none") -> list[str]:
         return [
             "--runtime",
             self.runtime,
@@ -176,7 +176,7 @@ class DockerBackend:
             "--ulimit",
             "core=0",
             "--log-driver",
-            "none",
+            log_driver,
             "--pull",
             "never",
             "--hostname",
