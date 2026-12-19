@@ -105,8 +105,21 @@ def assert_response(step, result: dict, document: object, text: str, duration: f
     ]
     for assertion in step.assertions:
         passed = False
+        observed = None
         detail = "The observed response did not match"
         try:
+            if assertion.kind in {"json_equals", "json_present", "json_absent", "schema"} and not result.get(
+                "json_valid", document is not None
+            ):
+                outcomes.append(
+                    {
+                        "kind": assertion.kind,
+                        "pointer": assertion.pointer,
+                        "passed": False,
+                        "detail": "No valid bounded JSON document was observed",
+                    }
+                )
+                continue
             if assertion.kind == "json_equals":
                 observed = pointer(document, assertion.pointer)
                 passed = type(observed) is type(assertion.expected) and observed == assertion.expected
@@ -139,6 +152,12 @@ def assert_response(step, result: dict, document: object, text: str, duration: f
                 "pointer": assertion.pointer,
                 "passed": passed,
                 "detail": None if passed else detail[:300],
+                "expected": assertion.expected
+                if len(json.dumps(assertion.expected)) <= 512
+                else {"excerpt": json.dumps(assertion.expected)[:240], "truncated": True},
+                "actual": observed
+                if len(json.dumps(observed)) <= 512
+                else {"excerpt": json.dumps(observed)[:240], "truncated": True},
             }
         )
     return outcomes

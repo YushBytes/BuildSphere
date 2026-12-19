@@ -11,6 +11,7 @@ broken=False
 def identity():
     tokens={'Bearer disposable-primary-token':'primary','Bearer disposable-other-token':'other'}
     return tokens.get(request.headers.get('Authorization'))
+@app.get('/')
 @app.get('/health')
 def health():
     return jsonify(status='broken' if broken else 'ok',service='Controlled nursery API')

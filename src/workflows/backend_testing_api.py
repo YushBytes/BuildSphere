@@ -33,6 +33,7 @@ from src.sandbox.backend_contracts import Plan, Target, resource_allowed, valida
 from src.sandbox.backend_discovery import bounded_data, from_source, openapi
 from src.sandbox.backend_validation import assert_response, bindings, bounded_schema, digest
 from src.sandbox.preview import PreviewRuntime
+from src.sandbox.runtime import RuntimeUnavailable
 from src.sandbox.testing_contracts import Interpretation
 from src.sandbox.testing_network import request_authorized
 
@@ -109,10 +110,13 @@ def _target(db, project, user, target, verify_runtime=True):
         ):
             raise HTTPException(409, "Start an authorized private preview of this exact version first.")
         if verify_runtime:
-            runtime = PreviewRuntime.configured()
-            runtime.verify()
-            if not runtime.running(current.run_id):
-                raise HTTPException(409, "The private preview is not actually running.")
+            try:
+                runtime = PreviewRuntime.configured()
+                runtime.verify()
+                if not runtime.running(current.run_id):
+                    raise HTTPException(409, "The private preview is not actually running.")
+            except RuntimeUnavailable as error:
+                raise HTTPException(503, error.message) from None
     if target.credentials:
         require_project_admin(db, project_id=project.id, user=user)
     for reference in target.credentials.values():
@@ -187,7 +191,7 @@ def _reserve(db, row):
 
 
 def _discover(payload, db, project):
-    result = (
+    result: dict = (
         from_source(db, project, str(payload.version_id))
         if payload.version_id
         else {"endpoints": [], "internal_traces": "unavailable", "database": "not directly observed"}
@@ -199,7 +203,14 @@ def _discover(payload, db, project):
             declared = openapi(payload.specification)
         except Exception:
             raise HTTPException(422, "Unsupported, unsafe or over-budget OpenAPI specification.") from None
-        result["endpoints"] = [*result["endpoints"], *declared["endpoints"]][:64]
+        merged = {(item["method"], item["path"]): item for item in result["endpoints"]}
+        for item in declared["endpoints"]:
+            key = (item["method"], item["path"])
+            source = merged.get(key, {}).get("source")
+            merged[key] = {**item, "source": source}
+        if len(merged) > 64:
+            raise HTTPException(422, "The combined source/specification exceeds the 64-operation budget.")
+        result["endpoints"] = list(merged.values())
         result["spec_version"] = declared["spec_version"]
     return result
 
@@ -272,7 +283,13 @@ def _validate(plan, target):
                 raise ValueError("Request body exceeds 8 KiB")
             for assertion in step.assertions:
                 if assertion.kind == "schema":
+                    if not assertion.schema_value:
+                        raise ValueError("An unconstrained empty schema does not validate a response contract")
                     bounded_schema(assertion.schema_value)
+                if assertion.kind == "body_contains" and (
+                    not isinstance(assertion.expected, str) or not assertion.expected or len(assertion.expected) > 512
+                ):
+                    raise ValueError("A body assertion needs a nonempty bounded string")
     except Exception as error:
         raise HTTPException(422, str(error)[:200]) from None
 
@@ -290,20 +307,20 @@ def _generate(run_id):
             target = Target.model_validate(row.target)
             schema = Plan.model_json_schema()
             schema["properties"]["steps"]["maxItems"] = 2
+            context = {
+                "owner_goal": row.goal,
+                "observed_source_or_declared_operations": endpoints,
+                "approved_paths": target.allowed_paths,
+                "approved_methods": target.allowed_methods,
+                "available_identities": ["none", "invalid", *target.credentials],
+            }
+            while len(json.dumps(context, ensure_ascii=True).encode()) > 4400 and endpoints:
+                endpoints.pop()
+            if len(json.dumps(context, ensure_ascii=True).encode()) > 4400:
+                raise ValueError("The approved scope exceeds the local AI context budget; use a narrower scope")
             result = OllamaClient(check=lambda: _alive(run_id)).complete(
                 LLMRequest(
-                    prompt=redact(
-                        json.dumps(
-                            {
-                                "owner_goal": row.goal,
-                                "observed_source_or_declared_operations": endpoints,
-                                "approved_paths": target.allowed_paths,
-                                "approved_methods": target.allowed_methods,
-                                "available_identities": ["none", "invalid", *target.credentials],
-                            },
-                            ensure_ascii=True,
-                        )
-                    )[:4000],
+                    prompt=redact(json.dumps(context, ensure_ascii=True)),
                     json_schema=schema,
                     max_output_tokens=640,
                     system_instruction=(
@@ -600,8 +617,10 @@ def _run(run_id):
                         try:
                             document = json.loads(text)
                             bounded_data(document)
+                            result["json_valid"] = True
                         except (ValueError, RecursionError):
                             document = None
+                            result["json_valid"] = False
                         outcomes = assert_response(
                             step, result, document, text, result.get("http_duration_ms", duration)
                         )
@@ -624,8 +643,21 @@ def _run(run_id):
                         if contract is not None:
                             from jsonschema import Draft202012Validator
 
+                            media = result.get("headers", {}).get("content-type", "").split(";")[0].strip().lower()
                             outcomes.append(
-                                {"kind": "openapi_schema", "passed": Draft202012Validator(contract).is_valid(document)}
+                                {
+                                    "kind": "openapi_media_type",
+                                    "passed": media == "application/json",
+                                    "expected": "application/json",
+                                    "actual": media,
+                                }
+                            )
+                            outcomes.append(
+                                {
+                                    "kind": "openapi_schema",
+                                    "passed": result["json_valid"]
+                                    and Draft202012Validator(contract).is_valid(document),
+                                }
                             )
                         record = {
                             "id": f"H{len(row.evidence) + 1}",
@@ -747,6 +779,11 @@ def interpret(
                 "status": item["status"],
                 "passed": item["passed"],
                 "failed_assertions": [a["kind"] for a in item["assertions"] if not a["passed"]],
+                "failed_checks": [
+                    {key: a.get(key) for key in ["kind", "pointer", "expected", "actual", "detail"]}
+                    for a in item["assertions"]
+                    if not a["passed"]
+                ][:2],
                 "http_ms": item.get("http_duration_ms"),
                 "error": item.get("error"),
             }

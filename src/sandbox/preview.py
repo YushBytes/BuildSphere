@@ -308,7 +308,9 @@ if options['method'] not in ['GET','HEAD','POST','PUT','PATCH','DELETE','OPTIONS
 body=base64.b64decode(options.get('body',''),validate=True)
 if len(body)>8192: sys.exit(65)
 headers={'Connection':'close'}
-for key,name,limit in [('cookie','Cookie',2048),('content_type','Content-Type',128),('user_agent','User-Agent',300),('authorization','Authorization',2048)]:
+forward=[('cookie','Cookie',2048),('content_type','Content-Type',128),
+ ('user_agent','User-Agent',300),('authorization','Authorization',2048)]
+for key,name,limit in forward:
  value=options.get(key,'')
  if len(value)>limit or '\\r' in value or '\\n' in value: sys.exit(65)
  if value: headers[name]=value

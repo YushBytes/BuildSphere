@@ -56,6 +56,8 @@ class Target(BaseModel):
         for alias, reference in self.credentials.items():
             if alias not in {"primary", "other"} or not re.fullmatch(r"secret:[0-9a-f-]{36}", reference):
                 raise ValueError("Credentials must be named primary/other managed secret references")
+        if len(set(self.credentials.values())) != len(self.credentials):
+            raise ValueError("Primary and other-owner profiles must use distinct secret references")
         return self
 
 

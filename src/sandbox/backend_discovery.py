@@ -1,5 +1,6 @@
 """Bounded declarative OpenAPI parsing and reuse of existing static route extraction."""
 
+import math
 import re
 
 import yaml
@@ -19,6 +20,8 @@ def bounded_data(value: object, depth: int = 0, budget: list[int] | None = None,
     budget[0] -= 1
     if budget[0] < 0 or depth > 16:
         raise ValueError("The document exceeds the structural budget")
+    if isinstance(value, float) and not math.isfinite(value):
+        raise ValueError("Non-finite JSON numbers are unsupported")
     if isinstance(value, (dict, list)):
         if id(value) in seen:
             raise ValueError("Recursive or aliased documents are unsupported")
@@ -46,6 +49,8 @@ def openapi(text: str) -> dict:
             raise ValueError("Expanded specification exceeds the structural budget")
         if isinstance(value, dict):
             if "$ref" in value:
+                if set(value) != {"$ref"}:
+                    raise ValueError("Reference siblings are unsupported; inline the complete schema")
                 ref = value["$ref"]
                 if not isinstance(ref, str) or not ref.startswith("#/") or ref in trail or len(trail) > 8:
                     raise ValueError("Remote or cyclic specification references are unsupported")
@@ -60,6 +65,8 @@ def openapi(text: str) -> dict:
 
     endpoints = []
     for path, methods in doc["paths"].items():
+        if not isinstance(path, str) or not path.startswith("/") or len(path) > 256:
+            raise ValueError("The specification contains an unsupported operation path")
         if not isinstance(methods, dict):
             continue
         for method, raw in methods.items():

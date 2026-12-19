@@ -65,6 +65,53 @@ def test_specification_references_do_not_grant_network_authority():
         validate_plan(Plan.model_validate({"title": "Unapproved mutation", "steps": [step(method="POST")]}), target)
 
 
+def test_invalid_json_cannot_pass_an_absent_field_or_schema_assertion():
+    plan = Plan.model_validate(
+        {"title": "Refuse malformed JSON responses", "steps": [step(checks=[assertion("json_absent", "/secret")])]}
+    )
+    outcome = assert_response(plan.steps[0], {"status": 200, "json_valid": False}, None, "not json", 1)
+    assert outcome[0]["passed"] and outcome[1]["passed"] is False
+
+
+def test_project_members_cannot_send_admin_test_credentials(client, db, project, user, other_user, monkeypatch):
+    from src.platform.models import MembershipRole
+    from src.platform.repositories import organizations
+
+    store = MemorySecretStore()
+    monkeypatch.setattr("src.platform.secrets.service.get_store", lambda: store)
+    secret = secrets.create(
+        db,
+        organization_id=project.organization_id,
+        project_id=project.id,
+        environment_id=None,
+        name="ADMIN_TEST_TOKEN",
+        purpose="other",
+        value="disposable-owner-credential",
+        user_id=user.id,
+    )
+    organizations.add_member(
+        db, organization_id=project.organization_id, user_id=other_user.id, role=MembershipRole.MEMBER
+    )
+    db.commit()
+    response = client.post(
+        f"/v1/projects/{project.id}/backend-testing/runs",
+        headers=auth(other_user.id),
+        json={
+            "goal": "Do not expose an administrator test credential",
+            "target": {
+                "kind": "external",
+                "url": "https://owned.example",
+                "authorized": True,
+                "allowed_paths": ["/health"],
+                "allowed_methods": ["GET"],
+                "credentials": {"primary": "secret:" + secret.id},
+            },
+            "plan": {"title": "Review credential use boundary", "steps": [step(identity="primary")]},
+        },
+    )
+    assert response.status_code == 403
+
+
 def test_backend_api_owner_hash_scope_and_cancellation(client, db, project, user, other_user, monkeypatch):
     root = f"/v1/projects/{project.id}/backend-testing"
     target = {
@@ -152,6 +199,8 @@ def test_real_backend_workflows_contracts_regression_ai_load_and_cleanup(
     started = client.post(f"{preview}/runs", headers=auth(user.id), json={"version_id": version})
     assert started.status_code == 202, started.text
     preview_id = started.json()["id"]
+    running = client.get(f"{preview}/runs/current", headers=auth(user.id)).json()
+    assert running["stage"] == "running", running
     root = f"/v1/projects/{project.id}/backend-testing"
     headers = auth(user.id)
     target = {
