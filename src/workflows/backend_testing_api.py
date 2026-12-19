@@ -324,6 +324,12 @@ def _generate(run_id):
             target = Target.model_validate(row.target)
             schema = Plan.model_json_schema()
             schema["properties"]["steps"]["maxItems"] = 2
+            schema["$defs"]["Assertion"]["properties"]["kind"]["enum"] = [
+                "json_equals",
+                "json_present",
+                "json_absent",
+                "body_contains",
+            ]
             context = {
                 "owner_goal": row.goal,
                 "observed_source_or_declared_operations": endpoints,
