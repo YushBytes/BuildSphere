@@ -1,0 +1,317 @@
+{
+  "capture": {
+    "commit": "84666b4d145d7ebeb9c344b0d2b673c72524cc33",
+    "workflow_run": 50450241784,
+    "attempt": 2,
+    "scope": "Actual gVisor Flask/SQLite and approved local model; replay fixture is not a new runtime execution"
+  },
+  "run": {
+    "id": "28db2fbd-e4bd-4f12-bd5e-d04ac21a5024",
+    "project_id": "5002d26a-98af-4986-98fc-995cfd8e6422",
+    "status": "failed",
+    "goal": "Read health status with a JSON equality assertion",
+    "target": {
+      "kind": "preview",
+      "authorized": true,
+      "version_id": "385561cc-f886-4857-8ec5-5cb4726fa287",
+      "preview_run_id": "4960c868-3f24-4dc4-b64d-0565881dde88",
+      "url": "",
+      "allowed_paths": [
+        "/health",
+        "/items",
+        "/items/{id}",
+        "/protected",
+        "/control",
+        "/slow"
+      ],
+      "allowed_methods": [
+        "GET",
+        "POST"
+      ],
+      "disposable_mutations": true,
+      "external_side_effects": false,
+      "load_approved": true,
+      "credentials": {
+        "primary": "secret:7ab2ba44-3c43-4442-becb-bf756cba9552",
+        "other": "secret:98b9d6f6-51c7-413e-ae51-2a4d46fda03c"
+      }
+    },
+    "discovery": {
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/",
+          "source_declaration": "/",
+          "summary": "health",
+          "schemas": {},
+          "security": [],
+          "provenance": "static_source",
+          "source": {
+            "path": "app.py",
+            "line": 14,
+            "sha256": "8263e3df4291936c480e137b6f42ffbe4bb06ec869ec24249fb6552463c4bc0e"
+          },
+          "unsupported": []
+        },
+        {
+          "method": "GET",
+          "path": "/health",
+          "summary": "Read API health",
+          "schemas": {
+            "200": {
+              "type": "object",
+              "required": [
+                "status",
+                "service"
+              ],
+              "properties": {
+                "status": {
+                  "type": "string"
+                },
+                "service": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "request_schema": null,
+          "security": [],
+          "provenance": "authorized_openapi",
+          "unsupported": [],
+          "source": {
+            "path": "app.py",
+            "line": 14,
+            "sha256": "8263e3df4291936c480e137b6f42ffbe4bb06ec869ec24249fb6552463c4bc0e"
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/control",
+          "source_declaration": "/control",
+          "summary": "control",
+          "schemas": {},
+          "security": [],
+          "provenance": "static_source",
+          "source": {
+            "path": "app.py",
+            "line": 17,
+            "sha256": "8263e3df4291936c480e137b6f42ffbe4bb06ec869ec24249fb6552463c4bc0e"
+          },
+          "unsupported": []
+        },
+        {
+          "method": "POST",
+          "path": "/items",
+          "summary": "Create a disposable item",
+          "schemas": {
+            "201": {
+              "type": "object",
+              "required": [
+                "id",
+                "name"
+              ],
+              "properties": {
+                "id": {
+                  "type": "integer"
+                },
+                "name": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "request_schema": {
+            "type": "object",
+            "required": [
+              "name"
+            ],
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 2
+              }
+            }
+          },
+          "security": [],
+          "provenance": "authorized_openapi",
+          "unsupported": [],
+          "source": {
+            "path": "app.py",
+            "line": 23,
+            "sha256": "8263e3df4291936c480e137b6f42ffbe4bb06ec869ec24249fb6552463c4bc0e"
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/items/{item_id}",
+          "source_declaration": "/items/<int:item_id>",
+          "summary": "get_item",
+          "schemas": {},
+          "security": [],
+          "provenance": "static_source",
+          "source": {
+            "path": "app.py",
+            "line": 33,
+            "sha256": "8263e3df4291936c480e137b6f42ffbe4bb06ec869ec24249fb6552463c4bc0e"
+          },
+          "unsupported": []
+        },
+        {
+          "method": "GET",
+          "path": "/protected",
+          "source_declaration": "/protected",
+          "summary": "protected",
+          "schemas": {},
+          "security": [],
+          "provenance": "static_source",
+          "source": {
+            "path": "app.py",
+            "line": 42,
+            "sha256": "8263e3df4291936c480e137b6f42ffbe4bb06ec869ec24249fb6552463c4bc0e"
+          },
+          "unsupported": []
+        },
+        {
+          "method": "GET",
+          "path": "/slow",
+          "source_declaration": "/slow",
+          "summary": "slow",
+          "schemas": {},
+          "security": [],
+          "provenance": "static_source",
+          "source": {
+            "path": "app.py",
+            "line": 47,
+            "sha256": "8263e3df4291936c480e137b6f42ffbe4bb06ec869ec24249fb6552463c4bc0e"
+          },
+          "unsupported": []
+        }
+      ],
+      "scanned_bytes": 2083,
+      "source_complete": true,
+      "internal_traces": "unavailable",
+      "database": "source relationships are not runtime database proof",
+      "spec_version": "3.1.0"
+    },
+    "plan": {
+      "title": "Verify immutable health response contract",
+      "steps": [
+        {
+          "title": "Validate health",
+          "method": "GET",
+          "path": "/health",
+          "identity": "none",
+          "body": null,
+          "expected_status": 200,
+          "assertions": [
+            {
+              "kind": "json_equals",
+              "pointer": "/status",
+              "expected": "ok",
+              "schema_value": {}
+            }
+          ],
+          "category": "contract"
+        }
+      ]
+    },
+    "plan_hash": "ed342f7635eed281ff92ff438c29d945ef61dca5352ede49ffeafb251aab67ef",
+    "proposal": null,
+    "evidence": [
+      {
+        "id": "H1",
+        "step": 1,
+        "iteration": 1,
+        "title": "Validate health",
+        "method": "GET",
+        "path": "/health",
+        "identity": "none",
+        "request_body": null,
+        "declared_request_schema_valid": null,
+        "status": 200,
+        "passed": false,
+        "assertions": [
+          {
+            "kind": "status",
+            "passed": true,
+            "expected": 200,
+            "actual": 200
+          },
+          {
+            "kind": "json_equals",
+            "pointer": "/status",
+            "passed": false,
+            "detail": "The observed response did not match",
+            "expected": "ok",
+            "actual": "broken"
+          },
+          {
+            "kind": "openapi_media_type",
+            "passed": true,
+            "expected": "application/json",
+            "actual": "application/json"
+          },
+          {
+            "kind": "openapi_schema",
+            "passed": true
+          }
+        ],
+        "duration_ms": 145.443,
+        "http_duration_ms": 3.078,
+        "response_headers": {
+          "content-type": "application/json"
+        },
+        "response": {
+          "service": "Controlled nursery API",
+          "status": "broken"
+        },
+        "error": null,
+        "measured_at": "2026-12-19T05:56:07.582330+00:00",
+        "version_id": "385561cc-f886-4857-8ec5-5cb4726fa287",
+        "source_association": {
+          "path": "app.py",
+          "line": 14,
+          "sha256": "8263e3df4291936c480e137b6f42ffbe4bb06ec869ec24249fb6552463c4bc0e"
+        },
+        "contract_provenance": "authorized_openapi",
+        "plan_hash": "ed342f7635eed281ff92ff438c29d945ef61dca5352ede49ffeafb251aab67ef",
+        "internal_trace": "unavailable",
+        "database_observation": "not collected",
+        "artifact_id": "a13131b4-f997-4d26-9bf9-e5c962dd89fc",
+        "sha256": "922d8b727f5e44270822576e0380abd7fd7464f7d0af89d7b97649e7e58cc601"
+      }
+    ],
+    "interpretation": {
+      "kind": "AI inference",
+      "findings": [
+        {
+          "observation": "The HTTP request to `/health` returned status 200 but failed the `json_equals` assertion.",
+          "recommendation": "Verify that the response body at pointer `/status` contains the string 'ok' instead of 'broken'.",
+          "evidence_ids": [
+            "H1"
+          ]
+        }
+      ],
+      "provider": "ollama",
+      "model": "qwen3.5:4b",
+      "digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+      "latency_ms": 13834
+    },
+    "comparison": {
+      "baseline_id": "6a43f874-83db-4d64-afc5-2795ae529834",
+      "baseline_version": "385561cc-f886-4857-8ec5-5cb4726fa287",
+      "current_version": "385561cc-f886-4857-8ec5-5cb4726fa287",
+      "regressions": [
+        "H1"
+      ],
+      "compared_requests": 1,
+      "unexecuted_steps": 0,
+      "raw_body_changes_are_not_automatically_regressions": true
+    },
+    "baseline_id": "6a43f874-83db-4d64-afc5-2795ae529834",
+    "repeats": 1,
+    "reason": "A deterministic request assertion failed; dependent actions were not executed",
+    "created_at": "2026-12-19T05:56:07.357163",
+    "expires_at": "2026-12-19T05:59:07.426652"
+  }
+}
