@@ -5,6 +5,7 @@ import json
 import math
 import time
 from datetime import UTC, datetime, timedelta
+from statistics import median
 from threading import BoundedSemaphore
 from uuid import UUID, uuid4
 
@@ -96,6 +97,8 @@ def _owned(db, project, user, run_id):
 
 
 def _target(db, project, user, target, verify_runtime=True):
+    if project.is_archived:
+        raise HTTPException(409, "Archived projects cannot start or continue backend testing.")
     if target.version_id:
         scoped_snapshot(db, project, str(target.version_id))
     if target.kind == "preview":
@@ -290,6 +293,20 @@ def _validate(plan, target):
                     not isinstance(assertion.expected, str) or not assertion.expected or len(assertion.expected) > 512
                 ):
                     raise ValueError("A body assertion needs a nonempty bounded string")
+                if assertion.kind == "header_equals" and assertion.pointer.lower() not in {
+                    "content-type",
+                    "content-encoding",
+                    "content-security-policy",
+                    "x-content-type-options",
+                    "location",
+                }:
+                    raise ValueError("This header is outside the retained response-header contract")
+                if assertion.kind == "latency_ms" and (
+                    isinstance(assertion.expected, bool)
+                    or not isinstance(assertion.expected, (int, float))
+                    or not 0 < assertion.expected <= 30000
+                ):
+                    raise ValueError("Latency thresholds must be finite numbers between 0 and 30000 ms")
     except Exception as error:
         raise HTTPException(422, str(error)[:200]) from None
 
@@ -346,12 +363,9 @@ def _generate(run_id):
                 "latency_ms": result.latency_ms,
             }
             status = "review"
-        except Exception:
+        except Exception as error:
             status = "failed"
-            row.reason = (
-                "Validated local AI planning was unavailable or exceeded the reviewed scope. Measurements were "
-                "not fabricated; create or review a manual plan."
-            )
+            row.reason = ("AI proposal rejected: " + redact(str(getattr(error, "detail", error))))[:240]
         plan_value, proposal, plan_hash, reason = row.plan, row.proposal, row.plan_hash, row.reason
         db.rollback()
         current = db.get(BackendTestingRun, run_id)
@@ -640,6 +654,14 @@ def _run(run_id):
                             from jsonschema import Draft202012Validator
 
                             request_schema_valid = Draft202012Validator(request_schema).is_valid(body)
+                            outcomes.append(
+                                {
+                                    "kind": "request_schema_for_success",
+                                    "passed": bool(request_schema_valid) or step.expected_status >= 400,
+                                    "actual_request_valid": request_schema_valid,
+                                    "negative_test": step.expected_status >= 400,
+                                }
+                            )
                         if contract is not None:
                             from jsonschema import Draft202012Validator
 
@@ -683,6 +705,8 @@ def _run(run_id):
                             "error": None,
                             "measured_at": datetime.now(UTC).isoformat(),
                             "version_id": row.target.get("version_id"),
+                            "source_association": declared.get("source") if declared else None,
+                            "contract_provenance": declared.get("provenance") if declared else None,
                             "plan_hash": row.plan_hash,
                             "internal_trace": "unavailable",
                             "database_observation": "API-observed state only"
@@ -849,7 +873,7 @@ def summary(
         "requests": len(row.evidence),
         "passed": sum(item["passed"] for item in row.evidence),
         "samples": len(times),
-        "median_ms": times[len(times) // 2] if times else None,
+        "median_ms": median(times) if times else None,
         "p95_ms": times[max(0, math.ceil(len(times) * 0.95) - 1)] if times else None,
         "rate_limit_rps": 2,
         "concurrency": 1,

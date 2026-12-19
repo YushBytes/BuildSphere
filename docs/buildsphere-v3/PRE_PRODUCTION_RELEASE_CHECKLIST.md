@@ -2,6 +2,16 @@
 
 # V3 pre-production authentication and release gate
 
+## Phase 12 Backend Testing Lab release gates
+
+- [ ] Verify an explicitly authorized external HTTPS API, approved method/path/credential scope, permitted side effects and separately approved load budget. No external API is authorized for current development verification.
+- [ ] Verify gVisor private-preview isolation and effective resource/HTTP budgets on the actual release host; Docker alone is insufficient for hostile imported code.
+- [ ] Verify production-grade managed test credentials, rotation/revocation and evidence redaction/retention/erasure. The in-memory secret provider is controlled test infrastructure and is refused in production.
+- [ ] Review cross-process inference admission and aggregate per-target capacity. Current load tests are sequential, capped at 30 requests and two requests/second per experiment; they are not production capacity benchmarks.
+- [ ] Complete product-owner visual/functional acceptance, human accessibility assessment and any required database/internal-trace instrumentation. API-observed persistence is not a direct SQL trace or transaction proof.
+
+See the [consolidated Phase 12 report](phases/phase-12/DELIVERY.md). All inherited gates remain open.
+
 ## Phase 11 AI User Testing Lab release gates
 
 - [ ] Verify separate gVisor browser/application containers, tenant/version fencing, constrained relays, resource limits, cancellation and cleanup on the actual release host.

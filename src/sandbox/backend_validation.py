@@ -130,16 +130,21 @@ def assert_response(step, result: dict, document: object, text: str, duration: f
                 except (KeyError, ValueError, IndexError):
                     present = False
                 passed = present if assertion.kind == "json_present" else not present
+                observed = present
             elif assertion.kind == "header_equals":
-                passed = result.get("headers", {}).get(assertion.pointer.lower()) == assertion.expected
+                observed = result.get("headers", {}).get(assertion.pointer.lower())
+                passed = observed == assertion.expected
             elif assertion.kind == "body_contains":
+                observed = text
                 passed = isinstance(assertion.expected, str) and assertion.expected in text
             elif assertion.kind == "latency_ms":
+                observed = duration
                 passed = isinstance(assertion.expected, (float, int)) and duration <= assertion.expected
             elif assertion.kind == "schema":
                 schema = bounded_schema(assertion.schema_value)
                 failures = list(Draft202012Validator(schema).iter_errors(document))[:8]
                 passed = not failures
+                observed = {"schema_valid": passed}
                 detail = "; ".join(
                     "/".join(str(part) for part in failure.absolute_path) + ": " + str(failure.validator)
                     for failure in failures

@@ -347,3 +347,6 @@ font-size:.68rem}
 min-height:320px}
 }
 
+
+.componentPath {display:grid;grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr);align-items:center;gap:14px;padding:20px 0;border-block:1px solid var(--border)}
+.componentPath small{grid-column:1/-1;color:var(--muted)}
