@@ -6,6 +6,7 @@
 
 - [ ] Verify an explicitly authorized external HTTPS API, approved method/path/credential scope, permitted side effects and separately approved load budget. No external API is authorized for current development verification.
 - [ ] Verify gVisor private-preview isolation and effective resource/HTTP budgets on the actual release host; Docker alone is insufficient for hostile imported code.
+- [ ] Reproduce and resolve the intermittent inherited exhausted-process result-collection failure observed in Phase 12 candidate CI. The same unchanged isolation probe passed on retry; that does not establish sustained release-host stability. Preserve its PID, completion and timing assertions.
 - [ ] Verify production-grade managed test credentials, rotation/revocation and evidence redaction/retention/erasure. The in-memory secret provider is controlled test infrastructure and is refused in production.
 - [ ] Review cross-process inference admission and aggregate per-target capacity. Current load tests are sequential, capped at 30 requests and two requests/second per experiment; they are not production capacity benchmarks.
 - [ ] Complete product-owner visual/functional acceptance, human accessibility assessment and any required database/internal-trace instrumentation. API-observed persistence is not a direct SQL trace or transaction proof.

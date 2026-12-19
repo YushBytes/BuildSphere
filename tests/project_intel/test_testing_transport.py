@@ -12,7 +12,7 @@ from cryptography.hazmat.primitives import hashes, serialization
 from cryptography.hazmat.primitives.asymmetric import ec
 from cryptography.x509.oid import NameOID
 
-from src.sandbox.testing_network import fetch_authorized
+from src.sandbox.testing_network import fetch_authorized, request_authorized
 
 
 def test_real_tls_relay_pins_address_validates_redirects_and_omits_credentials(monkeypatch, tmp_path):
@@ -35,9 +35,18 @@ def test_real_tls_relay_pins_address_validates_redirects_and_omits_credentials(m
         key.private_bytes(serialization.Encoding.PEM, serialization.PrivateFormat.PKCS8, serialization.NoEncryption())
     )
     received = []
+    bodies = []
     names = []
 
     class Handler(BaseHTTPRequestHandler):
+        def do_POST(self):
+            received.append(dict(self.headers))
+            bodies.append(self.rfile.read(int(self.headers["Content-Length"])))
+            self.send_response(201)
+            self.send_header("Content-Type", "application/json")
+            self.end_headers()
+            self.wfile.write(b'{"accepted":true}')
+
         def do_GET(self):
             received.append(dict(self.headers))
             self.send_response(302 if self.path != "/" else 200)
@@ -90,6 +99,26 @@ def test_real_tls_relay_pins_address_validates_redirects_and_omits_credentials(m
         assert names == ["owned.example"] * 3
         assert all("Cookie" not in headers and "Authorization" not in headers for headers in received)
         assert received[0]["User-Agent"] == "Controlled mobile browser"
+        # Phase 12: a selected disposable profile is sent only on this request.
+        submitted = request_authorized(
+            "https://owned.example/submit",
+            {"url": target["url"], "allowed_paths": ["/submit"]},
+            method="POST",
+            body=b'{"disposable":"value"}',
+            authorization="Bearer disposable-controlled-test",
+        )
+        assert submitted and submitted["status"] == 201
+        assert base64.b64decode(submitted["body"]) == b'{"accepted":true}'
+        assert submitted["http_duration_ms"] > 0
+        assert received[-1]["Authorization"] == "Bearer disposable-controlled-test"
+        assert "Cookie" not in received[-1]
+        assert bodies == [b'{"disposable":"value"}']
+        assert pinned[-1] == ("8.8.8.8", 443) and names[-1] == "owned.example"
+        assert fetch_authorized(target["url"], target)
+        assert "Authorization" not in received[-1] and "Cookie" not in received[-1]
+        before = len(received)
+        assert request_authorized(target["url"], target, authorization="Bearer invalid\r\nInjected: bad") is None
+        assert len(received) == before
     finally:
         server.shutdown()
         server.server_close()

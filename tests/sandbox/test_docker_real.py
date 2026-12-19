@@ -194,7 +194,13 @@ def test_leftover_processes_do_not_block_collection(backend):
     )
     started = time.monotonic()
     result = _run(backend, _job(["python", "bg.py"], {"bg.py": code}, max_processes=64))
-    assert result.status == "completed" and result.result_tar, (result.status, result.failure_message)
+    assert result.status == "completed" and result.result_tar, (
+        result.status,
+        result.failure_code,
+        result.exit_code,
+        result.failure_message,
+        result.resources,
+    )
     out, err = _stream(result, "stdout"), _stream(result, "stderr")
     assert out.startswith("spawned "), (out, err[-2000:], _stream(result, "exit"))
     assert 0 < int(out.split()[1]) < 64, out
