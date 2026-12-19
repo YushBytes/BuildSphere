@@ -99,8 +99,9 @@ async function forward(request: NextRequest, context: { params: Promise<{ path: 
   const guide = joined.includes("/copilot/guide/");
   const testing = joined.includes("/user-testing/");
   const testingAI = testing && (joined.endsWith("/plans") || joined.endsWith("/interpret"));
+  const previewAI = /\/preview\/runs\/[^/]+\/diagnose$/.test(joined);
   const controller = new AbortController();
-  const timer = streaming ? null : setTimeout(() => controller.abort(), testingAI ? 180_000 : guide ? 60_000 : TIMEOUT_MS);
+  const timer = streaming ? null : setTimeout(() => controller.abort(), testingAI ? 180_000 : previewAI ? 110_000 : guide ? 60_000 : TIMEOUT_MS);
   request.signal.addEventListener("abort", () => controller.abort());
   const target = `${base.replace(/\/$/, "")}/${joined}${request.nextUrl.search}`;
   let upstream: Response;
