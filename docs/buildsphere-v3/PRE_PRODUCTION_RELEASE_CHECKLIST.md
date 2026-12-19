@@ -1,3 +1,5 @@
+> Phase 13 Insights evidence is bounded, historical and not release certification. All unchecked gates below remain mandatory; owner approval is separate.
+
 > Phase 8 adds local source-navigation and evidence-grounded study verification only. It does not satisfy deferred Auth0, GitHub/Google OAuth, passwordless email, recovery, abuse protection, private-repository authorization, erasure or production deployment requirements. [Phase 8 limits](phases/phase-08/REMAINING_LIMITATIONS.md). Owner visual/functional approval and exact-delivery CI remain separate review gates.
 
 # V3 pre-production authentication and release gate

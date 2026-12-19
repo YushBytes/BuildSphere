@@ -347,6 +347,7 @@ jobs:
           trap 'kill "$preview_api_pid" "$preview_worker_pid" 2>/dev/null || true' EXIT
           python scripts/preview_browser_seed.py
           python scripts/backend_preview_seed.py
+          python scripts/insights_preview_seed.py
           cd web
           npx playwright test -c playwright.preview.config.ts
       - uses: actions/upload-artifact@v4
@@ -361,6 +362,7 @@ jobs:
             outputs/phase11/*.json
             outputs/phase12/*.json
             web/test-results-preview/backend-evidence.json
+            web/test-results-preview/insights-evidence.json
             ${{ runner.temp }}/phase10-api.log
             ${{ runner.temp }}/phase10-worker.log
           if-no-files-found: ignore

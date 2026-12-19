@@ -51,6 +51,7 @@ export const PROJECT_NAV: NavItem[] = [
   { label: "Agents", icon: Bot, group: "Build", projectPath: "agents", description: "Agent executions" },
   { label: "Sandbox", icon: SquareTerminal, group: "Build", projectPath: "sandbox", description: "Isolated executions" },
   { label: "Deployment Preview", icon: Rocket, group: "Build", projectPath: "preview", description: "Run a private preview of an imported source version" },
+  { label: "Insights", icon: Network, group: "Verify", projectPath: "insights", description: "Evidence maps, prioritized findings and reviewed next actions" },
   { label: "Quality", icon: ShieldCheck, group: "Verify", projectPath: "quality", description: "Quality Guardian runs" },
   { label: "AI User Testing", icon: Bot, group: "Verify", projectPath: "user-testing", description: "Simulated personas and measured browser journeys" },
   { label: "Backend Testing", icon: Bot, group: "Verify", projectPath: "backend-testing", description: "Measured API workflows and contract evidence" },

@@ -27,6 +27,7 @@ from src.workflows.voice_api import router as voice_router
 from src.workflows.preview_api import router as preview_router
 from src.workflows.user_testing_api import router as user_testing_router
 from src.workflows.backend_testing_api import router as backend_testing_router
+from src.workflows.insights_api import router as insights_router
 from src.intelligence.decisions import router as decisions_router
 from src.workflows.project_review_api import router as project_review_router
 from src.platform.artifacts.api import router as artifacts_router
@@ -102,6 +103,7 @@ app.include_router(voice_router)
 app.include_router(preview_router)
 app.include_router(user_testing_router)
 app.include_router(backend_testing_router)
+app.include_router(insights_router)
 app.include_router(decisions_router)
 app.include_router(project_review_router)
 app.include_router(boom_runs_router)

@@ -12,6 +12,7 @@ import {
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useState } from "react";
+import { RevalidationContext } from "@/components/insights/revalidation-context";
 import { ApiError, itemsOf, request } from "@/lib/api/client";
 import { PlanEditor, type Plan } from "./plan-editor";
 import styles from "./testing.module.css";
@@ -330,6 +331,26 @@ export default function BackendTestingLab() {
           {error.message}
         </p>
       )}
+      <RevalidationContext
+        projectId={projectId}
+        tool="backend-testing"
+        activeVersion={preview.data?.version_id}
+        onSession={setSelected}
+        onUse={(context) => {
+          setGoal(context.goal);
+          setTargetKind("preview");
+          setAuthorized(false);
+          setMutations(false);
+          setLoad(false);
+          setApproveLoad(false);
+          if (context.target.allowed_paths)
+            setPaths(context.target.allowed_paths.join("\n"));
+          if (context.target.allowed_methods)
+            setMethods(context.target.allowed_methods.join(","));
+          setPrimary(context.target.credentials?.primary || "");
+          setOther(context.target.credentials?.other || "");
+        }}
+      />
       <div className={styles.layout} data-active={!!current}>
         <aside className={styles.setup} aria-label="Experiment setup">
           <h2>Target and discovery</h2>

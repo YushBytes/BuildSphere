@@ -21,6 +21,7 @@ import src.project_intel.models  # noqa: F401 — Project Intelligence (Phase 5)
 import src.project_intel.preview_models  # noqa: F401 — Private preview
 import src.project_intel.testing_models  # noqa: F401 — AI user testing sessions
 import src.project_intel.backend_testing_models  # noqa: F401 — Backend testing experiments
+import src.project_intel.insights_models  # noqa: F401 — Version-pinned shared Insights
 import src.sandbox.models  # noqa: F401 — Assembly Sandbox (Phase 6)
 import src.quality.models  # noqa: F401 — Quality Guardian (Phase 7)
 import src.recovery.models  # noqa: F401 — Recovery Engine (Phase 8)

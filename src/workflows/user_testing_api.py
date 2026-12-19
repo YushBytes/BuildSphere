@@ -331,6 +331,19 @@ def _evidence(
         "measured_at": datetime.now(UTC).isoformat(),
         **safe,
     }
+    structured = artifacts.register(
+        db,
+        organization_id=project.organization_id,
+        project_id=project.id,
+        artifact_type="user_testing_evidence",
+        name=f"user-testing-{row.id}-{evidence_id}.json",
+        data=json.dumps(record, sort_keys=True).encode(),
+        media_type="application/json",
+        created_by=row.owner_id,
+        metadata={"testing_session": row.id, "evidence_id": evidence_id, "version_id": row.target.get("version_id")},
+    )
+    record["structured_artifact_id"] = structured.id
+    record["structured_sha256"] = structured.sha256
     row.evidence = [*row.evidence, record]
     db.commit()
     return record

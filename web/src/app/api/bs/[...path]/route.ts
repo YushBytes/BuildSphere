@@ -98,7 +98,7 @@ async function forward(request: NextRequest, context: { params: Promise<{ path: 
   const streaming = (request.headers.get("accept") ?? "").includes("text/event-stream");
   const guide = joined.includes("/copilot/guide/");
   const testing = joined.includes("/user-testing/") || joined.includes("/backend-testing/");
-  const testingAI = testing && (joined.endsWith("/plans") || joined.endsWith("/runs") || joined.endsWith("/interpret"));
+  const testingAI = (testing && (joined.endsWith("/plans") || joined.endsWith("/runs") || joined.endsWith("/interpret"))) || (joined.includes("/insights/") && (joined.endsWith("/interpret") || joined.endsWith("/story")));
   const previewAI = /\/preview\/runs\/[^/]+\/diagnose$/.test(joined);
   const controller = new AbortController();
   const timer = streaming ? null : setTimeout(() => controller.abort(), testingAI ? 180_000 : previewAI ? 110_000 : guide ? 60_000 : TIMEOUT_MS);
