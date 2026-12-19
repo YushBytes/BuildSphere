@@ -1,4 +1,4 @@
-> Phase 12 Backend Testing Lab is authorized and under integrated implementation from `8c461fdcc8d71cb288667589da95feeb319e4f6b`. Phase 11 is eligible for conditional development acceptance. See the [Phase 12 report](phases/phase-12/DELIVERY.md). Only isolated previews and controlled API environments are authorized for verification; external API verification, owner approval and inherited release gates remain open. Phase 13 is not started and requires separate authorization. Earlier phase notices below are historical.
+> Phase 12 Backend Testing Lab is an engineering candidate for owner review from baseline `8c461fdcc8d71cb288667589da95feeb319e4f6b`. Actual isolated Flask/SQLite workflows, local AI, desktop/tablet/mobile browser acceptance and measured evidence are recorded in the [consolidated Phase 12 report](phases/phase-12/DELIVERY.md). Exact final publication is resolved by its independent SHA/seven-job receipt. Phase 11 remains eligible for conditional development acceptance. No external API is authorized; external verification, inherited production gates, the intermittent PID-exhaustion collection release gate and owner approval remain open. Phase 13 is not started and requires a separate prompt. Earlier notices below are historical.
 
 > Phase 11 AI User Testing Lab is implemented with real gVisor/local-AI and authenticated desktop/mobile workflow verification at `142e19e2dd1e549fc6600bb0139b319a2ae34cdb`. See the [consolidated Phase 11 report](phases/phase-11/DELIVERY.md) for evidence, limitations and the final publication gate. Phase 10.1 remains eligible for conditional development acceptance. Owner approval, authorized external-website verification and inherited release gates remain outstanding. Phase 12 is not started and requires separate authorization.
 
@@ -89,13 +89,13 @@ Phase 9: AI Voice Project Guide.
 
 ## Milestone 4 — Execution and Validation
 
-Phase 10: Private Deployment Preview. The owner conditionally accepted Phase 9 at `b79f6cb3911f933b08be014c4629efe7f092dffc` for development progression. See the [Phase 10 delivery report](phases/phase-10/DELIVERY.md) for the engineering candidate and remaining verification. Phase 11 awaits separate authorization.
+Phase 10: Private Deployment Preview, including Phase 10.1 corrections. Phase 10.1 is eligible for conditional development acceptance at `3c02a06faf4685b3e4f89438c1e725500a28cfb3` under the owner's Phase 11 brief. Preserve its [delivery report](phases/phase-10/DELIVERY.md), isolation/stack limitations and all release gates.
 
-Phase 11: AI User Testing Lab.
+Phase 11: AI User Testing Lab. Eligible for conditional development acceptance at `8c461fdcc8d71cb288667589da95feeb319e4f6b` under the owner's Phase 12 brief; preserve the [Phase 11 report](phases/phase-11/DELIVERY.md) and pending external/human/release gates.
 
-Phase 12: Backend Testing Lab.
+Phase 12: Backend Testing Lab. Engineering candidate for owner review, with integrated runtime/API/AI/database/frontend acceptance in the [consolidated delivery report](phases/phase-12/DELIVERY.md). Only isolated private previews and controlled environments are authorized. Exact-commit publication is established by the final receipt; external verification and owner approval remain outstanding.
 
-Phase 13: AI Project Insights and Cross-Feature Inference.
+Phase 13: AI Project Insights and Cross-Feature Inference. Not authorized or started; requires a separate owner prompt.
 
 ## Milestone 5 — Evolution and Completion
 

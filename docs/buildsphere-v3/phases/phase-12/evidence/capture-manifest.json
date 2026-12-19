@@ -1,0 +1,117 @@
+{
+  "capture_commit": "370e02705a4b8a00434013eb954d5d9d75f555c1",
+  "branch": "feature/buildsphere-v3",
+  "workflow_run": 50516678709,
+  "artifact_url": "https://github.com/YushBytes/BuildSphere/actions/runs/50516678709/artifacts/17321572756",
+  "runtime_job_url": "https://github.com/YushBytes/BuildSphere/actions/runs/50516678709/job/155872636833",
+  "scope": "Actual gVisor Flask/SQLite previews and local approved-model inference. Explicit development identity; no external API or production authentication verification. Screens are a pre-publication candidate; final receipt must verify the later exact delivery commit.",
+  "screens": [
+    {
+      "file": "running-backend-review.png",
+      "image_width": 1440,
+      "image_height": 1021,
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      }
+    },
+    {
+      "file": "running-backend-desktop.png",
+      "image_width": 1440,
+      "image_height": 1021,
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      }
+    },
+    {
+      "file": "running-backend-regression.png",
+      "image_width": 1440,
+      "image_height": 1021,
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      }
+    },
+    {
+      "file": "running-backend-mobile.png",
+      "image_width": 390,
+      "image_height": 3322,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "file": "running-backend-load.png",
+      "image_width": 1440,
+      "image_height": 1021,
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      }
+    }
+  ],
+  "hardware": {
+    "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+    "logical_cpus": 4,
+    "memory_bytes": 16463355904,
+    "platform": "linux",
+    "release": "7.0.0-1021-aws"
+  },
+  "render": {
+    "dom_nodes": 438,
+    "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36",
+    "viewport": {
+      "width": 1440,
+      "height": 1000,
+      "device_scale_factor": 1
+    },
+    "sample_state": "completed three-request experiment; idle rendering sample"
+  },
+  "render_smoke": {
+    "samples": 120,
+    "median_interval_ms": 16.7,
+    "p95_interval_ms": 16.7,
+    "maximum_interval_ms": 16.8,
+    "duration_ms": 1984.7,
+    "limitation": "Idle headless requestAnimationFrame intervals after a three-request run, not physical GPU or production interaction performance."
+  },
+  "automated_accessibility": {
+    "axe_violations": 0,
+    "reduced_motion_active_connector": "none",
+    "keyboard_cancellation": true,
+    "tablet_mobile_overflow": false
+  },
+  "direct_load_summary": {
+    "requests": 3,
+    "passed": 3,
+    "samples": 3,
+    "median_ms": 1003.903,
+    "p95_ms": 1005.468,
+    "rate_limit_rps": 2,
+    "concurrency": 1,
+    "includes_controller_overhead": false,
+    "representativeness": "bounded sequential samples, not a production capacity benchmark",
+    "runner_cleanup": "no persistent client, cookies, temporary files or additional workload containers"
+  },
+  "browser_load_http_ms": [
+    1004.25,
+    1004.278,
+    1004.244
+  ],
+  "model": {
+    "name": "qwen3.5:4b",
+    "digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+    "diagnostic_latency_ms": 17847
+  },
+  "sha256": {
+    "running-backend-review.png": "6ab26e45a6a188934747ea65d49e61a13ae8bdf698dd66740de759cef9ebaaba",
+    "running-backend-desktop.png": "bfa83064c0f53633e53f63b55db0a5a1bfcec75623ddc37a560a496c3ae91827",
+    "running-backend-regression.png": "be8212cc663d60ec7eeacc0e8c384712a4c039658308ea0d1f38b78718c77a38",
+    "running-backend-mobile.png": "cbdae9659eea6afefd87a86c6917d364fc03d91880cfc0cca410a1dbefec1a0e",
+    "running-backend-load.png": "58f81941ecb754d24bd3362ea89a5d5a2c2172a85133315cfe5db5de56cadc5d",
+    "runtime.json": "f36aea74a39a4ebcf2031d0ba9ca68c2e2a151543c14a5db63aacb130456ea59",
+    "browser-evidence.json": "17ae55b5b2179e0012aa39981a4337c6ba92a3f048051893543c980b9feded15"
+  }
+}
