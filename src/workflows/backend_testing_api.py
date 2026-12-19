@@ -813,6 +813,9 @@ def interpret(
     if not _INTERPRET.acquire(blocking=False):
         raise HTTPException(429, "A local backend diagnostic interpretation is already running.")
     try:
+        # A failed workflow stops at its first failed request, so keep the tail
+        # rather than losing that failure when earlier repetitions fill context.
+        selected = row.evidence[-10:]
         observations = [
             {
                 "id": item["id"],
@@ -829,7 +832,7 @@ def interpret(
                 "http_ms": item.get("http_duration_ms"),
                 "error": item.get("error"),
             }
-            for item in row.evidence[:10]
+            for item in selected
         ]
         regression = (
             {
@@ -839,15 +842,27 @@ def interpret(
             if row.comparison
             else None
         )
-        prompt = json.dumps({"measured": observations, "regression": regression}, ensure_ascii=True)
+        context = {
+            "outcome": row.status,
+            "total_measured_requests": len(row.evidence),
+            "measured": observations,
+            "regression": regression,
+        }
+        prompt = json.dumps(context, ensure_ascii=True)
+        while len(prompt.encode()) > 4400 and len(observations) > 1:
+            observations.pop(0)
+            selected.pop(0)
+            prompt = json.dumps(context, ensure_ascii=True)
         if len(prompt.encode()) > 4400:
-            raise ValueError("Use fewer retained requests for local AI diagnosis")
+            raise ValueError(
+                "The selected request exceeds local AI context; inspect its deterministic evidence directly"
+            )
         diagnostic_schema = Interpretation.model_json_schema()
         diagnostic_schema["properties"]["findings"]["maxItems"] = min(2, len(observations))
         recommendation = diagnostic_schema["$defs"]["Recommendation"]["properties"]
         recommendation["observation"]["maxLength"] = 140
         recommendation["recommendation"]["maxLength"] = 140
-        recommendation["evidence_ids"]["items"] = {"type": "string", "enum": [item["id"] for item in row.evidence[:10]]}
+        recommendation["evidence_ids"]["items"] = {"type": "string", "enum": [item["id"] for item in selected]}
         recommendation["evidence_ids"]["uniqueItems"] = True
         generated = OllamaClient(check=lambda: _alive(row.id, False)).complete(
             LLMRequest(
@@ -870,7 +885,7 @@ def interpret(
         )
         result = Interpretation.model_validate_json(generated.text)
         Draft202012Validator(diagnostic_schema).validate(result.model_dump())
-        allowed = {item["id"] for item in row.evidence}
+        allowed = {item["id"] for item in selected}
         if any(not set(finding.evidence_ids) <= allowed for finding in result.findings):
             raise ValueError("Unknown evidence references")
         if any(
@@ -890,6 +905,8 @@ def interpret(
                         "model": generated.model,
                         "digest": (generated.metadata or {}).get("digest"),
                         "latency_ms": generated.latency_ms,
+                        "evidence_ids_supplied": [item["id"] for item in selected],
+                        "total_measured_requests": len(row.evidence),
                     }
                 )
             )

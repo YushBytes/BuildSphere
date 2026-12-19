@@ -214,6 +214,92 @@ def test_cancellation_committed_during_request_survives_worker_finalization(clie
         assert session.get(BackendTestingRun, row["id"]).slot is None
 
 
+@pytest.mark.parametrize("expanded", [False, True])
+def test_diagnostics_keep_the_failure_after_earlier_requests_fill_context(
+    client, db, project, user, monkeypatch, expanded
+):
+    from src.llm.base import LLMResponse
+
+    root = f"/v1/projects/{project.id}/backend-testing"
+    path = "/health" + ("x" * 248 if expanded else "")
+    expected = "ok" * 200 if expanded else "ok"
+    created = client.post(
+        f"{root}/runs",
+        headers=auth(user.id),
+        json={
+            "goal": "Inspect the last request in a bounded workflow",
+            "target": {
+                "kind": "external",
+                "url": "https://owned.example",
+                "authorized": True,
+                "allowed_paths": [path],
+                "allowed_methods": ["GET"],
+            },
+            "plan": {"title": "Review bounded diagnostic context", "steps": [step(path=path)]},
+        },
+    )
+    assert created.status_code == 202
+    run_id = created.json()["id"]
+    # Synthetic retained records test context selection only; no external HTTP
+    # or real AI execution is claimed by this deterministic regression test.
+    records = [
+        {
+            "id": f"H{index}",
+            "method": "GET",
+            "path": path,
+            "status": 200,
+            "passed": index != 12,
+            "assertions": [
+                {
+                    "kind": "json_equals",
+                    "pointer": "/status",
+                    "expected": expected,
+                    "actual": "broken" if index == 12 else expected,
+                    "passed": index != 12,
+                }
+            ],
+        }
+        for index in range(1, 13)
+    ]
+    db.execute(
+        update(BackendTestingRun).where(BackendTestingRun.id == run_id).values(status="failed", evidence=records)
+    )
+    db.commit()
+    supplied = []
+
+    def complete(self, request):
+        supplied.append(json.loads(request.prompt))
+        ids = [record["id"] for record in supplied[-1]["measured"]]
+        assert len(request.prompt.encode()) <= 4400
+        assert request.json_schema["$defs"]["Recommendation"]["properties"]["evidence_ids"]["items"]["enum"] == ids
+        assert ids[-1] == "H12"
+        assert len(ids) < 10 if expanded else ids == [f"H{index}" for index in range(3, 13)]
+        return LLMResponse(
+            text=json.dumps(
+                {
+                    "findings": [
+                        {
+                            "observation": "The final request failed its expected JSON value check.",
+                            "recommendation": "Inspect the response status field before repeating this test.",
+                            "evidence_ids": ["H12"],
+                        }
+                    ]
+                }
+            ),
+            provider="explicit-unit-test-double",
+            model="context-selection-test",
+        )
+
+    monkeypatch.setattr("src.workflows.backend_testing_api.OllamaClient.complete", complete)
+    response = client.post(f"{root}/runs/{run_id}/interpret", headers=auth(user.id))
+    assert response.status_code == 200, response.text
+    assert supplied[0]["total_measured_requests"] == 12
+    assert supplied[0]["measured"][-1]["id"] == "H12" and supplied[0]["measured"][-1]["passed"] is False
+    assert response.json()["interpretation"]["evidence_ids_supplied"] == [
+        record["id"] for record in supplied[0]["measured"]
+    ]
+
+
 @pytest.mark.skipif(
     os.environ.get("BUILDSPHERE_BACKEND_TEST_REAL") != "1",
     reason="requires actual gVisor preview and approved local model",
