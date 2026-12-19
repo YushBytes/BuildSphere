@@ -12,7 +12,7 @@ from cryptography.hazmat.primitives import hashes, serialization
 from cryptography.hazmat.primitives.asymmetric import ec
 from cryptography.x509.oid import NameOID
 
-from src.project_intel.testing_network import fetch_authorized
+from src.sandbox.testing_network import fetch_authorized
 
 
 def test_real_tls_relay_pins_address_validates_redirects_and_omits_credentials(monkeypatch, tmp_path):

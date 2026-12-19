@@ -1,0 +1,34 @@
+{
+  "commit": "142e19e2dd1e549fc6600bb0139b319a2ae34cdb",
+  "workflow_run": 50416069355,
+  "real_gvisor_and_local_ai": true,
+  "controlled_sequence_seconds": 113.49,
+  "initial_mobile_observation_ms": 1218,
+  "intentional_failed_assertion_ms": 3378,
+  "runtime_recommendation_ms": 31792,
+  "workspace_plan_generation_ms": 39916,
+  "workspace_outcome": "passed",
+  "workspace_execution": [
+    {
+      "id": "E0",
+      "assertion": null,
+      "duration_ms": 1225,
+      "path": "/"
+    },
+    {
+      "id": "E1",
+      "assertion": true,
+      "duration_ms": 425,
+      "path": "/"
+    },
+    {
+      "id": "E2",
+      "assertion": true,
+      "duration_ms": 809,
+      "path": "/save"
+    }
+  ],
+  "real_cloud_metadata_request_blocked": true,
+  "browser_cleanup_confirmed": true,
+  "interpretations_are_not_human_research": true
+}

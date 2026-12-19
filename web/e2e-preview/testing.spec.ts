@@ -57,6 +57,7 @@ test("reviews an actual AI plan and measures private application journeys", asyn
     await page.getByRole("button",{name:"recommendations",exact:true}).click();
     await expect(page.getByRole("heading",{name:"AI interpretations",exact:true})).toBeVisible();
     await page.setViewportSize({width:390,height:844});
+    await page.evaluate(()=>window.scrollTo(0,0));
     await page.screenshot({path:"test-results-preview/running-testing-mobile.png",fullPage:true});
     expect(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth)).toBe(false);
     const accessibility = await new AxeBuilder({page}).include('section[aria-labelledby="user-testing-title"]').analyze();

@@ -105,7 +105,7 @@ export default function UserTestingLab() {
         </form>
         <nav className={styles.sessions} aria-label="Testing sessions"><h2>Sessions</h2>
           {sessions.data?.items.map(row=><button key={row.id} aria-current={id===row.id?"true":undefined}
-            onClick={()=>{setSelected(row.id);setFrame(null);setShowPlanning(false);setReplay(false);setEditing(false);}}><span>{row.plan.task || row.goal}</span><small>{row.status} · {row.target.viewport}</small></button>)}
+            onClick={()=>{setSelected(row.id);setFrame(null);setShowPlanning(false);setReplay(false);setEditing(false);}}><span>{row.plan.task || row.goal}</span><small>{row.id===current?.id?current.status:row.status} · {row.target.viewport}</small></button>)}
           {!sessions.data?.items.length && <p>Generated plans and measured sessions appear here.</p>}
         </nav>
       </aside>
@@ -120,7 +120,7 @@ export default function UserTestingLab() {
               {["passed","failed","cancelled"].includes(current.status) && frames.length>0 && <button disabled={busy} onClick={()=>action.mutate({name:"interpret"})}>{action.isPending ? "Interpreting evidence…" : "Generate recommendations"}</button>}
             </div></header>
           {current.reason && <p className={styles.alert} role="status">{current.reason}</p>}
-          {current.plan.persona && <p className={styles.persona}><UserRound size={18}/><span><strong>Simulated AI persona</strong> {current.plan.persona}</span></p>}
+          {current.plan.persona && <p className={styles.persona}><UserRound size={18}/><span><strong>Simulated AI persona</strong> {current.plan.persona.replaceAll("_"," ")}</span></p>}
           {current.status==="review" && !editing && <ol className={styles.planned} aria-label="Planned test steps">
             {current.plan.steps?.map((step,index)=><li key={index}><strong>{step.title}</strong>
               <p>{step.action} {step.name || step.role}</p><small>Assert {step.assertion.replaceAll("_"," ")} {step.expected}</small></li>)}

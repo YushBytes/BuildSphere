@@ -14,11 +14,11 @@ import pytest
 from pydantic import ValidationError
 
 from src.config import get_settings
-from src.project_intel.testing_contracts import Target
-from src.project_intel.testing_contracts import TestPlan as BrowserTestPlan
 from src.project_intel.testing_models import UserTestingSession
-from src.project_intel.testing_network import authorized_resource, fetch_authorized, public_address
 from src.sandbox.preview import PreviewRuntime
+from src.sandbox.testing_contracts import Target
+from src.sandbox.testing_contracts import TestPlan as BrowserTestPlan
+from src.sandbox.testing_network import authorized_resource, fetch_authorized, public_address
 from src.workflows.user_testing_api import _bounds, _plan_hash
 
 from .test_private_preview import imported
@@ -287,6 +287,17 @@ def test_real_ai_private_journey_success_failure_and_grounding(
                     break
                 time.sleep(0.2)
             assert cancellation_id, "The real cancellation browser never started"
+            inspected = PreviewRuntime()._cli(["inspect", PreviewRuntime.name_for(cancellation_id)], timeout=5)
+            assert inspected.returncode == 0
+            isolated = json.loads(inspected.stdout)[0]
+            limits = isolated["HostConfig"]
+            assert limits["Runtime"] == "runsc" and limits["NetworkMode"] == "none"
+            assert limits["ReadonlyRootfs"] and limits["Memory"] == 1024 * 1024 * 1024
+            assert limits["PidsLimit"] == 256 and limits["NanoCpus"] == 1_000_000_000
+            assert not limits.get("Binds") and not limits.get("PortBindings")
+            assert "ALL" in limits["CapDrop"] and limits["AutoRemove"]
+            assert isolated["Config"]["User"] == "65534:65534" and not limits["Privileged"]
+            assert any(value.startswith("no-new-privileges") for value in limits["SecurityOpt"])
             cancelled = client.post(f"{root}/sessions/{cancellation_id}/cancel", headers=headers)
             assert cancelled.status_code == 200
             assert pending.result(timeout=40).status_code == 202
@@ -306,6 +317,19 @@ def test_real_ai_private_journey_success_failure_and_grounding(
                     "failed_evidence": measured["evidence"][-1],
                     "ai_interpretation": interpreted.json()["interpretation"],
                     "cleanup_confirmed": True,
+                    "browser_runtime": {
+                        key: limits.get(key)
+                        for key in [
+                            "Runtime",
+                            "NetworkMode",
+                            "ReadonlyRootfs",
+                            "Memory",
+                            "PidsLimit",
+                            "NanoCpus",
+                            "CapDrop",
+                            "AutoRemove",
+                        ]
+                    },
                 },
                 indent=2,
             ),
