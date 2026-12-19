@@ -11,7 +11,7 @@ from uuid import UUID, uuid4
 
 from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Response
 from pydantic import BaseModel, ConfigDict, Field
-from sqlalchemy import select, update
+from sqlalchemy import case, select, update
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
@@ -374,17 +374,21 @@ def _generate(run_id):
             row.reason = ("AI proposal rejected: " + redact(str(getattr(error, "detail", error))))[:240]
         plan_value, proposal, plan_hash, reason = row.plan, row.proposal, row.plan_hash, row.reason
         db.rollback()
-        current = db.get(BackendTestingRun, run_id)
-        if current and current.status in {"planning", "cancelling"}:
-            current.status = "cancelled" if current.status == "cancelling" else status
-            current.plan = plan_value
-            current.proposal = proposal
-            current.plan_hash = plan_hash
-            current.reason = reason
-            current.slot = None
-            current.active_project = None
-            current.expires_at = datetime.now(UTC) + timedelta(minutes=30)
-            db.commit()
+        db.execute(
+            update(BackendTestingRun)
+            .where(BackendTestingRun.id == run_id, BackendTestingRun.status.in_(["planning", "cancelling"]))
+            .values(
+                status=case((BackendTestingRun.status == "cancelling", "cancelled"), else_=status),
+                plan=plan_value,
+                proposal=proposal,
+                plan_hash=plan_hash,
+                reason=reason,
+                slot=None,
+                active_project=None,
+                expires_at=datetime.now(UTC) + timedelta(minutes=30),
+            )
+        )
+        db.commit()
 
 
 @router.get("/runs")
@@ -755,16 +759,10 @@ def _run(run_id):
             reason = redact(str(error))[:240]
         finally:
             db.rollback()
+            db.expire_all()
             current = db.get(BackendTestingRun, run_id)
             if current and current.status in {"running", "cancelling"}:
-                current.status = (
-                    "cancelled"
-                    if current.status == "cancelling" or current.expires_at.replace(tzinfo=UTC) <= datetime.now(UTC)
-                    else final
-                )
-                current.reason = reason
-                current.slot = None
-                current.active_project = None
+                comparison = current.comparison
                 if current.baseline_id:
                     baseline = db.get(BackendTestingRun, current.baseline_id)
                     before = {(item["step"], item["iteration"]): item for item in baseline.evidence} if baseline else {}
@@ -774,7 +772,7 @@ def _run(run_id):
                         if before.get((item["step"], item["iteration"]), {}).get("passed") is True
                         and not item["passed"]
                     ]
-                    current.comparison = {
+                    comparison = {
                         "baseline_id": current.baseline_id,
                         "baseline_version": baseline.target.get("version_id") if baseline else None,
                         "current_version": current.target.get("version_id"),
@@ -785,6 +783,23 @@ def _run(run_id):
                         "unexecuted_steps": len(current.plan["steps"]) * current.repeats - len(current.evidence),
                         "raw_body_changes_are_not_automatically_regressions": True,
                     }
+                # Read cancellation in the UPDATE itself, including cancellation
+                # committed after the final SELECT. Never overwrite it with failure.
+                db.execute(
+                    update(BackendTestingRun)
+                    .where(BackendTestingRun.id == run_id, BackendTestingRun.status.in_(["running", "cancelling"]))
+                    .values(
+                        status=case(
+                            (BackendTestingRun.status == "cancelling", "cancelled"),
+                            (BackendTestingRun.expires_at <= datetime.now(UTC), "cancelled"),
+                            else_=final,
+                        ),
+                        reason=reason,
+                        comparison=comparison,
+                        slot=None,
+                        active_project=None,
+                    )
+                )
                 db.commit()
 
 

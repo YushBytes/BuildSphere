@@ -10,6 +10,7 @@ from dataclasses import replace
 from pathlib import Path
 
 import pytest
+from sqlalchemy import update
 
 from src.config import get_settings
 from src.platform.database import get_session_factory
@@ -162,6 +163,47 @@ def test_backend_api_owner_hash_scope_and_cancellation(client, db, project, user
     assert measured["status"] == "failed" and not measured["evidence"][0]["assertions"][1]["passed"]
     assert client.get(f"{root}/runs/{row['id']}/evidence/H1", headers=auth(other_user.id)).status_code in {403, 404}
     assert client.get(f"{root}/runs/{row['id']}/evidence/H1", headers=auth(user.id)).status_code == 200
+
+
+def test_cancellation_committed_during_request_survives_worker_finalization(client, project, user, monkeypatch):
+    root = f"/v1/projects/{project.id}/backend-testing"
+    row = client.post(
+        f"{root}/runs",
+        headers=auth(user.id),
+        json={
+            "goal": "Cancel an in-flight controlled request",
+            "target": {
+                "kind": "external",
+                "url": "https://owned.example",
+                "authorized": True,
+                "allowed_paths": ["/health"],
+                "allowed_methods": ["GET"],
+            },
+            "plan": {"title": "Cancellation regression scenario", "steps": [step()]},
+        },
+    ).json()
+
+    def cancelled_transport(*args, **kwargs):
+        # A separate transaction represents cancellation while a request is in flight.
+        # No external HTTP request occurs in this deterministic concurrency regression.
+        with get_session_factory()() as session:
+            session.execute(
+                update(BackendTestingRun).where(BackendTestingRun.id == row["id"]).values(status="cancelling")
+            )
+            session.commit()
+        return {"status": 200, "headers": {}, "body": base64.b64encode(b'{"status":"ok"}').decode()}
+
+    monkeypatch.setattr("src.workflows.backend_testing_api.request_authorized", cancelled_transport)
+    response = client.post(
+        f"{root}/runs/{row['id']}/execute",
+        headers=auth(user.id),
+        json={"approve_plan": True, "plan_hash": row["plan_hash"]},
+    )
+    assert response.status_code == 202
+    final = client.get(f"{root}/runs/{row['id']}", headers=auth(user.id)).json()
+    assert final["status"] == "cancelled", final
+    with get_session_factory()() as session:
+        assert session.get(BackendTestingRun, row["id"]).slot is None
 
 
 @pytest.mark.skipif(
