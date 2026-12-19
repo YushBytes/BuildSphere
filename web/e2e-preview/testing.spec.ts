@@ -52,10 +52,16 @@ test("reviews an actual AI plan and measures private application journeys", asyn
     await page.getByRole("button",{name:"Pause replay",exact:true}).click();
     await page.getByRole("button",{name:/Save the disposable plant/}).click();
     await page.screenshot({path:"test-results-preview/running-testing-desktop.png",fullPage:true});
+    const recommendationResponse=page.waitForResponse(response=>response.url().endsWith("/interpret")&&response.request().method()==="POST",{timeout:120_000});
     await page.getByRole("button",{name:"Generate recommendations",exact:true}).click();
+    const interpreted=await recommendationResponse;
+    expect(interpreted.status(),await interpreted.text()).toBe(200);
+    const interpretation=(await interpreted.json()).interpretation;
+    expect(interpretation.findings.length).toBeGreaterThan(0);
     await expect(page.getByRole("button",{name:"Generate recommendations",exact:true})).toBeEnabled({timeout:120_000});
     await page.getByRole("button",{name:"recommendations",exact:true}).click();
     await expect(page.getByRole("heading",{name:"AI interpretations",exact:true})).toBeVisible();
+    await expect(page.getByText(interpretation.findings[0].observation,{exact:true})).toBeVisible();
     await page.setViewportSize({width:390,height:844});
     await page.evaluate(()=>window.scrollTo(0,0));
     await page.screenshot({path:"test-results-preview/running-testing-mobile.png",fullPage:true});

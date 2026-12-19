@@ -1,4 +1,5 @@
 import { readFile, writeFile } from "node:fs/promises";
+import { cpus, platform, release, totalmem } from "node:os";
 import { expect, test } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
@@ -218,9 +219,19 @@ test("discovers, reviews and validates actual backend pathways and regressions",
     await expect(
       page.getByText("1 newly failed request outcomes", { exact: false }),
     ).toBeVisible({ timeout: 45_000 });
+    const diagnosisResponse = page.waitForResponse(
+      (response) =>
+        response.url().endsWith("/interpret") &&
+        response.request().method() === "POST",
+      { timeout: 120_000 },
+    );
     await page
       .getByRole("button", { name: "Diagnose measured results", exact: true })
       .click();
+    const diagnosed = await diagnosisResponse;
+    expect(diagnosed.status(), await diagnosed.text()).toBe(200);
+    const interpretation = (await diagnosed.json()).interpretation;
+    expect(interpretation.findings.length).toBeGreaterThan(0);
     await expect(
       page.getByRole("button", {
         name: "Diagnose measured results",
@@ -235,6 +246,9 @@ test("discovers, reviews and validates actual backend pathways and regressions",
         name: "AI diagnostic inferences",
         exact: true,
       }),
+    ).toBeVisible();
+    await expect(
+      page.getByText(interpretation.findings[0].observation, { exact: true }),
     ).toBeVisible();
     await page.screenshot({
       path: "test-results-preview/running-backend-regression.png",
@@ -314,7 +328,7 @@ test("discovers, reviews and validates actual backend pathways and regressions",
     const frames = await page.evaluate(async () => {
       const spans: number[] = [];
       let previous = performance.now();
-      for (let i = 0; i < 20; i++)
+      for (let i = 0; i < 120; i++)
         await new Promise<void>((resolve) =>
           requestAnimationFrame((now) => {
             spans.push(now - previous);
@@ -326,6 +340,13 @@ test("discovers, reviews and validates actual backend pathways and regressions",
         frame_intervals_ms: spans,
         dom_nodes: document.querySelectorAll("*").length,
         user_agent: navigator.userAgent,
+        viewport: {
+          width: innerWidth,
+          height: innerHeight,
+          device_scale_factor: devicePixelRatio,
+        },
+        sample_state:
+          "completed three-request experiment; idle rendering sample",
       };
     });
     await page
@@ -339,12 +360,23 @@ test("discovers, reviews and validates actual backend pathways and regressions",
       page.getByLabel("Approve this controlled load execution."),
     ).not.toBeChecked();
     await page.getByLabel("Approve this controlled load execution.").check();
+    await page.emulateMedia({ reducedMotion: "reduce" });
     await page
       .getByRole("button", { name: "Approve and execute", exact: true })
       .click();
-    await page
-      .getByRole("button", { name: "Cancel experiment", exact: true })
-      .click({ timeout: 15_000 });
+    const activeConnector = page
+      .locator(
+        '[aria-label="Measured API workflow"][data-running="true"] button i',
+      )
+      .first();
+    await expect(activeConnector).toHaveCSS("animation-name", "none");
+    const cancel = page.getByRole("button", {
+      name: "Cancel experiment",
+      exact: true,
+    });
+    await cancel.focus();
+    await expect(cancel).toBeFocused();
+    await cancel.press("Enter");
     await expect
       .poll(
         async () => {
@@ -356,7 +388,29 @@ test("discovers, reviews and validates actual backend pathways and regressions",
       .toBe("cancelled");
     await writeFile(
       "test-results-preview/backend-evidence.json",
-      JSON.stringify({ baseline, failed, loaded, frames }, null, 2),
+      JSON.stringify(
+        {
+          baseline,
+          failed,
+          loaded,
+          frames,
+          hardware: {
+            cpu_model: cpus()[0]?.model,
+            logical_cpus: cpus().length,
+            memory_bytes: totalmem(),
+            platform: platform(),
+            release: release(),
+          },
+          automated_accessibility: {
+            axe_violations: a11y.violations.length,
+            reduced_motion_active_connector: "none",
+            keyboard_cancellation: true,
+            tablet_mobile_overflow: false,
+          },
+        },
+        null,
+        2,
+      ),
     );
   } finally {
     const stopped = await page.request

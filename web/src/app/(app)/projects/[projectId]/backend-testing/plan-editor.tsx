@@ -44,6 +44,7 @@ function JsonField({
     <label>
       {label}
       <textarea
+        aria-label={label}
         rows={3}
         value={text}
         onChange={(event) => {

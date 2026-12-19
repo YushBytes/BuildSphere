@@ -448,6 +448,7 @@ export default function BackendTestingLab() {
             <label>
               Approved paths
               <textarea
+                aria-label="Approved paths"
                 rows={4}
                 value={paths}
                 onChange={(e) => setPaths(e.target.value)}
