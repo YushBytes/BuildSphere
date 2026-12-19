@@ -4,6 +4,7 @@ import AxeBuilder from "@axe-core/playwright";
 
 test("reviews an actual AI plan and measures private application journeys", async ({page}) => {
   test.setTimeout(420_000);
+  page.setDefaultTimeout(15_000);
   const fixture = JSON.parse(await readFile("test-results-preview/modern-fixture.json", "utf8"));
   await page.request.post("/api/session", {data:{userId:fixture.user}});
   const preview = `/api/bs/v1/projects/${fixture.project}/preview`;
@@ -26,24 +27,30 @@ test("reviews an actual AI plan and measures private application journeys", asyn
     while(await page.getByRole("button",{name:"Remove step",exact:true}).count()>1)
       await page.getByRole("button",{name:"Remove step",exact:true}).last().click();
     await page.getByLabel("Step title",{exact:true}).fill("Enter a disposable plant");
-    await page.getByLabel("Action",{exact:true}).selectOption("fill");
-    await page.getByLabel("Control role",{exact:true}).selectOption("textbox");
+    await page.getByRole("combobox",{name:"Action",exact:true}).selectOption("fill");
+    await page.getByRole("combobox",{name:"Control role",exact:true}).selectOption("textbox");
     await page.getByLabel("Exact accessible name",{exact:true}).fill("Plant name");
     await page.getByLabel("Disposable input",{exact:true}).fill("orchid");
-    await page.getByLabel("Deterministic assertion",{exact:true}).selectOption("control_visible");
+    await page.getByRole("combobox",{name:"Deterministic assertion",exact:true}).selectOption("control_visible");
     await page.getByLabel("Expected result",{exact:true}).fill("Plant name");
     await page.getByRole("button",{name:"Add step",exact:true}).click();
     const second = page.getByRole("group",{name:"Step 2",exact:true});
     await second.getByLabel("Step title",{exact:true}).fill("Save the disposable plant");
-    await second.getByLabel("Action",{exact:true}).selectOption("click");
-    await second.getByLabel("Control role",{exact:true}).selectOption("button");
+    await second.getByRole("combobox",{name:"Action",exact:true}).selectOption("click");
+    await second.getByRole("combobox",{name:"Control role",exact:true}).selectOption("button");
     await second.getByLabel("Exact accessible name",{exact:true}).fill("Save plant");
-    await second.getByLabel("Deterministic assertion",{exact:true}).selectOption("text_visible");
+    await second.getByRole("combobox",{name:"Deterministic assertion",exact:true}).selectOption("text_visible");
     await second.getByLabel("Expected result",{exact:true}).fill("Saved orchid");
     await page.getByRole("button",{name:"Save reviewed plan",exact:true}).click();
     await expect(page.getByRole("button",{name:"Approve and run",exact:true})).toBeEnabled();
     await page.getByRole("button",{name:"Approve and run",exact:true}).click();
     await expect(page.getByRole("button",{name:"Generate recommendations",exact:true})).toBeVisible({timeout:60_000});
+    const frame = page.getByRole("img",{name:/Actual browser evidence for/});
+    const lastFrame = await frame.getAttribute("src");
+    await page.getByRole("button",{name:"Replay observed steps",exact:true}).click();
+    await expect(frame).not.toHaveAttribute("src",lastFrame!);
+    await page.getByRole("button",{name:"Pause replay",exact:true}).click();
+    await page.getByRole("button",{name:/Save the disposable plant/}).click();
     await page.screenshot({path:"test-results-preview/running-testing-desktop.png",fullPage:true});
     await page.getByRole("button",{name:"Generate recommendations",exact:true}).click();
     await expect(page.getByRole("button",{name:"Generate recommendations",exact:true})).toBeEnabled({timeout:120_000});

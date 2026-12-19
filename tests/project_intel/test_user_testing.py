@@ -170,6 +170,18 @@ def test_real_ai_private_journey_success_failure_and_grounding(
     }
     started_at = time.monotonic()
     try:
+        wrong_run = client.post(
+            f"{root}/plans",
+            headers=headers,
+            json={"target": {**target, "preview_run_id": str(uuid4())}, "goal": "Inspect this exact version only."},
+        )
+        assert wrong_run.status_code == 409
+        wrong_version = client.post(
+            f"{root}/plans",
+            headers=headers,
+            json={"target": {**target, "version_id": str(uuid4())}, "goal": "Inspect this exact version only."},
+        )
+        assert wrong_version.status_code == 404
         created = client.post(
             f"{root}/plans",
             headers=headers,
@@ -182,6 +194,10 @@ def test_real_ai_private_journey_success_failure_and_grounding(
         assert session["plan"]["persona"] and session["plan"]["steps"]
         assert session["evidence"][0]["accessibility"]["status"] == "collected"
         assert session["evidence"][0]["network"]
+        assert any(
+            "169.254.169.254" in item["url"] and item.get("blocked_reason") == "outside_authorized_scope"
+            for item in session["evidence"][0]["network"]
+        )
         assert any("Testing browser observation" in item["text"] for item in session["evidence"][0]["console"])
         assert session["evidence"][0]["accessibility"]["violations"]
         assert not PreviewRuntime().running(session_id)
@@ -190,10 +206,10 @@ def test_real_ai_private_journey_success_failure_and_grounding(
             "steps": [
                 {
                     "title": "Open next page",
-                    "action": "click",
+                    "action": "press",
                     "role": "link",
                     "name": "Next page",
-                    "value": "",
+                    "value": "Enter",
                     "assertion": "path_equals",
                     "expected": "/next",
                 }
@@ -211,6 +227,9 @@ def test_real_ai_private_journey_success_failure_and_grounding(
         assert measured["evidence"][-1]["assertion"] is True
         assert not PreviewRuntime().running(session_id) and PreviewRuntime().running(run_id)
         assert client.get(f"{root}/sessions/{session_id}", headers=auth(other_user.id)).status_code in {403, 404}
+        screen = f"{root}/sessions/{session_id}/screens/E1"
+        assert client.get(screen, headers=headers).content.startswith(b"\x89PNG\r\n\x1a\n")
+        assert client.get(screen, headers=auth(other_user.id)).status_code in {403, 404}
         interpreted = client.post(f"{root}/sessions/{session_id}/interpret", headers=headers)
         assert interpreted.status_code == 200, interpreted.text
         ids = {item["id"] for item in measured["evidence"]}

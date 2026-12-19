@@ -94,6 +94,7 @@ module.exports = browser => {
           else if (step.action === 'fill') await locator.fill(step.value);
           else if (step.action === 'press') {
             if (!['Enter','Tab','Escape','Space'].includes(step.value)) throw new Error('Unsupported key');
+            if(step.name) await locator.focus();
             await page.keyboard.press(step.value);
           } else if (step.action !== 'assert') throw new Error('Unsupported action');
           if (step.assertion === 'text_visible') {

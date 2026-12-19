@@ -50,16 +50,16 @@ class Step(BaseModel):
     model_config = ConfigDict(extra="forbid")
     title: str = Field(min_length=3, max_length=100)
     action: Literal["click", "fill", "press", "assert"]
-    role: Literal["button", "link", "textbox", "checkbox", "heading"] = "button"
-    name: str = Field(default="", max_length=120)
-    value: str = Field(default="", max_length=200)
+    role: Literal["button", "link", "textbox", "checkbox", "heading"]
+    name: str = Field(max_length=120)
+    value: str = Field(max_length=200)
     assertion: Literal["text_visible", "path_equals", "control_visible"]
     expected: str = Field(min_length=1, max_length=160)
 
 
 class TestPlan(BaseModel):
     model_config = ConfigDict(extra="forbid")
-    persona: str = Field(min_length=8, max_length=240)
+    persona: str = Field(min_length=24, max_length=240)
     task: str = Field(min_length=8, max_length=320)
     steps: list[Step] = Field(min_length=1, max_length=8)
 

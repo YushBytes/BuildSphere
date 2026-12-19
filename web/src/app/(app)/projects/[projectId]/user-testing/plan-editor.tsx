@@ -11,7 +11,7 @@ export function PlanEditor({plan,busy,onSave,onCancel}:{plan:EditablePlan;busy:b
     setValue(previous=>({...previous,steps:previous.steps.map((step,position)=>position===index?{...step,...changes}:step)}));
   }
   return <form onSubmit={event=>{event.preventDefault();onSave(value);}}>
-    <label>Simulated persona<textarea value={value.persona} minLength={8} maxLength={240} required onChange={event=>setValue(previous=>({...previous,persona:event.target.value}))}/></label>
+    <label>Simulated persona<textarea value={value.persona} minLength={24} maxLength={240} required onChange={event=>setValue(previous=>({...previous,persona:event.target.value}))}/></label>
     <label>Application task<textarea value={value.task} minLength={8} maxLength={320} required onChange={event=>setValue(previous=>({...previous,task:event.target.value}))}/></label>
     {value.steps.map((step,index)=><fieldset key={index}>
       <legend>Step {index+1}</legend>

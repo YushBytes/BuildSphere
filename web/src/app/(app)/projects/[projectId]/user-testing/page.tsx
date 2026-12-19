@@ -75,6 +75,9 @@ export default function UserTestingLab() {
   const error = create.error ?? action.error ?? detail.error ?? sessions.error;
   const passed = frames.filter(item=>item.assertion===true).length;
   const failed = frames.filter(item=>item.assertion===false).length;
+  const slowest = measuredFrames.filter(item=>item.attempted_step).reduce<Evidence|null>((found,item)=>
+    !found || item.duration_ms>found.duration_ms ? item : found,null);
+  const firstFailure = measuredFrames.find(item=>item.assertion===false);
   return <section className={styles.workspace} aria-labelledby="user-testing-title">
     <header className={styles.heading}><div>
       <h1 id="user-testing-title">AI User Testing Lab</h1><p>Simulated AI personas. Actual browser evidence.</p></div>
@@ -140,6 +143,8 @@ export default function UserTestingLab() {
             </div>
             <div className={styles.metrics}><span>{passed} deterministic assertions passed</span><span>{failed} failed</span>
               <span>{frames.reduce((sum,item)=>sum+(item.duration_ms||0),0)} ms measured browser work</span></div>
+            {slowest && <p className={styles.scope}>Measured friction: {firstFailure?`first failed assertion at “${firstFailure.title}”. `:"No failed assertions recorded. "}
+              Slowest recorded step: {slowest.title}, {slowest.duration_ms} ms including capture overhead. This does not measure human hesitation.</p>}
             <div className={styles.tabs} role="group" aria-label="Evidence view">{["observations","console","network","accessibility","recommendations"].map(item=><button key={item} aria-pressed={tab===item} onClick={()=>setTab(item)}>{item}</button>)}</div>
             <div className={styles.inspector}>
               {observation.limits && <p>Bounded evidence: {observation.limits.aria_truncated?"ARIA excerpt truncated":"ARIA excerpt within limit"}; {observation.limits.console_dropped} console events and {observation.limits.network_dropped} network events omitted by retention limits.</p>}

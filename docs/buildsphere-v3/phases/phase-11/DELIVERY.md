@@ -18,6 +18,14 @@ Private preview mutations require explicit disposable-data approval. Live websit
 
 Database reservations allow two active testing slots and one active session per project. Runs have a three-minute control deadline. Cancellation interrupts browser work and checked model requests. Confirmed removal releases the slot. Interrupted workers are reconciled on session inspection and admission, with the container process deadline as a final resource bound. Cleanup failure retains its reservation and is reported explicitly.
 
+Local AI interpretation admission is bounded to one request per API process, and authorization is rechecked during inference. Database browser reservations coordinate processes; interpretation admission needs deployment-wide capacity review before shared production operation. The automated accessibility scan uses axe's same-page legacy mode so the policy can continue blocking application-created tabs. Cross-origin frame coverage is restricted. Evidence reports omitted events and truncated ARIA excerpts explicitly.
+
+## Integration contract
+
+The authenticated project API is `/v1/projects/{project_id}/user-testing`. `POST /plans` persists the exact authorized target and asynchronously observes it before proposing a plan. `GET /sessions/{id}` returns current state, original AI proposal/provider/model/digest, reviewed plan/hash, source version and measured evidence. `PUT /sessions/{id}/plan` preserves the original proposal. `POST /sessions/{id}/execute` requires `approve_plan: true` and the exact current `plan_hash`. `POST /sessions/{id}/cancel` stops authorized work; `/interpret` produces separately labeled cited recommendations. `/screens/{P0|E0…E8}` retrieves integrity-checked PNG evidence. These are actual APIs, not future-phase placeholders.
+
+The internal `private-testing-browser/v1` contract exchanges fixed actions, bounded pending requests and real browser observations. Only the trusted relay validates and fulfills requests. Application text cannot choose tools, grant authority or bypass reviewed action boundaries. The Phase 10.1 runtime and browser contracts remain intact. Screenshot artifacts carry project, session, evidence and immutable-version references for future Insights consumers.
+
 ## Verification
 
 Focused local tests passed authorization, exact website grants, private-address rejection and plan-hash approval checks. The new SQLite migration passed upgrade, drift check, downgrade and re-upgrade. Type and strict lint checks passed for the new Python service. Real gVisor/AI execution, responsive browser walkthroughs, cancellation and final publication verification are in progress.
@@ -38,5 +46,7 @@ The [permanent frontend quality standard](../../FRONTEND_QUALITY_STANDARD.md) ap
 - [ ] Product-owner visual and functional approval.
 
 Installed frontend-design, frontend-ui-engineering, security-and-hardening and accessibility-engineering guidance informed implementation. Existing Playwright and axe provide automation. Other available skills included browser-testing-with-devtools, performance-optimization and imagegen. The baseline design research remains applicable. Additional references include [Linear workflow hierarchy](https://linear.app/changelog/2026-03-12-ui-refresh), [Playwright context isolation](https://playwright.dev/docs/next/browser-contexts), [ARIA observations](https://playwright.dev/docs/aria-snapshots) and [axe coverage limits](https://github.com/dequelabs/axe-core). The existing axe version was added to the integrity-locked browser image and its Node audit returned zero known vulnerabilities.
+
+21st's read-only UI checks reviewed the workspace component and styles and returned no findings. Runtime browser inspection and owner approval remain separate requirements.
 
 Inherited Auth0/provider verification, private repository authorization, erasure/retention, human audio/accessibility, native redistribution and production security requirements remain mandatory and unverified.

@@ -2,6 +2,16 @@
 
 # V3 pre-production authentication and release gate
 
+## Phase 11 AI User Testing Lab release gates
+
+- [ ] Verify separate gVisor browser/application containers, tenant/version fencing, constrained relays, resource limits, cancellation and cleanup on the actual release host.
+- [ ] Verify an explicitly authorized customer-owned live HTTPS target and its exact read-only path/asset grant. Controlled TLS fixtures are transport tests, not external customer verification.
+- [ ] Review browser/screenshot/ARIA/console/network retention, sensitive application content and erasure. Screenshots can contain application-visible data.
+- [ ] Review inference admission and capacity across production processes/hosts; current interpretation admission is per API process and browser slots are database-backed.
+- [ ] Complete product-owner visual/functional acceptance, human accessibility assessment and physical-device testing. Simulated personas and automated axe checks are not human research or accessibility certification.
+
+See the [consolidated Phase 11 report](phases/phase-11/DELIVERY.md). All inherited gates below remain open.
+
 ## Phase 10 private preview release gates
 
 - [ ] Prove gVisor runtime, effective resource limits, cleanup and owner/version isolation on the actual release host and configuration.
