@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 export type Assertion = {
   kind: string;
@@ -19,6 +19,11 @@ export type Step = {
   category: string;
 };
 export type Plan = { title: string; steps: Step[] };
+type EditableAssertion = Assertion & { editorKey: string };
+type EditableStep = Omit<Step, "assertions"> & {
+  editorKey: string;
+  assertions: EditableAssertion[];
+};
 const assertionTypes = [
   "json_equals",
   "json_present",
@@ -75,8 +80,22 @@ export function PlanEditor({
   onSave: (plan: Plan) => void;
   onCancel: () => void;
 }) {
-  const [draft, setDraft] = useState(plan);
-  const update = (index: number, change: Partial<Step>) =>
+  const keyCounter = useRef(0);
+  const newKey = () => `added-${keyCounter.current++}`;
+  const [draft, setDraft] = useState<{ title: string; steps: EditableStep[] }>(
+    () => ({
+      title: plan.title,
+      steps: plan.steps.map((step, index) => ({
+        ...step,
+        editorKey: `request-${index}`,
+        assertions: step.assertions.map((assertion, position) => ({
+          ...assertion,
+          editorKey: `assertion-${position}`,
+        })),
+      })),
+    }),
+  );
+  const update = (index: number, change: Partial<EditableStep>) =>
     setDraft((value) => ({
       ...value,
       steps: value.steps.map((step, position) =>
@@ -87,7 +106,26 @@ export function PlanEditor({
     <form
       onSubmit={(event) => {
         event.preventDefault();
-        onSave(draft);
+        onSave({
+          title: draft.title,
+          steps: draft.steps.map((step) => ({
+            title: step.title,
+            method: step.method,
+            path: step.path,
+            identity: step.identity,
+            body: step.body,
+            expected_status: step.expected_status,
+            category: step.category,
+            assertions: step.assertions.map(
+              ({ kind, pointer, expected, schema_value }) => ({
+                kind,
+                pointer,
+                expected,
+                schema_value,
+              }),
+            ),
+          })),
+        });
       }}
     >
       <label>
@@ -103,7 +141,7 @@ export function PlanEditor({
         />
       </label>
       {draft.steps.map((step, index) => (
-        <fieldset key={index}>
+        <fieldset key={step.editorKey}>
           <legend>Request {index + 1}</legend>
           <label>
             Request title
@@ -205,7 +243,7 @@ export function PlanEditor({
             onChange={(body) => update(index, { body })}
           />
           {step.assertions.map((assertion, position) => (
-            <fieldset key={position}>
+            <fieldset key={assertion.editorKey}>
               <legend>Assertion {position + 1}</legend>
               <label>
                 Assertion type
@@ -297,6 +335,7 @@ export function PlanEditor({
                 assertions: [
                   ...step.assertions,
                   {
+                    editorKey: newKey(),
                     kind: "json_present",
                     pointer: "/status",
                     expected: null,
@@ -325,12 +364,14 @@ export function PlanEditor({
       <button
         type="button"
         disabled={draft.steps.length >= 10 || busy}
-        onClick={() =>
+        onClick={() => {
+          const editorKey = newKey();
           setDraft((value) => ({
             ...value,
             steps: [
               ...value.steps,
               {
+                editorKey,
                 title: "Validate API response",
                 method: "GET",
                 path: "/",
@@ -339,6 +380,7 @@ export function PlanEditor({
                 expected_status: 200,
                 assertions: [
                   {
+                    editorKey: `${editorKey}-first`,
                     kind: "json_present",
                     pointer: "/status",
                     expected: null,
@@ -348,8 +390,8 @@ export function PlanEditor({
                 category: "contract",
               },
             ],
-          }))
-        }
+          }));
+        }}
       >
         Add request
       </button>
