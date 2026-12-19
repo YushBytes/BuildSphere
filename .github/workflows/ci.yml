@@ -294,6 +294,10 @@ jobs:
         env:
           BUILDSPHERE_USER_TEST_REAL: '1'
         run: pytest -q -rs tests/project_intel/test_user_testing.py
+      - name: Backend testing lab against actual gVisor Flask and SQLite
+        env:
+          BUILDSPHERE_BACKEND_TEST_REAL: '1'
+        run: pytest -q -rs tests/project_intel/test_backend_testing.py
       - name: Quality Guardian end to end in the hardened sandbox (base image + tool image)
         env:
           BUILDSPHERE_SANDBOX_REAL: "1"
@@ -330,6 +334,7 @@ jobs:
           SANDBOX_BACKEND: docker
           SANDBOX_ISOLATION: hardened
           SANDBOX_OCI_RUNTIME: runsc
+          SECRET_PROVIDER: memory
         run: |
           export DATABASE_URL="sqlite:///$RUNNER_TEMP/phase10-preview.db"
           export WORKSPACE_ROOT="$RUNNER_TEMP/phase10-workspace"
@@ -341,6 +346,7 @@ jobs:
           preview_worker_pid=$!
           trap 'kill "$preview_api_pid" "$preview_worker_pid" 2>/dev/null || true' EXIT
           python scripts/preview_browser_seed.py
+          python scripts/backend_preview_seed.py
           cd web
           npx playwright test -c playwright.preview.config.ts
       - uses: actions/upload-artifact@v4
@@ -353,6 +359,8 @@ jobs:
             web/test-results-preview/traces/
             outputs/phase101/*.json
             outputs/phase11/*.json
+            outputs/phase12/*.json
+            web/test-results-preview/backend-evidence.json
             ${{ runner.temp }}/phase10-api.log
             ${{ runner.temp }}/phase10-worker.log
           if-no-files-found: ignore

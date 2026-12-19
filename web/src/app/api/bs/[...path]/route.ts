@@ -97,8 +97,8 @@ async function forward(request: NextRequest, context: { params: Promise<{ path: 
   }
   const streaming = (request.headers.get("accept") ?? "").includes("text/event-stream");
   const guide = joined.includes("/copilot/guide/");
-  const testing = joined.includes("/user-testing/");
-  const testingAI = testing && (joined.endsWith("/plans") || joined.endsWith("/interpret"));
+  const testing = joined.includes("/user-testing/") || joined.includes("/backend-testing/");
+  const testingAI = testing && (joined.endsWith("/plans") || joined.endsWith("/runs") || joined.endsWith("/interpret"));
   const previewAI = /\/preview\/runs\/[^/]+\/diagnose$/.test(joined);
   const controller = new AbortController();
   const timer = streaming ? null : setTimeout(() => controller.abort(), testingAI ? 180_000 : previewAI ? 110_000 : guide ? 60_000 : TIMEOUT_MS);
@@ -110,7 +110,7 @@ async function forward(request: NextRequest, context: { params: Promise<{ path: 
       method: request.method,
       headers,
       body: ["GET", "HEAD"].includes(request.method) ? undefined : guide || testing
-        ? await guideBody(request, testing ? 16_384 : joined.endsWith("/transcribe") ? 700_000 : 32_768)
+        ? await guideBody(request, joined.includes("/backend-testing/") ? 96_000 : testing ? 16_384 : joined.endsWith("/transcribe") ? 700_000 : 32_768)
         : await request.arrayBuffer(),
       signal: controller.signal,
       cache: "no-store",

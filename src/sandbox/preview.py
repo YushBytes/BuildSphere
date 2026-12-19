@@ -302,24 +302,25 @@ sys.stdout.buffer.write(body)
         if not re.fullmatch(r"/[A-Za-z0-9_./~?=&%+,-]{0,511}", path) or path.startswith("//"):
             return None
         script = """
-import base64,http.client,json,sys
+import base64,http.client,json,sys,time
 options=json.loads(sys.argv[2])
-if options['method'] not in ['GET','HEAD','POST','PUT','PATCH','DELETE']: sys.exit(65)
+if options['method'] not in ['GET','HEAD','POST','PUT','PATCH','DELETE','OPTIONS']: sys.exit(65)
 body=base64.b64decode(options.get('body',''),validate=True)
 if len(body)>8192: sys.exit(65)
 headers={'Connection':'close'}
-for key,name,limit in [('cookie','Cookie',2048),('content_type','Content-Type',128),('user_agent','User-Agent',300)]:
+for key,name,limit in [('cookie','Cookie',2048),('content_type','Content-Type',128),('user_agent','User-Agent',300),('authorization','Authorization',2048)]:
  value=options.get(key,'')
  if len(value)>limit or '\\r' in value or '\\n' in value: sys.exit(65)
  if value: headers[name]=value
 c=http.client.HTTPConnection('127.0.0.1',8080,timeout=3)
+started=time.perf_counter()
 c.request(options['method'],sys.argv[1],body=body,headers=headers)
 r=c.getresponse()
 data=r.read(524289)
 if len(data)>524288: sys.exit(65)
 allowed={'content-type','content-encoding','content-security-policy','x-content-type-options','location','set-cookie'}
 result={key.lower():value for key,value in r.getheaders() if key.lower() in allowed and len(value)<=2048}
-print(json.dumps({'status':r.status,'headers':result,'body':base64.b64encode(data).decode()}))
+print(json.dumps({'status':r.status,'headers':result,'body':base64.b64encode(data).decode(),'http_duration_ms':round((time.perf_counter()-started)*1000,3)}))
 """
         result = self._cli(
             ["exec", self.name_for(run_id), "/usr/local/bin/python", "-I", "-c", script, path, json.dumps(request)],

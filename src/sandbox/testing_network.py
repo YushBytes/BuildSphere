@@ -5,6 +5,7 @@ import http.client
 import ipaddress
 import socket
 import ssl
+import time
 from concurrent.futures import ThreadPoolExecutor, TimeoutError
 from threading import BoundedSemaphore, Timer
 from urllib.parse import urljoin, urlsplit
@@ -53,7 +54,26 @@ def authorized_resource(url: str, target: dict) -> tuple[str, str]:
 
 
 def fetch_authorized(url: str, target: dict, user_agent: str = "BuildSphere-Authorized-Testing/1") -> dict | None:
+    return request_authorized(url, target, user_agent=user_agent)
+
+
+def request_authorized(
+    url: str,
+    target: dict,
+    *,
+    method: str = "GET",
+    body: bytes = b"",
+    authorization: str = "",
+    user_agent: str = "BuildSphere-Authorized-Testing/1",
+) -> dict | None:
     try:
+        if (
+            method not in {"GET", "HEAD", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"}
+            or len(body) > 8192
+            or len(authorization) > 2048
+            or any(char in authorization for char in "\r\n")
+        ):
+            return None
         hostname, resource = authorized_resource(url, target)
         if not _DNS_SLOTS.acquire(blocking=False):
             return None
@@ -86,7 +106,11 @@ def fetch_authorized(url: str, target: dict, user_agent: str = "BuildSphere-Auth
         try:
             if len(user_agent) > 300 or "\r" in user_agent or "\n" in user_agent:
                 return None
-            connection.request("GET", resource, headers={"User-Agent": user_agent, "Accept": "*/*"})
+            outgoing = {"User-Agent": user_agent, "Accept": "*/*", "Content-Type": "application/json"}
+            if authorization:
+                outgoing["Authorization"] = authorization
+            started = time.perf_counter()
+            connection.request(method, resource, body=body or None, headers=outgoing)
             response = connection.getresponse()
             body = response.read(524289)
             if len(body) > 524288:
@@ -106,7 +130,12 @@ def fetch_authorized(url: str, target: dict, user_agent: str = "BuildSphere-Auth
                     headers[name.lower()] = value
             if "location" in headers:
                 authorized_resource(urljoin(url, headers["location"]), target)
-            return {"status": response.status, "headers": headers, "body": base64.b64encode(body).decode()}
+            return {
+                "status": response.status,
+                "headers": headers,
+                "body": base64.b64encode(body).decode(),
+                "http_duration_ms": round((time.perf_counter() - started) * 1000, 3),
+            }
         finally:
             deadline.cancel()
             connection.close()
