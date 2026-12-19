@@ -28,6 +28,12 @@ SCHEMA_KEYS = {
 }
 
 
+def response_schema(operation: dict | None, status: int) -> dict | None:
+    """OpenAPI exact status takes precedence over a status range and default."""
+    schemas = operation.get("schemas", {}) if operation else {}
+    return next((schemas[key] for key in [str(status), f"{status // 100}XX", "default"] if key in schemas), None)
+
+
 def bounded_schema(value: dict, depth: int = 0) -> dict:
     if depth > 8 or len(json.dumps(value)) > 8000 or set(value) - SCHEMA_KEYS:
         raise ValueError("Unsupported or over-budget schema; remote references, patterns and combinators are disabled")

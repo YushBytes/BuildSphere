@@ -19,7 +19,7 @@ from src.platform.secrets.stores import MemorySecretStore
 from src.project_intel.backend_testing_models import BackendTestingRun
 from src.sandbox.backend_contracts import Plan, Target, resource_allowed, validate_plan
 from src.sandbox.backend_discovery import openapi
-from src.sandbox.backend_validation import assert_response, bindings, bounded_schema
+from src.sandbox.backend_validation import assert_response, bindings, bounded_schema, response_schema
 from src.sandbox.preview import PreviewRuntime
 
 from .backend_fixture import SOURCE, SPEC, assertion, step
@@ -38,6 +38,14 @@ def test_contract_discovery_schema_and_non_status_assertions():
     assert not resource_allowed("/items/12/extra", ["/items/{id}"])
     with pytest.raises(ValueError):
         bindings("/items/{{1.id}}", [{"id": "../../secret"}])
+
+
+def test_openapi_response_contract_precedence_including_empty_exact_schema():
+    operation = {"schemas": {"200": {}, "2XX": {"type": "object"}, "default": {"type": "string"}}}
+    assert response_schema(operation, 200) == {}
+    assert response_schema(operation, 201) == {"type": "object"}
+    assert response_schema(operation, 404) == {"type": "string"}
+    assert response_schema(None, 200) is None
 
 
 @pytest.mark.parametrize(
