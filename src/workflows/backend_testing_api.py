@@ -822,10 +822,16 @@ def interpret(
         prompt = json.dumps({"measured": observations, "regression": row.comparison}, ensure_ascii=True)
         if len(prompt.encode()) > 4400:
             raise ValueError("Use fewer retained requests for local AI diagnosis")
+        diagnostic_schema = Interpretation.model_json_schema()
+        diagnostic_schema["properties"]["findings"]["maxItems"] = 2
+        recommendation = diagnostic_schema["$defs"]["Recommendation"]["properties"]
+        recommendation["observation"]["maxLength"] = 140
+        recommendation["recommendation"]["maxLength"] = 140
+        recommendation["evidence_ids"]["items"] = {"type": "string", "enum": [item["id"] for item in row.evidence[:10]]}
         generated = OllamaClient(check=lambda: _alive(row.id, False)).complete(
             LLMRequest(
                 prompt=redact(prompt),
-                json_schema=Interpretation.model_json_schema(),
+                json_schema=diagnostic_schema,
                 max_output_tokens=640,
                 system_instruction=(
                     "Interpret only measured HTTP evidence. Return at most two concise findings citing supplied H "
@@ -858,10 +864,8 @@ def interpret(
         )
         db.commit()
         return _view(row)
-    except Exception:
-        raise HTTPException(
-            503, "Validated local diagnostics are unavailable; measured HTTP evidence remains available."
-        ) from None
+    except Exception as error:
+        raise HTTPException(503, "Local diagnostic validation failed: " + redact(str(error))[:200]) from None
     finally:
         _INTERPRET.release()
 
