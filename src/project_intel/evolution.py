@@ -1,9 +1,32 @@
 """Database-paged differences of stable extracted relationship identities."""
 
 from sqlalchemy import func, literal, select, union_all
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session, aliased
 
 from .models import GraphEdge, GraphNode, ProjectAnalysis
+
+
+def import_impact(db: Session, analysis: ProjectAnalysis, changed_paths: list[str], limit: int = 100) -> dict:
+    """Find direct importers of the changed paths in this version's verified graph."""
+    source, target = aliased(GraphNode), aliased(GraphNode)
+    rows = (
+        db.execute(
+            select(source.path.label("importer"), target.path.label("dependency"), GraphEdge.edge_id)
+            .select_from(GraphEdge)
+            .join(source, (source.analysis_id == GraphEdge.analysis_id) & (source.node_id == GraphEdge.source_id))
+            .join(target, (target.analysis_id == GraphEdge.analysis_id) & (target.node_id == GraphEdge.target_id))
+            .where(GraphEdge.analysis_id == analysis.id, GraphEdge.kind == "IMPORTS", target.path.in_(changed_paths))
+            .order_by(target.path, source.path, GraphEdge.edge_id)
+            .limit(limit + 1)
+        )
+        .mappings()
+        .all()
+    )
+    return {
+        "analysis_id": analysis.id,
+        "items": [dict(row) for row in rows[:limit]],
+        "truncated": len(rows) > limit,
+    }
 
 
 def relationship_changes(db: Session, before: ProjectAnalysis, after: ProjectAnalysis, limit: int, offset: int) -> dict:

@@ -496,7 +496,39 @@ class StaticStep(StepHandler):
     task_type, step, json_output = "project_intel.static", "static", False
 
     def compute(self, ctx, snap, files, inputs, blobs):
-        return service.static_analysis(files, blobs, _check(ctx)), {}
+        previous = None
+        with self.session_factory() as db:
+            prior = db.scalar(
+                select(ProjectAnalysis)
+                .where(
+                    ProjectAnalysis.project_id == ctx.project_id,
+                    ProjectAnalysis.organization_id == ctx.organization_id,
+                    ProjectAnalysis.snapshot_id != snap["id"],
+                    ProjectAnalysis.analyzer_version == ANALYZER_VERSION,
+                    ProjectAnalysis.status == "ready",
+                )
+                .order_by(ProjectAnalysis.completed_at.desc(), ProjectAnalysis.id.desc())
+                .limit(1)
+            )
+            source = db.get(Artifact, prior.steps["static"]) if prior and prior.steps.get("static") else None
+            if (
+                source is not None
+                and prior is not None
+                and source.project_id == ctx.project_id
+                and source.organization_id == ctx.organization_id
+                and source.artifact_type == "repository_static"
+                and source.metadata_json.get("snapshot_id") == prior.snapshot_id
+                and source.metadata_json.get("analyzer_version") == ANALYZER_VERSION
+            ):
+                try:
+                    previous = self._load(db, source.id)
+                except TaskFailure:
+                    pass  # Cache is optional; rebuild from the verified source blobs.
+        metrics = {"parsed_files": 0, "reused_files": 0}
+        return service.static_analysis(files, blobs, _check(ctx), previous=previous, metrics=metrics), metrics
+
+    def persist(self, session, analysis, payload, extra):
+        analysis.stats = {**analysis.stats, "incremental_static": extra}
 
 
 class DependenciesStep(StepHandler):

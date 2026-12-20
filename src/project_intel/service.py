@@ -265,11 +265,17 @@ def _text(blobs: BlobStore, f: dict[str, Any]) -> str | None:
 
 
 def static_analysis(
-    files: list[dict[str, Any]], blobs: BlobStore, check: Callable[[], None] | None = None
+    files: list[dict[str, Any]],
+    blobs: BlobStore,
+    check: Callable[[], None] | None = None,
+    *,
+    previous: list[dict[str, Any]] | None = None,
+    metrics: dict[str, int] | None = None,
 ) -> list[dict[str, Any]]:
     out = []
     payload_bytes = 2
     payload_limit = static_payload_limit()
+    prior = {item["path"]: item for item in previous or [] if "file_parse_key" in item}
     configs = {
         file["path"]: _text(blobs, file) or ""
         for file in files
@@ -291,10 +297,20 @@ def static_analysis(
             "static_asset",
         ):
             continue
-        text = _text(blobs, f)
-        if text is None:
+        if f["content_status"] != "stored" or not f["sha256"]:
             continue
-        parsed = analyzers.analyze_file(f["path"], f["language"], text)
+        content = blobs.get(f["sha256"], get_settings().pi_max_file_bytes)
+        key = [analyzers.ANALYZER_VERSION, f["sha256"], f["language"], f["category"]]
+        cached = prior.get(f["path"], {})
+        reused = cached.get("file_parse_key") == key and not cached.get("error")
+        if reused:
+            parsed = {**cached}
+        else:
+            parsed = analyzers.analyze_file(f["path"], f["language"], content.decode("utf-8"))
+            parsed["file_parse_key"] = key
+        if metrics is not None:
+            metric = "reused_files" if reused else "parsed_files"
+            metrics[metric] = metrics.get(metric, 0) + 1
         if f["language"] in {"javascript", "typescript"}:
             parsed["module_aliases"] = aliases(configs, f["path"])
         payload_bytes += len(canonical_bytes(parsed)) + 1

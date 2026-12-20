@@ -35,7 +35,7 @@ from src.platform.services.auth import get_current_user
 from src.platform.services.errors import NotFoundError
 from src.project_intel import graph
 from src.project_intel.archive import ArchiveError, detect_format
-from src.project_intel.evolution import relationship_changes
+from src.project_intel.evolution import import_impact, relationship_changes
 from src.project_intel.explanation import Explanation, requires_observation
 from src.project_intel.foundation import (
     ProjectContext,
@@ -833,6 +833,7 @@ def compare_relationships(
 
 @router.get("/comparison")
 def compare_snapshots(
+    response: Response,
     baseline: str = Query(min_length=36, max_length=36),
     candidate: str = Query(min_length=36, max_length=36),
     limit: int = Query(50, ge=1, le=200),
@@ -874,6 +875,22 @@ def compare_snapshots(
         kind: count for kind, count in db.execute(select(changes.c.change, func.count()).group_by(changes.c.change))
     }
     rows = db.execute(select(changes).order_by(changes.c.path).limit(limit).offset(offset)).mappings().all()
+    paths = [row["path"] for row in rows]
+    impacts = {}
+    for label, snapshot in [("baseline", before), ("candidate", after)]:
+        analysis = db.scalar(
+            select(ProjectAnalysis)
+            .where(
+                ProjectAnalysis.snapshot_id == snapshot.id,
+                ProjectAnalysis.project_id == project.id,
+                ProjectAnalysis.organization_id == project.organization_id,
+                ProjectAnalysis.status == "ready",
+            )
+            .order_by(ProjectAnalysis.created_at.desc(), ProjectAnalysis.id.desc())
+            .limit(1)
+        )
+        impacts[label] = import_impact(db, analysis, paths) if analysis is not None else None
+    response.headers["Cache-Control"] = "private, no-store"
     return {
         "baseline": before.id,
         "candidate": after.id,
@@ -882,6 +899,7 @@ def compare_snapshots(
         "total": sum(counts.values()),
         "limit": limit,
         "offset": offset,
+        "direct_import_impact": impacts,
         "note": "Inventory comparison. Excluded content has no hash and cannot be compared byte for byte.",
     }
 

@@ -415,7 +415,13 @@ def test_relationship_evolution_is_paged_authorized_and_version_aware(client, an
     empty = client.get(path, params=params, headers=auth(user.id))
     assert empty.status_code == 200 and empty.json()["total"] == 0
     assert empty.headers["cache-control"] == "private, no-store"
-    changed = make_zip({**SAMPLE_REPO, "app/new.py": "from app.main import run\n\ndef start():\n    run()\n"})
+    changed = make_zip(
+        {
+            **SAMPLE_REPO,
+            "app/main.py": SAMPLE_REPO["app/main.py"] + "\n# Candidate change\n",
+            "app/new.py": "from app.main import run\n\ndef start():\n    run()\n",
+        }
+    )
     status, newer = _run(client, project, user, _upload(client, project, user, changed))
     assert status == "completed"
     params["candidate"] = newer["snapshot_id"]
@@ -430,10 +436,18 @@ def test_relationship_evolution_is_paged_authorized_and_version_aware(client, an
     ).json()
     assert reverse["counts"] == {"removed": result["counts"]["added"]}
     assert all(row["analysis_id"] == newer["analysis_id"] for row in reverse["items"])
+    comparison = client.get(f"{_base(project)}/comparison", params=params, headers=auth(user.id)).json()
+    assert comparison["counts"] == {"added": 1, "modified": 1}
+    assert any(
+        item["importer"] == "app/new.py" and item["dependency"] == "app/main.py"
+        for item in comparison["direct_import_impact"]["candidate"]["items"]
+    )
     assert client.get(path, params=params, headers=auth(other_user.id)).status_code == 403
     assert client.get(path, params={**params, "candidate": str(uuid4())}, headers=auth(user.id)).status_code == 404
     db.expire_all()
     analysis = db.get(ProjectAnalysis, newer["analysis_id"])
+    assert analysis.stats["incremental_static"]["parsed_files"] == 3  # Added, modified, and broken files.
+    assert analysis.stats["incremental_static"]["reused_files"] > 0
     analysis.analyzer_version = "pi-future"
     db.commit()
     assert client.get(path, params=params, headers=auth(user.id)).json()["code"] == "ANALYZER_MISMATCH"
