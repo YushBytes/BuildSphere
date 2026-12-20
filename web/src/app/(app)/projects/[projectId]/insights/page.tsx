@@ -195,6 +195,10 @@ function EvidenceMap({
         </svg>
         {nodes.map((item) => {
           const p = positions.get(item.id)!;
+          const classification = `${item.feature} · ${item.outcome === false ? "expectation failed" : item.category}`;
+          const label = item.resource
+            ? `${item.resource.method} ${item.resource.path}`
+            : item.summary;
           return (
             <button
               key={item.id}
@@ -203,17 +207,10 @@ function EvidenceMap({
               data-category={item.category}
               aria-pressed={selected === item.id}
               onClick={() => onSelect(item.id)}
-              aria-label={`Inspect ${item.feature}: ${item.summary}`}
+              aria-label={`Inspect ${item.feature}: ${classification} ${label}`}
             >
-              <small>
-                {item.feature} ·{" "}
-                {item.outcome === false ? "expectation failed" : item.category}
-              </small>
-              <strong>
-                {item.resource
-                  ? `${item.resource.method} ${item.resource.path}`
-                  : item.summary}
-              </strong>
+              <small>{classification}</small>
+              <strong>{label}</strong>
             </button>
           );
         })}
