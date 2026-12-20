@@ -12,6 +12,7 @@ export type NativeContext = {
   version_id: string;
   tool: string;
   goal: string;
+  replay_plan?: unknown;
   target: {
     kind: string;
     allowed_paths?: string[];

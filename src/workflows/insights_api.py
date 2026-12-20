@@ -790,12 +790,26 @@ def native_context(
         generated.get("revalidation_goal")
         or f"Revalidate {item.document['title']}: {item.document['expected_behavior']}"
     )
+    plan = original.plan
+    steps = plan.get("steps", [])
+    replay = bool(steps) and original.target.get("kind") == "preview" and safe(plan) == plan
+    if handoff["tool"] == "backend-testing":
+        replay = (
+            replay
+            and not original.target.get("credentials")
+            and all(
+                step.get("method") in {"GET", "HEAD", "OPTIONS"} and step.get("identity") == "none" for step in steps
+            )
+        )
+    else:
+        replay = replay and all(step.get("action") == "assert" and not step.get("value") for step in steps)
     return {
         "finding_id": item.finding_id,
         "review_id": row.id,
         "version_id": candidate,
         "tool": handoff["tool"],
         "goal": redact(goal)[:400],
+        "replay_plan": plan if replay else None,
         "target": original.target
         if candidate == row.version_id
         else {

@@ -88,6 +88,10 @@ export default function UserTestingLab() {
   const client = useQueryClient();
   const base = `/v1/projects/${projectId}/user-testing`;
   const [target, setTarget] = useState("preview");
+  const [replayPlan, setReplayPlan] = useState<{
+    version: string;
+    plan: EditablePlan;
+  }>();
   const [url, setUrl] = useState("");
   const [paths, setPaths] = useState("/");
   const [source, setSource] = useState("");
@@ -148,12 +152,13 @@ export default function UserTestingLab() {
       item.status === "ready",
   );
   const create = useMutation({
-    mutationFn: () =>
+    mutationFn: (plan?: EditablePlan) =>
       request<Session>(`${base}/plans`, {
         method: "POST",
         timeoutMs: 180_000,
         body: {
           goal,
+          plan,
           target: {
             kind: target,
             authorized,
@@ -263,6 +268,14 @@ export default function UserTestingLab() {
         activeVersion={preview.data?.version_id}
         onSession={setSelected}
         onUse={(context) => {
+          setReplayPlan(
+            context.replay_plan
+              ? {
+                  version: context.version_id,
+                  plan: context.replay_plan as EditablePlan,
+                }
+              : undefined,
+          );
           setSelected("");
           setGoal(context.goal);
           setTarget("preview");
@@ -280,7 +293,7 @@ export default function UserTestingLab() {
               setShowPlanning(false);
               setReplay(false);
               setEditing(false);
-              create.mutate();
+              create.mutate(undefined);
             }}
           >
             <h2>Design a test</h2>
@@ -397,6 +410,22 @@ export default function UserTestingLab() {
                 ? "Observing application and generating a plan…"
                 : "Generate persona and task"}
             </button>
+            {replayPlan &&
+              target === "preview" &&
+              replayPlan.version === preview.data?.version_id && (
+                <button
+                  type="button"
+                  disabled={
+                    busy ||
+                    !authorized ||
+                    mutations ||
+                    preview.data?.stage !== "running"
+                  }
+                  onClick={() => create.mutate(replayPlan.plan)}
+                >
+                  Review original browser assertions
+                </button>
+              )}
           </form>
           <nav className={styles.sessions} aria-label="Testing sessions">
             <h2>Sessions</h2>

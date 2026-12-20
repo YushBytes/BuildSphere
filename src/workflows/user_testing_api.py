@@ -62,6 +62,7 @@ class CreatePlan(BaseModel):
     model_config = ConfigDict(extra="forbid")
     target: Target
     goal: str = Field(min_length=8, max_length=400)
+    plan: TestPlan | None = None
 
 
 class ApproveExecution(BaseModel):
@@ -401,19 +402,26 @@ def create_plan(
         runtime.image_for("lab")
     except RuntimeUnavailable as error:
         raise HTTPException(503, error.message) from None
+    supplied_plan = payload.plan.model_dump() if payload.plan else {}
+    if payload.plan:
+        _bounds(payload.plan, payload.target)
     row = UserTestingSession(
         id=str(uuid4()),
         project_id=project.id,
         owner_id=user.id,
-        status="planning",
+        status="review" if payload.plan else "planning",
         goal=payload.goal,
         target=payload.target.model_dump(mode="json"),
-        plan={},
+        plan=supplied_plan,
+        plan_hash=_plan_hash(supplied_plan) if payload.plan else "",
         evidence=[],
         created_at=datetime.now(UTC),
         expires_at=datetime.now(UTC) + timedelta(seconds=180),
     )
     db.add(row)
+    if payload.plan:
+        db.commit()
+        return _public(row)
     _reserve(db, row)
     tasks.add_task(_plan, row.id)
     return _public(row)

@@ -51,36 +51,61 @@ test("compares real immutable versions and detects a reintroduced health failure
           timeout: 60_000,
         })
         .toBe("running");
-      if (index === 1) {
+      async function replay(
+        tool: string,
+        permission: string,
+        button: string,
+        route: string,
+      ) {
         const finding = reviews[0].findings.find(
-          (item: { handoff?: { tool: string } }) =>
-            item.handoff?.tool === "backend-testing",
+          (item: { handoff?: { tool: string } }) => item.handoff?.tool === tool,
         );
         expect(finding).toBeTruthy();
         await page.goto(
-          `${project}/backend-testing?${new URLSearchParams({ insight: finding.id, review: reviews[0].id, version })}`,
+          `${project}/${tool}?${new URLSearchParams({ insight: finding.id, review: reviews[0].id, version })}`,
         );
         await page
           .getByRole("button", { name: "Use Insights revalidation context" })
           .click();
+        const authorization = page.getByLabel(permission, { exact: true });
+        await expect(authorization).not.toBeChecked();
         await expect(
-          page.getByLabel(
-            "I authorize these target paths, methods and selected credentials.",
-          ),
-        ).not.toBeChecked();
+          page.getByRole("button", { name: button, exact: true }),
+        ).toBeDisabled();
+        await authorization.check();
+        const saved = page.waitForResponse(
+          (response) =>
+            response.url().endsWith(route) &&
+            response.request().method() === "POST",
+        );
+        await page.getByRole("button", { name: button, exact: true }).click();
+        const response = await saved;
+        expect(response.ok(), await response.text()).toBeTruthy();
+        const draft = await response.json();
+        expect(draft.status).toBe("review");
+        expect(draft.evidence).toEqual([]);
+        return draft;
       }
-      const draft = await api("post", "/backend-testing/runs", {
-        target: {
-          kind: "preview",
-          authorized: true,
-          version_id: version,
-          preview_run_id: runtime.id,
-          allowed_paths: ["/health"],
-          allowed_methods: ["GET"],
-        },
-        goal: "Check the approved identical JSON health contract",
-        plan,
-      });
+      const draft =
+        index === 1
+          ? await replay(
+              "backend-testing",
+              "I authorize these target paths, methods and selected credentials.",
+              "Review original read-only scenario",
+              "/backend-testing/runs",
+            )
+          : await api("post", "/backend-testing/runs", {
+              target: {
+                kind: "preview",
+                authorized: true,
+                version_id: version,
+                preview_run_id: runtime.id,
+                allowed_paths: ["/health"],
+                allowed_methods: ["GET"],
+              },
+              goal: "Check the approved identical JSON health contract",
+              plan,
+            });
       await api("post", `/backend-testing/runs/${draft.id}/execute`, {
         approve_plan: true,
         plan_hash: draft.plan_hash,
@@ -92,11 +117,56 @@ test("compares real immutable versions and detects a reintroduced health failure
           { timeout: 60_000 },
         )
         .toBe(index === 1 ? "passed" : "failed");
+      const browser =
+        index === 1
+          ? await replay(
+              "user-testing",
+              "I own this target or have permission to test the approved scope.",
+              "Review original browser assertions",
+              "/user-testing/plans",
+            )
+          : await api("post", "/user-testing/plans", {
+              target: {
+                kind: "preview",
+                authorized: true,
+                version_id: version,
+                preview_run_id: runtime.id,
+                viewport: "mobile",
+              },
+              goal: "Verify the reviewed service readiness heading",
+              plan: {
+                persona: "Simulated service visitor",
+                task: "Read the service readiness heading",
+                steps: [
+                  {
+                    title: "Confirm service readiness",
+                    action: "assert",
+                    role: "heading",
+                    name: "Service healthy",
+                    value: "",
+                    assertion: "text_visible",
+                    expected: "Service healthy",
+                  },
+                ],
+              },
+            });
+      expect(browser.status).toBe("review");
+      await api("post", `/user-testing/sessions/${browser.id}/execute`, {
+        approve_plan: true,
+        plan_hash: browser.plan_hash,
+      });
+      await expect
+        .poll(
+          async () =>
+            (await api("get", `/user-testing/sessions/${browser.id}`)).status,
+          { timeout: 60_000 },
+        )
+        .toBe(index === 1 ? "passed" : "failed");
       reviews.push(
         await api("post", "/insights/reviews", {
           version_id: version,
           objective: "reliability",
-          required: ["source", "api"],
+          required: ["source", "api", "browser"],
         }),
       );
     } finally {
@@ -134,14 +204,14 @@ test("compares real immutable versions and detects a reintroduced health failure
     fullPage: true,
   });
   await page.getByRole("button", { name: "Validation", exact: true }).click();
-  await expect(page.getByText(/reintroduced/)).toBeVisible();
+  await expect(page.getByText(/reintroduced/)).toHaveCount(2);
   await page
     .getByLabel("Baseline", { exact: true })
     .selectOption(fixture.versions[0]);
   await page
     .getByLabel("Candidate", { exact: true })
     .selectOption(fixture.versions[1]);
-  await expect(page.getByText(/verified resolved/)).toBeVisible();
+  await expect(page.getByText(/verified resolved/)).toHaveCount(2);
   const receiptPromise = page.waitForEvent("download");
   await page.getByRole("button", { name: "Export validation summary" }).click();
   const receipt = await receiptPromise;

@@ -100,6 +100,10 @@ export default function BackendTestingLab() {
   const [tab, setTab] = useState("response");
   const [editing, setEditing] = useState(false);
   const [targetKind, setTargetKind] = useState("preview");
+  const [replayPlan, setReplayPlan] = useState<{
+    version: string;
+    plan: Plan;
+  }>();
   const [url, setUrl] = useState("");
   const [paths, setPaths] = useState("/health\n/items\n/items/{id}");
   const [methods, setMethods] = useState("GET,POST");
@@ -337,6 +341,14 @@ export default function BackendTestingLab() {
         activeVersion={preview.data?.version_id}
         onSession={setSelected}
         onUse={(context) => {
+          setReplayPlan(
+            context.replay_plan
+              ? {
+                  version: context.version_id,
+                  plan: context.replay_plan as Plan,
+                }
+              : undefined,
+          );
           setSelected("");
           setGoal(context.goal);
           setTargetKind("preview");
@@ -580,6 +592,22 @@ export default function BackendTestingLab() {
           >
             Create manual scenario
           </button>
+          {replayPlan &&
+            targetKind === "preview" &&
+            replayPlan.version === preview.data?.version_id && (
+              <button
+                disabled={
+                  busy ||
+                  !authorized ||
+                  mutations ||
+                  load ||
+                  preview.data?.stage !== "running"
+                }
+                onClick={() => create.mutate(replayPlan.plan)}
+              >
+                Review original read-only scenario
+              </button>
+            )}
           <nav className={styles.history} aria-label="Backend experiments">
             <h2>Experiments</h2>
             {runs.data?.items.map((row) => (

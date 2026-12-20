@@ -26,6 +26,7 @@ def main():
         app = SOURCE["app.py"]
         if index == 1:
             app = app.replace("broken = True", "broken = False", 1)
+            app = app.replace("Not checked", "Service healthy", 1)
             app += "\n@app.get('/version')\ndef revision():\n    return jsonify(version=2)\n"
         with zipfile.ZipFile(data, "w") as archive:
             for name, content in {**SOURCE, "app.py": app, "README.md": f"Orchard revision {index + 1}"}.items():

@@ -340,9 +340,17 @@ def collect(db, project, user, snapshot, capture_logs=False):
                 environment = record.get("comparison_environment")
                 data["finding_fingerprint"] = digest([feature, signature])
                 variable_checks = {"openapi_schema", "latency_ms", "schema"}
+                error = record.get("error")
+                measured_assertion = error is None or (
+                    feature == "browser"
+                    and outcome is False
+                    and (record.get("attempted_step") or {}).get("action") == "assert"
+                    and isinstance(error, str)
+                    and error.startswith("TimeoutError:")
+                )
                 if (
                     environment
-                    and record.get("error") is None
+                    and measured_assertion
                     and run.plan_hash
                     and not any(check.get("kind") in variable_checks for check in record.get("assertions", []))
                 ):
