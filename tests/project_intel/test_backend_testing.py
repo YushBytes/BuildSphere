@@ -177,12 +177,19 @@ def test_ai_review_only_offers_operations_with_effective_authorization(client, p
     from src.llm.base import LLMResponse
 
     def complete(self, request):
+        from jsonschema import Draft202012Validator
+
         context = json.loads(request.prompt)
         assert context["approved_methods"] == ["GET"]
         assert [(e["method"], e["path"]) for e in context["observed_source_or_declared_operations"]] == [
             ("GET", "/health")
         ]
         assert request.json_schema["$defs"]["Step"]["properties"]["method"]["enum"] == ["GET"]
+        plan = {"title": "Verify health contract", "steps": [step()]}
+        validator = Draft202012Validator(request.json_schema)
+        assert validator.is_valid(plan)
+        plan["steps"][0]["assertions"] = [assertion("body_contains", "", None)]
+        assert not validator.is_valid(plan)
         return LLMResponse(
             text=json.dumps({"title": "Verify health contract", "steps": [step()]}),
             provider="unit-double",
