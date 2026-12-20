@@ -28,10 +28,12 @@ class OllamaClient(LLMClient):
         *,
         check: Callable[[], None] | None = None,
         transport: httpx.AsyncBaseTransport | None = None,
+        synthesis_timeout: bool = False,
     ):
         self.model_name = model
         self.check = check
         self.transport = transport
+        self.synthesis_timeout = synthesis_timeout
 
     def _request(self, path: str, payload: dict[str, Any] | None = None) -> dict[str, Any]:
         try:
@@ -60,11 +62,12 @@ class OllamaClient(LLMClient):
     async def _read_response(self, path: str, payload: dict[str, Any] | None) -> dict[str, Any]:
         generation = path == "/api/generate"
         data = bytearray()
-        async with asyncio.timeout(90 if generation else 3):
+        total, read = (140, 130) if self.synthesis_timeout else (90, 75)
+        async with asyncio.timeout(total if generation else 3):
             async with (
                 httpx.AsyncClient(
                     base_url=ORIGIN,
-                    timeout=httpx.Timeout(75 if generation else 3, connect=2),
+                    timeout=httpx.Timeout(read if generation else 3, connect=2),
                     trust_env=False,
                     follow_redirects=False,
                     transport=self.transport,

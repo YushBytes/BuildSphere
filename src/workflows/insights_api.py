@@ -361,7 +361,7 @@ def project_story(
                 if not session.get(InsightReview, row.id):
                     raise ValueError("Capture is no longer available")
 
-        generated = OllamaClient(check=check).complete(
+        generated = OllamaClient(check=check, synthesis_timeout=True).complete(
             LLMRequest(
                 prompt=json.dumps(context),
                 json_schema=schema,
@@ -484,7 +484,7 @@ def interpret(
                 if not session.get(InsightOccurrence, item.id):
                     raise ValueError("Finding is no longer available")
 
-        generated = OllamaClient(check=check).complete(
+        generated = OllamaClient(check=check, synthesis_timeout=True).complete(
             LLMRequest(
                 prompt=redact(prompt),
                 json_schema=schema,

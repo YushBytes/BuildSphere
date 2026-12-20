@@ -350,7 +350,7 @@ export default function ProjectInsights() {
           required,
           capture_runtime_logs: logs,
         },
-        timeoutMs: 110_000,
+        timeoutMs: 155_000,
       }),
     onSuccess: (row) => {
       save(row);
@@ -364,7 +364,7 @@ export default function ProjectInsights() {
     mutationFn: () =>
       request<Review>(
         `${base}/reviews/${id}/findings/${finding!.id}/interpret`,
-        { method: "POST", timeoutMs: 110_000 },
+        { method: "POST", timeoutMs: 155_000 },
       ),
     onSuccess: save,
   });
@@ -372,7 +372,7 @@ export default function ProjectInsights() {
     mutationFn: () =>
       request<Review>(`${base}/reviews/${id}/story`, {
         method: "POST",
-        timeoutMs: 110_000,
+        timeoutMs: 155_000,
       }),
     onSuccess: save,
   });

@@ -6,7 +6,7 @@ import AxeBuilder from "@axe-core/playwright";
 test("correlates actual source, browser, HTTP and runtime evidence without promoting hypotheses", async ({
   page,
 }) => {
-  test.setTimeout(540_000);
+  test.setTimeout(660_000);
   page.setDefaultTimeout(20_000);
   const fixture = JSON.parse(
     await readFile("test-results-preview/insights-fixture.json", "utf8"),
@@ -237,7 +237,7 @@ test("correlates actual source, browser, HTTP and runtime evidence without promo
       .click();
     const interpretation = page.waitForResponse(
       (response) => response.url().endsWith(`/findings/${mixed.id}/interpret`),
-      { timeout: 150_000 },
+      { timeout: 170_000 },
     );
     await page
       .getByRole("button", { name: "Explain with local AI", exact: true })
@@ -361,7 +361,7 @@ test("correlates actual source, browser, HTTP and runtime evidence without promo
       (response) =>
         response.url().endsWith("/backend-testing/runs") &&
         response.request().method() === "POST",
-      { timeout: 150_000 },
+      { timeout: 170_000 },
     );
     await page
       .getByRole("button", { name: "Generate AI scenario", exact: true })
@@ -383,7 +383,7 @@ test("correlates actual source, browser, HTTP and runtime evidence without promo
     );
     const storyResponse = page.waitForResponse(
       (response) => response.url().endsWith(`/reviews/${captured.id}/story`),
-      { timeout: 150_000 },
+      { timeout: 170_000 },
     );
     await page
       .getByRole("button", { name: "Tell project story", exact: true })
