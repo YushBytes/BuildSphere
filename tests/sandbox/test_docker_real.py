@@ -182,7 +182,8 @@ def _stream(result, name: str) -> str:
         return tf.extractfile(f".bs/{name}").read().decode(errors="replace")
 
 
-def test_leftover_processes_do_not_block_collection(backend):
+@pytest.mark.parametrize("attempt", range(5))
+def test_leftover_processes_do_not_block_collection(backend, attempt):
     """
     A job that exhausts the pids limit with background processes and exits without reaping them still
     finishes promptly with its results: the bootstrap kills leftovers and --init reaps them.
@@ -205,6 +206,8 @@ def test_leftover_processes_do_not_block_collection(backend):
     assert out.startswith("spawned "), (out, err[-2000:], _stream(result, "exit"))
     assert 0 < int(out.split()[1]) < 64, out
     assert _exit(result) == 0
+    assert int(_stream(result, "stdout_bytes")) == len(out.encode())
+    assert int(_stream(result, "stderr_bytes")) == len(err.encode())
     assert time.monotonic() - started < 60
 
 

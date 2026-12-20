@@ -29,13 +29,31 @@ cd "/workspace/work/$BS_WORKDIR" || exit 98
 "$@" >/tmp/.bs/stdout.full 2>/tmp/.bs/stderr.full </dev/null
 echo $? >/tmp/.bs/exit
 kill -KILL -1 2>/dev/null
-n=0; while kill -0 -1 2>/dev/null && [ "$n" -lt 100000 ]; do n=$((n+1)); done
-head -c "$BS_LOG_BYTES" /tmp/.bs/stdout.full >/tmp/.bs/stdout
-head -c "$BS_LOG_BYTES" /tmp/.bs/stderr.full >/tmp/.bs/stderr
-wc -c </tmp/.bs/stdout.full >/tmp/.bs/stdout_bytes
-wc -c </tmp/.bs/stderr.full >/tmp/.bs/stderr_bytes
-rm -f /tmp/.bs/stdout.full /tmp/.bs/stderr.full /tmp/.bs/copy_err
-tar -cf - -C /tmp .bs -C /workspace out
+# Killed children can still occupy cgroup PID slots while init reaps them.
+# Replace the shell, then replace the collector with tar. Neither step forks.
+exec python3 -I -S -c '
+import os
+import sys
+
+os.chdir("/tmp/.bs")
+limit = int(sys.argv[1])
+for stream in ("stdout", "stderr"):
+    full = stream + ".full"
+    with open(full, "rb") as source, open(stream, "wb") as target:
+        size = os.fstat(source.fileno()).st_size
+        remaining = limit
+        while remaining > 0:
+            block = source.read(min(remaining, 65536))
+            if not block:
+                break
+            target.write(block)
+            remaining -= len(block)
+    with open(stream + "_bytes", "w", encoding="ascii") as count:
+        count.write(str(size) + "\n")
+    os.unlink(full)
+os.unlink("copy_err")
+os.execv("/usr/bin/tar", ["tar", "-cf", "-", "-C", "/tmp", ".bs", "-C", "/workspace", "out"])
+' "$BS_LOG_BYTES"
 """.strip()
 
 
