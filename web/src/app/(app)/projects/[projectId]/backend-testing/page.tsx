@@ -522,6 +522,7 @@ export default function BackendTestingLab() {
           <label>
             Testing goal
             <textarea
+              aria-label="Testing goal"
               rows={3}
               minLength={8}
               maxLength={400}
