@@ -24,6 +24,7 @@ type Evidence = {
   version_id: string;
   link: string;
   outcome: boolean | null;
+  proof: { artifact_id: string; sha256: string } | null;
   source: { path: string; sha256?: string } | null;
   resource: { method: string; path: string } | null;
   data: Record<string, unknown>;
@@ -77,6 +78,7 @@ type Review = {
   >;
   story: {
     narrative: string;
+    uncertainty?: string;
     evidence_ids: string[];
     qualification: string;
   } | null;
@@ -110,9 +112,23 @@ function EvidenceMap({
   const linked = finding
     ? review.evidence.filter((item) => finding.evidence_ids.includes(item.id))
     : review.evidence;
+  const observations = linked.filter((item) => item.feature !== "source");
+  const representatives = features
+    .filter((feature) => feature !== "source")
+    .flatMap((feature) => {
+      const matches = observations.filter((item) => item.feature === feature);
+      const preferred =
+        matches.find((item) => item.outcome === false) ||
+        matches.find((item) => item.proof) ||
+        matches[0];
+      return preferred ? [preferred] : [];
+    });
   const nodes = [
     ...linked.filter((item) => item.feature === "source").slice(0, 3),
-    ...linked.filter((item) => item.feature !== "source").slice(0, 5),
+    ...[
+      ...representatives,
+      ...observations.filter((item) => !representatives.includes(item)),
+    ].slice(0, 5),
   ];
   const source = nodes.filter((item) => item.feature === "source");
   const observed = nodes.filter((item) => item.feature !== "source");
@@ -650,6 +666,7 @@ export default function ProjectInsights() {
                 <section className={styles.story}>
                   <h3>Project story · {current.objective}</h3>
                   <p>{current.story.narrative}</p>
+                  {current.story.uncertainty && <p>Uncertainty: {current.story.uncertainty}</p>}
                   <small>
                     AI-inferred, evidence-cited. {current.story.qualification}
                   </small>

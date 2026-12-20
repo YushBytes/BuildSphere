@@ -1,4 +1,9 @@
 .workspace {
+  --insight-source: #a8cffa;
+  --insight-runtime: #ebc47a;
+  --insight-inference: #b6a5ed;
+  --insight-conflict: #f0b7aa;
+  --insight-shadow: #0004;
   padding: clamp(18px, 2.8vw, 36px);
   color: var(--fg);
   container: insights / inline-size;
@@ -96,7 +101,7 @@
   padding: 20px;
   background: var(--bg);
   border: 1px solid var(--border);
-  box-shadow: 0 12px 32px #0004;
+  box-shadow: 0 12px 32px var(--insight-shadow);
 }
 .context legend {
   padding-inline: 4px;
@@ -248,7 +253,7 @@
   justify-content: start;
   text-align: left;
   background: var(--bg);
-  border-left: 2px solid #a8cffa;
+  border-left: 2px solid var(--insight-source);
   transition:
     border-color 0.16s,
     background-color 0.16s;
@@ -273,10 +278,10 @@
   border-left-color: var(--accent);
 }
 .workspace .evidenceNode[data-category="runtime-observed"] {
-  border-left-color: #ebc47a;
+  border-left-color: var(--insight-runtime);
 }
 .workspace .evidenceNode[data-category="AI-inferred"] {
-  border-left-color: #b6a5ed;
+  border-left-color: var(--insight-inference);
 }
 .workspace .evidenceNode[aria-pressed="true"] {
   outline: 1px solid var(--accent);
@@ -294,7 +299,7 @@
   padding: 15px;
 }
 .concernNode[data-state="contradictory"] {
-  border-left-color: #f0b7aa;
+  border-left-color: var(--insight-conflict);
 }
 .concernNode small,
 .concernNode span {
@@ -403,7 +408,7 @@
   font-size: 0.75rem;
 }
 .story {
-  border-left: 2px solid #b6a5ed;
+  border-left: 2px solid var(--insight-inference);
   padding: 4px 18px 16px;
   margin-block: 24px;
 }
@@ -434,7 +439,7 @@
   border-bottom: 1px solid var(--border);
 }
 .alert {
-  border-left: 2px solid #f0b7aa;
+  border-left: 2px solid var(--insight-conflict);
   padding: 16px;
   margin-block: 20px;
   line-height: 1.6;

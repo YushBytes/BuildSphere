@@ -263,6 +263,7 @@ export default function UserTestingLab() {
         activeVersion={preview.data?.version_id}
         onSession={setSelected}
         onUse={(context) => {
+          setSelected("");
           setGoal(context.goal);
           setTarget("preview");
           setAuthorized(false);

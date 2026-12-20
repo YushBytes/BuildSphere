@@ -329,7 +329,11 @@ def collect(db, project, user, snapshot, capture_logs=False):
                     data["qualification"] = (
                         "Independent isolated browser session; state may differ from other preview/API runs"
                     )
-                    signature = [step, run.target.get("viewport"), run.plan_hash, record.get("path")]
+                    signature = [
+                        {key: step.get(key) for key in ["action", "role", "name", "value", "assertion", "expected"]},
+                        run.target.get("viewport"),
+                        record.get("path"),
+                    ]
                     expected_behavior = str(step.get("expected", "Reviewed browser assertion"))
                     category = "usability"
                     handoff = {"tool": "user-testing", "run_id": run.id}
@@ -344,7 +348,19 @@ def collect(db, project, user, snapshot, capture_logs=False):
                     outcome=outcome,
                     proof={"artifact_id": artifact.id, "sha256": artifact.sha256},
                 )
-                comparison = digest([signature, run.target.get("preview_run_id")])
+                comparison = digest(
+                    [
+                        signature,
+                        run.target.get("preview_run_id"),
+                        run.target.get("credentials", {}),
+                        run.plan_hash
+                        if feature == "browser"
+                        else [
+                            {key: value for key, value in step.items() if key != "title"}
+                            for step in run.plan.get("steps", [])[: record.get("step", 1)]
+                        ],
+                    ]
+                )
                 # A passing counterpart is retained too: mixed outcomes cannot disappear into a deduplicated warning.
                 if outcome is not None:
                     problem(
@@ -435,16 +451,32 @@ def collect(db, project, user, snapshot, capture_logs=False):
     for quality in qualities[:16]:
         gate_item = None
         specific = 0
+        report_findings = {}
         if quality.status != "completed":
             limited("quality", "A verification run is incomplete")
         report = db.scalar(
             select(QualityReport)
-            .where(QualityReport.quality_run_id == quality.id, QualityReport.project_id == project.id)
+            .where(
+                QualityReport.quality_run_id == quality.id,
+                QualityReport.project_id == project.id,
+                QualityReport.format == "json",
+            )
             .order_by(QualityReport.created_at.desc())
         )
         if report:
             try:
                 artifact, raw = verify_artifact(db, project, report.artifact_id, report.sha256)
+                report_doc = json.loads(raw)
+                if (
+                    artifact.metadata_json.get("quality_run_id") != quality.id
+                    or artifact.metadata_json.get("revision_sha256") != quality.revision_sha256
+                    or report_doc.get("run", {}).get("id") != quality.id
+                    or report_doc.get("run", {}).get("project_id") != project.id
+                    or report_doc.get("run", {}).get("organization_id") != project.organization_id
+                    or (report_doc.get("gate") or {}).get("outcome") != quality.gate_outcome
+                ):
+                    raise ValueError("Quality report identity mismatch")
+                report_findings = {entry["id"]: entry for entry in report_doc.get("findings", [])[:2000]}
                 item = add(
                     "quality",
                     quality.id,
@@ -473,6 +505,13 @@ def collect(db, project, user, snapshot, capture_logs=False):
             if coverage["quality"]["records"] >= 32 or quality_attempts > 48:
                 limited("quality", "The 32-finding verification budget was reached")
                 break
+            retained_finding = report_findings.get(finding.id)
+            if not retained_finding or any(
+                retained_finding.get(key) != getattr(finding, key)
+                for key in ["fingerprint", "rule", "kind", "title", "path", "evidence_ids"]
+            ):
+                limited("quality", "A finding did not match its version-scoped Quality report")
+                continue
             proofs = []
             for eid in finding.evidence_ids[:8]:
                 proof = db.get(QualityEvidence, eid)
@@ -497,8 +536,10 @@ def collect(db, project, user, snapshot, capture_logs=False):
                 finding.id,
                 {
                     "static_indicator": "source-confirmed",
-                    "policy_violation": "deterministically-tested",
-                    "confirmed": "deterministically-tested",
+                    "policy_violation": "source-confirmed",
+                    "tool_result": "deterministically-tested",
+                    "scanner_result": "source-confirmed",
+                    "heuristic": "AI-inferred",
                 }.get(finding.kind, "unverified"),
                 finding.title,
                 {
@@ -516,8 +557,17 @@ def collect(db, project, user, snapshot, capture_logs=False):
                 proof=proofs[0],
             )
             specific += int(item is not None)
+            source_key = ["source", finding.rule, finding.path, finding.title]
+            identity = (
+                source_key
+                if any(entry["key"] == source_key for entry in problems)
+                else [
+                    "quality",
+                    finding.fingerprint,
+                ]
+            )
             problem(
-                ["quality", finding.fingerprint],
+                identity,
                 finding.title,
                 finding.recommendation,
                 item,

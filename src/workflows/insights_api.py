@@ -25,7 +25,7 @@ from src.project_intel.insights_models import InsightFinding, InsightOccurrence,
 from src.project_intel.preview import scoped_snapshot
 from src.project_intel.testing_models import UserTestingSession
 from src.quality.secrets import redact
-from src.sandbox.insights_contracts import Capture, Inference, Story, digest, readiness
+from src.sandbox.insights_contracts import Capture, Inference, Story, digest, objective_match, readiness
 from src.sandbox.insights_evidence import collect, safe, verify_entry
 
 
@@ -149,7 +149,13 @@ def capture(
             for key, members in groups.items()
             if any(by_id[member["evidence_id"]]["outcome"] is not True for member in members)
         ]
-        eligible.sort(key=lambda group: (not any(member["severity"] == "high" for member in group[1]), group[0]))
+        eligible.sort(
+            key=lambda group: (
+                not any(member["severity"] == "high" for member in group[1]),
+                not any(objective_match(payload.objective, member["category"]) for member in group[1]),
+                group[0],
+            )
+        )
         if len(eligible) > 40:
             for item in coverage.values():
                 item["limits"].append("Only the highest-priority 40 finding groups were retained")
@@ -237,7 +243,7 @@ def capture(
                     "uncertainty": uncertainty,
                     "priority": priority,
                     "priority_reason": "Security/ownership failures take precedence; objective relevance breaks ties.",
-                    "objective_match": payload.objective == first["category"] or payload.objective == "release",
+                    "objective_match": objective_match(payload.objective, first["category"]),
                     "state": state,
                     "evidence_ids": sorted(ids),
                     "counter_evidence_ids": counter,
@@ -325,6 +331,7 @@ def project_story(
         selected = selected[:4]
         context = {
             "objective": row.objective,
+            "project_name": project.name,
             "version": row.version_id,
             "coverage": {key: value["status"] for key, value in row.coverage.items()},
             "evidence": [
@@ -334,6 +341,8 @@ def project_story(
                     "category": entry["category"],
                     "summary": entry["summary"],
                     "outcome": entry["outcome"],
+                    "resource": entry["resource"],
+                    "data_excerpt": json.dumps(entry["data"], ensure_ascii=True)[:350],
                 }
                 for entry in selected
             ],

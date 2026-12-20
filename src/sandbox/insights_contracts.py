@@ -26,6 +26,16 @@ def digest(value: object) -> str:
 Feature = Literal["source", "browser", "api", "runtime", "quality", "recovery"]
 
 
+def objective_match(objective: str, category: str) -> bool:
+    categories = {
+        "security": {"security", "authentication", "ownership", "dependencies", "secrets"},
+        "reliability": {"reliability", "contract", "workflow", "persistence", "edge_case", "tests", "build"},
+        "usability": {"usability", "accessibility", "performance"},
+        "maintainability": {"maintainability", "architecture", "lint", "types", "format", "migrations"},
+    }
+    return objective == "release" or category in categories.get(objective, set())
+
+
 def default_required() -> list[Feature]:
     return ["source", "browser", "api", "runtime"]
 

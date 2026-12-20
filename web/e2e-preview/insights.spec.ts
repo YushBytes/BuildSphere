@@ -35,6 +35,27 @@ test("correlates actual source, browser, HTTP and runtime evidence without promo
     ).toBeTruthy();
     return response.json();
   };
+  const settled = async (
+    path: string,
+    statuses: string[],
+    timeout = 90_000,
+  ) => {
+    let row = await invoke("get", path);
+    await expect
+      .poll(
+        async () => {
+          row = await invoke("get", path);
+          return statuses.includes(row.status);
+        },
+        {
+          timeout,
+          intervals: [500, 1000, 2000],
+          message: `Waiting for ${path}: ${statuses.join("/")}`,
+        },
+      )
+      .toBe(true);
+    return row;
+  };
   const target = {
     kind: "preview",
     authorized: true,
@@ -70,12 +91,16 @@ test("correlates actual source, browser, HTTP and runtime evidence without promo
       goal: "Verify a controlled service contract with explicit equality assertions.",
       plan: { title: "Reviewed controlled service expectations", steps },
     });
-    const draft = await invoke("get", `/backend-testing/runs/${row.id}`);
+    const draft = await settled(`/backend-testing/runs/${row.id}`, ["review"]);
     await invoke("post", `/backend-testing/runs/${row.id}/execute`, {
       approve_plan: true,
       plan_hash: draft.plan_hash,
     });
-    return invoke("get", `/backend-testing/runs/${row.id}`);
+    return settled(`/backend-testing/runs/${row.id}`, [
+      "passed",
+      "failed",
+      "cancelled",
+    ]);
   };
   try {
     await expect
@@ -106,7 +131,11 @@ test("correlates actual source, browser, HTTP and runtime evidence without promo
       },
       goal: "A simulated visitor presses Check service and expects Service healthy.",
     });
-    const draft = await invoke("get", `/user-testing/sessions/${browser.id}`);
+    const draft = await settled(
+      `/user-testing/sessions/${browser.id}`,
+      ["review"],
+      150_000,
+    );
     expect(draft.status).toBe("review");
     expect(draft.proposal.provider).toBe("ollama");
     const edited = await invoke(
@@ -131,10 +160,11 @@ test("correlates actual source, browser, HTTP and runtime evidence without promo
       approve_plan: true,
       plan_hash: edited.plan_hash,
     });
-    const measured = await invoke(
-      "get",
-      `/user-testing/sessions/${browser.id}`,
-    );
+    const measured = await settled(`/user-testing/sessions/${browser.id}`, [
+      "passed",
+      "failed",
+      "cancelled",
+    ]);
     expect(measured.status).toBe("failed");
     expect(
       measured.evidence.some(
@@ -183,6 +213,7 @@ test("correlates actual source, browser, HTTP and runtime evidence without promo
       .getByRole("button", { name: "Build Insights", exact: true })
       .click();
     const captured = await (await captureResponse).json();
+    const captureMs = Date.now() - start;
     expect(captured.evidence.length).toBeGreaterThan(8);
     expect(
       new Set(
@@ -204,8 +235,9 @@ test("correlates actual source, browser, HTTP and runtime evidence without promo
       })
       .first()
       .click();
-    const interpretation = page.waitForResponse((response) =>
-      response.url().endsWith(`/findings/${mixed.id}/interpret`),
+    const interpretation = page.waitForResponse(
+      (response) => response.url().endsWith(`/findings/${mixed.id}/interpret`),
+      { timeout: 150_000 },
     );
     await page
       .getByRole("button", { name: "Explain with local AI", exact: true })
@@ -229,7 +261,8 @@ test("correlates actual source, browser, HTTP and runtime evidence without promo
     receipts.insights = {
       captured,
       interpreted,
-      capture_ms: Date.now() - start,
+      capture_ms: captureMs,
+      capture_and_inference_wall_ms: Date.now() - start,
     };
     await expect(
       page.getByRole("region", { name: "Interactive evidence map" }),
@@ -255,7 +288,9 @@ test("correlates actual source, browser, HTTP and runtime evidence without promo
     await expect(
       page.getByRole("heading", { name: "Evidence-based readiness" }),
     ).toBeVisible();
-    await expect(page.locator("main")).toContainText("unverified");
+    await expect(
+      page.getByRole("heading", { name: "Unverified release requirements" }),
+    ).toBeVisible();
     await page.screenshot({
       path: "test-results-preview/running-insights-readiness.png",
       fullPage: true,
@@ -316,6 +351,49 @@ test("correlates actual source, browser, HTTP and runtime evidence without promo
       page.getByLabel("Testing goal", { exact: true }),
     ).not.toHaveValue("");
     receipts.handoff_fresh_authorization_required = true;
+    await page
+      .getByLabel(
+        "I authorize these target paths, methods and selected credentials.",
+      )
+      .check();
+    const generatedScenario = page.waitForResponse(
+      (response) =>
+        response.url().endsWith("/backend-testing/runs") &&
+        response.request().method() === "POST",
+      { timeout: 150_000 },
+    );
+    await page
+      .getByRole("button", { name: "Generate AI scenario", exact: true })
+      .click();
+    const generatedResponse = await generatedScenario;
+    expect(generatedResponse.ok(), await generatedResponse.text()).toBeTruthy();
+    const generatedRow = await generatedResponse.json();
+    const generated = await settled(
+      `/backend-testing/runs/${generatedRow.id}`,
+      ["review"],
+      150_000,
+    );
+    expect(generated.status).toBe("review");
+    expect(generated.proposal.provider).toBe("ollama");
+    expect(generated.evidence).toEqual([]);
+    receipts.native_revalidation_scenario = generated;
+    await page.goto(
+      `/projects/${fixture.project}/insights?review=${captured.id}&finding=${mixed.id}`,
+    );
+    const storyResponse = page.waitForResponse(
+      (response) => response.url().endsWith(`/reviews/${captured.id}/story`),
+      { timeout: 150_000 },
+    );
+    await page
+      .getByRole("button", { name: "Tell project story", exact: true })
+      .click();
+    const storyResult = await storyResponse;
+    expect(storyResult.ok(), await storyResult.text()).toBeTruthy();
+    const projectStory = (await storyResult.json()).story;
+    expect(projectStory.provider).toBe("ollama");
+    expect(projectStory.uncertainty).toBeTruthy();
+    expect(projectStory.evidence_ids.every((id: string) => captured.evidence.some((entry: { id: string }) => entry.id === id))).toBe(true);
+    receipts.project_story = projectStory;
 
     const again = await invoke("post", "/insights/reviews", {
       version_id: fixture.version,
@@ -330,6 +408,9 @@ test("correlates actual source, browser, HTTP and runtime evidence without promo
       (await invoke("get", `/insights/findings/${mixed.id}/history`)).items
         .length,
     ).toBe(2);
+    await expect(
+      page.getByRole("region", { name: "Interactive evidence map" }),
+    ).toBeVisible();
     const intervals = await page.evaluate(async () => {
       const values: number[] = [];
       let previous = performance.now();

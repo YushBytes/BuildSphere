@@ -337,6 +337,7 @@ export default function BackendTestingLab() {
         activeVersion={preview.data?.version_id}
         onSession={setSelected}
         onUse={(context) => {
+          setSelected("");
           setGoal(context.goal);
           setTargetKind("preview");
           setAuthorized(false);
