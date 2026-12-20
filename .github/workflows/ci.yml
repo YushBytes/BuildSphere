@@ -254,17 +254,27 @@ jobs:
           curl -fsSL https://gvisor.dev/archive.key | sudo gpg --dearmor -o /usr/share/keyrings/gvisor-archive-keyring.gpg
           echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/gvisor-archive-keyring.gpg] https://storage.googleapis.com/gvisor/releases release main" | sudo tee /etc/apt/sources.list.d/gvisor.list
           sudo apt-get update -q && sudo apt-get install -y -q runsc
-          sudo runsc install
+          sudo runsc install -- --panic-log=/var/log/buildsphere-runsc-panic.log
           sudo systemctl restart docker
           docker info --format '{{json .Runtimes}}' | grep -q runsc
           runsc --version
       - name: Pre-pull the curated image by digest (the backend never pulls)
         run: docker pull "$(python -c 'from src.config import DEFAULT_SANDBOX_IMAGES as i; print(i["python-3.12"])')"
       - name: Real-runtime security probes and end-to-end execution (hardened)
+        id: hardened-probes
+        continue-on-error: true
         env:
           BUILDSPHERE_SANDBOX_REAL: "1"
           BUILDSPHERE_SANDBOX_PROFILE: hardened
         run: pytest -q -rs tests/sandbox/test_docker_real.py
+      - name: Report runtime panic diagnostics
+        if: steps.hardened-probes.outcome == 'failure'
+        run: |
+          if sudo test -s /var/log/buildsphere-runsc-panic.log; then
+            sudo head -n 100 /var/log/buildsphere-runsc-panic.log
+          else
+            sudo journalctl -u docker -n 60 --no-pager
+          fi
       - name: Private preview imported applications on real gVisor
         env:
           BUILDSPHERE_PREVIEW_REAL: '1'
@@ -366,6 +376,10 @@ jobs:
             ${{ runner.temp }}/phase10-api.log
             ${{ runner.temp }}/phase10-worker.log
           if-no-files-found: ignore
+
+      - name: Enforce hardened runtime probe result
+        if: always() && steps.hardened-probes.outcome != 'success'
+        run: exit 1
 
   docker:
     name: Docker image build + compose integration (agents, project intelligence, sandbox, quality, recovery, delivery; fake LLM + fake runtime + fake delivery providers)
