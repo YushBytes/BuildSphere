@@ -623,6 +623,16 @@ def _run(run_id):
             _alive(run_id)
             plan = Plan.model_validate(row.plan)
             _validate(plan, Target.model_validate(row.target))
+            conditions = None
+            if (
+                row.target["kind"] == "preview"
+                and not row.target.get("credentials")
+                and all(step.method in {"GET", "HEAD", "OPTIONS"} for step in plan.steps)
+            ):
+                try:
+                    conditions = PreviewRuntime.configured().comparison_environment(row.target["preview_run_id"])
+                except RuntimeUnavailable:
+                    pass
             for iteration in range(row.repeats):
                 previous: list[object] = []
                 for index, step in enumerate(plan.steps):
@@ -729,6 +739,7 @@ def _run(run_id):
                             "source_association": declared.get("source") if declared else None,
                             "contract_provenance": declared.get("provenance") if declared else None,
                             "plan_hash": row.plan_hash,
+                            "comparison_environment": conditions,
                             "internal_trace": "unavailable",
                             "database_observation": "API-observed state only"
                             if step.category == "persistence"

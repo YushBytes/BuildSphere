@@ -289,7 +289,13 @@ def _command(runtime: PreviewRuntime, run_id: str, row: UserTestingSession, comm
 
 
 def _evidence(
-    db: Session, row: UserTestingSession, result: dict, title: str, index: int, phase: str = "execution"
+    db: Session,
+    row: UserTestingSession,
+    result: dict,
+    title: str,
+    index: int,
+    phase: str = "execution",
+    comparison_environment: dict | None = None,
 ) -> dict:
     width, height = (390, 844) if row.target["viewport"] == "mobile" else (1280, 800)
     image = base64.b64decode(result.get("image", ""), validate=True)
@@ -329,6 +335,7 @@ def _evidence(
         "artifact_id": artifact.id,
         "sha256": artifact.sha256,
         "measured_at": datetime.now(UTC).isoformat(),
+        "comparison_environment": comparison_environment,
         **safe,
     }
     structured = artifacts.register(
@@ -557,6 +564,15 @@ def _execute(session_id: str) -> None:
             target = Target.model_validate(row.target)
             plan = TestPlan.model_validate(row.plan)
             _bounds(plan, target)
+            conditions = None
+            if target.kind == "preview" and not target.allow_disposable_mutations:
+                try:
+                    browser = runtime.comparison_environment(run_id)
+                    application = runtime.comparison_environment(str(target.preview_run_id))
+                    if browser and application:
+                        conditions = {"browser": browser, "application": application, "viewport": target.viewport}
+                except RuntimeUnavailable:
+                    pass
             opened = _command(
                 runtime,
                 run_id,
@@ -577,7 +593,7 @@ def _execute(session_id: str) -> None:
                 if not _alive(row.id):
                     raise RuntimeUnavailable("TEST_CANCELLED", "Testing was cancelled or expired.")
                 result = _command(runtime, run_id, row, {"action": "step", "step": step.model_dump()})
-                _evidence(db, row, result, step.title, index)
+                _evidence(db, row, result, step.title, index, comparison_environment=conditions)
                 if result.get("assertion") is not True:
                     row.status = "failed"
                     row.reason = "A deterministic task assertion did not match the observed application."

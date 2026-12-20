@@ -42,3 +42,11 @@ class InsightOccurrence(Base):
     finding_id: Mapped[str] = mapped_column(ForeignKey("pi_insight_findings.id", ondelete="CASCADE"), index=True)
     document: Mapped[dict] = mapped_column(JSON)
     inference: Mapped[dict | None] = mapped_column(JSON)
+
+
+class InsightLimitation(Base):
+    __tablename__ = "pi_insight_limitations"
+    finding_id: Mapped[str] = mapped_column(ForeignKey("pi_insight_findings.id", ondelete="CASCADE"), primary_key=True)
+    version_id: Mapped[str] = mapped_column(ForeignKey("pi_snapshots.id", ondelete="CASCADE"), primary_key=True)
+    reason: Mapped[str] = mapped_column(String(400))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))

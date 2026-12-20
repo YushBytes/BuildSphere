@@ -6,6 +6,33 @@ from sqlalchemy.orm import Session, aliased
 from .models import GraphEdge, GraphNode, ProjectAnalysis
 
 
+def functionality_changes(db: Session, before: ProjectAnalysis, after: ProjectAnalysis, limit: int) -> dict:
+    def nodes(analysis: ProjectAnalysis):
+        return (
+            select(GraphNode.node_id, GraphNode.kind, GraphNode.name, GraphNode.path)
+            .where(GraphNode.analysis_id == analysis.id, GraphNode.kind.in_(["endpoint", "table", "component"]))
+            .subquery()
+        )
+
+    old, new = nodes(before), nodes(after)
+    changes = union_all(
+        select(new, literal("added").label("change"))
+        .select_from(new.outerjoin(old, new.c.node_id == old.c.node_id))
+        .where(old.c.node_id.is_(None)),
+        select(old, literal("removed").label("change"))
+        .select_from(old.outerjoin(new, old.c.node_id == new.c.node_id))
+        .where(new.c.node_id.is_(None)),
+    ).subquery()
+    total = db.scalar(select(func.count()).select_from(changes)) or 0
+    rows = db.execute(select(changes).order_by(changes.c.kind, changes.c.name, changes.c.node_id).limit(limit))
+    return {
+        "items": [dict(row) for row in rows.mappings()],
+        "total": total,
+        "truncated": total > limit,
+        "qualification": "Extracted endpoints, tables and components. Runtime behavior needs separate verification.",
+    }
+
+
 def import_impact(db: Session, analysis: ProjectAnalysis, changed_paths: list[str], limit: int = 100) -> dict:
     """Find direct importers of the changed paths in this version's verified graph."""
     source, target = aliased(GraphNode), aliased(GraphNode)

@@ -38,17 +38,18 @@ function Context({
   const params = useSearchParams();
   const finding = params.get("insight");
   const review = params.get("review");
+  const version = params.get("version");
   const session = params.get("session");
   useEffect(() => {
     if (session) onSession(session);
   }, [session, onSession]);
   const context = useQuery({
-    queryKey: ["insight-native-context", projectId, review, finding],
+    queryKey: ["insight-native-context", projectId, review, finding, version],
     enabled: !!finding && !!review,
     retry: false,
     queryFn: ({ signal }) =>
       request<NativeContext>(
-        `/v1/projects/${projectId}/insights/reviews/${review}/findings/${finding}/native-context`,
+        `/v1/projects/${projectId}/insights/reviews/${review}/findings/${finding}/native-context${version ? `?${new URLSearchParams({ version })}` : ""}`,
         { signal, retries: 0 },
       ),
   });

@@ -337,6 +337,24 @@ def collect(db, project, user, snapshot, capture_logs=False):
                     expected_behavior = str(step.get("expected", "Reviewed browser assertion"))
                     category = "usability"
                     handoff = {"tool": "user-testing", "run_id": run.id}
+                environment = record.get("comparison_environment")
+                data["finding_fingerprint"] = digest([feature, signature])
+                variable_checks = {"openapi_schema", "latency_ms", "schema"}
+                if (
+                    environment
+                    and record.get("error") is None
+                    and run.plan_hash
+                    and not any(check.get("kind") in variable_checks for check in record.get("assertions", []))
+                ):
+                    data["cross_version_conditions"] = digest(
+                        [
+                            environment,
+                            run.plan_hash,
+                            run.target.get("allowed_paths", []),
+                            run.target.get("allowed_methods", []),
+                            getattr(run, "repeats", 1),
+                        ]
+                    )
                 item = add(
                     feature,
                     origin,

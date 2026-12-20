@@ -35,7 +35,7 @@ from src.platform.services.auth import get_current_user
 from src.platform.services.errors import NotFoundError
 from src.project_intel import graph
 from src.project_intel.archive import ArchiveError, detect_format
-from src.project_intel.evolution import import_impact, relationship_changes
+from src.project_intel.evolution import functionality_changes, import_impact, relationship_changes
 from src.project_intel.explanation import Explanation, requires_observation
 from src.project_intel.foundation import (
     ProjectContext,
@@ -304,6 +304,56 @@ def list_imports(
 @router.get("/imports/{run_id}")
 def get_import(run_id: str, project: Project = Depends(get_authorized_project), db: Session = Depends(get_db)):
     return _run_view(db, _import_run(db, project, run_id))
+
+
+@router.get("/version-history")
+def version_history(
+    response: Response,
+    project: Project = Depends(get_authorized_project),
+    db: Session = Depends(get_db),
+    limit: int = Query(40, ge=1, le=100),
+    offset: int = Query(0, ge=0),
+):
+    """Retain Git identity even when equal source bytes share one immutable snapshot."""
+    rows = db.execute(
+        select(WorkflowRun.id, Task.result)
+        .join(Task, Task.run_id == WorkflowRun.id)
+        .where(
+            WorkflowRun.project_id == project.id,
+            WorkflowRun.organization_id == project.organization_id,
+            WorkflowRun.workflow_type == WORKFLOW,
+            Task.key == "import",
+            Task.status == "succeeded",
+        )
+        .order_by(Task.updated_at.desc(), Task.id.desc())
+        .limit(limit + 1)
+        .offset(offset)
+    ).all()
+    items = []
+    for run_id, result in rows[:limit]:
+        if not result or not result.get("snapshot_id"):
+            continue
+        snapshot = _snapshot(db, project, result["snapshot_id"])
+        observed = result.get("acquisition") or {}
+        ref = observed.get("ref") or snapshot.ref
+        items.append(
+            {
+                "import_id": run_id,
+                "version_id": snapshot.id,
+                "manifest_sha256": snapshot.manifest_sha256,
+                "commit_sha": result.get("commit_sha") or snapshot.commit_sha,
+                "ref": ref,
+                "ref_kind": "tag"
+                if (ref or "").startswith("refs/tags/")
+                else "branch"
+                if (ref or "").startswith("refs/heads/")
+                else "unspecified",
+                "observed_at": observed.get("observed_at") or snapshot.created_at.isoformat(),
+                "new_content": not result.get("reused_snapshot", False),
+            }
+        )
+    response.headers["Cache-Control"] = "private, no-store"
+    return {"items": items, "has_more": len(rows) > limit, "offset": offset, "limit": limit}
 
 
 @router.post("/imports/{run_id}/cancel")
@@ -828,7 +878,10 @@ def compare_relationships(
             "Analyze both snapshots with the same analyzer version before comparing relationships.",
         )
     response.headers["Cache-Control"] = "private, no-store"
-    return relationship_changes(db, analyses[0], analyses[1], limit, offset)
+    return {
+        **relationship_changes(db, analyses[0], analyses[1], limit, offset),
+        "functionality": functionality_changes(db, analyses[0], analyses[1], limit),
+    }
 
 
 @router.get("/comparison")

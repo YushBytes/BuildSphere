@@ -31,7 +31,7 @@ SOURCE = {
 }
 
 
-def retained(db, project, user, version, preview_id, passed=False, browser=False):
+def retained(db, project, user, version, preview_id, passed=False, browser=False, environment=None):
     run_id = str(uuid4())
     now = datetime.now(UTC)
     target = {
@@ -66,6 +66,7 @@ def retained(db, project, user, version, preview_id, passed=False, browser=False
         "http_duration_ms": 2,
         "error": None,
         "measured_at": now.isoformat(),
+        "comparison_environment": environment,
     }
     if browser:
         record = {
@@ -179,6 +180,39 @@ def capture(client, user, data, **extra):
     )
     assert result.status_code == 201, result.text
     return result.json()
+
+
+def test_evolution_requires_comparable_retained_test_proof(client, wired, db, project, user, other_user):
+    """Synthetic test receipts exercise lifecycle rules. Imported snapshots are real."""
+    versions = [imported(client, project, user, {**SOURCE, "README.md": f"Version {i}"}) for i in range(4)]
+    root = f"/v1/projects/{project.id}/insights"
+    for index, version in enumerate(versions):
+        environment = {"image": "different-test-image" if index == 3 else "same-test-image", "Runtime": "runsc"}
+        retained(db, project, user, version, str(uuid4()), passed=index in {1, 3}, environment=environment)
+        capture(client, user, {"root": root, "version": version})
+
+    def compare(before, after):
+        response = client.get(
+            root + "/evolution/validation-summary",
+            params={"baseline": versions[before], "candidate": versions[after]},
+            headers=auth(user.id),
+        )
+        assert response.status_code == 200, response.text
+        return response.json()
+
+    assert compare(0, 1)["findings"][0]["state"] == "verified resolved"
+    assert compare(1, 2)["findings"][0]["state"] == "reintroduced"
+    assert compare(2, 3)["findings"][0]["state"] == "potentially resolved"
+    finding_id = compare(0, 1)["findings"][0]["id"]
+    limitation = root + f"/evolution/versions/{versions[3]}/findings/{finding_id}/limitation"
+    denied = client.put(limitation, headers=auth(other_user.id), json={"reason": "Known verification limitation"})
+    assert denied.status_code in {403, 404}
+    accepted = client.put(limitation, headers=auth(user.id), json={"reason": "Known verification limitation"})
+    assert accepted.status_code == 200, accepted.text
+    exported = compare(2, 3)
+    assert exported["certification"] is False
+    assert exported["findings"][0]["state"] == "accepted limitation"
+    assert "comparison_environment" not in json.dumps(exported)
 
 
 def test_correlates_real_source_and_retained_test_contracts_without_promoting_causes(

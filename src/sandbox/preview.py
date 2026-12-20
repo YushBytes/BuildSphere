@@ -92,6 +92,26 @@ print(json.dumps([r.status, (r.getheader("Content-Type") or "").split(";", 1)[0]
 
 
 class PreviewRuntime(DockerBackend):
+    def comparison_environment(self, run_id: str) -> dict | None:
+        """Read an allowlisted runtime receipt without retaining container configuration or environment values."""
+        observed = self._cli(["inspect", self.name_for(run_id)], timeout=5)
+        if observed.returncode:
+            return None
+        try:
+            item = json.loads(observed.stdout)[0]
+            host = item["HostConfig"]
+            if host["Runtime"] != "runsc" or not item["State"]["Running"] or host["NetworkMode"] != "none":
+                return None
+            return {
+                "image": item["Image"],
+                **{
+                    key: host[key]
+                    for key in ("Runtime", "NetworkMode", "Memory", "NanoCpus", "PidsLimit", "ReadonlyRootfs")
+                },
+            }
+        except (KeyError, TypeError, ValueError, IndexError):
+            return None
+
     def image_for(self, stack: str) -> str:
         key = "preview-modern" if stack in {"vite", "express", "flask", "lab"} else "python-3.12"
         image = get_settings().sandbox_images.get(key)

@@ -1,3 +1,5 @@
+> Phase 14 Project Evolution and Revalidation is in verification. See the [Phase 14 engineering report](phases/phase-14/DELIVERY.md). Phase 13 is eligible for conditional development acceptance. All inherited release gates remain open.
+
 > Phase 13 AI Project Insights is in implementation from `baa6532ee9fb48787bbd1e491d36581cd9f63d13`. See the [consolidated Phase 13 report](phases/phase-13/DELIVERY.md) for current verification, limitations and acceptance. Phase 12 is eligible for conditional development acceptance; external verification, intermittent PID-exhaustion recovery and all inherited release gates remain open. Phase 14 is not started. Earlier notices below are historical.
 
 > Phase 12 Backend Testing Lab is an engineering candidate for owner review from baseline `8c461fdcc8d71cb288667589da95feeb319e4f6b`. Actual isolated Flask/SQLite workflows, local AI, desktop/tablet/mobile browser acceptance and measured evidence are recorded in the [consolidated Phase 12 report](phases/phase-12/DELIVERY.md). Exact final publication is resolved by its independent SHA/seven-job receipt. Phase 11 remains eligible for conditional development acceptance. No external API is authorized; external verification, inherited production gates, the intermittent PID-exhaustion collection release gate and owner approval remain open. Phase 13 is not started and requires a separate prompt. Earlier notices below are historical.
@@ -101,7 +103,7 @@ Phase 13: AI Project Insights and Cross-Feature Inference. Authorized; implement
 
 ## Milestone 5 — Evolution and Completion
 
-Phase 14: Project Evolution and Revalidation. Preserve per-file/cross-version incremental analysis and invalidation requirements; Phase 5's compatible same-snapshot step caching does not complete them.
+Phase 14: Project Evolution and Revalidation. See the [consolidated engineering report](phases/phase-14/DELIVERY.md) for per-file analysis reuse, version comparison, validation evidence and open acceptance checks.
 
 Phase 15: Release Readiness and Improvement Lifecycle. Close mandatory [release gates](PRE_PRODUCTION_RELEASE_CHECKLIST.md), including external account authentication, real private-repository/managed-store verification and complete authorized project-data erasure, before deployment.
 

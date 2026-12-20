@@ -437,6 +437,9 @@ def test_relationship_evolution_is_paged_authorized_and_version_aware(client, an
     assert reverse["counts"] == {"removed": result["counts"]["added"]}
     assert all(row["analysis_id"] == newer["analysis_id"] for row in reverse["items"])
     comparison = client.get(f"{_base(project)}/comparison", params=params, headers=auth(user.id)).json()
+    history = client.get(f"{_base(project)}/version-history", headers=auth(user.id)).json()
+    assert [item["version_id"] for item in history["items"][:2]] == [params["candidate"], params["baseline"]]
+    assert all(item["new_content"] for item in history["items"])
     assert comparison["counts"] == {"added": 1, "modified": 1}
     assert any(
         item["importer"] == "app/new.py" and item["dependency"] == "app/main.py"

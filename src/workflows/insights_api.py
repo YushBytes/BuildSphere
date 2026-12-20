@@ -8,6 +8,7 @@ from uuid import UUID, uuid4
 
 from fastapi import APIRouter, Depends, HTTPException, Response
 from jsonschema import Draft202012Validator
+from pydantic import BaseModel, ConfigDict, Field
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
@@ -18,14 +19,14 @@ from src.llm.ollama_provider import OllamaClient
 from src.platform.api.deps import get_authorized_project, get_current_user, get_db
 from src.platform.database import get_session_factory
 from src.platform.models import Project, User, UserStatus
-from src.platform.services.authorization import require_project_access
+from src.platform.services.authorization import require_project_access, require_project_admin
 from src.platform.services.errors import NotFoundError
 from src.project_intel.backend_testing_models import BackendTestingRun
-from src.project_intel.insights_models import InsightFinding, InsightOccurrence, InsightReview
+from src.project_intel.insights_models import InsightFinding, InsightLimitation, InsightOccurrence, InsightReview
 from src.project_intel.preview import scoped_snapshot
 from src.project_intel.testing_models import UserTestingSession
 from src.quality.secrets import redact
-from src.sandbox.insights_contracts import Capture, Inference, Story, digest, objective_match, readiness
+from src.sandbox.insights_contracts import GATES, Capture, Inference, Story, digest, objective_match, readiness
 from src.sandbox.insights_evidence import collect, safe, verify_entry
 
 
@@ -296,6 +297,185 @@ def detail(
 ):
     response.headers["Cache-Control"] = "private, no-store"
     return view(db, owned(db, project, user, review_id))
+
+
+@router.get("/evolution/validation-summary")
+def evolution_summary(
+    baseline: UUID,
+    candidate: UUID,
+    project: Project = Depends(get_authorized_project),
+    user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    """Export a restricted projection of stored evidence and findings, excluding raw observations."""
+    versions = [scoped_snapshot(db, project, str(value)) for value in (baseline, candidate)]
+    reports = []
+    findings = []
+    observations = []
+    for version in versions:
+        row = db.scalar(
+            select(InsightReview)
+            .where(
+                InsightReview.project_id == project.id,
+                InsightReview.owner_id == user.id,
+                InsightReview.version_id == version.id,
+            )
+            .order_by(InsightReview.created_at.desc(), InsightReview.id.desc())
+            .limit(1)
+        )
+        captured = view(db, row) if row else None
+        items = captured["findings"] if captured else []
+        findings.append({item["id"]: item for item in items})
+        indexed: dict[str, list[dict]] = {}
+        for evidence in row.evidence if row else []:
+            data = evidence["data"]
+            fingerprint = data.get("finding_fingerprint")
+            if fingerprint and evidence.get("proof") and isinstance(evidence.get("outcome"), bool):
+                try:
+                    verify_entry(db, project, version.id, evidence)
+                except Exception:
+                    continue
+                indexed.setdefault(fingerprint, []).append(evidence)
+        observations.append(indexed)
+        reports.append(
+            {
+                "version_id": version.id,
+                "commit_sha": version.commit_sha,
+                "manifest_sha256": version.manifest_sha256,
+                "review_id": row.id if row else None,
+                "captured_at": row.created_at if row else None,
+                "coverage": {key: value["status"] for key, value in row.coverage.items()} if row else {},
+                "readiness": captured["readiness"] if captured else None,
+            }
+        )
+    before, after = findings
+    baseline_checks, candidate_checks = observations
+    limitation_ids = set(
+        db.scalars(
+            select(InsightLimitation.finding_id).where(
+                InsightLimitation.version_id == versions[1].id,
+                InsightLimitation.finding_id.in_(before.keys() | after.keys()),
+            )
+        )
+    )
+    result = []
+    for finding_id in sorted(before.keys() | after.keys()):
+        finding = after.get(finding_id) or before[finding_id]
+        fingerprint = finding["fingerprint"]
+        earlier = baseline_checks.get(fingerprint, [])
+        later = candidate_checks.get(fingerprint, [])
+        old_keys = {e["data"].get("cross_version_conditions") for e in earlier}
+        new_keys = {e["data"].get("cross_version_conditions") for e in later}
+        keys = (old_keys & new_keys) - {None}
+        matches = [e for e in later if e["data"].get("cross_version_conditions") in keys]
+        state = "unverified"
+        if finding_id in after and after[finding_id]["state"] != "unverified":
+            state = "existing" if finding_id in before else "newly detected"
+        if finding_id in before and finding_id not in after and any(e["outcome"] for e in later):
+            state = "potentially resolved"
+        if versions[0].created_at < versions[1].created_at and len(keys) == 1 and old_keys == new_keys:
+            if earlier and matches and all(not e["outcome"] for e in earlier) and all(e["outcome"] for e in matches):
+                state = "verified resolved"
+            if earlier and matches and all(e["outcome"] for e in earlier) and all(not e["outcome"] for e in matches):
+                previous = db.scalars(
+                    select(InsightReview)
+                    .select_from(InsightOccurrence)
+                    .join(InsightReview, InsightReview.id == InsightOccurrence.review_id)
+                    .where(
+                        InsightOccurrence.finding_id == finding_id,
+                        InsightOccurrence.document["state"].as_string().in_(["observed", "contradictory"]),
+                        InsightReview.project_id == project.id,
+                        InsightReview.owner_id == user.id,
+                        InsightReview.created_at < reports[0]["captured_at"],
+                    )
+                    .order_by(InsightReview.created_at.desc())
+                    .limit(10)
+                )
+                for historical in previous:
+                    for evidence in historical.evidence:
+                        data = evidence["data"]
+                        if (
+                            evidence.get("proof")
+                            and evidence.get("outcome") is False
+                            and data.get("finding_fingerprint") == fingerprint
+                            and data.get("cross_version_conditions") in keys
+                        ):
+                            try:
+                                verify_entry(db, project, historical.version_id, evidence)
+                            except Exception:
+                                continue
+                            state = "reintroduced"
+                            break
+                    if state == "reintroduced":
+                        break
+        evidence_state = state
+        if finding_id in limitation_ids and state != "verified resolved":
+            state = "accepted limitation"
+        result.append(
+            {
+                "id": finding_id,
+                "title": redact(finding["title"]),
+                "state": state,
+                "evidence_state": evidence_state,
+                "baseline_evidence_ids": list(
+                    dict.fromkeys([*before.get(finding_id, {}).get("evidence_ids", []), *(e["id"] for e in earlier)])
+                ),
+                "candidate_evidence_ids": list(
+                    dict.fromkeys([*after.get(finding_id, {}).get("evidence_ids", []), *(e["id"] for e in later)])
+                ),
+                "native_tool": ((before.get(finding_id) or finding).get("handoff") or {}).get("tool"),
+                "comparable": bool(keys),
+                "comparison_note": "Matching runtime and reviewed test conditions"
+                if keys
+                else "Missing or differing runtime and reviewed test conditions",
+            }
+        )
+    return {
+        "versions": reports,
+        "findings": result,
+        "mandatory_release_gates": GATES,
+        "certification": False,
+        "qualification": (
+            "Resolution applies to the tested behavior. Matching runtime and plans do not prove identical application "
+            "state or full coverage. Missing findings cannot establish resolution."
+        ),
+    }
+
+
+class LimitationDecision(BaseModel):
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+    reason: str | None = Field(min_length=12, max_length=400)
+
+
+@router.put("/evolution/versions/{version_id}/findings/{finding_id}/limitation")
+def accept_limitation(
+    version_id: UUID,
+    finding_id: UUID,
+    decision: LimitationDecision,
+    project: Project = Depends(get_authorized_project),
+    user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    require_project_admin(db, project_id=project.id, user=user)
+    version = scoped_snapshot(db, project, str(version_id))
+    finding = db.get(InsightFinding, str(finding_id))
+    if not finding or finding.project_id != project.id or finding.owner_id != user.id:
+        raise NotFoundError("Finding is unavailable in this project.")
+    entry = db.get(InsightLimitation, (finding.id, version.id))
+    if decision.reason is None:
+        if entry:
+            db.delete(entry)
+    else:
+        db.merge(
+            InsightLimitation(
+                finding_id=finding.id,
+                version_id=version.id,
+                reason=redact(decision.reason),
+                created_at=datetime.now(UTC),
+            )
+        )
+    db.commit()
+    return {"finding_id": finding.id, "version_id": version.id, "accepted": decision.reason is not None}
 
 
 def occurrence(db, row, finding_id):
@@ -575,11 +755,13 @@ def improvement(
 def native_context(
     review_id: UUID,
     finding_id: UUID,
+    version: UUID | None = None,
     project: Project = Depends(get_authorized_project),
     user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ):
     row = owned(db, project, user, review_id)
+    candidate = scoped_snapshot(db, project, str(version)).id if version else row.version_id
     item = occurrence(db, row, finding_id)
     handoff = item.document["handoff"]
     if not handoff:
@@ -587,10 +769,10 @@ def native_context(
         return {
             "finding_id": item.finding_id,
             "review_id": row.id,
-            "version_id": row.version_id,
+            "version_id": candidate,
             "tool": "choose",
             "goal": generated.get("revalidation_goal", f"Review {item.document['title']}")[:400],
-            "target": {"kind": "preview", "version_id": row.version_id},
+            "target": {"kind": "preview", "version_id": candidate},
             "authorization_required": True,
             "qualification": "Choose and review target scope. Static concerns may need Quality checks.",
         }
@@ -611,10 +793,17 @@ def native_context(
     return {
         "finding_id": item.finding_id,
         "review_id": row.id,
-        "version_id": row.version_id,
+        "version_id": candidate,
         "tool": handoff["tool"],
         "goal": redact(goal)[:400],
-        "target": original.target,
+        "target": original.target
+        if candidate == row.version_id
+        else {
+            key: value
+            for key, value in original.target.items()
+            if key not in {"version_id", "preview_run_id", "authorized"}
+        }
+        | {"version_id": candidate},
         "authorization_required": True,
         "qualification": "Fresh scope approval and native plan review are required. No requests were sent.",
     }
