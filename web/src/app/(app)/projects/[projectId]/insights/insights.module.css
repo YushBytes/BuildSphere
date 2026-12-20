@@ -35,7 +35,7 @@
   gap: 8px;
   min-height: 44px;
 }
-.workspace :is(button, select, textarea, input, a, summary):focus-visible {
+.workspace :is(button, select, textarea, input, a, summary, pre):focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
 }

@@ -803,7 +803,7 @@ export default function ProjectInsights() {
                             {evidence.category} · version{" "}
                             {evidence.version_id.slice(0, 8)}
                           </p>
-                          <pre>
+                          <pre tabIndex={0} aria-label="Recorded evidence details">
                             {JSON.stringify(
                               selectedEvidence.data?.data || evidence.data,
                               null,
