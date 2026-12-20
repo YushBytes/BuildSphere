@@ -25,18 +25,26 @@ BOOTSTRAP = r"""
 set -u
 mkdir -p /workspace/out /tmp/.bs
 cp -R /workspace/src/. /workspace/work/ 2>/tmp/.bs/copy_err || { echo "workspace copy failed" >&2; exit 97; }
-cd "/workspace/work/$BS_WORKDIR" || exit 98
-"$@" >/tmp/.bs/stdout.full 2>/tmp/.bs/stderr.full </dev/null
-echo $? >/tmp/.bs/exit
-kill -KILL -1 2>/dev/null
-# Killed children can still occupy cgroup PID slots while init reaps them.
-# Replace the shell, then replace the collector with tar. Neither step forks.
+# Start the supervisor before the workload. Collection must neither fork nor exec
+# once the workload has used the last cgroup PID slot.
 exec python3 -I -S -c '
 import os
+import signal
+import subprocess
 import sys
+import tarfile
 
+os.chdir("/workspace/work/" + os.environ["BS_WORKDIR"])
+with open("/tmp/.bs/stdout.full", "wb") as stdout, open("/tmp/.bs/stderr.full", "wb") as stderr:
+    result = subprocess.run(sys.argv[1:], stdin=subprocess.DEVNULL, stdout=stdout, stderr=stderr)
+try:
+    os.kill(-1, signal.SIGKILL)
+except ProcessLookupError:
+    pass
 os.chdir("/tmp/.bs")
-limit = int(sys.argv[1])
+with open("exit", "w", encoding="ascii") as status:
+    status.write(str(result.returncode if result.returncode >= 0 else 128 - result.returncode) + "\n")
+limit = int(os.environ["BS_LOG_BYTES"])
 for stream in ("stdout", "stderr"):
     full = stream + ".full"
     with open(full, "rb") as source, open(stream, "wb") as target:
@@ -52,8 +60,10 @@ for stream in ("stdout", "stderr"):
         count.write(str(size) + "\n")
     os.unlink(full)
 os.unlink("copy_err")
-os.execv("/usr/bin/tar", ["tar", "-cf", "-", "-C", "/tmp", ".bs", "-C", "/workspace", "out"])
-' "$BS_LOG_BYTES"
+with tarfile.open(fileobj=sys.stdout.buffer, mode="w|") as archive:
+    archive.add("/tmp/.bs", arcname=".bs")
+    archive.add("/workspace/out", arcname="out")
+' "$@"
 """.strip()
 
 
