@@ -6,6 +6,7 @@ test("compares real immutable versions and detects a reintroduced health failure
   page,
 }) => {
   test.setTimeout(420_000);
+  page.setDefaultTimeout(15_000);
   const fixture = JSON.parse(
     await readFile("test-results-preview/evolution-fixture.json", "utf8"),
   );
@@ -221,6 +222,10 @@ test("compares real immutable versions and detects a reintroduced health failure
   );
   expect(exported.certification).toBe(false);
   expect(JSON.stringify(exported)).not.toContain("comparison_environment");
+  await page.setViewportSize({ width: 820, height: 1050 });
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth),
+  ).toBeLessThanOrEqual(820);
   await page.setViewportSize({ width: 390, height: 844 });
   await page.emulateMedia({ reducedMotion: "reduce" });
   expect(
@@ -228,6 +233,20 @@ test("compares real immutable versions and detects a reintroduced health failure
   ).toBeLessThanOrEqual(390);
   const axe = await new AxeBuilder({ page }).include("main").analyze();
   expect(axe.violations).toEqual([]);
+  const frames = await page.evaluate(
+    () =>
+      new Promise<number[]>((resolve) => {
+        const intervals: number[] = [];
+        let last = 0;
+        function sample(now: number) {
+          if (last) intervals.push(now - last);
+          last = now;
+          if (intervals.length === 60) resolve(intervals);
+          else requestAnimationFrame(sample);
+        }
+        requestAnimationFrame(sample);
+      }),
+  );
   await page.screenshot({
     path: "test-results-preview/running-evolution-mobile.png",
     fullPage: true,
@@ -239,6 +258,7 @@ test("compares real immutable versions and detects a reintroduced health failure
         versions: fixture.versions,
         review_ids: reviews.map((row) => row.id),
         axe: axe.violations,
+        idle_frame_intervals_ms: frames,
         exported,
       },
       null,

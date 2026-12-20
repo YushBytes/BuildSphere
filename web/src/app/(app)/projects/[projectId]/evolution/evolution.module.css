@@ -41,6 +41,13 @@
   outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
+.identity {
+  margin: 0 0 1rem;
+}
+.identity summary {
+  cursor: pointer;
+  min-height: 44px;
+}
 .workspace button[aria-pressed="true"] {
   border-color: var(--accent);
 }

@@ -207,6 +207,7 @@ export default function EvolutionPage() {
           <label key={side}>
             {side === "before" ? "Baseline" : "Candidate"}
             <select
+              aria-label={side === "before" ? "Baseline" : "Candidate"}
               value={side === "before" ? before : after}
               onChange={(event) => compare(side, event.target.value)}
             >
@@ -220,6 +221,23 @@ export default function EvolutionPage() {
           </label>
         ))}
       </div>
+      {ready && (
+        <details className={styles.identity}>
+          <summary>Exact revision identities</summary>
+          {([before, after] as const).map((id, index) => {
+            const revision = revisions.find((row) => row.version_id === id);
+            return (
+              revision && (
+                <p key={id}>
+                  {index === 0 ? "Baseline" : "Candidate"}{" "}
+                  <code>{revision.commit_sha || revision.manifest_sha256}</code>{" "}
+                  {revision.ref && `· ${revision.ref}`}
+                </p>
+              )
+            );
+          })}
+        </details>
+      )}
       {!ready && <p>Select two different immutable versions to compare.</p>}
       {ready && (
         <>
