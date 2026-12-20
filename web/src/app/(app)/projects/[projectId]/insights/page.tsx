@@ -207,9 +207,8 @@ function EvidenceMap({
               data-category={item.category}
               aria-pressed={selected === item.id}
               onClick={() => onSelect(item.id)}
-              aria-label={`Inspect ${item.feature}: ${classification} ${label}`}
             >
-              <small>{classification}</small>
+              <small>{classification}</small>{" "}
               <strong>{label}</strong>
             </button>
           );

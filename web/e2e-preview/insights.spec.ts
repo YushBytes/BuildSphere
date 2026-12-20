@@ -305,7 +305,8 @@ test("correlates actual source, browser, HTTP and runtime evidence without promo
     );
     expect(inspected.proof.sha256).toBe(evidence.proof.sha256);
     await page
-      .getByRole("button", { name: /^Inspect api:/ })
+      .getByRole("region", { name: "Interactive evidence map" })
+      .getByRole("button", { name: /^api\s/ })
       .first()
       .focus();
     await page.keyboard.press("Enter");
