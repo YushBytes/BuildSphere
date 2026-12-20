@@ -45,6 +45,9 @@ test("correlates actual source, browser, HTTP and runtime evidence without promo
       .poll(
         async () => {
           row = await invoke("get", path);
+          if (row.status === "failed" && !statuses.includes("failed")) {
+            throw new Error(`${path} failed: ${row.reason || "no reason returned"}`);
+          }
           return statuses.includes(row.status);
         },
         {

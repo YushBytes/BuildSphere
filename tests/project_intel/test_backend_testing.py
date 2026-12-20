@@ -173,6 +173,46 @@ def test_backend_api_owner_hash_scope_and_cancellation(client, db, project, user
     assert client.get(f"{root}/runs/{row['id']}/evidence/H1", headers=auth(user.id)).status_code == 200
 
 
+def test_ai_review_only_offers_operations_with_effective_authorization(client, project, user, monkeypatch):
+    from src.llm.base import LLMResponse
+
+    def complete(self, request):
+        context = json.loads(request.prompt)
+        assert context["approved_methods"] == ["GET"]
+        assert [(e["method"], e["path"]) for e in context["observed_source_or_declared_operations"]] == [
+            ("GET", "/health")
+        ]
+        assert request.json_schema["$defs"]["Step"]["properties"]["method"]["enum"] == ["GET"]
+        return LLMResponse(
+            text=json.dumps({"title": "Verify health contract", "steps": [step()]}),
+            provider="unit-double",
+            model="unit-double",
+        )
+
+    monkeypatch.setattr("src.workflows.backend_testing_api.OllamaClient.complete", complete)
+    root = f"/v1/projects/{project.id}/backend-testing"
+    response = client.post(
+        root + "/runs",
+        headers=auth(user.id),
+        json={
+            "goal": "Verify the approved read-only health contract",
+            "target": {
+                "kind": "external",
+                "url": "https://owned.example",
+                "authorized": True,
+                "allowed_paths": ["/health", "/items"],
+                "allowed_methods": ["GET", "POST"],
+            },
+            "specification": json.dumps(SPEC),
+            "specification_authorized": True,
+        },
+    )
+    assert response.status_code == 202, response.text
+    run = client.get(root + f"/runs/{response.json()['id']}", headers=auth(user.id)).json()
+    assert run["status"] == "review", run
+    assert run["evidence"] == []
+
+
 def test_cancellation_committed_during_request_survives_worker_finalization(client, project, user, monkeypatch):
     root = f"/v1/projects/{project.id}/backend-testing"
     row = client.post(

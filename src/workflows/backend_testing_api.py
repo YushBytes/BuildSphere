@@ -319,12 +319,20 @@ def _generate(run_id):
             return
         try:
             _alive(run_id)
-            endpoints = [
-                {key: e[key] for key in ["method", "path", "summary"]} for e in row.discovery["endpoints"][:10]
-            ]
             target = Target.model_validate(row.target)
+            permits_writes = target.disposable_mutations if target.kind == "preview" else target.external_side_effects
+            methods = [m for m in target.allowed_methods if permits_writes or m in {"GET", "HEAD", "OPTIONS"}]
+            endpoints = [
+                {key: e[key] for key in ["method", "path", "summary"]}
+                for e in row.discovery["endpoints"]
+                if e["method"] in methods
+                and (e["path"] in target.allowed_paths or resource_allowed(e["path"], target.allowed_paths))
+            ][:10]
+            if not endpoints:
+                raise ValueError("No discovered operation matches the approved methods, paths and write permissions")
             schema = Plan.model_json_schema()
             schema["properties"]["steps"]["maxItems"] = 2
+            schema["$defs"]["Step"]["properties"]["method"]["enum"] = sorted({e["method"] for e in endpoints})
             schema["$defs"]["Assertion"]["properties"]["kind"]["enum"] = [
                 "json_equals",
                 "json_present",
@@ -335,7 +343,7 @@ def _generate(run_id):
                 "owner_goal": row.goal,
                 "observed_source_or_declared_operations": endpoints,
                 "approved_paths": target.allowed_paths,
-                "approved_methods": target.allowed_methods,
+                "approved_methods": methods,
                 "available_identities": ["none", "invalid", *target.credentials],
             }
             while len(json.dumps(context, ensure_ascii=True).encode()) > 4400 and endpoints:
