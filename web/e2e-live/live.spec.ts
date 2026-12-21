@@ -159,5 +159,10 @@ test("an owner runs BuildSphere Bench end to end and sees honest readiness", asy
   expect(doc.summary.tasks_selected).toBe(31);
   await page.goto("/readiness");
   await expect(page.getByText(/Not production ready|No critical blockers/)).toBeVisible();
-  await expect(page.getByText("Production authentication (OIDC)")).toBeVisible();
+  const authGate = page.getByRole("link", { name: "Production authentication (OIDC)", exact: true });
+  await authGate.click();
+  await expect(page).toHaveURL(/#release-check-auth\.production$/);
+  const authEvidence = page.locator('[id="release-check-auth.production"]');
+  await expect(authEvidence.getByText("Production authentication (OIDC)", { exact: true })).toBeVisible();
+  await expect(authEvidence.getByText(/^Evidence:/)).toBeVisible();
 });
