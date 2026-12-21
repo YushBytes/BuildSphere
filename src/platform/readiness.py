@@ -106,18 +106,19 @@ def evaluate(db: Session) -> dict[str, Any]:
             "auth.production",
             "Production authentication (OIDC)",
             "identity",
-            "PASS",
+            "BLOCKED",
             "critical",
             "operationally_tested",
             f"auth_mode=oidc; issuer configured; {oidc_logins} verified OIDC login(s) recorded.",
-            "ID tokens are verified (signature, issuer, audience, expiry, nonce) and sessions are server-side.",
+            "A login record is operational evidence. Provider, recovery, abuse protection and session lifecycle "
+            "still require release-environment verification.",
         )
     elif s.auth_mode == "oidc" and configured:
         add(
             "auth.production",
             "Production authentication (OIDC)",
             "identity",
-            "PASS",
+            "BLOCKED",
             "critical",
             "externally_configured",
             "auth_mode=oidc and an issuer is configured, but no successful login has been recorded yet.",
@@ -176,7 +177,7 @@ def evaluate(db: Session) -> dict[str, Any]:
             "secrets.provider",
             "Secret provider",
             "secrets",
-            "PASS",
+            "PASS" if vault_used else "BLOCKED",
             "critical",
             "operationally_tested" if vault_used else "externally_configured",
             f"provider=vault; {vault_used} secret(s) resolved through it.",
@@ -212,7 +213,7 @@ def evaluate(db: Session) -> dict[str, Any]:
             "providers.repository",
             "Live repository provider (GitHub App)",
             "providers",
-            "PASS",
+            "BLOCKED",
             "high",
             "externally_configured",
             "GITHUB_APP_ID and a private-key reference are configured.",
@@ -248,7 +249,7 @@ def evaluate(db: Session) -> dict[str, Any]:
         "providers.llm",
         "LLM provider",
         "providers",
-        "PASS" if llm_live else ("FAIL" if s.llm_provider == "fake" else "NOT_CONFIGURED"),
+        "BLOCKED" if llm_live else ("FAIL" if s.llm_provider == "fake" else "NOT_CONFIGURED"),
         "high",
         "externally_configured" if llm_live else "locally_verified",
         f"provider={s.llm_provider}; key {'set' if s.gemini_api_key else 'not set'}.",
@@ -491,6 +492,96 @@ def evaluate(db: Session) -> dict[str, Any]:
         "Production mode enables every startup refusal (insecure settings prevent startup).",
     )
 
+    release_gates = (
+        (
+            "release.auth0",
+            "Auth0 tenant and account session lifecycle",
+            "identity",
+            "Verify exact HTTPS callbacks, enrollment, revocation and logout on the intended deployment.",
+        ),
+        ("release.github_login", "GitHub sign-in", "identity", "Verify actual new and returning account sign-in."),
+        ("release.google_login", "Google sign-in", "identity", "Verify consent, denial and returning account sign-in."),
+        ("release.passwordless", "Passwordless email", "identity", "Verify delivery, expiry and replay rejection."),
+        ("release.recovery", "Account recovery", "identity", "Verify lost-access recovery with the configured issuer."),
+        (
+            "release.abuse",
+            "External authentication abuse protection",
+            "identity",
+            "Verify rate limits and abuse protection with the actual provider and delivery configuration.",
+        ),
+        (
+            "release.private_source",
+            "Authorized private repository and managed secrets",
+            "secrets",
+            "Verify a narrowly scoped authorized import, credential rotation and revocation against real providers.",
+        ),
+        (
+            "release.isolation",
+            "Release-host runtime isolation and cleanup",
+            "execution",
+            "Verify hardened gVisor, isolation, budgets, cleanup and host-specific runtime capacity.",
+        ),
+        (
+            "release.pid_recovery",
+            "PID-exhaustion recovery",
+            "execution",
+            "Collect runtime diagnostics on recurrence and verify sustained recovery on the release host.",
+        ),
+        (
+            "release.capacity",
+            "Distributed capacity and cancellation",
+            "operations",
+            "Measure admission and cancellation across the intended worker and inference topology.",
+        ),
+        (
+            "release.external_targets",
+            "External website and API verification",
+            "execution",
+            "Obtain owner-authorized targets and explicit scopes before external verification.",
+        ),
+        (
+            "release.ai",
+            "AI grounding and deployment performance",
+            "operations",
+            "Verify evidence grounding and failure behavior against a representative release workload.",
+        ),
+        (
+            "release.licensing",
+            "Native and model redistribution",
+            "operations",
+            "Review the actual distribution's binaries, weights, notices and source obligations.",
+        ),
+        (
+            "release.erasure",
+            "Complete project-data erasure",
+            "data",
+            "Verify authorized active-data erasure, quiescence, interruption recovery and backup expiry.",
+        ),
+        (
+            "release.privacy",
+            "Privacy, backup and retention",
+            "data",
+            "Verify release policy, backup expiry, restoration, audit retention and operational access.",
+        ),
+        (
+            "release.human",
+            "Human verification and owner acceptance",
+            "operations",
+            "Record physical-device, accessibility, applicable voice and formal service-owner review.",
+        ),
+    )
+    for gate_id, title, category, action in release_gates:
+        add(
+            gate_id,
+            title,
+            category,
+            "BLOCKED",
+            "critical",
+            "not_verified",
+            "No release-environment acceptance evidence has been recorded for this gate.",
+            action,
+            action,
+        )
     counts = Counter(c.status for c in checks)
     blockers = [c.id for c in checks if c.severity == "critical" and c.status in ("FAIL", "BLOCKED", "NOT_CONFIGURED")]
     return {

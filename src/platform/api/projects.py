@@ -1,15 +1,32 @@
 from typing import List
 
-from fastapi import APIRouter, Depends, Query
+from fastapi import APIRouter, Depends, Query, Response
 from sqlalchemy.orm import Session
 
-from src.platform.models import Project, User
+from src.platform.erasure_inventory import inventory
+from src.platform.models import MembershipRole, Project, User
 from src.platform.schemas.project import ProjectCreate, ProjectRead, ProjectUpdate
 from src.platform.services import projects as projects_service
 from src.platform.services.auth import get_current_user
+from src.platform.services.authorization import require_membership
+from src.platform.services.errors import ForbiddenError
 from .deps import get_admin_project, get_authorized_project, get_db, get_org_membership
 
 router = APIRouter(tags=["platform-projects"])
+
+
+@router.get("/platform/projects/{project_id}/erasure-inventory")
+def get_erasure_inventory(
+    response: Response,
+    db: Session = Depends(get_db),
+    project: Project = Depends(get_authorized_project),
+    current_user: User = Depends(get_current_user),
+):
+    membership = require_membership(db, organization_id=project.organization_id, user=current_user)
+    if membership.role != MembershipRole.OWNER:
+        raise ForbiddenError("Only an organization owner can inspect the project erasure inventory.")
+    response.headers["Cache-Control"] = "private, no-store"
+    return inventory(db, project)
 
 
 @router.post("/platform/organizations/{organization_id}/projects", response_model=ProjectRead, status_code=201)

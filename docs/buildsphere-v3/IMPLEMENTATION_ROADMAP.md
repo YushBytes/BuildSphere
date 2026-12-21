@@ -105,7 +105,7 @@ Phase 13: AI Project Insights and Cross-Feature Inference. Authorized; implement
 
 Phase 14: Project Evolution and Revalidation. See the [consolidated engineering report](phases/phase-14/DELIVERY.md) for per-file analysis reuse, version comparison, validation evidence and open acceptance checks.
 
-Phase 15: Release Readiness and Improvement Lifecycle. Close mandatory [release gates](PRE_PRODUCTION_RELEASE_CHECKLIST.md), including external account authentication, real private-repository/managed-store verification and complete authorized project-data erasure, before deployment.
+Phase 15: Release Readiness and Improvement Lifecycle. Track engineering and environment-dependent evidence in the [Phase 15 report](phases/phase-15/DELIVERY.md). All applicable [release gates](PRE_PRODUCTION_RELEASE_CHECKLIST.md) require evidence before deployment, including complete authorized project-data erasure.
 
 Phase 16: Complete Product Refinement and Optimization.
 
