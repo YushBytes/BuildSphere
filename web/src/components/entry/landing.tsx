@@ -27,7 +27,7 @@ export function Landing() {
       router.push("/register");
     } catch { setError("Enter an HTTPS repository or website URL without embedded credentials."); }
   }
-  return <div className={styles.public}>
+  return <div className={`${styles.public} ${styles.landing}`}>
     <DevIdentityBanner/>
     <header className={styles.nav}>
       <Link href="/welcome" className={styles.brand}><Hexagon aria-hidden/>BuildSphere</Link>
@@ -40,9 +40,8 @@ export function Landing() {
     <main id="main">
       <section className={styles.hero}>
         <div className={styles.intro}>
-          <p className={styles.kicker}>Software intelligence, grounded in your source.</p>
-          <h1>You built it.<br/>Now truly<br/>understand it.</h1>
-          <p className={styles.lead}>For developers building with AI. Find your way through the architecture, follow its connections, and bring every explanation back to the code.</p>
+          <h1>Understand the software you ship.</h1>
+          <p className={styles.lead}>Follow a feature through its source, see it run in a private preview, and check what changed with evidence tied to the version you tested.</p>
           <form onSubmit={begin} className={styles.import}>
             <label htmlFor="entry-url">Start with a GitHub repository or website</label>
             <div><input id="entry-url" type="url" required maxLength={1000} placeholder="https://github.com/you/project" value={url} onChange={e=>setUrl(e.target.value)} aria-describedby={error?"url-error":undefined}/><button className={styles.primary}>Continue <ArrowUpRight size={17} aria-hidden/></button></div>

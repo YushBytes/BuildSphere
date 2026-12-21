@@ -21,13 +21,15 @@
 .entryResult { padding:20px;border:1px solid var(--border);margin-top:12px;border-radius:8px;line-height:1.8;font-size:14px; }
 .entryResult p { color:var(--muted);margin:7px 0; }
 .entryResult a { display:inline-flex;align-items:center;gap:8px;color:var(--accent);text-decoration:underline;min-height:44px;margin-right:22px; }
-.resume { display:grid;grid-template-columns:1fr 1.1fr;gap:24px;border:1px solid var(--border-strong);border-radius:14px;background:var(--surface);padding:clamp(22px,3vw,42px);overflow:hidden;position:relative;margin-bottom:22px; }
-.resume:before { content:"";position:absolute;top:0;left:0;width:4px;height:100%;background:var(--accent); }
+.resume { display:grid;grid-template-columns:1fr 1.1fr;gap:24px;border:1px solid var(--border-strong);border-radius:18px;background:var(--surface);padding:clamp(22px,3vw,42px);overflow:hidden;margin-bottom:22px; }
+.resume > :nth-child(2) { border-radius:12px;background:var(--bg);border:1px solid var(--border);padding:16px; }
 .resumeCopy { min-width:0;align-self:center; }
 .resumeHeader { display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap; }
 .resumeHeader .focusPicker { margin:0; }
-.resume { padding:28px; }
-.resume h2 { font-size:clamp(26px,2.7vw,36px);margin:10px 0 12px; }
+.sourceLinks { display:flex;gap:6px 18px;flex-wrap:wrap;margin-top:16px;padding-top:8px;border-top:1px solid var(--border); }
+.sourceLinks a { display:inline-flex;align-items:center;gap:7px;min-height:44px;font-size:13px;color:var(--muted); }
+.sourceLinks a:hover { color:var(--accent); }
+.sourceLinks a:focus-visible { outline:2px solid var(--focus);outline-offset:3px; }
 .resume .meta { margin:16px 0 12px; }
 .resume .actions { margin-top:18px; }
 .resume h2 { font-size:clamp(26px,2.7vw,36px);font-weight:520;letter-spacing:-.045em;line-height:1.15;margin:10px 0 12px;overflow-wrap:anywhere; }

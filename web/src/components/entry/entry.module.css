@@ -111,6 +111,32 @@
 @media(max-width:1000px) { .heroVisual { transform:none; }.heroEvidence pre { font-size:12px; } }
 @media(max-width:700px) { .heroVisual { min-height:0;transform:none;margin-top:45px; }.liveHero :global([class*="stage"]) { height:350px; } }
 
+.landing { --entry-ink:#edf1fa;--entry-muted:#b0bfd0;--entry-accent:#aee5dc;--entry-line:#314753;background:#101923; }
+.landing .nav { max-width:1600px;margin-inline:auto; }
+.landing .hero { max-width:1600px;margin-inline:auto;grid-template-columns:minmax(0,.95fr) minmax(0,1fr);gap:clamp(24px,5vw,92px);min-height:660px; }
+.landing .intro h1 { max-width:9em;font-size:clamp(42px,6.15vw,98px);text-wrap:balance;line-height:1.02; }
+.landing .heroVisual { min-height:0; }
+.landing .lead { max-width:44ch; }
+.landing .liveHero { border:1px solid #47616e;border-radius:20px;background:#172631;padding:clamp(16px,2.6vw,36px);box-shadow:0 25px 70px #060e1866; }
+.landing .demoLabel { padding:0 0 8px;color:var(--entry-accent); }
+.traceHeader { display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px; }
+.landing .traceHeader h2 { font-size:clamp(25px,3vw,40px); }
+.traceHeader button,.trace button { border:1px solid #55737c;border-radius:7px;padding:8px 12px;min-height:44px; }
+.traceHeader button[aria-pressed=true],.trace button:hover { background:#273e47;color:var(--entry-accent); }
+.trace { margin:20px 0;padding:14px 0;border-block:1px solid var(--entry-line);display:grid;gap:10px;font:13px/1.5 var(--font-mono),monospace; }
+.trace > span { color:var(--entry-accent); }
+.trace p,.trace li > span { color:var(--entry-muted); }
+.trace ul { display:grid;gap:8px;margin-left:12px;padding-left:12px;border-left:1px solid #55737c; }
+.trace li { display:flex;align-items:center;gap:10px;flex-wrap:wrap; }
+.landing .heroEvidence { border:0;padding:0; }
+.landing .heroEvidence pre { color:#d6e5f4; }
+.landing .demoStart,.landing .final { background:#172631; }
+@media(max-width:800px) {
+ .landing .hero { grid-template-columns:1fr;min-height:0;padding-block:48px; }
+ .landing .heroVisual { margin-top:0; }
+}
+@media(max-width:700px) { .landing .heroVisual { margin-top:32px; } }
+
 .demo :global(.entry-demo-source) { margin-top:18px;padding:20px;border:1px solid #4b6a58;border-radius:6px;background:#14231a; }
 .demo :global(.entry-demo-source) p { color:#d9e4d6;font-size:14px; }
 .demo :global(.entry-demo-source) span { color:#b2c7b8;font-size:12px;display:block;margin-top:5px; }

@@ -23,3 +23,9 @@ The shared graphite and teal tokens remain in use. The project grouping draws on
 - Measure bundle, navigation, actual GPU behavior and AI response/cancellation under comparable conditions. Browser test wall time does not establish a performance improvement.
 - Complete the product-wide visual and accessibility audit and obtain owner approval.
 - Verify hosted CI for the exact remote candidate. Keep Phase 17 and all production gates separate from this checkpoint.
+
+## Continued product refinement
+
+The landing page uses a public source trace as its primary interaction. The trace resolves stored call edges and shows their public source excerpt. Its 3D view loads on demand. The responsive ink-and-teal layout is scoped to the landing page. The project entry panel links into Understanding, X-Ray and Code Explorer with the recorded analysis identity. Readiness surfaces critical check titles and links to their evidence and the privacy workflow. X-Ray memoizes spatial layout and indexes impact findings by path without counting duplicate evidence locations within a finding.
+
+Desktop and mobile Chromium exercised the public sample call trace and accessibility, home/project creation, the tablet workspace layout, and X-Ray modes and cold loading. This is browser evidence with captured API responses. A full integrated single-session walkthrough, individual surfaces beyond this refinement, comparable browser/GPU timings and owner acceptance remain open.

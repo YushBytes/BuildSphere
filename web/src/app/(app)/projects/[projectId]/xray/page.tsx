@@ -123,18 +123,33 @@ function Xray({ project, version, analysis, versions }: {
     const topicData = story.data?.topics.find(t => t.id === topic);
     const findings=useQuery({queryKey:["xray-findings",project,version,analysis],queryFn:({signal})=>repository.findings(project,analysis,signal),enabled:lens==="impact"});
     const nodes = useMemo(() => {
-        const n = (data?.nodes ?? []).map(node=>({...node,attrs:{...node.attrs,findings_count:lens==="impact"?(findings.data?.items??[]).filter(f=>f.evidence.some(proof=>proof.path===node.path)).length:0}}));
+        const counts = new Map<string, number>();
+        if (lens === "impact") {
+            for (const finding of findings.data?.items ?? []) {
+                const paths = new Set(finding.evidence.map(proof => proof.path));
+                for (const path of paths) {
+                    if (typeof path === "string" && path) counts.set(path, (counts.get(path) ?? 0) + 1);
+                }
+            }
+        }
+        const n = (data?.nodes ?? []).map(node => ({
+            ...node,
+            attrs: { ...node.attrs, findings_count: counts.get(node.path ?? "") ?? 0 },
+        }));
         if (mode !== "Product" || !topicData)
             return n;
         const ids = new Set(topicData.evidence.map(e => e.symbol_id));
         return n.filter(e => ids.has(e.id) || e.id === selected);
     }, [data, mode, topicData, selected, lens, findings.data]);
     const boundaryOverview = mode === "Architecture" && lens === "structure" && !origin && !query && !inspectEntities && !entityKind;
-    const layout = boundaryOverview && hierarchy.data
+    const journeyFound = mode === "Journey" && path.data?.status === "found";
+    const layout = useMemo(() => boundaryOverview && hierarchy.data
         ? layoutBoundaries(hierarchy.data.groups, hierarchy.data.relationships, quality)
-        : layoutXray(nodes, (data?.edges ?? []).filter(e => { const method = (e.evidence as {
-            method?: string;
-        }).method; return confidence === "all" || (confidence === "heuristic" ? method?.includes("heuristic") : confidence === "derived" ? method === "derived" : !!method && method !== "derived" && !method.includes("heuristic")); }), mode, quality, selected, mode === "Journey" && path.data?.status === "found");
+        : layoutXray(nodes, (data?.edges ?? []).filter(edge => {
+            const method = (edge.evidence as { method?: string }).method;
+            return confidence === "all" || (confidence === "heuristic" ? method?.includes("heuristic") : confidence === "derived" ? method === "derived" : !!method && method !== "derived" && !method.includes("heuristic"));
+        }), mode, quality, selected, journeyFound),
+    [boundaryOverview, hierarchy.data, nodes, data?.edges, confidence, mode, quality, selected, journeyFound]);
     const current = detail.data?.node;
     const selectedFindings = lens === "impact" && current?.path ? (findings.data?.items ?? []).filter(f => f.evidence.some(proof => proof.path === current.path)) : [];
     const pending = entities.isFetching || explore.isFetching || path.isFetching || hierarchy.isFetching;

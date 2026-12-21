@@ -61,15 +61,29 @@ export default function PublicDemo() {
 
 export function HeroScene() {
   const [selected,setSelected]=useState("checkout");
+  const [spatial,setSpatial]=useState(false);
   const [failed,setFailed]=useState(false);
-  const layout=useMemo(()=>layoutScene(scene,selected,"overview","balanced"),[selected]);
+  const layout=useMemo(()=>spatial && !failed ? layoutScene(scene,selected,"overview","balanced") : null,[failed,selected,spatial]);
   const node=scene.nodes.find(n=>n.id===selected)!;
+  const calls=scene.edges.filter(edge=>edge.kind==="CALLS" && edge.from===selected);
   return <div className={styles.liveHero}>
     <p className={styles.demoLabel}>Public Relay source map</p>
-    {!failed?<Canvas layout={layout} selected={selected} quality="balanced" overviewOnResize pick={setSelected}
-      hover={()=>{}} fault={()=>setFailed(true)} measure={()=>{}}/>:<p className={styles.heroFallback}>Explore the public functions below. Their source remains available without 3D.</p>}
+    <div className={styles.traceHeader}>
+      <h2>Trace a function</h2>
+      {!failed && <button type="button" aria-pressed={spatial} onClick={()=>setSpatial(value=>!value)}>3D view</button>}
+    </div>
+    {layout && <Canvas layout={layout} selected={selected} quality="balanced" overviewOnResize pick={setSelected}
+      hover={()=>{}} fault={()=>setFailed(true)} measure={()=>{}}/>}
+    {failed && <p className={styles.heroFallback} role="status">3D is unavailable. The call trace and source are available below.</p>}
     <div className={styles.heroSelection} role="group" aria-label="Demonstration entities">
       {scene.nodes.filter(n=>n.kind==="function").map(n=><button key={n.id} type="button" aria-pressed={selected===n.id} onClick={()=>setSelected(n.id)}>{n.label}</button>)}
+    </div>
+    <div className={styles.trace} aria-live="polite">
+      <span>{node.label}</span>
+      {calls.length > 0 ? <ul aria-label="Calls in the sample source">{calls.map(edge=>{
+        const target=scene.nodes.find(item=>item.id===edge.to);
+        return target && <li key={edge.id}><span>calls</span><button type="button" onClick={()=>setSelected(target.id)}>{target.label}</button></li>;
+      })}</ul> : <p>No outgoing calls in this sample map.</p>}
     </div>
     <div className={styles.heroEvidence} aria-live="polite"><p>{node.source?.path}</p><pre>{excerpts[selected]??"Select a function to inspect its public source."}</pre></div>
   </div>;

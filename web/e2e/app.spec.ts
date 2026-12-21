@@ -213,6 +213,27 @@ test("project objectives and search keep the selected project in context", async
   await expect(preview).toHaveAttribute("href", /\/projects\/[0-9a-f-]+\/preview$/);
 });
 
+test("public source trace follows real sample calls without requiring graphics", async ({ page, context }) => {
+  await context.clearCookies();
+  await api(page, base());
+  await page.goto("/welcome");
+  await expect(page.getByRole("heading", { name: "Understand the software you ship." })).toBeVisible();
+  const calls = page.getByRole("list", { name: "Calls in the sample source" });
+  await calls.getByRole("button", { name: "shipping_fee", exact: true }).click();
+  await expect(page.getByRole("button", { name: "shipping_fee", exact: true, pressed: true })).toBeVisible();
+  await expect(page.getByText("shipping/quote.py", { exact: true })).toBeVisible();
+  await expect(page.getByText("No outgoing calls in this sample map.")).toBeVisible();
+  await expectAccessible(page);
+  if (process.env.BUILDSPHERE_SCREENSHOT_ROOT) {
+    await capture(page, "public-source-trace");
+    if (test.info().project.name === "desktop") {
+      await page.setViewportSize({ width: 820, height: 1000 });
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(820);
+      await capture(page, "public-source-trace-tablet");
+    }
+  }
+});
+
 test("first-time development onboarding continues to a project goal",async ({page,context}) => {
   await context.clearCookies();
   const posted=await api(page,{...base(),"POST platform/users":{...fx("platform_me"),id:USER,name:"New Engineer",email:"new@example.com"}});
