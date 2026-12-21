@@ -47,6 +47,16 @@ test("operates an isolated application browser through the real workspace", asyn
     await expect(page.getByText('"stage": "running"',{exact:false})).toBeVisible();
     await page.getByRole("button",{name:"Passive fallback",exact:true}).click();
     await expect(page.locator("iframe")).toBeVisible();
+    for (const [link, heading] of [
+      ["Browser journeys", "AI User Testing Lab"],
+      ["API workflows", "Backend Testing Lab"],
+    ]) {
+      await page.getByRole("navigation", { name: "Test this private preview" }).getByRole("link", { name: link }).click();
+      await expect(page.getByRole("heading", { name: heading, exact: true })).toBeVisible();
+      await expect(page.getByText(`Running version ${fixture.version.slice(0, 8)}`, { exact: true })).toBeVisible();
+      await page.goBack();
+      await expect(page.getByRole("navigation", { name: "Test this private preview" })).toBeVisible();
+    }
   } finally {
     const stopping = page.waitForResponse(response =>
       new URL(response.url()).pathname.startsWith(`${base}/runs/`) &&

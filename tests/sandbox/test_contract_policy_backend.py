@@ -1,6 +1,8 @@
 """Contract v1.1, fail-closed configuration, request policy, docker argument hardening, workspaces, collection."""
 
 import io
+import subprocess
+import sys
 import tarfile
 
 import pytest
@@ -18,6 +20,34 @@ from .conftest import make_snapshot
 
 U = "0f0f0f0f-0000-4000-8000-00000000000{}"
 DIGEST = "python@sha256:" + "a" * 64
+
+
+def test_result_collection_drains_docker_diagnostics_without_retaining_their_content(monkeypatch):
+    popen = subprocess.Popen
+
+    def mock_docker(_args, **kwargs):
+        return popen(
+            [
+                sys.executable,
+                "-c",
+                "import sys; sys.stderr.buffer.write(b'x' * 262144); sys.stdout.buffer.write(b'result')",
+            ],
+            **kwargs,
+        )
+
+    backend = DockerBackend(runtime="runsc", profile="hardened")
+    monkeypatch.setattr(subprocess, "Popen", mock_docker)
+    monkeypatch.setattr(backend, "_inspect_state", lambda _job: {"ExitCode": 0})
+    result = backend._run_container(_prepared(wall_clock_seconds=5), lambda: False, False)
+    assert result.status == "completed"
+    assert result.result_tar == b"result"
+    assert result.resources["collection"] == {
+        "docker_exit_code": 0,
+        "container_exit_code": 0,
+        "stdout_bytes": 6,
+        "stderr_bytes": 262144,
+        "streams_drained": True,
+    }
 
 
 def _spec(**overrides):

@@ -3,6 +3,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Activity, Braces, Monitor, Play, RotateCw, ShieldCheck, Smartphone, Square, Tablet, Terminal } from "lucide-react";
 import { useParams } from "next/navigation";
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
 import { ApiError, itemsOf, request } from "@/lib/api/client";
@@ -120,6 +121,13 @@ export default function PreviewPage() {
             <p>{live.error?.message ?? matching?.reason ?? recipe.data?.runtime.reason ?? recipe.data?.blockers[0] ?? (version ? "Start the selected source version to view its actual HTTP response." : "Import a source version to check whether it can run here.")}</p>
           </div>}
         </div>
+        {matching?.stage === "running" && (
+          <nav className={styles.handoff} aria-label="Test this private preview">
+            <span>Test running version <code>{version.slice(0, 12)}</code></span>
+            {recipe.data?.interactive && <Link href={`/projects/${projectId}/user-testing`} prefetch={false}>Browser journeys</Link>}
+            <Link href={`/projects/${projectId}/backend-testing`} prefetch={false}>API workflows</Link>
+          </nav>
+        )}
         <footer className={styles.frameFooter}><span>{viewport.width} px viewport · {recipe.data?.interactive && !passive ? "Isolated interactive browser" : "Restricted HTML viewer"}</span>
           {recipe.data?.interactive && <button onClick={() => setPassive(value => !value)}>{passive ? "Interactive browser" : "Passive fallback"}</button>}
           <span>{document ? `HTTP ${document.status} · ${document.bytes.toLocaleString()} bytes` : "Awaiting an application response"}</span></footer>

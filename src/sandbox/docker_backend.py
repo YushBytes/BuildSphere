@@ -316,7 +316,17 @@ class DockerBackend:
                 state["size"] += len(block)
 
         thread = threading.Thread(target=reader, daemon=True)
+        stderr_bytes = 0
+
+        def drain_stderr() -> None:
+            nonlocal stderr_bytes
+            assert proc.stderr is not None
+            while block := proc.stderr.read(65536):
+                stderr_bytes += len(block)
+
+        diagnostics = threading.Thread(target=drain_stderr, daemon=True)
         thread.start()
+        diagnostics.start()
         deadline = time.monotonic() + job.wall_clock_seconds
         outcome: str | None = None
         while proc.poll() is None:
@@ -332,7 +342,9 @@ class DockerBackend:
             proc.wait(timeout=60)
         except subprocess.TimeoutExpired:
             proc.kill()
+            proc.wait(timeout=10)
         thread.join(timeout=30)
+        diagnostics.join(timeout=5)
         completed = datetime.now(UTC)
         state_info = self._inspect_state(job.job_id)
         resources = {
@@ -347,6 +359,13 @@ class DockerBackend:
             },
             "oom_killed": bool(state_info.get("OOMKilled")),
             "runtime": self.runtime,
+            "collection": {
+                "docker_exit_code": proc.returncode,
+                "container_exit_code": state_info.get("ExitCode"),
+                "stdout_bytes": state["size"],
+                "stderr_bytes": stderr_bytes,
+                "streams_drained": not thread.is_alive() and not diagnostics.is_alive(),
+            },
             "usage": "per-process accounting is not collected; limits are enforced by the runtime",
         }
         base: dict[str, Any] = {
@@ -373,7 +392,7 @@ class DockerBackend:
                 failure_message="The result exceeded the output limit.",
                 **base,
             )
-        if proc.returncode != 0 or not chunks:
+        if proc.returncode != 0 or not chunks or thread.is_alive() or diagnostics.is_alive():
             code = "MEMORY_LIMIT_EXCEEDED" if resources["oom_killed"] else "SANDBOX_ERROR"
             return RunResult(
                 "failed",
