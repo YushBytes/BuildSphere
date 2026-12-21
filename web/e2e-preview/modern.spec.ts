@@ -9,6 +9,7 @@ test("operates an isolated application browser through the real workspace", asyn
   await page.goto(`/projects/${fixture.project}/preview`);
   await page.getByRole("button",{name:"Start",exact:true}).click();
   const screen = page.getByRole("img",{name:"Interactive application in the isolated browser"});
+  const base = `/api/bs/v1/projects/${fixture.project}/preview`;
   try {
     await expect(screen).toBeVisible({timeout:60000});
     await expect(page.locator("iframe")).toHaveCount(0);
@@ -22,7 +23,6 @@ test("operates an isolated application browser through the real workspace", asyn
     await page.getByRole("button",{name:"Send text",exact:true}).click();
     await page.getByRole("button",{name:"Enter",exact:true}).click();
     await expect(page.getByRole("button",{name:"Refresh view",exact:true})).toBeEnabled();
-    const base = `/api/bs/v1/projects/${fixture.project}/preview`;
     const current = await (await page.request.get(`${base}/runs/current`)).json();
     const saved = await page.request.post(`${base}/runs/${current.id}/observe`, {data:{version_id:fixture.version,path:"/state"}});
     expect(saved.ok()).toBe(true);
@@ -48,7 +48,18 @@ test("operates an isolated application browser through the real workspace", asyn
     await page.getByRole("button",{name:"Passive fallback",exact:true}).click();
     await expect(page.locator("iframe")).toBeVisible();
   } finally {
+    const stopping = page.waitForResponse(response =>
+      new URL(response.url()).pathname.startsWith(`${base}/runs/`) &&
+      response.url().endsWith("/stop") && response.request().method() === "POST",
+    );
     await page.getByRole("button",{name:"Stop",exact:true}).click();
+    const stopped = await stopping;
+    expect(stopped.status(), "The browser must keep its session open through the stop response").toBe(200);
+    await expect.poll(async () => {
+      const current = await page.request.get(`${base}/runs/current`);
+      expect(current.status()).toBe(200);
+      return (await current.json()).stage;
+    }, {timeout:30_000}).toBe("stopped");
   }
   await expect(screen).toHaveCount(0);
 });
