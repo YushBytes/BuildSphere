@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
 test("reviews an actual AI plan and measures private application journeys", async ({page}) => {
-  test.setTimeout(420_000);
+  test.setTimeout(600_000);
   page.setDefaultTimeout(15_000);
   const fixture = JSON.parse(await readFile("test-results-preview/modern-fixture.json", "utf8"));
   await page.request.post("/api/session", {data:{userId:fixture.user}});
@@ -16,7 +16,13 @@ test("reviews an actual AI plan and measures private application journeys", asyn
     await expect.poll(async()=> (await (await page.request.get(`${preview}/runs/current`)).json()).stage,
       {timeout:60_000}).toBe("running");
     await page.setViewportSize({width:1440,height:1000});
-    await page.goto(`/projects/${fixture.project}/user-testing`);
+    await page.goto(`/projects/${fixture.project}/preview`);
+    await expect(page.getByRole("img", { name: "Interactive application in the isolated browser" })).toBeVisible();
+    await page.getByRole("button", { name: "Diagnose", exact: true }).click();
+    await page.getByRole("button", { name: "Diagnose this run", exact: true }).click();
+    await expect(page.getByRole("heading", { name: "AI hypothesis", exact: true })).toBeVisible({ timeout: 90_000 });
+    await page.getByRole("navigation", { name: "Test this private preview" })
+      .getByRole("link", { name: "Browser journeys", exact: true }).click();
     await page.getByLabel("What should the simulated user accomplish?").fill("A simulated gardener visits the greenhouse using the Visit greenhouse link.");
     await page.getByLabel("I own this target").check();
     await page.getByLabel("Allow interactions using disposable preview data.").check();
@@ -75,6 +81,43 @@ test("reviews an actual AI plan and measures private application journeys", asyn
     expect(measured.proposal.provider).toBe("ollama");
     expect(measured.interpretation.findings.length).toBeGreaterThan(0);
     await writeFile("test-results-preview/testing-evidence.json",JSON.stringify(measured,null,2));
+    await page.getByRole("navigation", { name: "Private preview workflow" })
+      .getByRole("link", { name: "Continue to API testing", exact: true }).click();
+    await expect(page.getByRole("heading", { name: "Backend Testing Lab", exact: true })).toBeVisible();
+    const apiLab = `/api/bs/v1/projects/${fixture.project}/backend-testing`;
+    const proposed = await page.request.post(`${apiLab}/runs`, { data: {
+      goal: "Verify the plant submitted by the browser journey",
+      target: {
+        kind: "preview", authorized: true, preview_run_id: run.id, version_id: fixture.version,
+        allowed_paths: ["/state"], allowed_methods: ["GET"],
+      },
+      plan: { title: "Read the saved plant", steps: [{
+        title: "Check the submitted plant", method: "GET", path: "/state", identity: "none", body: null,
+        expected_status: 200, category: "workflow",
+        assertions: [{ kind: "json_equals", pointer: "/saved", expected: "orchid", schema_value: {} }],
+      }] },
+    } });
+    expect(proposed.status()).toBe(202);
+    const backendRun = await proposed.json();
+    const submitted = await page.request.post(`${apiLab}/runs/${backendRun.id}/execute`, {
+      data: { approve_plan: true, plan_hash: backendRun.plan_hash },
+    });
+    expect(submitted.status()).toBe(202);
+    await expect.poll(async () =>
+      (await (await page.request.get(`${apiLab}/runs/${backendRun.id}`)).json()).status,
+    { timeout: 45_000 }).toBe("passed");
+    const outcome = await (await page.request.get(`${apiLab}/runs/${backendRun.id}`)).json();
+    await writeFile("test-results-preview/continuous-workflow.json", JSON.stringify({
+      source_version: fixture.version,
+      preview_run: run.id,
+      browser: { id: measured.id, status: measured.status },
+      backend: { id: outcome.id, status: outcome.status, evidence: outcome.evidence },
+    }, null, 2));
+    await page.reload();
+    await expect(page.getByRole("button", { name: "Diagnose measured results", exact: true })).toBeVisible();
+    await page.screenshot({ path: "test-results-preview/running-continuous-backend.png", fullPage: true });
+    await page.getByRole("navigation", { name: "Private preview workflow" })
+      .getByRole("link", { name: "Review browser journeys", exact: true }).click();
     const failure = await page.request.post(`${lab}/plans`,{data:{
       goal:"Check a deliberately missing heading in the nursery.",target:{kind:"preview",authorized:true,
         preview_run_id:run.id,version_id:fixture.version,allow_disposable_mutations:true,viewport:"mobile"},
@@ -108,6 +151,10 @@ test("reviews an actual AI plan and measures private application journeys", asyn
       return current.status;
     },{timeout:45_000}).toBe("cancelled");
   } finally {
-    await page.request.post(`${preview}/runs/${run.id}/stop`,{data:{version_id:fixture.version}});
+    const stopped = await page.request.post(`${preview}/runs/${run.id}/stop`,{data:{version_id:fixture.version}});
+    expect(stopped.status()).toBe(200);
+    await expect.poll(async () =>
+      (await (await page.request.get(`${preview}/runs/current`)).json()).stage,
+    ).toBe("stopped");
   }
 });

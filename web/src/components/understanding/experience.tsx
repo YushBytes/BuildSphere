@@ -47,6 +47,12 @@ export function UnderstandingExperience({ learning = false }: { learning?: boole
     enabled: Boolean(versionId),
   });
   const detail = context.data;
+  const analysisId = detail?.version.analysis_id;
+  const scopedQuery = analysisId
+    ? new URLSearchParams({ version: versionId, analysis: analysisId })
+    : null;
+  const topic = search.get("topic");
+  if (scopedQuery && topic) scopedQuery.set("topic", topic);
   return (
     <div className={styles.studio}>
       <header className={styles.heading}>
@@ -71,6 +77,13 @@ export function UnderstandingExperience({ learning = false }: { learning?: boole
           </select>
         </label>}
       </header>
+      {scopedQuery && <nav aria-label="Continue with the selected source" className={styles.sourceHandoff}>
+        <span>Continue with this source version</span>
+        <Link href={`/projects/${projectId}/${learning ? "understand" : "learn"}?${scopedQuery}`} prefetch={false}>
+          {learning ? "Understand the project" : "Open learning workspace"}
+        </Link>
+        <Link href={`/projects/${projectId}/code?${scopedQuery}`} prefetch={false}>Read source in Code Explorer</Link>
+      </nav>}
       {visitWarning&&<p role="status">{visitWarning}</p>}
       {(snapshots.isPending || context.isFetching && !detail) && <p role="status">Loading project source…</p>}
       {(snapshots.isError || context.isError) && <p role="alert">Could not load the authorized project context.</p>}

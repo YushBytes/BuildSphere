@@ -42,6 +42,7 @@ function OwnerPrivacy({ organization }: { organization: string }) {
   } });
   const archived = (projects.data ?? []).filter(item => item.is_archived);
   const active = Object.entries(inventory.data?.active_or_unclean_work ?? {}).filter(([, count]) => count > 0);
+  const storedRecords = Object.entries(inventory.data?.direct_record_counts ?? {}).filter(([, count]) => count > 0);
   const eligible = !!inventory.data && !active.length && !inventory.data.missing_schema_tables.length;
   return <section aria-labelledby="privacy-title" className="rounded-lg border border-border bg-surface-1 p-5 sm:p-8">
     <header className="mb-6 border-b border-border pb-4"><h2 id="privacy-title" className="text-2xl font-semibold tracking-tight">Project privacy</h2>
@@ -57,10 +58,17 @@ function OwnerPrivacy({ organization }: { organization: string }) {
         {inventory.isFetching && <p role="status">Checking the project inventory…</p>}
         {inventory.isError && !recorded && <p role="alert">The project inventory is unavailable.</p>}
         {inventory.data && !recorded && <>
-          <details className="space-y-2"><summary className="cursor-pointer py-2">Inspect data inventory</summary>
-            <ul className="space-y-1 break-all text-sm">{Object.entries(inventory.data.direct_record_counts).filter(([, count]) => count > 0).map(([name,count]) => <li key={name}>{name}: {count}</li>)}</ul>
+          <section aria-label="Erasure inventory" className="rounded-lg border border-border bg-surface-2 p-4">
+            <details>
+              <summary className="min-h-11 cursor-pointer py-2 font-medium">Inspect data inventory</summary>
+              {storedRecords.length ? <dl className="divide-y divide-border">
+                {storedRecords.map(([name,count]) => <div key={name} className="grid grid-cols-[minmax(0,1fr)_auto] gap-3 py-2 text-sm">
+                  <dt className="break-words">{name.replaceAll("_", " ")}</dt><dd className="tabular-nums">{count.toLocaleString()}</dd>
+                </div>)}
+              </dl> : <p className="py-2 text-sm text-muted">No directly attributed database rows were counted.</p>}
+            </details>
             <p className="text-sm text-muted">Workspace storage, managed secret values and runtime resources are checked during maintenance.</p>
-          </details>
+          </section>
           {active.length > 0 && <p role="status">Stop or complete active work first. {active.map(([name,count]) => `${name}: ${count}`).join(", ")}</p>}
           {inventory.data.missing_schema_tables.length > 0 && <p role="alert">The backend schema is incomplete. Erasure is blocked.</p>}
           <button type="button" className="min-h-11 underline" onClick={() => void inventory.refetch()}>Refresh inventory</button>

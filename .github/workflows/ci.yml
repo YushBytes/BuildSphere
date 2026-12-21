@@ -368,6 +368,7 @@ jobs:
           path: |
             web/test-results-preview/running-*.png
             web/test-results-preview/testing-evidence.json
+            web/test-results-preview/continuous-workflow.json
             web/test-results-preview/traces/
             outputs/phase101/*.json
             outputs/phase11/*.json

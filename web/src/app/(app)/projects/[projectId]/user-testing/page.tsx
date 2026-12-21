@@ -257,6 +257,12 @@ export default function UserTestingLab() {
           Deployment Preview <ArrowRight size={15} />
         </Link>
       </header>
+      {preview.data?.stage === "running" && target === "preview" && (
+        <nav aria-label="Private preview workflow" className="mb-5 flex flex-wrap items-center gap-x-5 border-y border-border text-sm">
+          <span className="mr-auto py-2 text-muted">Testing preview <code>{preview.data.version_id.slice(0, 12)}</code></span>
+          <Link className="inline-flex min-h-11 items-center text-accent underline" href={`/projects/${projectId}/backend-testing`} prefetch={false}>Continue to API testing</Link>
+        </nav>
+      )}
       {error && (
         <p role="alert" className={styles.alert}>
           {error.message}

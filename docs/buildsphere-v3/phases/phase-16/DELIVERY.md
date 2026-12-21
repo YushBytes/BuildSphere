@@ -17,12 +17,14 @@ The prior guided sidebar showed a fixed subset and could hide Preview, the testi
 
 The shared graphite and teal tokens remain in use. The project grouping draws on [Linear's project navigation](https://linear.app/docs/projects) and the graph work retains [CodeCharta's contextual exploration model](https://codecharta.com/docs/visualization/user-controls/explore/) as a reference. Earlier visual research is recorded in [the design system](../../DESIGN_SYSTEM.md). The installed frontend design guidance informed hierarchy and progressive disclosure. Existing Three.js and native controls were reused without adding graphics, animation or component packages.
 
-## Open acceptance
+## Completion checklist
 
-- Run actual integrated A–M journeys against representative projects and capture per-surface desktop, tablet and mobile evidence.
-- Measure bundle, navigation, actual GPU behavior and AI response/cancellation under comparable conditions. Browser test wall time does not establish a performance improvement.
-- Complete the product-wide visual and accessibility audit and obtain owner approval.
-- Verify hosted CI for the exact remote candidate. Keep Phase 17 and all production gates separate from this checkpoint.
+- [x] Retain the verified landing, navigation, project entry, acquisition and revision improvements and the existing X-Ray rendering and accessible alternatives. Reuse the baseline landing measurements and responsive captures.
+- [ ] Complete the remaining surface-level treatment and review Understanding, Learning, Code, Voice, Preview, both Testing Labs, Insights, Evolution, Readiness, Settings, Privacy and legacy tools on desktop, tablet and mobile.
+- [ ] Execute Preview, grounded AI diagnosis, Browser Testing and Backend Testing for one running source version in one browser session. Preserve target approval and confirm cleanup.
+- [ ] Measure representative graph and workspace rendering, interaction and AI response/cancellation under comparable conditions. Report hardware elapsed frames separately from GPU execution time.
+- [ ] Reproduce and diagnose the gVisor thread-exhaustion failure with the existing assertions and limits. Preserve the unresolved operational release gate.
+- [ ] Complete integrated regression checks and verify all seven hosted jobs on the exact final remote commit. Consolidate evidence and leave owner acceptance open.
 
 ## Continued product refinement
 
@@ -41,3 +43,7 @@ A running Preview now links directly to both applicable testing workflows. The h
 The [earlier hardened job](https://github.com/YushBytes/BuildSphere/actions/runs/50809182223/job/156802780720) recorded a gVisor Go runtime panic, `newosproc` with `errno=11`, while the PID-limit probe produced no archive. This is consistent with gVisor sharing the host PID limit between runtime threads and workload tasks. Docker result collection now drains both pipes and records only bounded diagnostics metadata, so a verbose CLI error cannot block collection or be retained as project output. A local regression test verifies the pipe behavior. This change cannot recover a Sentry process that has already panicked. The sustained PID-exhaustion release gate remains open. Isolation flags, resource budgets and probe assertions are preserved. [gVisor resource model](https://gvisor.dev/docs/architecture_guide/resources/)
 
 Project overview replaces the equal-weight stage cards with a recommendation and a compact evidence rail. Source acquisition exposes direct entry points for import, analysis and history. Its Understanding link now carries both immutable snapshot and analysis identity. Evolution displays the exact comparison pair with source links and retains the independent version selectors. These changes use existing project evidence, preserve prior routes and add no dependencies.
+
+Understanding and Learning carry the source version, analysis and selected topic into related tools. The Voice Guide places the current source and playback state beside its audio visualization and keeps less-frequent controls in a disclosure. Testing Labs link between browser and API evidence for a running private preview. The privacy inventory presents countable database records with a separate explanation of maintenance checks.
+
+The continuous hosted scenario uses one private preview for runtime diagnosis, AI-assisted browser testing, a disposable form submission, and a read-only backend assertion on the saved value. It records the API result and verifies that the preview stops. The local Docker host has no gVisor runtime. The hosted runner is required to execute this exact isolation and PID coverage.

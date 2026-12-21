@@ -27,7 +27,7 @@ export function ProjectGuide({ projectId, selection, locationKey }: {
   return <section className={styles.guide} aria-label="Voice project guide" data-guide-phase={guide.phase}>
     <div className={styles.stage}>
       <div className={styles.lens}><AudioLens store={guide.signalStore} phase={guide.phase} motion={guide.motion} /></div>
-      <div className={styles.caption}><span className={styles.eyebrow}>PROJECT GUIDE · LOCAL</span>
+      <div className={styles.caption}><span className={styles.contextLabel}>Local project guide</span>
         <h2>{labels[guide.phase]}</h2>
         <p className={styles.source}>{source ? `${source.path} · ${source.node_name}` : "Select an analysed source to begin"}</p>
       </div>
@@ -59,6 +59,7 @@ export function ProjectGuide({ projectId, selection, locationKey }: {
         <Button variant="primary" type="submit" disabled={!source || busy || guide.question.trim().length < 4}>Ask guide<ArrowUpRight size={16} aria-hidden /></Button>
       </div>
     </form>
+    <details className={styles.details}><summary>Playback and context settings</summary>
     <div className={styles.preferences}>
       <label><input type="checkbox" checked={guide.speak} onChange={e => guide.setSpeak(e.target.checked)} />Speak answers</label>
       <label><input type="checkbox" checked={guide.muted} onChange={e => guide.setMuted(e.target.checked)} />Mute playback</label>
@@ -66,6 +67,7 @@ export function ProjectGuide({ projectId, selection, locationKey }: {
       <label><input type="checkbox" checked={guide.motion} onChange={e => guide.setMotion(e.target.checked)} />Animate guide visuals</label>
       <label><input type="checkbox" checked={guide.includeHistory} onChange={e => guide.setIncludeHistory(e.target.checked)} />Include recent turns</label>
     </div>
+    </details>
     {guide.plan && <div className={styles.answer} aria-label="Verified answer">
       <h3>AI interpretation · cited source</h3>
       {guide.plan.segments.map(segment => <div key={segment.id} data-guide-segment={segment.id} data-active={guide.segmentId === segment.id}>
