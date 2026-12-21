@@ -393,7 +393,9 @@ class DockerBackend:
 
     # ── cleanup and reconciliation ──────────────────────────────────────────
 
-    def managed_resources(self, project_id: str | None = None, *, job_id: str | None = None) -> list[ManagedResource]:
+    def managed_resources(
+        self, project_id: str | None = None, *, job_id: str | None = None, strict: bool = False
+    ) -> list[ManagedResource]:
         label = (
             f"label={LABEL}.job={job_id}"
             if job_id
@@ -410,6 +412,8 @@ class DockerBackend:
                 '{{.Names}}\t{{.Label "' + LABEL + '.job"}}\t{{.Label "' + LABEL + '.project"}}',
             ]
         )
+        if strict and ps.returncode:
+            raise RuntimeUnavailable("RUNTIME_INVENTORY", "Container inventory could not be verified.")
         for line in ps.stdout.decode().splitlines():
             parts = line.split("\t")
             if len(parts) == 3:
@@ -424,6 +428,8 @@ class DockerBackend:
                 '{{.Name}}\t{{.Label "' + LABEL + '.job"}}\t{{.Label "' + LABEL + '.project"}}',
             ]
         )
+        if strict and vols.returncode:
+            raise RuntimeUnavailable("RUNTIME_INVENTORY", "Volume inventory could not be verified.")
         for line in vols.stdout.decode().splitlines():
             parts = line.split("\t")
             if len(parts) == 3:

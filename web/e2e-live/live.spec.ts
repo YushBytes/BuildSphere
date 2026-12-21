@@ -6,6 +6,7 @@
 import { randomUUID } from "node:crypto";
 
 import { type Browser, expect, type Page, test } from "@playwright/test";
+import AxeBuilder from "@axe-core/playwright";
 
 const KEY = process.env.LIVE_API_KEY ?? "";
 const run = randomUUID().slice(0, 8);
@@ -37,6 +38,33 @@ async function workspaceAndProject(page: Page, who: string): Promise<{ id: strin
 async function fresh(browser: Browser): Promise<Page> {
   return (await browser.newContext()).newPage();
 }
+
+test("an owner confirms an archived project's erasure and can read the durable fence receipt", async ({ browser }, info) => {
+  const page = await fresh(browser);
+  await onboard(page, "PrivacyOwner");
+  const project = await workspaceAndProject(page, "PrivacyOwner");
+  const archived = await page.request.post(`/api/bs/platform/projects/${project.id}/archive`);
+  expect(archived.ok()).toBeTruthy();
+  await page.goto("/settings");
+  const privacy = page.getByRole("region", { name: "Project privacy" });
+  await privacy.getByLabel("Archived project", { exact: true }).selectOption(project.id);
+  const confirm = privacy.getByRole("button", { name: "Confirm permanent erasure", exact: true });
+  await expect(confirm).toBeDisabled();
+  await privacy.getByLabel("Type the exact project ID").fill(project.id);
+  await privacy.getByRole("checkbox", { name: /audit records and authorized backups/ }).check();
+  await expect(confirm).toBeEnabled();
+  await privacy.screenshot({ path: info.outputPath("privacy-confirmation.png") });
+  await confirm.click();
+  await expect(privacy.getByText("Access fenced. Awaiting private maintenance")).toBeVisible();
+  await page.reload();
+  await expect(privacy.getByText("Access fenced. Awaiting private maintenance")).toBeVisible();
+  expect((await page.request.get(`/api/bs/platform/projects/${project.id}`)).status()).toBe(409);
+  await page.setViewportSize({ width: 390, height: 844 });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+  const axe = await new AxeBuilder({ page }).include('[aria-labelledby="privacy-title"]').analyze();
+  expect(axe.violations).toEqual([]);
+  await privacy.screenshot({ path: info.outputPath("privacy-mobile-receipt.png") });
+});
 
 test("a person onboards, creates a workspace and project, and their idea persists in the real backend", async ({ browser }) => {
   const page = await fresh(browser);

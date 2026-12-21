@@ -9,6 +9,9 @@ from src.platform.models import Project
 
 _RETAINED = {"platform_audit_logs"}
 _SETTLED = {
+    "platform_jobs": ("status", {"succeeded", "failed", "cancelled"}),
+    "boom_runs": ("status", {"done", "failed", "cancelled"}),
+    "agent_executions": ("status", {"succeeded", "failed", "cancelled"}),
     "boom_workflow_runs": ("status", {"completed", "failed", "cancelled"}),
     "sandbox_jobs": ("status", {"completed", "failed", "cancelled", "expired"}),
     "pi_preview_sessions": ("stage", {"stopped", "unavailable", "unsupported"}),

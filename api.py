@@ -35,6 +35,7 @@ from src.platform.api.error_handlers import register_exception_handlers
 from src.platform.api.limits import MaxBodySizeMiddleware
 from src.platform.api.retired import legacy_ai_router
 from src.platform.api.router import platform_router
+from src.platform.erasure_api import router as erasure_router
 from src.platform.auth.api import router as auth_router
 from src.platform.readiness_api import router as readiness_router
 from src.platform.secrets.api import router as secrets_router
@@ -89,6 +90,7 @@ register_exception_handlers(app)
 register_intelligence_error_handlers(app)
 app.include_router(auth_router)
 app.include_router(platform_router)
+app.include_router(erasure_router)
 app.include_router(workspace_router)
 app.include_router(acquisition_router)
 app.include_router(understanding_router)

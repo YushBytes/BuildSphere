@@ -11,12 +11,15 @@ correctly (never leaking whether a resource exists to a user who can't
 access it would be a stronger guarantee, but a plain 404-then-403 split is
 the right level of rigor for Phase 1).
 """
+from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from src.platform.models import MembershipRole, Organization, OrganizationMembership, Project, User
+from src.platform.models.project_erasure import ProjectErasure
 from src.platform.repositories import organizations as organizations_repo
 from src.platform.repositories import projects as projects_repo
-from .errors import ForbiddenError, NotFoundError
+
+from .errors import ConflictError, ForbiddenError, NotFoundError
 
 
 def require_organization(db: Session, organization_id: str) -> Organization:
@@ -80,4 +83,6 @@ def _project_and_membership(db: Session, *, project_id: str, user: User):
     )
     if membership is None:
         raise ForbiddenError(f"User {user.id} does not have access to project {project_id}.")
+    if db.scalar(select(ProjectErasure.id).where(ProjectErasure.target_project_id == project_id)):
+        raise ConflictError("This project is fenced for permanent erasure.")
     return project, membership

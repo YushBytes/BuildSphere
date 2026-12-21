@@ -2,6 +2,7 @@
 
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
+import Link from "next/link";
 
 import { Select } from "@/components/ui/form";
 import { PageHeader } from "@/components/ui/page";
@@ -24,6 +25,7 @@ export default function ReadinessPage() {
   return (
     <div className="space-y-4">
       <PageHeader title="Production readiness" description="Each check inspects this deployment's actual configuration and recorded evidence. A setting being present is never reported as a working integration." />
+      <Link href="/settings" className="text-accent underline">Review project privacy and erasure receipts</Link>
       <QueryState query={query}>
         {(r) => {
           const categories = Array.from(new Set(r.checks.map((c) => c.category)));
@@ -55,6 +57,18 @@ export default function ReadinessPage() {
                       <p className="mt-1 text-xs text-muted">{c.explanation}</p>
                       <p className="mt-1 text-xs"><span className="text-subtle">Evidence:</span> {c.evidence}</p>
                       {c.remediation && <p className="mt-1 text-xs"><span className="text-subtle">Remediation:</span> {c.remediation}</p>}
+                      {c.id.startsWith("release.") && c.status !== "PASS" && <details className="mt-3">
+                        <summary className="min-h-11 cursor-pointer text-accent">Prepare verification handoff</summary>
+                        <label className="grid gap-2 text-xs">External coding-agent brief
+                          <textarea readOnly rows={5} className="w-full rounded border border-border bg-surface-2 p-2" value={[
+                            `Release gate ${c.id}: ${c.title}. Current status: ${c.status}.`,
+                            c.remediation,
+                            "Propose a minimal reviewable change with targeted verification and sanitized evidence.",
+                            "Keep access boundaries and existing release gates. Do not deploy or execute destructive actions.",
+                            "Record configuration, results and remaining blockers separately.",
+                          ].join("\n")} />
+                        </label>
+                      </details>}
                     </li>
                   ))}
                 </ul>

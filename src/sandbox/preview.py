@@ -153,6 +153,7 @@ class PreviewRuntime(DockerBackend):
                 name,
                 "--label",
                 "buildsphere.preview=1",
+                *self._labels(job),
                 *self._hardening(job, log_driver="local"),
                 "--log-opt",
                 "max-size=64k",

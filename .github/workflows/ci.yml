@@ -437,6 +437,13 @@ jobs:
           name: playwright-report-live
           path: web/playwright-report-live
           retention-days: 7
+      - name: Retain privacy browser evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: phase-15-privacy-browser
+          path: web/test-results/**/privacy-*.png
+          if-no-files-found: ignore
       - name: Compose logs on failure
         if: failure()
         run: docker compose -f docker-compose.agent-smoke.yml -p bs-agent-smoke --env-file /tmp/empty.env logs --no-color | tail -200

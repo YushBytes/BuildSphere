@@ -4,6 +4,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 
 import { CapabilityNotice } from "@/components/delivery/capabilities";
+import { ProjectErasureSection } from "@/components/privacy/project-erasure";
 import { useRole, useSession, useTheme, useWorkspace } from "@/components/providers";
 import { JsonView } from "@/components/ui/code";
 import { DataTable } from "@/components/ui/data";
@@ -22,6 +23,7 @@ export default function SettingsPage() {
       <PageHeader title="Settings" description="Your identity, workspace and the capabilities the backend actually provides. Settings without a backend are shown as unavailable." />
       <AccountSection />
       <WorkspaceSection />
+      <ProjectErasureSection />
       <UsageSection />
       <CapabilitiesSection />
       <Panel title="Appearance"><AppearanceSection /></Panel>

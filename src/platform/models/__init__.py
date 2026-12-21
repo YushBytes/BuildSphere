@@ -24,6 +24,7 @@ from .project_plugin import ProjectPlugin
 from .credential import Credential
 from .job import Job
 from .audit_log import AuditLog
+from src.platform.models.project_erasure import ProjectErasure
 
 __all__ = [
     "Base",
@@ -36,6 +37,7 @@ __all__ = [
     "Credential",
     "Job",
     "AuditLog",
+    "ProjectErasure",
     "UserStatus",
     "MembershipRole",
     "ProjectStatus",
