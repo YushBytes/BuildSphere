@@ -31,13 +31,13 @@ describe("application shell", () => {
     expect(isGlobalActive("/settings", "/settings")).toBe(true);
   });
 
-  it("disables project sections until a project is selected and labels the development identity", async () => {
+  it("omits project tools when there is no project context and labels the development identity", async () => {
     mockApi(baseRoutes());
     const { AppShell } = await import("@/components/shell/app-shell");
     renderPage(<AppShell><p>content</p></AppShell>);
     expect(await screen.findByText("content")).toBeInTheDocument();
-    const quality = screen.getByText("Quality").closest("[aria-disabled]");
-    expect(quality).toHaveAttribute("aria-disabled", "true");
+    expect(screen.queryByRole("region", { name: "Project tools" })).not.toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Projects" })).toHaveAttribute("href", "/projects");
     expect(screen.getByRole("link", { name: "Home" })).toHaveAttribute("aria-current", "page");
     expect(screen.getByText(/unverified development stub/)).toBeInTheDocument();
   });
