@@ -143,13 +143,12 @@ function Xray({ project, version, analysis, versions }: {
     }, [data, mode, topicData, selected, lens, findings.data]);
     const boundaryOverview = mode === "Architecture" && lens === "structure" && !origin && !query && !inspectEntities && !entityKind;
     const journeyFound = mode === "Journey" && path.data?.status === "found";
-    const layout = useMemo(() => boundaryOverview && hierarchy.data
+    const layout = boundaryOverview && hierarchy.data
         ? layoutBoundaries(hierarchy.data.groups, hierarchy.data.relationships, quality)
         : layoutXray(nodes, (data?.edges ?? []).filter(edge => {
             const method = (edge.evidence as { method?: string }).method;
             return confidence === "all" || (confidence === "heuristic" ? method?.includes("heuristic") : confidence === "derived" ? method === "derived" : !!method && method !== "derived" && !method.includes("heuristic"));
-        }), mode, quality, selected, journeyFound),
-    [boundaryOverview, hierarchy.data, nodes, data?.edges, confidence, mode, quality, selected, journeyFound]);
+        }), mode, quality, selected, journeyFound);
     const current = detail.data?.node;
     const selectedFindings = lens === "impact" && current?.path ? (findings.data?.items ?? []).filter(f => f.evidence.some(proof => proof.path === current.path)) : [];
     const pending = entities.isFetching || explore.isFetching || path.isFetching || hierarchy.isFetching;
