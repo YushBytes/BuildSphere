@@ -595,7 +595,7 @@ test("Project Intelligence and workflow status", async ({ page }) => {
     [`GET ${v1}/runs/${runDetail.id}/events?after=0`]: () => ({ body: events.body, contentType: "text/event-stream" }),
   });
   await page.goto(`/projects/${P}/repository`);
-  await expect(page.getByText("Languages (files)")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Languages by source file", exact: true })).toBeVisible();
   await page.getByRole("tab", { name: "Architecture" }).click();
   await expect(page.getByText("What static analysis could not determine")).toBeVisible();
   await capture(page, "repository-analysis");

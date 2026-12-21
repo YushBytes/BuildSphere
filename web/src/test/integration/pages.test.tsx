@@ -170,7 +170,7 @@ describe("Project Intelligence", () => {
     });
     const { default: RepositoryPage } = await import("@/app/(app)/projects/[projectId]/repository/page");
     renderPage(<RepositoryPage />);
-    expect(await screen.findByText("Languages (files)")).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { name: "Languages by source file" })).toBeInTheDocument();
     expect(screen.getByText("python")).toBeInTheDocument();
     await userEvent.click(screen.getByRole("tab", { name: /Risk indicators/ }));
     expect(await screen.findByText("Dynamic code execution")).toBeInTheDocument();
