@@ -405,7 +405,9 @@ describe("BuildSphere Bench (Phase 12)", () => {
     const { default: ReadinessPage } = await import("@/app/(app)/readiness/page");
     renderPage(<ReadinessPage />);
     expect(await screen.findByText("Not production ready: critical blockers remain.")).toBeInTheDocument();
-    expect(screen.getByText("Production authentication (OIDC)")).toBeInTheDocument();
+    const authGate = screen.getByRole("link", { name: "Production authentication (OIDC)", exact: true });
+    const target = document.getElementById(authGate.getAttribute("href")!.slice(1));
+    expect(target).toHaveTextContent("Production authentication (OIDC)");
     expect(screen.getAllByText(/Evidence:/).length).toBeGreaterThan(10);
     expect(screen.queryByText(/% ready/i)).not.toBeInTheDocument();
   });
