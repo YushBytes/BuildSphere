@@ -18,7 +18,7 @@ import { cn } from "@/lib/utils";
 import type { GuideSelection } from "@/lib/api/guide";
 
 import { CommandMenu } from "./command-menu";
-import { GLOBAL_NAV, type NavItem, PROJECT_NAV, SECTION_LABELS } from "./nav";
+import { GLOBAL_NAV, type NavItem, PROJECT_NAV, PROJECT_OBJECTIVES, SECTION_LABELS } from "./nav";
 import { useProjectContext } from "./project-context";
 import { VisitTracker } from "@/components/workspace/visit-tracker";
 const Copilot=dynamic(() => import("@/components/copilot").then(module => module.Copilot),{ssr:false,loading:() => <LoadingBlock label="Loading Copilot"/>});
@@ -143,7 +143,7 @@ function NavLink({ item, href, active, collapsed, disabled }: { item: NavItem; h
     );
   }
   return (
-    <Link href={href} aria-current={active ? "page" : undefined} title={collapsed ? item.label : item.description} className={cls}>
+    <Link href={href} prefetch={false} aria-current={active ? "page" : undefined} title={collapsed ? item.label : item.description} className={cls}>
       {content}
     </Link>
   );
@@ -176,8 +176,8 @@ function Sidebar({ collapsed, mobileOpen, onCloseMobile, onToggle }: { collapsed
   },[mobileOpen,onCloseMobile]);
   const [mode, setMode] = usePreference("bs.experience");
   const professional = mode === "professional";
-  const primaryTools = ["understand", "intelligence", "repository", "xray", "code", "learn", "quality", "recovery", "workflows"];
-  const tools = professional ? PROJECT_NAV : PROJECT_NAV.filter(item => primaryTools.includes(item.projectPath ?? "") || pathname.split("/")[3] === item.projectPath);
+  const routeProject = pathname.startsWith("/projects/") && pathname !== "/projects/new";
+  const activeSection = routeProject ? pathname.split("/")[3] ?? "" : "";
   const projectId = useProjectContext();
   const project = useQuery({ queryKey: ["project", projectId], queryFn: ({ signal }) => platform.project(projectId as string, signal), enabled: Boolean(projectId) });
   return (
@@ -192,13 +192,13 @@ function Sidebar({ collapsed, mobileOpen, onCloseMobile, onToggle }: { collapsed
         style={{ top: "var(--bs-dev-banner-height, 0px)", height: "calc(100vh - var(--bs-dev-banner-height, 0px))" }}
         aria-label="Primary"
         className={cn(
-          "fixed inset-y-0 left-0 z-40 flex w-[244px] flex-col border-r border-border bg-surface-2 transition-[width,transform] md:sticky md:top-0 md:h-screen md:translate-x-0",
+          "fixed inset-y-0 left-0 z-40 flex w-[244px] flex-col border-r border-border bg-surface transition-[width,transform] motion-reduce:transition-none md:sticky md:top-0 md:h-screen md:translate-x-0",
           mobileOpen ? "visible translate-x-0" : "invisible -translate-x-full md:visible",
           collapsed ? "md:w-[68px]" : "md:w-[244px]",
         )}
       >
         <div className={cn("flex h-[60px] items-center gap-2.5 border-b border-border px-4", collapsed && "md:justify-center md:px-0")}>
-          <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-accent text-accent-contrast shadow-sm"><Hexagon className="size-[18px]" aria-hidden strokeWidth={2.2} /></span>
+          <span className="flex size-8 shrink-0 items-center justify-center rounded-lg border border-accent/35 bg-accent-bg text-accent"><Hexagon className="size-[18px]" aria-hidden strokeWidth={2.2} /></span>
           <span className={cn("min-w-0", collapsed && "md:sr-only")}>
             <span className="block text-[16px] font-semibold tracking-[-0.04em] text-fg">BuildSphere</span>
             <span className="block text-[11px] font-normal tracking-normal text-subtle">Engineering workspace</span>
@@ -209,36 +209,46 @@ function Sidebar({ collapsed, mobileOpen, onCloseMobile, onToggle }: { collapsed
         </div>
         <nav className="flex-1 space-y-5 overflow-y-auto px-3 py-5" aria-label="Main navigation">
           {memberships.length>0&&<label className="block text-xs text-muted md:hidden">Workspace<select aria-label="Mobile workspace" className="mt-2 min-h-[44px] w-full rounded border border-border bg-surface-2 p-2 text-fg" value={current?.organization.id??""} onChange={event=>{setCurrent(event.target.value);onCloseMobile();router.push("/");}}>{memberships.map(m=><option key={m.organization.id} value={m.organization.id}>{m.organization.name}</option>)}</select></label>}
+          <ul aria-label="Workspace" className="space-y-0.5">
+            {GLOBAL_NAV.filter(item => item.href === "/" || item.href === "/projects").map(item => (
+              <li key={item.label}><NavLink item={item} href={item.href ?? null} collapsed={collapsed} active={isGlobalActive(item.href ?? "", pathname)} /></li>
+            ))}
+          </ul>
+          {projectId && <section aria-label="Project tools" className="space-y-1 border-t border-border pt-4">
+            <Link href={`/projects/${projectId}`} className={cn("mb-2 block truncate rounded-md px-2.5 py-2 text-sm font-semibold hover:bg-surface-2", collapsed && "md:sr-only")}>
+              {project.data?.name ?? `Project ${shortId(projectId)}`}
+            </Link>
+            {PROJECT_OBJECTIVES.map(({ label, icon: Icon, routes }, index) => (
+              <details key={`${projectId}/${routeProject}/${activeSection}/${label}/${mode}`} open={professional || routes.includes(activeSection) || (routeProject && !activeSection && index === 0)} className="group">
+                <summary title={label} className={cn("flex min-h-10 cursor-pointer list-none items-center gap-2 rounded-md px-2.5 text-sm font-medium text-fg hover:bg-surface-2 [&::-webkit-details-marker]:hidden", collapsed && "md:justify-center md:px-0")}>
+                  <Icon size={16} className="shrink-0 text-accent" aria-hidden />
+                  <span className={cn("flex-1", collapsed && "md:sr-only")}>{label}</span>
+                  <ChevronRight size={14} className={cn("shrink-0 text-muted group-open:rotate-90", collapsed && "md:hidden")} aria-hidden />
+                </summary>
+                <ul className={cn("ml-4 space-y-0.5 border-l border-border pl-2", collapsed && "md:ml-0 md:border-0 md:pl-0")}>
+                  {routes.map(route => {
+                    const item = PROJECT_NAV.find(entry => entry.projectPath === route);
+                    if (!item) return null;
+                    return <li key={route}><NavLink item={item} href={`/projects/${projectId}/${route}`} collapsed={collapsed} active={activeSection === route} /></li>;
+                  })}
+                </ul>
+              </details>
+            ))}
+          </section>}
+          <section aria-label="Workspace operations" className="border-t border-border pt-3">
+            <p className={cn("mb-1 px-2.5 text-xs text-muted", collapsed && "md:sr-only")}>Workspace operations</p>
+            <ul className="space-y-0.5">
+              {GLOBAL_NAV.filter(item => item.href !== "/" && item.href !== "/projects").map(item => (
+                <li key={item.label}><NavLink item={item} href={item.href ?? null} collapsed={collapsed} active={isGlobalActive(item.href ?? "", pathname)} /></li>
+              ))}
+            </ul>
+          </section>
           <label className="block text-xs text-muted">
             <span className={collapsed ? "sr-only" : "mb-1 block"}>Experience</span>
             <select className="w-full rounded-lg border border-border bg-surface-2 p-2 text-fg" value={professional ? "professional" : "guided"} onChange={e => setMode(e.target.value)}>
               <option value="guided">Guided</option><option value="professional">Professional</option>
             </select>
           </label>
-          {[...new Set(GLOBAL_NAV.map((item) => item.group))].map((group) => (
-            <section key={group} aria-label={group}>
-              <p className={cn("mb-1.5 px-2.5 text-[11px] font-medium tracking-[0.04em] text-subtle", collapsed && "md:sr-only")}>{group}</p>
-              <ul className="space-y-0.5">
-                {GLOBAL_NAV.filter((item) => item.group === group).map((item) => (
-                  <li key={item.label}><NavLink item={item} href={item.href ?? null} collapsed={collapsed} active={isGlobalActive(item.href ?? "", pathname)} /></li>
-                ))}
-              </ul>
-            </section>
-          ))}
-          <section aria-label="Project tools" className="border-t border-border pt-4">
-            <p className={cn("mb-1 truncate px-2.5 text-[11px] font-medium tracking-[0.04em] text-subtle", collapsed && "md:sr-only")}>
-              {projectId ? (project.data?.name ?? `Project ${shortId(projectId)}`) : "Project tools"}
-            </p>
-            {[...new Set(tools.map((item) => item.group))].map((group) => <div key={group} className="mb-3 last:mb-0">
-              <p className={cn("mb-1 px-2.5 text-[11px] font-medium tracking-[0.04em] text-subtle", collapsed && "md:sr-only")}>{group}</p>
-              <ul className="space-y-0.5">
-              {tools.filter((item) => item.group === group).map((item) => {
-                const href = projectId ? `/projects/${projectId}/${item.projectPath}` : null;
-                return <li key={item.label}><NavLink item={item} href={href} collapsed={collapsed} disabled={!projectId} active={Boolean(href && pathname.startsWith(href))} /></li>;
-              })}
-              </ul>
-            </div>)}
-          </section>
         </nav>
         <button
           type="button"
@@ -374,8 +384,8 @@ function Topbar({ onOpenMenu, navigationOpen }: { onOpenMenu: () => void; naviga
             {projects.data?.filter((p) => !p.is_archived).map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
           </select>
         </label>}
-        <button type="button" onClick={() => window.dispatchEvent(new Event("bs-open-command"))} aria-label="Open page search (Ctrl K)" className="hidden h-9 items-center gap-2 rounded-lg border border-border bg-surface px-2.5 text-xs text-muted hover:border-border-strong hover:text-fg xl:flex">
-          <Command className="size-3.5" aria-hidden /> <span>Search pages</span><kbd className="rounded border border-border-strong bg-surface-2 px-1 py-0.5 font-mono text-[10px]">Ctrl K</kbd>
+        <button type="button" onClick={() => window.dispatchEvent(new Event("bs-open-command"))} aria-label="Open page search (Ctrl K)" className="flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-lg border border-border bg-surface px-2.5 text-xs text-muted hover:border-border-strong hover:text-fg md:min-h-9 md:min-w-9">
+          <Command className="size-3.5" aria-hidden /> <span className="hidden xl:inline">Search pages</span><kbd className="hidden xl:inline rounded border border-border-strong bg-surface-2 px-1 py-0.5 font-mono text-[10px]">Ctrl K</kbd>
         </button>
         <Button variant="ghost" size="md" onClick={() => setTheme(theme === "dark" ? "light" : "dark")} aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`} className="size-9 px-0">
           {theme === "dark" ? <Sun className="size-4" aria-hidden /> : <Moon className="size-4" aria-hidden />}

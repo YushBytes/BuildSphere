@@ -70,6 +70,12 @@ test("a person onboards, creates a workspace and project, and their idea persist
   const page = await fresh(browser);
   await onboard(page, "Alice");
   const project = await workspaceAndProject(page, "Alice");
+  await page.goto("/");
+  await page.getByRole("button", { name: "Open page search (Ctrl K)" }).click();
+  const search = page.getByRole("dialog", { name: "Search BuildSphere pages" });
+  await search.getByRole("textbox", { name: "Search pages" }).fill(project.name);
+  await search.getByRole("button", { name: new RegExp(`${project.name}.*Open project`) }).click();
+  await expect(page).toHaveURL(new RegExp(`/projects/${project.id}$`));
   await page.goto(`/projects/${project.id}/intelligence`);
   await page.getByLabel(/^Title/).fill("Class booking");
   await page.getByLabel(/^Description/).first().fill("Members book gym classes and pay online.");

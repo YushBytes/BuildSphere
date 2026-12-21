@@ -8,6 +8,7 @@ import {
   FolderGit2,
   Gauge,
   GitPullRequestArrow,
+  Compass,
   LayoutDashboard,
   type LucideIcon,
   Network,
@@ -45,7 +46,7 @@ export const PROJECT_NAV: NavItem[] = [
   { label: "Learn my project", icon: Brain, group: "Understand", projectPath: "learn", description: "Explore source, practise explanations and review progress" },
   { label: "Explore code", icon: SquareTerminal, group: "Understand", projectPath: "code", description: "Read source and inspect symbols" },
   { label: "Intelligence", icon: Brain, group: "Understand", projectPath: "intelligence", description: "Idea to Engineering Brief" },
-  { label: "Project Intelligence", icon: FolderGit2, group: "Understand", projectPath: "repository", description: "Repository analysis" },
+  { label: "Source & versions", icon: FolderGit2, group: "Understand", projectPath: "repository", description: "Import source and inspect repository analysis" },
   { label: "Project X-Ray", icon: Network, group: "Understand", projectPath: "xray", description: "Evidence-backed project graph" },
   { label: "Workflows", icon: Workflow, group: "Build", projectPath: "workflows", description: "Boom runs and tasks" },
   { label: "Agents", icon: Bot, group: "Build", projectPath: "agents", description: "Agent executions" },
@@ -63,6 +64,14 @@ export const PROJECT_NAV: NavItem[] = [
   { label: "Deployments", icon: Rocket, group: "Deliver", projectPath: "deployments", description: "Environments and deployments" },
   { label: "Artifacts", icon: Boxes, group: "Deliver", projectPath: "artifacts", description: "Stored artifacts" },
   { label: "Bench", icon: FlaskConical, group: "Platform", projectPath: "bench", description: "BuildSphere Bench evaluations" },
+  { label: "Project activity", icon: Activity, group: "Platform", projectPath: "activity", description: "Project audit history" },
+];
+
+export const PROJECT_OBJECTIVES = [
+  { label: "Understand", icon: Compass, routes: ["repository", "understand", "xray", "code", "learn", "intelligence"] },
+  { label: "Run & test", icon: FlaskConical, routes: ["preview", "user-testing", "backend-testing", "workflows", "agents", "sandbox"] },
+  { label: "Improve", icon: GitPullRequestArrow, routes: ["insights", "evolution", "quality", "recovery"] },
+  { label: "Release & operate", icon: PackageCheck, routes: ["delivery", "releases", "deployments", "artifacts", "secrets", "bench", "activity"] },
 ];
 
 export const SECTION_LABELS: Record<string, string> = Object.fromEntries(

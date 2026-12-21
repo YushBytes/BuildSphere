@@ -67,7 +67,11 @@ export function Landing() {
       </section>
       <section id="how-it-works" className={styles.workflow}>
         <h2>A path through<br/>your project.</h2>
-        <ol><li><h3>Bring the source</h3><p>Sign in, then import a repository or archive through the existing project tools. Private repository access requires its own authorization.</p></li><li><h3>Explore the structure</h3><p>Analyze the source, select an immutable snapshot, and follow the relationships between components.</p></li><li><h3>Check your understanding</h3><p>Read the evidence and ask focused questions. Broader V3 testing, voice guidance and evolution experiences follow in later phases.</p></li></ol>
+        <ol>
+          <li><h3>Bring the source</h3><p>Import a repository or archive. Private repository access requires separate authorization.</p></li>
+          <li><h3>Explore the structure</h3><p>Open an immutable source snapshot. Follow a feature from X-Ray into its code and ask the project guide about the evidence.</p></li>
+          <li><h3>Validate a change</h3><p>Run a supported application in a configured private preview, review browser and API test evidence, and compare findings across versions.</p></li>
+        </ol>
       </section>
       <section id="security" className={styles.security}>
         <Hexagon size={42} aria-hidden/><h2>Your project.<br/>Your authority.</h2><div><p>Private project APIs enforce account and workspace membership. Signing in does not grant access to another developer&apos;s source.</p><p>Local intelligence is available through the configured local model. Execution capabilities use separate authorization and configured isolation. Source analysis does not execute imported code.</p><Link href="/sign-in">Continue to secure sign-in <ArrowUpRight size={17} aria-hidden/></Link></div>

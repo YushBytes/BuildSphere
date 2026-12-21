@@ -107,7 +107,7 @@ Phase 14: Project Evolution and Revalidation. See the [consolidated engineering 
 
 Phase 15: Release Readiness and Improvement Lifecycle. Track engineering and environment-dependent evidence in the [Phase 15 report](phases/phase-15/DELIVERY.md). All applicable [release gates](PRE_PRODUCTION_RELEASE_CHECKLIST.md) require evidence before deployment, including complete authorized project-data erasure.
 
-Phase 16: Complete Product Refinement and Optimization.
+Phase 16: Complete Product Refinement and Optimization. Track changes, route coverage and open visual acceptance in the [Phase 16 delivery record](phases/phase-16/DELIVERY.md).
 
 Phase 17: Final Engineering Validation and Documentation. Reverify all authentication, private-source and erasure release evidence against the release configuration and exact commit; conditional local-development approval is insufficient for release.
 

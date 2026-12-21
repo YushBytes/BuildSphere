@@ -191,7 +191,7 @@ dialog::backdrop { background: rgba(3, 7, 12, 0.68); backdrop-filter: blur(3px);
 .bs-empty-project h2 { font-size:24px; letter-spacing:-.04em; }
 .bs-empty-project p { color:var(--muted); }
 .bs-nav-item { font-weight:450; }
-.bs-nav-active { box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 16%,transparent); }
+.bs-nav-active { box-shadow:inset 2px 0 var(--accent); }
 [data-shell=sidebar] { scrollbar-width:thin; }
 [data-shell=sidebar] nav { scrollbar-width:thin; scrollbar-color:var(--border) transparent; }
 .bs-entry { display:grid; grid-template-columns:1fr 1fr; min-height:calc(100vh - 24px); }

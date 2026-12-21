@@ -1,0 +1,25 @@
+# Phase 16 refinement checkpoint
+
+Baseline `35d5f7fe2bdee3c09c850682123fa95f0ef530f1` on `feature/buildsphere-v3`. Engineering and visual approval for Phase 16 remain open. The [release checklist](../../PRE_PRODUCTION_RELEASE_CHECKLIST.md) still governs production.
+
+| Surface | Change and evidence |
+|---|---|
+| Landing | Updated product narrative to describe the existing import, evidence, preview, testing and version workflows. Existing interactive public demonstration remains available. |
+| Home and project library | Kept the persisted portfolio and resume flow. Resume excludes archived entries and deduplicates the recent and library results in one pass. Baseline and shell candidate ran the create-and-open journey in desktop and mobile Chromium with captured API responses. |
+| Project overview | Timeline comes before project metadata and decisions. The route directory lives in the shell so the overview can focus on the project and its evidence. |
+| Acquisition, Understanding, Learning and Code Explorer | Reachable under Understand with the existing project IDs and route contracts. Individual visual and native workflow review remains open. |
+| X-Ray | Selection updates at most two instance colors. Hover picking is limited to one raycast per animation frame and clears on pointer exit. Teardown releases instanced mesh resources. The three primary modes and data contracts are preserved. Hardware/GPU comparison remains open. |
+| Voice, Preview and Testing Labs | Existing assistant entry and runtime routes remain available. Preview and both labs share Run & test. Native voice and runtime route review remains open. |
+| Insights and Evolution | Existing feature routes remain available under Improve. Feature-level walkthrough and visual acceptance remain open. |
+| Readiness, Settings, Privacy and platform tools | Existing routes remain addressable. Operational and release tools are available under Release & operate. No release gate or retention policy was changed. |
+
+The prior guided sidebar showed a fixed subset and could hide Preview, the testing labs, Insights and Evolution. Guided navigation now exposes all four project objectives, opening the active one. The Professional preference expands the complete directory. Search is available across viewport sizes, indexes authorized workspace project names, and uses a native modal for keyboard isolation, Escape and focus return. Desktop and mobile Chromium checks exercised search, focus return and the Preview destination with captured API responses.
+
+The shared graphite and teal tokens remain in use. The project grouping draws on [Linear's project navigation](https://linear.app/docs/projects) and the graph work retains [CodeCharta's contextual exploration model](https://codecharta.com/docs/visualization/user-controls/explore/) as a reference. Earlier visual research is recorded in [the design system](../../DESIGN_SYSTEM.md). The installed frontend design guidance informed hierarchy and progressive disclosure. Existing Three.js and native controls were reused without adding graphics, animation or component packages.
+
+## Open acceptance
+
+- Run actual integrated A–M journeys against representative projects and capture per-surface desktop, tablet and mobile evidence.
+- Measure bundle, navigation, actual GPU behavior and AI response/cancellation under comparable conditions. Browser test wall time does not establish a performance improvement.
+- Complete the product-wide visual and accessibility audit and obtain owner approval.
+- Verify hosted CI for the exact remote candidate. Keep Phase 17 and all production gates separate from this checkpoint.

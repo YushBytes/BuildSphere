@@ -93,6 +93,9 @@ export default function ProjectScene({ nodes, edges, selected, onSelect, mode }:
     }
     mesh.instanceMatrix.needsUpdate = true;
     if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
+    const visibleIndex = new Map(visible.map((node, index) => [node.id, index]));
+    const selectionColor = new THREE.Color("#e9b95f");
+    let highlighted = selection.current ? visibleIndex.get(selection.current) : undefined;
     scene.add(mesh);
     const allowed = mode === "flow" ? new Set(["CALLS","EXPOSES","READS_FROM","WRITES_TO"]) : null;
     const points: THREE.Vector3[] = [];
@@ -123,7 +126,7 @@ export default function ProjectScene({ nodes, edges, selected, onSelect, mode }:
       const frame=(time:number) => {
         const progress=Math.min(1,(time-started)/300), eased=1-Math.pow(1-progress,3);
         camera.position.lerpVectors(fromPosition,position,eased);controls.target.lerpVectors(fromTarget,target,eased);
-        controls.update();render();
+        if (!controls.update()) render();
         animationFrame=progress < 1 ? requestAnimationFrame(frame) : 0;
       };
       animationFrame=requestAnimationFrame(frame);
@@ -154,21 +157,38 @@ export default function ProjectScene({ nodes, edges, selected, onSelect, mode }:
         if (node) pick.current(node.id);
       }
     };
-    const pointerMove = (e: PointerEvent) => {
-      if (!e.buttons) {
-        const node = hit(e);
+    let hoverFrame = 0;
+    let hoverEvent: PointerEvent | undefined;
+    const clearHover = () => {
+      cancelAnimationFrame(hoverFrame);
+      hoverFrame = 0;
+      hoverEvent = undefined;
+      setHovered("");
+    };
+    const pointerMove = (event: PointerEvent) => {
+      if (event.buttons || event.pointerType === "touch") return;
+      hoverEvent = event;
+      if (hoverFrame) return;
+      hoverFrame = requestAnimationFrame(() => {
+        hoverFrame = 0;
+        const node = hoverEvent ? hit(hoverEvent) : undefined;
         setHovered(node?.path ?? node?.name ?? "");
-      }
+      });
     };
     const contextLost = (e: Event) => {e.preventDefault();setFailure(true);};
     renderer.domElement.addEventListener("pointerdown",pointerDown);
     renderer.domElement.addEventListener("pointerup",pointerUp);
     renderer.domElement.addEventListener("pointermove",pointerMove);
+    renderer.domElement.addEventListener("pointerleave",clearHover);
     renderer.domElement.addEventListener("webglcontextlost",contextLost);
     control.current = {
       reset:() => moveCamera(initialCamera,initialTarget),
       highlight:(id) => {
-        for (const [index,node] of visible.entries()) mesh.setColorAt(index,node.id === id ? new THREE.Color("#e9b95f") : colors[index]!);
+        const next = id ? visibleIndex.get(id) : undefined;
+        if (next === highlighted) return;
+        if (highlighted !== undefined) mesh.setColorAt(highlighted, colors[highlighted]!);
+        if (next !== undefined) mesh.setColorAt(next, selectionColor);
+        highlighted = next;
         if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
         render();
       },
@@ -181,13 +201,15 @@ export default function ProjectScene({ nodes, edges, selected, onSelect, mode }:
     return () => {
       control.current = null;
       stopAnimation();
+      cancelAnimationFrame(hoverFrame);
       observer.disconnect();
       controls.dispose();
       renderer.domElement.removeEventListener("pointerdown",pointerDown);
       renderer.domElement.removeEventListener("pointerup",pointerUp);
       renderer.domElement.removeEventListener("pointermove",pointerMove);
+      renderer.domElement.removeEventListener("pointerleave",clearHover);
       renderer.domElement.removeEventListener("webglcontextlost",contextLost);
-      geometry.dispose();material.dispose();edgeGeometry.dispose();edgeMaterial.dispose();
+      mesh.dispose();geometry.dispose();material.dispose();edgeGeometry.dispose();edgeMaterial.dispose();
       renderer.dispose();
       renderer.domElement.remove();
     };

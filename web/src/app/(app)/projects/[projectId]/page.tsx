@@ -9,7 +9,6 @@ import { useParams } from "next/navigation";
 import { useState } from "react";
 
 import { useRole } from "@/components/providers";
-import { PROJECT_NAV } from "@/components/shell/nav";
 import { ConfirmDialog } from "@/components/ui/dialog";
 import { Field, Input, Textarea } from "@/components/ui/form";
 import { PageHeader } from "@/components/ui/page";
@@ -78,6 +77,10 @@ export default function ProjectOverviewPage() {
           )}
           <ProjectEntry projectId={projectId}/>
           <ProjectJourney projectId={projectId}/>
+          <ProjectTimeline projectId={projectId} audit={audit} runs={latestRuns}/>
+          <details className="rounded-lg border border-border bg-surface px-5">
+            <summary className="cursor-pointer py-4 font-medium">Project details and decisions</summary>
+            <div className="space-y-5 pb-5">
           <DecisionJournal key={projectId} projectId={projectId}/>
           <div className="grid gap-4 lg:grid-cols-3">
             <Panel title="Project" className="lg:col-span-1">
@@ -93,13 +96,11 @@ export default function ProjectOverviewPage() {
                 <LifecycleItem href={`/projects/${projectId}/intelligence`} label="Intelligence" state={intel.data ? (intel.data.idea_revision ? `Idea r${intel.data.idea_revision} · ${intel.data.clarifications.open} open questions` : "No idea submitted") : intel.isError ? "Unavailable" : "…"} />
                 <LifecycleItem href={`/projects/${projectId}/quality`} label="Quality" state={latestQuality.data ? (latestQuality.data.items[0]?.gate_outcome ? `Latest gate: ${latestQuality.data.items[0].gate_outcome}` : latestQuality.data.items[0] ? humanize(latestQuality.data.items[0].status) : "No quality runs") : latestQuality.isError ? "Unavailable" : "…"} status={latestQuality.data?.items[0]?.gate_outcome ?? undefined} />
                 <LifecycleItem href={`/projects/${projectId}/workflows`} label="Workflows" state={latestRuns.data ? `${latestRuns.data.total} runs` : "…"} />
-                {PROJECT_NAV.filter((n) => !["intelligence", "quality", "workflows"].includes(n.projectPath ?? "")).map((n) => (
-                  <LifecycleItem key={n.label} href={`/projects/${projectId}/${n.projectPath}`} label={n.label} state={n.description} />
-                ))}
               </ul>
             </Panel>
           </div>
-          <ProjectTimeline projectId={projectId} audit={audit} runs={latestRuns}/>
+            </div>
+          </details>
           <ConfirmDialog
             open={archiving}
             onClose={() => setArchiving(false)}

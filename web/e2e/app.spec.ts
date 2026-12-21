@@ -191,6 +191,28 @@ test("light theme and Professional navigation remain accessible", async ({page})
   await expectAccessible(page);
 });
 
+test("project objectives and search keep the selected project in context", async ({ page }) => {
+  await api(page, base());
+  await page.goto("/");
+  await expect(page.getByRole("heading", { name: "Your projects, in focus." })).toBeVisible();
+  const search = page.getByRole("button", { name: "Open page search (Ctrl K)" });
+  await search.click();
+  const dialog = page.getByRole("dialog", { name: "Search BuildSphere pages" });
+  const input = dialog.getByRole("textbox", { name: "Search pages" });
+  await expect(input).toBeFocused();
+  await input.fill("Gym Booking");
+  await expect(dialog.getByRole("button", { name: /Gym Booking.*Open project/ })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(dialog).toBeHidden();
+  await expect(search).toBeFocused();
+  await openNav(page);
+  const projectTools = page.getByRole("region", { name: "Project tools" });
+  await projectTools.getByText("Run & test", { exact: true }).click();
+  const preview = projectTools.getByRole("link", { name: "Deployment Preview", exact: true });
+  await expect(preview).toBeVisible();
+  await expect(preview).toHaveAttribute("href", /\/projects\/[0-9a-f-]+\/preview$/);
+});
+
 test("first-time development onboarding continues to a project goal",async ({page,context}) => {
   await context.clearCookies();
   const posted=await api(page,{...base(),"POST platform/users":{...fx("platform_me"),id:USER,name:"New Engineer",email:"new@example.com"}});

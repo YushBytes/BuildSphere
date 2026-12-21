@@ -56,8 +56,17 @@ export function Workspace({libraryOnly=false}:{libraryOnly?:boolean}) {
   if(error)return <ErrorState error={error} onRetry={refetch}/>;
   if(!current)return <section className={styles.empty}><h1>Your workspace starts here</h1><p>Create or select a local workspace to organize your projects.</p><ButtonLink href="/settings" variant="primary">Create a workspace</ButtonLink></section>;
   const page=data.data;
-  const choices=[...(page?.recent??[]),...(page?.items??[])].filter((entry,i,all)=>!entry.project.is_archived&&all.findIndex(other=>other.project.id===entry.project.id)===i);
-  const featured=choices.find(entry=>entry.project.id===last)??page?.recent[0]??choices.find(entry=>entry.analysis_state==="ready")??choices[0];
+  const seenProjects = new Set<string>();
+  const choices = [...(page?.recent ?? []), ...(page?.items ?? [])].filter(entry => {
+    const { id, is_archived } = entry.project;
+    if (is_archived || seenProjects.has(id)) return false;
+    seenProjects.add(id);
+    return true;
+  });
+  const featured = choices.find(entry => entry.project.id === last)
+    ?? choices.find(entry => entry.recent)
+    ?? choices.find(entry => entry.analysis_state === "ready")
+    ?? choices[0];
   const invalidate=async()=>{
     await Promise.all([client.invalidateQueries({queryKey:["workspace-portfolio"]}),client.invalidateQueries({queryKey:["projects"]}),client.invalidateQueries({queryKey:["project"]})]);
   };
