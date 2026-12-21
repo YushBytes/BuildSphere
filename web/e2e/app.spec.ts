@@ -508,6 +508,8 @@ test("engineering decisions persist shared history and preserve superseded revis
     },
   });
   await page.goto(`/projects/${P}`);
+  const details = page.getByText("Project details and decisions", { exact: true });
+  await details.click();
   const journal=page.getByRole("region",{name:"Engineering decision journal",exact:true});
   await journal.getByRole("button",{name:"Record a decision",exact:true}).click();
   await journal.getByRole("textbox",{name:"Decision title",exact:true}).fill("Queue long-running work");
@@ -516,6 +518,7 @@ test("engineering decisions persist shared history and preserve superseded revis
   await journal.getByRole("button",{name:"Save decision",exact:true}).click();
   await expect(journal.getByRole("heading",{name:"Queue long-running work",exact:true})).toBeVisible();
   await page.reload();
+  await details.click();
   await journal.getByRole("button",{name:"Revise decision",exact:true}).click();
   await journal.getByRole("textbox",{name:"Decision",exact:true}).fill("Use two bounded workers");
   await journal.getByRole("button",{name:"Save decision",exact:true}).click();
