@@ -501,7 +501,7 @@ export default function UserTestingLab() {
                   )}
                   {active.includes(current.status) && (
                     <button
-                      disabled={action.isPending}
+                      disabled={action.isPending || create.isPending}
                       onClick={() => action.mutate({ name: "cancel" })}
                     >
                       <Square size={15} />

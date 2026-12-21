@@ -97,11 +97,15 @@ test("reviews an actual AI plan and measures private application journeys", asyn
     expect(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth)).toBe(false);
     await page.getByLabel("What should the simulated user accomplish?").fill("Inspect the nursery and cancel this test.");
     await page.getByLabel("I own this target").check();
+    const created = page.waitForResponse(response => response.url().endsWith("/user-testing/plans") && response.request().method() === "POST");
     await page.getByRole("button",{name:"Generate persona and task",exact:true}).click();
+    const cancellationSession = await (await created).json();
+    const cancelled = page.waitForResponse(response => response.url().endsWith(`/sessions/${cancellationSession.id}/cancel`));
     await page.getByRole("button",{name:"Cancel test",exact:true}).click({timeout:20_000});
+    expect((await cancelled).ok()).toBeTruthy();
     await expect.poll(async()=>{
-      const latest = await (await page.request.get(`${lab}/sessions`)).json();
-      return latest.items[0].status;
+      const current = await (await page.request.get(`${lab}/sessions/${cancellationSession.id}`)).json();
+      return current.status;
     },{timeout:45_000}).toBe("cancelled");
   } finally {
     await page.request.post(`${preview}/runs/${run.id}/stop`,{data:{version_id:fixture.version}});
