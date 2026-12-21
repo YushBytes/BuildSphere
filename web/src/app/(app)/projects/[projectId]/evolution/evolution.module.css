@@ -15,6 +15,20 @@
 .workspace h3 {
   margin: 1rem 0 0.5rem;
 }
+.revisionPair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 1px;
+  margin-block: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  overflow: hidden;
+  background: var(--border);
+}
+.revisionPair > div { min-width: 0; padding: 1rem 1.4rem; background: var(--surface); }
+.revisionPair h2 { margin: 0 0 .4rem; font-size: .875rem; color: var(--muted); }
+.revisionPair strong { font-family: var(--font-mono), monospace; font-size: 1.25rem; }
+.revisionPair a { display: inline-flex; align-items: center; min-height: 44px; }
 .workspace p,
 .workspace small,
 .workspace time {

@@ -179,6 +179,21 @@ export default function EvolutionPage() {
           Check for new imports
         </button>
       </div>
+      {ready && (
+        <section aria-label="Compared revisions" className={styles.revisionPair}>
+          {([
+            ["Baseline", revisions.find(row => row.version_id === before), before],
+            ["Candidate", revisions.find(row => row.version_id === after), after],
+          ] as const).map(([label, revision, version]) => (
+            <div key={label}>
+              <h2>{label}</h2>
+              <strong>{revision ? revisionLabel(revision) : version.slice(0, 12)}</strong>
+              <p>{revision?.ref || "Immutable snapshot"}</p>
+              <Link href={`/projects/${projectId}/code?version=${encodeURIComponent(version)}`} prefetch={false}>Inspect source</Link>
+            </div>
+          ))}
+        </section>
+      )}
       <nav aria-label="Version timeline" className={styles.timeline}>
         {history.map((row) => (
           <button

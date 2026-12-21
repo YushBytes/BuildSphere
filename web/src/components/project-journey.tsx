@@ -1,8 +1,8 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
+import { ArrowRight } from "lucide-react";
 import Link from "next/link";
-import { Panel } from "@/components/ui/primitives";
 import { intelligence, quality, repository, runs } from "@/lib/api/endpoints";
 import { itemsOf } from "@/lib/api/client";
 import { usePreference } from "@/lib/storage";
@@ -34,15 +34,31 @@ export function ProjectJourney({projectId}: {projectId:string}) {
   ] as const;
   const suggested=suggestedJourneyStage({objective,analysis:Boolean(analysed),idea:Boolean(brief.data?.idea_revision),requirements:Boolean(requirements && !requirements.stale),architecture:Boolean(architecture && !architecture.stale),quality:Boolean(gate),gate:gate?.gate_outcome});
   const next=steps.find(step => step.title === suggested)!;
-  return <Panel title="Your project journey" description="Open any stage and revisit it as the project changes. Evidence reflects the latest loaded records.">
-    <div className="mb-4 rounded-lg border border-accent/40 bg-accent-bg p-3">
-      <p className="text-sm font-medium">Suggested next step</p>
-      <Link className="text-sm text-accent underline" href={`/projects/${projectId}/${next.path}`}>{next.title} · {next.description}</Link>
-    </div>
-    <ol className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">{steps.map(step => <li key={step.title}>
-      <Link className="block h-full rounded-lg border border-border p-3 hover:border-accent" href={`/projects/${projectId}/${step.path}`}>
-        <h3 className="text-sm font-semibold">{step.title}</h3><p className="mt-1 text-xs text-muted">{step.description}</p><p className="mt-3 text-xs">{step.evidence}</p>
+  const href = (step: (typeof steps)[number]) => {
+    const analysis = step.path === "xray" && analysed ? `?analysis=${encodeURIComponent(analysed.id)}` : "";
+    return `/projects/${projectId}/${step.path}${analysis}`;
+  };
+  return <section aria-label="Your project journey" className="grid min-w-0 overflow-hidden rounded-2xl border border-border bg-surface lg:grid-cols-[minmax(15rem,1fr)_minmax(0,2fr)]">
+    <div className="flex flex-col items-start gap-4 border-b border-border bg-surface-2 p-5 sm:p-8 lg:border-b-0 lg:border-r">
+      <h2 className="text-sm font-medium text-muted">Suggested next step</h2>
+      <p className="text-balance text-3xl font-medium tracking-tight">{next.title}</p>
+      <p className="max-w-prose text-sm leading-relaxed text-muted">{next.description}</p>
+      <p className="text-sm">{next.evidence}</p>
+      <Link href={href(next)} className="inline-flex min-h-11 items-center gap-2 font-medium text-accent underline underline-offset-4">
+        Open {next.title.toLowerCase()} <ArrowRight size={17} aria-hidden />
       </Link>
-    </li>)}</ol>
-  </Panel>;
+    </div>
+    <div className="min-w-0 p-5 sm:p-8">
+      <h2 className="mb-3 text-lg font-semibold tracking-tight">Project journey</h2>
+      <ol className="divide-y divide-border">{steps.map(step => (
+        <li key={step.title}>
+          <Link href={href(step)} prefetch={false} title={step.description} className="grid min-h-11 grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1 rounded-md px-2 py-3 hover:bg-surface-2 sm:grid-cols-[minmax(7rem,1fr)_minmax(0,2fr)_auto]">
+            <span className="font-medium">{step.title}</span>
+            <span className="col-start-1 row-start-2 text-sm text-muted sm:col-start-2 sm:row-start-1">{step.evidence}</span>
+            <ArrowRight size={16} className="col-start-2 row-start-1 text-accent sm:col-start-3" aria-hidden />
+          </Link>
+        </li>
+      ))}</ol>
+    </div>
+  </section>;
 }

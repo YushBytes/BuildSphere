@@ -38,14 +38,21 @@ export default function RepositoryPage() {
     <div className="space-y-4">
       <PageHeader
         title="Project Intelligence"
-        description="Repository understanding from static analysis of an immutable snapshot. No repository code is executed; heuristic results are labelled as indicators."
+        description="Import source, choose an immutable version, and inspect the evidence from its static analysis."
         actions={current ? <>
-          <ButtonLink href={`/projects/${projectId}/understand`}>Understand source</ButtonLink>
+          <ButtonLink href={`/projects/${projectId}/understand?analysis=${encodeURIComponent(current.id)}&version=${encodeURIComponent(current.snapshot_id)}`}>Understand source</ButtonLink>
           <ButtonLink href={`/projects/${projectId}/xray?analysis=${current.id}`}><Network className="size-4" aria-hidden /> Open Project X-Ray</ButtonLink>
         </> : undefined}
       />
+      <nav aria-label="Source workspace" className="flex flex-wrap gap-x-5 border-y border-border text-sm">
+        <a href="#source-acquisition" className="inline-flex min-h-11 items-center text-accent underline underline-offset-4">Import source</a>
+        <a href="#source-evidence" className="inline-flex min-h-11 items-center text-accent underline underline-offset-4">Inspect analysis</a>
+        <a href="#source-history" className="inline-flex min-h-11 items-center text-accent underline underline-offset-4">Import history</a>
+      </nav>
+      <section id="source-acquisition" className="scroll-mt-28" aria-label="Import source">
       <AcquisitionWorkbench key={projectId} projectId={projectId} />
-      {requestedAnalysis && analyses.isSuccess && !current && <p role="alert">The requested analysis is unavailable in this project. Another source version has not been substituted.</p>}
+      </section>
+      <section id="source-history" className="scroll-mt-28" aria-label="Import history">
       <Panel title="Import history" bodyClassName="p-0">
         <QueryState query={imports} isEmpty={(d) => itemsOf(d).length === 0} empty={<EmptyState title="No imports yet" description="Import a public GitHub repository or upload a zip archive." />} compact>
           {(d) => (
@@ -59,13 +66,17 @@ export default function RepositoryPage() {
           )}
         </QueryState>
       </Panel>
+      </section>
+      <section id="source-evidence" className="space-y-4 scroll-mt-28" aria-label="Source evidence">
+      {requestedAnalysis && analyses.isSuccess && !current && <p role="alert">The requested analysis is unavailable in this project. Another source version has not been substituted.</p>}
       <QueryState query={analyses} isEmpty={(d) => itemsOf(d).length === 0} empty={<Panel><EmptyState title="No analyses yet" description="An analysis is created when an import completes." /></Panel>}>
         {() => (
           <>
             {list.length > 1 && (
-              <label className="flex items-center gap-2 text-xs text-muted">
+              <label className="flex flex-wrap items-center gap-2 text-xs text-muted">
                 Analysis
-                <Select value={current?.id ?? ""} onChange={(e) => setSelected(e.target.value)} className="w-80">
+                <Select value={current?.id ?? ""} onChange={(e) => setSelected(e.target.value)} className="w-full sm:w-80">
+                  {!current && <option value="" disabled>Choose an available analysis</option>}
                   {list.map((a) => <option key={a.id} value={a.id}>{formatDateTime(a.created_at)} · {a.status}</option>)}
                 </Select>
               </label>
@@ -74,6 +85,7 @@ export default function RepositoryPage() {
           </>
         )}
       </QueryState>
+      </section>
     </div>
   );
 }
@@ -112,14 +124,17 @@ function AnalysisView({ projectId, analysis }: { projectId: string; analysis: An
                   ["Graph", stats.graph ? `${stats.graph.nodes} nodes · ${stats.graph.edges} edges` : "—"],
                   ["Skipped", Object.entries(s.skipped).map(([k, v]) => `${humanize(k)}: ${v}`).join(" · ") || "none"],
                 ]} />
-                <div>
-                  <h3 className="mb-2 text-xs font-semibold uppercase tracking-wide text-subtle">Languages (files)</h3>
-                  <ul className="space-y-1.5">
+                <div className="border-t border-border pt-5">
+                  <h3 className="mb-3 text-sm font-semibold">Languages by source file</h3>
+                  {Object.keys(s.languages).length === 0 && <p className="text-sm text-muted">No language counts were recorded for this version.</p>}
+                  <ul className="divide-y divide-border">
                     {Object.entries(s.languages).sort((a, b) => b[1] - a[1]).map(([lang, n]) => (
-                      <li key={lang} className="flex items-center gap-2 text-xs">
-                        <span className="w-28 truncate">{lang}</span>
-                        <span className="h-1.5 rounded bg-accent" style={{ width: `${Math.max(4, (n / Math.max(1, s.file_count)) * 240)}px` }} aria-hidden />
-                        <span className="tabular text-muted">{n}</span>
+                      <li key={lang} className="grid grid-cols-[minmax(4rem,1fr)_minmax(3rem,3fr)_auto] items-center gap-3 py-2.5 text-sm">
+                        <span className="break-words">{lang}</span>
+                        <span className="h-2 overflow-hidden rounded-full bg-surface-2" aria-hidden>
+                          <span className="block h-full rounded-full bg-accent" style={{ width: `${Math.min(100, (n / Math.max(1, s.file_count)) * 100)}%` }} />
+                        </span>
+                        <span className="tabular text-muted">{n.toLocaleString()} <span className="sr-only">files</span></span>
                       </li>
                     ))}
                   </ul>
