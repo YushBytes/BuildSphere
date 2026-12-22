@@ -71,9 +71,9 @@
 .flat button[aria-pressed=true] { background:#242a3d; color:#ffdda6; }
 .labels span[data-selected=true] { box-shadow:0 4px 18px #0008; }
 
-.observatory { --panel:#172723; --scene:#101c20; --line:#3a514c; --muted-ink:#bbccc5; }
-.toolbar { background:#172723; }
-.stage { background:#101c20; }
-.labels span { background:#14251fee; color:#deeee5; border-color:#55766a; }
-.segment button[aria-pressed=true] { background:#abd8c7; border-color:#abd8c7; }
-.camera { background:#14251fee; border-color:#49675e; }
+.observatory { --panel:#1c253b; --scene:#131a2b; --line:#465777; --muted-ink:#c0cce2; }
+.toolbar { background:#1c253b; }
+.stage { background:#131a2b; }
+.labels span { background:#1c2841ee; color:#e2eaff; border-color:#647ca4; }
+.segment button[aria-pressed=true] { background:#f4c982; border-color:#f4c982; }
+.camera { background:#1c2841ee; border-color:#546a92; }

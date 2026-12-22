@@ -164,6 +164,11 @@
   align-items:center;
   min-height:32px
 }
+.tree>label:has(select) {
+  align-items:stretch;
+  flex-direction:column;
+}
+.tree select { width:100%;min-width:0; }
 .tree p,.inspector p {
   line-height:1.65;
   color:#cbd5e8

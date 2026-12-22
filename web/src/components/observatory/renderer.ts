@@ -51,7 +51,7 @@ export function mountObservatory(
 ): ObservatoryRenderer {
   const renderer = new THREE.WebGLRenderer({ antialias: quality === "cinematic", powerPreference: "low-power" });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, profiles[quality].dpr));
-  renderer.setClearColor("#101c20");
+  renderer.setClearColor("#131a2b");
   renderer.setSize(1, 1);
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.34;
@@ -66,12 +66,12 @@ export function mountObservatory(
   controls.maxDistance = 280;
   controls.maxPolarAngle = Math.PI * .48;
   const world = new THREE.Scene();
-  world.fog = new THREE.FogExp2("#101c20", .005);
-  world.add(new THREE.HemisphereLight("#d7e5ff", "#151d19", 1.1));
+  world.fog = new THREE.FogExp2("#131a2b", .005);
+  world.add(new THREE.HemisphereLight("#d7e5ff", "#1c253b", 1.1));
   const key = new THREE.DirectionalLight("#fff0d7", 3.2);
   key.position.set(-6, 12, 3);
   world.add(key);
-  const rim = new THREE.DirectionalLight("#8bdfcf", quality === "cinematic" ? 2.7 : 1.0);
+  const rim = new THREE.DirectionalLight("#9fb7ef", quality === "cinematic" ? 2.7 : 1.0);
   rim.position.set(5, 3, -7);
   world.add(rim);
   const floor = new THREE.Mesh(
@@ -331,7 +331,7 @@ export function mountObservatory(
     for (const node of layout.nodes) positions.set(node.id, node);
     const transform = new THREE.Object3D();
     const slabs = new RoundedBoxGeometry(1, .28, 1, 1, .12);
-    const slabMaterial = new THREE.MeshStandardMaterial({ color: "#48645e", roughness: .48, metalness: .32 });
+    const slabMaterial = new THREE.MeshStandardMaterial({ color: "#51668b", roughness: .48, metalness: .32 });
     const platforms = new THREE.InstancedMesh(slabs, slabMaterial, layout.districts.length);
     layout.districts.forEach((group, index) => {
       transform.position.set(group.x, (group.y ?? 0) - .15, group.z);
