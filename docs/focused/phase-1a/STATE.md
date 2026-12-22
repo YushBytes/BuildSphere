@@ -1,3 +1,33 @@
+# BuildSphere · Concept C review
+
+Direction C selected. Refined screens await owner approval. Phase 1B remains blocked. Open concept-c.html from a checkout or download and open in a browser (system font fallback). Earlier A/B review preserved below. No production changes.
+
+Use Explore example, edit an input, Run and Trace the architecture. The three small JavaScript pipelines run locally and show their own functions. Hand-set word weights illustrate classification. No project execution, repository access, or live AI. Each sample is linear. Dynamic graph discovery and immutable citations remain production requirements.
+
+Original layered mark and function diagrams, Manrope, graphite, mint, blue and violet. Step animation carries data between functions. A 21st.dev exploded layer thumbnail informed the composition. No external component code.
+
+Chrome reduced motion checked across three screens, three samples and six widths from 360 to 1920. No horizontal document overflow. Desktop web sample axe scans clean. Edited examples returned 1 of 3 notes, Negative, and 200. No production acceptance or seven-job CI claim.
+
+## Landing
+
+![Desktop Landing](c0-1440.webp)
+
+![Mobile Landing](c0-390.webp)
+
+## Understanding
+
+![Desktop Understanding](c1-1440.webp)
+
+![Mobile Understanding](c1-390.webp)
+
+## Architecture
+
+![Desktop Architecture](c2-1440.webp)
+
+![Mobile Architecture](c2-390.webp)
+
+---
+
 # BuildSphere · Phase 1A
 
 **Awaiting owner choice.** Open index.html locally in Chrome. Switch concept and screen in the footer. The Mixbox data, source excerpts and analysis steps are illustrative. No uploads, network calls, models or live credentials. Visualize, Learn and Master are previews only.
