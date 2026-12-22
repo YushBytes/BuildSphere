@@ -84,7 +84,7 @@ export default function PreviewPage() {
   const canStart = recipe.data?.runtime.available && recipe.data.stack && !recipe.data.blockers.length && !active.includes(run?.stage ?? "");
   const document = matching?.stage === "running" && live.data && live.data.run_id === matching.id && live.data.version_id === version ? live.data : null;
   const viewport = devices[device]!;
-  const frameScale = canvasWidth ? Math.min(1, Math.max(.5, canvasWidth / viewport.width)) : 1;
+  const frameScale = canvasWidth ? Math.min(1, canvasWidth / viewport.width) : 1;
   const error = change.error ?? current.error ?? recipe.error ?? snapshots.error;
 
   return <section className={styles.workspace} aria-labelledby="deployment-preview-heading">
@@ -119,6 +119,9 @@ export default function PreviewPage() {
           </div> : <div className={styles.empty}>
             <Monitor size={38} strokeWidth={1.15}/><h2>{matching ? stageNames[matching.stage] ?? matching.stage : "No application running"}</h2>
             <p>{live.error?.message ?? matching?.reason ?? recipe.data?.runtime.reason ?? recipe.data?.blockers[0] ?? (version ? "Start the selected source version to view its actual HTTP response." : "Import a source version to check whether it can run here.")}</p>
+            {snapshots.isSuccess && versions.length === 0 && (
+              <Link className={styles.emptyAction} href={`/projects/${projectId}/repository#source-acquisition`}>Import a source version</Link>
+            )}
           </div>}
         </div>
         {matching?.stage === "running" && (

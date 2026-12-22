@@ -356,6 +356,13 @@ test("laptop and tablet layouts preserve readable workspace controls",async ({pa
     await page.goto("/");
     await expect(page.getByRole("heading",{name:"Your projects, in focus.",exact:true})).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth<=window.innerWidth+1)).toBe(true);
+    if (label === "tablet") {
+      const toggle = page.getByRole("button", { name: "Open navigation" });
+      await toggle.click();
+      await expect(page.getByRole("dialog", { name: "Primary" })).toBeVisible();
+      await page.keyboard.press("Escape");
+      await expect(toggle).toBeFocused();
+    }
     await expectAccessible(page);
     await capture(page,`home-${label}`);
   }

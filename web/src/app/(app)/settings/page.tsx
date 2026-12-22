@@ -205,13 +205,13 @@ function CapabilitiesSection() {
     >
       <div className="space-y-4">
         <CapabilityNotice caps={caps.data} />
-        <div className="grid gap-4 lg:grid-cols-2">
-          <div>
+        <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">
+          <div className="min-w-0">
             <h3 className="mb-1 text-xs font-semibold uppercase tracking-wide text-subtle">Delivery policy {policy.data ? `(${policy.data.effective_version})` : ""}</h3>
             <QueryState query={policy} compact>{(p) => <JsonView value={p.effective} label="Effective delivery policy" />}</QueryState>
             <p className="mt-1 text-xs text-muted">Policies are versioned and changed by owners/admins through the API; every change is audited.</p>
           </div>
-          <div>
+          <div className="min-w-0">
             <h3 className="mb-1 text-xs font-semibold uppercase tracking-wide text-subtle">Quality Guardian capabilities</h3>
             <QueryState query={qcaps} compact>{(q) => <JsonView value={{ sandbox_available: q.sandbox_available, runtime_profile: q.runtime_profile, advisory_database: q.advisory_database, support: q.support }} label="Quality capabilities" />}</QueryState>
           </div>

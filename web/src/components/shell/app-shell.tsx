@@ -127,13 +127,13 @@ function NavLink({ item, href, active, collapsed, disabled }: { item: NavItem; h
   const content = (
     <>
       <Icon className="size-4 shrink-0" aria-hidden />
-      <span className={cn("truncate", collapsed && "md:sr-only")}>{item.label}</span>
+      <span className={cn("truncate", collapsed && "lg:sr-only")}>{item.label}</span>
     </>
   );
   const cls = cn(
-    "bs-nav-item group flex h-10 min-h-[44px] md:min-h-0 items-center gap-2.5 rounded-md px-2.5 text-[13px] transition-colors",
+    "bs-nav-item group flex h-10 min-h-[44px] lg:min-h-0 items-center gap-2.5 rounded-md px-2.5 text-[13px] transition-colors",
     active ? "bs-nav-active bg-accent-bg text-fg" : "text-muted hover:bg-surface-2 hover:text-fg",
-    collapsed && "md:justify-center md:px-0",
+    collapsed && "lg:justify-center lg:px-0",
   );
   if (disabled || !href) {
     return (
@@ -156,7 +156,7 @@ function Sidebar({ collapsed, mobileOpen, onCloseMobile, onToggle }: { collapsed
   const {current,memberships,setCurrent}=useWorkspace();
   useEffect(()=>{
     if(!mobileOpen)return;
-    const media=window.matchMedia("(min-width:768px)");
+    const media=window.matchMedia("(min-width: 64rem)");
     if(media.matches)return;
     const previous=document.activeElement as HTMLElement|null;
     const overflow=document.body.style.overflow;
@@ -182,7 +182,7 @@ function Sidebar({ collapsed, mobileOpen, onCloseMobile, onToggle }: { collapsed
   const project = useQuery({ queryKey: ["project", projectId], queryFn: ({ signal }) => platform.project(projectId as string, signal), enabled: Boolean(projectId) });
   return (
     <>
-      {mobileOpen && <div className="fixed inset-0 z-30 bg-black/60 md:hidden" onClick={onCloseMobile} aria-hidden />}
+      {mobileOpen && <div className="fixed inset-0 z-30 bg-black/60 lg:hidden" onClick={onCloseMobile} aria-hidden />}
       <aside
         ref={navigationRef}
         role={mobileOpen?"dialog":undefined}
@@ -192,40 +192,40 @@ function Sidebar({ collapsed, mobileOpen, onCloseMobile, onToggle }: { collapsed
         style={{ top: "var(--bs-dev-banner-height, 0px)", height: "calc(100vh - var(--bs-dev-banner-height, 0px))" }}
         aria-label="Primary"
         className={cn(
-          "fixed inset-y-0 left-0 z-40 flex w-[244px] flex-col border-r border-border bg-surface transition-[width,transform] motion-reduce:transition-none md:sticky md:top-0 md:h-screen md:translate-x-0",
-          mobileOpen ? "visible translate-x-0" : "invisible -translate-x-full md:visible",
-          collapsed ? "md:w-[68px]" : "md:w-[244px]",
+          "fixed inset-y-0 left-0 z-40 flex w-[244px] flex-col border-r border-border bg-surface transition-[width,transform] motion-reduce:transition-none lg:sticky lg:top-0 lg:h-screen lg:translate-x-0",
+          mobileOpen ? "visible translate-x-0" : "invisible -translate-x-full lg:visible",
+          collapsed ? "lg:w-[68px]" : "lg:w-[244px]",
         )}
       >
-        <div className={cn("flex h-[60px] items-center gap-2.5 border-b border-border px-4", collapsed && "md:justify-center md:px-0")}>
+        <div className={cn("flex h-[60px] items-center gap-2.5 border-b border-border px-4", collapsed && "lg:justify-center lg:px-0")}>
           <span className="flex size-8 shrink-0 items-center justify-center rounded-lg border border-accent/35 bg-accent-bg text-accent"><Hexagon className="size-[18px]" aria-hidden strokeWidth={2.2} /></span>
-          <span className={cn("min-w-0", collapsed && "md:sr-only")}>
+          <span className={cn("min-w-0", collapsed && "lg:sr-only")}>
             <span className="block text-[16px] font-semibold tracking-[-0.04em] text-fg">BuildSphere</span>
             <span className="block text-[11px] font-normal tracking-normal text-subtle">Engineering workspace</span>
           </span>
-          <button type="button" className="ml-auto inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded p-1 text-muted hover:text-fg md:hidden" onClick={onCloseMobile} aria-label="Close navigation">
+          <button type="button" className="ml-auto inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded p-1 text-muted hover:text-fg lg:hidden" onClick={onCloseMobile} aria-label="Close navigation">
             <X className="size-4" aria-hidden />
           </button>
         </div>
         <nav className="flex-1 space-y-5 overflow-y-auto px-3 py-5" aria-label="Main navigation">
-          {memberships.length>0&&<label className="block text-xs text-muted md:hidden">Workspace<select aria-label="Mobile workspace" className="mt-2 min-h-[44px] w-full rounded border border-border bg-surface-2 p-2 text-fg" value={current?.organization.id??""} onChange={event=>{setCurrent(event.target.value);onCloseMobile();router.push("/");}}>{memberships.map(m=><option key={m.organization.id} value={m.organization.id}>{m.organization.name}</option>)}</select></label>}
+          {memberships.length>0&&<label className="block text-xs text-muted lg:hidden">Workspace<select aria-label="Mobile workspace" className="mt-2 min-h-[44px] w-full rounded border border-border bg-surface-2 p-2 text-fg" value={current?.organization.id??""} onChange={event=>{setCurrent(event.target.value);onCloseMobile();router.push("/");}}>{memberships.map(m=><option key={m.organization.id} value={m.organization.id}>{m.organization.name}</option>)}</select></label>}
           <ul aria-label="Workspace" className="space-y-0.5">
             {GLOBAL_NAV.filter(item => item.href === "/" || item.href === "/projects").map(item => (
               <li key={item.label}><NavLink item={item} href={item.href ?? null} collapsed={collapsed} active={isGlobalActive(item.href ?? "", pathname)} /></li>
             ))}
           </ul>
           {projectId && <section aria-label="Project tools" className="space-y-1 border-t border-border pt-4">
-            <Link href={`/projects/${projectId}`} className={cn("mb-2 block truncate rounded-md px-2.5 py-2 text-sm font-semibold hover:bg-surface-2", collapsed && "md:sr-only")}>
+            <Link href={`/projects/${projectId}`} className={cn("mb-2 block truncate rounded-md px-2.5 py-2 text-sm font-semibold hover:bg-surface-2", collapsed && "lg:sr-only")}>
               {project.data?.name ?? `Project ${shortId(projectId)}`}
             </Link>
             {PROJECT_OBJECTIVES.map(({ label, icon: Icon, routes }, index) => (
               <details key={`${projectId}/${routeProject}/${activeSection}/${label}/${mode}`} open={professional || routes.includes(activeSection) || (routeProject && !activeSection && index === 0)} className="group">
-                <summary title={label} className={cn("flex min-h-10 cursor-pointer list-none items-center gap-2 rounded-md px-2.5 text-sm font-medium text-fg hover:bg-surface-2 [&::-webkit-details-marker]:hidden", collapsed && "md:justify-center md:px-0")}>
+                <summary title={label} className={cn("flex min-h-10 cursor-pointer list-none items-center gap-2 rounded-md px-2.5 text-sm font-medium text-fg hover:bg-surface-2 [&::-webkit-details-marker]:hidden", collapsed && "lg:justify-center lg:px-0")}>
                   <Icon size={16} className="shrink-0 text-accent" aria-hidden />
-                  <span className={cn("flex-1", collapsed && "md:sr-only")}>{label}</span>
-                  <ChevronRight size={14} className={cn("shrink-0 text-muted group-open:rotate-90", collapsed && "md:hidden")} aria-hidden />
+                  <span className={cn("flex-1", collapsed && "lg:sr-only")}>{label}</span>
+                  <ChevronRight size={14} className={cn("shrink-0 text-muted group-open:rotate-90", collapsed && "lg:hidden")} aria-hidden />
                 </summary>
-                <ul className={cn("ml-4 space-y-0.5 border-l border-border pl-2", collapsed && "md:ml-0 md:border-0 md:pl-0")}>
+                <ul className={cn("ml-4 space-y-0.5 border-l border-border pl-2", collapsed && "lg:ml-0 lg:border-0 lg:pl-0")}>
                   {routes.map(route => {
                     const item = PROJECT_NAV.find(entry => entry.projectPath === route);
                     if (!item) return null;
@@ -236,7 +236,7 @@ function Sidebar({ collapsed, mobileOpen, onCloseMobile, onToggle }: { collapsed
             ))}
           </section>}
           <section aria-label="Workspace operations" className="border-t border-border pt-3">
-            <p className={cn("mb-1 px-2.5 text-xs text-muted", collapsed && "md:sr-only")}>Workspace operations</p>
+            <p className={cn("mb-1 px-2.5 text-xs text-muted", collapsed && "lg:sr-only")}>Workspace operations</p>
             <ul className="space-y-0.5">
               {GLOBAL_NAV.filter(item => item.href !== "/" && item.href !== "/projects").map(item => (
                 <li key={item.label}><NavLink item={item} href={item.href ?? null} collapsed={collapsed} active={isGlobalActive(item.href ?? "", pathname)} /></li>
@@ -253,7 +253,7 @@ function Sidebar({ collapsed, mobileOpen, onCloseMobile, onToggle }: { collapsed
         <button
           type="button"
           onClick={onToggle}
-          className="hidden h-11 items-center justify-center gap-2 border-t border-border text-xs text-muted hover:bg-surface-2 hover:text-fg md:flex"
+          className="hidden h-11 items-center justify-center gap-2 border-t border-border text-xs text-muted hover:bg-surface-2 hover:text-fg lg:flex"
           aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
         >
           {collapsed ? <ChevronsRight className="size-4" aria-hidden /> : <><ChevronsLeft className="size-4" aria-hidden /> Collapse</>}
@@ -339,7 +339,7 @@ function Topbar({ onOpenMenu, navigationOpen }: { onOpenMenu: () => void; naviga
     relationship_id:page === "code" ? null : params.get("relationship"),topic_id:page === "code" ? null : params.get("topic"),step_id:page === "code" ? null : params.get("step"),finding_id:params.get("finding")};
   return (
     <header style={{ top: pathname === "/" || pathname === "/projects" ? undefined : "var(--bs-dev-banner-height, 0px)" }} className={cn("z-20 flex h-[60px] items-center gap-3 border-b border-border bg-bg/95 px-3 backdrop-blur-xl md:px-7 lg:px-9",pathname === "/" || pathname === "/projects" ? "relative" : "sticky top-0")}>
-      <button type="button" className="flex size-10 min-h-[44px] min-w-[44px] items-center justify-center rounded-lg text-muted hover:bg-surface-2 hover:text-fg md:hidden" onClick={onOpenMenu} aria-label="Open navigation" aria-expanded={navigationOpen} aria-controls="primary-navigation">
+      <button type="button" className="flex size-10 min-h-[44px] min-w-[44px] items-center justify-center rounded-lg text-muted hover:bg-surface-2 hover:text-fg lg:hidden" onClick={onOpenMenu} aria-label="Open navigation" aria-expanded={navigationOpen} aria-controls="primary-navigation">
         <Menu className="size-5" aria-hidden />
       </button>
       <Breadcrumbs />

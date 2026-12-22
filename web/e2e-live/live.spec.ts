@@ -43,6 +43,14 @@ test("an owner confirms an archived project's erasure and can read the durable f
   const page = await fresh(browser);
   await onboard(page, "PrivacyOwner");
   const project = await workspaceAndProject(page, "PrivacyOwner");
+  await page.goto("/settings");
+  await expect(page.getByLabel("Effective delivery policy", { exact: true })).toBeVisible();
+  const desktop = page.viewportSize();
+  for (const width of [820, 390]) {
+    await page.setViewportSize({ width, height: 844 });
+    await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+  }
+  if (desktop) await page.setViewportSize(desktop);
   const archived = await page.request.post(`/api/bs/platform/projects/${project.id}/archive`);
   expect(archived.ok()).toBeTruthy();
   await page.goto("/settings");

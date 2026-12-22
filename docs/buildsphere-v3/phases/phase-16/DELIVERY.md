@@ -47,3 +47,21 @@ Project overview replaces the equal-weight stage cards with a recommendation and
 Understanding and Learning carry the source version, analysis and selected topic into related tools. The Voice Guide places the current source and playback state beside its audio visualization and keeps less-frequent controls in a disclosure. Testing Labs link between browser and API evidence for a running private preview. The privacy inventory presents countable database records with a separate explanation of maintenance checks.
 
 The continuous hosted scenario uses one private preview for runtime diagnosis, AI-assisted browser testing, a disposable form submission, and a read-only backend assertion on the saved value. It records the API result and verifies that the preview stops. The local Docker host has no gVisor runtime. The hosted runner is required to execute this exact isolation and PID coverage.
+
+## Visual audit and route acceptance
+
+The audit compares Chrome at 1440×960, 820×1000, and 390×844 on the same disposable imported source and local API. It includes actual loaded, empty, and unavailable states. Hosted runtime evidence remains distinct from local screenshots. The audit found that Settings policy JSON expanded the document to 1,079 px at 820 px and 825 px at 390 px. Settings now constrains its code panes. Tablet navigation uses the existing keyboard-managed drawer so the workspace receives the available width. Passive Preview fits the emulated viewport to the canvas at phone widths and links directly to import when there is no source.
+
+| Routes | Acceptance checks |
+|---|---|
+| Landing, home, project library and overview | Public source trace, project entry, resume, navigation and responsive hierarchy |
+| Acquisition, Understanding and Learning | Source identity, context handoffs, evidence and empty states |
+| X-Ray and Code Explorer | Hardware-rendered scene, scoped source, selection and accessible alternatives |
+| Voice Guide | Source context, text and playback controls. Physical capture and listening remain external checks |
+| Preview, Browser Testing and Backend Testing | Responsive layout, target scope and continuous private-preview evidence |
+| Insights and Evolution | Evidence review, empty states, version and comparison context |
+| Readiness, Settings and Privacy | Release evidence, constrained policy panes, confirmation and erasure receipts |
+
+The original [continuous walkthrough](https://github.com/YushBytes/BuildSphere/actions/runs/50876633425/artifacts/17472495912) records successful Browser and Backend Testing on a single source version. The release checklist still governs real provider, operational recovery and production readiness. Product-owner approval is outstanding.
+
+The corrected Settings and Preview build loaded 48 route/viewport combinations with HTTP 200 and no document overflow. The X-Ray entity benchmark used the same source and pointer-drag sequence on the Radeon hardware renderer. It drew 140 entities in Balanced and 200 in Cinematic, with p95 browser frame intervals of 16.8–16.9 ms across all six runs. These are per-viewport frame-clock samples, with differing drawable pixel areas between viewport sizes. They do not establish GPU execution time or a general speedup. The continuous hosted scenario records click-to-visible AI diagnosis and click-to-persisted cancellation timings.

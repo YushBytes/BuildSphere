@@ -19,8 +19,10 @@ test("reviews an actual AI plan and measures private application journeys", asyn
     await page.goto(`/projects/${fixture.project}/preview`);
     await expect(page.getByRole("img", { name: "Interactive application in the isolated browser" })).toBeVisible();
     await page.getByRole("button", { name: "Diagnose", exact: true }).click();
+    const diagnosisStarted = performance.now();
     await page.getByRole("button", { name: "Diagnose this run", exact: true }).click();
     await expect(page.getByRole("heading", { name: "AI hypothesis", exact: true })).toBeVisible({ timeout: 90_000 });
+    const diagnosisVisibleMs = Math.round(performance.now() - diagnosisStarted);
     await page.getByRole("navigation", { name: "Test this private preview" })
       .getByRole("link", { name: "Browser journeys", exact: true }).click();
     await page.getByLabel("What should the simulated user accomplish?").fill("A simulated gardener visits the greenhouse using the Visit greenhouse link.");
@@ -107,12 +109,12 @@ test("reviews an actual AI plan and measures private application journeys", asyn
       (await (await page.request.get(`${apiLab}/runs/${backendRun.id}`)).json()).status,
     { timeout: 45_000 }).toBe("passed");
     const outcome = await (await page.request.get(`${apiLab}/runs/${backendRun.id}`)).json();
-    await writeFile("test-results-preview/continuous-workflow.json", JSON.stringify({
+    const workflowEvidence = {
       source_version: fixture.version,
       preview_run: run.id,
       browser: { id: measured.id, status: measured.status },
       backend: { id: outcome.id, status: outcome.status, evidence: outcome.evidence },
-    }, null, 2));
+    };
     await page.reload();
     await expect(page.getByRole("button", { name: "Diagnose measured results", exact: true })).toBeVisible();
     await page.screenshot({ path: "test-results-preview/running-continuous-backend.png", fullPage: true });
@@ -144,12 +146,20 @@ test("reviews an actual AI plan and measures private application journeys", asyn
     await page.getByRole("button",{name:"Generate persona and task",exact:true}).click();
     const cancellationSession = await (await created).json();
     const cancelled = page.waitForResponse(response => response.url().endsWith(`/sessions/${cancellationSession.id}/cancel`));
+    const cancellationStarted = performance.now();
     await page.getByRole("button",{name:"Cancel test",exact:true}).click({timeout:20_000});
     expect((await cancelled).ok()).toBeTruthy();
     await expect.poll(async()=>{
       const current = await (await page.request.get(`${lab}/sessions/${cancellationSession.id}`)).json();
       return current.status;
     },{timeout:45_000}).toBe("cancelled");
+    await writeFile("test-results-preview/continuous-workflow.json", JSON.stringify({
+      ...workflowEvidence,
+      browser_timing_ms: {
+        diagnosis_click_to_hypothesis: diagnosisVisibleMs,
+        cancellation_click_to_persisted_status: Math.round(performance.now() - cancellationStarted),
+      },
+    }, null, 2));
   } finally {
     const stopped = await page.request.post(`${preview}/runs/${run.id}/stop`,{data:{version_id:fixture.version}});
     expect(stopped.status()).toBe(200);

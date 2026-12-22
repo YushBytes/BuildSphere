@@ -47,6 +47,11 @@ test("operates an isolated application browser through the real workspace", asyn
     await expect(page.getByText('"stage": "running"',{exact:false})).toBeVisible();
     await page.getByRole("button",{name:"Passive fallback",exact:true}).click();
     await expect(page.locator("iframe")).toBeVisible();
+    await page.getByRole("button",{name:"Desktop",exact:true}).click();
+    await expect.poll(() => page.locator("iframe").evaluate(frame => {
+      const canvas = frame.parentElement?.parentElement;
+      return Boolean(canvas && canvas.scrollWidth <= canvas.clientWidth + 1);
+    })).toBe(true);
     for (const [link, heading] of [
       ["Browser journeys", "AI User Testing Lab"],
       ["API workflows", "Backend Testing Lab"],
