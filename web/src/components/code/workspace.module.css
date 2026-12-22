@@ -1,12 +1,12 @@
 .explorer {
-  --code-surface: #101d20;
-  --code-line: #2b4144;
-  --code-quiet: #aac0bc;
-  --code-reader: #0b1519;
-  --code-strip: #122125;
-  --code-selected: #204237;
-  --code-hover: #1c3031;
-  --code-highlight: #23423788;
+  --code-surface: #171e31;
+  --code-line: #35425c;
+  --code-quiet: #b7c3dc;
+  --code-reader: #101524;
+  --code-strip: #1b2338;
+  --code-selected: #3c3242;
+  --code-hover: #26324c;
+  --code-highlight: #5b473c88;
   --obs-panel: var(--code-surface);
   --obs-paper: var(--code-reader);
   --obs-ink: var(--fg);
@@ -750,14 +750,14 @@
 }
 
 :global([data-theme="light"]) .explorer {
-  --code-surface: #f1f5f2;
-  --code-line: #c3d1c9;
-  --code-quiet: #465e55;
-  --code-reader: #fbfcf8;
-  --code-strip: #edf3ed;
-  --code-selected: #dcf0e4;
-  --code-hover: #e4eee8;
-  --code-highlight: #d7ecdf;
+  --code-surface: #fffcf6;
+  --code-line: #cbbfae;
+  --code-quiet: #505a70;
+  --code-reader: #fffdf9;
+  --code-strip: #f3eee4;
+  --code-selected: #f5e3c2;
+  --code-hover: #ece8df;
+  --code-highlight: #f4e7cc;
 }
 .intelligence textarea {
   width: 100%;

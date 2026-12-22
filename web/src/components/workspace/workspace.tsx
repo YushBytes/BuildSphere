@@ -70,33 +70,37 @@ export function Workspace({libraryOnly=false}:{libraryOnly?:boolean}) {
   const invalidate=async()=>{
     await Promise.all([client.invalidateQueries({queryKey:["workspace-portfolio"]}),client.invalidateQueries({queryKey:["projects"]}),client.invalidateQueries({queryKey:["project"]})]);
   };
-  return <div className={styles.workspace}>
+  return <div className={styles.workspace} data-library={libraryOnly || undefined}>
     <header className={styles.heading}>
       <div><p className={styles.context}>{current.organization.name}</p><h1>{libraryOnly?"Projects":"Your projects, in focus."}</h1>
-        <p>{page?`${page.summary.total??0} ${params.archived==="archived"?"archived ":""}projects · ${page.summary.ready??0} source-ready · ${(page.summary.running??0)+(page.summary.queued??0)} analyzing or queued`:"Source, context and your next step, together."}</p></div>
+        <p>{libraryOnly && page ? `${page.total} matching ${page.total===1?"project":"projects"}` : "Open a project, trace its source, and review the evidence."}</p></div>
       <ButtonLink href="/projects/new" variant="primary"><FolderPlus size={17} aria-hidden/>New project</ButtonLink>
     </header>
-    {!libraryOnly&&<UniversalEntry organization={current.organization.id} project={featured?.project.id} onIntent={text=>{setQuestion(text);setGuide(true);}}/>}
     {data.isPending&&<div role="status" className={styles.loadingBody}><span className="sr-only">Loading your authorized projects…</span>{!libraryOnly&&<div className={styles.resumeSkeleton} aria-hidden/>}<div className={styles.librarySkeleton} aria-hidden/></div>}
     {data.isError&&<ErrorState error={data.error} onRetry={()=>void data.refetch()}/>}
     {page&&<>
       {!libraryOnly&&featured&&<section className={styles.resume} aria-label="Continue working">
         <div className={styles.resumeCopy}><div className={styles.resumeHeader}><p className={styles.context}>{featured.recent?"Continue working":"In your workspace"}</p>
           {choices.length>1&&<label className={styles.focusPicker}>Working in<select value={featured.project.id} onChange={e=>remember(e.target.value)}>{choices.map(entry=><option key={entry.project.id} value={entry.project.id}>{entry.project.name}</option>)}</select></label>}
-          </div><h2>{featured.project.name}</h2><p className={styles.description}>{featured.project.description||"No description supplied."}</p>
+          </div><h2>{featured.project.name}</h2>{featured.project.description && <p className={styles.description}>{featured.project.description}</p>}
           <div className={styles.meta}><State entry={featured}/><span>{featured.source?`${featured.source.file_count} source files`:"Source not imported"}</span></div>
           <p className={styles.version}><GitBranch size={15} aria-hidden/>{featured.source?`Latest source · ${featured.source.ref??featured.source.source_type} · ${(featured.source.commit_sha??featured.source.manifest_sha256).slice(0,12)}`:"No source version yet"}</p>
           {featured.recent?.tool==="understand"&&featured.recent.version_id&&featured.recent.version_id!==featured.source?.id&&<p className={styles.small}>Resume opens your saved earlier source version.</p>}
           {featured.recent&&<p className={styles.small}><Clock3 size={14} aria-hidden/>Opened {relativeTime(featured.recent.last_opened_at)} · {featured.recent.tool}</p>}
           <div className={styles.actions}><ButtonLink variant="primary" href={featured.recent?.href??`/projects/${featured.project.id}/${featured.source&&featured.analysis_id?"understand":"repository"}`}>{featured.recent?"Resume work":featured.analysis_id?"Understand source":"Bring your source"}<ArrowUpRight size={16} aria-hidden/></ButtonLink>
             <Button onClick={()=>setGuide(!guide)} aria-expanded={guide}><Sparkles size={16} aria-hidden/>Project guide</Button></div>
-        </div><Link className={styles.mapLink} href={`/projects/${featured.project.id}/${featured.analysis_id?"understand":"repository"}`} aria-label={`Explore source of ${featured.project.name}`}><SourcePreview entry={featured}/><span>{featured.source?"Source inventory · bounded directory sample":"Add source to reveal its structure"}</span></Link>
+        </div><Link className={styles.mapLink} data-has-source={Boolean(featured.source && featured.preview.length)} href={`/projects/${featured.project.id}/${featured.analysis_id?"understand":"repository"}`} aria-label={`Explore source of ${featured.project.name}`}><SourcePreview entry={featured}/><span>{featured.source?"Source inventory · bounded directory sample":"Add source to reveal its structure"}</span></Link>
       </section>}
+      {!libraryOnly && !featured && (page.summary.total??0)===0 && <section className={styles.firstProject} aria-labelledby="first-project-title">
+        <div><FolderPlus size={24} aria-hidden/><h2 id="first-project-title">Start with a project</h2><p>Bring in a repository, archive, or API specification to explore its source and test how it works.</p></div>
+        <ButtonLink href="/projects/new" variant="primary">Create your first project<ArrowUpRight size={16} aria-hidden/></ButtonLink>
+      </section>}
+      {!libraryOnly && <UniversalEntry organization={current.organization.id} project={featured?.project.id} onIntent={text=>{setQuestion(text);setGuide(true);}}/>}
       {guide&&featured&&<section className={styles.guide} aria-label="Contextual project guide"><div className={styles.sectionTitle}><h2>Ask about {featured.project.name}</h2><Button onClick={()=>setGuide(false)}>Close guide</Button></div><Copilot key={`${featured.project.id}:${question}`} projectId={featured.project.id} page="home" initialQuestion={question} suggestions={["Explain this project's architecture","Where should I start reading the code?","What should I review next?"]}/></section>}
       {!libraryOnly&&featured&&<div className={styles.supporting}><details onToggle={event=>setEvidenceOpen(event.currentTarget.open)}><summary>Inspect project evidence</summary>{evidenceOpen&&<ProjectEvidence key={featured.project.id} projectId={featured.project.id}/>}</details><details onToggle={event=>setArchiveOpen(event.currentTarget.open)}><summary>Attach a repository archive</summary>{archiveOpen&&<ArchiveUpload key={featured.project.id} projectId={featured.project.id}/>}</details></div>}
       {!libraryOnly&&page.recent.length>0&&<nav className={styles.recent} aria-label="Recently opened projects"><span>Recently opened</span>{page.recent.slice(0,4).map(entry=><Link key={entry.project.id} href={entry.recent!.href}>{entry.project.name}<ArrowUpRight size={13} aria-hidden/></Link>)}</nav>}
       {page.attention.length>0&&<section className={styles.attention} aria-label="Projects needing attention">{page.attention.map(entry=><div key={entry.project.id}><span><strong>{entry.project.name}</strong> · {analysisLabels[entry.analysis_state]??entry.analysis_state}</span><Link href={entry.run?`/projects/${entry.project.id}/workflows/${entry.run.id}`:`/projects/${entry.project.id}/repository`}>Review task <ArrowUpRight size={14} aria-hidden/></Link></div>)}</section>}
-      <section aria-label="My projects" className={styles.library}>
+      {(libraryOnly || (page.summary.total??page.total)>0) && <section aria-label="My projects" className={styles.library}>
         <div className={styles.sectionTitle}><h2>{libraryOnly?"All projects":"My projects"}</h2><span className={styles.small}>{page.total} matching {page.total===1?"project":"projects"}{data.isFetching?" · Updating…":""}</span></div>
         <form className={styles.filters} key={`${params.q}:${params.language}`} onSubmit={event=>{event.preventDefault();const fields=new FormData(event.currentTarget);update({q:String(fields.get("q")??""),language:String(fields.get("language")??""),offset:0});}}>
           <label className={styles.search}><Search size={17} aria-hidden/><span className="sr-only">Search projects</span><input name="q" defaultValue={params.q} maxLength={200} placeholder="Search names or descriptions"/></label>
@@ -112,7 +116,7 @@ export function Workspace({libraryOnly=false}:{libraryOnly?:boolean}) {
           <div className={styles.rowActions}><ButtonLink href={`/projects/${entry.project.id}`} variant="ghost">Open<ArrowUpRight size={16} aria-hidden/></ButtonLink>{isAdmin&&<Button variant="ghost" aria-label={`Manage ${entry.project.name}`} onClick={()=>setManage(entry)}><Pencil size={16} aria-hidden/></Button>}</div>
         </article>)}</div>}
         {(page.total>page.limit||page.offset>0)&&<nav className={styles.pagination} aria-label="Project pages"><Button disabled={page.offset===0} onClick={()=>update({offset:Math.max(0,page.offset-page.limit)})}>Previous</Button><span>{Math.min(page.total,page.offset+1)}–{Math.min(page.total,page.offset+page.items.length)} of {page.total}</span><Button disabled={page.offset+page.limit>=page.total} onClick={()=>update({offset:page.offset+page.limit})}>Next</Button></nav>}
-      </section>
+      </section>}
       {!libraryOnly&&featured&&<div className={styles.bottom}><section><h2>Recent changes</h2>{page.activity.length?page.activity.map((activity,i)=><Link key={`${activity.project_id}:${i}`} href={`/projects/${activity.project_id}`}><span>{activity.project_name}<small>{activity.action.replaceAll("."," ")}</small></span><time>{relativeTime(activity.created_at)}</time></Link>):<p>No project activity recorded yet.</p>}</section><ProjectOnboarding projectId={featured.project.id}/></div>}
       <footer className={styles.footer}><span>Source facts and recorded activity. AI runs only when you ask.</span><Link href="/overview">Open operational dashboard <ArrowUpRight size={14} aria-hidden/></Link></footer>
     </>}

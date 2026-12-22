@@ -65,3 +65,5 @@ The audit compares Chrome at 1440×960, 820×1000, and 390×844 on the same disp
 The original [continuous walkthrough](https://github.com/YushBytes/BuildSphere/actions/runs/50876633425/artifacts/17472495912) records successful Browser and Backend Testing on a single source version. The release checklist still governs real provider, operational recovery and production readiness. Product-owner approval is outstanding.
 
 The corrected Settings and Preview build loaded 48 route/viewport combinations with HTTP 200 and no document overflow. The X-Ray entity benchmark used the same source and pointer-drag sequence on the Radeon hardware renderer. It drew 140 entities in Balanced and 200 in Cinematic, with p95 browser frame intervals of 16.8–16.9 ms across all six runs. These are per-viewport frame-clock samples, with differing drawable pixel areas between viewport sizes. They do not establish GPU execution time or a general speedup. The continuous hosted scenario records click-to-visible AI diagnosis and click-to-persisted cancellation timings.
+
+See [Phase 16.1 visual identity](VISUAL_IDENTITY_REDESIGN.md) for the subsequent design direction.

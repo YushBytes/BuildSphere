@@ -11,7 +11,6 @@ import { useState } from "react";
 import { useRole } from "@/components/providers";
 import { ConfirmDialog } from "@/components/ui/dialog";
 import { Field, Input, Textarea } from "@/components/ui/form";
-import { PageHeader } from "@/components/ui/page";
 import { Button, Hash, KeyValue, Panel, StatusBadge } from "@/components/ui/primitives";
 import { QueryState } from "@/components/ui/states";
 import { intelligence, platform, quality, runs } from "@/lib/api/endpoints";
@@ -47,21 +46,21 @@ export default function ProjectOverviewPage() {
     <QueryState query={project}>
       {(p) => (
         <div className="space-y-5">
-          <PageHeader
-            title={p.name}
-            status={<StatusBadge status={p.is_archived ? "archived" : p.status} />}
-            description={p.description || "No description."}
-            actions={
-              <>
-                <Button onClick={() => { setName(p.name); setDescription(p.description ?? ""); setEditing(true); }}>
-                  <Pencil className="size-3.5" aria-hidden /> Edit
-                </Button>
-                {isAdmin && !p.is_archived && (
-                  <Button variant="danger" onClick={() => setArchiving(true)}><Archive className="size-3.5" aria-hidden /> Archive</Button>
-                )}
-              </>
-            }
-          />
+          <header className="flex flex-wrap items-end justify-between gap-5 border-b border-border pb-5 pt-4 sm:pt-8">
+            <div className="min-w-0">
+              <StatusBadge status={p.is_archived ? "archived" : p.status} />
+              <h1 className="mt-3 wrap-anywhere text-[clamp(2.25rem,5.5vw,5rem)] leading-none font-medium tracking-[-.065em]">{p.name}</h1>
+              {p.description && <p className="mt-4 max-w-[65ch] text-base text-muted">{p.description}</p>}
+            </div>
+            <div className="flex flex-wrap gap-2">
+              <Button onClick={() => { setName(p.name); setDescription(p.description ?? ""); setEditing(true); }}>
+                <Pencil className="size-3.5" aria-hidden /> Edit
+              </Button>
+              {isAdmin && !p.is_archived && (
+                <Button variant="danger" onClick={() => setArchiving(true)}><Archive className="size-3.5" aria-hidden /> Archive</Button>
+              )}
+            </div>
+          </header>
           {editing && (
             <Panel title="Edit project">
               <form className="space-y-3" onSubmit={(e) => { e.preventDefault(); save.mutate(); }}>

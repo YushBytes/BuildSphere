@@ -7,19 +7,19 @@
 :root,
 [data-theme="dark"] {
   color-scheme: dark;
-  --bg: #111614;
-  --surface: #181e1b;
-  --surface-2: #202823;
-  --surface-3: #29342d;
-  --border: #303b34;
-  --border-strong: #47564b;
-  --fg: #f0f3ed;
-  --muted: #a8b5aa;
-  --subtle: #9ca99f;
-  --accent: #83dfb3;
-  --accent-strong: #a1edc8;
-  --accent-contrast: #10271b;
-  --accent-bg: rgba(131, 223, 179, 0.10);
+  --bg: #101524;
+  --surface: #171e31;
+  --surface-2: #202941;
+  --surface-3: #2a3652;
+  --border: #35425c;
+  --border-strong: #536487;
+  --fg: #f2efe9;
+  --muted: #b7c3d8;
+  --subtle: #a9b9d2;
+  --accent: #f4c982;
+  --accent-strong: #ffe0a9;
+  --accent-contrast: #292013;
+  --accent-bg: rgba(244, 201, 130, 0.10);
   --success: #58c99a;
   --success-bg: rgba(88, 201, 154, 0.12);
   --danger: #ff7775;
@@ -32,8 +32,8 @@
   --incomplete-bg: rgba(165, 174, 190, 0.12);
   --neutral: #a5aebe;
   --neutral-bg: rgba(165, 174, 190, 0.1);
-  --focus: #9aeac0;
-  --code-bg: #121a16;
+  --focus: #f4c982;
+  --code-bg: #13192b;
   --diff-add: rgba(88, 201, 154, 0.14);
   --diff-del: rgba(255, 119, 117, 0.14);
   --shadow-popover: 0 18px 54px rgba(0, 0, 0, 0.34);
@@ -41,19 +41,19 @@
 
 [data-theme="light"] {
   color-scheme: light;
-  --bg: #f6f6f1;
-  --surface: #ffffff;
-  --surface-2: #f2f3ed;
-  --surface-3: #e9ede5;
-  --border: #dce2d7;
-  --border-strong: #c3cdbf;
-  --fg: #1e2d23;
-  --muted: #526458;
-  --subtle: #5d6d61;
-  --accent: #176b48;
-  --accent-strong: #105b3b;
-  --accent-contrast: #ffffff;
-  --accent-bg: rgba(23, 107, 72, 0.08);
+  --bg: #f5f2eb;
+  --surface: #fffcf6;
+  --surface-2: #eee9de;
+  --surface-3: #e4ddcf;
+  --border: #d5cdbd;
+  --border-strong: #b5aa96;
+  --fg: #232a3c;
+  --muted: #4b5366;
+  --subtle: #545d73;
+  --accent: #805008;
+  --accent-strong: #684200;
+  --accent-contrast: #fffcf6;
+  --accent-bg: rgba(128, 80, 8, 0.08);
   --success: #14794f;
   --success-bg: rgba(20, 121, 79, 0.09);
   --danger: #b4232e;
@@ -62,12 +62,12 @@
   --warning-bg: rgba(135, 92, 9, 0.09);
   --info: #27679f;
   --info-bg: rgba(39, 103, 159, 0.09);
-  --incomplete: #5d6d61;
+  --incomplete: #545d73;
   --incomplete-bg: rgba(89, 104, 121, 0.08);
-  --neutral: #5d6d61;
+  --neutral: #545d73;
   --neutral-bg: rgba(89, 104, 121, 0.08);
-  --focus: #176b48;
-  --code-bg: #f0f3eb;
+  --focus: #805008;
+  --code-bg: #ece7db;
   --diff-add: rgba(20, 121, 79, 0.1);
   --diff-del: rgba(180, 35, 46, 0.08);
   --shadow-popover: 0 18px 54px rgba(25, 37, 52, 0.14);
@@ -192,6 +192,8 @@ dialog::backdrop { background: rgba(3, 7, 12, 0.68); backdrop-filter: blur(3px);
 .bs-empty-project p { color:var(--muted); }
 .bs-nav-item { font-weight:450; }
 .bs-nav-active { box-shadow:inset 2px 0 var(--accent); }
+[data-open-workspace] .bs-navigation-trigger { display: inline-flex; }
+[data-open-workspace] main { max-width: 1480px; padding-block-start:clamp(24px,4vw,64px); }
 [data-shell=sidebar] { scrollbar-width:thin; }
 [data-shell=sidebar] nav { scrollbar-width:thin; scrollbar-color:var(--border) transparent; }
 .bs-entry { display:grid; grid-template-columns:1fr 1fr; min-height:calc(100vh - 24px); }

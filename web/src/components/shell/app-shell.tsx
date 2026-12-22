@@ -50,19 +50,21 @@ export function AppShell({ children }: { children: ReactNode }) {
       </div>
     );
   }
+  const openWorkspace = pathname === "/" || pathname === "/projects";
   return (
-    <div className="bs-app flex min-h-screen flex-col bg-bg">
+    <div className="bs-app flex min-h-screen flex-col bg-bg" data-open-workspace={openWorkspace || undefined}>
       <DevIdentityBanner />
       <VisitTracker />
       <div className="flex flex-1">
         <Sidebar
-          collapsed={collapsed}
+          collapsed={collapsed && !openWorkspace}
+          overlay={openWorkspace}
           mobileOpen={mobileOpen}
           onCloseMobile={() => setMobileOpenOn(null)}
           onToggle={() => setSidebar(collapsed ? "expanded" : "collapsed")}
         />
         <div className="flex min-w-0 flex-1 flex-col">
-          <Topbar onOpenMenu={() => setMobileOpenOn(pathname)} navigationOpen={mobileOpen} />
+          <Topbar onOpenMenu={() => setMobileOpenOn(pathname)} navigationOpen={mobileOpen} openWorkspace={openWorkspace} />
           <main id="main" className="mx-auto w-full max-w-[1560px] flex-1 px-4 py-6 md:px-7 lg:px-9">
             {children}
           </main>
@@ -149,7 +151,7 @@ function NavLink({ item, href, active, collapsed, disabled }: { item: NavItem; h
   );
 }
 
-function Sidebar({ collapsed, mobileOpen, onCloseMobile, onToggle }: { collapsed: boolean; mobileOpen: boolean; onCloseMobile: () => void; onToggle: () => void }) {
+function Sidebar({ collapsed, overlay, mobileOpen, onCloseMobile, onToggle }: { collapsed: boolean; overlay: boolean; mobileOpen: boolean; onCloseMobile: () => void; onToggle: () => void }) {
   const pathname = usePathname();
   const router = useRouter();
   const navigationRef=useRef<HTMLElement>(null);
@@ -157,7 +159,7 @@ function Sidebar({ collapsed, mobileOpen, onCloseMobile, onToggle }: { collapsed
   useEffect(()=>{
     if(!mobileOpen)return;
     const media=window.matchMedia("(min-width: 64rem)");
-    if(media.matches)return;
+    if(media.matches && !overlay)return;
     const previous=document.activeElement as HTMLElement|null;
     const overflow=document.body.style.overflow;
     document.body.style.overflow="hidden";
@@ -170,10 +172,10 @@ function Sidebar({ collapsed, mobileOpen, onCloseMobile, onToggle }: { collapsed
       if(event.shiftKey&&document.activeElement===first){event.preventDefault();last?.focus();}
       else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first?.focus();}
     };
-    const onResize=()=>{if(media.matches)onCloseMobile();};
+    const onResize=()=>{if(media.matches && !overlay)onCloseMobile();};
     document.addEventListener("keydown",onKey);media.addEventListener("change",onResize);
     return()=>{document.body.style.overflow=overflow;document.removeEventListener("keydown",onKey);media.removeEventListener("change",onResize);previous?.focus();};
-  },[mobileOpen,onCloseMobile]);
+  },[mobileOpen,onCloseMobile,overlay]);
   const [mode, setMode] = usePreference("bs.experience");
   const professional = mode === "professional";
   const routeProject = pathname.startsWith("/projects/") && pathname !== "/projects/new";
@@ -182,19 +184,22 @@ function Sidebar({ collapsed, mobileOpen, onCloseMobile, onToggle }: { collapsed
   const project = useQuery({ queryKey: ["project", projectId], queryFn: ({ signal }) => platform.project(projectId as string, signal), enabled: Boolean(projectId) });
   return (
     <>
-      {mobileOpen && <div className="fixed inset-0 z-30 bg-black/60 lg:hidden" onClick={onCloseMobile} aria-hidden />}
+      {mobileOpen && <div className={cn("fixed inset-0 z-30 bg-black/60", !overlay && "lg:hidden")} onClick={onCloseMobile} aria-hidden />}
       <aside
         ref={navigationRef}
         role={mobileOpen?"dialog":undefined}
         aria-modal={mobileOpen||undefined}
         id="primary-navigation"
         data-shell="sidebar"
+        data-overlay={overlay || undefined}
+        data-open={mobileOpen || undefined}
         style={{ top: "var(--bs-dev-banner-height, 0px)", height: "calc(100vh - var(--bs-dev-banner-height, 0px))" }}
         aria-label="Primary"
         className={cn(
-          "fixed inset-y-0 left-0 z-40 flex w-[244px] flex-col border-r border-border bg-surface transition-[width,transform] motion-reduce:transition-none lg:sticky lg:top-0 lg:h-screen lg:translate-x-0",
-          mobileOpen ? "visible translate-x-0" : "invisible -translate-x-full lg:visible",
-          collapsed ? "lg:w-[68px]" : "lg:w-[244px]",
+          "fixed inset-y-0 left-0 z-40 flex w-[244px] flex-col border-r border-border bg-surface transition-[width,transform] motion-reduce:transition-none",
+          !overlay && "lg:sticky lg:top-0 lg:h-screen lg:translate-x-0 lg:visible",
+          mobileOpen ? "visible translate-x-0" : "invisible -translate-x-full",
+          !overlay && collapsed && "lg:w-[68px]",
         )}
       >
         <div className={cn("flex h-[60px] items-center gap-2.5 border-b border-border px-4", collapsed && "lg:justify-center lg:px-0")}>
@@ -203,7 +208,7 @@ function Sidebar({ collapsed, mobileOpen, onCloseMobile, onToggle }: { collapsed
             <span className="block text-[16px] font-semibold tracking-[-0.04em] text-fg">BuildSphere</span>
             <span className="block text-[11px] font-normal tracking-normal text-subtle">Engineering workspace</span>
           </span>
-          <button type="button" className="ml-auto inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded p-1 text-muted hover:text-fg lg:hidden" onClick={onCloseMobile} aria-label="Close navigation">
+          <button type="button" className={cn("ml-auto inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded p-1 text-muted hover:text-fg", !overlay && "lg:hidden")} onClick={onCloseMobile} aria-label="Close navigation">
             <X className="size-4" aria-hidden />
           </button>
         </div>
@@ -250,14 +255,14 @@ function Sidebar({ collapsed, mobileOpen, onCloseMobile, onToggle }: { collapsed
             </select>
           </label>
         </nav>
-        <button
+        {!overlay && <button
           type="button"
           onClick={onToggle}
           className="hidden h-11 items-center justify-center gap-2 border-t border-border text-xs text-muted hover:bg-surface-2 hover:text-fg lg:flex"
           aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
         >
           {collapsed ? <ChevronsRight className="size-4" aria-hidden /> : <><ChevronsLeft className="size-4" aria-hidden /> Collapse</>}
-        </button>
+        </button>}
       </aside>
     </>
   );
@@ -295,7 +300,7 @@ function Breadcrumbs() {
   );
 }
 
-function Topbar({ onOpenMenu, navigationOpen }: { onOpenMenu: () => void; navigationOpen:boolean }) {
+function Topbar({ onOpenMenu, navigationOpen, openWorkspace }: { onOpenMenu: () => void; navigationOpen:boolean; openWorkspace:boolean }) {
   const { projectId } = useParams<{projectId?: string}>();
   const pathname = usePathname();
   const page = pathname.split("/")[3] || "overview";
@@ -339,9 +344,10 @@ function Topbar({ onOpenMenu, navigationOpen }: { onOpenMenu: () => void; naviga
     relationship_id:page === "code" ? null : params.get("relationship"),topic_id:page === "code" ? null : params.get("topic"),step_id:page === "code" ? null : params.get("step"),finding_id:params.get("finding")};
   return (
     <header style={{ top: pathname === "/" || pathname === "/projects" ? undefined : "var(--bs-dev-banner-height, 0px)" }} className={cn("z-20 flex h-[60px] items-center gap-3 border-b border-border bg-bg/95 px-3 backdrop-blur-xl md:px-7 lg:px-9",pathname === "/" || pathname === "/projects" ? "relative" : "sticky top-0")}>
-      <button type="button" className="flex size-10 min-h-[44px] min-w-[44px] items-center justify-center rounded-lg text-muted hover:bg-surface-2 hover:text-fg lg:hidden" onClick={onOpenMenu} aria-label="Open navigation" aria-expanded={navigationOpen} aria-controls="primary-navigation">
+      <button type="button" className="bs-navigation-trigger flex size-10 min-h-[44px] min-w-[44px] items-center justify-center rounded-lg text-muted hover:bg-surface-2 hover:text-fg lg:hidden" onClick={onOpenMenu} aria-label="Open navigation" aria-expanded={navigationOpen} aria-controls="primary-navigation">
         <Menu className="size-5" aria-hidden />
       </button>
+      {openWorkspace && <Link href="/" aria-label="BuildSphere home" className="mr-2 inline-flex min-h-11 shrink-0 items-center gap-2 text-fg sm:mr-5"><Hexagon className="size-5 text-accent" aria-hidden /><span className="hidden text-sm font-semibold tracking-tight sm:inline">BuildSphere</span></Link>}
       <Breadcrumbs />
       <div className="ml-auto flex items-center gap-2">
         {projectId && <div className="flex shrink-0 items-center gap-1">
