@@ -52,6 +52,19 @@ describe("focused project guide", () => {
     await user.click(screen.getByRole("button",{name:"Explore connections →"}));
     await waitFor(() => expect(api.calls.some(c => c.path.startsWith(root + "/semantic?focus=" + target.evidence[0]?.symbol_id))).toBe(true));
   });
+  it("sends a custom question only for the chosen analysis and clears it on topic change", async () => {
+    const api = mount({[`POST ${repo}/explanations`]: {id:"invalid",version_id:"other"}});
+    const user = userEvent.setup();
+    const input = await screen.findByLabelText("Question about the selected source");
+    await user.type(input, "What are its limitations?{Enter}");
+    await screen.findByRole("alert");
+    expect(api.calls.find(c => c.path.endsWith("/explanations"))?.body).toMatchObject({
+      version_id:scope.version, analysis_id:scope.analysis, question:"What are its limitations?",
+    });
+    const feature = view.topics.find(t => t.category === "feature")!;
+    await user.click(screen.getByRole("button",{name:feature.title}));
+    expect(await screen.findByLabelText("Question about the selected source")).toHaveValue("");
+  });
   it("rejects a report swapped between versions", async () => {
     mount({[`GET ${root}/understanding`]: {...view, version_id:"other"}});
     expect(await screen.findByRole("alert")).toHaveTextContent("Unable to verify");

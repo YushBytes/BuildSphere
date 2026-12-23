@@ -4,7 +4,11 @@ Baseline efc56a8261d28ccee163ab26afe96675c0589bca. Current implementation is the
 
 Entry points: /welcome, /projects, /import, /projects/{id}/guide. Existing operational tools remain under /operations. The illustrative checkout teaches static calls. The guide reads immutable snapshots, expands bounded graph neighborhoods and submits on-demand local explanations. Existing versions need reanalysis for new branch and asynchronous signals. No imported project execution added.
 
-Local checks: production build, 152 frontend tests, 123 targeted backend tests and client bundle scan. Pending: hosted CI, live Docker/Qwen and four-project timed walkthrough, personal review. Preserve authentication, repository authorization, licensing and sandbox reliability gates.
+## Local acceptance review · 23 December 2026
+
+On the owner-authorized full project, an isolated development session used the locked local Qwen 3.5 4B model, an Alembic-migrated SQLite database, the real API and worker, and a production web build. The ZIP contained 474 committed files, excluding environment examples and untracked data. No imported code ran. The analysis produced 5,366 nodes and 9,316 relationships. The corrected automated journey took 157 seconds from landing through import, architecture, source, one cited explanation and reopening the same immutable version. This measures workflow timing only. Desktop, tablet and mobile checks found no automated axe violations on tested views.
+
+Router diversity, README scope, selected documentation sections, answer validation and scoped user questions now have targeted coverage. The feature list remains a bounded sample of declarations. Static links do not verify cross-service execution. Some model questions failed or returned incomplete answers. Further AI accuracy review, owner desktop access and personal approval are open. CI results are recorded against the exact commit in GitHub Actions. Existing production gates remain in force.
 
 # BuildSphere · Concept C review
 

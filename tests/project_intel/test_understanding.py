@@ -143,6 +143,26 @@ class TeachingModel(LLMClient):
         )
 
 
+def test_relative_markdown_link_is_not_a_verified_source_path():
+    class LinkedDocument(TeachingModel):
+        def complete(self, request):
+            return LLMResponse(
+                json.dumps({
+                    "claims": [{"text": "Open quality/README.md for details.", "citations": ["1"]}],
+                    "uncertainty": "Unknown runtime behavior.",
+                }),
+                "ollama",
+                DEFAULT_MODEL,
+                metadata={"digest": DEFAULT_DIGEST},
+            )
+
+    with pytest.raises(LLMResponseError, match="documentation path"):
+        explain(
+            LinkedDocument(), "Where should I start?",
+            [excerpt("docs/README.md", "Read [quality](quality/README.md).")], purpose="overview",
+        )
+
+
 def payload(client, analyzed, project, user):
     catalog = client.get(root(project, analyzed) + "/understanding", headers=auth(user.id)).json()
     overview = next(topic for topic in catalog["topics"] if topic["id"] == "overview")
@@ -508,3 +528,28 @@ def test_guide_rejects_mixed_analyzer_provenance_before_local_ai():
     with pytest.raises(LLMResponseError, match="analyzer version"):
         explain(model, "Explain the source", [source, other], purpose="overview")
     assert not model.requests
+
+
+def test_large_router_cannot_hide_uploads_or_replace_root_documentation(client, wired, project, user, db):
+    from src.project_intel.understanding import retrieve_topic
+
+    routes = "".join(f'@app.get("/status{i}")\ndef status{i}():\n    return 1\n' for i in range(30))
+    files = {
+        "app.py": "from fastapi import FastAPI\napp = FastAPI()\n" + routes,
+        "uploads.py": 'from fastapi import FastAPI\napp = FastAPI()\n@app.post("/uploads")\ndef upload():\n    return 1\n',
+        "README.md": "# Documents\n\nA tool for saving documents.\n" + "\n" * 20 + "## Limitations\nLocal files only.",
+        "docs/README.md": "# Index\n\nRead the unrelated guide.",
+    }
+    status, run = _run(client, project, user, _upload(client, project, user, make_zip(files)))
+    assert status == "completed"
+    view = client.get(root(project, run) + "/understanding", headers=auth(user.id)).json()
+    features = [t for t in view["topics"] if t["category"] == "feature"]
+    assert len(features) == 24
+    assert any(t["evidence"][0]["path"] == "uploads.py" for t in features[:3])
+    from src.project_intel.understanding import Topic
+
+    topic = Topic.model_validate(view["topics"][0])
+    assert [ref.path for ref in topic.evidence] == ["README.md"]
+    analysis = db.get(ProjectAnalysis, run["analysis_id"])
+    result = retrieve_topic(db, project, analysis, topic, "What are the limitations?")
+    assert "Local files only." in result[0].lines

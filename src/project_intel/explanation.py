@@ -20,9 +20,9 @@ from src.quality.secrets import redact
 from .explanation_facts import direct_answer, source_facts
 from .foundation import SourceEvidence, source_evidence
 from .models import GraphEdge, GraphNode, ProjectAnalysis
-from .source import SourceUnavailable, excerpt
+from .source import SourceUnavailable, excerpt, read_source
 
-PROMPT_VERSION = 22
+PROMPT_VERSION = 23
 INDEX_VERSION = 1
 # Positive grammar for a few operational assertions the static workflow cannot establish.
 # This guard complements the provenance boundary and is not a general semantic classifier.
@@ -160,10 +160,36 @@ def instruction_like(text: str) -> bool:
     return _UNTRUSTED_INSTRUCTION.search(text) is not None
 
 
+def matching_section(
+    db: Session, project: Project, analysis: ProjectAnalysis, record: SourceEvidence, question: str
+) -> SourceEvidence | None:
+    """Find a relevant Markdown heading in the selected immutable document only."""
+    if not record.path.lower().endswith(".md"):
+        return None
+    terms = set(re.findall(r"[a-z]{4,}", question.lower())) - {"this", "what", "does", "project", "explain"}
+    if not terms:
+        return None
+    _, source = read_source(db, project, analysis.snapshot_id, record.path)
+    best, line = 0, 0
+    fenced = False
+    for i, raw in enumerate(source.splitlines()[:2000], 1):
+        if raw.lstrip().startswith(("```", "~~~")):
+            fenced = not fenced
+        if fenced or not raw.startswith("##") or record.start_line <= i <= record.end_line:
+            continue
+        score = len(terms.intersection(re.findall(r"[a-z]{4,}", raw.lower())))
+        if score > best:
+            best, line = score, i
+    return source_evidence(db, project, analysis, record.symbol_id, line) if line else None
+
+
 def retrieve(
     db: Session, project: Project, analysis: ProjectAnalysis, symbol_id: str, question: str
 ) -> list[SourceEvidence]:
     selected = source_evidence(db, project, analysis, symbol_id)
+    section = matching_section(db, project, analysis, selected, question)
+    if section is not None:
+        return [section, selected]
     if re.search(r"\breturns?\b", question, re.IGNORECASE):
         symbol = db.get(GraphNode, (analysis.id, symbol_id))
         if symbol and symbol.kind in {"function", "endpoint"} and symbol.path and symbol.line_start:
@@ -448,7 +474,11 @@ def explain(
         "developer": "Explain interfaces and actual symbols; distinguish declarations from resolved relationships.",
         "advanced": "Discuss source constraints and a tradeoff; identify a missing runtime fact. Never invent motives.",
     }
-    instruction = SYSTEM
+    instruction = SYSTEM + (
+        " Use only paths in the supplied source metadata, exactly as written. "
+        "Do not recommend linked documents that have not been supplied. "
+        "If a question goes beyond the excerpts, state the missing evidence."
+    )
     if code_kind and not voice:
         instruction += (
             f" Explain this {code_kind} source context. {depth.get(level, depth['developer'])} "
@@ -587,6 +617,11 @@ def explain(
             raise LLMResponseError("The local model cited evidence outside the retrieved source.")
         if _OBSERVATION_ASSERTION.search(item.text):
             raise LLMResponseError("The model asserted an observation this static analysis cannot verify.")
+        if not code_kind and not voice:
+            # Markdown links in a README may be relative, missing or unrelated to the snapshot.
+            for path in re.findall(r"[\w./-]+\.md\b", item.text, re.IGNORECASE):
+                if not any(supplied[key].path == path for key in item.citations):
+                    raise LLMResponseError("The explanation cited an unverified documentation path.")
         if code_kind or voice:
             cited_records = [supplied[key] for key in item.citations]
             _validate_code_paths(item.text, list(supplied.values()))

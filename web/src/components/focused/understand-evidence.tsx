@@ -47,6 +47,7 @@ export function Explain({ scope: { project, version, analysis }, item, topic }: 
 }) {
   const client = useQueryClient();
   const [level, setLevel] = useState<Level>("beginner");
+  const [question, setQuestion] = useState("");
   const [jobId, setJobId] = useState("");
   const available = useQuery({
     queryKey: ["guide-availability", project],
@@ -62,9 +63,9 @@ export function Explain({ scope: { project, version, analysis }, item, topic }: 
   const submit = useMutation({
     mutationFn: () => {
       const purpose = topic?.category === "feature" ? "feature" : topic?.category === "technology" ? "technology" : "overview";
-      const prompt = topic?.category === "overview"
+      const prompt = question.trim() || (topic?.category === "overview"
         ? "What does this project do, who might use it, and where should I begin? Cite source and distinguish stated intent from inferred behavior."
-        : "Explain this part's role in the project, citing its source. Distinguish declarations from inferred behavior.";
+        : "Explain this part's role in the project, citing its source. Distinguish declarations from inferred behavior.");
       return api.submit(project, version, analysis, item.symbol_id, prompt,
         topic ? { topicId: topic.id, level, purpose, prompt } : undefined);
     },
@@ -88,16 +89,21 @@ export function Explain({ scope: { project, version, analysis }, item, topic }: 
   return <div className={styles.explain}>
     {available.isPending ? <p role="status">Checking local AI…</p>
       : !available.data?.available ? <p>Local AI unavailable. <button onClick={() => void available.refetch()}>Check again</button></p>
-      : <div className={styles.bar}>
+      : <form className={styles.bar} onSubmit={event => {
+          event.preventDefault();
+          if (busy) return;
+          setJobId(""); cancel.reset(); submit.mutate();
+        }}>
+          <input aria-label="Question about the selected source" maxLength={500}
+            placeholder="Ask about this source" value={question} disabled={busy}
+            onChange={event => { setQuestion(event.target.value); setJobId(""); submit.reset(); cancel.reset(); }}/>
         {topic && <select aria-label="Explanation depth" disabled={busy} value={level} onChange={e => {
           setLevel(e.target.value as Level); setJobId(""); submit.reset();
         }}>
           <option value="beginner">Beginner</option><option value="developer">Developer</option><option value="advanced">Advanced</option>
         </select>}
-        <button className="fc-secondary" disabled={busy} onClick={() => {
-          setJobId(""); cancel.reset(); submit.mutate();
-        }}>Explain with local AI</button>
-      </div>}
+        <button className="fc-secondary" type="submit" disabled={busy}>Explain with local AI</button>
+      </form>}
     {busy && <div role="status">{job?.status === "cancelling" ? "Cancelling…" : "Preparing explanation…"}
       {running && <button disabled={cancel.isPending || job?.status === "cancelling"} onClick={() => cancel.mutate()}>Cancel</button>}</div>}
     {query.isError && <button onClick={() => void query.refetch()}>Retry status check</button>}

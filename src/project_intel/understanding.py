@@ -330,6 +330,17 @@ def build(db: Session, project: Project, analysis: ProjectAnalysis) -> Understan
         )
     )
     by_path = {node.path: node for node in file_nodes}
+    # A large router must not displace every other part of the application.
+    # Rank declarations within their own file before applying the global cap.
+    endpoint = GraphNode.kind == "endpoint"
+    per_file = func.row_number().over(
+        partition_by=GraphNode.path,
+        order_by=(
+            case((endpoint & GraphNode.name.startswith("POST "), 0), (endpoint, 1), else_=2),
+            GraphNode.line_start,
+            GraphNode.node_id,
+        ),
+    )
     candidates = list(
         db.scalars(
             select(GraphNode)
@@ -353,7 +364,8 @@ def build(db: Session, project: Project, analysis: ProjectAnalysis) -> Understan
                     ),
                     else_=0,
                 ),
-                case((GraphNode.kind == "endpoint", 0), (GraphNode.path.in_(entry_paths), 1), else_=2),
+                case((endpoint & (per_file <= 2), 0), (GraphNode.path.in_(entry_paths), 1), else_=2),
+                per_file,
                 GraphNode.path,
                 GraphNode.line_start,
                 GraphNode.node_id,
@@ -402,6 +414,9 @@ def build(db: Session, project: Project, analysis: ProjectAnalysis) -> Understan
     readmes = [node for node in file_nodes if (node.path or "").rsplit("/", 1)[-1].lower().startswith("readme")]
     readmes.sort(key=lambda node: ((node.path or "").count("/"), node.path or ""))
     documents = [documentation(db, project, analysis, node) for node in readmes[:2]]
+    if documents and documents[0][1] and "/" not in documents[0][0].path:
+        # Keep nested package or documentation-index descriptions out of the root overview.
+        documents = documents[:1]
     overview_refs = [ref for ref, _ in documents] or [reference(node) for node in candidates[:3]]
     intro = "Purpose and intended users remain unknown without reliable documentation."
     if any(item for _, item in documents):
@@ -583,6 +598,12 @@ def retrieve_topic(
                     resolved = continuation
         if len(evidence) == 5:
             break
+    if evidence and question and topic.category == "overview" and len(evidence) < 5:
+        from .explanation import matching_section
+
+        section = matching_section(db, project, analysis, evidence[0], question)
+        if section is not None:
+            evidence.insert(0, section)
     if evidence and question and topic.category == "feature" and len(evidence) < 5:
         from .explanation import retrieve
 
