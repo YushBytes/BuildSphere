@@ -147,10 +147,12 @@ def test_relative_markdown_link_is_not_a_verified_source_path():
     class LinkedDocument(TeachingModel):
         def complete(self, request):
             return LLMResponse(
-                json.dumps({
-                    "claims": [{"text": "Open quality/README.md for details.", "citations": ["1"]}],
-                    "uncertainty": "Unknown runtime behavior.",
-                }),
+                json.dumps(
+                    {
+                        "claims": [{"text": "Open quality/README.md for details.", "citations": ["1"]}],
+                        "uncertainty": "Unknown runtime behavior.",
+                    }
+                ),
                 "ollama",
                 DEFAULT_MODEL,
                 metadata={"digest": DEFAULT_DIGEST},
@@ -158,8 +160,10 @@ def test_relative_markdown_link_is_not_a_verified_source_path():
 
     with pytest.raises(LLMResponseError, match="documentation path"):
         explain(
-            LinkedDocument(), "Where should I start?",
-            [excerpt("docs/README.md", "Read [quality](quality/README.md).")], purpose="overview",
+            LinkedDocument(),
+            "Where should I start?",
+            [excerpt("docs/README.md", "Read [quality](quality/README.md).")],
+            purpose="overview",
         )
 
 
@@ -536,7 +540,7 @@ def test_large_router_cannot_hide_uploads_or_replace_root_documentation(client, 
     routes = "".join(f'@app.get("/status{i}")\ndef status{i}():\n    return 1\n' for i in range(30))
     files = {
         "app.py": "from fastapi import FastAPI\napp = FastAPI()\n" + routes,
-        "uploads.py": 'from fastapi import FastAPI\napp = FastAPI()\n@app.post("/uploads")\ndef upload():\n    return 1\n',
+        "uploads.py": 'from fastapi import FastAPI\napp=FastAPI()\n@app.post("/uploads")\ndef upload():\n    pass\n',
         "README.md": "# Documents\n\nA tool for saving documents.\n" + "\n" * 20 + "## Limitations\nLocal files only.",
         "docs/README.md": "# Index\n\nRead the unrelated guide.",
     }
