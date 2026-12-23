@@ -11,7 +11,10 @@ import { analysisLabels, workspaceApi, type WorkspaceEntry } from "@/lib/api/wor
 
 function destination(entry:WorkspaceEntry) {
   const id=encodeURIComponent(entry.project.id);
-  if(!entry.analysis_id || !entry.source) return "/projects/"+id+"/repository";
+  if(entry.run && !entry.analysis_id && ["queued","running","cancelling","waiting_approval","failed","cancelled"].includes(entry.analysis_state))
+    return "/import?"+new URLSearchParams({project:entry.project.id,run:entry.run.id});
+  if(!entry.source) return "/import?project="+id;
+  if(!entry.analysis_id) return "/projects/"+id+"/repository";
   const params=new URLSearchParams({version:entry.source.id,analysis:entry.analysis_id});
   return "/projects/"+id+"/guide?"+params;
 }

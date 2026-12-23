@@ -89,7 +89,9 @@ function Guide({ scope, view, name, startMap }: { scope: Scope; view: Understand
   const features = topics.filter(t => t.category === "feature");
   const topic = topics.find(t => t.id === chosen) ?? topics.find(t => t.category === "overview") ?? topics[0];
   const overview = topics.find(t => t.category === "overview");
-  const intro = overview?.description || "The source does not establish a project purpose.";
+  const documents = overview?.details.documentation_excerpts;
+  const firstDoc = Array.isArray(documents) ? documents.find(doc => typeof doc?.text === "string" && doc.text.trim()) : undefined;
+  const intro = firstDoc?.text || overview?.description || "The source does not establish a project purpose.";
   const start = (topic?.category === "overview" ? features[0] : topic)?.evidence[0]?.symbol_id ?? topic?.evidence[0]?.symbol_id ?? "";
   const [expanded,setExpanded] = useState<string[]>([]);
   function switchMode(next: boolean) {
@@ -112,6 +114,7 @@ function Guide({ scope, view, name, startMap }: { scope: Scope; view: Understand
     {map ? <MapView scope={scope} start={start}/> : <>
       <div className={styles.split}>
         <article>
+          {firstDoc && <small>From the documentation · {firstDoc.path}:{firstDoc.line}</small>}
           <p className={styles.intro}>{intro}</p>
           {view.objective && <p>Project owner’s goal · {view.objective}</p>}
           {groups.map(([key,label]) => {

@@ -53,7 +53,10 @@ function ImportWorkspace({ organization, userId }: { organization: string; userI
   const [credential, setCredential] = useState("");
   const [name, setName] = useState("");
   const [files, setFiles] = useState<File[]>([]);
-  const [target, setTarget] = useState("");
+  const [target, setTarget] = useState(() => {
+    const project = params.get("project") ?? "";
+    return idPattern.test(project) ? project : "";
+  });
   const [error, setError] = useState("");
   const [initial, setInitial] = useState<ImportRun>();
   const [location, setLocation] = useState<ImportLocation | null>(() => {

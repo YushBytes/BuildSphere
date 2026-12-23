@@ -78,7 +78,7 @@ test("a person onboards, creates a workspace and project, and their idea persist
   const page = await fresh(browser);
   await onboard(page, "Alice");
   const project = await workspaceAndProject(page, "Alice");
-  await page.goto("/");
+  await page.goto("/operations");
   await page.getByRole("button", { name: "Open page search (Ctrl K)" }).click();
   const search = page.getByRole("dialog", { name: "Search BuildSphere pages" });
   await search.getByRole("textbox", { name: "Search pages" }).fill(project.name);

@@ -220,6 +220,8 @@ test("public source trace follows real sample calls without requiring graphics",
   await api(page, base());
   await page.goto("/welcome");
   await expect(page.getByRole("heading", { name: /You built it.*Now understand it/ })).toBeVisible();
+  await page.getByRole("slider").press("ArrowRight");
+  await expect(page.getByText(/Delivery 8 · Total 28/)).toBeVisible();
   const calls = page.getByRole("list", { name: "Calls in the sample source" });
   await calls.getByRole("button", { name: "shipping_fee", exact: true }).click();
   await expect(page.getByRole("button", { name: "shipping_fee", exact: true, pressed: true })).toBeVisible();
@@ -1057,4 +1059,25 @@ test("Code Explorer focus preserves immutable source and does not trigger infere
   expect(url.searchParams.get('version')).toBe(a.snapshot_id);
   expect(posted.filter(r=>r.path.endsWith('/explanations'))).toEqual([]);
   await expectAccessible(page);
+});
+
+test("a project opens at its purpose before following a feature into architecture", async ({ page }) => {
+  const view = fx("understanding");
+  const feature = view.topics.find((topic: {category:string}) => topic.category === "feature");
+  await api(page, {
+    ...base(), ...understandingRoutes(),
+    [`GET ${v1}/repository/snapshots/${view.version_id}/context`]: { ...fx("understanding_context"), project_id:P },
+    [`POST platform/projects/${P}/visit`]: { recorded:true },
+  });
+  await page.goto(`/projects/${P}/guide?version=${view.version_id}&analysis=${view.analysis_id}`);
+  await expect(page.getByRole("heading", { name:"Purpose", exact:true })).toBeVisible();
+  await page.getByRole("button", { name:feature.title, exact:true }).click();
+  await expect(page.locator("#topic-detail")).toBeFocused();
+  await page.getByRole("button", { name:"Explore connections →" }).click();
+  await expect(page.getByRole("heading", { name:"Explore connections" })).toBeVisible();
+  await expect(page.getByLabel("Find a file or symbol")).toBeVisible();
+  await expect(page.getByRole("heading", {name:"Choose a connection"})).toBeVisible();
+  await page.getByRole("button", {name:/implements · index/}).click();
+  await expect(page.locator("#edge-detail")).toBeFocused();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });

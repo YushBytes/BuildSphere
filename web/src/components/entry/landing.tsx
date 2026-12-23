@@ -37,6 +37,7 @@ function Trace({step}:{step:number}){
 export function Landing(){
   const {session}=useSession();
   const [step,setStep]=useState(0);
+  const [distance,setDistance]=useState(3);
   const item=steps[step]!;
   const signed=!!session?.userId;
   return <div className="fc-root" data-theme="dark">
@@ -62,6 +63,12 @@ export function Landing(){
           <div className="fc-between"><span className="fc-eyebrow">Teaching example · Python</span>
             <button onClick={()=>setStep(0)} aria-pressed={step===0}>checkout</button></div>
           <ul aria-label="Calls in the sample source">{steps.slice(1).map((s,j)=><li key={s.name}><button aria-pressed={j+1===step} onClick={()=>setStep(j+1)}>{s.name}</button></li>)}</ul>
+          <div className="fc-distance">
+            <label htmlFor="distance">Distance · {distance} km</label>
+            <input id="distance" type="range" min="1" max="10" value={distance}
+              aria-valuetext={distance+" km"} onChange={event=>{setDistance(Number(event.target.value));setStep(2);}}/>
+            <output htmlFor="distance">Items 12 + 8 · Delivery {distance*2} · Total {20+distance*2}</output>
+          </div>
           <div aria-live="polite">
             <p>{item.description}</p>
             {step!==0&&<p className="fc-muted">No outgoing calls in this sample map.</p>}
