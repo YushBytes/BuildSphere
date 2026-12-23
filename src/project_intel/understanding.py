@@ -25,7 +25,7 @@ from .models import GraphEdge, GraphNode, ProjectAnalysis, RepositorySnapshot, S
 from .source import SourceUnavailable, excerpt
 
 SCHEMA_VERSION = 1
-PROMPT_VERSION = 4
+PROMPT_VERSION = 5
 Level = Literal["beginner", "developer", "advanced"]
 Purpose = Literal["source", "overview", "technology", "feature", "workflow", "lesson", "interview"]
 
@@ -44,6 +44,9 @@ class Step(BaseModel):
     evidence: list[Reference] = Field(default_factory=list)
     classification: Literal["source_fact", "derived", "heuristic", "unknown"]
     relationship_id: str | None = None
+    source_id: str | None = None
+    target_id: str | None = None
+    relationship_kind: str | None = None
     uncertainty: str = "Static source does not establish runtime execution order."
 
 
@@ -148,8 +151,34 @@ def documentation(
     return ref, None
 
 
+_CUES = {
+    "branch": "A condition selects between paths.",
+    "async": "This function is declared async.",
+    "await": "An await expression can pause this function.",
+    "model": "A method name suggests model work. Check the receiver before assuming this.",
+    "storage": "A method name suggests data access. Check the receiver before assuming this.",
+}
+_RELATIONS = {
+    "CALLS": "calls",
+    "IMPORTS": "imports",
+    "EXPOSES": "declares",
+    "IMPLEMENTS": "implements",
+    "READS_FROM": "reads from",
+    "WRITES_TO": "writes to",
+    "REFERENCES": "references",
+    "DEPENDS_ON": "depends on",
+}
+
+
 def _feature(node: GraphNode, edges: list[GraphEdge], nodes: dict[str, GraphNode]) -> Topic:
     ref = reference(node)
+    cues = node.attrs.get("teaching_signals", {})
+    signals = [
+        {"kind": kind, "line": line, "label": _CUES[kind]}
+        for kind, line in cues.items()
+        if kind in _CUES and isinstance(line, int) and (node.line_start or 1) <= line <= (node.line_end or 0)
+    ]
+    signals.sort(key=lambda item: (item["line"], item["kind"]))
     steps = [
         Step(
             id=node.node_id,
@@ -197,13 +226,17 @@ def _feature(node: GraphNode, edges: list[GraphEdge], nodes: dict[str, GraphNode
             and isinstance(edge.evidence.get("line"), int)
         ):
             target_ref = target_ref.model_copy(update={"line": edge.evidence["line"]})
-        direction = "outgoing" if edge.source_id == current else "incoming"
+        start, end = (origin, other) if edge.source_id == current else (other, origin)
+        verb = _RELATIONS.get(edge.kind, "relates to")
         steps.append(
             Step(
                 id=edge.edge_id,
                 title=redact(other.name),
                 entity_id=other.node_id,
-                explanation=f"Stored {direction} {edge.kind} relationship with {redact(other.name)}.",
+                explanation=f"{redact(start.name)} {verb} {redact(end.name)} ({edge.kind}).",
+                source_id=edge.source_id,
+                target_id=edge.target_id,
+                relationship_kind=edge.kind,
                 evidence=[source_ref, target_ref],
                 relationship_id=edge.edge_id,
                 classification="heuristic" if edge.evidence.get("method") == "heuristic_regex" else "derived",
@@ -220,16 +253,23 @@ def _feature(node: GraphNode, edges: list[GraphEdge], nodes: dict[str, GraphNode
             classification="unknown",
         )
     )
+    descriptions = {
+        "endpoint": f"Look here for the declared {redact(node.name)} request in {ref.path}.",
+        "function": f"Start with the {redact(node.name)} function in {ref.path}.",
+        "class": f"The {redact(node.name)} class groups related definitions in {ref.path}.",
+        "table": f"The {redact(node.name)} table is declared in {ref.path}.",
+    }
     return Topic(
         id=f"feature:{node.node_id}",
         title=f"{redact(node.name)} ({ref.path})" if node.kind == "endpoint" else redact(node.name),
         category="feature",
         basis="heuristic extraction" if node.attrs.get("support") == "heuristic" else "extracted declaration",
-        description=f"A {node.kind} declaration is present in {ref.path}. Study its supported source relationships.",
+        description=descriptions.get(node.kind, f"Inspect this declaration in {ref.path}."),
         evidence=[ref],
         steps=steps,
         details={
             "kind": node.kind,
+            "signals": signals,
             "support": node.attrs.get("support"),
             "request_model": node.attrs.get("request_model"),
             "response_model": node.attrs.get("response_model"),
@@ -240,7 +280,13 @@ def _feature(node: GraphNode, edges: list[GraphEdge], nodes: dict[str, GraphNode
 
 def build(db: Session, project: Project, analysis: ProjectAnalysis) -> Understanding:
     snapshot = db.get(RepositorySnapshot, analysis.snapshot_id)
-    if snapshot is None or snapshot.project_id != project.id or snapshot.organization_id != project.organization_id:
+    if (
+        analysis.project_id != project.id
+        or analysis.organization_id != project.organization_id
+        or snapshot is None
+        or snapshot.project_id != project.id
+        or snapshot.organization_id != project.organization_id
+    ):
         raise NotFoundError("The selected source version is unavailable.")
     architecture = report(db, project, analysis, "architecture")
     dependencies = report(db, project, analysis, "dependencies")
@@ -289,7 +335,7 @@ def build(db: Session, project: Project, analysis: ProjectAnalysis) -> Understan
             select(GraphNode)
             .where(
                 GraphNode.analysis_id == analysis.id,
-                GraphNode.kind.in_(["endpoint", "function", "class"]),
+                GraphNode.kind.in_(["endpoint", "function", "class", "table"]),
                 GraphNode.path.is_not(None),
             )
             .order_by(
@@ -307,7 +353,7 @@ def build(db: Session, project: Project, analysis: ProjectAnalysis) -> Understan
                     ),
                     else_=0,
                 ),
-                case((GraphNode.kind == "endpoint", 0), (GraphNode.kind == "class", 1), else_=2),
+                case((GraphNode.kind == "endpoint", 0), (GraphNode.path.in_(entry_paths), 1), else_=2),
                 GraphNode.path,
                 GraphNode.line_start,
                 GraphNode.node_id,
@@ -356,17 +402,21 @@ def build(db: Session, project: Project, analysis: ProjectAnalysis) -> Understan
     readmes = [node for node in file_nodes if (node.path or "").rsplit("/", 1)[-1].lower().startswith("readme")]
     readmes.sort(key=lambda node: ((node.path or "").count("/"), node.path or ""))
     documents = [documentation(db, project, analysis, node) for node in readmes[:2]]
+    overview_refs = [ref for ref, _ in documents] or [reference(node) for node in candidates[:3]]
+    intro = "Purpose and intended users remain unknown without reliable documentation."
+    if any(item for _, item in documents):
+        intro = "The README describes the project below. Check its claims against the source."
+    elif not documents and candidates:
+        first = candidates[0]
+        intro = f"Start with {redact(first.name)} in {redact(first.path or '')}. {intro}"
     topics.append(
         Topic(
             id="overview",
             title="What this project does",
             category="overview",
             basis="documentation and source inventory",
-            description=(
-                "Compare the project's description with extracted declarations. "
-                "Purpose and intended users remain unknown unless supported by those sources."
-            ),
-            evidence=[ref for ref, _ in documents],
+            description=intro,
+            evidence=overview_refs,
             details={
                 "languages": architecture.get("overview", {}).get("languages", [])[:15],
                 "source_type": "static source",

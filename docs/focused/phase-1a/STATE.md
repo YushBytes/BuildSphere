@@ -1,6 +1,14 @@
+# Phase 1B · Concept C approved, review pending
+
+Baseline efc56a8261d28ccee163ab26afe96675c0589bca. Current implementation is the tip of feature/buildsphere-focused. No production release or Phase 2 authorization.
+
+Entry points: /welcome, /projects, /import, /projects/{id}/guide. Existing operational tools remain under /operations. The illustrative checkout teaches static calls. The guide reads immutable snapshots, expands bounded graph neighborhoods and submits on-demand local explanations. Existing versions need reanalysis for new branch and asynchronous signals. No imported project execution added.
+
+Local checks: production build, 152 frontend tests, 123 targeted backend tests and client bundle scan. Pending: hosted CI, live Docker/Qwen and four-project timed walkthrough, personal review. Preserve authentication, repository authorization, licensing and sandbox reliability gates.
+
 # BuildSphere · Concept C review
 
-Direction C selected. Refined screens await owner approval. Phase 1B remains blocked. Open concept-c.html from a checkout or download and open in a browser (system font fallback). Earlier A/B review preserved below. No production changes.
+Direction C selected. Owner approved Concept C. Open concept-c.html from a checkout or download and open in a browser (system font fallback). Earlier A/B review preserved below. No production changes.
 
 Use Explore example, edit an input, Run and Trace the architecture. The three small JavaScript pipelines run locally and show their own functions. Hand-set word weights illustrate classification. No project execution, repository access, or live AI. Each sample is linear. Dynamic graph discovery and immutable citations remain production requirements.
 

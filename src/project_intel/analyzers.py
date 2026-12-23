@@ -15,7 +15,7 @@ import posixpath
 import re
 from typing import Any
 
-ANALYZER_VERSION = "pi-2.3"
+ANALYZER_VERSION = "pi-2.4"
 SUPPORT = {"python": "full", "javascript": "structured", "typescript": "structured", "sql": "heuristic"}
 HTTP_METHODS = ("get", "post", "put", "patch", "delete", "options", "head")
 _AUTH_HINT = re.compile(r"auth|user|admin|token|security|permission|current|principal|login|scope", re.IGNORECASE)
@@ -211,6 +211,38 @@ def _python(path: str, text: str, out: dict[str, Any]) -> dict[str, Any]:
     return out
 
 
+def call_signal(callee: str) -> str | None:
+    """A method name is a hint, never evidence of its receiver or side effects."""
+    if "." not in callee:
+        return None
+    method = callee.rsplit(".", 1)[1]
+    if method in {"predict", "fit", "fit_transform", "predict_proba", "train_on_batch", "generate"}:
+        return "model"
+    if method in {"execute", "executemany", "commit", "findMany", "findUnique", "insertOne", "updateOne"}:
+        return "storage"
+    return None
+
+
+def _teaching_signals(fn: ast.FunctionDef | ast.AsyncFunctionDef) -> dict[str, int]:
+    """First occurrence of each teaching cue in this body, without entering nested scopes."""
+    result = {"async": fn.lineno} if isinstance(fn, ast.AsyncFunctionDef) else {}
+    stack: list[ast.AST] = list(reversed(fn.body))
+    while stack:
+        item = stack.pop()
+        if isinstance(item, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef, ast.Lambda)):
+            continue
+        if isinstance(item, (ast.If, ast.IfExp, ast.Match)):
+            result.setdefault("branch", item.lineno)
+        elif isinstance(item, ast.Await):
+            result.setdefault("await", item.lineno)
+        elif isinstance(item, ast.Call):
+            hint = call_signal(_dotted(item.func))
+            if hint:
+                result.setdefault(hint, item.lineno)
+        stack.extend(reversed(list(ast.iter_child_nodes(item))))
+    return result
+
+
 def _function(
     path: str,
     fn: ast.FunctionDef | ast.AsyncFunctionDef,
@@ -231,6 +263,7 @@ def _function(
             "decorators": decorators[:10],
             "signature": _signature(fn),
             "async": isinstance(fn, ast.AsyncFunctionDef),
+            "teaching_signals": _teaching_signals(fn),
             "body_hash": _body_hash(fn),
         }
     )

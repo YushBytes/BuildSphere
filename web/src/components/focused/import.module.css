@@ -1,0 +1,149 @@
+.layout {
+  display: grid;
+  gap: clamp(2rem, 6vw, 6rem);
+  grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr);
+  max-width: 70rem;
+  margin: clamp(1rem, 6vh, 5rem) auto;
+  padding: 0 1rem;
+}
+.intro h1, .progress h1 {
+  margin: .55rem 0 1rem;
+  font-size: clamp(2.4rem, 5vw, 4.5rem);
+  letter-spacing: -.065em;
+  line-height: 1.04;
+  font-weight: 760;
+}
+.intro p { max-width: 35ch; }
+.flow {
+  display: grid;
+  margin-top: 2rem;
+  padding-left: 1.3rem;
+  border-left: 1px solid var(--fc-line);
+}
+.flow > span {
+  display: grid;
+  position: relative;
+  padding: .65rem 0;
+}
+.flow > span::before {
+  content: "";
+  background: var(--fc-mint);
+  width: .45rem;
+  height: .45rem;
+  position: absolute;
+  border-radius: 50%;
+  left: -1.55rem;
+  top: 1.23rem;
+}
+.flow small, .field small { color: var(--fc-muted); }
+.form {
+  background: var(--fc-panel);
+  border: 1px solid var(--fc-line);
+  border-radius: 1.2rem;
+  padding: clamp(1rem, 4vw, 2rem);
+  min-width: 0;
+}
+.form fieldset { min-inline-size: 0; border: 0; padding: 0; margin: 0; }
+.form legend { font-weight: 720; margin-bottom: .7rem; }
+.methods {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .5rem;
+}
+.methods label {
+  position: relative;
+  cursor: pointer;
+  font-size: .84rem;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .5rem;
+  border: 1px solid var(--fc-line);
+  border-radius: .65rem;
+  padding: .7rem;
+  min-height: 3rem;
+  font-weight: 660;
+}
+.methods label:has(:checked) { border-color: var(--fc-mint); }
+.methods label:has(:focus-visible) { outline: 2px solid var(--fc-mint); outline-offset: 3px; }
+.methods input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+.methods svg { color: var(--fc-mint); flex: none; }
+.field { display: grid; gap: .45rem; margin: 1rem 0; min-width: 0; font-size: .9rem; font-weight: 660; }
+.field input, .field select {
+  width: 100%;
+  min-width: 0;
+  min-height: 2.8rem;
+  font: inherit;
+  border: 1px solid var(--fc-line);
+  border-radius: .6rem;
+  background: #0b1017;
+  color: #f2f7fb;
+  padding: .6rem .75rem;
+}
+.field input::placeholder { color: #a7b3bc; }
+.field input:focus-visible, .field select:focus-visible, .details summary:focus-visible, .inline:focus-visible {
+  outline: 2px solid var(--fc-mint);
+  outline-offset: 3px;
+}
+.field input[type="file"] { overflow: hidden; text-overflow: ellipsis; }
+.field input::file-selector-button {
+  border: 0;
+  border-radius: .3rem;
+  background: var(--fc-mint);
+  color: #0b1017;
+  padding: .35rem .5rem;
+  margin-right: .5rem;
+  font: inherit;
+}
+.details { border-block: 1px solid var(--fc-line); padding: .75rem 0; }
+.details summary { cursor: pointer; font-size: .9rem; }
+.details p { margin: .7rem 0 0; }
+.form p, .notice { overflow-wrap: anywhere; }
+.form > button { margin-top: .65rem; justify-content: center; width: 100%; }
+.form :disabled, .actions :disabled, .progress :disabled { cursor: wait; opacity: .67; }
+.safety { color: var(--fc-muted); font-size: .82rem; margin: .65rem 0 0; }
+.inline { background: transparent; text-decoration: underline; color: var(--fc-mint); cursor: pointer; }
+.progress {
+  width: calc(100% - 2rem);
+  max-width: 48rem;
+  margin: clamp(1rem, 6vh, 5rem) auto;
+}
+.progress h1 { font-size: clamp(2rem, 5vw, 3.6rem); }
+.progress h1:focus { outline: none; }
+.stages { list-style: none; padding: 0; margin: 1.4rem 0; border-top: 1px solid var(--fc-line); }
+.stages li {
+  border-bottom: 1px solid var(--fc-line);
+  display: grid;
+  grid-template-columns: 1.25rem minmax(0, 1fr) auto;
+  gap: .65rem;
+  align-items: center;
+  padding: .65rem 0;
+}
+.stages li[data-state="succeeded"] .stageIcon, .stages li[data-state="running"] .stageIcon { color: var(--fc-mint); }
+.stages li[data-state="failed"] .stageIcon { color: #ffb8b5; }
+.stageIcon, .stages small { color: var(--fc-muted); }
+.notice {
+  border-left: 2px solid #ffb8b5;
+  margin: .9rem 0;
+  padding: .6rem .9rem;
+  color: #f3e5e4;
+  background: #2b1f2a;
+  border-radius: .35rem;
+}
+.notice p { margin: .1rem 0 .5rem; }
+.actions { display: flex; flex-wrap: wrap; gap: .65rem; }
+.spin { animation: spin 1.2s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .spin { animation: none; } }
+@media (max-width: 760px) {
+  .layout { grid-template-columns: 1fr; gap: 1.5rem; }
+  .flow { display: none; }
+}
+@media (max-width: 379px) {
+  .methods label { padding: .45rem; font-size: .78rem; }
+}

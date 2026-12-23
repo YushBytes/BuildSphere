@@ -15,6 +15,8 @@ from tree_sitter import Language, Node, Parser
 
 from src.quality.secrets import redact
 
+from .analyzers import call_signal
+
 JS = Language(tree_sitter_javascript.language())
 TS = Language(tree_sitter_typescript.language_typescript())
 TSX = Language(tree_sitter_typescript.language_tsx())
@@ -76,6 +78,9 @@ def analyze(path: str, language: str, text: str, out: dict[str, Any]) -> dict[st
         out["error"] = "syntax_errors: valid declarations outside error subtrees only"
     owners: dict[int, str] = {}
     scopes: dict[str, int] = {}
+    # Unnamed callbacks own their bodies too. Never attribute their branches
+    # to the enclosing handler. Track lexical ownership in one preorder pass.
+    signal_owners: dict[int, dict[str, int]] = {}
     try:
         nodes = list(_walk(root))
     except ValueError:
@@ -94,6 +99,32 @@ def analyze(path: str, language: str, text: str, out: dict[str, Any]) -> dict[st
                 out["diagnostics"].append({"code": "syntax_error", "line": node.start_point.row + 1})
         if node.id in error_regions:
             continue
+        if (
+            node.id not in signal_owners
+            and node.parent
+            and node.parent.id in signal_owners
+            and node.type
+            not in {
+                "arrow_function",
+                "function_expression",
+                "generator_function",
+                "function_declaration",
+                "generator_function_declaration",
+                "method_definition",
+                "class_declaration",
+                "class",
+            }
+        ):
+            cues = signal_owners[node.parent.id]
+            signal_owners[node.id] = cues
+            if node.type in {"if_statement", "switch_statement", "ternary_expression"}:
+                cues.setdefault("branch", node.start_point.row + 1)
+            elif node.type == "await_expression":
+                cues.setdefault("await", node.start_point.row + 1)
+            elif node.type == "call_expression":
+                hint = call_signal(_text(node.child_by_field_name("function")))
+                if hint:
+                    cues.setdefault(hint, node.start_point.row + 1)
         if node.type == "member_expression":
             receiver = _text(node.child_by_field_name("object"))
             name = _text(node.child_by_field_name("property"))
@@ -178,9 +209,13 @@ def analyze(path: str, language: str, text: str, out: dict[str, Any]) -> dict[st
             "line_end": max(node.start_point.row + 1, node.end_point.row + (1 if node.end_point.column else 0)),
             "signature": signature,
             "decorators": [],
-            "async": _text(node).lstrip().startswith("async "),
+            "async": any(child.type == "async" for child in implementation.children),
             "scope": owner,
         }
+        if kind in {"function", "method"} and body:
+            signals = {"async": implementation.start_point.row + 1} if symbol["async"] else {}
+            symbol["teaching_signals"] = signals
+            signal_owners[implementation.id] = signals
         parameters = implementation.child_by_field_name("parameters") or implementation.child_by_field_name("parameter")
         symbol["parameters"] = (
             sorted({_text(child) for child in _walk(parameters) if child.type == "identifier"}) if parameters else []

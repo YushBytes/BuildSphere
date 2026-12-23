@@ -432,3 +432,79 @@ def test_documentation_excerpt_skips_logos_badges_and_code_without_inventing_pur
     assert prose["text"] == "A command-line utility for organizing local notes."
     assert prose["line"] == 8 and topic["evidence"][0]["line"] == 8
     assert prose["basis"] == "untrusted documentation, not implementation proof"
+
+
+def test_guide_cues_preserve_line_numbers_and_actual_edge_direction(client, wired, project, user):
+    source = (
+        "import torch\n"
+        "async def classify(model, data):\n"
+        "    if not data:\n"
+        "        return fallback()\n"
+        "    prepared = await prepare(data)\n"
+        "    return model.predict(prepared)\n\n"
+        "def fallback():\n"
+        "    return None\n\n"
+        "async def prepare(data):\n"
+        "    return data\n"
+    )
+    status, run = _run(client, project, user, _upload(client, project, user, make_zip({"pipeline.py": source})))
+    assert status == "completed"
+    url = root(project, run)
+    topics = client.get(url + "/understanding", headers=auth(user.id)).json()["topics"]
+    overview = next(t for t in topics if t["id"] == "overview")
+    assert overview["evidence"][0]["path"] == "pipeline.py"
+    assert "unknown" in overview["description"]
+    tech = next(t for t in topics if t["id"] == "technology:PyTorch")
+    assert tech["evidence"][0]["line"] == 1
+    caller = next(t for t in topics if t["title"] == "classify")
+    cues = caller["details"]["signals"]
+    assert {c["kind"]: c["line"] for c in cues} == {"async": 2, "branch": 3, "await": 5, "model": 6}
+    symbol = caller["evidence"][0]["symbol_id"]
+    callee = next(t for t in topics if t["title"] == "fallback")
+    incoming = next(s for s in callee["steps"] if s["relationship_kind"] == "CALLS")
+    assert incoming["source_id"] == symbol
+    assert incoming["target_id"] == callee["evidence"][0]["symbol_id"]
+    assert incoming["classification"] == "derived"
+    for cue in cues:
+        proof = client.get(url + "/evidence/" + symbol, params={"start_line": cue["line"]}, headers=auth(user.id))
+        assert proof.status_code == 200
+        assert source.splitlines()[cue["line"] - 1] in proof.json()["lines"]
+
+
+@pytest.mark.parametrize(
+    ("path", "language", "source", "expected"),
+    [
+        (
+            "order.py",
+            "python",
+            "def save(db):\n    def deferred():\n        if x: model.fit(x)\n    db.commit()\n",
+            {"storage": 4},
+        ),
+        (
+            "order.ts",
+            "typescript",
+            "const load = async (db: any) => {\n  if (!db) return;\n  return await db.findMany();\n};",
+            {"async": 1, "branch": 2, "await": 3, "storage": 3},
+        ),
+        (
+            "view.jsx",
+            "javascript",
+            "function render() { list.map(item => item ? model.predict(item) : null); }",
+            {},
+        ),
+    ],
+)
+def test_guide_cues_do_not_leak_across_scopes(path, language, source, expected):
+    from src.project_intel.analyzers import analyze_file
+
+    result = analyze_file(path, language, source)
+    assert result["symbols"][0]["teaching_signals"] == expected
+
+
+def test_guide_rejects_mixed_analyzer_provenance_before_local_ai():
+    model = TeachingModel()
+    source = excerpt("main.py", "def answer(): return 42")
+    other = source.model_copy(update={"producer_version": "stale"})
+    with pytest.raises(LLMResponseError, match="analyzer version"):
+        explain(model, "Explain the source", [source, other], purpose="overview")
+    assert not model.requests

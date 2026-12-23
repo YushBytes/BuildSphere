@@ -17,6 +17,7 @@ import { usePreference } from "@/lib/storage";
 import { cn } from "@/lib/utils";
 import type { GuideSelection } from "@/lib/api/guide";
 
+import { FocusedFrame } from "@/components/focused/frame";
 import { CommandMenu } from "./command-menu";
 import { GLOBAL_NAV, type NavItem, PROJECT_NAV, PROJECT_OBJECTIVES, SECTION_LABELS } from "./nav";
 import { useProjectContext } from "./project-context";
@@ -50,7 +51,10 @@ export function AppShell({ children }: { children: ReactNode }) {
       </div>
     );
   }
-  const openWorkspace = pathname === "/" || pathname === "/projects";
+  if (["/", "/projects", "/import"].includes(pathname) || /^\/projects\/[^/]+\/guide$/.test(pathname)) {
+    return <FocusedFrame banner={<DevIdentityBanner/>}>{children}</FocusedFrame>;
+  }
+  const openWorkspace = pathname === "/operations" || pathname === "/operations/projects";
   return (
     <div className="bs-app flex min-h-screen flex-col bg-bg" data-open-workspace={openWorkspace || undefined}>
       <DevIdentityBanner />
@@ -343,7 +347,7 @@ function Topbar({ onOpenMenu, navigationOpen, openWorkspace }: { onOpenMenu: () 
     mode:requestedMode === "product" || requestedMode === "journey" ? requestedMode : "architecture",
     relationship_id:page === "code" ? null : params.get("relationship"),topic_id:page === "code" ? null : params.get("topic"),step_id:page === "code" ? null : params.get("step"),finding_id:params.get("finding")};
   return (
-    <header style={{ top: pathname === "/" || pathname === "/projects" ? undefined : "var(--bs-dev-banner-height, 0px)" }} className={cn("z-20 flex h-[60px] items-center gap-3 border-b border-border bg-bg/95 px-3 backdrop-blur-xl md:px-7 lg:px-9",pathname === "/" || pathname === "/projects" ? "relative" : "sticky top-0")}>
+    <header style={{ top: openWorkspace ? undefined : "var(--bs-dev-banner-height, 0px)" }} className={cn("z-20 flex h-[60px] items-center gap-3 border-b border-border bg-bg/95 px-3 backdrop-blur-xl md:px-7 lg:px-9",openWorkspace ? "relative" : "sticky top-0")}>
       <button type="button" className="bs-navigation-trigger flex size-10 min-h-[44px] min-w-[44px] items-center justify-center rounded-lg text-muted hover:bg-surface-2 hover:text-fg lg:hidden" onClick={onOpenMenu} aria-label="Open navigation" aria-expanded={navigationOpen} aria-controls="primary-navigation">
         <Menu className="size-5" aria-hidden />
       </button>

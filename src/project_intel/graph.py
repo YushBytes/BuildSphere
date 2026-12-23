@@ -211,6 +211,7 @@ def build(
                 line_end=sym["line_end"],
                 symbol_kind=sym["kind"],
                 signature=sym.get("signature"),
+                teaching_signals=sym.get("teaching_signals", {}),
                 decorators=sym.get("decorators", []),
                 support=f["support"],
             )

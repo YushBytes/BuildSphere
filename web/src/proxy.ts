@@ -17,5 +17,5 @@ export async function proxy(request:NextRequest) {
   return NextResponse.redirect(applicationUrl(request,"/sign-in"));
 }
 export const config={
-  matcher:["/projects/:path*","/settings/:path*","/overview/:path*","/activity/:path*","/approvals/:path*","/readiness/:path*"],
+  matcher:["/import","/operations/:path*","/projects/:path*","/settings/:path*","/overview/:path*","/activity/:path*","/approvals/:path*","/readiness/:path*"],
 };

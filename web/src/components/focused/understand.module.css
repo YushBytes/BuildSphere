@@ -1,0 +1,67 @@
+.guide {
+  margin: 0 auto;
+  width: min(100%, 1250px);
+  padding: clamp(18px, 3vw, 48px) 0 56px;
+  overflow-wrap: anywhere;
+  color: #f2f6fb;
+  line-height: 1.6;
+}
+.guide :is(article, section, nav, form, search, label, select, input, button, div) {min-width:0; max-width:100%}
+.guide :is(h1,h2,h3) {line-height:1.16; font-weight:750; letter-spacing:-.04em; margin:12px 0}
+.guide h1 {font-size:clamp(2rem,4.1vw,4.3rem); flex:1 1 45%}
+.guide h2 {font-size:clamp(1.3rem,2vw,1.9rem)}
+.guide h3 {font-size:1.16rem}
+.guide p {margin:10px 0 16px; color:var(--fc-muted,#aab7c8)}
+.guide strong {color:#edf7ff}
+.guide .intro {font-size:clamp(1.04rem,1.4vw,1.25rem);color:#d8e5f2}
+.guide small {font:600 .78rem/1.5 Consolas,monospace; color:var(--fc-mint,#70f1cf); letter-spacing:.05em}
+.guide :is(input,select) {min-height:44px; padding:9px 12px; background:#101923; color:inherit; border:1px solid #63778a; border-radius:9px}
+.guide input {flex:1 1 150px}
+.guide button {cursor:pointer;min-height:44px; padding:9px 13px; border-radius:9px; font-weight:650; white-space:normal; text-align:left}
+.guide button:disabled {cursor:default;opacity:.65}
+.guide button[aria-pressed=true], .guide button[aria-pressed]:hover {background:#1c3440; color:var(--fc-mint,#70f1cf)}
+.guide :is(button,summary,a,select,input,pre):focus-visible {outline:3px solid var(--fc-mint,#70f1cf);outline-offset:2px}
+.guide [tabindex="-1"] {scroll-margin-block:110px}
+.guide [tabindex="-1"]:focus {outline:none}
+.guide a,.guide summary,.guide button[aria-expanded] {color:var(--fc-mint,#70f1cf)}
+.guide summary {cursor:pointer;min-height:44px;padding-block:11px}
+.guide pre {font: .9rem/1.7 Consolas,monospace; padding:16px; background:#080f16; color:#d5e7ff; border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere;overflow:auto;max-height:320px}
+.guide pre b {color:#98a9c5; margin-right:14px;user-select:none}
+.bar {display:flex;align-items:center;justify-content:space-between;gap:10px; flex-wrap:wrap; margin-block:8px}
+.guide nav {justify-content:flex-start}
+.split {display:grid;grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap:clamp(24px,5vw,86px); align-items:start; margin-top:26px}
+.group {margin:26px 0}
+.group button,.scroll button {display:flex; align-items:center;justify-content:space-between;gap:16px; width:100%;border-top:1px solid var(--fc-line,#2b3745)}
+.scroll {max-height:330px;overflow:auto;padding:4px}
+.panel {background:var(--fc-panel,#111a25);padding:clamp(18px,2.4vw,38px); border-radius:18px;border:1px solid #35465a}
+.panel>button {margin-top:12px}
+.explain,.sources {margin-top:16px}
+.sources summary {border-top:1px solid var(--fc-line,#2b3745);font: .91rem/1.6 Consolas,monospace}
+.rail {display:flex;align-items:center;justify-content:center;padding:44px 2%;background:radial-gradient(#394759 1px,transparent 1px);background-size:20px 20px}
+.node {background:#121e2d;color:#b4c8dd; border:1px solid var(--fc-mint,#70f1cf);border-radius:15px;padding:20px; width:36%}
+.node:last-child {border-color:#a8bcff}
+.node h3 {color:#f4f6ff}
+.edge {width:28%;position:relative;text-align:center;color:#c8d5ee;font: 14px/1.55 Consolas,monospace}
+.edge svg {margin:4px auto 0; color:#81eed9}
+.edge::after {content:"";position:absolute;top:calc(100% - 13px);height:2px;left:0;right:0;background:#658997}
+@media(prefers-reduced-motion:no-preference){
+  .edge::before {content:"";position:absolute;top:calc(100% - 16px);height:8px;width:8px;z-index:1;border-radius:50%;background:#70f1cf;animation:travel .7s ease-out both}
+  .edge[data-incoming=true]::before {animation-direction:reverse}
+}
+@keyframes travel {from{left:0}to{left:calc(100% - 8px)}}
+@media(min-width:901px){
+  .panel {position:sticky;top:94px;max-height:calc(100dvh - 120px);overflow:auto}
+  .guide .return {display:none}
+}
+@media(max-width:900px){
+  .split {grid-template-columns:minmax(0,1fr)}
+  .rail {flex-direction:column;padding:20px 0}
+  .node {width:100%;padding:14px}
+  .node h3 {margin:5px 0}
+  .edge {width:100%;display:flex;align-items:center;gap:12px;min-height:50px;text-align:left}
+  .edge svg {margin:0 0 0 16px;order:-1;transform:rotate(90deg);flex:none}
+  .edge::before,.edge::after {display:none}
+  .bar label {display:flex;gap:6px;align-items:center}
+  .guide nav {gap:4px}
+  .guide nav button {padding-inline:8px;font-size:.92rem}
+}

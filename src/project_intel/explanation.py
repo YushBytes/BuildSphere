@@ -331,6 +331,8 @@ def explain(
     scope = (evidence[0].project_id, evidence[0].version_id, evidence[0].analysis_id)
     if any((record.project_id, record.version_id, record.analysis_id) != scope for record in evidence):
         raise LLMResponseError("Source evidence does not share the selected project version.")
+    if any(record.producer_version != evidence[0].producer_version for record in evidence):
+        raise LLMResponseError("Source evidence does not share the selected analyzer version.")
     if redact(question) != question or any(
         redact(record.path) != record.path or redact("\n".join(record.lines)) != "\n".join(record.lines)
         for record in evidence

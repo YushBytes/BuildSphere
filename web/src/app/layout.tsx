@@ -1,4 +1,5 @@
 import "./globals.css";
+import "@/components/focused/focused.css";
 
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
@@ -7,7 +8,7 @@ import { Providers } from "@/components/providers";
 
 export const metadata: Metadata = {
   title: { default: "BuildSphere", template: "%s · BuildSphere" },
-  description: "BuildSphere: understand, plan, build, verify, repair and deliver software through controlled engineering workflows.",
+  description: "BuildSphere: understand the software you build through guided, source-backed explanations.",
   robots: { index: false, follow: false },
 };
 

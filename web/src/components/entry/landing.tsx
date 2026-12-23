@@ -1,82 +1,75 @@
 "use client";
 
-import dynamic from "next/dynamic";
+import { useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { ArrowUpRight, Hexagon, Menu, X } from "lucide-react";
-import { type FormEvent, useState } from "react";
+import { ArrowRight } from "lucide-react";
 import { useSession } from "@/components/providers";
 import { DevIdentityBanner } from "@/components/shell/app-shell";
-import styles from "./entry.module.css";
+import { Brand } from "@/components/focused/frame";
 
-const Hero=dynamic(()=>import("./public-demo").then(m=>m.HeroScene),{ssr:false,loading:()=> <p role="status">Preparing the public source map...</p>});
-const Demo=dynamic(()=>import("./public-demo"),{ssr:false,loading:()=><p role="status">Open the demonstration to explore the source map.</p>});
-export function Landing() {
+const steps=[
+  {name:"checkout",title:"Checkout",description:"Checkout combines the item total with a delivery fee.",path:"checkout/flow.py",code:"from cart.prices import subtotal\nfrom shipping.quote import shipping_fee\n\ndef checkout(prices, distance):\n    return subtotal(prices) + shipping_fee(distance)"},
+  {name:"subtotal",title:"Items",description:"The cart adds the prices together.",path:"cart/prices.py",code:"def subtotal(prices):\n    return sum(prices)"},
+  {name:"shipping_fee",title:"Delivery",description:"Delivery costs two units per unit of distance.",path:"shipping/quote.py",code:"def shipping_fee(distance):\n    return distance * 2"},
+];
+const colors=["#70f1cf","#9dbdff","#c6acff"];
+function Trace({step}:{step:number}){
+  return <svg className="fc-stack" viewBox="0 0 590 510" role="img" aria-label="Checkout calls two functions, subtotal and shipping fee">
+    <defs>{colors.map((color,j)=><linearGradient id={"plate"+j} key={color} x2="1" y2="1">
+      <stop stopColor="#172536"/><stop offset="1" stopColor={color} stopOpacity={step===j?0.52:0.2}/>
+    </linearGradient>)}</defs>
+    {[2,1,0].map(j=><g key={j} transform={"translate(226 "+(110+j*142)+")"} stroke={colors[j]}>
+      <path d="M-199 0L0 90 199 0V12L0 102 -199 12Z" fill="#132434"/>
+      <path d="M-199 0L0 -90 199 0 0 90Z" fill={"url(#plate"+j+")"} strokeWidth={step===j?3:1}/>
+      <path d="M-176 0L0 -79 176 0 0 79Z" opacity=".3" fill="none"/>
+      <g transform="matrix(.95 -.43 .95 .43 0 0)" strokeWidth="6" fill="none" strokeLinecap="round" strokeLinejoin="round">
+        {j===0?<path d="M-86 -45h30l17 65h89l19-47H-50M-21 44h1M36 44h1"/>:
+        j===1?<path d="M-80 -37h99m22 0h23M-80 0h99m22 0h23M-80 37h99m22 0h23"/>:
+        <path d="M-72 -40H23V23H-72ZM23 -20H55L78 5V23H23M-38 38a8 8 0 1 0 1 0M53 38a8 8 0 1 0 1 0"/>}
+      </g>
+      <path d="M150 -22l38 -31h52" fill="none"/><circle cx="150" cy="-22" r="4" fill={colors[j]}/>
+      <text x="246" y="-47" fill={colors[j]} stroke="none" fontSize="20" fontWeight="700">{steps[j]!.title}</text>
+    </g>)}
+    {step>0&&<path key={step} className="fc-flow" d={"M62 135H12V"+(110+step*142)+"H33"} fill="none" stroke={colors[step]} strokeWidth="3" pathLength="1" strokeDasharray="1"/>}
+  </svg>;
+}
+
+export function Landing(){
   const {session}=useSession();
-  const router=useRouter();
-  const [menu,setMenu]=useState(false);
-  const [demo,setDemo]=useState(false);
-  const [url,setUrl]=useState("");
-  const [error,setError]=useState("");
-  function begin(event:FormEvent) {
-    event.preventDefault();
-    try {
-      const parsed=new URL(url);
-      if(parsed.protocol!=="https:" || parsed.username || parsed.password) throw new Error();
-      sessionStorage.setItem("bs.entry.intent",parsed.href);
-      router.push("/register");
-    } catch { setError("Enter an HTTPS repository or website URL without embedded credentials."); }
-  }
-  return <div className={`${styles.public} ${styles.landing}`}>
+  const [step,setStep]=useState(0);
+  const item=steps[step]!;
+  const signed=!!session?.userId;
+  return <div className="fc-root" data-theme="dark">
     <DevIdentityBanner/>
-    <header className={styles.nav}>
-      <Link href="/welcome" className={styles.brand}><Hexagon aria-hidden/>BuildSphere</Link>
-      <button className={styles.menu} aria-label={menu?"Close navigation":"Open navigation"} aria-expanded={menu} onClick={()=>setMenu(!menu)}>{menu?<X/>:<Menu/>}</button>
-      <nav aria-label="Public navigation" data-open={menu}>
-        <a href="#product" onClick={()=>setMenu(false)}>Product</a><a href="#how-it-works" onClick={()=>setMenu(false)}>How it works</a><a href="#security" onClick={()=>setMenu(false)}>Security</a>
-        <Link href="/sign-in">Sign in</Link><Link className={styles.primary} href={session?.userId?"/":"/register"}>{session?.userId?"Enter workspace":"Get started"}</Link>
-      </nav>
-    </header>
-    <main id="main">
-      <section className={styles.hero}>
-        <div className={styles.intro}>
-          <h1>Understand the software you ship.</h1>
-          <p className={styles.lead}>Follow a feature through its source, see it run in a private preview, and check what changed with evidence tied to the version you tested.</p>
-          <form onSubmit={begin} className={styles.import}>
-            <label htmlFor="entry-url">Start with a GitHub repository or website</label>
-            <div><input id="entry-url" type="url" required maxLength={1000} placeholder="https://github.com/you/project" value={url} onChange={e=>setUrl(e.target.value)} aria-describedby={error?"url-error":undefined}/><button className={styles.primary}>Continue <ArrowUpRight size={17} aria-hidden/></button></div>
-            {error&&<p id="url-error" role="alert">{error}</p>}
-          </form>
-          <a className={styles.textLink} href="#demo" onClick={()=>setDemo(true)}>Explore the public demonstration <ArrowUpRight size={17} aria-hidden/></a>
+    <header className="fc-top"><Brand/><nav aria-label="Account">
+      <Link href={signed?"/projects":"/sign-in"}>{signed?"My projects":"Sign in"}</Link>
+      {!signed&&<Link className="fc-secondary" href="/register">Get started</Link>}
+    </nav></header>
+    <main id="main" className="fc-body fc-hero">
+      <section>
+        <div className="fc-eyebrow">Interactive project guides</div>
+        <h1>You built it. <em>Now understand&nbsp;it.</em></h1>
+        <p>Start with what your project does. Follow a feature through its architecture, then open the code behind each step.</p>
+        <div className="fc-actions">
+          <Link className="fc-primary" href={signed?"/import":"/register"}>Import project <ArrowRight size={18} aria-hidden/></Link>
+          <a className="fc-secondary" href="#example">Explore example</a>
         </div>
-        <div className={styles.heroVisual}><Hero/></div>
+        <div className="fc-muted">GitHub · ZIP · Local folder</div>
       </section>
-      <section id="product" className={styles.editorial}>
-        <p className={styles.kicker}>From files to understanding</p>
-        <h2>See the system<br/>behind the source.</h2>
-        <div className={styles.capabilities}>
-          <article><h3>Architecture you can explore</h3><p>Navigate directory districts, distinguish software entities, and inspect extracted relationships in the Intelligence Observatory.</p></article>
-          <article><h3>Answers you can check</h3><p>Ask about selected source with the configured local Qwen model. Inspect the cited lines and keep interpretation separate from source-confirmed facts.</p></article>
-          <article><h3>Versions that stay in context</h3><p>Explore an immutable source snapshot. Selection, relationships and citations stay bound to the version you chose.</p></article>
+      <section aria-label="Illustrative checkout example">
+        <Trace step={step}/>
+        <div id="example" tabIndex={-1}>
+          <div className="fc-between"><span className="fc-eyebrow">Teaching example · Python</span>
+            <button onClick={()=>setStep(0)} aria-pressed={step===0}>checkout</button></div>
+          <ul aria-label="Calls in the sample source">{steps.slice(1).map((s,j)=><li key={s.name}><button aria-pressed={j+1===step} onClick={()=>setStep(j+1)}>{s.name}</button></li>)}</ul>
+          <div aria-live="polite">
+            <p>{item.description}</p>
+            {step!==0&&<p className="fc-muted">No outgoing calls in this sample map.</p>}
+            <div className="fc-muted">{item.path}</div>
+            <pre>{item.code}</pre>
+          </div>
         </div>
       </section>
-      <section id="demo" className={styles.demo}>
-        <div className={styles.sectionHeading}><div><p className={styles.kicker}>Public Relay demonstration</p><h2>Choose a component.<br/>Meet its source.</h2></div><p>A small, curated sample. No private repository access, account creation, or automatic AI inference.</p></div>
-        {demo?<Demo/>:<button className={styles.demoStart} onClick={()=>setDemo(true)}><Hexagon size={50} aria-hidden/><span>Open the interactive Observatory</span><small>3D exploration with an accessible entity list</small></button>}
-      </section>
-      <section id="how-it-works" className={styles.workflow}>
-        <h2>A path through<br/>your project.</h2>
-        <ol>
-          <li><h3>Bring the source</h3><p>Import a repository or archive. Private repository access requires separate authorization.</p></li>
-          <li><h3>Explore the structure</h3><p>Open an immutable source snapshot. Follow a feature from X-Ray into its code and ask the project guide about the evidence.</p></li>
-          <li><h3>Validate a change</h3><p>Run a supported application in a configured private preview, review browser and API test evidence, and compare findings across versions.</p></li>
-        </ol>
-      </section>
-      <section id="security" className={styles.security}>
-        <Hexagon size={42} aria-hidden/><h2>Your project.<br/>Your authority.</h2><div><p>Private project APIs enforce account and workspace membership. Signing in does not grant access to another developer&apos;s source.</p><p>Local intelligence is available through the configured local model. Execution capabilities use separate authorization and configured isolation. Source analysis does not execute imported code.</p><Link href="/sign-in">Continue to secure sign-in <ArrowUpRight size={17} aria-hidden/></Link></div>
-      </section>
-      <section className={styles.final}><h2>Understand what you built.<br/>Validate what you ship.</h2><Link className={styles.primary} href="/register">Get started <ArrowUpRight size={18} aria-hidden/></Link></section>
     </main>
-    <footer className={styles.footer}><Link className={styles.brand} href="/welcome"><Hexagon aria-hidden/>BuildSphere</Link><p>Software intelligence with source evidence.</p><a href="#security">Security & privacy</a><Link href="/sign-in">Sign in</Link></footer>
   </div>;
 }

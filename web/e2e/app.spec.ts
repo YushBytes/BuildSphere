@@ -152,7 +152,7 @@ async function expectAccessible(page: Page) {
 test("dashboard, projects and project creation", async ({ page }) => {
   const created = { ...project(), id: "22222222-2222-4333-8444-555555555555", name: "New Service" };
   const posted = await api(page, { ...base(), [`POST platform/organizations/${org()}/projects`]: created, [`GET platform/projects/${created.id}`]: created });
-  await page.goto("/");
+  await page.goto("/operations");
   await expect(page.getByRole("heading", { name: "Your projects, in focus." })).toBeVisible();
   await page.getByRole("button", {name: "Hide guide",exact:true}).click();
   await page.reload();
@@ -168,6 +168,8 @@ test("dashboard, projects and project creation", async ({ page }) => {
   await capture(page, "dashboard");
   await openNav(page);
   await page.getByRole("link", { name: "Projects", exact: true }).first().click();
+  await expect(page.getByRole("heading", { name: "My projects", level: 1 })).toBeVisible();
+  await page.getByRole("link",{name:"Manage projects"}).click();
   await expect(page.getByRole("heading", { name: "Projects", level: 1 })).toBeVisible();
   await expect(page.getByRole("article").getByRole("link", {name:/Gym Booking/}).filter({has:page.getByRole("heading",{name:"Gym Booking",exact:true})})).toBeVisible();
   await page.getByRole("link", { name: "New project" }).first().click();
@@ -183,7 +185,7 @@ test("light theme and Professional navigation remain accessible", async ({page})
     localStorage.setItem("bs.experience","professional");
   });
   await api(page,base());
-  await page.goto("/");
+  await page.goto("/operations");
   await expect(page.getByRole("heading",{name:"Your projects, in focus."})).toBeVisible();
   await expect(page.locator("html")).toHaveAttribute("data-theme","light");
   await openNav(page);
@@ -193,7 +195,7 @@ test("light theme and Professional navigation remain accessible", async ({page})
 
 test("project objectives and search keep the selected project in context", async ({ page }) => {
   await api(page, base());
-  await page.goto("/");
+  await page.goto("/operations");
   await expect(page.getByRole("heading", { name: "Your projects, in focus." })).toBeVisible();
   const search = page.getByRole("button", { name: "Open page search (Ctrl K)" });
   await search.click();
@@ -217,7 +219,7 @@ test("public source trace follows real sample calls without requiring graphics",
   await context.clearCookies();
   await api(page, base());
   await page.goto("/welcome");
-  await expect(page.getByRole("heading", { name: "Understand the software you ship." })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /You built it.*Now understand it/ })).toBeVisible();
   const calls = page.getByRole("list", { name: "Calls in the sample source" });
   await calls.getByRole("button", { name: "shipping_fee", exact: true }).click();
   await expect(page.getByRole("button", { name: "shipping_fee", exact: true, pressed: true })).toBeVisible();
@@ -241,6 +243,8 @@ test("first-time development onboarding continues to a project goal",async ({pag
   await page.getByRole("textbox",{name:"Name",exact:true}).fill("New Engineer");
   await page.getByRole("textbox",{name:"Email",exact:true}).fill("new@example.com");
   await page.getByRole("button",{name:"Create and continue",exact:true}).click();
+  await expect(page.getByRole("heading",{name:"My projects",exact:true})).toBeVisible();
+  await page.getByRole("link",{name:"Operations",exact:true}).click();
   await expect(page.getByRole("heading",{name:"Your projects, in focus.",exact:true})).toBeVisible();
   await page.getByRole("radio",{name:"Understand existing code",exact:true}).check();
   await expect(page.getByRole("link",{name:"Explore your architecture",exact:true})).toBeVisible();
@@ -353,7 +357,7 @@ test("laptop and tablet layouts preserve readable workspace controls",async ({pa
   await api(page,base());
   for(const [width,height,label] of [[1024,768,"laptop"],[768,1024,"tablet"]] as const) {
     await page.setViewportSize({width,height});
-    await page.goto("/");
+    await page.goto("/operations");
     await expect(page.getByRole("heading",{name:"Your projects, in focus.",exact:true})).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth<=window.innerWidth+1)).toBe(true);
     if (label === "tablet") {
@@ -370,7 +374,7 @@ test("laptop and tablet layouts preserve readable workspace controls",async ({pa
 
 test("product tour explains supported actions and remembers completion",async ({page}) => {
   await api(page,base());
-  await page.goto("/");
+  await page.goto("/operations");
   await page.getByRole("button",{name:"Take a product tour",exact:true}).click();
   const tour=page.getByRole("dialog",{name:"Start with your goal",exact:true});
   await expect(tour.getByRole("button",{name:"Previous tour step",exact:true})).toBeDisabled();
@@ -389,7 +393,7 @@ test("home keeps saved conversation behind a disclosure and submits suggested qu
     [`GET ${v1}/copilot/turns`]:()=>({body:turns}),
     [`POST ${v1}/copilot/turns`]:(body:unknown)=>{const input=body as {question:string};const turn={...turns[0]!,id:"new-turn",question:input.question,answer:"# Supported explanation\n\nA source-grounded response."};turns=[...turns,turn];return {body:turn};},
   });
-  await page.goto("/");
+  await page.goto("/operations");
   if(isMobile){const target=await page.getByRole("button",{name:"Account menu",exact:true}).boundingBox();expect(target?.width).toBeGreaterThanOrEqual(44);expect(target?.height).toBeGreaterThanOrEqual(44);}
   await page.getByRole("button",{name:"Project guide",exact:true}).click();
   await expect(page.getByText("Ask about this project",{exact:true})).toBeVisible();
@@ -409,7 +413,7 @@ test("home keeps saved conversation behind a disclosure and submits suggested qu
 test("home evidence uses real analysis counts and handles an unanalysed project",async ({page})=>{
   let ready=true;
   await api(page,{...base(),[`GET ${v1}/repository/analyses`]:()=>({body:ready ? fx("repo_analyses") : {items:[]}})});
-  await page.goto("/");
+  await page.goto("/operations");
   await page.getByText("Inspect project evidence",{exact:true}).click();
   const evidence=page.locator(".bs-evidence");
   await expect(evidence.getByText("88",{exact:true})).toBeVisible();
@@ -429,7 +433,7 @@ test("personal Copilot memory can be excluded and cleared with confirmation",asy
     [`GET ${v1}/copilot/turns`]:() => ({body:turns}),
     [`DELETE ${v1}/copilot/turns`]:() => {turns=[];return {status:204,body:""};},
   });
-  await page.goto("/");
+  await page.goto("/operations");
   await page.getByRole("button",{name:"Project guide",exact:true}).click();
   await page.getByRole("checkbox",{name:"Include recent conversation",exact:true}).uncheck();
   await page.reload();
@@ -464,7 +468,7 @@ test("private Copilot stream reconnects to the current checked response",async (
       return {body:`id: 1\nevent: TURN\ndata: ${JSON.stringify(snapshot)}\n\n${connections > 1 ? 'event: STREAM_END\ndata: {"status":"complete"}\n\n' : ""}`,contentType:"text/event-stream"};
     },
   });
-  await page.goto("/");
+  await page.goto("/operations");
   await page.getByRole("button",{name:"Project guide",exact:true}).click();
   await expect(page.getByText(first,{exact:true})).toBeVisible();
   await expect(page.getByText(final,{exact:true})).toBeVisible({timeout:10000});
@@ -481,7 +485,7 @@ test("Copilot contextual review action waits for explicit scope confirmation",as
     [`GET ${v1}/copilot/turns`]:[{id:"answer",question:"Explain the architecture.",answer:"The selected analysis contains recorded architecture evidence.",status:"complete",provider:"recording",context:{project:"Gym Booking",page:"home",analysis_id:analysis.id},created_at:"2026-12-09T00:00:00Z"}],
     [`POST ${v1}/review-runs`]:run,
   });
-  await page.goto("/");
+  await page.goto("/operations");
   await page.getByRole("button",{name:"Project guide",exact:true}).click();
   await page.getByText(/^Conversation history/).click();
   await page.getByRole("button",{name:"Review this analysis",exact:true}).click();
@@ -509,7 +513,7 @@ test("home attaches a repository ZIP and follows pending import progress",async 
     [`GET ${v1}/repository/imports/${run.id}`]:() => ({body:{...run,status:++reads === 1 ? "pending" : "completed",analysis_id:analysis.id}}),
   });
   const zip=Buffer.from("UEsDBBQAAAAAAAAAIVyLyHX9IAAAACAAAAAGAAAAYXBwLnB5ZGVmIGhlbGxvKCk6CiAgICByZXR1cm4gImhlbGxvIgpQSwECFAAUAAAAAAAAACFci8h1/SAAAAAgAAAABgAAAAAAAAAAAAAAgAEAAAAAYXBwLnB5UEsFBgAAAAABAAEANAAAAEQAAAAAAA==","base64");
-  await page.goto("/");
+  await page.goto("/operations");
   await page.getByText("Attach a repository archive",{exact:true}).click();
   await page.getByLabel("Repository ZIP",{exact:true}).setInputFiles({name:"repository.zip",mimeType:"application/zip",buffer:zip});
   await page.getByRole("button",{name:"Attach and analyse archive",exact:true}).click();

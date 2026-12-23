@@ -37,8 +37,8 @@ describe("application shell", () => {
     renderPage(<AppShell><p>content</p></AppShell>);
     expect(await screen.findByText("content")).toBeInTheDocument();
     expect(screen.queryByRole("region", { name: "Project tools" })).not.toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Projects" })).toHaveAttribute("href", "/projects");
-    expect(screen.getByRole("link", { name: "Home" })).toHaveAttribute("aria-current", "page");
+    expect(screen.getByRole("link", { name: "My projects" })).toHaveAttribute("href", "/projects");
+    expect(screen.getByRole("link", { name: "My projects" })).toHaveAttribute("aria-current", "page");
     expect(screen.getByText(/unverified development stub/)).toBeInTheDocument();
   });
 
